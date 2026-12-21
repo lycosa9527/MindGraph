@@ -23,6 +23,11 @@ export default {
   'canvas.export.svgError': 'ການສົ່ງອອກ SVG ລົ້ມເຫລວ, ກະລຸນາລອງໃໝ່ອີກຄັ້ງ',
   'canvas.export.svgSuccess': 'ການສົ່ງອອກ SVG ສຳເລັດແລ້ວ',
   'canvas.export.unknownFormat': 'ຮູບແບບການສົ່ງອອກທີ່ບໍ່ຮູ້ຈັກ: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'ບໍ່ລວມຄໍາຕອບ',
   'canvas.exportOptions.answerInclude': 'ມີຄໍາຕອບ',
   'canvas.exportOptions.answerLabel': 'ຄໍາຕອບ',
@@ -33,7 +38,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'ລວງນອນ',
   'canvas.exportOptions.layoutPortrait': 'ຮູບຄົນ',
   'canvas.worksheetText.cancel': 'ຍົກເລີກ',
-  'canvas.worksheetText.defaultInstruction': 'ເພີ່ມເນື້ອໃນທີ່ສອດຄ້ອງກັນໃນຊ່ອງຫວ່າງເພື່ອປັບປຸງໂຄງສ້າງໂດຍລວມຂອງແຜນວາດ.',
+  'canvas.worksheetText.defaultInstruction':
+    'ເພີ່ມເນື້ອໃນທີ່ສອດຄ້ອງກັນໃນຊ່ອງຫວ່າງເພື່ອປັບປຸງໂຄງສ້າງໂດຍລວມຂອງແຜນວາດ.',
   'canvas.worksheetText.dragDiagramHint': 'ລາກເພື່ອປັບຕຳແໜ່ງ · ລາກມຸມເພື່ອຊູມ',
   'canvas.worksheetText.alignGroup': 'ການຈັດຮຽງຂອງໄອຄອນ',
   'canvas.worksheetText.alignLeft': 'ຈັດຮຽງຊ້າຍ',
@@ -57,17 +63,21 @@ export default {
   'canvas.worksheetText.hide': 'ເຊື່ອງ',
   'canvas.worksheetText.instructionLabel': 'ຂໍ້ຄວາມຄໍາອະທິບາຍ',
   'canvas.worksheetText.instructionPrefix': 'ຕ້ອງການ:',
-  'canvas.worksheetText.modalHint': 'ການສົ່ງອອກ PDF ແມ່ນສະດວກສໍາລັບການພິມ; ເມື່ອສົ່ງອອກເອກະສານ, ຊ່ອງຂໍ້ມູນເຊັ່ນຊື່ສາມາດຖືກແກ້ໄຂ, ແລະໄອຄອນຍັງຄົງເປັນຮູບ.',
-  'canvas.worksheetText.headerCaptureFailed': 'ການສ້າງຫົວເອກະສານການສຶກສາລົ້ມເຫລວ ແລະ PDF ທີ່ບໍ່ມີສ່ວນຫົວໄດ້ຖືກສົ່ງອອກ.',
+  'canvas.worksheetText.modalHint':
+    'ການສົ່ງອອກ PDF ແມ່ນສະດວກສໍາລັບການພິມ; ເມື່ອສົ່ງອອກເອກະສານ, ຊ່ອງຂໍ້ມູນເຊັ່ນຊື່ສາມາດຖືກແກ້ໄຂ, ແລະໄອຄອນຍັງຄົງເປັນຮູບ.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'ການສ້າງຫົວເອກະສານການສຶກສາລົ້ມເຫລວ ແລະ PDF ທີ່ບໍ່ມີສ່ວນຫົວໄດ້ຖືກສົ່ງອອກ.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'ສຶກສາຮູບແບບດຽວ',
   'canvas.worksheetText.learningSheetModeOn': 'ເປີດ',
   'canvas.worksheetText.learningSheetModeOff': 'ປິດ',
   'canvas.worksheetText.learningSheetPanelTitle': 'ສຶກສາຫົວດຽວ',
-  'canvas.worksheetText.learningSheetPanelHint': 'ຕົວເລືອກຕໍ່ໄປນີ້ແມ່ນມີຢູ່ໃນຮູບແບບເອກະສານການສຶກສາເທົ່ານັ້ນ ແລະຈະປາກົດຢູ່ເທິງໄອຄອນ.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'ຕົວເລືອກຕໍ່ໄປນີ້ແມ່ນມີຢູ່ໃນຮູບແບບເອກະສານການສຶກສາເທົ່ານັ້ນ ແລະຈະປາກົດຢູ່ເທິງໄອຄອນ.',
   'canvas.worksheetText.exportSettings': 'ທາງເລືອກໃນການສົ່ງອອກ',
   'canvas.worksheetText.previewDiagram': 'ຮູບປະກອບ',
-  'canvas.worksheetText.previewEmpty': 'ຫຼັງ​ຈາກ​ການ​ເປີດ​ພາກ​ສະ​ຫນາມ​, ທ່ານ​ສາ​ມາດ​ເບິ່ງ​ຕົວ​ຢ່າງ​ຫົວ​ຂອງ​ເອ​ກະ​ສານ​ການ​ສຶກ​ສາ​.',
+  'canvas.worksheetText.previewEmpty':
+    'ຫຼັງ​ຈາກ​ການ​ເປີດ​ພາກ​ສະ​ຫນາມ​, ທ່ານ​ສາ​ມາດ​ເບິ່ງ​ຕົວ​ຢ່າງ​ຫົວ​ຂອງ​ເອ​ກະ​ສານ​ການ​ສຶກ​ສາ​.',
   'canvas.worksheetText.previewFailed': 'ບໍ່ສາມາດສ້າງຕົວຢ່າງກາຟິກໄດ້.',
   'canvas.worksheetText.previewLabel': 'ເບິ່ງຕົວຢ່າງ',
   'canvas.worksheetText.previewLoading': 'ກຳລັງບັນທຶກໄອຄອນ...',
@@ -99,17 +109,24 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'ກົງກັນຂ້າມຂຶ້ນແລະລົງ',
   'canvas.worksheetText.compareSourceCurrent': 'ຜ້າໃບປະຈຸບັນ',
   'canvas.worksheetText.compareSnapshotOption': 'ລຸ້ນ {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'ທ່ານສາມາດເລືອກຜ້າໃບໃນປະຈຸບັນ; ຖ້າ​ຫາກ​ວ່າ​ມີ​ຫຼາຍ​ຮູບ​ແບບ​ຜົນ​ໄດ້​ຮັບ​ຫຼື​ສະ​ບັບ​ປະ​ຫວັດ​ສາດ​, ພວກ​ເຂົາ​ເຈົ້າ​ຍັງ​ຈະ​ປາ​ກົດ​ຢູ່​ໃນ​ບັນ​ຊີ​ລາຍ​ການ​.',
+  'canvas.worksheetText.compareSourcesHint':
+    'ທ່ານສາມາດເລືອກຜ້າໃບໃນປະຈຸບັນ; ຖ້າ​ຫາກ​ວ່າ​ມີ​ຫຼາຍ​ຮູບ​ແບບ​ຜົນ​ໄດ້​ຮັບ​ຫຼື​ສະ​ບັບ​ປະ​ຫວັດ​ສາດ​, ພວກ​ເຂົາ​ເຈົ້າ​ຍັງ​ຈະ​ປາ​ກົດ​ຢູ່​ໃນ​ບັນ​ຊີ​ລາຍ​ການ​.',
   'canvas.worksheetText.compareCaptureFailed': 'ການສົ່ງອອກການປຽບທຽບຮູບພາບຄູ່ລົ້ມເຫລວ, ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ.',
   'canvas.worksheetText.compareNeedTwo': 'ກະລຸນາເລືອກແຫຼ່ງໄອຄອນສຳລັບແຕ່ລະດ້ານ.',
   'canvas.import.invalidFile': 'ໄຟລ໌ແຜນຜັງບໍ່ຖືກຕ້ອງ. ເລືອກ MindGraph .mg, .cmap, .xmind, .mm ຫຼື .emmx.',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'ບໍ່ສາມາດວິເຄາະໄຟລ໌ຮູບພາບໄດ້, ກະລຸນາລອງໃໝ່ອີກຄັ້ງ',
-  'canvas.import.cmapHeuristicSemantics': 'ໄຟລ໌ CmapTools ນີ້ໃຊ້ regression ລໍາດັບຂໍ້ຄວາມເພື່ອ deduce ການພົວພັນການເຊື່ອມຕໍ່. ກະລຸນາຢັ້ງຢືນມັນຕໍ່ກັບຮູບຕົ້ນສະບັບໃນຜ້າໃບ.',
-  'canvas.import.cmapConnectionFallback': 'ຄວາມສໍາພັນທາງ semantic ໄດ້ຖືກຟື້ນຕົວໂດຍອີງໃສ່ການເຊື່ອມຕໍ່ກາຟ IHMC ແທນທີ່ຈະເປັນວັດຖຸສະເຫນີ.',
-  'canvas.import.cmapEmptyLayout': 'Node coordinates ບໍ່ໄດ້ຖືກຟື້ນຟູຄືນມາແລະຮູບແບບໄດ້ຖືກສ້າງຂື້ນໂດຍອັດຕະໂນມັດອີກເທື່ອຫນຶ່ງ.',
-  'canvas.import.cmapLayoutLabelCollision': 'ແທັກແນວຄວາມຄິດຊໍ້າກັນແບ່ງປັນສະມໍໂຄງຮ່າງ, ແລະບາງຕຳແໜ່ງການນຳເຂົ້າອາດບໍ່ຖືກຕ້ອງ.',
+  'canvas.import.cmapHeuristicSemantics':
+    'ໄຟລ໌ CmapTools ນີ້ໃຊ້ regression ລໍາດັບຂໍ້ຄວາມເພື່ອ deduce ການພົວພັນການເຊື່ອມຕໍ່. ກະລຸນາຢັ້ງຢືນມັນຕໍ່ກັບຮູບຕົ້ນສະບັບໃນຜ້າໃບ.',
+  'canvas.import.cmapConnectionFallback':
+    'ຄວາມສໍາພັນທາງ semantic ໄດ້ຖືກຟື້ນຕົວໂດຍອີງໃສ່ການເຊື່ອມຕໍ່ກາຟ IHMC ແທນທີ່ຈະເປັນວັດຖຸສະເຫນີ.',
+  'canvas.import.cmapEmptyLayout':
+    'Node coordinates ບໍ່ໄດ້ຖືກຟື້ນຟູຄືນມາແລະຮູບແບບໄດ້ຖືກສ້າງຂື້ນໂດຍອັດຕະໂນມັດອີກເທື່ອຫນຶ່ງ.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'ແທັກແນວຄວາມຄິດຊໍ້າກັນແບ່ງປັນສະມໍໂຄງຮ່າງ, ແລະບາງຕຳແໜ່ງການນຳເຂົ້າອາດບໍ່ຖືກຕ້ອງ.',
   'canvas.import.cmapLayoutFailed': 'ມີຂໍ້ຍົກເວັ້ນເກີດຂຶ້ນໃນການວິເຄາະໂຄງຮ່າງ, ແລະພິກັດໄດ້ຖືກສ້າງໂດຍອັດຕະໂນມັດແທນ.',
-  'canvas.reset.confirmBody': 'ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການຣີເຊັດ? ການເປັນຕົວແທນໃນປະຈຸບັນ, node palette, ແລະທຸກສິ່ງທຸກຢ່າງອື່ນຈະສູນເສຍໄປແລະບໍ່ສາມາດຟື້ນຟູໄດ້.',
+  'canvas.reset.confirmBody':
+    'ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການຣີເຊັດ? ການເປັນຕົວແທນໃນປະຈຸບັນ, node palette, ແລະທຸກສິ່ງທຸກຢ່າງອື່ນຈະສູນເສຍໄປແລະບໍ່ສາມາດຟື້ນຟູໄດ້.',
   'canvas.reset.confirmButton': 'ຣີເຊັດ',
   'canvas.reset.confirmTitle': 'ຣີເຊັດເປັນແມ່ແບບເລີ່ມຕົ້ນ',
   'canvas.reset.warnSelectType': 'ບໍ່ສາມາດຣີເຊັດໄດ້: ກະລຸນາເລືອກປະເພດໄອຄອນກ່ອນ',
@@ -121,13 +138,16 @@ export default {
   'canvas.shortcutGuide.addSibling': 'ເພີ່ມ node ພີ່ນ້ອງ',
   'canvas.shortcutGuide.addSiblingDesc': 'ແຊກ nodes ອ້າຍເອື້ອຍນ້ອງຢ່າງວ່ອງໄວສໍາລັບ node ທີ່ເລືອກໃນປັດຈຸບັນ.',
   'canvas.shortcutGuide.editText': 'ແກ້ໄຂຂໍ້ຄວາມ',
-  'canvas.shortcutGuide.editTextDesc': 'ໂທຫາກ່ອງປ້ອນເຂົ້າໂດຍກົງເພື່ອດັດແປງຂໍ້ຄວາມ, ກົດ Enter ຫຼືສູນເສຍຈຸດສຸມເພື່ອບັນທຶກອັດຕະໂນມັດແລະຄິດໄລ່ຂະຫນາດໃຫມ່ທັນທີ.',
+  'canvas.shortcutGuide.editTextDesc':
+    'ໂທຫາກ່ອງປ້ອນເຂົ້າໂດຍກົງເພື່ອດັດແປງຂໍ້ຄວາມ, ກົດ Enter ຫຼືສູນເສຍຈຸດສຸມເພື່ອບັນທຶກອັດຕະໂນມັດແລະຄິດໄລ່ຂະຫນາດໃຫມ່ທັນທີ.',
   'canvas.shortcutGuide.doubleClick': 'ຄລິກສອງຄັ້ງເພື່ອແກ້ໄຂຂໍ້ຄວາມ',
   'canvas.shortcutGuide.deleteNode': 'ລຶບ node',
-  'canvas.shortcutGuide.deleteNodeDesc': 'ເອົາໂຫນດທີ່ເລືອກແລະສາຂາຍ່ອຍຂອງມັນອອກຢ່າງໄວວາ (ໂຫມດຮາກແມ່ນປ້ອງກັນການລຶບໂດຍບັງເອີນ).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'ເອົາໂຫນດທີ່ເລືອກແລະສາຂາຍ່ອຍຂອງມັນອອກຢ່າງໄວວາ (ໂຫມດຮາກແມ່ນປ້ອງກັນການລຶບໂດຍບັງເອີນ).',
   'canvas.shortcutGuide.arrowNav': 'ການນຳທາງປຸ່ມລູກສອນ',
   'canvas.shortcutGuide.selectNav': 'ເລືອກການນໍາທາງ',
-  'canvas.shortcutGuide.arrowNavDesc': 'ເຄື່ອງຈັກການຄິດໄລ່ເລຂາຄະນິດ Euclidean ຊັ້ນນໍາຂອງອຸດສາຫະກໍາ. ໂດຍບໍ່ສົນເລື່ອງຂອງຮູບແບບການຈັດປະເພດ, ປຸ່ມລູກສອນຈະໂດດໄປອັດຕະໂນມັດ ແລະເລືອກໂຫນດທີ່ດີທີ່ສຸດທີ່ໃກ້ທີ່ສຸດໂດຍອີງໃສ່ຈຸດພິກັດສອງມິຕິຕົວຈິງຂອງໂຫນດເທິງຜ້າໃບ, ເຊິ່ງເຮັດໃຫ້ຄວາມຮູ້ສຶກລົດຮັບສົ່ງທີ່ລຽບງ່າຍຄືກັບການໃຊ້ງານຊອບແວພື້ນເມືອງຢູ່ໃນ desktop.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'ເຄື່ອງຈັກການຄິດໄລ່ເລຂາຄະນິດ Euclidean ຊັ້ນນໍາຂອງອຸດສາຫະກໍາ. ໂດຍບໍ່ສົນເລື່ອງຂອງຮູບແບບການຈັດປະເພດ, ປຸ່ມລູກສອນຈະໂດດໄປອັດຕະໂນມັດ ແລະເລືອກໂຫນດທີ່ດີທີ່ສຸດທີ່ໃກ້ທີ່ສຸດໂດຍອີງໃສ່ຈຸດພິກັດສອງມິຕິຕົວຈິງຂອງໂຫນດເທິງຜ້າໃບ, ເຊິ່ງເຮັດໃຫ້ຄວາມຮູ້ສຶກລົດຮັບສົ່ງທີ່ລຽບງ່າຍຄືກັບການໃຊ້ງານຊອບແວພື້ນເມືອງຢູ່ໃນ desktop.',
   'canvas.shortcutGuide.cancel': 'ຍົກເລີກການເລືອກ/ແກ້ໄຂ',
   'canvas.shortcutGuide.cancelDesc': 'ຍົກເລີກການເລືອກ ຫຼືແກ້ໄຂດ້ວຍການຄລິກດຽວ.',
   'canvas.shortcutGuide.undo': 'ຍົກເລີກການປ່ຽນແປງ',
@@ -148,9 +168,14 @@ export default {
   'canvas.gestureGuide.tap': 'ຄລິກເພື່ອເລືອກ',
   'canvas.gestureGuide.tapHint': 'ແຕະດ້ວຍນິ້ວມືດຽວ',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'ລາກແລະວາງເພື່ອປັບຕໍາແຫນ່ງ',
   'canvas.gestureGuide.dragDropHintLaptop': 'ລາກ node, ກ່ອງຈຸດສີຟ້າ',
   'canvas.gestureGuide.dragDropHintTouch': 'ກົດຄ້າງໄວ້ແລ້ວລາກ, ກ່ອງຈຸດສີຟ້າ',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'ລາກນິ້ວດຽວ',
   'canvas.gestureGuide.panHintMouse': 'ກົດປຸ່ມເລື່ອນຄ້າງໄວ້ແລ້ວລາກ',
   'canvas.gestureGuide.pinchHintMouse': 'ລໍ້ເລື່ອນ',
@@ -164,16 +189,21 @@ export default {
   'canvas.gestureGuide.pan': 'ແພຜ້າໃບ',
   'canvas.gestureGuide.panHint': 'ລາກສອງນິ້ວ',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'ແກ້ໄຂ node',
   'canvas.gestureGuide.editNodeHint': 'Double click ໃສ່ node ໄດ້',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'ປັບຕົວເຂົ້າກັບໜ້າຈໍ',
   'canvas.gestureGuide.fitViewHint': 'ຄລິກສອງເທື່ອໃສ່ພື້ນທີ່ຫວ່າງ',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'ການຟື້ນຕົວ 100%',
   'canvas.gestureGuide.resetZoomHint': 'ແຕະດ້ວຍສອງນິ້ວ',
   'canvas.gestureGuide.contextMenu': 'ເປີດເມນູ',
   'canvas.gestureGuide.contextMenuHint': 'ກົດຍາວ',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'ສະຫຼັບສະໄລ້',
   'canvas.gestureGuide.slideSwipeHint': 'ປັດຊ້າຍ ຫຼືຂວາດ້ວຍສອງນິ້ວ',
   'canvas.gestureGuide.slashDelete': 'ລຶບ node',
@@ -232,15 +262,22 @@ export default {
   'canvas.toolbar.import': 'ນໍາເຂົ້າ',
   'canvas.toolbar.importMg': 'ນຳເຂົ້າໄຟລ໌ແຜນຜັງ',
   'canvas.toolbar.importHanddrawn': 'ຮູບ​ແຕ້ມ / ຮູບ​ແຕ້ມ​ດ້ວຍ​ມື​',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'ກະລຸນາເລືອກຮູບ JPG, PNG ຫຼື WebP',
   'canvas.toolbar.importHanddrawnTooLarge': 'ຮູບພາບໃຫຍ່ເກີນໄປ, ສູງສຸດ 10MB',
   'canvas.toolbar.importHanddrawnProgress': 'ກຳລັງຮັບຮູ້ຮູບແຕ້ມດ້ວຍມື...',
   'canvas.toolbar.importHanddrawnSuccess': 'ກໍານົດແລະສ້າງໃຫມ່ເຂົ້າໄປໃນແຜນທີ່ໃຈທີ່ສາມາດແກ້ໄຂໄດ້',
-  'canvas.toolbar.importHanddrawnNotDetected': 'ແຜນທີ່ໃຈທີ່ແຕ້ມດ້ວຍມືບໍ່ຮັບຮູ້, ກະລຸນາປ່ຽນເປັນຮູບທີ່ມີໂຄງສ້າງທີ່ຊັດເຈນກວ່າ.',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'ແຜນທີ່ໃຈທີ່ແຕ້ມດ້ວຍມືບໍ່ຮັບຮູ້, ກະລຸນາປ່ຽນເປັນຮູບທີ່ມີໂຄງສ້າງທີ່ຊັດເຈນກວ່າ.',
   'canvas.toolbar.importHanddrawnFailed': 'ການຮັບຮູ້ການແຕ້ມດ້ວຍມືລົ້ມເຫລວ, ກະລຸນາລອງໃໝ່ອີກຄັ້ງ',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'ການກວດສອບຕົວແບບວິໄສທັດລົ້ມເຫລວ: ກະລຸນາກວດເບິ່ງວ່າ QWEN_API_KEY ໃນ .env ເປັນລະຫັດ DashScope ທີ່ຖືກຕ້ອງຫຼືບໍ່',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'ການກວດສອບຕົວແບບວິໄສທັດລົ້ມເຫລວ: ກະລຸນາກວດເບິ່ງວ່າ QWEN_API_KEY ໃນ .env ເປັນລະຫັດ DashScope ທີ່ຖືກຕ້ອງຫຼືບໍ່',
   'canvas.toolbar.importHanddrawnManualTitle': 'ການຢືນຢັນຄູ່ມື',
-  'canvas.toolbar.importHanddrawnManualHint': 'ຢືນຢັນປະເພດໄອຄອນທີ່ຮັບຮູ້ ແລະຂໍ້ຄວາມ node, ແລະຫຼັງຈາກນັ້ນນໍາມັນເຂົ້າໄປໃນ canvas.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'ຢືນຢັນປະເພດໄອຄອນທີ່ຮັບຮູ້ ແລະຂໍ້ຄວາມ node, ແລະຫຼັງຈາກນັ້ນນໍາມັນເຂົ້າໄປໃນ canvas.',
   'canvas.toolbar.importHanddrawnManualType': 'ປະເພດຮູບປະກອບ',
   'canvas.toolbar.importHanddrawnManualImport': 'ນຳເຂົ້າຜ້າໃບ',
   'canvas.toolbar.importHanddrawnManualCancel': 'ຍົກເລີກ',
@@ -260,7 +297,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'ເຫດຜົນ',
   'canvas.toolbar.importHanddrawnFieldEffects': 'ຜົນໄດ້ຮັບ',
   'canvas.toolbar.importHanddrawnFieldOutline': 'ສາຂາ',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'ມີຫນຶ່ງ node ຕໍ່ແຖວ, ແລະສອງຊ່ອງທໍາອິດໃນແຖວເປັນຕົວແທນຂອງລະດັບຕໍ່ໄປ.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'ມີຫນຶ່ງ node ຕໍ່ແຖວ, ແລະສອງຊ່ອງທໍາອິດໃນແຖວເປັນຕົວແທນຂອງລະດັບຕໍ່ໄປ.',
   'canvas.toolbar.importHanddrawnFieldStep': 'ຂັ້ນ​ຕອນ​',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'ຂັ້ນຕອນຍ່ອຍ',
   'canvas.toolbar.importHanddrawnAddStep': 'ເພີ່ມຂັ້ນຕອນ',
@@ -269,7 +307,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'ຄູ່ປຽບທຽບ',
   'canvas.toolbar.importHanddrawnPairsHint': 'ແຕ່ລະເສັ້ນແມ່ນຂຽນ "ຊ້າຍ | ຂວາ".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'ຄວາມສໍາພັນ',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'ແຕ່ລະເສັ້ນຖືກຂຽນເປັນ "ຈຸດເລີ່ມຕົ້ນ | ຄວາມສໍາພັນ | ຈຸດສິ້ນສຸດ".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'ແຕ່ລະເສັ້ນຖືກຂຽນເປັນ "ຈຸດເລີ່ມຕົ້ນ | ຄວາມສໍາພັນ | ຈຸດສິ້ນສຸດ".',
   'canvas.toolbar.importSuccess': 'ໄອຄອນນຳເຂົ້າສຳເລັດແລ້ວ',
   'canvas.toolbar.flowStructureApplied': 'ປ່ຽນໂໝດໂຄງສ້າງແລ້ວ',
   'canvas.toolbar.flowStructureVertical': 'ການຈັດວາງແນວຕັ້ງ',
@@ -307,7 +346,8 @@ export default {
   'canvas.toolbar.mindMapDiagramStyleClassic': 'ຄລາສສິກ',
   'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'ກາງມຸມຂວາ · ລະດັບມຸມມົນ 1 · ຂີດກ້ອງລະດັບ 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'ມຸມຂວາ',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Right Angle Center · ມຸມຂວາ ລະດັບ 1 · ມຸມຂວາ ລະດັບ 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Right Angle Center · ມຸມຂວາ ລະດັບ 1 · ມຸມຂວາ ລະດັບ 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'ຟອງ',
   'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Bubble center · ລະດັບຟອງ 1 · ຂີດກ້ອງລະດັບ 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'ຂີດກ້ອງ',
@@ -349,14 +389,16 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI ສ້າງຂຶ້ນ',
   'canvas.toolbar.aiGenerateTooltip': 'ສ້າງໂດຍອີງໃສ່ຫົວຂໍ້ສູນກາງ',
   'canvas.toolbar.personalKnowledge': 'ພື້ນຖານຄວາມຮູ້ສ່ວນຕົວ',
-  'canvas.toolbar.personalKnowledgeTooltip': 'ເລືອກໂຟນເດີພື້ນຖານຄວາມຮູ້ສ່ວນຕົວສຳລັບແຜນວາດນີ້. ໄອຄອນໃໝ່ບໍ່ໄດ້ໃຊ້ເປັນຄ່າເລີ່ມຕົ້ນ.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'ເລືອກໂຟນເດີພື້ນຖານຄວາມຮູ້ສ່ວນຕົວສຳລັບແຜນວາດນີ້. ໄອຄອນໃໝ່ບໍ່ໄດ້ໃຊ້ເປັນຄ່າເລີ່ມຕົ້ນ.',
   'canvas.knowledge.emptyIgnored': 'ໂຟນເດີຫວ່າງເປົ່າ ຫຼືໄຟລ໌ທີ່ຍັງບໍ່ໄດ້ປະມວນຜົນຈະບໍ່ມີສ່ວນຮ່ວມໃນການຜະລິດ.',
   'canvas.toolbar.aiGenerating': 'ກຳລັງສ້າງ...',
   'canvas.toolbar.professionalContent.label': 'ເນື້ອໃນທີ່ເປັນມືອາຊີບ',
   'canvas.toolbar.professionalContent.tooltip': 'ເລືອກຄວາມຫຍຸ້ງຍາກຂອງຜູ້ຊົມສໍາລັບເນື້ອຫາທີ່ສ້າງໂດຍ AI',
   'canvas.toolbar.professionalContent.panelTitle': 'ຄວາມເປັນມືອາຊີບທີ່ຕ້ອງການຂອງເນື້ອຫາທີ່ສ້າງໂດຍ AI',
   'canvas.toolbar.professionalContent.guideTitle': 'ເລືອກຄວາມຫຍຸ້ງຍາກຂອງຜູ້ຊົມກ່ອນ',
-  'canvas.toolbar.professionalContent.guideBody': 'ກົດທີ່ນີ້ເພື່ອເລືອກເວທີຫຼື scene, ແລະເນື້ອໃນເຊັ່ນ: ການຜະລິດ AI, ການປ່ຽນແປງການສົນທະນາ, ແລະອື່ນໆຈະຖືກຈັດລຽງຕາມຄວາມຫຍຸ້ງຍາກ. ຫຼັງຈາກເລືອກ, ປຸ່ມຈະໄດ້ຮັບປ້າຍເວທີທາງວິຊາການ.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'ກົດທີ່ນີ້ເພື່ອເລືອກເວທີຫຼື scene, ແລະເນື້ອໃນເຊັ່ນ: ການຜະລິດ AI, ການປ່ຽນແປງການສົນທະນາ, ແລະອື່ນໆຈະຖືກຈັດລຽງຕາມຄວາມຫຍຸ້ງຍາກ. ຫຼັງຈາກເລືອກ, ປຸ່ມຈະໄດ້ຮັບປ້າຍເວທີທາງວິຊາການ.',
   'canvas.toolbar.professionalContent.guideAction': 'ທີ່ຈະເລືອກເອົາ',
   'canvas.toolbar.professionalContent.guideDismiss': 'ຮູ້',
   'canvas.toolbar.professionalContent.level.general.title': 'ສາກົນ',
@@ -373,12 +415,16 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'ສະຖານະການປະຕິບັດ',
   'canvas.toolbar.professionalContent.level.expert.title': 'ຜູ້ຊ່ຽວຊານ',
   'canvas.toolbar.professionalContent.level.expert.description': 'ກັ່ນ​ຕອງ​ຢ່າງ​ເລິກ​ເຊິ່ງ',
-  'canvas.toolbar.professionalContent.notify.preference': 'ເນື້ອຫາທີ່ສ້າງ AI ຕໍ່ມາຈະສອດຄ່ອງກັບລະດັບການຮັບຮູ້ຂອງຜູ້ຊົມ "{level}".',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'ເນື້ອຫາທີ່ສ້າງ AI ຕໍ່ມາຈະຢູ່ໃນຮູບແບບ "ທົ່ວໄປ", ບໍ່ມີຂໍ້ຈໍາກັດຂອງຄວາມຫຍຸ້ງຍາກເພີ່ມເຕີມ.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'ເນື້ອໃນປະຈຸບັນແມ່ນ "{current}" ຄວາມຫຍຸ້ງຍາກ; ໃນອະນາຄົດ, ຂ້ອຍຈະກົດ "{next}" ເພື່ອຊ່ວຍເຈົ້າໃນການສ້າງມັນ.',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'ເນື້ອຫາທີ່ສ້າງ AI ຕໍ່ມາຈະສອດຄ່ອງກັບລະດັບການຮັບຮູ້ຂອງຜູ້ຊົມ "{level}".',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'ເນື້ອຫາທີ່ສ້າງ AI ຕໍ່ມາຈະຢູ່ໃນຮູບແບບ "ທົ່ວໄປ", ບໍ່ມີຂໍ້ຈໍາກັດຂອງຄວາມຫຍຸ້ງຍາກເພີ່ມເຕີມ.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'ເນື້ອໃນປະຈຸບັນແມ່ນ "{current}" ຄວາມຫຍຸ້ງຍາກ; ໃນອະນາຄົດ, ຂ້ອຍຈະກົດ "{next}" ເພື່ອຊ່ວຍເຈົ້າໃນການສ້າງມັນ.',
   'canvas.toolbar.professionalContent.audienceLine': 'ຜູ້ຊົມປັດຈຸບັນ: {level} (ຈາກລຸ່ມສຸດ [ເນື້ອໃນມືອາຊີບ])',
   'canvas.toolbar.educationStage': 'ເວທີການສຶກສາ',
-  'canvas.toolbar.educationStageTooltip': 'ເລືອກຂັ້ນຕອນທາງວິຊາການເພື່ອສົ່ງຜົນກະທົບຕໍ່ຄວາມເລິກຂອງເນື້ອຫາທີ່ສ້າງໂດຍ AI.',
+  'canvas.toolbar.educationStageTooltip':
+    'ເລືອກຂັ້ນຕອນທາງວິຊາການເພື່ອສົ່ງຜົນກະທົບຕໍ່ຄວາມເລິກຂອງເນື້ອຫາທີ່ສ້າງໂດຍ AI.',
   'canvas.toolbar.educationStageClear': 'ສາກົນ',
   'canvas.toolbar.educationStagePrimary': 'ໂຮງຮຽນປະຖົມ',
   'canvas.toolbar.educationStageMiddle': 'ໂຮງຮຽນມັດທະຍົມຕອນຕົ້ນ',
@@ -408,7 +454,8 @@ export default {
   'canvas.toolbar.cannotGenerate': 'ບໍ່ສາມາດສ້າງໄດ້',
   'canvas.toolbar.causeAdded': 'ເພີ່ມ node ເຫດຜົນ',
   'canvas.toolbar.childAdded': 'ເດັກນ້ອຍເພີ່ມ',
-  'canvas.toolbar.collabAiBlocked': 'ໃນ​ຮູບ​ແບບ​ການ​ຮ່ວມ​ມື​, ມີ​ພຽງ​ແຕ່​ເຈົ້າ​ຂອງ icon ທີ່​ສາ​ມາດ​ນໍາ​ໃຊ້​ການ​ຜະ​ລິດ AI ໄດ້​',
+  'canvas.toolbar.collabAiBlocked':
+    'ໃນ​ຮູບ​ແບບ​ການ​ຮ່ວມ​ມື​, ມີ​ພຽງ​ແຕ່​ເຈົ້າ​ຂອງ icon ທີ່​ສາ​ມາດ​ນໍາ​ໃຊ້​ການ​ຜະ​ລິດ AI ໄດ້​',
   'canvas.toolbar.collabGuestFeatureBlocked': 'ຄຸນສົມບັດນີ້ບໍ່ສາມາດໃຊ້ໄດ້ເມື່ອເຂົ້າຮ່ວມເປັນແຂກທີ່ຮ່ວມເຮັດວຽກ.',
   'canvas.toolbar.colorLabel': 'ສີ',
   'canvas.toolbar.conceptGeneration': 'ສ້າງແນວຄວາມຄິດ',
@@ -430,11 +477,13 @@ export default {
   'canvas.toolbar.exit': 'ເຊົາ',
   'canvas.toolbar.exitFullscreen': 'ອອກຈາກເຕັມຈໍ',
   'canvas.toolbar.highlighter': 'ປາກກາເນັ້ນ',
-  'canvas.toolbar.highlighterTooltip': 'ນຳໃຊ້ຄຳອະທິບາຍປະກອບໃສ່ຜ້າໃບ ແລະລຶບພວກມັນໂດຍອັດຕະໂນມັດເມື່ອອອກຈາກການສາທິດ',
+  'canvas.toolbar.highlighterTooltip':
+    'ນຳໃຊ້ຄຳອະທິບາຍປະກອບໃສ່ຜ້າໃບ ແລະລຶບພວກມັນໂດຍອັດຕະໂນມັດເມື່ອອອກຈາກການສາທິດ',
   'canvas.toolbar.highlighterChooseColor': 'ສີໄຮໄລ້',
   'canvas.toolbar.highlighterPaletteAria': 'ເລືອກສີໄຮໄລ້',
   'canvas.toolbar.insertEquation': 'ໃສ່ສູດ',
-  'canvas.toolbar.insertEquationTooltip': 'ໃສ່ສູດໃນແຖວ ($...$) ຢູ່ທີ່ຕົວກະພິບ; ຖ້າ​ຫາກ​ວ່າ​ບໍ່​ໄດ້​ແກ້​ໄຂ​, ຕໍ່​ທ້າຍ​ກັບ node ທີ່​ເລືອກ​',
+  'canvas.toolbar.insertEquationTooltip':
+    'ໃສ່ສູດໃນແຖວ ($...$) ຢູ່ທີ່ຕົວກະພິບ; ຖ້າ​ຫາກ​ວ່າ​ບໍ່​ໄດ້​ແກ້​ໄຂ​, ຕໍ່​ທ້າຍ​ກັບ node ທີ່​ເລືອກ​',
   'canvas.toolbar.insertEquationSelectNode': 'ກະລຸນາເລືອກ node ກ່ອນ',
   'canvas.toolbar.insertEquationDialogTitle': 'ໃສ່ສູດ',
   'canvas.toolbar.insertEquationLoading': 'ກຳລັງໂຫຼດຕົວແກ້ໄຂສົມຜົນ...',
@@ -468,7 +517,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'ຈຸດກາງ',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -489,7 +538,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sine theorem',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'ໂຄຊິນ(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'ຊິນ(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'ມຸມສອງເທົ່າ',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+ ນ',
   'canvas.toolbar.mathKeyboardEqArithAn': 'ໄລຍະຜ່ານເລກເລກ',
@@ -573,7 +622,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'ຟື້ນຟູຄ່າເລີ່ມຕົ້ນ',
   'canvas.classroomRemote.topicsTitle': 'ຮູບແບບສີສັນທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ',
   'canvas.presentation.learningSheetConfirmTitle': 'ເຂົ້າສູ່ການກວດກາບໍ?',
-  'canvas.presentation.learningSheetConfirmBody': 'ເຈົ້າຍັງແກ້ໄຂແຜນວາດວົງເລັບຢູ່. ການເຂົ້າໄປໃນການສະແດງຈະສິ້ນສຸດການດັດແກ້ທີ່ເປັນຮູ, ແລະເນື້ອຫາທີ່ເປັນຮູຈະຖືກຮັກສາໄວ້. ສືບຕໍ່?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'ເຈົ້າຍັງແກ້ໄຂແຜນວາດວົງເລັບຢູ່. ການເຂົ້າໄປໃນການສະແດງຈະສິ້ນສຸດການດັດແກ້ທີ່ເປັນຮູ, ແລະເນື້ອຫາທີ່ເປັນຮູຈະຖືກຮັກສາໄວ້. ສືບຕໍ່?',
   'canvas.presentation.learningSheetConfirmProceed': 'ໄປສະແດງ',
   'canvas.presentationContextMenu.laserPointer': 'ຕົວຊີ້ເລເຊີ',
   'canvas.presentationContextMenu.spotlight': 'ຈຸດ​ເດັ່ນ',
@@ -631,7 +681,8 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'ກະລຸນາໃສ່ຂໍ້ຄວາມຫົວຂໍ້ທີ່ຖືກຕ້ອງສໍາລັບ node ກ່ອນ',
   'canvas.subgraphPreview.topicNodeNotSupported': 'ກະລຸນາເລືອກ nodes ສາຂາເພື່ອສ້າງ subgraphs',
   'canvas.subgraphPreview.historyLabel': 'ການສ້າງອັດສະລິຍະຂອງ subgraphs',
-  'canvas.toolbar.formatBrushActivated': 'ຮູບແບບໄດ້ຖືກສຳເນົາແລ້ວ, ຄລິກທີ່ຈຸດເປົ້າໝາຍໜຶ່ງຄັ້ງເພື່ອນຳໃຊ້ມັນ. ຄລິກສອງເທື່ອໃສ່ Format Painter ເພື່ອນຳໃຊ້ມັນຢ່າງຕໍ່ເນື່ອງ (Esc ຫຼືຄລິກໃສ່ບ່ອນຫວ່າງເພື່ອຍົກເລີກ)',
+  'canvas.toolbar.formatBrushActivated':
+    'ຮູບແບບໄດ້ຖືກສຳເນົາແລ້ວ, ຄລິກທີ່ຈຸດເປົ້າໝາຍໜຶ່ງຄັ້ງເພື່ອນຳໃຊ້ມັນ. ຄລິກສອງເທື່ອໃສ່ Format Painter ເພື່ອນຳໃຊ້ມັນຢ່າງຕໍ່ເນື່ອງ (Esc ຫຼືຄລິກໃສ່ບ່ອນຫວ່າງເພື່ອຍົກເລີກ)',
   'canvas.toolbar.formatBrushApplied': 'ຮູບແບບນຳໃຊ້ກັບ {count} nodes',
   'canvas.toolbar.formatBrushApplyFailed': 'ບໍ່ສາມາດນຳໃຊ້ການຈັດຮູບແບບໃສ່ໂນດທີ່ເລືອກໄດ້',
   'canvas.toolbar.formatBrushCancelled': 'ຍົກເລີກແປງຮູບແບບ',
@@ -642,15 +693,18 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'ປ່ຽນທິດທາງໂຄງຮ່າງແລ້ວ',
   'canvas.toolbar.learningSheetRestored': 'ເອ​ກະ​ສານ​ການ​ສຶກ​ສາ​ໄດ້​ຮັບ​ການ​ຟື້ນ​ຟູ​',
   'canvas.toolbar.moreAppConceptMapModes': 'ຮູບແບບແຜນທີ່ແນວຄວາມຄິດ',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'ໃນປັດຈຸບັນຮູບແບບມາດຕະຖານ, ຮູບແບບເພີ່ມເຕີມຈະຖືກປ່ອຍອອກມາໃນໄວໆນີ້',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'ໃນປັດຈຸບັນຮູບແບບມາດຕະຖານ, ຮູບແບບເພີ່ມເຕີມຈະຖືກປ່ອຍອອກມາໃນໄວໆນີ້',
   'canvas.toolbar.moreAppLearningSheet': 'ແຜນວາດວົງເລັບເປັນຮູ',
   'canvas.toolbar.moreAppLearningSheetDesc': 'ປ່ອຍມັນຫວ່າງໄວ້ແບບສຸ່ມ, ມັນເປັນວິທີທີ່ດີທີ່ຈະສຶກສາ ແລະທົບທວນຄືນ',
   'canvas.toolbar.moreAppWaterfall': 'AI ລະດົມຄວາມຄິດ',
-  'canvas.toolbar.moreAppWaterfallDesc': 'ເລືອກລະຫວ່າງ batch nodes ເພື່ອເຮັດໃຫ້ແນວຄິດທີ່ແຕກຕ່າງ ແລະ convergent ຈະແຈ້ງ',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'ເລືອກລະຫວ່າງ batch nodes ເພື່ອເຮັດໃຫ້ແນວຄິດທີ່ແຕກຕ່າງ ແລະ convergent ຈະແຈ້ງ',
   'canvas.toolbar.moreAppSnapshot': 'ພາບຖ່າຍ',
   'canvas.toolbar.moreAppSnapshotDesc': 'ບັນທຶກເວີຊັນຂອງໄອຄອນປັດຈຸບັນ (ສູງສຸດ 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'ແປ',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'ໃຊ້ AI ເພື່ອແປທຸກ node ແລະປ້າຍເຊື່ອມຕໍ່ໃນແຜນວາດຕາມພາສາໃນການໂຕ້ຕອບປັດຈຸບັນ',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'ໃຊ້ AI ເພື່ອແປທຸກ node ແລະປ້າຍເຊື່ອມຕໍ່ໃນແຜນວາດຕາມພາສາໃນການໂຕ້ຕອບປັດຈຸບັນ',
   'canvas.toolbar.translateLabelTitle': 'ໄອຄອນການແປ',
   'canvas.toolbar.translateLabelSource': 'ແທັກທີ່ຈະແປ ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'ພາ​ສາ​ເປົ້າ​ຫມາຍ​',
@@ -662,23 +716,30 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'ມີ {n} ລາຍການທີ່ບໍ່ສະແດງ...',
   'canvas.toolbar.translateLabelInProgress': 'ໄອຄອນການແປ...',
   'canvas.toolbar.translateLabelBannerTitle': 'ໄອຄອນການແປ',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'ພາສາໃນການໂຕ້ຕອບປັດຈຸບັນບໍ່ຖືກຮອງຮັບເປັນເປົ້າໝາຍການແປ, ແລະຜົນຜະລິດພາສາອັງກິດຈະຖືກໃຊ້.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'ພາສາໃນການໂຕ້ຕອບປັດຈຸບັນບໍ່ຖືກຮອງຮັບເປັນເປົ້າໝາຍການແປ, ແລະຜົນຜະລິດພາສາອັງກິດຈະຖືກໃຊ້.',
   'canvas.toolbar.translateLabelFailed': 'ການແປລົ້ມເຫລວ, ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ',
   'canvas.toolbar.translateLabelDone': 'ການແປສຳເລັດແລ້ວ',
   'canvas.toolbar.moreAppVirtualKeyboard': 'ແປ້ນພິມສະເໝືອນ',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'ແປ້ນພິມພາສາອັງກິດໃນຫນ້າຈໍ; ສໍາລັບພາສາຈີນແລະພາສາອື່ນໆ, ກະລຸນາໃຊ້ວິທີການປ້ອນລະບົບ',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'ແປ້ນພິມພາສາອັງກິດໃນຫນ້າຈໍ; ສໍາລັບພາສາຈີນແລະພາສາອື່ນໆ, ກະລຸນາໃຊ້ວິທີການປ້ອນລະບົບ',
   'canvas.toolbar.virtualKeyboardClose': 'ປິດແປ້ນພິມ',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'ການເລືອກ node ແລະປ້ອນມັນໂດຍກົງຈະລຶບເນື້ອຫາຕົ້ນສະບັບ; ນອກນັ້ນທ່ານຍັງສາມາດ double-click ປ້າຍຊື່ເພື່ອເຂົ້າໄປໃນການແກ້ໄຂ.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'ການເລືອກ node ແລະປ້ອນມັນໂດຍກົງຈະລຶບເນື້ອຫາຕົ້ນສະບັບ; ນອກນັ້ນທ່ານຍັງສາມາດ double-click ປ້າຍຊື່ເພື່ອເຂົ້າໄປໃນການແກ້ໄຂ.',
   'canvas.toolbar.virtualKeyboardIme': 'ວິທີການປ້ອນຂໍ້ມູນລະບົບ',
-  'canvas.toolbar.virtualKeyboardImeHint': 'ກະລຸນາໃຊ້ແປ້ນພິມແທ້ ຫຼືແປ້ນພິມລະບົບເພື່ອປ້ອນຂໍ້ມູນ. ປ່ອງຢ້ຽມຜູ້ສະຫມັກແມ່ນສະຫນອງໃຫ້ໂດຍວິທີການປ້ອນຂໍ້ມູນລະບົບ.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'ກະລຸນາໃຊ້ແປ້ນພິມແທ້ ຫຼືແປ້ນພິມລະບົບເພື່ອປ້ອນຂໍ້ມູນ. ປ່ອງຢ້ຽມຜູ້ສະຫມັກແມ່ນສະຫນອງໃຫ້ໂດຍວິທີການປ້ອນຂໍ້ມູນລະບົບ.',
   'canvas.toolbar.snapshotSaveFirst': 'ກະລຸນາບັນທຶກໄອຄອນກ່ອນແລ້ວຖ່າຍຮູບ',
   'canvas.toolbar.snapshotTaken': 'ບັນທຶກພາບຖ່າຍ {n} ແລ້ວ',
   'canvas.toolbar.snapshotFailed': 'ການບັນທຶກພາບຖ່າຍລົ້ມເຫລວ, ກະລຸນາລອງໃໝ່ອີກຄັ້ງ',
-  'canvas.toolbar.snapshotTooLarge': 'Snapshot ໃຫຍ່ເກີນໄປ (ສູງສຸດ {max} KB). ກະລຸນາເຮັດໃຫ້ເນື້ອຫາຮູບພາບງ່າຍຂຶ້ນ ແລະລອງໃໝ່ອີກ.',
-  'canvas.toolbar.snapshotRateLimited': 'ການ​ດໍາ​ເນີນ​ງານ​ການ​ຖ່າຍ​ຮູບ​ແມ່ນ​ເລື້ອຍໆ​ເກີນ​ໄປ​, ກະ​ລຸ​ນາ​ລອງ​ໃຫມ່​ໃນ​ພາຍ​ຫຼັງ​.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Snapshot ໃຫຍ່ເກີນໄປ (ສູງສຸດ {max} KB). ກະລຸນາເຮັດໃຫ້ເນື້ອຫາຮູບພາບງ່າຍຂຶ້ນ ແລະລອງໃໝ່ອີກ.',
+  'canvas.toolbar.snapshotRateLimited':
+    'ການ​ດໍາ​ເນີນ​ງານ​ການ​ຖ່າຍ​ຮູບ​ແມ່ນ​ເລື້ອຍໆ​ເກີນ​ໄປ​, ກະ​ລຸ​ນາ​ລອງ​ໃຫມ່​ໃນ​ພາຍ​ຫຼັງ​.',
   'canvas.toolbar.snapshotDiagramNotFound': 'ບໍ່ພົບໄອຄອນ. ກະລຸນາໂຫຼດໜ້ານີ້ຄືນໃໝ່ ຫຼືເປີດຈາກຫ້ອງສະໝຸດ.',
   'canvas.library.diagramNotFound': 'ບໍ່ພົບໄອຄອນ, ອາດຈະຖືກລຶບແລ້ວ. ກະລຸນາເປີດແຜນທີ່ອື່ນຈາກຄັງຮູບ.',
-  'canvas.library.saveBeforeSwitchFailed': 'ແຜນທີ່ປັດຈຸບັນບໍ່ສາມາດຖືກບັນທຶກໄວ້ກ່ອນທີ່ຈະປ່ຽນໄດ້, ກະລຸນາຢູ່ບ່ອນນີ້ແລ້ວລອງໃໝ່ອີກຄັ້ງ.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'ແຜນທີ່ປັດຈຸບັນບໍ່ສາມາດຖືກບັນທຶກໄວ້ກ່ອນທີ່ຈະປ່ຽນໄດ້, ກະລຸນາຢູ່ບ່ອນນີ້ແລ້ວລອງໃໝ່ອີກຄັ້ງ.',
   'canvas.toolbar.snapshotConflict': 'ບໍ່ສາມາດບັນທຶກພາບຖ່າຍ (ຂໍ້ຂັດແຍ່ງ). ກະລຸນາລອງອີກຄັ້ງ.',
   'canvas.toolbar.newAssociation': 'ການເຊື່ອມໂຍງໃໝ່',
   'canvas.toolbar.newAttribute': 'ຄຸນ​ສົມ​ບັດ​ໃຫມ່​',
@@ -705,17 +766,22 @@ export default {
   'canvas.toolbar.delete': 'ລຶບ',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'ກະລຸນາເລືອກສາຂາ ຫຼື ໂນດຍ່ອຍກ່ອນ',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'ກະ​ລຸ​ນາ​ເລືອກ​ປະ​ເພດ​ຫຼື​ບັນ​ດາ​ຂໍ້​ມູນ​ຍ່ອຍ (ຂໍ້​ຫົວ​ຂໍ້​ບໍ່​ສາ​ມາດ​ຖືກ​ລົບ​)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'ກະ​ລຸ​ນາ​ເລືອກ​ເຫດ​ການ​ຫຼື​ຜົນ​ໄດ້​ຮັບ​ທໍາ​ອິດ (ບໍ່​ເລືອກ​ເຫດ​ການ​ລະ​ຫວ່າງ​ກາງ​)​, ຫຼັງ​ຈາກ​ນັ້ນ​ກົດ Enter ເພື່ອ​ເພີ່ມ​ໃນ​ຖັນ​ດຽວ​ກັນ',
-  'canvas.toolbar.selectTreeBranchForChild': 'ກະລຸນາເລືອກໝວດໝູ່ ຫຼືລາຍການພາຍໃຕ້ໝວດໝູ່ເພື່ອເພີ່ມລາຍການຍ່ອຍ, ຫຼືເລືອກຫົວຂໍ້ເພື່ອເພີ່ມໝວດໝູ່ໃໝ່',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'ກະ​ລຸ​ນາ​ເລືອກ​ປະ​ເພດ​ຫຼື​ບັນ​ດາ​ຂໍ້​ມູນ​ຍ່ອຍ (ຂໍ້​ຫົວ​ຂໍ້​ບໍ່​ສາ​ມາດ​ຖືກ​ລົບ​)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'ກະ​ລຸ​ນາ​ເລືອກ​ເຫດ​ການ​ຫຼື​ຜົນ​ໄດ້​ຮັບ​ທໍາ​ອິດ (ບໍ່​ເລືອກ​ເຫດ​ການ​ລະ​ຫວ່າງ​ກາງ​)​, ຫຼັງ​ຈາກ​ນັ້ນ​ກົດ Enter ເພື່ອ​ເພີ່ມ​ໃນ​ຖັນ​ດຽວ​ກັນ',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'ກະລຸນາເລືອກໝວດໝູ່ ຫຼືລາຍການພາຍໃຕ້ໝວດໝູ່ເພື່ອເພີ່ມລາຍການຍ່ອຍ, ຫຼືເລືອກຫົວຂໍ້ເພື່ອເພີ່ມໝວດໝູ່ໃໝ່',
   'canvas.toolbar.selectNodesFirst': 'ກະລຸນາເລືອກ node ແລະດໍາເນີນການ',
   'canvas.toolbar.nodeStyleFollow': 'ປະຕິບັດຕາມ node',
-  'canvas.toolbar.nodeStyleFollowHint': 'ເມື່ອເປີດ, ແຖບຮູບແບບຂອງ node ປະຕິບັດຕາມ node ທີ່ເລືອກ; ເມື່ອປິດ, ມັນຖືກເຊື່ອງໄວ້.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'ເມື່ອເປີດ, ແຖບຮູບແບບຂອງ node ປະຕິບັດຕາມ node ທີ່ເລືອກ; ເມື່ອປິດ, ມັນຖືກເຊື່ອງໄວ້.',
   'canvas.toolbar.selectNodesToDelete': 'ກະລຸນາເລືອກ node ເພື່ອລຶບກ່ອນ',
   'canvas.toolbar.selectPartForSubpart': 'ກ່ອນອື່ນກະລຸນາເລືອກ node ທີ່ທ່ານຕ້ອງການທີ່ຈະເພີ່ມພາກສ່ວນຍ່ອຍ',
   'canvas.toolbar.selectNodeForNextLevel': 'ກະລຸນາເລືອກ node ເພື່ອເພີ່ມລະດັບຕໍ່ໄປກ່ອນ',
   'canvas.toolbar.selectPartThenEnter': 'ກະລຸນາເລືອກບາງ nodes ແລະກົດ Enter ເພື່ອເພີ່ມສ່ວນຍ່ອຍ',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'ກະລຸນາເລືອກຂໍ້ຄ້າຍຄືກັນ ຫຼືຂໍ້ແຕກຕ່າງ (ຫົວຂໍ້ຫົວຂໍ້ບໍ່ສາມາດຖືກລຶບໄດ້)',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'ກະລຸນາເລືອກຂໍ້ຄ້າຍຄືກັນ ຫຼືຂໍ້ແຕກຕ່າງ (ຫົວຂໍ້ຫົວຂໍ້ບໍ່ສາມາດຖືກລຶບໄດ້)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'ກະລຸນາເລືອກຂໍ້ຄ້າຍຄືກັນ ຫຼືຂໍ້ແຕກຕ່າງກ່ອນ',
   'canvas.toolbar.selectStepForSubstep': 'ທໍາອິດກະລຸນາເລືອກ node ຂັ້ນຕອນບ່ອນທີ່ທ່ານຕ້ອງການເພີ່ມຂັ້ນຕອນຍ່ອຍ',
   'canvas.toolbar.similarityWithIndex': 'ຄວາມຄ້າຍຄືກັນ {n}',
@@ -851,7 +917,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'ສາຂາ',
   'canvas.mindMapSlideOverlay.region': 'ການຄວບຄຸມການສະແດງສະໄລ້',
   'canvas.mindMapSlideOverlay.progress': 'ເລື່ອນຄວາມຄືບໜ້າ, ຄລິກເພື່ອເຕັ້ນໄປຫາ',
-  'canvas.mindMapSlideOverlay.shortcuts': 'ຄລິກໃສ່ຜ້າໃບ ຫຼືກົດ Space/→ ໜ້າຕໍ່ໄປ · ← ໜ້າກ່ອນໜ້າ · Home/End Home/End Page · Esc ເພື່ອອອກຈາກສະໄລ້ໂຊ',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'ຄລິກໃສ່ຜ້າໃບ ຫຼືກົດ Space/→ ໜ້າຕໍ່ໄປ · ← ໜ້າກ່ອນໜ້າ · Home/End Home/End Page · Esc ເພື່ອອອກຈາກສະໄລ້ໂຊ',
   'canvas.mindMapSlideOverlay.exit': 'ອອກຈາກສະໄລ້ໂຊ',
   'canvas.mindMapSlideOverlay.collapse': 'ຫຍໍ້ແຖບຄວບຄຸມ',
   'canvas.mindMapSlideOverlay.expand': 'ຂະຫຍາຍແຖບຄວບຄຸມ',
@@ -864,9 +931,12 @@ export default {
   'canvasPage.collaborationFooterOwner': 'ການຮ່ວມມືທາງອອນລາຍສຳລັບ {username}',
   'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" ໄອຄອນ synergy ສໍາລັບ {username}',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」ການຮ່ວມມືອອນໄລນ໌',
-  'canvasPage.collaborationFooterSchool': 'ການຮ່ວມມືໃນວິທະຍາເຂດກຳລັງດຳເນີນຢູ່—ເພື່ອນຮ່ວມງານສາມາດເຂົ້າຮ່ວມໄດ້ຈາກລາຍການສົນທະນາ.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'ການຮ່ວມມືໃນວິທະຍາເຂດ "{diagramTitle}" ພວມດຳເນີນຢູ່ - ເພື່ອນຮ່ວມງານສາມາດເຂົ້າຮ່ວມໄດ້ຈາກລາຍການສົນທະນາ.',
-  'canvasPage.collabRoomIdleEnding': 'ການຮ່ວມມືຂອງໄອຄອນຈະສິ້ນສຸດໂດຍອັດຕະໂນມັດຫຼັງຈາກຢູ່ຊື່ໆປະມານ {seconds} ວິນາທີ - ການແກ້ໄຂໄອຄອນສາມາດຊັກຊ້າໄດ້',
+  'canvasPage.collaborationFooterSchool':
+    'ການຮ່ວມມືໃນວິທະຍາເຂດກຳລັງດຳເນີນຢູ່—ເພື່ອນຮ່ວມງານສາມາດເຂົ້າຮ່ວມໄດ້ຈາກລາຍການສົນທະນາ.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'ການຮ່ວມມືໃນວິທະຍາເຂດ "{diagramTitle}" ພວມດຳເນີນຢູ່ - ເພື່ອນຮ່ວມງານສາມາດເຂົ້າຮ່ວມໄດ້ຈາກລາຍການສົນທະນາ.',
+  'canvasPage.collabRoomIdleEnding':
+    'ການຮ່ວມມືຂອງໄອຄອນຈະສິ້ນສຸດໂດຍອັດຕະໂນມັດຫຼັງຈາກຢູ່ຊື່ໆປະມານ {seconds} ວິນາທີ - ການແກ້ໄຂໄອຄອນສາມາດຊັກຊ້າໄດ້',
   'conceptMap.focus.noResult': 'ບໍ່ມີຜົນໄດ້ຮັບ',
   'conceptMap.focus.validationRequestFailed': 'ການຮ້ອງຂໍການຢັ້ງຢືນລົ້ມເຫລວ',
   'diagram.aiGenerating': 'AI...',
@@ -924,29 +994,40 @@ export default {
   'canvas.mindMapSideToolbar.waterfall': 'AI ລະດົມຄວາມຄິດ',
   'canvas.mindMapWaterfall.panelHint': 'ເລືອກ node ເພື່ອສ້າງຄໍາແນະນໍາສາຂາແລະລາກພວກມັນໃສ່ຜ້າໃບເພື່ອໃສ່ພວກມັນ.',
   'canvas.mindMapWaterfall.emptyHint': 'ບໍ່ມີການແນະນຳເທື່ອ, ກະລຸນາເລືອກ node ເທິງຜ້າໃບກ່ອນ ຫຼືຄລິກເພື່ອສ້າງໃໝ່.',
-  'canvas.mindMapWaterfall.dragHint': 'ຄລິກເລືອກຫຼາຍອັນ ແລະລາກມັນໄປທີ່ແຖບແຜນທີ່ເພື່ອແຊກ; ລາກມັນໃສ່ພື້ນທີ່ຫວ່າງເພື່ອເພີ່ມມັນເປັນສາຂາລະດັບທໍາອິດ.',
+  'canvas.mindMapWaterfall.dragHint':
+    'ຄລິກເລືອກຫຼາຍອັນ ແລະລາກມັນໄປທີ່ແຖບແຜນທີ່ເພື່ອແຊກ; ລາກມັນໃສ່ພື້ນທີ່ຫວ່າງເພື່ອເພີ່ມມັນເປັນສາຂາລະດັບທໍາອິດ.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'ລາກໃນ nodes ຈາກ AI brainstorming',
-  'canvas.mindMapOneSentence.intro': 'ໃສ່ຫົວຂໍ້, ຫຼືອະທິບາຍຄວາມຕ້ອງການໂຄງສ້າງເຊັ່ນ: ຈໍານວນສາຂາ, ຂະຫນາດການຈັດປະເພດ, ຂັ້ນຕອນ, ແລະອື່ນໆ.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'ຕົວຢ່າງ: ແຜນ​ການ​ທ່ອງ​ທ່ຽວ​ປັກ​ກິ່ງ 3 ວັນ, 4 ສາຂາ​ຄື: ເຄື່ອງ​ນຸ່ງ, ອາຫານ, ທີ່​ພັກ​ແລະ​ການ​ຂົນ​ສົ່ງ',
+  'canvas.mindMapOneSentence.intro':
+    'ໃສ່ຫົວຂໍ້, ຫຼືອະທິບາຍຄວາມຕ້ອງການໂຄງສ້າງເຊັ່ນ: ຈໍານວນສາຂາ, ຂະຫນາດການຈັດປະເພດ, ຂັ້ນຕອນ, ແລະອື່ນໆ.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'ຕົວຢ່າງ: ແຜນ​ການ​ທ່ອງ​ທ່ຽວ​ປັກ​ກິ່ງ 3 ວັນ, 4 ສາຂາ​ຄື: ເຄື່ອງ​ນຸ່ງ, ອາຫານ, ທີ່​ພັກ​ແລະ​ການ​ຂົນ​ສົ່ງ',
   'canvas.mindMapOneSentence.examplesTitle': 'ແນະນໍາການດົນໃຈ',
   'canvas.mindMapOneSentence.generateButton': 'ເລີ່ມສ້າງ',
-  'canvas.mindMapOneSentence.example1': 'ແຜນ​ການ​ເດີນ​ທາງ​ປັກ​ກິ່ງ​ສາມ​ວັນ, 4 ສາ​ຂາ​ຄື: ເຄື່ອງ​ນຸ່ງ, ສະ​ບຽງ​ອາ​ຫານ, ທີ່​ພັກ​ແລະ​ການ​ຂົນ​ສົ່ງ',
-  'canvas.mindMapOneSentence.example2': 'ໃຊ້ SWOT ເພື່ອວິເຄາະ "ການເປີດຕົວຜະລິດຕະພັນໃຫມ່": ຈຸດແຂງ, ຈຸດອ່ອນ, ໂອກາດ, ໄພຂົ່ມຂູ່',
-  'canvas.mindMapOneSentence.example3': 'ຫ້ອງ​ຮຽນ​ວິ​ທະ​ຍາ​ສາດ​ຂັ້ນ​ຕົ້ນ "ສາມ​ລັດ​ການ​ປ່ຽນ​ແປງ​ຂອງ​ນ​້​ໍ​າ​"​, ພາ​ສາ​ງ່າຍ​ດາຍ​, ບໍ່​ເກີນ 6 ຄໍາ​ຕໍ່​ລະ​ດັບ​',
+  'canvas.mindMapOneSentence.example1':
+    'ແຜນ​ການ​ເດີນ​ທາງ​ປັກ​ກິ່ງ​ສາມ​ວັນ, 4 ສາ​ຂາ​ຄື: ເຄື່ອງ​ນຸ່ງ, ສະ​ບຽງ​ອາ​ຫານ, ທີ່​ພັກ​ແລະ​ການ​ຂົນ​ສົ່ງ',
+  'canvas.mindMapOneSentence.example2':
+    'ໃຊ້ SWOT ເພື່ອວິເຄາະ "ການເປີດຕົວຜະລິດຕະພັນໃຫມ່": ຈຸດແຂງ, ຈຸດອ່ອນ, ໂອກາດ, ໄພຂົ່ມຂູ່',
+  'canvas.mindMapOneSentence.example3':
+    'ຫ້ອງ​ຮຽນ​ວິ​ທະ​ຍາ​ສາດ​ຂັ້ນ​ຕົ້ນ "ສາມ​ລັດ​ການ​ປ່ຽນ​ແປງ​ຂອງ​ນ​້​ໍ​າ​"​, ພາ​ສາ​ງ່າຍ​ດາຍ​, ບໍ່​ເກີນ 6 ຄໍາ​ຕໍ່​ລະ​ດັບ​',
   'canvas.mindMapOneSentence.suggestion.add_node': 'ເພີ່ມສາຂາພາສາຈີນ',
   'canvas.mindMapOneSentence.suggestion.update_node': 'ປ່ຽນການວິເຄາະເຄື່ອງດື່ມເປັນການວິເຄາະເຄື່ອງດື່ມ',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'ປ່ຽນ 2.1 ເປັນຊາຂຽວ',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'ຫຼັງຈາກເປີດໃຊ້ຕົວເລກ, ທ່ານສາມາດເວົ້າວ່າ "ປ່ຽນ 2.1 ເປັນ..." "ປ່ຽນເລກທີ່ 2 ເປັນ..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'ຫຼັງຈາກເປີດໃຊ້ຕົວເລກ, ທ່ານສາມາດເວົ້າວ່າ "ປ່ຽນ 2.1 ເປັນ..." "ປ່ຽນເລກທີ່ 2 ເປັນ..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'ຫົວຂໍ້ແມ່ນປ່ຽນເປັນຊາ',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'ລຶບສາຂາການວິເຄາະເຄື່ອງດື່ມ',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'ສໍາເລັດສາຂາຂອງປະເທດຈີນ',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'ຊ່ວຍຂ້ອຍຕື່ມແຜນທີ່',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'ປ່ຽນເນື້ອຫາວິຊາຊີບເປັນທົ່ວໄປ, ໂຮງຮຽນປະຖົມ, ໂຮງຮຽນມັດທະຍົມຕອນຕົ້ນ, ໂຮງຮຽນມັດທະຍົມ, ວິທະຍາໄລ, ຜູ້ໃຫຍ່ຫຼືຜູ້ຊ່ຽວຊານ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'ປ່ຽນເນື້ອຫາວິຊາຊີບເປັນທົ່ວໄປ, ໂຮງຮຽນປະຖົມ, ໂຮງຮຽນມັດທະຍົມຕອນຕົ້ນ, ໂຮງຮຽນມັດທະຍົມ, ວິທະຍາໄລ, ຜູ້ໃຫຍ່ຫຼືຜູ້ຊ່ຽວຊານ',
   'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'ເນື້ອຫາມືອາຊີບປ່ຽນເປັນ {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'ລະດັບທີ 7 ແມ່ນສອດຄ່ອງກັບ "ເນື້ອໃນທີ່ເປັນມືອາຊີບ" ຢູ່ທາງລຸ່ມ',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'ເປີດໃຊ້ຕົວເລກ, ຈີນ, ວົງມົນ, ຕົວອັກສອນຫຼືຕົວເລກບົດ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'ລະດັບທີ 7 ແມ່ນສອດຄ່ອງກັບ "ເນື້ອໃນທີ່ເປັນມືອາຊີບ" ຢູ່ທາງລຸ່ມ',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'ເປີດໃຊ້ຕົວເລກ, ຈີນ, ວົງມົນ, ຕົວອັກສອນຫຼືຕົວເລກບົດ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'ເປີດໃຊ້ໝາຍເລກ {style}',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'ທ່ານສາມາດເວົ້າວ່າ "ເປີດໃຊ້ຕົວເລກດິຈິຕອນ" "ເປີດໃຊ້ຕົວເລກຈີນ"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'ທ່ານສາມາດເວົ້າວ່າ "ເປີດໃຊ້ຕົວເລກດິຈິຕອນ" "ເປີດໃຊ້ຕົວເລກຈີນ"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'ເລກ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'ຈີນ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'ວົງ',
@@ -956,7 +1037,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'ຕົວເລກທີ່ເຊື່ອງໄວ້',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'ອະທິບາຍສາຂານີ້ຂອງຈີນ',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'ແນະນໍາ node ນີ້',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'ທ່ານສາມາດເວົ້າວ່າ "ອະທິບາຍຈີນ" ແລະ "ແນະນໍາ node ນີ້"; ຫຼັງຈາກເລືອກ node, ທ່ານຍັງສາມາດເວົ້າວ່າ "ແນະນໍານີ້".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'ທ່ານສາມາດເວົ້າວ່າ "ອະທິບາຍຈີນ" ແລະ "ແນະນໍາ node ນີ້"; ຫຼັງຈາກເລືອກ node, ທ່ານຍັງສາມາດເວົ້າວ່າ "ແນະນໍານີ້".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'ຄູ່ມືການດໍາເນີນງານຂອງ Node',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'ຫຍໍ້ຄູ່ມືການດໍາເນີນງານຂອງ node',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'ໂດຍຊື່',
@@ -971,47 +1053,71 @@ export default {
   'canvas.mindMapOneSentence.photoInvalidType': 'ກະລຸນາເລືອກຮູບ JPG, PNG ຫຼື WebP.',
   'canvas.mindMapOneSentence.photoTooLarge': 'ຮູບພາບໃຫຍ່ເກີນໄປ, ສູງສຸດ 10MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'ແຜນ​ທີ່​ຈິດ​ໃຈ​',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'ກວດພົບແຜນທີ່ໃຈ "{topic}" ທີ່ແຕ້ມດ້ວຍມື. ສ້າງຂຶ້ນໃໝ່ໃສ່ຜ້າໃບ, ໂຄງຮ່າງໂຄງສ້າງຖືກບັນທຶກໃສ່ເອກະສານສະຫຼຸບແລ້ວ.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'ກວດພົບແຜນທີ່ໃຈ "{topic}" ທີ່ແຕ້ມດ້ວຍມື. ສ້າງຂຶ້ນໃໝ່ໃນຜ້າໃບພື້ນເມືອງ, ໂຄງສ້າງໂຄງຮ່າງຖືກບັນທຶກໄວ້ໃນບົດສະຫຼຸບເອກະສານ. ການຊິງຄຼິບພາບບໍ່ສຳເລັດ, ກະລຸນາບັນທຶກ ຫຼືລອງໃໝ່ອີກຄັ້ງ.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'ຂໍ້ຄວາມຮູບພາບທີ່ຮັບຮູ້:\n{excerpt}\n\nຂໍ້ຄວາມເຕັມໄດ້ຖືກບັນທຶກໄວ້ໃນເອກະສານສະຫຼຸບ.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'ກວດພົບແຜນທີ່ໃຈ "{topic}" ທີ່ແຕ້ມດ້ວຍມື. ສ້າງຂຶ້ນໃໝ່ໃສ່ຜ້າໃບ, ໂຄງຮ່າງໂຄງສ້າງຖືກບັນທຶກໃສ່ເອກະສານສະຫຼຸບແລ້ວ.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'ກວດພົບແຜນທີ່ໃຈ "{topic}" ທີ່ແຕ້ມດ້ວຍມື. ສ້າງຂຶ້ນໃໝ່ໃນຜ້າໃບພື້ນເມືອງ, ໂຄງສ້າງໂຄງຮ່າງຖືກບັນທຶກໄວ້ໃນບົດສະຫຼຸບເອກະສານ. ການຊິງຄຼິບພາບບໍ່ສຳເລັດ, ກະລຸນາບັນທຶກ ຫຼືລອງໃໝ່ອີກຄັ້ງ.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'ຂໍ້ຄວາມຮູບພາບທີ່ຮັບຮູ້:\n{excerpt}\n\nຂໍ້ຄວາມເຕັມໄດ້ຖືກບັນທຶກໄວ້ໃນເອກະສານສະຫຼຸບ.',
   'canvas.mindMapOneSentence.photoFailed': 'ຮູບພາບບໍ່ສາມາດປະມວນຜົນໄດ້.',
   'canvas.mindMapOneSentence.micDenied': 'ບໍ່ມີໄມໂຄຣໂຟນ, ກະລຸນາກວດສອບການອະນຸຍາດຂອງຕົວທ່ອງເວັບ',
-  'canvas.mindMapOneSentence.ttsToggle': 'ສະຫຼັບອ່ານດັງໆ',
-  'canvas.mindMapOneSentence.kittyWelcome': 'ສະບາຍດີ, ບອກຂ້ອຍວ່າເຈົ້າຕ້ອງການແຕ້ມແຜນວາດໃຈອັນໃດ, ຫຼືໃຫ້ຂ້ອຍຊ່ວຍເຈົ້າແກ້ໄຂມັນພາຍຫຼັງ.',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'ສະບາຍດີ, ບອກຂ້ອຍວ່າເຈົ້າຕ້ອງການແຕ້ມແຜນວາດໃຈອັນໃດ, ຫຼືໃຫ້ຂ້ອຍຊ່ວຍເຈົ້າແກ້ໄຂມັນພາຍຫຼັງ.',
   'canvas.mindMapOneSentence.switchDiagramType': 'ຕົກລົງ, ປ່ຽນເປັນ {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'ຕົກລົງ, ກຳລັງສ້າງແຜນທີ່...',
   'canvas.mindMapOneSentence.kittyGenerateDone': 'ແຜນທີ່ໄດ້ຖືກສ້າງຂຶ້ນ. ສືບຕໍ່ພິມເພື່ອແກ້ໄຂສາຂາ ຫຼື node.',
   'canvas.mindMapOneSentence.kittyGenerateFailed': 'ການສ້າງແຜນທີ່ລົ້ມເຫລວ, ກະລຸນາລອງອີກຄັ້ງ ຫຼືປັບຄຳອະທິບາຍ.',
   'canvas.mindMapOneSentence.kittyEditFailed': 'ບໍ່ສາມາດສຳເລັດການດັດແກ້ໄດ້, ກະລຸນາລອງອີກຄັ້ງດ້ວຍຄຳອື່ນ.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'ການ​ດັດ​ແກ້​ນີ້​ບໍ່​ມີ​ຜົນ​ຕໍ່​ຜ້າ​ໃບ (ມັນ​ອາດ​ຈະ​ຫມົດ​ອາ​ຍຸ​ຫຼື​ບໍ່​ມີ​ການ​ປ່ຽນ​ແປງ​)​, ກະ​ລຸ​ນາ​ລອງ​ອີກ​ເທື່ອ​ຫນຶ່ງ​.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas ລົ້ມເຫລວໃນການຢືນຢັນການປ່ຽນແປງນີ້ ແລະແຜນທີ່ຍັງຄົງຢູ່ຄືເກົ່າ.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'ໄຟລ໌ທ້ອງຖິ່ນໄດ້ຖືກດັດແກ້, ແຕ່ການຊິ້ງຂໍ້ມູນລົ້ມເຫລວ. ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'ການ​ດັດ​ແກ້​ນີ້​ບໍ່​ມີ​ຜົນ​ຕໍ່​ຜ້າ​ໃບ (ມັນ​ອາດ​ຈະ​ຫມົດ​ອາ​ຍຸ​ຫຼື​ບໍ່​ມີ​ການ​ປ່ຽນ​ແປງ​)​, ກະ​ລຸ​ນາ​ລອງ​ອີກ​ເທື່ອ​ຫນຶ່ງ​.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Canvas ລົ້ມເຫລວໃນການຢືນຢັນການປ່ຽນແປງນີ້ ແລະແຜນທີ່ຍັງຄົງຢູ່ຄືເກົ່າ.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'ໄຟລ໌ທ້ອງຖິ່ນໄດ້ຖືກດັດແກ້, ແຕ່ການຊິ້ງຂໍ້ມູນລົ້ມເຫລວ. ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ.',
   'canvas.mindMapOneSentence.kittyContextSyncFailed': 'ການຊິ້ງຂໍ້ມູນ Canvas ລົ້ມເຫລວ, ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'ການຊິ້ງຂໍ້ມູນ Canvas ລົ້ມເຫລວ ({detail}), ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'ການຊິ້ງຂໍ້ມູນ Canvas ລົ້ມເຫລວ ({detail}), ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ.',
   'canvas.mindMapOneSentence.kittyEditBusy': 'ແຜນທີ່ກຳລັງຖືກສ້າງຂື້ນ, ກະລຸນາລໍຖ້າຈົນກວ່າມັນຈະສຳເລັດກ່ອນທີ່ຈະປ່ຽນແປງ.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'ຜົນໄດ້ຮັບຂອງ {models} ຍັງຖືກສ້າງຂື້ນ, ແລະຄໍາຮ້ອງຂໍຂອງທ່ານຈະຖືກປະຕິບັດໂດຍອັດຕະໂນມັດຫຼັງຈາກສໍາເລັດ.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'ຜົນໄດ້ຮັບຂອງຮູບແບບອື່ນໆຍັງຖືກສ້າງຂື້ນ, ແລະຄໍາຮ້ອງຂໍຂອງທ່ານຈະຖືກປະຕິບັດໂດຍອັດຕະໂນມັດຫຼັງຈາກສໍາເລັດ.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'ແບບ​ອື່ນໆ​ໄດ້​ສໍາ​ເລັດ​ແລະ​ກໍາ​ລັງ​ສືບ​ຕໍ່​ປະ​ຕິ​ບັດ​ຄໍາ​ຮ້ອງ​ສະ​ຫມັກ​ຂອງ​ທ່ານ ...',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'ຜົນໄດ້ຮັບຂອງ {models} ຍັງຖືກສ້າງຂື້ນ, ແລະຄໍາຮ້ອງຂໍຂອງທ່ານຈະຖືກປະຕິບັດໂດຍອັດຕະໂນມັດຫຼັງຈາກສໍາເລັດ.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'ຜົນໄດ້ຮັບຂອງຮູບແບບອື່ນໆຍັງຖືກສ້າງຂື້ນ, ແລະຄໍາຮ້ອງຂໍຂອງທ່ານຈະຖືກປະຕິບັດໂດຍອັດຕະໂນມັດຫຼັງຈາກສໍາເລັດ.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'ແບບ​ອື່ນໆ​ໄດ້​ສໍາ​ເລັດ​ແລະ​ກໍາ​ລັງ​ສືບ​ຕໍ່​ປະ​ຕິ​ບັດ​ຄໍາ​ຮ້ອງ​ສະ​ຫມັກ​ຂອງ​ທ່ານ ...',
   'canvas.mindMapOneSentence.requestQueued': 'ຄິວ',
   'canvas.mindMapOneSentence.requestFailed': 'ບໍ່ສໍາເລັດ',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'ໃນປັດຈຸບັນທ່ານບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ແກ້ໄຂແຜນທີ່ນີ້.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'ແຜນທີ່ຫາກໍ່ໄດ້ຮັບການປັບປຸງແລະການດັດແກ້ນີ້ໄດ້ຫມົດອາຍຸ. ກະລຸນາລະບຸການດັດແກ້ຂອງທ່ານອີກຄັ້ງ.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'ການດັດແກ້ນີ້ໝົດເວລາ ແລະແຜນທີ່ອາດຈະບໍ່ໄດ້ຮັບການປັບປຸງ. ກະລຸນາລອງອີກຄັ້ງ.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'ບໍ່ສາມາດຊອກຫາຜ້າໃບທີ່ສາມາດແກ້ໄຂໄດ້ໃນເວລານີ້. ກະລຸນາຢືນຢັນວ່າຜ້າໃບເປີດຢູ່ ແລະລອງໃໝ່ອີກ.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'ຂໍອະໄພ, ບໍ່ສາມາດເພີ່ມ node ໄດ້. ກະລຸນາຢືນຢັນຊື່ ແລະລອງໃໝ່ອີກ.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'ຂໍອະໄພ, ໂນດບໍ່ສາມາດແກ້ໄຂໄດ້. ກະລຸນາຢືນຢັນຊື່ ແລະລອງໃໝ່ອີກ.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'ແຜນທີ່ຫາກໍ່ໄດ້ຮັບການປັບປຸງແລະການດັດແກ້ນີ້ໄດ້ຫມົດອາຍຸ. ກະລຸນາລະບຸການດັດແກ້ຂອງທ່ານອີກຄັ້ງ.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'ການດັດແກ້ນີ້ໝົດເວລາ ແລະແຜນທີ່ອາດຈະບໍ່ໄດ້ຮັບການປັບປຸງ. ກະລຸນາລອງອີກຄັ້ງ.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'ບໍ່ສາມາດຊອກຫາຜ້າໃບທີ່ສາມາດແກ້ໄຂໄດ້ໃນເວລານີ້. ກະລຸນາຢືນຢັນວ່າຜ້າໃບເປີດຢູ່ ແລະລອງໃໝ່ອີກ.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'ຂໍອະໄພ, ບໍ່ສາມາດເພີ່ມ node ໄດ້. ກະລຸນາຢືນຢັນຊື່ ແລະລອງໃໝ່ອີກ.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'ຂໍອະໄພ, ໂນດບໍ່ສາມາດແກ້ໄຂໄດ້. ກະລຸນາຢືນຢັນຊື່ ແລະລອງໃໝ່ອີກ.',
   'canvas.mindMapOneSentence.kittyEditCenterFailed': 'ຂໍອະໄພ, ບໍ່ສາມາດອັບເດດຫົວຂໍ້ໄດ້. ກະລຸນາລອງອີກຄັ້ງ.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'ຂໍອະໄພ, ໂນດບໍ່ສາມາດຖືກລຶບໄດ້. ກະລຸນາຢືນຢັນຊື່ ແລະລອງໃໝ່ອີກ.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'ຂໍອະໄພ, ບໍ່ມີການຕື່ມຂໍ້ມູນອັດຕະໂນມັດສໍາລັບສາຂານີ້. ທ່ານສາມາດເວົ້າວ່າ "ຕື່ມອັດຕະໂນມັດ" ອີກເທື່ອຫນຶ່ງ.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'ຂໍອະໄພ, ໂນດບໍ່ສາມາດຖືກລຶບໄດ້. ກະລຸນາຢືນຢັນຊື່ ແລະລອງໃໝ່ອີກ.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'ຂໍອະໄພ, ບໍ່ມີການຕື່ມຂໍ້ມູນອັດຕະໂນມັດສໍາລັບສາຂານີ້. ທ່ານສາມາດເວົ້າວ່າ "ຕື່ມອັດຕະໂນມັດ" ອີກເທື່ອຫນຶ່ງ.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'ສາຂານີ້ສຳເລັດແລ້ວ.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'ສາຂາເຫຼົ່ານີ້ໄດ້ສໍາເລັດແລ້ວ.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'ບາງສາຂາໄດ້ສໍາເລັດ, ໃນຂະນະທີ່ບາງສາຂາຍັງບໍ່ທັນໄດ້. ທ່ານສາມາດເວົ້າວ່າ "ຕື່ມອັດຕະໂນມັດ" ອີກເທື່ອຫນຶ່ງ.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'ບາງສາຂາໄດ້ສໍາເລັດ, ໃນຂະນະທີ່ບາງສາຂາຍັງບໍ່ທັນໄດ້. ທ່ານສາມາດເວົ້າວ່າ "ຕື່ມອັດຕະໂນມັດ" ອີກເທື່ອຫນຶ່ງ.',
   'canvas.mindMapOneSentence.kittyWorking': 'ຕົກລົງ, ກຳລັງປະມວນຜົນ...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບ canvas Kitty ໃນເວລານີ້. ກະລຸນາຢືນຢັນວ່າແຜນທີ່ເປີດຢູ່ໃນຄອມພິວເຕີ ແລະລອງໃໝ່ອີກ.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'ບໍ່ສາມາດເຊື່ອມຕໍ່ກັບ canvas Kitty ໃນເວລານີ້. ກະລຸນາຢືນຢັນວ່າແຜນທີ່ເປີດຢູ່ໃນຄອມພິວເຕີ ແລະລອງໃໝ່ອີກ.',
   'canvas.mindMapOneSentence.clarifyChoices': 'ກະລຸນາເລືອກອັນໜຶ່ງ',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'ໂທລະສັບມືຖື Kitty ໄດ້ຖືກກວດພົບ ແລະກຳລັງເຊື່ອມຕໍ່ກັບຮູບພາບນີ້. ກະລຸນາກົດຄ້າງໄວ້ເພື່ອເວົ້າ ຫຼືພິມໃນໂທລະສັບມືຖືຂອງເຈົ້າ. ການພິມໃນຄອມພິວເຕີຖືກຢຸດຊົ່ວຄາວ.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty ເປີດແຜນທີ່ອື່ນໃນໂທລະສັບມືຖືຂອງນາງ. ກະລຸນາຊິ້ງມັນຢູ່ໃນໂທລະສັບຂອງທ່ານ, ຫຼືເປີດແຜນທີ່ທີ່ນີ້.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'ໂທລະສັບມືຖື Kitty ໄດ້ຖືກກວດພົບ ແລະກຳລັງເຊື່ອມຕໍ່ກັບຮູບພາບນີ້. ກະລຸນາກົດຄ້າງໄວ້ເພື່ອເວົ້າ ຫຼືພິມໃນໂທລະສັບມືຖືຂອງເຈົ້າ. ການພິມໃນຄອມພິວເຕີຖືກຢຸດຊົ່ວຄາວ.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Kitty ເປີດແຜນທີ່ອື່ນໃນໂທລະສັບມືຖືຂອງນາງ. ກະລຸນາຊິ້ງມັນຢູ່ໃນໂທລະສັບຂອງທ່ານ, ຫຼືເປີດແຜນທີ່ທີ່ນີ້.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'ກະລຸນາໃສ່ Kitty ໃນໂທລະສັບຂອງທ່ານ...',
   'canvas.mindMapNodeExplain.titleFallback': 'ຄໍາອະທິບາຍ Node',
   'canvas.mindMapNodeExplain.requestFailed': 'ບໍ່ສາມາດອະທິບາຍໄດ້ໃນຂະນະນີ້, ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ.',
@@ -1031,17 +1137,21 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'ປະຫວັດການສົນທະນາ',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'ອັບໂຫຼດໄຟລ໌',
   'canvas.mindMapDocumentSummary.tabPaste': 'ການວາງຂໍ້ຄວາມ',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'ວາງໃສ່ໃນເອກະສານ, ບັນທຶກຫຼືກອງປະຊຸມແລະພວກເຮົາຈະປັບປຸງໂຄງສ້າງແລະສ້າງແຜນທີ່ໃຈ.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'ວາງໃສ່ໃນເອກະສານ, ບັນທຶກຫຼືກອງປະຊຸມແລະພວກເຮົາຈະປັບປຸງໂຄງສ້າງແລະສ້າງແຜນທີ່ໃຈ.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'ປະຫວັດການສົນທະນາ',
   'canvas.mindMapDocumentSummary.intro': 'ປັບປຸງຈຸດຫຼັກ ແລະສ້າງແຜນທີ່ຈິດໃຈທີ່ຖືກຕ້ອງຫຼາຍຂຶ້ນ',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'ຄລິກເພື່ອອັບໂຫລດໄຟລ໌',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'ສະຫນັບສະຫນູນ PDF, Word, PPT, Excel, ຂໍ້ຄວາມ, ຮູບພາບ, ສຽງ; ພຽງແຕ່ Markdown ສະກັດໄດ້ຖືກເກັບຮັກສາໄວ້',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'ສະຫນັບສະຫນູນ PDF, Word, PPT, Excel, ຂໍ້ຄວາມ, ຮູບພາບ, ສຽງ; ພຽງແຕ່ Markdown ສະກັດໄດ້ຖືກເກັບຮັກສາໄວ້',
   'canvas.mindMapDocumentSummary.invalidFileType': 'ບໍ່ຮອງຮັບໄຟລ໌ປະເພດນີ້',
   'canvas.mindMapDocumentSummary.saveContent': 'ບັນທຶກເນື້ອຫາ',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Grab ແລະປະຫຍັດ',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'ກຳລັງລວບລວມຂໍ້ມູນເວັບ...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'ວາງລິ້ງໜ້າເວັບສາທາລະນະ ແລະພວກເຮົາຈະພະຍາຍາມສຸດຄວາມສາມາດເພື່ອລວບລວມຂໍ້ຄວາມ ແລະບັນທຶກມັນເປັນ Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'ການວາງລິ້ງໂດຍກົງຈະຖືກລວບລວມໂດຍເຊີບເວີ, ແລະສະຖານະການເຂົ້າສູ່ລະບົບຂອງທ່ານບໍ່ສາມາດໃຊ້ໄດ້. ບາງໜ້າເວັບທີ່ຕ້ອງການການເຂົ້າສູ່ລະບົບ ຫຼືການອະນຸຍາດອາດຈະບໍ່ຖືກບັນທຶກທັງໝົດ. ສຳລັບການຖ່າຍຮູບໜ້າເວັບທີ່ສົມບູນ, ກະລຸນາໃຊ້ສ່ວນຂະຫຍາຍຂອງ Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'ວາງລິ້ງໜ້າເວັບສາທາລະນະ ແລະພວກເຮົາຈະພະຍາຍາມສຸດຄວາມສາມາດເພື່ອລວບລວມຂໍ້ຄວາມ ແລະບັນທຶກມັນເປັນ Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'ການວາງລິ້ງໂດຍກົງຈະຖືກລວບລວມໂດຍເຊີບເວີ, ແລະສະຖານະການເຂົ້າສູ່ລະບົບຂອງທ່ານບໍ່ສາມາດໃຊ້ໄດ້. ບາງໜ້າເວັບທີ່ຕ້ອງການການເຂົ້າສູ່ລະບົບ ຫຼືການອະນຸຍາດອາດຈະບໍ່ຖືກບັນທຶກທັງໝົດ. ສຳລັບການຖ່າຍຮູບໜ້າເວັບທີ່ສົມບູນ, ກະລຸນາໃຊ້ສ່ວນຂະຫຍາຍຂອງ Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'ດາວໂຫລດສ່ວນຂະຫຍາຍ Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'ກຳລັງສະກັດ...',
   'canvas.mindMapDocumentSummary.stageStarting': 'ໃນ​ການ​ກະ​ກຽມ…',
@@ -1056,9 +1166,11 @@ export default {
   'canvas.mindMapDocumentSummary.sourceDeleted': 'ແຫຼ່ງທີ່ມາໄດ້ຖືກລຶບແລ້ວ ແລະສາມາດອັບໂຫລດໄດ້ອີກຄັ້ງ',
   'canvas.mindMapDocumentSummary.extractStarted': 'ກຳລັງສະກັດເນື້ອໃນ...',
   'canvas.mindMapDocumentSummary.extractFailed': 'ບໍ່ສາມາດແຍກຂໍ້ຄວາມອອກຈາກໄຟລ໌ນີ້ໄດ້',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown ແມ່ນກຽມພ້ອມ. ສາມາດສ້າງແຜນທີ່ໃຈໄດ້, ຫຼືແຫຼ່ງທີ່ມາສາມາດຖືກລຶບ ແລະອັບໂຫຼດໃໝ່ໄດ້.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown ແມ່ນກຽມພ້ອມ. ສາມາດສ້າງແຜນທີ່ໃຈໄດ້, ຫຼືແຫຼ່ງທີ່ມາສາມາດຖືກລຶບ ແລະອັບໂຫຼດໃໝ່ໄດ້.',
   'canvas.mindMapDocumentSummary.deleteToRetry': 'ກະລຸນາລຶບແຫຼ່ງທີ່ມານີ້ກ່ອນທີ່ຈະອັບໂຫລດ, ວາງ ຫຼືວາງລິ້ງເວັບອີກຄັ້ງ.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'ດາວໂຫຼດເຄື່ອງມືອ່ານໄຟລ໌, ໃສ່ລະຫັດການຈັບຄູ່, ແລະສົ່ງປະຫວັດການສົນທະນາ WeChat ຫຼື DingTalk ໄປຫາຕາຕະລາງນີ້.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'ດາວໂຫຼດເຄື່ອງມືອ່ານໄຟລ໌, ໃສ່ລະຫັດການຈັບຄູ່, ແລະສົ່ງປະຫວັດການສົນທະນາ WeChat ຫຼື DingTalk ໄປຫາຕາຕະລາງນີ້.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'ໄດ້ຮັບປະຫວັດການສົນທະນາແລ້ວ',
   'canvas.mindMapDocumentSummary.chatDoneLite': 'ປະຫວັດການສົນທະນາໄດ້ຖືກບັນທຶກໄວ້ແລະສາມາດສ້າງໄດ້ໂດຍການຄລິກ',
   'canvas.mindMapDocumentSummary.corpusStatus': 'ດັດຊະນີ {completed}/{total} ແຫຼ່ງຂໍ້ມູນ',
@@ -1071,9 +1183,12 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'ກຳລັງດັດສະນີ...',
   'canvas.mindMapDocumentSummary.statusFailed': 'ລົ້ມເຫລວ',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'ພື້ນທີ່ຄວາມຮູ້ບໍ່ໄດ້ຖືກເປີດໃຊ້',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'ສະຫຼຸບເອກະສານແມ່ນມີໃຫ້ເມື່ອຄຸນສົມບັດ Knowledge Space ຖືກເປີດໃຊ້.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'ກະລຸນາບັນທຶກຕາຕະລາງກ່ອນເພື່ອເຊື່ອມໂຍງແພັກເກັດ ແລະເປີດໃຊ້ RAG retrieval.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'ດາວໂຫລດເຄື່ອງມືອ່ານໄຟລ໌, ໃສ່ລະຫັດການຈັບຄູ່ຂ້າງລຸ່ມນີ້, ແລະສົ່ງບັນທຶກການສົນທະນາ WeChat ຫຼື DingTalk ໄປຫາຖານຂໍ້ມູນນີ້.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'ສະຫຼຸບເອກະສານແມ່ນມີໃຫ້ເມື່ອຄຸນສົມບັດ Knowledge Space ຖືກເປີດໃຊ້.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'ກະລຸນາບັນທຶກຕາຕະລາງກ່ອນເພື່ອເຊື່ອມໂຍງແພັກເກັດ ແລະເປີດໃຊ້ RAG retrieval.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'ດາວໂຫລດເຄື່ອງມືອ່ານໄຟລ໌, ໃສ່ລະຫັດການຈັບຄູ່ຂ້າງລຸ່ມນີ້, ແລະສົ່ງບັນທຶກການສົນທະນາ WeChat ຫຼື DingTalk ໄປຫາຖານຂໍ້ມູນນີ້.',
   'canvas.mindMapDocumentSummary.pairingCode': 'ລະຫັດຈັບຄູ່',
   'canvas.mindMapDocumentSummary.startPairingCode': 'ຮັບລະຫັດການຈັບຄູ່',
   'canvas.mindMapDocumentSummary.pairingExpires': 'ໃຊ້ໄດ້ພາຍໃນ {minutes} ນາທີ',
@@ -1082,33 +1197,41 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'ປະຫວັດການສົນທະນາໄດ້ຮັບແລະເພີ່ມເຂົ້າໄປໃນຖານຂໍ້ມູນ',
   'canvas.mindMapDocumentSummary.chatIndexing': 'ກຳລັງດັດສະນີປະຫວັດການສົນທະນາ...',
   'canvas.mindMapDocumentSummary.chatDone': 'ປະຫວັດການສົນທະນາໄດ້ຖືກເພີ່ມໃສ່ຖານຂໍ້ມູນແລ້ວ',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'ການອັບໂຫລດ ຫຼືການສ້າງດັດຊະນີລົ້ມເຫລວ, ກະລຸນາໂຫຼດລະຫັດການຈັບຄູ່ຄືນໃໝ່ແລ້ວລອງໃໝ່ອີກຄັ້ງ',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'ການອັບໂຫລດ ຫຼືການສ້າງດັດຊະນີລົ້ມເຫລວ, ກະລຸນາໂຫຼດລະຫັດການຈັບຄູ່ຄືນໃໝ່ແລ້ວລອງໃໝ່ອີກຄັ້ງ',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'ບໍ່ສາມາດສ້າງລະຫັດການຈັບຄູ່ໄດ້',
   'canvas.mindMapDocumentSummary.chatExpired': 'ລະຫັດການຈັບຄູ່ໝົດອາຍຸແລ້ວ, ກະລຸນາໂຫຼດຂໍ້ມູນຄືນໃໝ່ເພື່ອຮັບເອົາລະຫັດໃໝ່',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'ໂຫຼດລະຫັດການຈັບຄູ່ຄືນໃໝ່',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'ບໍ່ສາມາດເລີ່ມເຊດຊັນສະຫຼຸບເອກະສານໄດ້',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'ຮູບພາບໃຫຍ່ເກີນໄປ, ກະລຸນາອັບໂຫລດໄຟລ໌ພາຍໃນ 10MB',
   'canvas.mindMapDocumentSummary.generateNoCorpus': 'ກະລຸນາເພີ່ມຢ່າງໜ້ອຍໜຶ່ງແຫຼ່ງກ່ອນ, ຈາກນັ້ນຄລິກສ້າງ',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'ກະລຸນາອັບໂຫລດ, ວາງ ຫຼືລວບລວມຂໍ້ມູນເວັບກ່ອນ, ຈາກນັ້ນຄລິກສ້າງ',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'ກະລຸນາອັບໂຫລດ, ວາງ ຫຼືລວບລວມຂໍ້ມູນເວັບກ່ອນ, ຈາກນັ້ນຄລິກສ້າງ',
   'canvas.mindMapDocumentSummary.collabDisabled': 'ບໍ່ສາມາດໃຊ້ໄດ້ໃນລະຫວ່າງການຮ່ວມມືສົດ',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'ແຫຼ່ງຂໍ້ມູນໄດ້ຖືກເພີ່ມເຂົ້າໃນຖານຂໍ້ມູນ',
   'canvas.mindMapDocumentSummary.ingestSuccessLite': 'ເນື້ອໃນໄດ້ຖືກບັນທຶກໄວ້, ທ່ານສາມາດຄລິກເພື່ອສ້າງແຜນທີ່ໃຈ',
   'canvas.mindMapDocumentSummary.ingestFailed': 'ລົ້ມເຫລວໃນການເພີ່ມແຫຼ່ງ',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'ເອກະສານທ້ອງຖິ່ນ:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'ຄລິກເພື່ອອັບໂຫລດເອກະສານ Word ຫຼື PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'ພວກເຮົາຈະວິເຄາະເນື້ອໃນເອກະສານໂດຍອັດຕະໂນມັດ ແລະປັບປຸງໂຄງສ້າງ',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'ພວກເຮົາຈະວິເຄາະເນື້ອໃນເອກະສານໂດຍອັດຕະໂນມັດ ແລະປັບປຸງໂຄງສ້າງ',
   'canvas.mindMapDocumentSummary.pasteLabel': 'ຫຼືວາງຂໍ້ຄວາມຍາວໂດຍກົງ:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'ທ່ານສາມາດວາງຊິ້ນສ່ວນບົດເລື່ອງ, ອ່ານບົດສະຫຼຸບ, ນາທີສົນທະນາ, ເອກະສານຄວາມຕ້ອງການ, ແລະອື່ນໆ. ທີ່ນີ້. ພວກ​ເຮົາ​ຈະ​ຈັດ​ລຽງ​ມັນ​ອອກ​ສໍາ​ລັບ​ທ່ານ​ຊັ້ນ​ໂດຍ​ຊັ້ນ​!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'ທ່ານສາມາດວາງຊິ້ນສ່ວນບົດເລື່ອງ, ອ່ານບົດສະຫຼຸບ, ນາທີສົນທະນາ, ເອກະສານຄວາມຕ້ອງການ, ແລະອື່ນໆ. ທີ່ນີ້. ພວກ​ເຮົາ​ຈະ​ຈັດ​ລຽງ​ມັນ​ອອກ​ສໍາ​ລັບ​ທ່ານ​ຊັ້ນ​ໂດຍ​ຊັ້ນ​!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'ອັບໂຫຼດຮູບ:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'ຄລິກເພື່ອອັບໂຫລດຮູບ JPG, PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'ແຜນທີ່ໃຈທີ່ແຕ້ມດ້ວຍມືຈະຖືກສ້າງຄືນໃໝ່ໂດຍອັດຕະໂນມັດໃສ່ຜ້າໃບ; ຮູບພາບທໍາມະດາຈະສະກັດຂໍ້ຄວາມ.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'ແຜນ​ທີ່​ຈິດ​ໃຈ​ແຕ້ມ​ດ້ວຍ​ມື​ໄດ້​ລະ​ບຸ​ແລະ​ສ້າງ​ຄືນ​ໃຫມ່​ກັບ​ຜ້າ​ໃບ​',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'ແຜນທີ່ໃຈທີ່ແຕ້ມດ້ວຍມືຈະຖືກສ້າງຄືນໃໝ່ໂດຍອັດຕະໂນມັດໃສ່ຜ້າໃບ; ຮູບພາບທໍາມະດາຈະສະກັດຂໍ້ຄວາມ.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'ແຜນ​ທີ່​ຈິດ​ໃຈ​ແຕ້ມ​ດ້ວຍ​ມື​ໄດ້​ລະ​ບຸ​ແລະ​ສ້າງ​ຄືນ​ໃຫມ່​ກັບ​ຜ້າ​ໃບ​',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'ກຳລັງຮັບຮູ້ແຜນທີ່ໃຈທີ່ແຕ້ມດ້ວຍມື...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'ຮອງຮັບຮູບພາບທີ່ມີຂໍ້ຄວາມເຊັ່ນ: ພາບຫນ້າຈໍບັນທຶກ, ຮູບພາບກະດານຂາວ, ແລະເອກະສານທີ່ສະແກນ.',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'ຮອງຮັບຮູບພາບທີ່ມີຂໍ້ຄວາມເຊັ່ນ: ພາບຫນ້າຈໍບັນທຶກ, ຮູບພາບກະດານຂາວ, ແລະເອກະສານທີ່ສະແກນ.',
   'canvas.mindMapDocumentSummary.removeImage': 'ລຶບຮູບອອກ',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'ລິ້ງເວັບ:',
   'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'ວາງລິ້ງໃສ່ບົດຄວາມ, ບລັອກ ຫຼືໜ້າຂ່າວ',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'ພວກເຮົາຈະລວບລວມຂໍ້ຄວາມຂອງຫນ້າເວັບແລະເພີ່ມມັນໃສ່ຖານຂໍ້ມູນສໍາລັບການດັດສະນີ.',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'ພວກເຮົາຈະລວບລວມຂໍ້ຄວາມຂອງຫນ້າເວັບແລະເພີ່ມມັນໃສ່ຖານຂໍ້ມູນສໍາລັບການດັດສະນີ.',
   'canvas.mindMapDocumentSummary.generateButton': 'ສ້າງແຜນທີ່ໃຈ',
   'canvas.mindMapDocumentSummary.generateSuccess': 'ແຜນທີ່ໃຈໄດ້ຖືກສ້າງຂື້ນ',
   'canvas.mindMapDocumentSummary.generateFailed': 'ການຜະລິດລົ້ມເຫລວ, ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ',
@@ -1118,25 +1241,32 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'ຮອງຮັບສະເພາະໄຟລ໌ Word (.docx) ແລະ PDF ເທົ່ານັ້ນ',
   'canvas.mindMapDocumentSummary.invalidImageType': 'ຮອງຮັບສະເພາະຮູບ JPG ແລະ PNG ເທົ່ານັ້ນ',
   'canvas.mindMapDocumentSummary.docTooLarge': 'ເອກະສານໃຫຍ່ເກີນໄປ, ກະລຸນາອັບໂຫລດໄຟລ໌ພາຍໃນ 20MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'ຂໍ້ຄວາມທີ່ວາງໄວ້ເກີນຂີດຈຳກັດການປ້ອນຂໍ້ມູນແບບຈໍາລອງ (ປະມານ 900,000 ຕົວອັກສອນ), ກະລຸນາຫຍໍ້ມັນລົງແລ້ວລອງໃໝ່ອີກຄັ້ງ.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'ຂໍ້ຄວາມທີ່ສະກັດອອກມາເກີນຂີດຈຳກັດການປ້ອນຂໍ້ມູນແບບຈໍາລອງ (ປະມານ 900,000 ຕົວອັກສອນ / qwen3.6-flash 991K tokens), ກະລຸນາໃຊ້ເອກະສານທີ່ສັ້ນກວ່າ.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'ຂໍ້ຄວາມທີ່ແຍກອອກຈາກໄຟລ໌ນີ້ຍາວເກີນໄປ ແລະບໍ່ສາມາດສົ່ງໄປຫາຕົວແບບໄດ້. ກະ​ລຸ​ນາ​ອັບ​ໂຫລດ​ເອ​ກະ​ສານ​ທີ່​ສັ້ນ​ກວ່າ (ຂໍ້​ຄວາມ​ທີ່​ໄດ້​ສະ​ກັດ​ພາຍ​ໃນ​ປະ​ມານ 900,000 ຕົວ​ອັກ​ສອນ​)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'ສານສະກັດຈາກທີ່ບັນທຶກໄວ້ຂາດຫາຍໄປ ຫຼືຂາດການຊິງຄ໌ກັບບ່ອນເກັບມ້ຽນ ແລະໄດ້ຖືກລຶບລ້າງໂດຍອັດຕະໂນມັດ. ກະລຸນາອັບໂຫຼດ ຫຼືວາງເອກະສານຄືນໃໝ່.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'ເນື້ອຫາດັ່ງກ່າວລົ້ມເຫລວໃນການກວດສອບຄວາມປອດໄພ, ກະລຸນາແກ້ໄຂຂໍ້ຄວາມແລ້ວລອງໃໝ່ອີກຄັ້ງ.',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'ຂໍ້ຄວາມທີ່ວາງໄວ້ເກີນຂີດຈຳກັດການປ້ອນຂໍ້ມູນແບບຈໍາລອງ (ປະມານ 900,000 ຕົວອັກສອນ), ກະລຸນາຫຍໍ້ມັນລົງແລ້ວລອງໃໝ່ອີກຄັ້ງ.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'ຂໍ້ຄວາມທີ່ສະກັດອອກມາເກີນຂີດຈຳກັດການປ້ອນຂໍ້ມູນແບບຈໍາລອງ (ປະມານ 900,000 ຕົວອັກສອນ), ກະລຸນາໃຊ້ເອກະສານທີ່ສັ້ນກວ່າ.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'ຂໍ້ຄວາມທີ່ແຍກອອກຈາກໄຟລ໌ນີ້ຍາວເກີນໄປ ແລະບໍ່ສາມາດສົ່ງໄປຫາຕົວແບບໄດ້. ກະ​ລຸ​ນາ​ອັບ​ໂຫລດ​ເອ​ກະ​ສານ​ທີ່​ສັ້ນ​ກວ່າ (ຂໍ້​ຄວາມ​ທີ່​ໄດ້​ສະ​ກັດ​ພາຍ​ໃນ​ປະ​ມານ 900,000 ຕົວ​ອັກ​ສອນ​)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'ສານສະກັດຈາກທີ່ບັນທຶກໄວ້ຂາດຫາຍໄປ ຫຼືຂາດການຊິງຄ໌ກັບບ່ອນເກັບມ້ຽນ ແລະໄດ້ຖືກລຶບລ້າງໂດຍອັດຕະໂນມັດ. ກະລຸນາອັບໂຫຼດ ຫຼືວາງເອກະສານຄືນໃໝ່.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'ເນື້ອຫາດັ່ງກ່າວລົ້ມເຫລວໃນການກວດສອບຄວາມປອດໄພ, ກະລຸນາແກ້ໄຂຂໍ້ຄວາມແລ້ວລອງໃໝ່ອີກຄັ້ງ.',
   'canvas.mindMapSideToolbar.learningSheet': 'ແຜນວາດວົງເລັບເປັນຮູ',
   'canvas.mobile.learningSheet': 'ເອກະສານການສຶກສາ',
   'canvas.mobile.learningSheetCustomDesc': 'ຄລິກທີ່ໂນດເພື່ອເຈາະມັນອອກ ແລະຄລິກມັນອີກຄັ້ງເພື່ອຟື້ນຟູມັນ.',
   'canvas.mindMapSideToolbar.oneSentence': 'ການປ່ຽນແປງການສົນທະນາ',
   'canvas.mindMapSideToolbar.mindClassroom': 'ຫ້ອງບັນຍາຍຄິດ',
   'canvas.mindClassroom.title': 'ຫ້ອງບັນຍາຍຄິດ',
-  'canvas.mindClassroom.intro': 'ອະທິບາຍອ້ອມຮອບແຜນທີ່: ທ່ານສາມາດເລືອກການທົວດ້ວຍສຽງ canvas ຫຼືຄໍາອະທິບາຍແບບເລື່ອນສອງຖັນ.',
+  'canvas.mindClassroom.intro':
+    'ອະທິບາຍອ້ອມຮອບແຜນທີ່: ທ່ານສາມາດເລືອກການທົວດ້ວຍສຽງ canvas ຫຼືຄໍາອະທິບາຍແບບເລື່ອນສອງຖັນ.',
   'canvas.mindClassroom.lead': 'ໃຫ້ຄູສອນ AI ລົມກັບທ່ານກ່ຽວກັບແຜນທີ່ຈິດໃຈນີ້',
   'canvas.mindClassroom.mascotBubble': 'ຫ້ອງບັນຍາຍແນວຄິດຢູ່ທີ່ນີ້!',
   'canvas.mindClassroom.mascotDismiss': 'Tuck ກັບລຸ່ມສຸດ',
   'canvas.mindClassroom.audienceLine': 'ຜູ້ຊົມປັດຈຸບັນ: {level} (ຈາກລຸ່ມສຸດ [ເນື້ອໃນມືອາຊີບ])',
   'canvas.mindClassroom.start': 'ເລີ່ມອະທິບາຍ',
   'canvas.mindClassroom.startComingSoon': 'ຍັງບໍ່ເປີດເທື່ອ, ກະລຸນາລໍຖ້າ',
-  'canvas.mindClassroom.startPreview': 'ເລືອກ "{mastery}" · "{presentation}" · "{tone}" · ຜູ້ຊົມ "{audience}". ຫຼັງ​ຈາກ​ການ​ເຂົ້າ​ສູ່​ລະ​ບົບ​, ແຖວ​ຂຶ້ນ​ເພື່ອ​ສ້າງ​ບັນ​ທຶກ​ການ​ບັນ​ຍາຍ / ແຜນ​ການ​ສອນ​; ນັກທ່ອງທ່ຽວໃຊ້ແມ່ແບບທ້ອງຖິ່ນ.',
+  'canvas.mindClassroom.startPreview':
+    'ເລືອກ "{mastery}" · "{presentation}" · "{tone}" · ຜູ້ຊົມ "{audience}". ຫຼັງ​ຈາກ​ການ​ເຂົ້າ​ສູ່​ລະ​ບົບ​, ແຖວ​ຂຶ້ນ​ເພື່ອ​ສ້າງ​ບັນ​ທຶກ​ການ​ບັນ​ຍາຍ / ແຜນ​ການ​ສອນ​; ນັກທ່ອງທ່ຽວໃຊ້ແມ່ແບບທ້ອງຖິ່ນ.',
   'canvas.mindClassroom.queue.queued': 'ເຂົ້າຮ່ວມຄິວສອນແລ້ວ...',
   'canvas.mindClassroom.queue.planning': 'ກຳລັງສ້າງບົດບັນທຶກ/ແຜນການສອນ...',
   'canvas.mindClassroom.queue.transcriptBranch': 'ການຂຽນແຜນການຮຽນສາຂາ {name}',
@@ -1150,7 +1280,8 @@ export default {
   'canvas.mindClassroom.queue.cancel': 'ຍົກເລີກຄິວ',
   'canvas.mindClassroom.queue.restart': 'ຂຽນຄືນແຜນການສອນ',
   'canvas.mindClassroom.queue.restartHint': 'ສ້າງບົດບັນທຶກການບັນຍາຍ/ແຜນການສອນຄືນໃໝ່ດ້ວຍການເລືອກປະຈຸບັນ',
-  'canvas.mindClassroom.queue.guestHint': 'ນັກທ່ອງທ່ຽວໃຊ້ແມ່ແບບທ້ອງຖິ່ນສໍາລັບຄໍາອະທິບາຍ; ຫຼັງຈາກເຂົ້າສູ່ລະບົບ, ເຄື່ອງຈັກຈະສ້າງບັນທຶກການບັນຍາຍ/ແຜນການສອນ.',
+  'canvas.mindClassroom.queue.guestHint':
+    'ນັກທ່ອງທ່ຽວໃຊ້ແມ່ແບບທ້ອງຖິ່ນສໍາລັບຄໍາອະທິບາຍ; ຫຼັງຈາກເຂົ້າສູ່ລະບົບ, ເຄື່ອງຈັກຈະສ້າງບັນທຶກການບັນຍາຍ/ແຜນການສອນ.',
   'canvas.mindClassroom.queue.loginRequired': 'ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນກ່ອນທີ່ຈະເລີ່ມຄໍາອະທິບາຍ.',
   'canvas.mindClassroom.queue.preparing': 'ກຳລັງກະກຽມອະທິບາຍ...',
   'canvas.mindClassroom.settings.masteryTitle': 'ຂ້ອຍຄຸ້ນເຄີຍກັບຮູບນີ້ຫຼາຍປານໃດ',
@@ -1159,15 +1290,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'ການກະກຽມບົດຮຽນແລະການສອນ',
   'canvas.mindClassroom.settings.presentationTitle': 'ຂ້ອຍຕ້ອງການໃຫ້ຄໍາອະທິບາຍແນວໃດ',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'ເນັ້ນໃສ່ຄຳອະທິບາຍສຽງເທິງຜ້າໃບແຜນທີ່, ເລືອກສາຂາຫຼັກ ຫຼືຂໍ້ຕາມຂໍ້.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'ເນັ້ນໃສ່ຄຳອະທິບາຍສຽງເທິງຜ້າໃບແຜນທີ່, ເລືອກສາຂາຫຼັກ ຫຼືຂໍ້ຕາມຂໍ້.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'ຄໍາອະທິບາຍສະໄລ້',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI ສ້າງສະໄລ້, ມີແຜນທີ່ຢູ່ເບື້ອງຊ້າຍສໍາລັບການປຽບທຽບແລະຄໍາອະທິບາຍການຫັນຫນ້າຢູ່ເບື້ອງຂວາ.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'ພາຍໃຕ້ການພັດທະນາ, ຈະອອນໄລນ໌ໃນໄວໆນີ້',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'AI ສ້າງສະໄລ້, ມີແຜນທີ່ຢູ່ເບື້ອງຊ້າຍສໍາລັບການປຽບທຽບແລະຄໍາອະທິບາຍການຫັນຫນ້າຢູ່ເບື້ອງຂວາ.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'ພາຍໃຕ້ການພັດທະນາ, ຈະອອນໄລນ໌ໃນໄວໆນີ້',
   'canvas.mindClassroom.settings.tourScopeTitle': 'ລາຍ​ລະ​ອຽດ​ການ​ທ່ອງ​ທ່ຽວ​',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'ໂດຍສາຂາ',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'ສາຂາລະດັບທໍາອິດແມ່ນສອນເທື່ອລະກ້າວແລະຈັງຫວະມີຄວາມຫມັ້ນຄົງຫຼາຍ.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'ສາຂາລະດັບທໍາອິດແມ່ນສອນເທື່ອລະກ້າວແລະຈັງຫວະມີຄວາມຫມັ້ນຄົງຫຼາຍ.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'node ໂດຍ node',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'ລົງເລິກເຂົ້າໄປໃນທຸກ node, ເຫມາະສົມສໍາລັບການອ່ານແບບສຸມ.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'ລົງເລິກເຂົ້າໄປໃນທຸກ node, ເຫມາະສົມສໍາລັບການອ່ານແບບສຸມ.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'ຮູບແບບສະໄລ້ໂຊ',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'ສະໄລ້ທົ່ວໄປ',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'ລາຍ​ງານ​ກະ​ດານ​ດໍາ​',
@@ -1198,28 +1334,52 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'ເລີ່ມອ່ານດັງໆ',
   'canvas.mindClassroom.lecture.script.noBranches': 'ບາງຈຸດ',
   'canvas.mindClassroom.lecture.script.leafNode': 'ຍັງບໍ່ມີລາຍລະອຽດເພີ່ມເຕີມກ່ຽວກັບສາຂານີ້.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'ສະບາຍດີເພື່ອນຮ່ວມຫ້ອງຮຽນ. ມື້ນີ້ພວກເຮົາກໍາລັງຮຽນຮູ້ກ່ຽວກັບ "{topic}", ປະເຊີນຫນ້າກັບ "{audience}", ແລະເປີດເຜີຍໃນຈັງຫວະຂອງ "{mastery}". ຮູບທັງໝົດປະກອບມີ: {branches}. ເບິ່ງພາບລວມກ່ອນ, ແລະຫຼັງຈາກນັ້ນຈັດລຽງມັນອອກໂດຍສິ້ນ.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'ທໍາອິດຄິດວ່າ "{topic}" ເປັນຫົວຂໍ້ຂອງເລື່ອງ. ປະເຊີນຫນ້າກັບ "{audience}", ພວກເຮົາຈະໄປຈາກຮູບທັງຫມົດໄປຫາລາຍລະອຽດ: ມີບົດເຫຼົ່ານີ້ຢູ່ໃນເລື່ອງ -{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'ມາເບິ່ງ "{topic}" ນຳກັນກ່ອນ. ຖ້າເຈົ້າເປັນ "{audience}", ເຈົ້າຈະສັງເກດພາກສ່ວນໃດກ່ອນ? ຮູບພາບທັງໝົດປະກອບມີ: {branches}. ພວກເຮົາລົງໄປຖາມຄໍາຖາມແລະຕອບຄໍາຖາມ.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'ຢ່າຟ້າວຈົດຈຳບົດສະຫຼຸບເທື່ອ. ປະເຊີນໜ້າກັບ "{topic}", ເປັນຫຍັງເຈົ້າຄິດວ່າມັນຄຸ້ມຄ່າກັບການສ້າງຮູບ? ພວກເຮົາປະຕິບັດຕາມຄວາມເລິກຂອງ "{mastery}" ແລະຖາມຈາກສາຂາເຫຼົ່ານີ້: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'ລອງເບິ່ງ "{topic}" ({audience}). ລຳຕົ້ນ: {branches}. ຕໍ່ໄປ, ບັນລຸຈຸດຫນຶ່ງໂດຍຫນຶ່ງ.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'ການເປີດການອ່ານແບບສຸມ: ຫົວຂໍ້ແມ່ນ "{topic}". ກະລຸນາເຂົ້າໃຈໂຄງສ້າງໂດຍລວມກ່ອນ - {branches} - ແລະຫຼັງຈາກນັ້ນອ່ານມັນຢ່າງລະອຽດໃນແຕ່ລະສາຂາ. ການຕັ້ງຄ່າຜູ້ຊົມ: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'ເລີ່ມຕົ້ນດ້ວຍຕົວຢ່າງ. ຫົວຂໍ້ "{topic}" ສາມາດຄິດວ່າເປັນ scene ໃນຊີວິດຫຼືຫ້ອງຮຽນ; ກິ່ງງ່າຂອງຮູບທັງໝົດແມ່ນຄ້າຍຄືສາກທີ່ແຕກຕ່າງກັນ: {branches}. ຜູ້ຊົມ: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'ພາບລວມຂອງຈຸດທົດສອບ: "{topic}". ບັນທຶກຈຸດຕົ້ນຕໍຕາມໂຄງຮ່າງ ——{branches}. ຄວາມຫຍຸ້ງຍາກແມ່ນສອດຄ່ອງກັບ "{audience}" ແລະຈັງຫວະແມ່ນ "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'ສາຂາ {index}/{total}: ເບິ່ງ "{title}". ພາຍໃຕ້ມັນ: {children}. ກະລຸນາອ້າງອີງເຖິງຕຳແໜ່ງຂອງແຜນທີ່ເພື່ອເຂົ້າໃຈບົດບາດຂອງພາກນີ້ທັງໝົດ.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'ເລື່ອງໄປຮອດບົດ {index} "{title}". ປາກົດຢູ່ໃນບົດນີ້: {children}. ຄິດກ່ຽວກັບວິທີທີ່ພວກເຂົາກ້າວໄປສູ່ແຜນການລວມຂອງຮູບ.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'ໃຫ້ຂ້ອຍຖາມເຈົ້າວ່າ: ເມື່ອທ່ານກ່າວເຖິງ "{title}", ເຈົ້າຄິດແນວໃດ? ແຜນວາດໃຫ້: {children}. ໃຫ້ປຽບທຽບ ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'ຄໍາຖາມຕິດຕາມ: ເປັນຫຍັງ "{title}" ຈໍາເປັນຕ້ອງເປັນສາຂາແຍກຕ່າງຫາກ? ຄວາມສຳພັນຂອງມັນກັບຈຸດຍ່ອຍ "{children}" ແມ່ນຫຍັງ? ກະ​ລຸ​ນາ​ຕອບ​ມັນ​ຕົວ​ທ່ານ​ເອງ​ກ່ອນ, ແລະ​ຫຼັງ​ຈາກ​ນັ້ນ​ເບິ່ງ​ແຜນ​ທີ່ ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'ສະບາຍດີເພື່ອນຮ່ວມຫ້ອງຮຽນ. ມື້ນີ້ພວກເຮົາກໍາລັງຮຽນຮູ້ກ່ຽວກັບ "{topic}", ປະເຊີນຫນ້າກັບ "{audience}", ແລະເປີດເຜີຍໃນຈັງຫວະຂອງ "{mastery}". ຮູບທັງໝົດປະກອບມີ: {branches}. ເບິ່ງພາບລວມກ່ອນ, ແລະຫຼັງຈາກນັ້ນຈັດລຽງມັນອອກໂດຍສິ້ນ.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'ທໍາອິດຄິດວ່າ "{topic}" ເປັນຫົວຂໍ້ຂອງເລື່ອງ. ປະເຊີນຫນ້າກັບ "{audience}", ພວກເຮົາຈະໄປຈາກຮູບທັງຫມົດໄປຫາລາຍລະອຽດ: ມີບົດເຫຼົ່ານີ້ຢູ່ໃນເລື່ອງ -{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'ມາເບິ່ງ "{topic}" ນຳກັນກ່ອນ. ຖ້າເຈົ້າເປັນ "{audience}", ເຈົ້າຈະສັງເກດພາກສ່ວນໃດກ່ອນ? ຮູບພາບທັງໝົດປະກອບມີ: {branches}. ພວກເຮົາລົງໄປຖາມຄໍາຖາມແລະຕອບຄໍາຖາມ.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'ຢ່າຟ້າວຈົດຈຳບົດສະຫຼຸບເທື່ອ. ປະເຊີນໜ້າກັບ "{topic}", ເປັນຫຍັງເຈົ້າຄິດວ່າມັນຄຸ້ມຄ່າກັບການສ້າງຮູບ? ພວກເຮົາປະຕິບັດຕາມຄວາມເລິກຂອງ "{mastery}" ແລະຖາມຈາກສາຂາເຫຼົ່ານີ້: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'ລອງເບິ່ງ "{topic}" ({audience}). ລຳຕົ້ນ: {branches}. ຕໍ່ໄປ, ບັນລຸຈຸດຫນຶ່ງໂດຍຫນຶ່ງ.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'ການເປີດການອ່ານແບບສຸມ: ຫົວຂໍ້ແມ່ນ "{topic}". ກະລຸນາເຂົ້າໃຈໂຄງສ້າງໂດຍລວມກ່ອນ - {branches} - ແລະຫຼັງຈາກນັ້ນອ່ານມັນຢ່າງລະອຽດໃນແຕ່ລະສາຂາ. ການຕັ້ງຄ່າຜູ້ຊົມ: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'ເລີ່ມຕົ້ນດ້ວຍຕົວຢ່າງ. ຫົວຂໍ້ "{topic}" ສາມາດຄິດວ່າເປັນ scene ໃນຊີວິດຫຼືຫ້ອງຮຽນ; ກິ່ງງ່າຂອງຮູບທັງໝົດແມ່ນຄ້າຍຄືສາກທີ່ແຕກຕ່າງກັນ: {branches}. ຜູ້ຊົມ: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'ພາບລວມຂອງຈຸດທົດສອບ: "{topic}". ບັນທຶກຈຸດຕົ້ນຕໍຕາມໂຄງຮ່າງ ——{branches}. ຄວາມຫຍຸ້ງຍາກແມ່ນສອດຄ່ອງກັບ "{audience}" ແລະຈັງຫວະແມ່ນ "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'ສາຂາ {index}/{total}: ເບິ່ງ "{title}". ພາຍໃຕ້ມັນ: {children}. ກະລຸນາອ້າງອີງເຖິງຕຳແໜ່ງຂອງແຜນທີ່ເພື່ອເຂົ້າໃຈບົດບາດຂອງພາກນີ້ທັງໝົດ.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'ເລື່ອງໄປຮອດບົດ {index} "{title}". ປາກົດຢູ່ໃນບົດນີ້: {children}. ຄິດກ່ຽວກັບວິທີທີ່ພວກເຂົາກ້າວໄປສູ່ແຜນການລວມຂອງຮູບ.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'ໃຫ້ຂ້ອຍຖາມເຈົ້າວ່າ: ເມື່ອທ່ານກ່າວເຖິງ "{title}", ເຈົ້າຄິດແນວໃດ? ແຜນວາດໃຫ້: {children}. ໃຫ້ປຽບທຽບ ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'ຄໍາຖາມຕິດຕາມ: ເປັນຫຍັງ "{title}" ຈໍາເປັນຕ້ອງເປັນສາຂາແຍກຕ່າງຫາກ? ຄວາມສຳພັນຂອງມັນກັບຈຸດຍ່ອຍ "{children}" ແມ່ນຫຍັງ? ກະ​ລຸ​ນາ​ຕອບ​ມັນ​ຕົວ​ທ່ານ​ເອງ​ກ່ອນ, ແລະ​ຫຼັງ​ຈາກ​ນັ້ນ​ເບິ່ງ​ແຜນ​ທີ່ ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'ອ່ານ "{title}" ຢ່າງເຂັ້ມງວດ. ກະ​ລຸ​ນາ​ອ່ານ​ຂໍ້​ມູນ​ຂ່າວ​ສານ subordinate ຫນຶ່ງ​ໂດຍ​ຫນຶ່ງ​: {children}​. ສາຂານີ້ແມ່ນຢູ່ໃນວັກ {index}/{total}. ເອົາໃຈໃສ່ກັບຄໍາສັບແລະລະດັບ.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'ໃຫ້ຕົວຢ່າງທີ່ຈະຊ່ວຍໃຫ້ເຂົ້າໃຈ "{title}": ທ່ານສາມາດຄິດວ່າມັນເປັນ scene ສະເພາະທີ່ມີ {children} ໃນມັນ. ພວກເຮົາຢູ່ໃນສາຂາ {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'ຈຸດທົດສອບ {index}/{total}: "{title}". ຄະແນນຍ່ອຍ: {children}. ໃນ​ເວ​ລາ​ທີ່​ການ​ທົບ​ທວນ​ຄືນ​, ຈື່​ຈໍາ​ຫົວ​ຂໍ້​ທໍາ​ອິດ​ແລະ​ຫຼັງ​ຈາກ​ນັ້ນ​ຕື່ມ​ຂໍ້​ມູນ​ໃສ່​ໃນ​ລາຍ​ລະ​ອຽດ​.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'ການທົບທວນຄືນໂດຍລວມ: ພວກເຮົາຫາກໍ່ຮູ້ຈັກໂຄງກະດູກຂອງ "{topic}". ຂໍແນະນຳໃຫ້ທ່ານສະແກນຮູບທັງໝົດອີກເທື່ອໜຶ່ງ, ໝາຍສອງ ຫຼືສາມຈຸດທີ່ຍັງບໍ່ຄຸ້ນເຄີຍກັບເຈົ້າ, ແລະເລີ່ມຈາກບ່ອນນັ້ນໃນຄັ້ງຕໍ່ໄປ.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'ສະຫຼຸບການທົບທວນ: ທ່ານສາມາດບອກຈຸດຕົ້ນຕໍໂດຍການປິດປື້ມ "{topic}" ໄດ້ບໍ? ຖ້າພາກສ່ວນໃດນຶ່ງຕິດຢູ່, ພຽງແຕ່ກັບຄືນໄປຫາພາກສ່ວນໃນແຜນທີ່ ແລະຜ່ານມັນອີກຄັ້ງ.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'ການກະກຽມແລະປິດບົດຮຽນ: ເມື່ອສອນ "{topic}" ກັບ "{audience}", ທ່ານສາມາດປະຕິບັດຕາມລໍາດັບຂອງແຜນທີ່: ເປີດ - ຂະຫຍາຍ - ປິດ. ນອກນັ້ນທ່ານຍັງສາມາດແຍກສາຂາສະເພາະໃດຫນຶ່ງເຂົ້າໄປໃນຄໍາຖາມໃນຫ້ອງຮຽນ.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'ໃຊ້ປະໂຫຍກຫນຶ່ງເພື່ອອະທິບາຍຫົວຂໍ້ຫຼືຂໍ້ກໍານົດການດັດແກ້, ແລະສ້າງແລະປັບແຜນທີ່ຢ່າງສະຫຼາດ',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'ອ່ານ "{title}" ຢ່າງເຂັ້ມງວດ. ກະ​ລຸ​ນາ​ອ່ານ​ຂໍ້​ມູນ​ຂ່າວ​ສານ subordinate ຫນຶ່ງ​ໂດຍ​ຫນຶ່ງ​: {children}​. ສາຂານີ້ແມ່ນຢູ່ໃນວັກ {index}/{total}. ເອົາໃຈໃສ່ກັບຄໍາສັບແລະລະດັບ.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'ໃຫ້ຕົວຢ່າງທີ່ຈະຊ່ວຍໃຫ້ເຂົ້າໃຈ "{title}": ທ່ານສາມາດຄິດວ່າມັນເປັນ scene ສະເພາະທີ່ມີ {children} ໃນມັນ. ພວກເຮົາຢູ່ໃນສາຂາ {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'ຈຸດທົດສອບ {index}/{total}: "{title}". ຄະແນນຍ່ອຍ: {children}. ໃນ​ເວ​ລາ​ທີ່​ການ​ທົບ​ທວນ​ຄືນ​, ຈື່​ຈໍາ​ຫົວ​ຂໍ້​ທໍາ​ອິດ​ແລະ​ຫຼັງ​ຈາກ​ນັ້ນ​ຕື່ມ​ຂໍ້​ມູນ​ໃສ່​ໃນ​ລາຍ​ລະ​ອຽດ​.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'ການທົບທວນຄືນໂດຍລວມ: ພວກເຮົາຫາກໍ່ຮູ້ຈັກໂຄງກະດູກຂອງ "{topic}". ຂໍແນະນຳໃຫ້ທ່ານສະແກນຮູບທັງໝົດອີກເທື່ອໜຶ່ງ, ໝາຍສອງ ຫຼືສາມຈຸດທີ່ຍັງບໍ່ຄຸ້ນເຄີຍກັບເຈົ້າ, ແລະເລີ່ມຈາກບ່ອນນັ້ນໃນຄັ້ງຕໍ່ໄປ.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'ສະຫຼຸບການທົບທວນ: ທ່ານສາມາດບອກຈຸດຕົ້ນຕໍໂດຍການປິດປື້ມ "{topic}" ໄດ້ບໍ? ຖ້າພາກສ່ວນໃດນຶ່ງຕິດຢູ່, ພຽງແຕ່ກັບຄືນໄປຫາພາກສ່ວນໃນແຜນທີ່ ແລະຜ່ານມັນອີກຄັ້ງ.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'ການກະກຽມແລະປິດບົດຮຽນ: ເມື່ອສອນ "{topic}" ກັບ "{audience}", ທ່ານສາມາດປະຕິບັດຕາມລໍາດັບຂອງແຜນທີ່: ເປີດ - ຂະຫຍາຍ - ປິດ. ນອກນັ້ນທ່ານຍັງສາມາດແຍກສາຂາສະເພາະໃດຫນຶ່ງເຂົ້າໄປໃນຄໍາຖາມໃນຫ້ອງຮຽນ.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'ໃຊ້ປະໂຫຍກຫນຶ່ງເພື່ອອະທິບາຍຫົວຂໍ້ຫຼືຂໍ້ກໍານົດການດັດແກ້, ແລະສ້າງແລະປັບແຜນທີ່ຢ່າງສະຫຼາດ',
   'canvas.mindMapSideToolbar.documentSummary': 'ສະຫຼຸບເອກະສານ',
-  'fileCenter.intro': 'ແພັກເກັດເປັນຊຸດຂອງແຫຼ່ງທີ່ຈັດຢູ່ໃນຕາຕະລາງປະຈຸບັນ. ເມື່ອທ່ານເພີ່ມໄຟລ໌, ບັນທຶກ, ຫຼືຫນ້າເວັບ, ແຜນວາດຈະເຮັດສໍາເລັດສາຂາໂດຍອັດຕະໂນມັດໂດຍອີງໃສ່ແຫຼ່ງເຫຼົ່ານັ້ນ.',
+  'fileCenter.intro':
+    'ແພັກເກັດເປັນຊຸດຂອງແຫຼ່ງທີ່ຈັດຢູ່ໃນຕາຕະລາງປະຈຸບັນ. ເມື່ອທ່ານເພີ່ມໄຟລ໌, ບັນທຶກ, ຫຼືຫນ້າເວັບ, ແຜນວາດຈະເຮັດສໍາເລັດສາຂາໂດຍອັດຕະໂນມັດໂດຍອີງໃສ່ແຫຼ່ງເຫຼົ່ານັ້ນ.',
   'fileCenter.defaultPackageName': 'ຊຸດຂໍ້ມູນທີ່ບໍ່ມີຊື່',
   'fileCenter.packageNameLabel': 'ຊື່ແພັກເກດ',
   'fileCenter.createPackage': 'ສ້າງຊຸດ',
@@ -1254,9 +1414,12 @@ export default {
   'canvas.mindMapSideToolbar.outlineEmpty': 'ຍັງບໍ່ມີເນື້ອໃນຂອງ node ເທື່ອ',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI ການຜະລິດອັດສະລິຍະ',
   'canvas.mindMapSideToolbar.outlineEditHint': 'ຄລິກສອງເທື່ອໃສ່ຂໍ້ຄວາມ node ເພື່ອແກ້ໄຂໂດຍກົງໃນເວລາຈິງ.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'ໃຊ້ໂຄງຮ່າງເພື່ອແກ້ໄຂໂຄງສ້າງແຜນທີ່, ລາກແລ້ວວາງລົງເພື່ອປັບລຳດັບ, ແລະວາງຫຼາຍແຖວເພື່ອເພີ່ມພວກມັນເປັນຊຸດ.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'ລາກແລະວາງເພື່ອປັບຄໍາສັ່ງ; ເອົາມັນໄວ້ຂ້າງເທິງ / ຂ້າງລຸ່ມນີ້ node ສໍາລັບການຫັນເປັນພີ່ນ້ອງ, ແລະເຮັດໃຫ້ມັນຢູ່ກາງສໍາລັບ node ເດັກ',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'ຫຼັງ​ຈາກ​ການ​ເລືອກ node ແລະ​ວາງ​ຫຼາຍ​ແຖວ​ຂອງ​ຂໍ້​ຄວາມ​, nodes ຂອງ​ລະ​ດັບ​ດຽວ​ກັນ​ສາ​ມາດ​ໄດ້​ຮັບ​ການ​ເພີ່ມ​ໃນ batches​',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'ໃຊ້ໂຄງຮ່າງເພື່ອແກ້ໄຂໂຄງສ້າງແຜນທີ່, ລາກແລ້ວວາງລົງເພື່ອປັບລຳດັບ, ແລະວາງຫຼາຍແຖວເພື່ອເພີ່ມພວກມັນເປັນຊຸດ.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'ລາກແລະວາງເພື່ອປັບຄໍາສັ່ງ; ເອົາມັນໄວ້ຂ້າງເທິງ / ຂ້າງລຸ່ມນີ້ node ສໍາລັບການຫັນເປັນພີ່ນ້ອງ, ແລະເຮັດໃຫ້ມັນຢູ່ກາງສໍາລັບ node ເດັກ',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'ຫຼັງ​ຈາກ​ການ​ເລືອກ node ແລະ​ວາງ​ຫຼາຍ​ແຖວ​ຂອງ​ຂໍ້​ຄວາມ​, nodes ຂອງ​ລະ​ດັບ​ດຽວ​ກັນ​ສາ​ມາດ​ໄດ້​ຮັບ​ການ​ເພີ່ມ​ໃນ batches​',
   'canvas.mindMapPaste.inserted': '{count} ແຊກ nodes ພີ່ນ້ອງ',
   'canvas.mindMapPaste.truncated': 'ເກີນຂີດຈຳກັດ, ພຽງແຕ່ໃສ່ 50 ແຖວທຳອິດເທົ່ານັ້ນ',
   'canvas.mindMapSideToolbar.realtimeSync': 'ການຊິ້ງຂໍ້ມູນແບບສົດໆ',
@@ -1266,25 +1429,33 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'ລຶບສາຂາ',
   'canvas.mindMapSideToolbar.expandBranch': 'ຂະຫຍາຍສາຂາ',
   'canvas.mindMapSideToolbar.collapseBranch': 'ສາຂາ',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'ອີງໃສ່ຫົວຂໍ້ປະຈຸບັນ, ຂະຫຍາຍໂຄງສ້າງແຜນທີ່ຈິດໃຈຢ່າງສະຫຼາດໃນປະໂຫຍກດຽວ.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'ອີງໃສ່ຫົວຂໍ້ປະຈຸບັນ, ຂະຫຍາຍໂຄງສ້າງແຜນທີ່ຈິດໃຈຢ່າງສະຫຼາດໃນປະໂຫຍກດຽວ.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'ເປີດແຜນວາດວົງເລັບເປັນຮູ',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'ອອກຈາກແຜນວາດວົງເລັບທີ່ເປັນຮູ',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'ຟື້ນຟູເປັນຮູບເຕັມ',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'ໄອຄອນຟື້ນຟູ',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Restore ຈະຂຽນທັບຮູບພາບປັດຈຸບັນດ້ວຍຮູບພາບກ່ອນທີ່ຈະເຂົ້າໄປໃນຮູ. ໂນດທີ່ເປັນຮູຈະຖືກຕື່ມໃສ່, ແລະຂໍ້ຄວາມທີ່ທ່ານປ່ຽນຈະຖືກປົກປິດ. ສືບຕໍ່?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'ເລືອກວິທີການສ້າງແຜນວາດ scaffolding ເປັນຮູ, ເຫມາະສົມສໍາລັບການປະຕິບັດໃນຫ້ອງຮຽນແລະການທົບທວນຄືນ.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Restore ຈະຂຽນທັບຮູບພາບປັດຈຸບັນດ້ວຍຮູບພາບກ່ອນທີ່ຈະເຂົ້າໄປໃນຮູ. ໂນດທີ່ເປັນຮູຈະຖືກຕື່ມໃສ່, ແລະຂໍ້ຄວາມທີ່ທ່ານປ່ຽນຈະຖືກປົກປິດ. ສືບຕໍ່?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'ເລືອກວິທີການສ້າງແຜນວາດ scaffolding ເປັນຮູ, ເຫມາະສົມສໍາລັບການປະຕິບັດໃນຫ້ອງຮຽນແລະການທົບທວນຄືນ.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'ປ່ອຍຫວ່າງທັງໝົດ',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'ຍົກເວັ້ນຫົວຂໍ້ກາງ, ຂໍ້ອື່ນໆທັງໝົດແມ່ນເປັນຮູ, ແລະຄຳຕອບອ້າງອີງຈະສະແດງຢູ່ລຸ່ມແຜນວາດ.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'ຍົກເວັ້ນຫົວຂໍ້ກາງ, ຂໍ້ອື່ນໆທັງໝົດແມ່ນເປັນຮູ, ແລະຄຳຕອບອ້າງອີງຈະສະແດງຢູ່ລຸ່ມແຜນວາດ.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'ຮູດັງທັງໝົດ',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'ປ່ອຍຫວ່າງໄວ້ແບບສຸ່ມ',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'ລະບົບອັດຕະໂນມັດ hollows ອອກປະມານ 20% ຂອງ nodes random, ແລະຄໍາຕອບອ້າງອີງແມ່ນສະແດງຢູ່ຂ້າງລຸ່ມນີ້ແຜນວາດ.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} nodes ໄດ້ຖືກ hollow ອອກ · Esc ເພື່ອປິດ',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'ລະບົບອັດຕະໂນມັດ hollows ອອກປະມານ 20% ຂອງ nodes random, ແລະຄໍາຕອບອ້າງອີງແມ່ນສະແດງຢູ່ຂ້າງລຸ່ມນີ້ແຜນວາດ.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} nodes ໄດ້ຖືກ hollow ອອກ · Esc ເພື່ອປິດ',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'ຮູຂຸມຂົນທີ່ກໍາຫນົດເອງ',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'ຫນູປ່ຽນເປັນ hammer, ໃຫ້ຄລິກໃສ່ຂໍ້ເພື່ອ hollow ມັນອອກ; ຄລິກອີກຄັ້ງເພື່ອຟື້ນຟູ.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'ຫນູປ່ຽນເປັນ hammer, ໃຫ້ຄລິກໃສ່ຂໍ້ເພື່ອ hollow ມັນອອກ; ຄລິກອີກຄັ້ງເພື່ອຟື້ນຟູ.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'ເປີດແລ້ວ · Holed out {count} nodes',
   'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'ໃນໂຫມດເປັນຮູ · ກະລຸນາຄລິກທີ່ໂນດເທິງຜ້າໃບ',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'ໂຫມດ knockout ແບບກຳນົດເອງ',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'ຄລິກທີ່ node ເພື່ອ hollow ອອກ, ຄລິກອີກເທື່ອຫນຶ່ງເພື່ອຟື້ນຟູ · {count} has been hollowed · Esc to exit',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'ຄລິກທີ່ node ເພື່ອ hollow ອອກ, ຄລິກອີກເທື່ອຫນຶ່ງເພື່ອຟື້ນຟູ · {count} has been hollowed · Esc to exit',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'ຈົບ',
   'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'node ກາງ ແລະ node ໂຄງສ້າງບໍ່ສາມາດຖືກຮູອອກ',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'nodes ຮູ',
@@ -1292,14 +1463,17 @@ export default {
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'ຟື້ນຟູຂໍ້ຄວາມ node',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'ເຊື່ອງຄຳຕອບອ້າງອີງ',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'ຮັກສາຄໍາຕອບອ້າງອີງ',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'ເມື່ອປິດ, ຄໍາຕອບຈະບໍ່ສະແດງຢູ່ໃນຜ້າໃບໃນພື້ນທີ່ knockout',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'ເມື່ອປິດ, ຄໍາຕອບຈະບໍ່ສະແດງຢູ່ໃນຜ້າໃບໃນພື້ນທີ່ knockout',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'ຄໍາຕອບອ້າງອິງ Canvas',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'ສະແດງໃຫ້ເຫັນ',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'ເຊື່ອງ',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'ປຸ່ມລັດ: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'ເປີດ MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'ສ້າງເອກະສານການສຶກສາດ້ວຍການຄລິກດຽວເພື່ອເຮັດໃຫ້ການທົບທວນຄືນມີປະສິດທິພາບຫຼາຍຂຶ້ນ',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'ສົ່ງອອກຮູບພາບຫຼື PDFs ເພື່ອພິມແລະແບ່ງປັນກັບນັກຮຽນສໍາລັບການປະຕິບັດ.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'ສ້າງເອກະສານການສຶກສາດ້ວຍການຄລິກດຽວເພື່ອເຮັດໃຫ້ການທົບທວນຄືນມີປະສິດທິພາບຫຼາຍຂຶ້ນ',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'ສົ່ງອອກຮູບພາບຫຼື PDFs ເພື່ອພິມແລະແບ່ງປັນກັບນັກຮຽນສໍາລັບການປະຕິບັດ.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'ຮູ້',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'ຢ່າເຕືອນອີກ',
   'diagram.flow.newCause': 'ເຫດຜົນໃຫມ່',
@@ -1415,6 +1589,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'ຕາຕະລາງຟອງ',
   'landing.diagramGrid.circle_map.desc': 'ເຊື່ອມໂຍງ',
   'landing.diagramGrid.circle_map.title': 'ແຜນວາດວົງມົນ',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'ການກໍ່ສ້າງລະບົບຄວາມຮູ້',
   'landing.diagramGrid.concept_map.title': 'ແຜນ​ທີ່​ແນວ​ຄວາມ​ຄິດ​',
   'landing.diagramGrid.double_bubble_map.desc': 'ປຽບທຽບແລະກົງກັນຂ້າມ',
@@ -1430,7 +1605,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'ແຜນວາດຕົ້ນໄມ້',
   'landing.diagramGrid.voice_notes.desc': 'ການບັນທຶກແຜນທີ່ທີ່ສ້າງຂຶ້ນ',
   'landing.diagramGrid.voice_notes.title': 'ບັນທຶກສຽງ',
-  'landing.template.freePlaceholder': 'ອະ​ທິ​ບາຍ​ຫົວ​ຂໍ້​ຫຼື​ຂໍ້​ກໍາ​ນົດ​ໂຄງ​ປະ​ກອບ​ການ​, ເຊັ່ນ​: ສາ​ຂາ​, ຂັ້ນ​ຕອນ​, ປະ​ເພດ ... ຫຼື​ເລືອກ​ເອົາ​ແມ່​ແບບ​ຮູບ​ພາບ​ຈາກ​ຂ້າງ​ລຸ່ມ​ນີ້',
+  'landing.template.freePlaceholder':
+    'ອະ​ທິ​ບາຍ​ຫົວ​ຂໍ້​ຫຼື​ຂໍ້​ກໍາ​ນົດ​ໂຄງ​ປະ​ກອບ​ການ​, ເຊັ່ນ​: ສາ​ຂາ​, ຂັ້ນ​ຕອນ​, ປະ​ເພດ ... ຫຼື​ເລືອກ​ເອົາ​ແມ່​ແບບ​ຮູບ​ພາບ​ຈາກ​ຂ້າງ​ລຸ່ມ​ນີ້',
   'landing.template.slot.criterion': 'ເງື່ອນໄຂການຈັດປະເພດ',
   'landing.template.slot.event': 'ເຫດການ',
   'landing.template.slot.itemA': 'ສິ່ງ A',
@@ -1462,7 +1638,8 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'ບໍ່ສາມາດໂຫຼດເຊດຊັນໃນວິທະຍາເຂດໄດ້',
   'mindgraphLanding.networkError': 'ເຄືອຂ່າຍຜິດພາດ',
   'mindgraphLanding.networkErrorJoin': 'ເຄືອຂ່າຍຜິດພາດ, ການເຂົ້າຮ່ວມລົ້ມເຫລວ',
-  'mindgraphLanding.orgSessionsEmpty': 'ໃນປັດຈຸບັນບໍ່ມີກອງປະຊຸມການຮ່ວມມືໃນວິທະຍາເຂດທີ່ຈະເຂົ້າຮ່ວມ (ເພື່ອນຮ່ວມງານຈໍາເປັນຕ້ອງໄດ້ເປີດ "ການຮ່ວມມືໃນວິທະຍາເຂດ").',
+  'mindgraphLanding.orgSessionsEmpty':
+    'ໃນປັດຈຸບັນບໍ່ມີກອງປະຊຸມການຮ່ວມມືໃນວິທະຍາເຂດທີ່ຈະເຂົ້າຮ່ວມ (ເພື່ອນຮ່ວມງານຈໍາເປັນຕ້ອງໄດ້ເປີດ "ການຮ່ວມມືໃນວິທະຍາເຂດ").',
   'mindgraphLanding.participantsOnline': '{n} ຄົນອອນໄລນ໌',
   'mindgraphLanding.schoolCollab': 'ການຮ່ວມມືໃນວິທະຍາເຂດ',
   'mindgraphLanding.sharedCodeHint': 'ໃສ່ລະຫັດເຊີນ (xxx-xxx) ເພື່ອເຂົ້າຮ່ວມກອງປະຊຸມຮ່ວມມືຂອງພາກສ່ວນອື່ນ.',
@@ -1521,6 +1698,14 @@ export default {
   'canvas.ribbon.tabResearchHint': 'ການຮ່ວມມືລະຫວ່າງໂຮງຮຽນ ແລະ ໂຮງຮຽນ',
   'canvas.ribbon.tip.structure': 'ສະຫຼັບໂຄງຮ່າງທີ່ສົມດູນ ຫຼື ຂະຫຍາຍທາງຂວາ',
   'canvas.ribbon.tip.save': 'ບັນທຶກແຜນທີ່ໃຈນີ້ແລະບັນທຶກສະບັບປະຫວັດສາດ',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'ລ້າງຜ້າໃບແລະກັບຄືນໄປຫາແຜນທີ່ເປົ່າ',
   'canvas.ribbon.tip.formatPainter': 'ຄັດລອກຮູບແບບຂອງໂຫນດແລະຄລິກໃສ່ຂໍ້ອື່ນໆ',
   'canvas.ribbon.tip.appearance': 'ປ່ຽນສີ ແລະຮູບແບບແຜນທີ່',
@@ -1550,7 +1735,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'ແບ່ງປັນໃຫ້ສະມາຄົມການສອນແລະການຄົ້ນຄວ້າ',
   'canvas.ribbon.shareToSeminarTip': 'ສົ່ງແຜນທີ່ທີ່ບັນທຶກໄວ້ໃນປັດຈຸບັນໄປຫາກອງປະຊຸມສໍາມະນາຢ່າງຕໍ່ເນື່ອງ',
   'canvas.ribbon.shareToSeminarEmpty': 'ບໍ່ມີການສໍາມະນາການສອນຢ່າງຕໍ່ເນື່ອງ',
-  'canvas.ribbon.shareToSeminarHint': 'ເລີ່ມ ຫຼື ເຂົ້າຮ່ວມການສຳມະນາການສອນໃນ MindMate ກ່ອນ, ແລ້ວກັບມາແບ່ງປັນແຜນທີ່ນີ້.',
+  'canvas.ribbon.shareToSeminarHint':
+    'ເລີ່ມ ຫຼື ເຂົ້າຮ່ວມການສຳມະນາການສອນໃນ MindMate ກ່ອນ, ແລ້ວກັບມາແບ່ງປັນແຜນທີ່ນີ້.',
   'canvas.ribbon.shareToSeminarConfirm': 'ແບ່ງປັນ',
   'canvas.ribbon.shareToSeminarNote': 'PS (ທາງເລືອກ)',
   'canvas.ribbon.shareToSeminarDone': 'ແບ່ງປັນກັບ "{title}"',
@@ -1615,7 +1801,8 @@ export default {
   'canvas.ribbon.docGenerate': 'ການຜະລິດເອກະສານ',
   'canvas.ribbon.webGenerate': 'ການສ້າງລິ້ງເວັບ',
   'canvas.ribbon.voiceSummary': 'ສະຫຼຸບການບັນທຶກ',
-  'canvas.ribbon.sourceLocked': 'ແຜນທີ່ປະຈຸບັນໄດ້ໃຊ້ {source} ເປັນແຫຼ່ງ. ກະລຸນາສ້າງແຜນທີ່ໃໝ່ກ່ອນທີ່ຈະປ່ຽນໄປໃຊ້ວິທີການລຸ້ນອື່ນ.',
+  'canvas.ribbon.sourceLocked':
+    'ແຜນທີ່ປະຈຸບັນໄດ້ໃຊ້ {source} ເປັນແຫຼ່ງ. ກະລຸນາສ້າງແຜນທີ່ໃໝ່ກ່ອນທີ່ຈະປ່ຽນໄປໃຊ້ວິທີການລຸ້ນອື່ນ.',
   'canvas.ribbon.sourceKind.doc': 'ເອກະສານ',
   'canvas.ribbon.sourceKind.web': 'ລິ້ງເວັບ',
   'canvas.ribbon.sourceKind.voice': 'ການບັນທຶກ',
@@ -1628,15 +1815,20 @@ export default {
   'canvas.ribbon.insertIcon': 'ໄອຄອນ',
   'canvas.ribbon.insertLink': 'ເຊື່ອມຕໍ່',
   'canvas.ribbon.makeLearningSheet': 'ສ້າງເອກະສານການສຶກສາ',
-  'canvas.ribbon.makeLearningSheetHint': 'ສ້າງເອກະສານການສຶກສາດ້ວຍການຄລິກດຽວເພື່ອເຮັດໃຫ້ການທົບທວນຄືນມີປະສິດທິພາບຫຼາຍຂຶ້ນ',
+  'canvas.ribbon.makeLearningSheetHint':
+    'ສ້າງເອກະສານການສຶກສາດ້ວຍການຄລິກດຽວເພື່ອເຮັດໃຫ້ການທົບທວນຄືນມີປະສິດທິພາບຫຼາຍຂຶ້ນ',
   'canvas.dragPractice.toolbar': 'ການ​ອອກ​ກໍາ​ລັງ​ກາຍ​ລາກ​ແລະ​ລົງ​',
-  'canvas.dragPractice.toolbarTip': 'ການ​ສໍາ​ເລັດ​ການ​ລາກ​ແລະ​ການ​ຫຼຸດ​ລົງ​ໃນ​ຫ້ອງ​ຮຽນ​: ເປັນ​ເອ​ກະ​ລາດ​ເປັນ​ຮູ​ອອກ​, drag chunks ກັບ​ຄືນ​ໄປ​ບ່ອນ​ຮູບ​ພາບ​ສໍາ​ລັບ​ການ​ກວດ​ສອບ',
+  'canvas.dragPractice.toolbarTip':
+    'ການ​ສໍາ​ເລັດ​ການ​ລາກ​ແລະ​ການ​ຫຼຸດ​ລົງ​ໃນ​ຫ້ອງ​ຮຽນ​: ເປັນ​ເອ​ກະ​ລາດ​ເປັນ​ຮູ​ອອກ​, drag chunks ກັບ​ຄືນ​ໄປ​ບ່ອນ​ຮູບ​ພາບ​ສໍາ​ລັບ​ການ​ກວດ​ສອບ',
   'canvas.dragPractice.title': 'ການ​ອອກ​ກໍາ​ລັງ​ກາຍ​ລາກ​ແລະ​ລົງ​',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'ຄລິກທີ່ node ເພື່ອເຮັດໃຫ້ມັນຫວ່າງເປົ່າ · {count} ເລືອກ · ຄລິກຂ້າງລຸ່ມນີ້ເພື່ອເລີ່ມຕົ້ນເມື່ອສໍາເລັດ',
-  'canvas.dragPractice.pickThenStart': 'ກະ​ລຸ​ນາ​ຄລິກ​ໃສ່ node ເພື່ອ​ຕັ້ງ​ມັນ​ເປັນ​ຊ່ອງ​ຫວ່າງ​, ແລະ​ຫຼັງ​ຈາກ​ນັ້ນ​ໃຫ້​ຄລິກ​ໃສ່ "ເລີ່ມ​ຕົ້ນ​ການ​ປະ​ຕິ​ບັດ​" ຢູ່​ເບື້ອງ​ຂວາ​.',
+  'canvas.dragPractice.pickHint':
+    'ຄລິກທີ່ node ເພື່ອເຮັດໃຫ້ມັນຫວ່າງເປົ່າ · {count} ເລືອກ · ຄລິກຂ້າງລຸ່ມນີ້ເພື່ອເລີ່ມຕົ້ນເມື່ອສໍາເລັດ',
+  'canvas.dragPractice.pickThenStart':
+    'ກະ​ລຸ​ນາ​ຄລິກ​ໃສ່ node ເພື່ອ​ຕັ້ງ​ມັນ​ເປັນ​ຊ່ອງ​ຫວ່າງ​, ແລະ​ຫຼັງ​ຈາກ​ນັ້ນ​ໃຫ້​ຄລິກ​ໃສ່ "ເລີ່ມ​ຕົ້ນ​ການ​ປະ​ຕິ​ບັດ​" ຢູ່​ເບື້ອງ​ຂວາ​.',
   'canvas.dragPractice.start': 'ເລີ່ມປະຕິບັດ',
   'canvas.dragPractice.restart': 'ຣີສະຕາດ',
   'canvas.dragPractice.restarted': 'ການປະຕິບັດໄດ້ຖືກເລີ່ມຕົ້ນໃຫມ່',
@@ -1689,7 +1881,8 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'ເປັນຮູອອກວົງເລັບ',
   'canvas.ribbon.aiHero.learningSheet.title': 'ແຜນວາດວົງເລັບເປັນຮູ',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'ເລືອກການສຸ່ມ ຫຼື ປັບແຕ່ງເປັນຮູ, ເໝາະສຳລັບການປະຕິບັດໃນຫ້ອງຮຽນ ແລະ ທົບທວນຄືນ',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'ເລືອກການສຸ່ມ ຫຼື ປັບແຕ່ງເປັນຮູ, ເໝາະສຳລັບການປະຕິບັດໃນຫ້ອງຮຽນ ແລະ ທົບທວນຄືນ',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'ລະດົມສະໝອງ',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI ລະດົມຄວາມຄິດ',
@@ -1736,7 +1929,8 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '"ປ່ຽນຫົວຂໍ້ອາຊີວະສຶກສາ"',
   'canvas.voiceCommandGuide.example.delete_node': '"ລຶບສາຂາຂອງຈີນ"',
   'canvas.voiceCommandGuide.example.explain_node': '"ອະທິບາຍຈີນ"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations': '"ເຮັດການແນະນໍາສະມາຄົມສໍາລັບ node ນີ້."',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations':
+    '"ເຮັດການແນະນໍາສະມາຄົມສໍາລັບ node ນີ້."',
   'canvas.gestureGuide.dragNode': 'node ມືຖື',
   'canvas.gestureGuide.dragNodeHint': 'ລາກນິ້ວດຽວ',
   'canvas.gestureGuide.slashDeleteHint': 'ປັດຈາກເທິງລົງລຸ່ມດ້ວຍນິ້ວມືດຽວ ຫຼືຄລິກຊ້າຍ',

@@ -23,6 +23,11 @@ export default {
   'canvas.export.svgError': 'د SVG صادرات ناکام شول، مهرباني وکړئ بیا هڅه وکړئ',
   'canvas.export.svgSuccess': 'د SVG صادرات بریالي',
   'canvas.export.unknownFormat': 'د صادراتو نامعلوم شکل: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'هیڅ ځواب شامل نه دی',
   'canvas.exportOptions.answerInclude': 'د ځوابونو سره',
   'canvas.exportOptions.answerLabel': 'ځواب',
@@ -33,8 +38,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'افقی',
   'canvas.exportOptions.layoutPortrait': 'انځور',
   'canvas.worksheetText.cancel': 'لغوه کړئ',
-  'canvas.worksheetText.defaultInstruction': 'د ډیاګرام ټول جوړښت ته وده ورکولو لپاره په خالي ځای کې ورته مینځپانګه اضافه کړئ.',
-  'canvas.worksheetText.dragDiagramHint': 'د موقعیت تنظیم کولو لپاره کش کړئ · د زوم کولو لپاره کونجونه کش کړئ',
+  'canvas.worksheetText.defaultInstruction':
+    'د ډیاګرام ټول جوړښت ته وده ورکولو لپاره په خالي ځای کې ورته مینځپانګه اضافه کړئ.',
+  'canvas.worksheetText.dragDiagramHint':
+    'د موقعیت تنظیم کولو لپاره کش کړئ · د زوم کولو لپاره کونجونه کش کړئ',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -42,8 +49,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -57,17 +66,21 @@ export default {
   'canvas.worksheetText.hide': 'پټول',
   'canvas.worksheetText.instructionLabel': 'د تفصیل متن',
   'canvas.worksheetText.instructionPrefix': 'اړتیا لري:',
-  'canvas.worksheetText.modalHint': 'د PDF صادرول د چاپ لپاره اسانه دي؛ کله چې د سند صادرول، ساحې لکه نوم ایډیټ کیدی شي، او عکس یو انځور پاتې کیږي.',
-  'canvas.worksheetText.headerCaptureFailed': 'د مطالعې شیټ سرلیک تولید ناکام شو او د سرلیک پرته PDF صادر شوی.',
+  'canvas.worksheetText.modalHint':
+    'د PDF صادرول د چاپ لپاره اسانه دي؛ کله چې د سند صادرول، ساحې لکه نوم ایډیټ کیدی شي، او عکس یو انځور پاتې کیږي.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'د مطالعې شیټ سرلیک تولید ناکام شو او د سرلیک پرته PDF صادر شوی.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'په واحد حالت کې مطالعه وکړئ',
   'canvas.worksheetText.learningSheetModeOn': 'چالانول',
   'canvas.worksheetText.learningSheetModeOff': 'بندول',
   'canvas.worksheetText.learningSheetPanelTitle': 'یو واحد سرلیک مطالعه کړئ',
-  'canvas.worksheetText.learningSheetPanelHint': 'لاندې اختیارونه یوازې د مطالعې شیټ حالت کې شتون لري او د عکس څخه پورته به څرګند شي.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'لاندې اختیارونه یوازې د مطالعې شیټ حالت کې شتون لري او د عکس څخه پورته به څرګند شي.',
   'canvas.worksheetText.exportSettings': 'د صادرولو اختیارونه',
   'canvas.worksheetText.previewDiagram': 'بیلګه',
-  'canvas.worksheetText.previewEmpty': 'د ساحې د بدلولو وروسته، تاسو کولی شئ د مطالعې پاڼې سرلیک وګورئ.',
+  'canvas.worksheetText.previewEmpty':
+    'د ساحې د بدلولو وروسته، تاسو کولی شئ د مطالعې پاڼې سرلیک وګورئ.',
   'canvas.worksheetText.previewFailed': 'د ګرافیکي مخکتنې د جوړولو توان نلري.',
   'canvas.worksheetText.previewLabel': 'مخکتنه',
   'canvas.worksheetText.previewLoading': 'عکس اخیستل…',
@@ -99,17 +112,27 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'غلط ګراف فایل، مهرباني وکړئ د MG فایل د MindGraph لخوا صادر شوی یا د CmapTools CMAP فایل غوره کړئ, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile':
+    'غلط ګراف فایل، مهرباني وکړئ د MG فایل د MindGraph لخوا صادر شوی یا د CmapTools CMAP فایل غوره کړئ, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'د انځور فایل پارس کولو توان نلري، مهرباني وکړئ بیا هڅه وکړئ',
-  'canvas.import.cmapHeuristicSemantics': 'دا د CmapTools فایل د اتصال اړیکې کمولو لپاره د متن ترتیب ریګریشن کاروي. مهرباني وکړئ دا په کینوس کې د اصلي عکس پروړاندې تایید کړئ.',
-  'canvas.import.cmapConnectionFallback': 'سیمانټیک اړیکې د وړاندیزي شیانو پرځای د IHMC ګراف اړیکو پراساس ترلاسه کیږي.',
-  'canvas.import.cmapEmptyLayout': 'نوډ همغږي نه دي بحال شوي او ترتیب په اوتومات ډول بیا رامینځته شوی.',
-  'canvas.import.cmapLayoutLabelCollision': 'د نقل شوي مفهوم ټاګونه د ترتیب اینکرونه شریکوي، او ځینې وارداتي پوستونه ممکن ناسم وي.',
-  'canvas.import.cmapLayoutFailed': 'په ترتیب تجزیه کې یو استثنا رامنځته شوه، او همغږي په اتوماتيک ډول د دې پرځای تولید شوي.',
-  'canvas.reset.confirmBody': 'ایا تاسو ډاډه یاست چې تاسو بیا تنظیم کول غواړئ؟ اوسنی نمایندګي، نوډ پیلټ، او نور هرڅه به ورک شي او بیرته نشي ساتل کیدی.',
+  'canvas.import.cmapHeuristicSemantics':
+    'دا د CmapTools فایل د اتصال اړیکې کمولو لپاره د متن ترتیب ریګریشن کاروي. مهرباني وکړئ دا په کینوس کې د اصلي عکس پروړاندې تایید کړئ.',
+  'canvas.import.cmapConnectionFallback':
+    'سیمانټیک اړیکې د وړاندیزي شیانو پرځای د IHMC ګراف اړیکو پراساس ترلاسه کیږي.',
+  'canvas.import.cmapEmptyLayout':
+    'نوډ همغږي نه دي بحال شوي او ترتیب په اوتومات ډول بیا رامینځته شوی.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'د نقل شوي مفهوم ټاګونه د ترتیب اینکرونه شریکوي، او ځینې وارداتي پوستونه ممکن ناسم وي.',
+  'canvas.import.cmapLayoutFailed':
+    'په ترتیب تجزیه کې یو استثنا رامنځته شوه، او همغږي په اتوماتيک ډول د دې پرځای تولید شوي.',
+  'canvas.reset.confirmBody':
+    'ایا تاسو ډاډه یاست چې تاسو بیا تنظیم کول غواړئ؟ اوسنی نمایندګي، نوډ پیلټ، او نور هرڅه به ورک شي او بیرته نشي ساتل کیدی.',
   'canvas.reset.confirmButton': 'بیا تنظیمول',
   'canvas.reset.confirmTitle': 'ډیفالټ ټیمپلیټ ته بیا تنظیم کړئ',
   'canvas.reset.warnSelectType': 'د بیا تنظیم کولو توان نلري: مهرباني وکړئ لومړی د آیکون ډول وټاکئ',
@@ -117,17 +140,22 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'شارټ کټ کیلي',
   'canvas.shortcutGuide.collapse': 'شارټ کټ لارښود مات کړئ',
   'canvas.shortcutGuide.addChild': 'د ماشوم نوډ اضافه کړئ',
-  'canvas.shortcutGuide.addChildDesc': 'اوس مهال غوره شوي نوډ ته د ماشومانو نوډونه په چټکۍ سره اضافه کړئ.',
+  'canvas.shortcutGuide.addChildDesc':
+    'اوس مهال غوره شوي نوډ ته د ماشومانو نوډونه په چټکۍ سره اضافه کړئ.',
   'canvas.shortcutGuide.addSibling': 'د ورور نوډ اضافه کړئ',
-  'canvas.shortcutGuide.addSiblingDesc': 'د اوسني ټاکل شوي نوډ لپاره په چټکۍ سره وروڼه نوډونه دننه کړئ.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'د اوسني ټاکل شوي نوډ لپاره په چټکۍ سره وروڼه نوډونه دننه کړئ.',
   'canvas.shortcutGuide.editText': 'متن سمول',
-  'canvas.shortcutGuide.editTextDesc': 'د متن بدلولو لپاره په مستقیم ډول د ننوتلو بکس ته زنګ ووهئ، Enter فشار ورکړئ یا تمرکز له لاسه ورکړئ ترڅو په اتوماتيک ډول خوندي شي او سمدلاسه نوې اندازه محاسبه کړئ.',
+  'canvas.shortcutGuide.editTextDesc':
+    'د متن بدلولو لپاره په مستقیم ډول د ننوتلو بکس ته زنګ ووهئ، Enter فشار ورکړئ یا تمرکز له لاسه ورکړئ ترڅو په اتوماتيک ډول خوندي شي او سمدلاسه نوې اندازه محاسبه کړئ.',
   'canvas.shortcutGuide.doubleClick': 'د متن بدلولو لپاره دوه ځله کلیک وکړئ',
   'canvas.shortcutGuide.deleteNode': 'نوډ ړنګ کړئ',
-  'canvas.shortcutGuide.deleteNodeDesc': 'په چټکۍ سره ټاکل شوي نوډ او د هغې فرعي څانګې لرې کړئ (د ریښې نوډ د ناڅاپي حذف کیدو پروړاندې خوندي دی).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'په چټکۍ سره ټاکل شوي نوډ او د هغې فرعي څانګې لرې کړئ (د ریښې نوډ د ناڅاپي حذف کیدو پروړاندې خوندي دی).',
   'canvas.shortcutGuide.arrowNav': 'تیر کیلي نیویگیشن',
   'canvas.shortcutGuide.selectNav': 'نیویګیشن غوره کړئ',
-  'canvas.shortcutGuide.arrowNavDesc': 'د صنعت مخکښ Euclidean جیومیټري محاسبې انجن. د ټایپ سیټینګ حالت په پام کې نیولو پرته، د تیر کیلي به په اوتومات ډول په کینوس کې د نوډ اصلي فزیکي دوه اړخیز همغږي پراساس ترټولو نږدې غوره نوډ ته لاړ شي او غوره کړي، په ډیسټاپ کې د اصلي سافټویر چلولو په څیر د بې سیمه شټل احساس راوړي.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'د صنعت مخکښ Euclidean جیومیټري محاسبې انجن. د ټایپ سیټینګ حالت په پام کې نیولو پرته، د تیر کیلي به په اوتومات ډول په کینوس کې د نوډ اصلي فزیکي دوه اړخیز همغږي پراساس ترټولو نږدې غوره نوډ ته لاړ شي او غوره کړي، په ډیسټاپ کې د اصلي سافټویر چلولو په څیر د بې سیمه شټل احساس راوړي.',
   'canvas.shortcutGuide.cancel': 'غیر چیک / ترمیم',
   'canvas.shortcutGuide.cancelDesc': 'په یو کلیک سره غیر چیک یا ایډیټ کړئ.',
   'canvas.shortcutGuide.undo': 'بدلونونه بیرته راګرځول',
@@ -148,9 +176,14 @@ export default {
   'canvas.gestureGuide.tap': 'د غوره کولو لپاره کلیک وکړئ',
   'canvas.gestureGuide.tapHint': 'د یوې ګوتې سره ټپ کړئ',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
@@ -164,16 +197,21 @@ export default {
   'canvas.gestureGuide.pan': 'کینوس پین کړئ',
   'canvas.gestureGuide.panHint': 'په دوه ګوتو کشول',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'نوډ ایډیټ کړئ',
   'canvas.gestureGuide.editNodeHint': 'په نوډ دوه ځله کلیک وکړئ',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'د سکرین سره تطابق',
   'canvas.gestureGuide.fitViewHint': 'په خالي ځای دوه ځله کلیک وکړئ',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'بیا رغونه 100٪',
   'canvas.gestureGuide.resetZoomHint': 'د دوو ګوتو سره ټپ کړئ',
   'canvas.gestureGuide.contextMenu': 'مینو خلاص کړئ',
   'canvas.gestureGuide.contextMenuHint': 'اوږد فشار',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'سلایډونه بدل کړئ',
   'canvas.gestureGuide.slideSwipeHint': 'د دوو ګوتو سره چپ یا ښي خوا تیر کړئ',
   'canvas.gestureGuide.slashDelete': 'نوډ ړنګ کړئ',
@@ -232,15 +270,24 @@ export default {
   'canvas.toolbar.import': 'واردول',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'لاسي تصدیق',
-  'canvas.toolbar.importHanddrawnManualHint': 'د پیژندل شوي آیکون ډول او نوډ متن تایید کړئ، او بیا یې کینوس ته وارد کړئ.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'د پیژندل شوي آیکون ډول او نوډ متن تایید کړئ، او بیا یې کینوس ته وارد کړئ.',
   'canvas.toolbar.importHanddrawnManualType': 'د انځورګرۍ ډول',
   'canvas.toolbar.importHanddrawnManualImport': 'کینوس وارد کړئ',
   'canvas.toolbar.importHanddrawnManualCancel': 'لغوه کړئ',
@@ -260,7 +307,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'دلیل',
   'canvas.toolbar.importHanddrawnFieldEffects': 'پایله',
   'canvas.toolbar.importHanddrawnFieldOutline': 'څانګه',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'په هره کرښه کې یو نوډ شتون لري، او په کرښه کې لومړی دوه ځایونه د راتلونکې کچې استازیتوب کوي.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'په هره کرښه کې یو نوډ شتون لري، او په کرښه کې لومړی دوه ځایونه د راتلونکې کچې استازیتوب کوي.',
   'canvas.toolbar.importHanddrawnFieldStep': 'ګام',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'فرعي ګام',
   'canvas.toolbar.importHanddrawnAddStep': 'ګامونه اضافه کړئ',
@@ -269,7 +317,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'مشابه جوړه',
   'canvas.toolbar.importHanddrawnPairsHint': 'هره کرښه "کیڼ | ښي" لیکل کیږي.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'اړیکه',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'هره کرښه د "پیل نقطه | اړیکې | پای ټکی" په توګه لیکل کیږي.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'هره کرښه د "پیل نقطه | اړیکې | پای ټکی" په توګه لیکل کیږي.',
   'canvas.toolbar.importSuccess': 'آیکون په بریالیتوب سره وارد شو',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -305,13 +354,16 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'ارغواني',
   'canvas.toolbar.mindMapThemeRainbow': 'د رینبو څانګه',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'کلاسیک',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'د ښي زاویه مرکز · ګردي کونج کچه 1 · د زیرمې کچه 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'د ښي زاویه مرکز · ګردي کونج کچه 1 · د زیرمې کچه 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'سمه زاویه',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'د ښي زاویه مرکز · د ښي زاویه کچه 1 · د ښي زاویه کچه 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'د ښي زاویه مرکز · د ښي زاویه کچه 1 · د ښي زاویه کچه 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'بلبل',
   'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'د بلبل مرکز · د بلبل کچه 1 · د زیرمې کچه 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'لاندې',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'د ښي زاویه مرکز · د زیرمې کچه 1 · د زیرمې کچه 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'د ښي زاویه مرکز · د زیرمې کچه 1 · د زیرمې کچه 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'په نرمه توګه ګردي کونجونه',
   'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'د فلیټ مرکز · د بیضو کچه 1 · د انډر لائن کچه 3',
   'canvas.toolbar.mindMapThemeMorandi': 'ښکلی مورندی',
@@ -349,14 +401,19 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'د مرکزي موضوع پر بنسټ تولید کړئ',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'پیداکیږي…',
   'canvas.toolbar.professionalContent.label': 'مسلکي مواد',
-  'canvas.toolbar.professionalContent.tooltip': 'د AI تولید شوي مینځپانګې لپاره د لیدونکو مشکل غوره کړئ',
-  'canvas.toolbar.professionalContent.panelTitle': 'د AI لخوا رامینځته شوي مینځپانګې مطلوب مسلکيتوب',
+  'canvas.toolbar.professionalContent.tooltip':
+    'د AI تولید شوي مینځپانګې لپاره د لیدونکو مشکل غوره کړئ',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'د AI لخوا رامینځته شوي مینځپانګې مطلوب مسلکيتوب',
   'canvas.toolbar.professionalContent.guideTitle': 'لومړی د لیدونکو مشکل وټاکئ',
-  'canvas.toolbar.professionalContent.guideBody': 'د مرحلې یا صحنې غوره کولو لپاره دلته کلیک وکړئ ، او مینځپانګه لکه د AI نسل ، ډیالوګ بدلونونه او نور به د مشکل سره سم تنظیم شي. د غوره کولو وروسته، تڼۍ به د اکادمیک مرحلې لیبل ترلاسه کړي.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'د مرحلې یا صحنې غوره کولو لپاره دلته کلیک وکړئ ، او مینځپانګه لکه د AI نسل ، ډیالوګ بدلونونه او نور به د مشکل سره سم تنظیم شي. د غوره کولو وروسته، تڼۍ به د اکادمیک مرحلې لیبل ترلاسه کړي.',
   'canvas.toolbar.professionalContent.guideAction': 'غوره کول',
   'canvas.toolbar.professionalContent.guideDismiss': 'پوهیدل',
   'canvas.toolbar.professionalContent.level.general.title': 'یونیورسل',
@@ -373,12 +430,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'عملي سناریوګانې',
   'canvas.toolbar.professionalContent.level.expert.title': 'ماهر',
   'canvas.toolbar.professionalContent.level.expert.description': 'په ژوره توګه پاک شوی',
-  'canvas.toolbar.professionalContent.notify.preference': 'ورپسې د AI لخوا تولید شوي مینځپانګې به د "{level}" لیدونکو د پوهاوي کچې سره سم وي',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'ورپسې د AI لخوا تولید شوي مینځپانګې به په "نړیوال" سټایل کې وي ، پرته له کوم اضافي مشکل خنډونو.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'اوسنی منځپانګه "{current}" مشکل دی؛ په راتلونکي کې، زه به "{next}" فشار راوړم چې تاسو سره د دې په جوړولو کې مرسته وکړم.',
-  'canvas.toolbar.professionalContent.audienceLine': 'اوسني لیدونکي: {level} (له لاندې څخه [مسلکي مینځپانګه])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'ورپسې د AI لخوا تولید شوي مینځپانګې به د "{level}" لیدونکو د پوهاوي کچې سره سم وي',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'ورپسې د AI لخوا تولید شوي مینځپانګې به په "نړیوال" سټایل کې وي ، پرته له کوم اضافي مشکل خنډونو.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'اوسنی منځپانګه "{current}" مشکل دی؛ په راتلونکي کې، زه به "{next}" فشار راوړم چې تاسو سره د دې په جوړولو کې مرسته وکړم.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'اوسني لیدونکي: {level} (له لاندې څخه [مسلکي مینځپانګه])',
   'canvas.toolbar.educationStage': 'اکادمیک دوره',
-  'canvas.toolbar.educationStageTooltip': 'د AI لخوا رامینځته شوي مینځپانګې ژور اغیزه کولو لپاره علمي مرحله غوره کړئ.',
+  'canvas.toolbar.educationStageTooltip':
+    'د AI لخوا رامینځته شوي مینځپانګې ژور اغیزه کولو لپاره علمي مرحله غوره کړئ.',
   'canvas.toolbar.educationStageClear': 'یونیورسل',
   'canvas.toolbar.educationStagePrimary': 'لومړنی ښوونځی',
   'canvas.toolbar.educationStageMiddle': 'وړوکی لیسه',
@@ -408,8 +470,10 @@ export default {
   'canvas.toolbar.cannotGenerate': 'د پیدا کولو توان نلري',
   'canvas.toolbar.causeAdded': 'د دلیل نوډ اضافه شوی',
   'canvas.toolbar.childAdded': 'ماشوم زیاته کړه',
-  'canvas.toolbar.collabAiBlocked': 'په همکارۍ حالت کې، یوازې د آئیکون مالک کولی شي د AI نسل وکاروي',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'دا خصوصیت شتون نلري کله چې د همکار میلمه په توګه ګډون وکړئ.',
+  'canvas.toolbar.collabAiBlocked':
+    'په همکارۍ حالت کې، یوازې د آئیکون مالک کولی شي د AI نسل وکاروي',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'دا خصوصیت شتون نلري کله چې د همکار میلمه په توګه ګډون وکړئ.',
   'canvas.toolbar.colorLabel': 'رنګ',
   'canvas.toolbar.conceptGeneration': 'مفاهیم پیدا کړي',
   'canvas.toolbar.conceptMapModesDev': 'د مفهوم نقشې حالت فعالیت د پراختیا په حال کې دی',
@@ -430,11 +494,13 @@ export default {
   'canvas.toolbar.exit': 'پریږده',
   'canvas.toolbar.exitFullscreen': 'د بشپړ سکرین څخه وتل',
   'canvas.toolbar.highlighter': 'روښانه قلم',
-  'canvas.toolbar.highlighterTooltip': 'په کینوس کې تشریحات پینټ کړئ او د ډیمو څخه د وتلو پرمهال یې په اوتومات ډول پاک کړئ',
+  'canvas.toolbar.highlighterTooltip':
+    'په کینوس کې تشریحات پینټ کړئ او د ډیمو څخه د وتلو پرمهال یې په اوتومات ډول پاک کړئ',
   'canvas.toolbar.highlighterChooseColor': 'روښانه رنګ',
   'canvas.toolbar.highlighterPaletteAria': 'روښانه رنګ غوره کړئ',
   'canvas.toolbar.insertEquation': 'فورمول داخل کړئ',
-  'canvas.toolbar.insertEquationTooltip': 'په کرسر کې انلاین فورمول ($...$) دننه کړئ؛ که سمون نه وي، په ټاکل شوي نوډ کې ضمیمه کړئ',
+  'canvas.toolbar.insertEquationTooltip':
+    'په کرسر کې انلاین فورمول ($...$) دننه کړئ؛ که سمون نه وي، په ټاکل شوي نوډ کې ضمیمه کړئ',
   'canvas.toolbar.insertEquationSelectNode': 'مهرباني وکړئ لومړی نوډ غوره کړئ',
   'canvas.toolbar.insertEquationDialogTitle': 'فورمول داخل کړئ',
   'canvas.toolbar.insertEquationLoading': 'د مساواتو مدیر بارول...',
@@ -468,7 +534,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'منځ ټکی',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -489,7 +555,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'سینه تیوریم',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'کوزین (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'سین (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'دوه زاویه',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'د ریاضی پاسپورت اصطلاح',
@@ -558,7 +624,8 @@ export default {
   'canvas.cachedResult.notice': 'پایلې کیچ کړئ او د نوي پایلو ترلاسه کولو لپاره فنکشن بیا وکاروئ',
   'canvas.classroomRemote.ariaLabel': 'د ټولګي د تیرولو وسیله',
   'canvas.classroomRemote.formatPainter': 'شکل انځورګر',
-  'canvas.classroomRemote.resetPosition': 'د موقعیت او اندازې بیا تنظیم کولو لپاره د سرلیک بار دوه ځله کلیک وکړئ',
+  'canvas.classroomRemote.resetPosition':
+    'د موقعیت او اندازې بیا تنظیم کولو لپاره د سرلیک بار دوه ځله کلیک وکړئ',
   'canvas.classroomRemote.resize': 'د بیا اندازه کولو لپاره کش کړئ',
   'canvas.classroomRemote.tabTopics': 'موضوع',
   'canvas.classroomRemote.tabView': 'لید',
@@ -573,7 +640,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'ډیفالټ بحال کړئ',
   'canvas.classroomRemote.topicsTitle': 'مخکینی موضوعات',
   'canvas.presentation.learningSheetConfirmTitle': 'سکرینینګ ته ننوځي؟',
-  'canvas.presentation.learningSheetConfirmBody': 'تاسو لاهم د ناک آوټ بریکٹ ډیاګرام ترمیم کوئ. نندارې ته ننوتل به د خلاصیدو ترمیم پای ته ورسوي ، او له مینځه وړل شوي مینځپانګې به وساتل شي. ادامه ورکوئ؟',
+  'canvas.presentation.learningSheetConfirmBody':
+    'تاسو لاهم د ناک آوټ بریکٹ ډیاګرام ترمیم کوئ. نندارې ته ننوتل به د خلاصیدو ترمیم پای ته ورسوي ، او له مینځه وړل شوي مینځپانګې به وساتل شي. ادامه ورکوئ؟',
   'canvas.presentation.learningSheetConfirmProceed': 'نندارې ته لاړ شئ',
   'canvas.presentationContextMenu.laserPointer': 'لیزر پوائنټر',
   'canvas.presentationContextMenu.spotlight': 'رڼا',
@@ -628,29 +696,37 @@ export default {
   'canvas.subgraphPreview.generationFailed': 'سبګراف تولید ناکام شو',
   'canvas.subgraphPreview.emptyResult': 'AI د ماشومانو موجود نوډونه نه دي راستانه کړي',
   'canvas.subgraphPreview.mergeFailed': 'په اوسني نوډ کې فرعيګراف ضم کولو توان نلري',
-  'canvas.subgraphPreview.enterNodeTextFirst': 'مهرباني وکړئ لومړی د نوډ لپاره معتبر موضوع متن دننه کړئ',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'مهرباني وکړئ د فرعي ګرافونو رامینځته کولو لپاره د شاخ نوډونه غوره کړئ',
+  'canvas.subgraphPreview.enterNodeTextFirst':
+    'مهرباني وکړئ لومړی د نوډ لپاره معتبر موضوع متن دننه کړئ',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'مهرباني وکړئ د فرعي ګرافونو رامینځته کولو لپاره د شاخ نوډونه غوره کړئ',
   'canvas.subgraphPreview.historyLabel': 'د فرعي ګرافونو هوښیار نسل',
-  'canvas.toolbar.formatBrushActivated': 'سټایل کاپي شوی ، د پلي کولو لپاره یو ځل د هدف نوډ کلیک وکړئ. په دوامداره توګه د پلي کولو لپاره د فارمیټ پینټر دوه ځله کلیک وکړئ (Esc یا د لغوه کولو لپاره په خالي ځای کې کلیک وکړئ)',
+  'canvas.toolbar.formatBrushActivated':
+    'سټایل کاپي شوی ، د پلي کولو لپاره یو ځل د هدف نوډ کلیک وکړئ. په دوامداره توګه د پلي کولو لپاره د فارمیټ پینټر دوه ځله کلیک وکړئ (Esc یا د لغوه کولو لپاره په خالي ځای کې کلیک وکړئ)',
   'canvas.toolbar.formatBrushApplied': 'بڼه په {count} نوډونو کې پلي کیږي',
   'canvas.toolbar.formatBrushApplyFailed': 'په ټاکل شوي نوډونو کې د فارمیټینګ پلي کولو توان نلري',
   'canvas.toolbar.formatBrushCancelled': 'د برش بڼه لغوه شوه',
-  'canvas.toolbar.formatBrushSelectSource': 'مهرباني وکړئ لومړی د سټایل سرچینې په توګه نوډ غوره کړئ',
+  'canvas.toolbar.formatBrushSelectSource':
+    'مهرباني وکړئ لومړی د سټایل سرچینې په توګه نوډ غوره کړئ',
   'canvas.toolbar.formatBrushStyleEmpty': 'د ټاکل شوي نوډ سټایل لوستلو توان نلري',
   'canvas.toolbar.formatLabel': 'بڼه',
-  'canvas.toolbar.formatPainter': 'د انځورګر بڼه (په دوامداره توګه د درخواست کولو لپاره دوه ځله کلیک وکړئ)',
+  'canvas.toolbar.formatPainter':
+    'د انځورګر بڼه (په دوامداره توګه د درخواست کولو لپاره دوه ځله کلیک وکړئ)',
   'canvas.toolbar.layoutDirectionToggled': 'د ترتیب لار بدله شوه',
   'canvas.toolbar.learningSheetRestored': 'د مطالعې پاڼه بیرته جوړه شوې ده',
   'canvas.toolbar.moreAppConceptMapModes': 'د مفهوم نقشه نمونه',
   'canvas.toolbar.moreAppConceptMapModesDesc': 'اوس مهال معیاري حالت، نور حالتونه به ژر خوشې شي',
   'canvas.toolbar.moreAppLearningSheet': 'خولی شوی بریکٹ ډیاګرام',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'دا په تصادفي توګه خالي پریږدئ، دا د مطالعې او بیاکتنې لپاره ښه لار ده',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'دا په تصادفي توګه خالي پریږدئ، دا د مطالعې او بیاکتنې لپاره ښه لار ده',
   'canvas.toolbar.moreAppWaterfall': 'د AI مغز',
-  'canvas.toolbar.moreAppWaterfallDesc': 'د بیچ نوډونو څخه غوره کړئ ترڅو متنوع او متقابل فکر څرګند کړي',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'د بیچ نوډونو څخه غوره کړئ ترڅو متنوع او متقابل فکر څرګند کړي',
   'canvas.toolbar.moreAppSnapshot': 'سنیپ شاټ',
   'canvas.toolbar.moreAppSnapshotDesc': 'د اوسني آیکون یوه نسخه خوندي کړئ (تر 10 پورې)',
   'canvas.toolbar.moreAppTranslateLabel': 'ژباړه',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'د اوسني انٹرفیس ژبې سره سم په ډیاګرام کې د ټولو نوډونو او پیوستون لیبلونو ژباړلو لپاره AI وکاروئ',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'د اوسني انٹرفیس ژبې سره سم په ډیاګرام کې د ټولو نوډونو او پیوستون لیبلونو ژباړلو لپاره AI وکاروئ',
   'canvas.toolbar.translateLabelTitle': 'د ژباړې نښه',
   'canvas.toolbar.translateLabelSource': 'ټګونه چې ژباړل کیږي ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'هدف ژبه',
@@ -662,24 +738,34 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'دلته {n} توکي نه دي ښودل شوي...',
   'canvas.toolbar.translateLabelInProgress': 'د ژباړې نښه…',
   'canvas.toolbar.translateLabelBannerTitle': 'د ژباړې نښه',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'اوسنۍ انٹرفیس ژبه د ژباړې هدف په توګه نه ملاتړ کیږي، او د انګلیسي محصول به کارول کیږي.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'اوسنۍ انٹرفیس ژبه د ژباړې هدف په توګه نه ملاتړ کیږي، او د انګلیسي محصول به کارول کیږي.',
   'canvas.toolbar.translateLabelFailed': 'ژباړه ناکامه شوه، لطفا وروسته بیا هڅه وکړئ',
   'canvas.toolbar.translateLabelDone': 'ژباړه بشپړه شوه',
   'canvas.toolbar.moreAppVirtualKeyboard': 'مجازی کیبورډ',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'د انګلیسي پر سکرین کیبورډ؛ د چینایي او نورو ژبو لپاره، مهرباني وکړئ د سیسټم داخلولو طریقه وکاروئ',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'د انګلیسي پر سکرین کیبورډ؛ د چینایي او نورو ژبو لپاره، مهرباني وکړئ د سیسټم داخلولو طریقه وکاروئ',
   'canvas.toolbar.virtualKeyboardClose': 'کیبورډ بند کړئ',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'د نوډ غوره کول او په مستقیم ډول یې داخلول به اصلي مینځپانګه پاکه کړي؛ تاسو کولی شئ په لیبل دوه ځله کلیک وکړئ ترڅو ترمیم ته ننوځي.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'د نوډ غوره کول او په مستقیم ډول یې داخلول به اصلي مینځپانګه پاکه کړي؛ تاسو کولی شئ په لیبل دوه ځله کلیک وکړئ ترڅو ترمیم ته ننوځي.',
   'canvas.toolbar.virtualKeyboardIme': 'د سیسټم داخلولو طریقه',
-  'canvas.toolbar.virtualKeyboardImeHint': 'مهرباني وکړئ د ننوتلو لپاره فزیکي کیبورډ یا سیسټم کیبورډ وکاروئ. د کاندید کړکۍ د سیسټم ان پټ میتود لخوا چمتو کیږي.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'مهرباني وکړئ د ننوتلو لپاره فزیکي کیبورډ یا سیسټم کیبورډ وکاروئ. د کاندید کړکۍ د سیسټم ان پټ میتود لخوا چمتو کیږي.',
   'canvas.toolbar.snapshotSaveFirst': 'مهرباني وکړئ لومړی عکس خوندي کړئ او بیا یو سنیپ شاټ واخلئ',
   'canvas.toolbar.snapshotTaken': 'سنیپ شاټ {n} خوندي شو',
   'canvas.toolbar.snapshotFailed': 'د سنیپ شاټ خوندي کول ناکام شوي، مهرباني وکړئ بیا هڅه وکړئ',
-  'canvas.toolbar.snapshotTooLarge': 'سنیپ شاټ ډیر لوی دی ( اعظمي {max} KB). مهرباني وکړئ د انځور منځپانګې ساده کړئ او بیا هڅه وکړئ.',
-  'canvas.toolbar.snapshotRateLimited': 'د سنیپ شاټ عملیات ډیر پرله پسې دي، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'هیڅ آئیکون ونه موندل شو. مهرباني وکړئ پاڼه تازه کړئ یا له کتابتون څخه خلاص کړئ.',
-  'canvas.library.diagramNotFound': 'آیکون ونه موندل شو، ممکن حذف شوی وي. مهرباني وکړئ د ګالري څخه نورې نقشې خلاص کړئ.',
-  'canvas.library.saveBeforeSwitchFailed': 'اوسنۍ نقشه د بدلولو دمخه خوندي کیدی نشي، مهرباني وکړئ دلته پاتې شئ او بیا هڅه وکړئ.',
-  'canvas.toolbar.snapshotConflict': 'د سنیپ شاټ خوندي کولو توان نلري (تنازع). مهرباني وکړئ بیا هڅه وکړئ.',
+  'canvas.toolbar.snapshotTooLarge':
+    'سنیپ شاټ ډیر لوی دی ( اعظمي {max} KB). مهرباني وکړئ د انځور منځپانګې ساده کړئ او بیا هڅه وکړئ.',
+  'canvas.toolbar.snapshotRateLimited':
+    'د سنیپ شاټ عملیات ډیر پرله پسې دي، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'هیڅ آئیکون ونه موندل شو. مهرباني وکړئ پاڼه تازه کړئ یا له کتابتون څخه خلاص کړئ.',
+  'canvas.library.diagramNotFound':
+    'آیکون ونه موندل شو، ممکن حذف شوی وي. مهرباني وکړئ د ګالري څخه نورې نقشې خلاص کړئ.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'اوسنۍ نقشه د بدلولو دمخه خوندي کیدی نشي، مهرباني وکړئ دلته پاتې شئ او بیا هڅه وکړئ.',
+  'canvas.toolbar.snapshotConflict':
+    'د سنیپ شاټ خوندي کولو توان نلري (تنازع). مهرباني وکړئ بیا هڅه وکړئ.',
   'canvas.toolbar.newAssociation': 'نوې اتحادیه',
   'canvas.toolbar.newAttribute': 'نوي ملکیتونه',
   'canvas.toolbar.newBranch': 'نوې څانګه',
@@ -705,19 +791,28 @@ export default {
   'canvas.toolbar.delete': 'ړنګول',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'مهرباني وکړئ لومړی یوه څانګه یا فرعي نوډ غوره کړئ',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'مهرباني وکړئ یوه کټګورۍ یا فرعي توکي نوډ غوره کړئ (د موضوع نوډونه نشي حذف کیدی)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'مهرباني وکړئ لومړی لامل یا د پایلې نوډ غوره کړئ (منځنۍ پیښه مه غوره کوئ)، بیا په ورته کالم کې د اضافه کولو لپاره Enter فشار ورکړئ',
-  'canvas.toolbar.selectTreeBranchForChild': 'مهرباني وکړئ د فرعي توکو اضافه کولو لپاره د کټګورۍ لاندې یوه کټګورۍ یا ننوتل غوره کړئ، یا د نوې کټګورۍ اضافه کولو لپاره موضوع غوره کړئ',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'مهرباني وکړئ یوه کټګورۍ یا فرعي توکي نوډ غوره کړئ (د موضوع نوډونه نشي حذف کیدی)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'مهرباني وکړئ لومړی لامل یا د پایلې نوډ غوره کړئ (منځنۍ پیښه مه غوره کوئ)، بیا په ورته کالم کې د اضافه کولو لپاره Enter فشار ورکړئ',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'مهرباني وکړئ د فرعي توکو اضافه کولو لپاره د کټګورۍ لاندې یوه کټګورۍ یا ننوتل غوره کړئ، یا د نوې کټګورۍ اضافه کولو لپاره موضوع غوره کړئ',
   'canvas.toolbar.selectNodesFirst': 'مهرباني وکړئ نوډ غوره کړئ او کار وکړئ',
   'canvas.toolbar.nodeStyleFollow': 'نوډ تعقیب کړئ',
-  'canvas.toolbar.nodeStyleFollowHint': 'کله چې چالان شي، نوډ سټایل بار غوره شوي نوډ تعقیبوي؛ کله چې بند شي، دا پټ دی.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'کله چې چالان شي، نوډ سټایل بار غوره شوي نوډ تعقیبوي؛ کله چې بند شي، دا پټ دی.',
   'canvas.toolbar.selectNodesToDelete': 'مهرباني وکړئ لومړی د حذف کولو لپاره نوډ غوره کړئ',
-  'canvas.toolbar.selectPartForSubpart': 'مهرباني وکړئ لومړی هغه نوډ غوره کړئ چې تاسو غواړئ یوه فرعي برخه اضافه کړئ',
+  'canvas.toolbar.selectPartForSubpart':
+    'مهرباني وکړئ لومړی هغه نوډ غوره کړئ چې تاسو غواړئ یوه فرعي برخه اضافه کړئ',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter': 'مهرباني وکړئ ځینې نوډونه غوره کړئ او د فرعي برخې اضافه کولو لپاره Enter فشار ورکړئ',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'مهرباني وکړئ ورته والی یا توپیر نوډ غوره کړئ (د موضوع نوډونه حذف کیدی نشي)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'مهرباني وکړئ لومړی ورته والی یا توپیر نوډ غوره کړئ',
-  'canvas.toolbar.selectStepForSubstep': 'مهرباني وکړئ لومړی د مرحلې نوډ غوره کړئ چیرې چې تاسو غواړئ فرعي مرحلې اضافه کړئ',
+  'canvas.toolbar.selectPartThenEnter':
+    'مهرباني وکړئ ځینې نوډونه غوره کړئ او د فرعي برخې اضافه کولو لپاره Enter فشار ورکړئ',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'مهرباني وکړئ ورته والی یا توپیر نوډ غوره کړئ (د موضوع نوډونه حذف کیدی نشي)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'مهرباني وکړئ لومړی ورته والی یا توپیر نوډ غوره کړئ',
+  'canvas.toolbar.selectStepForSubstep':
+    'مهرباني وکړئ لومړی د مرحلې نوډ غوره کړئ چیرې چې تاسو غواړئ فرعي مرحلې اضافه کړئ',
   'canvas.toolbar.similarityWithIndex': 'ورته والی {n}',
   'canvas.toolbar.stepAdded': 'ګام اضافه شوی',
   'canvas.toolbar.styleApplied': 'سټایل پلي شوی',
@@ -767,7 +862,8 @@ export default {
   'canvas.topBar.schoolCollab': 'په کیمپس کې همکاري',
   'canvas.topBar.zhihuiUnavailable': 'د سمارټ ډراینګ چارټونه اوس مهال شتون نلري',
   'canvas.topBar.zhihuiNeedMindmap': 'انځور یوازې د ذهن نقشه کولو ملاتړ کوي',
-  'canvas.topBar.zhihuiSaveFailed': 'د نقشې په خوندي کولو کې پاتې راغلی او نشي کولی تولید شوی نقشه خلاص کړي.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'د نقشې په خوندي کولو کې پاتې راغلی او نشي کولی تولید شوی نقشه خلاص کړي.',
   'canvas.topBar.sharedCollab': 'په ګډه همکاري وکړي',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'ژوندۍ فرعي سرلیکونه (مائیکروفون)',
@@ -775,14 +871,16 @@ export default {
   'canvas.subtitles.listening': 'اوریدل…',
   'canvas.subtitles.micFailed': 'د مایکروفون کارولو توان نلري.',
   'canvas.subtitles.micUnavailable': 'اوسنی براوزر نشي کولی مایکروفون وکاروي.',
-  'canvas.subtitles.wsError': 'د فرعي سرلیک اړیکه ناکامه شوه، مهرباني وکړئ شبکه او د ننوتلو حالت وګورئ.',
+  'canvas.subtitles.wsError':
+    'د فرعي سرلیک اړیکه ناکامه شوه، مهرباني وکړئ شبکه او د ننوتلو حالت وګورئ.',
   'canvas.subtitles.genericError': 'د فرعي سرلیک تېروتنه',
   'canvas.translation.tooltip': 'ژوندۍ ژباړه (مائیکروفون)',
   'canvas.translation.aria': 'د ریښتیني وخت ژباړه بدل کړئ',
   'canvas.translation.listening': 'ژباړه اورېدل…',
   'canvas.translation.micFailed': 'د مایکروفون کارولو توان نلري.',
   'canvas.translation.micUnavailable': 'اوسنی براوزر نشي کولی مایکروفون وکاروي.',
-  'canvas.translation.wsError': 'د ژباړې اړیکه ناکامه شوه، مهرباني وکړئ شبکه او د ننوتلو حالت وګورئ.',
+  'canvas.translation.wsError':
+    'د ژباړې اړیکه ناکامه شوه، مهرباني وکړئ شبکه او د ننوتلو حالت وګورئ.',
   'canvas.translation.genericError': 'د ژباړې تېروتنه',
   'canvas.translation.start': 'ژباړه پیل کړئ',
   'canvas.translation.stop': 'ژباړه ودروئ',
@@ -792,12 +890,17 @@ export default {
   'canvas.topBar.snapshotRecallConfirmBtn': 'بیرته راګرځول',
   'canvas.topBar.snapshotRecallCancelBtn': 'لغوه کړئ',
   'canvas.topBar.snapshotRecallHistory': 'سنیپ شاټ {n} مخکې له دې چې بیرته راګرځول شي',
-  'canvas.topBar.snapshotRecallFailed': 'د سنیپ شاټ بیا رغونه ناکامه شوه، مهرباني وکړئ بیا هڅه وکړئ',
-  'canvas.topBar.snapshotRecallNoDiagram': 'مهرباني وکړئ لومړی عکس په ګالري کې خوندي کړئ او بیا سنیپ شاټ بحال کړئ.',
-  'canvas.topBar.snapshotRecallNoType': 'د آیکون ډول لاهم چمتو ندی، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
+  'canvas.topBar.snapshotRecallFailed':
+    'د سنیپ شاټ بیا رغونه ناکامه شوه، مهرباني وکړئ بیا هڅه وکړئ',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'مهرباني وکړئ لومړی عکس په ګالري کې خوندي کړئ او بیا سنیپ شاټ بحال کړئ.',
+  'canvas.topBar.snapshotRecallNoType':
+    'د آیکون ډول لاهم چمتو ندی، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
   'canvas.topBar.snapshotDeleted': 'ړنګ شوی سنیپ شاټ {n}',
-  'canvas.topBar.snapshotDeleteFailed': 'د سنیپ شاټ په حذف کولو کې پاتې راغلی، مهرباني وکړئ بیا هڅه وکړئ',
-  'canvas.topBar.snapshotBadgeTooltip': 'د سنیپ شاټ د بیرته راګرځولو لپاره کلیک وکړئ {n} · Ctrl+د حذف کولو لپاره کلیک وکړئ',
+  'canvas.topBar.snapshotDeleteFailed':
+    'د سنیپ شاټ په حذف کولو کې پاتې راغلی، مهرباني وکړئ بیا هڅه وکړئ',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'د سنیپ شاټ د بیرته راګرځولو لپاره کلیک وکړئ {n} · Ctrl+د حذف کولو لپاره کلیک وکړئ',
   'canvas.topBar.snapshotRecallingTooltip': 'د سنیپ شاټ بیا رغول {n}…',
   'canvas.zoomControls.exitFullscreen': 'د بشپړ سکرین څخه وتل',
   'canvas.zoomControls.fitCanvas': 'کینوس سره تطابق',
@@ -851,7 +954,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'څانګه',
   'canvas.mindMapSlideOverlay.region': 'د سلایډ شو کنټرول',
   'canvas.mindMapSlideOverlay.progress': 'د پرمختګ سلایډ، د کود کولو لپاره کلیک وکړئ',
-  'canvas.mindMapSlideOverlay.shortcuts': 'کینوس باندې کلیک وکړئ یا Space/→ بل مخ کېکاږئ · ← مخکینی پاڼه · کور/پای کور/پای پای · Esc د سلایډ شو څخه وتلو لپاره',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'کینوس باندې کلیک وکړئ یا Space/→ بل مخ کېکاږئ · ← مخکینی پاڼه · کور/پای کور/پای پای · Esc د سلایډ شو څخه وتلو لپاره',
   'canvas.mindMapSlideOverlay.exit': 'د سلایډ شو څخه وتل',
   'canvas.mindMapSlideOverlay.collapse': 'د کنټرول بار مات کړئ',
   'canvas.mindMapSlideOverlay.expand': 'د کنټرول بار پراخ کړئ',
@@ -864,9 +968,12 @@ export default {
   'canvasPage.collaborationFooterOwner': 'د {username} سره آنلاین همکاري',
   'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" د {username} لپاره د همغږي نښه',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」 آنلاین همکاري',
-  'canvasPage.collaborationFooterSchool': 'په کیمپس کې همکاري د پرمختګ په حال کې ده — همکاران کولی شي د خبرو اترو له لیست څخه یوځای شي.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'د کیمپس همکاري "{diagramTitle}" د پرمختګ په حال کې ده - همکاران کولی شي د خبرو اترو له لیست څخه یوځای شي.',
-  'canvasPage.collabRoomIdleEnding': 'د آیکون همکاري به په اتوماتيک ډول د شاوخوا {seconds} ثانیو لپاره بې کاره پاتې کیدو وروسته پای ته ورسیږي - د عکسونو ترمیم کول ځنډیدلی شي',
+  'canvasPage.collaborationFooterSchool':
+    'په کیمپس کې همکاري د پرمختګ په حال کې ده — همکاران کولی شي د خبرو اترو له لیست څخه یوځای شي.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'د کیمپس همکاري "{diagramTitle}" د پرمختګ په حال کې ده - همکاران کولی شي د خبرو اترو له لیست څخه یوځای شي.',
+  'canvasPage.collabRoomIdleEnding':
+    'د آیکون همکاري به په اتوماتيک ډول د شاوخوا {seconds} ثانیو لپاره بې کاره پاتې کیدو وروسته پای ته ورسیږي - د عکسونو ترمیم کول ځنډیدلی شي',
   'conceptMap.focus.noResult': 'هیڅ پایلې نلري',
   'conceptMap.focus.validationRequestFailed': 'د تایید غوښتنه ناکامه شوه',
   'diagram.aiGenerating': 'AI...',
@@ -897,7 +1004,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'د نوډ فعالیت اضافه کول د پراختیا لاندې دي',
   'diagram.contextMenu.paste': 'پیسټ',
   'diagram.contextMenu.warningCreateDiagramFirst': 'مهرباني وکړئ لومړی یو عکس جوړ کړئ',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'مهرباني وکړئ لومړی ورته والی یا توپیر نوډ غوره کړئ',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'مهرباني وکړئ لومړی ورته والی یا توپیر نوډ غوره کړئ',
   'diagram.defaultNewConcept': 'نوی مفهوم',
   'diagram.dimension.classificationAz': 'د طبقه بندي اساس',
   'diagram.dimension.classificationEn': 'د طبقه بندي اساس',
@@ -922,31 +1030,46 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'د وسیلې پټې ټوټه کول',
   'canvas.mindMapSideToolbar.outline': 'درجه بندي خاکه',
   'canvas.mindMapSideToolbar.waterfall': 'د AI مغز',
-  'canvas.mindMapWaterfall.panelHint': 'د څانګو وړاندیزونو رامینځته کولو لپاره نوډ غوره کړئ او کینوس ته یې کش کړئ ترڅو یې دننه کړئ.',
-  'canvas.mindMapWaterfall.emptyHint': 'تر اوسه هیڅ وړاندیز نه دی شوی، مهرباني وکړئ لومړی په کینوس کې نوډ غوره کړئ یا د بیا جوړولو لپاره کلیک وکړئ.',
-  'canvas.mindMapWaterfall.dragHint': 'په څو انتخاب کلیک وکړئ او د دننه کولو لپاره یې د نقشې نوډ ته کش کړئ؛ دا یو خالي ځای ته کش کړئ ترڅو دا د لومړۍ درجې څانګې په توګه اضافه کړئ.',
+  'canvas.mindMapWaterfall.panelHint':
+    'د څانګو وړاندیزونو رامینځته کولو لپاره نوډ غوره کړئ او کینوس ته یې کش کړئ ترڅو یې دننه کړئ.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'تر اوسه هیڅ وړاندیز نه دی شوی، مهرباني وکړئ لومړی په کینوس کې نوډ غوره کړئ یا د بیا جوړولو لپاره کلیک وکړئ.',
+  'canvas.mindMapWaterfall.dragHint':
+    'په څو انتخاب کلیک وکړئ او د دننه کولو لپاره یې د نقشې نوډ ته کش کړئ؛ دا یو خالي ځای ته کش کړئ ترڅو دا د لومړۍ درجې څانګې په توګه اضافه کړئ.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'د AI مغز څخه په نوډونو کې کش کړئ',
-  'canvas.mindMapOneSentence.intro': 'موضوع ولیکئ، یا ساختماني اړتیاوې بیان کړئ لکه د څانګو شمیر، د طبقه بندي ابعاد، مرحلې، او داسې نور.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'د بېلګې په توګه: د بېجينګ درې ورځني سفر پلان، څلور څانګې: کالي، خواړه، استوګنځي او ترانسپورت',
+  'canvas.mindMapOneSentence.intro':
+    'موضوع ولیکئ، یا ساختماني اړتیاوې بیان کړئ لکه د څانګو شمیر، د طبقه بندي ابعاد، مرحلې، او داسې نور.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'د بېلګې په توګه: د بېجينګ درې ورځني سفر پلان، څلور څانګې: کالي، خواړه، استوګنځي او ترانسپورت',
   'canvas.mindMapOneSentence.examplesTitle': 'وړاندیز شوی الهام',
   'canvas.mindMapOneSentence.generateButton': 'تولید پیل کړئ',
-  'canvas.mindMapOneSentence.example1': 'د بېجينګ د درې ورځني سفر پلان، څلور څانګې: جامې، خواړه، استوګنځي او ترانسپورت',
-  'canvas.mindMapOneSentence.example2': 'د "نوي محصول لانچ" تحلیل کولو لپاره SWOT وکاروئ: ځواک ، ضعف ، فرصتونه ، ګواښونه',
-  'canvas.mindMapOneSentence.example3': 'د لومړني ښوونځي ساینس ټولګي "د اوبو درې حالتونه بدلونونه"، ساده ژبه، په هره کچه له 6 کلمو څخه زیات نه',
+  'canvas.mindMapOneSentence.example1':
+    'د بېجينګ د درې ورځني سفر پلان، څلور څانګې: جامې، خواړه، استوګنځي او ترانسپورت',
+  'canvas.mindMapOneSentence.example2':
+    'د "نوي محصول لانچ" تحلیل کولو لپاره SWOT وکاروئ: ځواک ، ضعف ، فرصتونه ، ګواښونه',
+  'canvas.mindMapOneSentence.example3':
+    'د لومړني ښوونځي ساینس ټولګي "د اوبو درې حالتونه بدلونونه"، ساده ژبه، په هره کچه له 6 کلمو څخه زیات نه',
   'canvas.mindMapOneSentence.suggestion.add_node': 'چینایي څانګه اضافه کړئ',
-  'canvas.mindMapOneSentence.suggestion.update_node': 'د مشروباتو تحلیل د مشروباتو تحلیل ته بدل کړئ',
+  'canvas.mindMapOneSentence.suggestion.update_node':
+    'د مشروباتو تحلیل د مشروباتو تحلیل ته بدل کړئ',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 شنه چای ته بدل کړئ',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'د شمیرې د فعالولو وروسته، تاسو کولی شئ ووایاست "2.1 ته بدل کړئ ..." "دویم ته بدل کړئ ..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'د شمیرې د فعالولو وروسته، تاسو کولی شئ ووایاست "2.1 ته بدل کړئ ..." "دویم ته بدل کړئ ..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'موضوع په چای بدله شوه',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'د مشروباتو تحلیل څانګه ړنګ کړئ',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'د چین څانګه بشپړه کړئ',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'ما سره د نقشې په بشپړولو کې مرسته وکړئ',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'مسلکي منځپانګه په عمومي، ابتدايي ښوونځي، جونیري عالي لیسه، عالي لیسه، کالج، بالغ یا متخصص ته بدل کړئ',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'مسلکي منځپانګه {level} ته بدله شوه',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'اوومه کچه په ښکته کې د "مسلکي منځپانګې" سره سمون لري',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'شمیرې، چینایي، حلقې، لیکونه یا د فصل شمیرې فعال کړئ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'مسلکي منځپانګه په عمومي، ابتدايي ښوونځي، جونیري عالي لیسه، عالي لیسه، کالج، بالغ یا متخصص ته بدل کړئ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'مسلکي منځپانګه {level} ته بدله شوه',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'اوومه کچه په ښکته کې د "مسلکي منځپانګې" سره سمون لري',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'شمیرې، چینایي، حلقې، لیکونه یا د فصل شمیرې فعال کړئ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'د {style} شمیره فعاله کړئ',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'تاسو کولی شئ ووایئ "ډیجیټل شمیره فعال کړئ" "چینایي شمیره فعال کړئ"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'تاسو کولی شئ ووایئ "ډیجیټل شمیره فعال کړئ" "چینایي شمیره فعال کړئ"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'شمیره',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'چینایی',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'حلقه',
@@ -956,7 +1079,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'پټ شمیره',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'د چین دا څانګه تشریح کړئ',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'دا نوډ معرفي کړئ',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'تاسو کولی شئ ووایئ "چین تشریح کړئ" او "دا نوډ معرفي کړئ"؛ د نوډ غوره کولو وروسته، تاسو کولی شئ "دا معرفي کړئ".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'تاسو کولی شئ ووایئ "چین تشریح کړئ" او "دا نوډ معرفي کړئ"؛ د نوډ غوره کولو وروسته، تاسو کولی شئ "دا معرفي کړئ".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'د نوډ عملیاتو لارښود',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'د بند نوډ عملیات لارښود',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'په نوم',
@@ -967,54 +1091,87 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'د غږ داخلول',
   'canvas.mindMapOneSentence.photoButton': 'انځورونه پورته کړئ',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 عکسونه',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'مهرباني وکړئ عکس د اپلوډ کولو دمخه په ګالري کې خوندي کړئ.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'مهرباني وکړئ عکس د اپلوډ کولو دمخه په ګالري کې خوندي کړئ.',
   'canvas.mindMapOneSentence.photoInvalidType': 'مهرباني وکړئ یو JPG، PNG یا WebP انځور غوره کړئ.',
   'canvas.mindMapOneSentence.photoTooLarge': 'انځور ډیر لوی دی، اعظمي 10MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'د ذهن نقشه',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'په لاس جوړ شوی ذهن نقشه "{topic}" کشف شوه. کینوس ته بیا جوړ شوی، د جوړښت خاکه د اسنادو لنډیز ته خوندي شوې.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'په لاس جوړ شوی ذهن نقشه "{topic}" کشف شوه. په اصلي کینوس کې بیا جوړ شوی، د جوړښت خاکه د اسنادو لنډیز ته خوندي شوې. د ګالري ترکیب بشپړ شوی نه دی، مهرباني وکړئ خوندي کړئ یا بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'د پیژندل شوي انځور متن:\n{excerpt}\n\nبشپړ متن د سند لنډیز کې خوندي شوی.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'په لاس جوړ شوی ذهن نقشه "{topic}" کشف شوه. کینوس ته بیا جوړ شوی، د جوړښت خاکه د اسنادو لنډیز ته خوندي شوې.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'په لاس جوړ شوی ذهن نقشه "{topic}" کشف شوه. په اصلي کینوس کې بیا جوړ شوی، د جوړښت خاکه د اسنادو لنډیز ته خوندي شوې. د ګالري ترکیب بشپړ شوی نه دی، مهرباني وکړئ خوندي کړئ یا بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'د پیژندل شوي انځور متن:\n{excerpt}\n\nبشپړ متن د سند لنډیز کې خوندي شوی.',
   'canvas.mindMapOneSentence.photoFailed': 'انځور نشي پروسس کیدی.',
   'canvas.mindMapOneSentence.micDenied': 'مایکروفون شتون نلري، مهرباني وکړئ د براوزر اجازه وګورئ',
-  'canvas.mindMapOneSentence.ttsToggle': 'په لوړ غږ لوستل',
-  'canvas.mindMapOneSentence.kittyWelcome': 'سلام، ما ته ووایاست چې د ذهن کوم ډیاګرام تاسو غواړئ رسم کړئ، یا اجازه راکړئ چې تاسو سره مرسته وکړم چې وروسته یې ترمیم کړم.',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'سلام، ما ته ووایاست چې د ذهن کوم ډیاګرام تاسو غواړئ رسم کړئ، یا اجازه راکړئ چې تاسو سره مرسته وکړم چې وروسته یې ترمیم کړم.',
   'canvas.mindMapOneSentence.switchDiagramType': 'سمه ده، {type} ته بدلول...',
   'canvas.mindMapOneSentence.kittyGenerating': 'سمه ده، نقشه جوړول...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'نقشه جوړه شوې ده. د څانګې یا نوډ بدلولو لپاره ټایپ کولو ته دوام ورکړئ.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'د نقشې تولید ناکام شو، مهرباني وکړئ بیا هڅه وکړئ یا توضیحات تنظیم کړئ.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'د تعدیل بشپړولو توان نلري، مهرباني وکړئ د بلې کلمې سره بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'دا تعدیل په کینوس باندې اغیزه نده کړې (دا ممکن پای ته رسیدلی وي یا هیڅ بدلون پکې نه وي)، مهرباني وکړئ بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'کینوس د دې بدلون په تایید کې پاتې راغلی او نقشه همداسې پاتې ده.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'سیمه ایز فایل بدل شوی، مګر همغږي ناکامه شوه. مهرباني وکړئ وروسته بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'د کینوس ترکیب ناکام شو، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'د کینوس ترکیب ناکام شو ({detail})، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'نقشه د جوړولو په حال کې ده، مهرباني وکړئ تر هغه وخته پورې انتظار وکړئ چې د بدلونونو څخه مخکې بشپړ شي.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'د {models} پایلې لا هم تولیدیږي، او ستاسو غوښتنه به په اتوماتيک ډول د بشپړیدو وروسته اجرا شي.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'د نورو ماډلونو پایلې لاهم رامینځته کیږي ، او ستاسو غوښتنه به د بشپړیدو وروسته په اوتومات ډول اجرا شي.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'نور ماډلونه بشپړ شوي او ستاسو غوښتنې پلي کولو ته دوام ورکوي ...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'نقشه جوړه شوې ده. د څانګې یا نوډ بدلولو لپاره ټایپ کولو ته دوام ورکړئ.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'د نقشې تولید ناکام شو، مهرباني وکړئ بیا هڅه وکړئ یا توضیحات تنظیم کړئ.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'د تعدیل بشپړولو توان نلري، مهرباني وکړئ د بلې کلمې سره بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'دا تعدیل په کینوس باندې اغیزه نده کړې (دا ممکن پای ته رسیدلی وي یا هیڅ بدلون پکې نه وي)، مهرباني وکړئ بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'کینوس د دې بدلون په تایید کې پاتې راغلی او نقشه همداسې پاتې ده.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'سیمه ایز فایل بدل شوی، مګر همغږي ناکامه شوه. مهرباني وکړئ وروسته بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'د کینوس ترکیب ناکام شو، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'د کینوس ترکیب ناکام شو ({detail})، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'نقشه د جوړولو په حال کې ده، مهرباني وکړئ تر هغه وخته پورې انتظار وکړئ چې د بدلونونو څخه مخکې بشپړ شي.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'د {models} پایلې لا هم تولیدیږي، او ستاسو غوښتنه به په اتوماتيک ډول د بشپړیدو وروسته اجرا شي.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'د نورو ماډلونو پایلې لاهم رامینځته کیږي ، او ستاسو غوښتنه به د بشپړیدو وروسته په اوتومات ډول اجرا شي.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'نور ماډلونه بشپړ شوي او ستاسو غوښتنې پلي کولو ته دوام ورکوي ...',
   'canvas.mindMapOneSentence.requestQueued': 'قطار کول',
   'canvas.mindMapOneSentence.requestFailed': 'بشپړ شوی نه دی',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'تاسو اوس مهال د دې نقشې د بدلولو اجازه نلرئ.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'نقشه اوس تازه شوې او دا تعدیل پای ته رسیدلی. مهرباني وکړئ خپل تعدیل بیا بیان کړئ.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'دا تعدیل وخت پای ته رسیدلی او نقشه ممکن تازه نه وي. مهرباني وکړئ بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'دا مهال د ترمیم وړ کینوس نشي موندلی. مهرباني وکړئ تایید کړئ چې کینوس خلاص دی او بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'بخښنه غواړم، نوډ اضافه نه شو. مهرباني وکړئ نوم تایید کړئ او بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'بخښنه غواړم، نوډ نشي بدلیدلی. مهرباني وکړئ نوم تایید کړئ او بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'بخښنه غواړم، موضوع تازه نه شوه. مهرباني وکړئ بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'بخښنه غواړم، نوډ ړنګ نه شو. مهرباني وکړئ نوم تایید کړئ او بیا هڅه وکړئ.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'بخښنه غواړم، د دې څانګې لپاره هیڅ اتوماتیک تکمیل نشته. تاسو کولی شئ بیا "خود بشپړ" ووایاست.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'نقشه اوس تازه شوې او دا تعدیل پای ته رسیدلی. مهرباني وکړئ خپل تعدیل بیا بیان کړئ.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'دا تعدیل وخت پای ته رسیدلی او نقشه ممکن تازه نه وي. مهرباني وکړئ بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'دا مهال د ترمیم وړ کینوس نشي موندلی. مهرباني وکړئ تایید کړئ چې کینوس خلاص دی او بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'بخښنه غواړم، نوډ اضافه نه شو. مهرباني وکړئ نوم تایید کړئ او بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'بخښنه غواړم، نوډ نشي بدلیدلی. مهرباني وکړئ نوم تایید کړئ او بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'بخښنه غواړم، موضوع تازه نه شوه. مهرباني وکړئ بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'بخښنه غواړم، نوډ ړنګ نه شو. مهرباني وکړئ نوم تایید کړئ او بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'بخښنه غواړم، د دې څانګې لپاره هیڅ اتوماتیک تکمیل نشته. تاسو کولی شئ بیا "خود بشپړ" ووایاست.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'دا څانګه بشپړه شوې ده.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'دا څانګې بشپړې شوې دي.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'ځینې ​​څانګې بشپړې شوي، پداسې حال کې چې نور یې ندي ترسره کړي. تاسو کولی شئ بیا "خود بشپړ" ووایاست.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'ځینې ​​څانګې بشپړې شوي، پداسې حال کې چې نور یې ندي ترسره کړي. تاسو کولی شئ بیا "خود بشپړ" ووایاست.',
   'canvas.mindMapOneSentence.kittyWorking': 'ښه، پروسس کول ...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'دا مهال د کینوس کیټي سره ونښلول نشي. مهرباني وکړئ تایید کړئ چې نقشه په کمپیوټر کې خلاصه ده او بیا هڅه وکړئ.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'دا مهال د کینوس کیټي سره ونښلول نشي. مهرباني وکړئ تایید کړئ چې نقشه په کمپیوټر کې خلاصه ده او بیا هڅه وکړئ.',
   'canvas.mindMapOneSentence.clarifyChoices': 'مهرباني وکړئ یو غوره کړئ',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'د ګرځنده تلیفون کیټي کشف شوی او له دې عکس سره وصل دی. مهرباني وکړئ په خپل ګرځنده تلیفون کې د خبرو کولو یا ټایپ کولو لپاره فشار ورکړئ او ونیسئ. په کمپیوټر کې ټایپ کول ځنډول شوي.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'کیټي په خپل ګرځنده تلیفون کې بله نقشه پرانیستله. مهرباني وکړئ دا په خپل تلیفون کې ترکیب کړئ، یا نقشه دلته خلاص کړئ.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'مهرباني وکړئ په خپل تلیفون کې کیټي دننه کړئ ...',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'د ګرځنده تلیفون کیټي کشف شوی او له دې عکس سره وصل دی. مهرباني وکړئ په خپل ګرځنده تلیفون کې د خبرو کولو یا ټایپ کولو لپاره فشار ورکړئ او ونیسئ. په کمپیوټر کې ټایپ کول ځنډول شوي.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'کیټي په خپل ګرځنده تلیفون کې بله نقشه پرانیستله. مهرباني وکړئ دا په خپل تلیفون کې ترکیب کړئ، یا نقشه دلته خلاص کړئ.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
+    'مهرباني وکړئ په خپل تلیفون کې کیټي دننه کړئ ...',
   'canvas.mindMapNodeExplain.titleFallback': 'نوډ تشریح',
-  'canvas.mindMapNodeExplain.requestFailed': 'په اوس وخت کې د تشریح کولو توان نلري، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'په اوس وخت کې د تشریح کولو توان نلري، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
   'canvas.mindMapNodeExplain.thinking': 'فکر کول',
   'canvas.mindMapNodeExplain.thinkingDone': 'فکر پای ته ورسېد',
   'canvas.mindMapNodeExplain.pageStats': '{found} مخونه موندل شوي، د {fetched} مخونه ولولئ',
@@ -1031,17 +1188,21 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'د چیٹ تاریخ',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'د فایل پورته کول',
   'canvas.mindMapDocumentSummary.tabPaste': 'د متن پټول',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'په کاغذونو، نوټونو یا د غونډې دقیقو کې پیسټ کړئ او موږ به جوړښت اصلاح کړو او د ذهن نقشه به جوړه کړو.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'په کاغذونو، نوټونو یا د غونډې دقیقو کې پیسټ کړئ او موږ به جوړښت اصلاح کړو او د ذهن نقشه به جوړه کړو.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'د چیٹ تاریخ',
   'canvas.mindMapDocumentSummary.intro': 'د اصلي ټکو اصلاح کول او د ذهن دقیق نقشې رامینځته کول',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'د فایل پورته کولو لپاره کلیک وکړئ',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'د PDF، Word، PPT، Excel، متن، انځورونو، آډیو ملاتړ کوي؛ یوازې استخراج شوي مارک ډاون ساتل کیږي',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'د PDF، Word، PPT، Excel، متن، انځورونو، آډیو ملاتړ کوي؛ یوازې استخراج شوي مارک ډاون ساتل کیږي',
   'canvas.mindMapDocumentSummary.invalidFileType': 'د دې فایل ډول ملاتړ نه کوي',
   'canvas.mindMapDocumentSummary.saveContent': 'مواد خوندي کړئ',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'ونیسئ او خوندي کړئ',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'د ویب منځپانګې ځړول...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'د عامه ویب پاڼې لینک پیسټ کړئ او موږ به خپله هڅه وکړو چې متن کرال کړو او د مارک ډاون په توګه یې خوندي کړو.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'په مستقیم ډول د لینک پیسټ کول به د سرور لخوا کرول شي، او ستاسو د ننوتلو حالت نشي کارول کیدی. ځینې ​​​​پاڼې چې ننوتل یا اجازې ته اړتیا لري ممکن په بشپړ ډول نیول شوي نه وي. د بشپړ ویب پاڼې سنیپ شاټ لپاره، مهرباني وکړئ د کروم توسیع وکاروئ.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'د عامه ویب پاڼې لینک پیسټ کړئ او موږ به خپله هڅه وکړو چې متن کرال کړو او د مارک ډاون په توګه یې خوندي کړو.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'په مستقیم ډول د لینک پیسټ کول به د سرور لخوا کرول شي، او ستاسو د ننوتلو حالت نشي کارول کیدی. ځینې ​​​​پاڼې چې ننوتل یا اجازې ته اړتیا لري ممکن په بشپړ ډول نیول شوي نه وي. د بشپړ ویب پاڼې سنیپ شاټ لپاره، مهرباني وکړئ د کروم توسیع وکاروئ.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'د کروم توسیع ډاونلوډ کړئ',
   'canvas.mindMapDocumentSummary.statusExtracting': 'استخراج…',
   'canvas.mindMapDocumentSummary.stageStarting': 'په تیاریو…',
@@ -1050,19 +1211,25 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'د انځور متن پیژني...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'د آډیو نقل کول…',
   'canvas.mindMapDocumentSummary.stageStoring': 'د استخراج پایلې خوندي کول…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'بیا پورته کول به د دې عکس اوسنی یوازینۍ سرچینه بدله کړي',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'بیا پورته کول به د دې عکس اوسنی یوازینۍ سرچینه بدله کړي',
   'canvas.mindMapDocumentSummary.fromSource': 'له {name} څخه',
   'canvas.mindMapDocumentSummary.deleteSource': 'سرچینه لرې کړئ',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'سرچینه حذف شوې او بیا اپلوډ کیدی شي',
   'canvas.mindMapDocumentSummary.extractStarted': 'د منځپانګې استخراج...',
   'canvas.mindMapDocumentSummary.extractFailed': 'د دې دوتنې څخه متن استخراج کولو توان نلري',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'مارک ډاون چمتو دی. د ذهن نقشې رامینځته کیدی شي ، یا سرچینه حذف کیدی شي او بیا اپلوډ کیدی شي.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'مهرباني وکړئ د ویب لینک بیا پورته کولو، پیسټ کولو یا پیسټ کولو دمخه دا سرچینه حذف کړئ.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'د فایل لوستلو وسیله ډاونلوډ کړئ، د جوړه کولو کوډ دننه کړئ، او دې چارټ ته د WeChat یا DingTalk چیٹ تاریخ واستوئ.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'مارک ډاون چمتو دی. د ذهن نقشې رامینځته کیدی شي ، یا سرچینه حذف کیدی شي او بیا اپلوډ کیدی شي.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'مهرباني وکړئ د ویب لینک بیا پورته کولو، پیسټ کولو یا پیسټ کولو دمخه دا سرچینه حذف کړئ.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'د فایل لوستلو وسیله ډاونلوډ کړئ، د جوړه کولو کوډ دننه کړئ، او دې چارټ ته د WeChat یا DingTalk چیٹ تاریخ واستوئ.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'د چیٹ تاریخ ترلاسه کړ',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'د چیٹ تاریخ خوندي شوی او په کلیک کولو سره رامینځته کیدی شي',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'د چیٹ تاریخ خوندي شوی او په کلیک کولو سره رامینځته کیدی شي',
   'canvas.mindMapDocumentSummary.corpusStatus': 'شاخص شوي {completed}/{total} سرچینې',
-  'canvas.mindMapDocumentSummary.noSources': 'تر اوسه کومه سرچینه نشته، مهرباني وکړئ دا په لاندې ټب کې اضافه کړئ.',
+  'canvas.mindMapDocumentSummary.noSources':
+    'تر اوسه کومه سرچینه نشته، مهرباني وکړئ دا په لاندې ټب کې اضافه کړئ.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'تراوسه هیڅ ډیټابیس ندی جوړ شوی',
   'canvas.mindMapDocumentSummary.addSource': 'سرچینه اضافه کړئ',
   'canvas.mindMapDocumentSummary.addToCorpus': 'ډیټابیس ته اضافه کړئ',
@@ -1071,9 +1238,12 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'لیست کول…',
   'canvas.mindMapDocumentSummary.statusFailed': 'ناکام',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'د پوهې ځای فعال شوی نه دی',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'د اسنادو لنډیز شتون لري کله چې د پوهې ځای ځانګړتیا فعاله وي.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'مهرباني وکړئ لومړی چارټ خوندي کړئ ترڅو بسته وصل کړئ او د RAG بیا ترلاسه کول فعال کړئ.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'د فایل لوستلو وسیله ډاونلوډ کړئ، لاندې د جوړه کولو کوډ دننه کړئ، او دې ډیټابیس ته د WeChat یا DingTalk چیٹ ریکارډونه واستوئ.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'د اسنادو لنډیز شتون لري کله چې د پوهې ځای ځانګړتیا فعاله وي.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'مهرباني وکړئ لومړی چارټ خوندي کړئ ترڅو بسته وصل کړئ او د RAG بیا ترلاسه کول فعال کړئ.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'د فایل لوستلو وسیله ډاونلوډ کړئ، لاندې د جوړه کولو کوډ دننه کړئ، او دې ډیټابیس ته د WeChat یا DingTalk چیٹ ریکارډونه واستوئ.',
   'canvas.mindMapDocumentSummary.pairingCode': 'د جوړه کوډ',
   'canvas.mindMapDocumentSummary.startPairingCode': 'د جوړه کولو کوډ ترلاسه کړئ',
   'canvas.mindMapDocumentSummary.pairingExpires': 'په {minutes} دقیقو کې اعتبار لري',
@@ -1082,61 +1252,83 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'د چیٹ تاریخ ترلاسه شوی او ډیټابیس ته اضافه شوی',
   'canvas.mindMapDocumentSummary.chatIndexing': 'د چیٹ تاریخ لیست کول ...',
   'canvas.mindMapDocumentSummary.chatDone': 'د چیٹ تاریخ ډیټابیس ته اضافه شوی',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'اپلوډ یا لیست کول ناکام شوي، مهرباني وکړئ د جوړه کولو کوډ تازه کړئ او بیا هڅه وکړئ',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'اپلوډ یا لیست کول ناکام شوي، مهرباني وکړئ د جوړه کولو کوډ تازه کړئ او بیا هڅه وکړئ',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'د جوړه کوډ جوړولو توان نلري',
-  'canvas.mindMapDocumentSummary.chatExpired': 'د جوړه کولو کوډ پای ته رسیدلی، مهرباني وکړئ د نوي کوډ ترلاسه کولو لپاره تازه کړئ',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'د جوړه کولو کوډ پای ته رسیدلی، مهرباني وکړئ د نوي کوډ ترلاسه کولو لپاره تازه کړئ',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'د جوړه کولو کوډ تازه کړئ',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'د اسنادو لنډیز سیشن پیل کولو توان نلري',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'انځور ډیر لوی دی، مهرباني وکړئ د 10MB دننه فایل پورته کړئ',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'مهرباني وکړئ لومړی لږ تر لږه یوه سرچینه اضافه کړئ، بیا تولید کلیک وکړئ',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'مهرباني وکړئ لومړی د ویب مینځپانګې اپلوډ ، پیسټ یا کرال کړئ ، بیا په تولید کلیک وکړئ',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'انځور ډیر لوی دی، مهرباني وکړئ د 10MB دننه فایل پورته کړئ',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'مهرباني وکړئ لومړی لږ تر لږه یوه سرچینه اضافه کړئ، بیا تولید کلیک وکړئ',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'مهرباني وکړئ لومړی د ویب مینځپانګې اپلوډ ، پیسټ یا کرال کړئ ، بیا په تولید کلیک وکړئ',
   'canvas.mindMapDocumentSummary.collabDisabled': 'د ژوندی همکارۍ پرمهال شتون نلري',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'سرچینه ډیټابیس ته اضافه شوې',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'مینځپانګه خوندي شوې ، تاسو کولی شئ د ذهن نقشه رامینځته کولو لپاره کلیک وکړئ',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'مینځپانګه خوندي شوې ، تاسو کولی شئ د ذهن نقشه رامینځته کولو لپاره کلیک وکړئ',
   'canvas.mindMapDocumentSummary.ingestFailed': 'د سرچینې په اضافه کولو کې پاتې راغلی',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'محلي اسناد:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'د Word یا PDF سندونو اپلوډ کولو لپاره کلیک وکړئ',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'موږ به په اوتومات ډول د سند مینځپانګه تجزیه کړو او جوړښت به پاک کړو',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'موږ به په اوتومات ډول د سند مینځپانګه تجزیه کړو او جوړښت به پاک کړو',
   'canvas.mindMapDocumentSummary.pasteLabel': 'یا کوم اوږد متن نوټ مستقیم پیسټ کړئ:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'تاسو کولی شئ په آزاده توګه د مقالې ټوټې، د لوستلو لنډیز، د کار د بحث دقیقې، د اړتیاو اسناد، او نور دلته پیسټ کړئ. موږ به دا ستاسو لپاره په طبقه ډول ترتیب کړو!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'تاسو کولی شئ په آزاده توګه د مقالې ټوټې، د لوستلو لنډیز، د کار د بحث دقیقې، د اړتیاو اسناد، او نور دلته پیسټ کړئ. موږ به دا ستاسو لپاره په طبقه ډول ترتیب کړو!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'انځورونه پورته کول:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'د JPG، PNG انځورونو پورته کولو لپاره کلیک وکړئ',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'په لاس جوړ شوي ذهن نقشې به په اوتومات ډول کینوس ته بیا جوړ شي؛ عادي انځورونه به متن استخراج کړي.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'په لاس جوړ شوي ذهن نقشې پیژندل شوي او کینوس ته بیا جوړ شوي',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'په لاس جوړ شوي ذهن نقشې به په اوتومات ډول کینوس ته بیا جوړ شي؛ عادي انځورونه به متن استخراج کړي.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'په لاس جوړ شوي ذهن نقشې پیژندل شوي او کینوس ته بیا جوړ شوي',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'د لاس جوړ شوي ذهن نقشې پیژندل ...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'د متن لرونکي عکسونو ملاتړ کوي لکه د نوټ سکرین شاټونه ، د سپینې تختې عکسونه ، او سکین شوي سندونه.',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'د متن لرونکي عکسونو ملاتړ کوي لکه د نوټ سکرین شاټونه ، د سپینې تختې عکسونه ، او سکین شوي سندونه.',
   'canvas.mindMapDocumentSummary.removeImage': 'انځور لرې کړئ',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'ویب لینک:',
   'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'د مقالې، بلاګ یا خبر پاڼې لینک پیسټ کړئ',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'موږ به د ویب پاڼې متن کرال کړو او د لیست کولو لپاره به یې ډیټابیس ته اضافه کړو.',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'موږ به د ویب پاڼې متن کرال کړو او د لیست کولو لپاره به یې ډیټابیس ته اضافه کړو.',
   'canvas.mindMapDocumentSummary.generateButton': 'د ذهن نقشه جوړه کړئ',
   'canvas.mindMapDocumentSummary.generateSuccess': 'د ذهن نقشه جوړه شوې ده',
-  'canvas.mindMapDocumentSummary.generateFailed': 'تولید ناکام شو، مهرباني وکړئ وروسته بیا هڅه وکړئ',
+  'canvas.mindMapDocumentSummary.generateFailed':
+    'تولید ناکام شو، مهرباني وکړئ وروسته بیا هڅه وکړئ',
   'canvas.mindMapDocumentSummary.loadFailed': 'د تولید شوي نقشه پورته کولو توان نلري',
   'canvas.mindMapDocumentSummary.emptyDocument': 'مهرباني وکړئ یو سند اپلوډ کړئ یا متن پیسټ کړئ',
   'canvas.mindMapDocumentSummary.emptyUrl': 'مهرباني وکړئ ویب لینک داخل کړئ',
   'canvas.mindMapDocumentSummary.invalidDocType': 'یوازې د Word (.docx) او PDF فایلونو ملاتړ کوي',
   'canvas.mindMapDocumentSummary.invalidImageType': 'یوازې د JPG او PNG عکسونو ملاتړ کوي',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'سند ډیر لوی دی، مهرباني وکړئ د 20MB دننه فایل پورته کړئ',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'پیسټ شوی متن د ماډل ان پټ حد څخه ډیر دی (نږدې 900,000 حروف)، مهرباني وکړئ لنډ کړئ او بیا هڅه وکړئ.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'استخراج شوی متن د ماډل ان پټ حد څخه ډیر دی (شاوخوا 900,000 حروف / qwen3.6-flash 991K ټوکن)، مهرباني وکړئ یو لنډ سند وکاروئ.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'د دې فایل څخه ایستل شوی متن ډیر اوږد دی او ماډل ته نشي لیږل کیدی. مهرباني وکړئ یو لنډ سند اپلوډ کړئ (په شاوخوا 900,000 حروف کې استخراج شوی متن)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'خوندي شوی استخراج ورک شوی یا د ذخیره کولو سره همغږي نه و او په اتوماتيک ډول پاک شوی. مهرباني وکړئ سند بیا اپلوډ یا پیسټ کړئ.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'منځپانګه د امنیت بیاکتنې کې ناکامه شوې، مهرباني وکړئ متن بدل کړئ او بیا هڅه وکړئ.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'سند ډیر لوی دی، مهرباني وکړئ د 20MB دننه فایل پورته کړئ',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'پیسټ شوی متن د ماډل ان پټ حد څخه ډیر دی (نږدې 900,000 حروف)، مهرباني وکړئ لنډ کړئ او بیا هڅه وکړئ.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'استخراج شوی متن د ماډل ان پټ حد څخه ډیر دی (شاوخوا 900,000 حروف)، مهرباني وکړئ یو لنډ سند وکاروئ.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'د دې فایل څخه ایستل شوی متن ډیر اوږد دی او ماډل ته نشي لیږل کیدی. مهرباني وکړئ یو لنډ سند اپلوډ کړئ (په شاوخوا 900,000 حروف کې استخراج شوی متن)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'خوندي شوی استخراج ورک شوی یا د ذخیره کولو سره همغږي نه و او په اتوماتيک ډول پاک شوی. مهرباني وکړئ سند بیا اپلوډ یا پیسټ کړئ.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'منځپانګه د امنیت بیاکتنې کې ناکامه شوې، مهرباني وکړئ متن بدل کړئ او بیا هڅه وکړئ.',
   'canvas.mindMapSideToolbar.learningSheet': 'خولی شوی بریکٹ ډیاګرام',
   'canvas.mobile.learningSheet': 'د مطالعې پاڼه',
-  'canvas.mobile.learningSheetCustomDesc': 'نوډ باندې کلیک وکړئ ترڅو دا پاک کړئ او بیا یې د بیرته راګرځولو لپاره کلیک وکړئ.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'نوډ باندې کلیک وکړئ ترڅو دا پاک کړئ او بیا یې د بیرته راګرځولو لپاره کلیک وکړئ.',
   'canvas.mindMapSideToolbar.oneSentence': 'د خبرو اترو تعدیل',
   'canvas.mindMapSideToolbar.mindClassroom': 'د فکري لیکچر تالار',
   'canvas.mindClassroom.title': 'د فکري لیکچر تالار',
-  'canvas.mindClassroom.intro': 'د نقشې شاوخوا تشریح کړئ: تاسو کولی شئ د کینوس غږ سفر یا دوه کالم سلایډ توضیحات غوره کړئ.',
+  'canvas.mindClassroom.intro':
+    'د نقشې شاوخوا تشریح کړئ: تاسو کولی شئ د کینوس غږ سفر یا دوه کالم سلایډ توضیحات غوره کړئ.',
   'canvas.mindClassroom.lead': 'اجازه راکړئ چې د AI ښوونکي د دې ذهن نقشې شاوخوا تاسو سره خبرې وکړي',
   'canvas.mindClassroom.mascotBubble': 'د فکر لیکچر تالار دلته دی!',
   'canvas.mindClassroom.mascotDismiss': 'لاندې ته ټک وکړئ',
   'canvas.mindClassroom.audienceLine': 'اوسني لیدونکي: {level} (له لاندې څخه [مسلکي مینځپانګه])',
   'canvas.mindClassroom.start': 'تشریح پیل کړئ',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'ټاکل شوی "{mastery}" · "{presentation}" · "{tone}" · لیدونکي "{audience}". د ننوتلو وروسته، د لیکچر نوټونو/ښوونیزو پلانونو جوړولو لپاره قطار کې کیږئ؛ لیدونکي محلي ټیمپلیټونه کاروي.',
+  'canvas.mindClassroom.startPreview':
+    'ټاکل شوی "{mastery}" · "{presentation}" · "{tone}" · لیدونکي "{audience}". د ننوتلو وروسته، د لیکچر نوټونو/ښوونیزو پلانونو جوړولو لپاره قطار کې کیږئ؛ لیدونکي محلي ټیمپلیټونه کاروي.',
   'canvas.mindClassroom.queue.queued': 'لا دمخه د ښوونې کتار کې شامل شوی ...',
   'canvas.mindClassroom.queue.planning': 'د لیکچر نوټونو / تدریسي پلانونو رامینځته کول ...',
   'canvas.mindClassroom.queue.transcriptBranch': 'د څانګې لپاره د درسي پلانونو لیکل {name}',
@@ -1145,12 +1337,15 @@ export default {
   'canvas.mindClassroom.queue.generating': 'سلایډ شو پیدا کول...',
   'canvas.mindClassroom.queue.loadingVoice': 'غږونه پورته کول…',
   'canvas.mindClassroom.queue.ready': 'کولی شي لیکچر پیل کړي',
-  'canvas.mindClassroom.queue.readyHint': 'د لیکچر نوټونه / درسي پلانونه چمتو دي او لیکچر پیل کیدی شي.',
+  'canvas.mindClassroom.queue.readyHint':
+    'د لیکچر نوټونه / درسي پلانونه چمتو دي او لیکچر پیل کیدی شي.',
   'canvas.mindClassroom.queue.failed': 'د چمتووالي ناکامي تشریح کړئ',
   'canvas.mindClassroom.queue.cancel': 'کتار لغوه کړئ',
   'canvas.mindClassroom.queue.restart': 'د درسي پلانونو بیا لیکل',
-  'canvas.mindClassroom.queue.restartHint': 'د اوسني انتخابونو سره د لیکچر نوټونه / درسي پلانونه بیا رامینځته کړئ',
-  'canvas.mindClassroom.queue.guestHint': 'لیدونکي د توضیحاتو لپاره محلي ټیمپلیټونه کاروي؛ د ننوتلو وروسته، انجن د لیکچر نوټونه / تدریسي پلانونه جوړوي.',
+  'canvas.mindClassroom.queue.restartHint':
+    'د اوسني انتخابونو سره د لیکچر نوټونه / درسي پلانونه بیا رامینځته کړئ',
+  'canvas.mindClassroom.queue.guestHint':
+    'لیدونکي د توضیحاتو لپاره محلي ټیمپلیټونه کاروي؛ د ننوتلو وروسته، انجن د لیکچر نوټونه / تدریسي پلانونه جوړوي.',
   'canvas.mindClassroom.queue.loginRequired': 'مهرباني وکړئ د توضیحاتو پیل کولو دمخه لومړی ننوتل.',
   'canvas.mindClassroom.queue.preparing': 'د تشریح کولو لپاره چمتووالی ...',
   'canvas.mindClassroom.settings.masteryTitle': 'زه له دې انځور سره څومره اشنا یم',
@@ -1159,15 +1354,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'د درس چمتو کول او تدریس',
   'canvas.mindClassroom.settings.presentationTitle': 'زه څنګه غواړم چې تشریح وړاندې کړم',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'د کینوس غږ سفر',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'د نقشې په کینوس کې د آډیو توضیحاتو باندې تمرکز وکړئ ، د نوډ لخوا اصلي څانګه یا نوډ غوره کړئ.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'د نقشې په کینوس کې د آډیو توضیحاتو باندې تمرکز وکړئ ، د نوډ لخوا اصلي څانګه یا نوډ غوره کړئ.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'سلایډ تشریح',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI سلایډونه رامینځته کوي ، د پرتله کولو لپاره په ښي خوا کې نقشه او ښي خوا ته د مخ بدلولو توضیحات.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'د پراختیا لاندې، ژر به آنلاین شي',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'AI سلایډونه رامینځته کوي ، د پرتله کولو لپاره په ښي خوا کې نقشه او ښي خوا ته د مخ بدلولو توضیحات.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'د پراختیا لاندې، ژر به آنلاین شي',
   'canvas.mindClassroom.settings.tourScopeTitle': 'د سفر ګرانوالی',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'د ماسټر څانګې لخوا',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'د لومړۍ درجې څانګو ته ګام په ګام تدریس کیږي او تال ډیر مستحکم دی.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'د لومړۍ درجې څانګو ته ګام په ګام تدریس کیږي او تال ډیر مستحکم دی.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'د نوډ په واسطه نوډ',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'هر نوډ ته ژور لاړ شئ، د ژورې لوستلو لپاره مناسب.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'هر نوډ ته ژور لاړ شئ، د ژورې لوستلو لپاره مناسب.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'د سلاید شو سټایل',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'یونیورسل سلایډونه',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'د تور تختې راپور',
@@ -1185,10 +1385,13 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'ژور لوستل',
   'canvas.mindClassroom.settings.tone.examples': 'بډایه مثالونه',
   'canvas.mindClassroom.settings.tone.exam_outline': 'د ازموینې بڼه',
-  'canvas.mindClassroom.lecture.needDiagram': 'مهرباني وکړئ د تشریح پیل کولو دمخه په کینوس کې د ذهن نقشه جوړه کړئ.',
-  'canvas.mindClassroom.lecture.emptySteps': 'په اوسني نقشه کې د تشریح کولو لپاره هیڅ نوډونه شتون نلري.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'مهرباني وکړئ د تشریح پیل کولو دمخه په کینوس کې د ذهن نقشه جوړه کړئ.',
+  'canvas.mindClassroom.lecture.emptySteps':
+    'په اوسني نقشه کې د تشریح کولو لپاره هیڅ نوډونه شتون نلري.',
   'canvas.mindClassroom.lecture.cancelled': 'د ښوونې کتار لغوه شوی دی.',
-  'canvas.mindClassroom.lecture.queueFailed': 'د ښوونې چمتووالی ناکام شو، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'د ښوونې چمتووالی ناکام شو، مهرباني وکړئ وروسته بیا هڅه وکړئ.',
   'canvas.mindClassroom.lecture.pause': 'وقفه',
   'canvas.mindClassroom.lecture.resume': 'ادامه',
   'canvas.mindClassroom.lecture.prev': 'پخوانۍ برخه',
@@ -1198,28 +1401,52 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'په لوړ غږ لوستل پیل کړئ',
   'canvas.mindClassroom.lecture.script.noBranches': 'ځینې ​​ټکي',
   'canvas.mindClassroom.lecture.script.leafNode': 'تر اوسه د دې څانګې په اړه نور جزئیات نشته.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'سلام، ټولګیوالو. نن ورځ موږ د "{topic}" په شاوخوا کې زده کوو، د "{audience}" لیدونکو سره مخامخ یو، او د "{mastery}" په سرعت سره ښکاره کیږي. په ټول انځور کې په عمده توګه شامل دي: {branches}. لومړی ټول انځور وګورئ، او بیا یې ټوټه ټوټه کړئ.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'لومړی د "{topic}" په اړه د کیسې سرلیک په توګه فکر وکړئ. د "{audience}" سره مخ، موږ به له ټول انځور څخه توضیحاتو ته لاړ شو: په کیسه کې دا فصلونه شتون لري - {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'راځئ چې لومړی په ګډه "{topic}" وګورو. که تاسو "{audience}" یاست، کوم برخو ته به لومړی پام وکړئ؟ په ټول انځور کې تقریبا شامل دي: {branches}. موږ د پوښتنو او پوښتنو په ځوابونو کې ښکته شو.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'د پایلې په یادولو کې بېړه مه کوئ. د "{topic}" سره مخامخ شوی، تاسو ولې فکر کوئ چې دا د انځور جوړولو ارزښت لري؟ موږ د "{mastery}" ژوروالی تعقیبوو او له دې څانګو څخه غوښتنه کوو: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'د "{topic}" ({audience}) په اړه یو چټک نظر واخلئ. ډډ: {branches}. بیا، یو له بل سره نقطې ته ورسیږئ.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'د لوستلو ژور افتتاح: موضوع "{topic}" ده. مهرباني وکړئ ټول جوړښت لومړی درک کړئ - {branches} - او بیا یې په هره څانګه کې په دقت سره ولولئ. د اورېدونکو ترتیب: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'د یو مثال سره پیل کړئ. موضوع "{topic}" په ژوند یا ټولګي کې د یوې صحنې په توګه فکر کیدی شي؛ د ټول انځور څانګې د مختلفو صحنو په څیر دي: {branches}. اورېدونکي: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'د ازموینې ټکي ته کتنه: "{topic}". اصلي ټکي د طرحې له مخې ثبت کړئ——{branches}. مشکل د "{audience}" سره سمون لري او تال یې "{mastery}" دی.',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'څانګه {index}/{total}: "{title}" ته وګورئ. د دې لاندې هم: {children}. مهرباني وکړئ د نقشې موقعیت ته مراجعه وکړئ ترڅو په ټوله کې د دې برخې رول پوه شي.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'کیسه {index} "{title}" څپرکي ته رسیږي. په دې فصل کې څرګند شوی: {children}. د دې په اړه فکر وکړئ چې دوی څنګه د انځور عمومي پلاټ ته وده ورکوي.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'اجازه راکړئ له تاسو څخه وپوښتم: کله چې تاسو "{title}" ذکر کوئ، تاسو څه فکر کوئ؟ انځور ورکوي: {children}. راځئ پرتله کړو ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'تعقیبي پوښتنه: ولې "{title}" ته اړتیا ده چې جلا څانګه وي؟ د فرعي نقطې "{children}" سره یې اړیکه څه ده؟ مهرباني وکړئ لومړی یې پخپله ځواب کړئ، او بیا نقشې ته مراجعه وکړئ ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'سلام، ټولګیوالو. نن ورځ موږ د "{topic}" په شاوخوا کې زده کوو، د "{audience}" لیدونکو سره مخامخ یو، او د "{mastery}" په سرعت سره ښکاره کیږي. په ټول انځور کې په عمده توګه شامل دي: {branches}. لومړی ټول انځور وګورئ، او بیا یې ټوټه ټوټه کړئ.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'لومړی د "{topic}" په اړه د کیسې سرلیک په توګه فکر وکړئ. د "{audience}" سره مخ، موږ به له ټول انځور څخه توضیحاتو ته لاړ شو: په کیسه کې دا فصلونه شتون لري - {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'راځئ چې لومړی په ګډه "{topic}" وګورو. که تاسو "{audience}" یاست، کوم برخو ته به لومړی پام وکړئ؟ په ټول انځور کې تقریبا شامل دي: {branches}. موږ د پوښتنو او پوښتنو په ځوابونو کې ښکته شو.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'د پایلې په یادولو کې بېړه مه کوئ. د "{topic}" سره مخامخ شوی، تاسو ولې فکر کوئ چې دا د انځور جوړولو ارزښت لري؟ موږ د "{mastery}" ژوروالی تعقیبوو او له دې څانګو څخه غوښتنه کوو: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'د "{topic}" ({audience}) په اړه یو چټک نظر واخلئ. ډډ: {branches}. بیا، یو له بل سره نقطې ته ورسیږئ.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'د لوستلو ژور افتتاح: موضوع "{topic}" ده. مهرباني وکړئ ټول جوړښت لومړی درک کړئ - {branches} - او بیا یې په هره څانګه کې په دقت سره ولولئ. د اورېدونکو ترتیب: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'د یو مثال سره پیل کړئ. موضوع "{topic}" په ژوند یا ټولګي کې د یوې صحنې په توګه فکر کیدی شي؛ د ټول انځور څانګې د مختلفو صحنو په څیر دي: {branches}. اورېدونکي: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'د ازموینې ټکي ته کتنه: "{topic}". اصلي ټکي د طرحې له مخې ثبت کړئ——{branches}. مشکل د "{audience}" سره سمون لري او تال یې "{mastery}" دی.',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'څانګه {index}/{total}: "{title}" ته وګورئ. د دې لاندې هم: {children}. مهرباني وکړئ د نقشې موقعیت ته مراجعه وکړئ ترڅو په ټوله کې د دې برخې رول پوه شي.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'کیسه {index} "{title}" څپرکي ته رسیږي. په دې فصل کې څرګند شوی: {children}. د دې په اړه فکر وکړئ چې دوی څنګه د انځور عمومي پلاټ ته وده ورکوي.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'اجازه راکړئ له تاسو څخه وپوښتم: کله چې تاسو "{title}" ذکر کوئ، تاسو څه فکر کوئ؟ انځور ورکوي: {children}. راځئ پرتله کړو ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'تعقیبي پوښتنه: ولې "{title}" ته اړتیا ده چې جلا څانګه وي؟ د فرعي نقطې "{children}" سره یې اړیکه څه ده؟ مهرباني وکړئ لومړی یې پخپله ځواب کړئ، او بیا نقشې ته مراجعه وکړئ ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': '"{title}" په شدت سره ولولئ. مهرباني وکړئ د ماتحت معلومات یو په یو ولولئ: {children}. دا څانګه په پراګراف {index}/{total} کې ده. د کلمو او کچې ته پام وکړئ.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'د "{title}" په پوهیدو کې د مرستې لپاره یو مثال ورکړئ: تاسو کولی شئ دا د {children} سره د یوې ځانګړې صحنې په توګه فکر وکړئ. موږ په څانګه کې یو {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'د ازموینې نقطه {index}/{total}: "{title}". ماتحت ټکي: {children}. کله چې بیاکتنه کوئ، لومړی سرلیک یاد کړئ او بیا توضیحات ډک کړئ.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'ټولیزه بیاکتنه: موږ یوازې د "{topic}" کنکال پوه شو. دا سپارښتنه کیږي چې تاسو ټول انځور یو ځل بیا سکین کړئ، دوه یا درې ټکي په نښه کړئ چې تاسو ته لاهم نا معلوم دي، او بل ځل له هغه ځایه پیل کړئ.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'د بیاکتنې پایله: ایا تاسو کولی شئ د "{topic}" کتاب په بندولو سره اصلي ټکي بیا بیان کړئ؟ که یوه برخه ودریږي، یوازې په نقشه کې برخې ته لاړ شئ او بیا له هغې څخه لاړ شئ.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'د درس چمتو کول او بندول: کله چې "{topic}" ته "{audience}" تدریس کول، تاسو کولی شئ د نقشې ترتیب تعقیب کړئ: پرانیستل - پراخول - تړل. تاسو کولی شئ یوه ځانګړې څانګه د ټولګي پوښتنو ته هم وویشئ.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'د موضوع یا تعدیل اړتیاو تشریح کولو لپاره یوه جمله وکاروئ ، او په هوښیارۍ سره نقشه رامینځته او تنظیم کړئ',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    '"{title}" په شدت سره ولولئ. مهرباني وکړئ د ماتحت معلومات یو په یو ولولئ: {children}. دا څانګه په پراګراف {index}/{total} کې ده. د کلمو او کچې ته پام وکړئ.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'د "{title}" په پوهیدو کې د مرستې لپاره یو مثال ورکړئ: تاسو کولی شئ دا د {children} سره د یوې ځانګړې صحنې په توګه فکر وکړئ. موږ په څانګه کې یو {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'د ازموینې نقطه {index}/{total}: "{title}". ماتحت ټکي: {children}. کله چې بیاکتنه کوئ، لومړی سرلیک یاد کړئ او بیا توضیحات ډک کړئ.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'ټولیزه بیاکتنه: موږ یوازې د "{topic}" کنکال پوه شو. دا سپارښتنه کیږي چې تاسو ټول انځور یو ځل بیا سکین کړئ، دوه یا درې ټکي په نښه کړئ چې تاسو ته لاهم نا معلوم دي، او بل ځل له هغه ځایه پیل کړئ.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'د بیاکتنې پایله: ایا تاسو کولی شئ د "{topic}" کتاب په بندولو سره اصلي ټکي بیا بیان کړئ؟ که یوه برخه ودریږي، یوازې په نقشه کې برخې ته لاړ شئ او بیا له هغې څخه لاړ شئ.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'د درس چمتو کول او بندول: کله چې "{topic}" ته "{audience}" تدریس کول، تاسو کولی شئ د نقشې ترتیب تعقیب کړئ: پرانیستل - پراخول - تړل. تاسو کولی شئ یوه ځانګړې څانګه د ټولګي پوښتنو ته هم وویشئ.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'د موضوع یا تعدیل اړتیاو تشریح کولو لپاره یوه جمله وکاروئ ، او په هوښیارۍ سره نقشه رامینځته او تنظیم کړئ',
   'canvas.mindMapSideToolbar.documentSummary': 'د سند لنډیز',
-  'fileCenter.intro': 'کڅوړه د سرچینو ټولګه ده چې د اوسني چارټ لپاره تنظیم شوي. کله چې تاسو فایلونه، یادښتونه، یا ویب پاڼې اضافه کړئ، ډیاګرام په اتوماتيک ډول د دې سرچینو پر بنسټ څانګې بشپړوي.',
+  'fileCenter.intro':
+    'کڅوړه د سرچینو ټولګه ده چې د اوسني چارټ لپاره تنظیم شوي. کله چې تاسو فایلونه، یادښتونه، یا ویب پاڼې اضافه کړئ، ډیاګرام په اتوماتيک ډول د دې سرچینو پر بنسټ څانګې بشپړوي.',
   'fileCenter.defaultPackageName': 'بې نومه ډیټا کڅوړه',
   'fileCenter.packageNameLabel': 'د بسته نوم',
   'fileCenter.createPackage': 'یو بسته جوړه کړئ',
@@ -1236,7 +1463,8 @@ export default {
   'fileCenter.pastePlaceholder': 'یادښتونه یا متن د سرچینې په توګه پیسټ کړئ ...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'د سرچینې په توګه د ویب پاڼې متن پیسټ یا داخل کړئ ...',
-  'fileCenter.saveDiagramForRag': 'مهرباني وکړئ لومړی چارټ خوندي کړئ ترڅو بسته وصل کړئ او د RAG بیا ترلاسه کول فعال کړئ.',
+  'fileCenter.saveDiagramForRag':
+    'مهرباني وکړئ لومړی چارټ خوندي کړئ ترڅو بسته وصل کړئ او د RAG بیا ترلاسه کول فعال کړئ.',
   'fileCenter.statusReady': 'چمتو · RAG فعال شوی',
   'fileCenter.statusPending': 'زیاته کړه',
   'fileCenter.statusIndexing': 'لیست کول…',
@@ -1253,10 +1481,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'نقشه بنده کړئ',
   'canvas.mindMapSideToolbar.outlineEmpty': 'تر اوسه د نوډ منځپانګه نشته',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'د AI هوښیار نسل',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'د نوډ متن دوه ځله کلیک وکړئ ترڅو مستقیم په ریښتیني وخت کې یې ترمیم کړئ.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'د نقشې جوړښت سمولو لپاره خاکه وکاروئ، د ترتیب تنظیم کولو لپاره ډریګ او ډراپ کړئ، او په بیچونو کې د اضافه کولو لپاره ډیری کرښې پیسټ کړئ.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'د ترتیب تنظیم کولو لپاره ډریګ او ډراپ کړئ؛ دا د ورور د لیږد لپاره د نوډ څخه پورته/لاندې کېږدئ، او د ماشوم نوډ لپاره یې په مینځ کې واچوئ',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'د نوډ غوره کولو او د متن ډیری لینونو پیسټ کولو وروسته ، د ورته کچې نوډونه په بیچونو کې اضافه کیدی شي',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'د نوډ متن دوه ځله کلیک وکړئ ترڅو مستقیم په ریښتیني وخت کې یې ترمیم کړئ.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'د نقشې جوړښت سمولو لپاره خاکه وکاروئ، د ترتیب تنظیم کولو لپاره ډریګ او ډراپ کړئ، او په بیچونو کې د اضافه کولو لپاره ډیری کرښې پیسټ کړئ.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'د ترتیب تنظیم کولو لپاره ډریګ او ډراپ کړئ؛ دا د ورور د لیږد لپاره د نوډ څخه پورته/لاندې کېږدئ، او د ماشوم نوډ لپاره یې په مینځ کې واچوئ',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'د نوډ غوره کولو او د متن ډیری لینونو پیسټ کولو وروسته ، د ورته کچې نوډونه په بیچونو کې اضافه کیدی شي',
   'canvas.mindMapPaste.inserted': '{count} وروڼه نوډونه داخل شول',
   'canvas.mindMapPaste.truncated': 'حد ډیر شوی، یوازې لومړی 50 قطارونه داخل شوي',
   'canvas.mindMapSideToolbar.realtimeSync': 'د ریښتیني وخت همغږي کول',
@@ -1266,40 +1498,53 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'څانګه ړنګول',
   'canvas.mindMapSideToolbar.expandBranch': 'څانګه پراخه کړئ',
   'canvas.mindMapSideToolbar.collapseBranch': 'نږدې څانګه',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'د اوسنۍ موضوع پر بنسټ، په هوښیارۍ سره د ذهن نقشه جوړښت په یوه جمله کې پراخ کړئ.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'د اوسنۍ موضوع پر بنسټ، په هوښیارۍ سره د ذهن نقشه جوړښت په یوه جمله کې پراخ کړئ.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'د خولی بریکٹ ډیاګرام خلاص کړئ',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'د خړوب شوي بریکٹ ډیاګرام څخه وتل',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'بشپړ عکس ته راستون کړئ',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'د بیا رغونې آیکون',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'بیا رغونه به د ننوتو دمخه د عکس سره اوسنی عکس بیرته راوباسي. خالي شوي نوډونه به ډک شي، او هغه متن چې تاسو بدل کړی وي به پوښل شي. ادامه ورکوئ؟',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'د خټکي شوي سکافولډینګ ډیاګرام جوړولو لپاره یوه میتود غوره کړئ چې د ټولګي تمرین او بیاکتنې لپاره مناسب وي.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'بیا رغونه به د ننوتو دمخه د عکس سره اوسنی عکس بیرته راوباسي. خالي شوي نوډونه به ډک شي، او هغه متن چې تاسو بدل کړی وي به پوښل شي. ادامه ورکوئ؟',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'د خټکي شوي سکافولډینګ ډیاګرام جوړولو لپاره یوه میتود غوره کړئ چې د ټولګي تمرین او بیاکتنې لپاره مناسب وي.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'ټول خالي پریږدئ',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'د مرکزي موضوع پرته، نور ټول نوډونه خالي شوي، او د حوالې ځوابونه د ډیاګرام لاندې ښودل شوي.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'د مرکزي موضوع پرته، نور ټول نوډونه خالي شوي، او د حوالې ځوابونه د ډیاګرام لاندې ښودل شوي.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'ټول نوډونه پاک کړئ',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'په تصادفي توګه خالي پریښود',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'سیسټم په اوتومات ډول شاوخوا 20٪ نوډونه په تصادفي ډول خلاصوي ، او د حوالې ځواب د ډیاګرام لاندې ښودل شوی.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} نوډونه خالي شوي دي · Esc د تړلو لپاره',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'سیسټم په اوتومات ډول شاوخوا 20٪ نوډونه په تصادفي ډول خلاصوي ، او د حوالې ځواب د ډیاګرام لاندې ښودل شوی.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} نوډونه خالي شوي دي · Esc د تړلو لپاره',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'دودیز هسته کول',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'موږک په هامر بدلیږي، نوډ باندې کلیک وکړئ ترڅو دا خالي کړي؛ د بیا رغونې لپاره بیا کلیک وکړئ.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'موږک په هامر بدلیږي، نوډ باندې کلیک وکړئ ترڅو دا خالي کړي؛ د بیا رغونې لپاره بیا کلیک وکړئ.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'پرانیستل شو {count} نوډونه پټ کړل',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'په هولوینګ حالت کې · مهرباني وکړئ په کینوس کې نوډ کلیک وکړئ',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'په هولوینګ حالت کې · مهرباني وکړئ په کینوس کې نوډ کلیک وکړئ',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'دودیز ناک آوټ حالت',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'د خلاصولو لپاره نوډ باندې کلیک وکړئ، د بیا رغولو لپاره بیا کلیک وکړئ · {count} خالي شوی دی · Esc د وتلو لپاره',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'د خلاصولو لپاره نوډ باندې کلیک وکړئ، د بیا رغولو لپاره بیا کلیک وکړئ · {count} خالي شوی دی · Esc د وتلو لپاره',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'ختم',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'مرکزي نوډ او د جوړښت نوډ نه خالي کیدی شي',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'مرکزي نوډ او د جوړښت نوډ نه خالي کیدی شي',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'نوډونه خالي کړئ',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'په تصادفي توګه د نوډونو خالي کول',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'نوډ متن بحال کړئ',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'د حوالې ځوابونه پټ کړئ',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'د حوالې ځوابونه وساتئ',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'کله چې وتړل شي، ځواب د ناک آوټ په ساحه کې په کینوس کې نه ښودل کیږي',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'کله چې وتړل شي، ځواب د ناک آوټ په ساحه کې په کینوس کې نه ښودل کیږي',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'د کینوس حواله ځوابونه',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'ښودل',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'پټول',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'شارټ کټ کیلي: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'خلاص MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'د بیاکتنې ډیر اغیزمن کولو لپاره په یو کلیک سره د مطالعې پاڼې جوړې کړئ',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'د تمرین لپاره د زده کونکو سره د چاپ کولو او شریکولو لپاره عکسونه یا PDF صادر کړئ.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'د بیاکتنې ډیر اغیزمن کولو لپاره په یو کلیک سره د مطالعې پاڼې جوړې کړئ',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'د تمرین لپاره د زده کونکو سره د چاپ کولو او شریکولو لپاره عکسونه یا PDF صادر کړئ.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'پوهیدل',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'بیا یادونه مه کوئ',
   'diagram.flow.newCause': 'نوي لاملونه',
@@ -1378,9 +1623,12 @@ export default {
   'editor.unsavedChanges': 'نه خوندي شوي بدلونونه شتون لري',
   'editor.savedSuccess': 'خوندي شوی',
   'editor.saveNeedsLogin': 'مهرباني وکړئ ننوتل او خوندي کړئ',
-  'editor.saveWaitForGeneration': 'مهرباني وکړئ تر هغه وخته پورې انتظار وکړئ چې د خوندي کولو دمخه د AI نسل بشپړ شوی وي.',
-  'editor.saveBlockedSubgraphPreview': 'مهرباني وکړئ د خوندي کولو دمخه د AI فرعي عکس مخکتنه غوره یا رد کړئ.',
-  'editor.saveBlockedCollabActive': 'د ژوندی همکارۍ په جریان کې د همکارۍ ناستې لخوا بدلونونه خوندي کړئ',
+  'editor.saveWaitForGeneration':
+    'مهرباني وکړئ تر هغه وخته پورې انتظار وکړئ چې د خوندي کولو دمخه د AI نسل بشپړ شوی وي.',
+  'editor.saveBlockedSubgraphPreview':
+    'مهرباني وکړئ د خوندي کولو دمخه د AI فرعي عکس مخکتنه غوره یا رد کړئ.',
+  'editor.saveBlockedCollabActive':
+    'د ژوندی همکارۍ په جریان کې د همکارۍ ناستې لخوا بدلونونه خوندي کړئ',
   'editor.saveBlockedCollabGuest': 'یوازې کوربه کولی شي د همکارۍ پرمهال خوندي کړي',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'خوندي کول ناکام شوي، مهرباني وکړئ بیا هڅه وکړئ',
@@ -1390,7 +1638,8 @@ export default {
   'editor.redo': 'بیا کول',
   'editor.saveDiagram': 'چارټ خوندي کړئ',
   'editor.selectDiagramType': 'د چارټ ډول غوره کړئ',
-  'editor.slotsFull': 'ځای ډک دی او اتوماتیک خوندي کول امکان نلري. مهرباني وکړئ د ځای خالي کولو لپاره موجود عکسونه حذف کړئ.',
+  'editor.slotsFull':
+    'ځای ډک دی او اتوماتیک خوندي کول امکان نلري. مهرباني وکړئ د ځای خالي کولو لپاره موجود عکسونه حذف کړئ.',
   'editor.undo': 'لغوه کړئ',
   'editor.zoomIn': 'پراخول',
   'editor.zoomOut': 'زوم بهر',
@@ -1415,6 +1664,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'بلبل چارټ',
   'landing.diagramGrid.circle_map.desc': 'ملګري',
   'landing.diagramGrid.circle_map.title': 'دایره ډیاګرام',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'د پوهې سیسټم جوړول',
   'landing.diagramGrid.concept_map.title': 'د مفهوم نقشه',
   'landing.diagramGrid.double_bubble_map.desc': 'پرتله او برعکس',
@@ -1430,7 +1680,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'د ونې انځور',
   'landing.diagramGrid.voice_notes.desc': 'د ثبت تولید نقشه',
   'landing.diagramGrid.voice_notes.title': 'غږیز یادښتونه',
-  'landing.template.freePlaceholder': 'موضوع یا ساختماني اړتیاوې بیان کړئ، لکه څانګې، مرحلې، کټګورۍ... یا له لاندې څخه د انځور نمونه غوره کړئ',
+  'landing.template.freePlaceholder':
+    'موضوع یا ساختماني اړتیاوې بیان کړئ، لکه څانګې، مرحلې، کټګورۍ... یا له لاندې څخه د انځور نمونه غوره کړئ',
   'landing.template.slot.criterion': 'د طبقه بندي معیارونه',
   'landing.template.slot.event': 'پیښه',
   'landing.template.slot.itemA': 'خبره A',
@@ -1453,7 +1704,8 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'په ګډه همکاري وکړي',
   'mindgraphLanding.import': 'واردول',
   'mindgraphLanding.languageMenuTitle': 'ژبه (انټرفیس د AI محصول سره همغږي شوی)',
-  'mindgraphLanding.inputPlaceholder': 'خپل آیکون تشریح کړئ، یا لاندې یو ځانګړی آئیکون ټیمپلیټ غوره کړئ ...',
+  'mindgraphLanding.inputPlaceholder':
+    'خپل آیکون تشریح کړئ، یا لاندې یو ځانګړی آئیکون ټیمپلیټ غوره کړئ ...',
   'mindgraphLanding.join': 'ګډون',
   'mindgraphLanding.joinFailed': 'په یوځای کیدو کې پاتې راغلی',
   'mindgraphLanding.joinPresentationFailed': 'په ډیمو کې شاملیدو کې پاتې راغلی',
@@ -1462,10 +1714,12 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'د کیمپس سیشن د پورته کولو توان نلري',
   'mindgraphLanding.networkError': 'د شبکې تېروتنه',
   'mindgraphLanding.networkErrorJoin': 'د شبکې تېروتنه، یوځای کېدل ناکام شول',
-  'mindgraphLanding.orgSessionsEmpty': 'د ګډون لپاره اوس مهال د کیمپس دننه همکارۍ ناستې شتون نلري (ملګري باید "په کیمپس کې همکاري" فعاله کړي).',
+  'mindgraphLanding.orgSessionsEmpty':
+    'د ګډون لپاره اوس مهال د کیمپس دننه همکارۍ ناستې شتون نلري (ملګري باید "په کیمپس کې همکاري" فعاله کړي).',
   'mindgraphLanding.participantsOnline': '{n} خلک آنلاین',
   'mindgraphLanding.schoolCollab': 'په کیمپس کې همکاري',
-  'mindgraphLanding.sharedCodeHint': 'د بلنې کوډ دننه کړئ (xxx-xxx) د بل ګوند همکارۍ غونډې کې د ګډون لپاره.',
+  'mindgraphLanding.sharedCodeHint':
+    'د بلنې کوډ دننه کړئ (xxx-xxx) د بل ګوند همکارۍ غونډې کې د ګډون لپاره.',
   'mindgraphLanding.sharedCollab': 'په ګډه همکاري وکړي',
   'mindgraphLanding.joinDiagramEdit': 'د آیکون مدیر اضافه کړئ',
   'mindgraphLanding.welcome': '{username}سلام، زه د MindGraph AI فکر کولو ډیاګرام معاون یم',
@@ -1521,6 +1775,14 @@ export default {
   'canvas.ribbon.tabResearchHint': 'د ښوونځي دننه او د ښوونځي ترمنځ همکاري',
   'canvas.ribbon.tip.structure': 'متوازن یا سم وده کونکي ترتیب بدل کړئ',
   'canvas.ribbon.tip.save': 'دا د ذهن نقشه خوندي کړئ او تاریخي نسخه ثبت کړئ',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'کینوس پاک کړئ او خالي نقشې ته بیرته راشئ',
   'canvas.ribbon.tip.formatPainter': 'د نوډ سټایل کاپي کړئ او په نورو نوډونو کلیک وکړئ',
   'canvas.ribbon.tip.appearance': 'رنګونه او د نقشې سټایل بدل کړئ',
@@ -1541,7 +1803,8 @@ export default {
   'canvas.ribbon.tip.learningSheet': 'د مطالعې پاڼې جوړولو لپاره له نقشې څخه نوډونه غوره کړئ',
   'canvas.ribbon.tip.presentation': 'دا نقشه په بشپړ سکرین کې ښکاره کړئ',
   'canvas.ribbon.tip.explain': 'اجازه راکړئ چې AI غوره شوي نوډونه تشریح کړي',
-  'canvas.ribbon.tip.classroom': 'اجازه راکړئ چې د AI ښوونکي د دې نقشې له لارې تاسو ته لارښوونه وکړي',
+  'canvas.ribbon.tip.classroom':
+    'اجازه راکړئ چې د AI ښوونکي د دې نقشې له لارې تاسو ته لارښوونه وکړي',
   'canvas.ribbon.tip.collabOrg': 'زموږ د ښوونځي همکارانو ته بلنه ورکړئ چې یوځای ترمیم کړي',
   'canvas.ribbon.tip.collabCross': 'د دې نقشې د سمولو لپاره په ښوونځیو کې همکاري وکړئ',
   'canvas.ribbon.tip.collabOff': 'د همکارۍ اوسنۍ ناسته پای ته ورسوئ',
@@ -1550,7 +1813,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1582,7 +1846,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'سنیپ شاټ نوم بدل شو',
   'canvas.ribbon.historyRenameFailed': 'نوم بدلول ناکام شو، مهرباني وکړئ بیا هڅه وکړئ',
   'canvas.ribbon.historyDelete': 'سنیپ شاټ ړنګ کړئ',
-  'canvas.ribbon.historyDeleteConfirm': 'ایا تاسو ډاډه یاست چې "{name}" حذف کول غواړئ؟ دا کړنه نه شي ختمولی.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'ایا تاسو ډاډه یاست چې "{name}" حذف کول غواړئ؟ دا کړنه نه شي ختمولی.',
   'canvas.ribbon.historyEmpty': 'د خوندي کولو وروسته، تاریخي نسخه به دلته ښکاره شي',
   'canvas.ribbon.historyRestoreUndo': 'مخکې له دې چې د اوسني نسخه بیا رغونه',
   'canvas.ribbon.groupDanger': 'بیا تنظیمول',
@@ -1615,12 +1880,14 @@ export default {
   'canvas.ribbon.docGenerate': 'د سند تولید',
   'canvas.ribbon.webGenerate': 'د ویب لینک نسل',
   'canvas.ribbon.voiceSummary': 'د ثبت لنډیز',
-  'canvas.ribbon.sourceLocked': 'اوسنۍ نقشه د سرچینې په توګه {source} کارولې ده. مهرباني وکړئ د بل نسل میتود ته د بدلولو دمخه یوه نوې نقشه جوړه کړئ.',
+  'canvas.ribbon.sourceLocked':
+    'اوسنۍ نقشه د سرچینې په توګه {source} کارولې ده. مهرباني وکړئ د بل نسل میتود ته د بدلولو دمخه یوه نوې نقشه جوړه کړئ.',
   'canvas.ribbon.sourceKind.doc': 'سند',
   'canvas.ribbon.sourceKind.web': 'ویب لینک',
   'canvas.ribbon.sourceKind.voice': 'ثبت کول',
   'canvas.ribbon.assocLine': 'تړلې کرښه',
-  'canvas.ribbon.assocLineHint': 'د نښلولو لپاره په بل نوډ کلیک وکړئ. Esc یا خالي کینوس د لغوه کولو لپاره.',
+  'canvas.ribbon.assocLineHint':
+    'د نښلولو لپاره په بل نوډ کلیک وکړئ. Esc یا خالي کینوس د لغوه کولو لپاره.',
   'canvas.ribbon.assocLineSameSide': 'د انجمن لینونه کولی شي یوازې په ورته اړخ کې نوډونه وصل کړي',
   'canvas.ribbon.assocLineDelete': 'تړلې کرښې حذف کړئ',
   'canvas.ribbon.summary': 'لنډیز',
@@ -1628,15 +1895,20 @@ export default {
   'canvas.ribbon.insertIcon': 'icon',
   'canvas.ribbon.insertLink': 'لینک',
   'canvas.ribbon.makeLearningSheet': 'د مطالعې پاڼه جوړه کړئ',
-  'canvas.ribbon.makeLearningSheetHint': 'د بیاکتنې ډیر اغیزمن کولو لپاره په یو کلیک سره د مطالعې پاڼې جوړې کړئ',
+  'canvas.ribbon.makeLearningSheetHint':
+    'د بیاکتنې ډیر اغیزمن کولو لپاره په یو کلیک سره د مطالعې پاڼې جوړې کړئ',
   'canvas.dragPractice.toolbar': 'تمرین کړئ او پریږدئ',
-  'canvas.dragPractice.toolbarTip': 'د ټولګي ډریګ او ډراپ بشپړول: خپلواکه خالي کول، د کلمو ټوټې بیرته د تفتیش لپاره انځور ته راښکته کول',
+  'canvas.dragPractice.toolbarTip':
+    'د ټولګي ډریګ او ډراپ بشپړول: خپلواکه خالي کول، د کلمو ټوټې بیرته د تفتیش لپاره انځور ته راښکته کول',
   'canvas.dragPractice.title': 'تمرین کړئ او پریږدئ',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'د خالي کولو لپاره نوډ باندې کلیک وکړئ · {count} غوره شوی · د پای ته رسیدو لپاره د پیل کولو لپاره لاندې کلیک وکړئ',
-  'canvas.dragPractice.pickThenStart': 'مهرباني وکړئ په نوډ باندې کلیک وکړئ ترڅو دا د خالي ځای په توګه تنظیم کړئ، او بیا په ښي خوا کې "عمل پیل کړئ" کلیک وکړئ',
+  'canvas.dragPractice.pickHint':
+    'د خالي کولو لپاره نوډ باندې کلیک وکړئ · {count} غوره شوی · د پای ته رسیدو لپاره د پیل کولو لپاره لاندې کلیک وکړئ',
+  'canvas.dragPractice.pickThenStart':
+    'مهرباني وکړئ په نوډ باندې کلیک وکړئ ترڅو دا د خالي ځای په توګه تنظیم کړئ، او بیا په ښي خوا کې "عمل پیل کړئ" کلیک وکړئ',
   'canvas.dragPractice.start': 'تمرین پیل کړئ',
   'canvas.dragPractice.restart': 'بیا پیل کول',
   'canvas.dragPractice.restarted': 'تمرین بیا پیل شو',
@@ -1646,14 +1918,16 @@ export default {
   'canvas.dragPractice.fullBlankTitle': 'ټول پاکول',
   'canvas.dragPractice.fullBlankDesc': 'مرکزي نوډ وساتئ او ټول پاتې یې د پیل کولو دمخه خالي کړئ.',
   'canvas.dragPractice.randomTitle': 'تصادفي خالي کول',
-  'canvas.dragPractice.randomDesc': 'په تصادفي ډول د خالي ځایونو په توګه د ځینې نوډونو غوره کولو سره پیل کړئ.',
+  'canvas.dragPractice.randomDesc':
+    'په تصادفي ډول د خالي ځایونو په توګه د ځینې نوډونو غوره کولو سره پیل کړئ.',
   'canvas.dragPractice.customTitle': 'لاسي کلیک',
   'canvas.dragPractice.customDesc': 'د تمرین پیل کولو لپاره په کینوس کې په خالي ځای کلیک وکړئ',
   'canvas.dragPractice.protectedNode': 'د مرکز نوډونه د تمرین ځایونو په توګه نشي کارول کیدی',
   'canvas.dragPractice.emptyNode': 'خالي نوډونه د تمرین سلاټونو په توګه نشي کارول کیدی',
   'canvas.ribbon.selectTwoNodes': 'مهرباني وکړئ لومړی دوه نوډونه غوره کړئ',
   'canvas.ribbon.insertComingSoon': 'د داخلولو وړتیا به ډیر ژر شتون ولري',
-  'canvas.ribbon.summaryNeedSiblings': 'مهرباني وکړئ د ورته اصلي نوډ لاندې پرله پسې نوډونه غوره کړئ',
+  'canvas.ribbon.summaryNeedSiblings':
+    'مهرباني وکړئ د ورته اصلي نوډ لاندې پرله پسې نوډونه غوره کړئ',
   'canvas.ribbon.summaryDelete': 'لنډیز ړنګ کړئ',
   'canvas.ribbon.linkName': 'نوم',
   'canvas.ribbon.linkUrl': 'د لینک ادرس',
@@ -1669,7 +1943,8 @@ export default {
   'canvas.ribbon.enlargeImage': 'د انځور پراخولو لپاره کلیک وکړئ',
   'canvas.ribbon.aiHero.doc.ribbon': 'د اسنادو پاکول',
   'canvas.ribbon.aiHero.doc.title': 'اسناد پورته کړئ',
-  'canvas.ribbon.aiHero.doc.line1': 'اسناد د ذهن نقشه کې بدل کړئ ترڅو په هوښیارۍ سره کلیدي ټکي پاک کړئ',
+  'canvas.ribbon.aiHero.doc.line1':
+    'اسناد د ذهن نقشه کې بدل کړئ ترڅو په هوښیارۍ سره کلیدي ټکي پاک کړئ',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'نقشه لوستل ویب پاڼه',
   'canvas.ribbon.aiHero.web.title': 'د ویب لینک لیږد',
@@ -1685,16 +1960,19 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'خبرې اترې وارد کړئ او په یو کلیک سره نقشې رامینځته کړئ',
   'canvas.ribbon.aiHero.classroom.ribbon': 'د هنر زده کړه',
   'canvas.ribbon.aiHero.classroom.title': 'د فکري لیکچر تالار خلاص کړئ',
-  'canvas.ribbon.aiHero.classroom.line1': 'اجازه راکړئ چې د AI ښوونکي د دې ذهن نقشې شاوخوا تاسو سره خبرې وکړي',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'اجازه راکړئ چې د AI ښوونکي د دې ذهن نقشې شاوخوا تاسو سره خبرې وکړي',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'بریکٹ پاک کړئ',
   'canvas.ribbon.aiHero.learningSheet.title': 'خولی شوی بریکٹ ډیاګرام',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'د ټولګي د تمرین او بیاکتنې لپاره مناسب، تصادفي یا تخصیص شوي خالي کول غوره کړئ',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'د ټولګي د تمرین او بیاکتنې لپاره مناسب، تصادفي یا تخصیص شوي خالي کول غوره کړئ',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'مغز',
   'canvas.ribbon.aiHero.brainstorm.title': 'د AI مغز',
   'canvas.ribbon.aiHero.brainstorm.line1': 'د څانګې وړاندیزونو رامینځته کولو لپاره نوډ غوره کړئ',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'دا وګورئ او په نقشه کې یې پلي کړئ، یا کینوس ته یې کش کړئ.',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'دا وګورئ او په نقشه کې یې پلي کړئ، یا کینوس ته یې کش کړئ.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'خبرې اترې بدل کړئ',
   'canvas.ribbon.aiHero.oneSentence.title': 'د خبرو اترو تعدیل',
   'canvas.ribbon.aiHero.oneSentence.line1': 'موضوع یا د تعدیل غوښتنه په یوه جمله کې تشریح کړئ',
@@ -1713,15 +1991,18 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'داخلول',
   'canvas.hero.math.title': 'فورمول داخل کړئ',
-  'canvas.hero.math.line1': 'LaTeX ته د ننوتلو لپاره د فورمول کیبورډ وکاروئ، او بیا د تایید وروسته نوډ ولیکئ.',
+  'canvas.hero.math.line1':
+    'LaTeX ته د ننوتلو لپاره د فورمول کیبورډ وکاروئ، او بیا د تایید وروسته نوډ ولیکئ.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'همکاري',
   'canvas.hero.collab.title': 'آنلاین همکاري',
-  'canvas.hero.collab.line1': 'د ښوونځي دننه یا د بلنې کوډ همکارۍ فعال کړئ ترڅو همکارانو ته بلنه ورکړئ چې عکسونه یوځای بدل کړي',
+  'canvas.hero.collab.line1':
+    'د ښوونځي دننه یا د بلنې کوډ همکارۍ فعال کړئ ترڅو همکارانو ته بلنه ورکړئ چې عکسونه یوځای بدل کړي',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'صادرول',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1': 'د مطالعې شیټ سرلیک او د کاغذ اختیارونه تنظیم کړئ ، مخکتنه او صادر کړئ',
+  'canvas.hero.worksheet.line1':
+    'د مطالعې شیټ سرلیک او د کاغذ اختیارونه تنظیم کړئ ، مخکتنه او صادر کړئ',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'ګالری',
   'canvas.hero.slotFull.title': 'ګالري ډکه ده',

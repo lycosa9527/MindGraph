@@ -1,20 +1,9 @@
 /**
- * Build Mind Classroom lecture steps from the mind-map outline + user prefs.
+ * Mind Classroom lecture step types, dwell timing, and canvas focus ids.
  */
-import type { AiContentLevelId } from '@/config/aiContentLevels'
-import type {
-  MindClassroomMasteryId,
-  MindClassroomPresentationId,
-  MindClassroomToneId,
-  MindClassroomTourScopeId,
-} from '@/config/mindClassroom'
+import type { MindClassroomPresentationId, MindClassroomTourScopeId } from '@/config/mindClassroom'
 import type { Connection, DiagramNode } from '@/types'
 import { buildMindMapTreeChildrenMap } from '@/utils/mindMapLocation'
-import {
-  type MindMapSlide,
-  type MindMapSlideTraversalMode,
-  buildMindMapSlides,
-} from '@/utils/mindMapSlides'
 
 export interface MindClassroomLectureStep {
   id: string
@@ -32,17 +21,6 @@ export interface MindClassroomLectureStep {
   imageUrl?: string
 }
 
-export interface MindClassroomScriptOptions {
-  mastery: MindClassroomMasteryId
-  presentation: MindClassroomPresentationId
-  tourScope: MindClassroomTourScopeId
-  tone: MindClassroomToneId
-  audienceLevel: AiContentLevelId
-  audienceTitle: string
-  t: (key: string, params?: Record<string, unknown>) => string
-}
-
-const SLIDE_THEME_COUNT = 5
 const DWELL_MS_PER_CHAR = 280
 const DWELL_FLOOR_MS = 2200
 const TTS_SAFETY_MS_PER_CHAR = 400
@@ -60,14 +38,6 @@ export function lectureTtsSafetyMs(caption: string, dwellMs: number): number {
     TTS_SAFETY_CEILING_MS,
     Math.max(dwellMs + 8_000, chars * TTS_SAFETY_MS_PER_CHAR + TTS_SAFETY_FLOOR_MS)
   )
-}
-
-function traversalForOptions(opts: MindClassroomScriptOptions): MindMapSlideTraversalMode {
-  if (opts.presentation === 'slide_deck') {
-    // Slide decks always stay concise; tour scope only applies to canvas walkthroughs.
-    return 'firstLevel'
-  }
-  return opts.tourScope === 'each_node' ? 'deep' : 'firstLevel'
 }
 
 export function shouldExpandLectureBranchSubtree(
@@ -420,153 +390,4 @@ export function lectureStepFitNodeIds(
     (rootId) => childrenMap.get(rootId) ?? []
   )
   return frameDiagramSpecialty(framed, step.kind, diagram, step.branchNodeId)
-}
-
-function childBulletList(slide: MindMapSlide, nodeById: Map<string, DiagramNode>): string[] {
-  if (!slide.branchNodeId) return []
-  return slide.focusNodeIds
-    .filter((id) => id !== slide.branchNodeId)
-    .map((id) => String(nodeById.get(id)?.text ?? '').trim())
-    .filter(Boolean)
-    .slice(0, 6)
-}
-
-function childTitlesHint(bullets: string[], opts: MindClassroomScriptOptions): string {
-  if (!bullets.length) return opts.t('canvas.mindClassroom.lecture.script.leafNode')
-  return bullets.join('、')
-}
-
-function baseDwellMs(
-  caption: string,
-  mastery: MindClassroomMasteryId,
-  tone: MindClassroomToneId
-): number {
-  let ms = lectureCaptionDwellMs(caption)
-  if (mastery === 'first_look') ms += 800
-  if (mastery === 'teach') ms += 400
-  if (tone === 'fast') ms = Math.max(2200, ms * 0.65)
-  if (tone === 'close_read') ms += 1200
-  if (tone === 'socratic') ms += 600
-  return Math.round(ms)
-}
-
-function narrateOverview(
-  slide: MindMapSlide,
-  opts: MindClassroomScriptOptions,
-  childHint: string
-): string {
-  return opts.t(`canvas.mindClassroom.lecture.script.overview.${opts.tone}`, {
-    topic: slide.title,
-    mastery: opts.t(`canvas.mindClassroom.settings.mastery.${opts.mastery}.title`),
-    audience: opts.audienceTitle,
-    branches: childHint || opts.t('canvas.mindClassroom.lecture.script.noBranches'),
-  })
-}
-
-function narrateBranch(
-  slide: MindMapSlide,
-  opts: MindClassroomScriptOptions,
-  childHint: string,
-  index: number,
-  total: number
-): string {
-  return opts.t(`canvas.mindClassroom.lecture.script.branch.${opts.tone}`, {
-    title: slide.title,
-    children: childHint,
-    index,
-    total,
-    audience: opts.audienceTitle,
-  })
-}
-
-function narrateClosing(topic: string, opts: MindClassroomScriptOptions): string {
-  return opts.t(`canvas.mindClassroom.lecture.script.closing.${opts.mastery}`, {
-    topic,
-    audience: opts.audienceTitle,
-  })
-}
-
-export function buildMindClassroomLectureSteps(
-  nodes: DiagramNode[],
-  connections: Connection[],
-  getDescendantIds: (rootNodeId: string) => Set<string>,
-  opts: MindClassroomScriptOptions
-): MindClassroomLectureStep[] {
-  if (!nodes.length) return []
-
-  const slides = buildMindMapSlides(nodes, connections, getDescendantIds, traversalForOptions(opts))
-  if (!slides.length) return []
-
-  const nodeById = new Map(nodes.map((n) => [n.id, n]))
-  const overview = slides[0]
-  const branches = slides.slice(1)
-  const steps: MindClassroomLectureStep[] = []
-  let themeCursor = 0
-
-  if (overview) {
-    const overviewBullets =
-      overview.kind === 'overview'
-        ? branches
-            .map((b) => b.title)
-            .filter(Boolean)
-            .slice(0, 6)
-        : childBulletList(overview, nodeById)
-    const caption = narrateOverview(
-      overview,
-      opts,
-      overviewBullets.join('、') || opts.t('canvas.mindClassroom.lecture.script.noBranches')
-    )
-    steps.push({
-      id: `overview-${overview.id}`,
-      kind: 'overview',
-      title: overview.title,
-      caption,
-      bullets: overviewBullets,
-      focusNodeIds: overview.focusNodeIds,
-      branchNodeId: overview.branchNodeId,
-      dwellMs: baseDwellMs(caption, opts.mastery, opts.tone),
-      themeIndex: themeCursor++ % SLIDE_THEME_COUNT,
-    })
-  }
-
-  const branchTotal = branches.length
-  branches.forEach((slide, i) => {
-    const bullets = childBulletList(slide, nodeById)
-    const caption = narrateBranch(slide, opts, childTitlesHint(bullets, opts), i + 1, branchTotal)
-    const focusIds =
-      opts.tourScope === 'each_node' && slide.branchNodeId
-        ? [slide.branchNodeId]
-        : slide.focusNodeIds
-    steps.push({
-      id: `branch-${slide.id}`,
-      kind: 'branch',
-      title: slide.title,
-      caption,
-      bullets,
-      focusNodeIds: focusIds.length ? focusIds : slide.focusNodeIds,
-      branchNodeId: slide.branchNodeId,
-      dwellMs: baseDwellMs(caption, opts.mastery, opts.tone),
-      themeIndex: themeCursor++ % SLIDE_THEME_COUNT,
-    })
-  })
-
-  if (overview && steps.length > 1) {
-    const caption = narrateClosing(overview.title, opts)
-    steps.push({
-      id: 'closing',
-      kind: 'closing',
-      title: overview.title,
-      caption,
-      bullets: branches
-        .map((b) => b.title)
-        .filter(Boolean)
-        .slice(0, 5),
-      focusNodeIds: overview.focusNodeIds,
-      branchNodeId: overview.branchNodeId,
-      dwellMs: baseDwellMs(caption, opts.mastery, opts.tone),
-      themeIndex: themeCursor % SLIDE_THEME_COUNT,
-    })
-  }
-
-  return steps
 }

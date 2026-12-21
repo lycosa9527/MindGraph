@@ -117,24 +117,6 @@ def output_language_instruction(lang: str) -> str:
     )
 
 
-def build_web_page_content_user_block(
-    page_content: str,
-    language: str,
-    content_format: str,
-    page_title: Optional[str] = None,
-    page_url: Optional[str] = None,
-) -> str:
-    """User message wrapper for web-page mind map generation."""
-    return build_extracted_content_user_block(
-        page_content=page_content,
-        language=language,
-        content_format=content_format,
-        page_title=page_title,
-        page_url=page_url,
-        source_kind="web",
-    )
-
-
 def build_extracted_content_user_block(
     page_content: str,
     language: str,

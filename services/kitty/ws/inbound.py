@@ -37,6 +37,7 @@ from services.kitty.infra.desktop.kitty_voice_phase_fanout import (
     fanout_voice_phase_from_outbound_type,
 )
 from services.kitty.infra.control.kitty_workflow_trace import kitty_wf_log
+from services.kitty.session.device_hello import save_user_kitty_defaults
 from services.kitty.session.events import KittyEvent, get_session_event_bus
 from services.kitty.session.runtime_state import voice_sessions
 from services.kitty.ws.guards import KITTY_WS_MAX_AUDIO_B64_CHARS
@@ -207,6 +208,12 @@ async def _handle_cancel_response(ctx: KittyWsInboundContext, message: dict) -> 
 async def _handle_tts_set_enabled(ctx: KittyWsInboundContext, message: dict) -> KittyInboundFlow:
     enabled = bool(message.get("enabled", True))
     voice_sessions[ctx.voice_session_id]["_kitty_tts_enabled"] = enabled
+    try:
+        user_id = int(ctx.user_id)
+    except (TypeError, ValueError):
+        user_id = 0
+    if user_id > 0:
+        await save_user_kitty_defaults(user_id, tts_enabled=enabled)
     await safe_websocket_send(
         ctx.websocket,
         {"type": "tts_enabled", "enabled": enabled},

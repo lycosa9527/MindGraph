@@ -1,6 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { dataUrlToBlob, deliverExportDataUrl, deliverExportFile } from '@/utils/deliverExportFile'
+import { writeAskDownloadLocation } from '@/utils/askDownloadLocationPref'
+import {
+  dataUrlToBlob,
+  deliverCanvasExportFile,
+  deliverExportFile,
+} from '@/utils/deliverExportFile'
+import {
+  beginExportSavePrompt,
+  clearPendingExportSave,
+  takePendingExportSaveHandle,
+} from '@/utils/exportSavePicker'
 
 const IPHONE_UA =
   'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
@@ -15,8 +25,49 @@ function stubClient(width: number, userAgent: string, extras: Record<string, unk
 
 describe('deliverExportFile', () => {
   afterEach(() => {
+    clearPendingExportSave()
     vi.unstubAllGlobals()
     vi.restoreAllMocks()
+  })
+
+  it('writes to the chosen save handle instead of the download folder', async () => {
+    stubClient(1280, DESKTOP_UA)
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
+    const write = vi.fn().mockResolvedValue(undefined)
+    const close = vi.fn().mockResolvedValue(undefined)
+    const handle = {
+      createWritable: vi.fn().mockResolvedValue({ write, close }),
+    } as unknown as FileSystemFileHandle
+    writeAskDownloadLocation(true)
+    window.showSaveFilePicker = vi.fn().mockResolvedValue(handle)
+    await beginExportSavePrompt('map.png')
+
+    const blob = new Blob(['png'], { type: 'image/png' })
+    const result = await deliverCanvasExportFile(blob, 'map.png')
+
+    expect(result).toBe('saved')
+    expect(write).toHaveBeenCalledWith(blob)
+    expect(close).toHaveBeenCalledOnce()
+    expect(click).not.toHaveBeenCalled()
+    writeAskDownloadLocation(false)
+  })
+
+  it('leaves a pending canvas save handle for the canvas delivery path', async () => {
+    stubClient(1280, DESKTOP_UA)
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined)
+    const handle = {
+      createWritable: vi.fn(),
+    } as unknown as FileSystemFileHandle
+    writeAskDownloadLocation(true)
+    window.showSaveFilePicker = vi.fn().mockResolvedValue(handle)
+    await beginExportSavePrompt('map.png')
+
+    const result = await deliverExportFile(new Blob(['png'], { type: 'image/png' }), 'share.png')
+
+    expect(result).toBe('downloaded')
+    expect(click).toHaveBeenCalledOnce()
+    expect(takePendingExportSaveHandle()).toBe(handle)
+    writeAskDownloadLocation(false)
   })
 
   it('downloads on desktop without opening the share sheet', async () => {
@@ -90,7 +141,7 @@ describe('deliverExportFile', () => {
 
     const svg = '<svg xmlns="http://www.w3.org/2000/svg"><text>能量转化</text></svg>'
     const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
-    const result = await deliverExportDataUrl(dataUrl, 'map.svg')
+    const result = await deliverExportFile(dataUrlToBlob(dataUrl), 'map.svg')
 
     expect(result).toBe('downloaded')
     expect(fetchSpy).not.toHaveBeenCalled()

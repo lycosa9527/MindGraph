@@ -50,6 +50,7 @@ import {
 import { setMindMapCollapsedPaths } from '@/stores/diagram/mindMapCollapse'
 import {
   classroomJobLlmModelMatches,
+  classroomJobScriptRevMatches,
   classroomPrepLanguage,
   classroomPrepSettingsMatch,
 } from '@/utils/mindClassroomPrepSlot'
@@ -311,6 +312,7 @@ export function useMindClassroomLecture(options: MindClassroomLectureOptions = {
     ) {
       return false
     }
+    if (!classroomJobScriptRevMatches(settings)) return false
     return classroomJobLlmModelMatches(settings, useLLMResultsStore().selectedModel)
   }
 
@@ -429,7 +431,8 @@ export function useMindClassroomLecture(options: MindClassroomLectureOptions = {
       if (!classroomStore.isLaunchActive) return false
       if (
         isClassroomJobActive(detail.status) &&
-        classroomJobLlmModelMatches(detail.settings, llmModel)
+        classroomJobLlmModelMatches(detail.settings, llmModel) &&
+        classroomJobScriptRevMatches(detail.settings)
       ) {
         classroomStore.setJobState({
           id: detail.id,

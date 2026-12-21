@@ -424,6 +424,58 @@ body {
   color: #60a5fa;
 }
 
+/* Export hint: bob the toast; bounce the up arrow or share icon. */
+.export-hint-notification.el-notification {
+  translate: 0 0;
+  animation: export-hint-bob 1.5s ease-in-out infinite;
+}
+
+.export-hint-toast__arrow {
+  animation: export-hint-arrow 0.9s ease-in-out infinite;
+}
+
+.export-hint-toast__share {
+  animation: export-hint-share 0.9s ease-in-out infinite;
+}
+
+@keyframes export-hint-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes export-hint-arrow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes export-hint-share {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .export-hint-notification.el-notification,
+  .export-hint-toast__arrow,
+  .export-hint-toast__share {
+    animation: none;
+  }
+}
+
 /*
  * Canvas dialogs (`.mm-above-node-chrome`) paint at 5200. Element Plus assigns
  * message and notification z-index from about 2000, so a toast opened while

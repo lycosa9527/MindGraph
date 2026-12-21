@@ -18,17 +18,14 @@ from services.features.mindmate_seminar.seminar_file_storage import seminar_file
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
 from services.features.mindmate_seminar.ws_broadcast import broadcast_to_all
 from services.mindmate.reply_docx import build_archived_reply_docx
-from services.mindmate.teaching_design_template_store import DOCX_READ_ERRORS
-from services.utils.error_types import DATABASE_ERRORS
+from services.utils.error_types import DATABASE_ERRORS, FILE_IO_ERRORS
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
 
 _ARCHIVE_ERRORS = (
     *DATABASE_ERRORS,
-    *DOCX_READ_ERRORS,
-    FileNotFoundError,
-    OSError,
+    *FILE_IO_ERRORS,
     ValueError,
     RuntimeError,
 )
@@ -84,7 +81,6 @@ async def archive_assistant_reply(
         user_prompt=user_prompt,
         user_id=uploader_user_id,
         organization_id=organization_id,
-        teacher_name=teacher_name,
         output_language=output_language,
     )
     saved = await save_generated_background_file(

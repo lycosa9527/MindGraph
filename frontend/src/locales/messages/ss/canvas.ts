@@ -8,7 +8,8 @@ export default {
   'braceMap.defaultSubpartSecond': 'Incenye lensha 2',
   'canvas.emptyState': 'Khetsa luhlobo lwesithonjana kute ucale kudala',
   'canvas.export.canvasNotReady': 'Ayikhoni kutfumela: I-canvas ayikalungeli',
-  'canvas.export.jsonError': 'Kutfumela lifayela le-MG ngaphandle kwehlulekile, sicela uphindze uzame',
+  'canvas.export.jsonError':
+    'Kutfumela lifayela le-MG ngaphandle kwehlulekile, sicela uphindze uzame',
   'canvas.export.jsonSuccess': 'Ifayela le-MG litfunyelwe ngemphumelelo',
   'canvas.export.noDiagramData': 'Kute idatha yesakhiwo letawutfunyelwa ngaphandle',
   'canvas.export.docxError': 'Kutfumela idokhumenti ngaphandle kwehlulekile, sicela uphindze uzame',
@@ -17,12 +18,18 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'Kutfumela i-PDF ngaphandle kwehlulekile, sicela uphindze uzame',
   'canvas.export.pdfSuccess': 'Kuphumelele kutfumela i-PDF ngaphandle',
-  'canvas.export.clipboardFallback': 'Ayikhoni kubhala ebhodini lekunamatsisela, ilandzelwe i-PNG esikhundleni saloko',
+  'canvas.export.clipboardFallback':
+    'Ayikhoni kubhala ebhodini lekunamatsisela, ilandzelwe i-PNG esikhundleni saloko',
   'canvas.export.pngError': 'Kutfumela i-PNG ngaphandle kwehlulekile, sicela uphindze uzame',
   'canvas.export.pngSuccess': 'Sitfombe se-PNG sitfunyelwe ngemphumelelo',
   'canvas.export.svgError': 'Kutfumela ngaphandle kwe-SVG kwehlulekile, sicela uphindze uzame',
   'canvas.export.svgSuccess': 'Kutfumela ngaphandle kwe-SVG kuphumelele',
   'canvas.export.unknownFormat': 'Ifomethi yekutfumela ngaphandle lengatiwa: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Kute imphendvulo lefakiwe',
   'canvas.exportOptions.answerInclude': 'ngetimphendvulo',
   'canvas.exportOptions.answerLabel': 'Imphendvulo',
@@ -33,8 +40,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Condzile',
   'canvas.exportOptions.layoutPortrait': 'umfanekiso',
   'canvas.worksheetText.cancel': 'Khansela',
-  'canvas.worksheetText.defaultInstruction': 'Ngeta lokucuketfwe lokuhambisanako esikhaleni lesingenalutfo kwenta ncono sakhiwo sonkhe semdvwebo.',
-  'canvas.worksheetText.dragDiagramHint': 'Dvonsa kute ulungise indzawo · Dvonsa emakhona kute usondzete',
+  'canvas.worksheetText.defaultInstruction':
+    'Ngeta lokucuketfwe lokuhambisanako esikhaleni lesingenalutfo kwenta ncono sakhiwo sonkhe semdvwebo.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Dvonsa kute ulungise indzawo · Dvonsa emakhona kute usondzete',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -42,8 +51,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -57,17 +68,21 @@ export default {
   'canvas.worksheetText.hide': 'fihla',
   'canvas.worksheetText.instructionLabel': 'Umbhalo wenchazelo',
   'canvas.worksheetText.instructionPrefix': 'Funa:',
-  'canvas.worksheetText.modalHint': 'Kutfumela i-PDF kulula kuphrinta; uma utfumela idokhumenti, emasimu lafana neligama angahlelelwa, futsi sithonjana sihlala sitfombe.',
-  'canvas.worksheetText.headerCaptureFailed': 'Kukhicitwa kwenhloko yeliphepha lekufundza kwehlulekile futsi i-PDF lengenayo inhloko itfunyelwe ngaphandle.',
+  'canvas.worksheetText.modalHint':
+    'Kutfumela i-PDF kulula kuphrinta; uma utfumela idokhumenti, emasimu lafana neligama angahlelelwa, futsi sithonjana sihlala sitfombe.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Kukhicitwa kwenhloko yeliphepha lekufundza kwehlulekile futsi i-PDF lengenayo inhloko itfunyelwe ngaphandle.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Fundza imodi yinye',
   'canvas.worksheetText.learningSheetModeOn': 'vula',
   'canvas.worksheetText.learningSheetModeOff': 'kuvalwa',
   'canvas.worksheetText.learningSheetPanelTitle': 'Fundza inhloko yinye',
-  'canvas.worksheetText.learningSheetPanelHint': 'Letintfo letilandzelako titfolakala kuphela ku-study sheet mode futsi titawuvela ngetulu kwesithonjana.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Letintfo letilandzelako titfolakala kuphela ku-study sheet mode futsi titawuvela ngetulu kwesithonjana.',
   'canvas.worksheetText.exportSettings': 'Tintfo letikhetsiwe tekutfumela ngaphandle',
   'canvas.worksheetText.previewDiagram': 'Umfanekiso',
-  'canvas.worksheetText.previewEmpty': 'Ngemuva kwekuvula insimu, ungabuka kucala inhloko yeliphepha lekufundza.',
+  'canvas.worksheetText.previewEmpty':
+    'Ngemuva kwekuvula insimu, ungabuka kucala inhloko yeliphepha lekufundza.',
   'canvas.worksheetText.previewFailed': 'Ayikhoni kukhicita kubuka ngaphambilini kwemifanekiso.',
   'canvas.worksheetText.previewLabel': 'Kubuka ngaphambilini',
   'canvas.worksheetText.previewLoading': 'Sithonjana sekubamba...',
@@ -99,35 +114,51 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Ifayela legrafu lelingasebenti, sicela ukhetse lifayela le-MG lelitfunyelwe yi-MindGraph noma lifayela le-CMAP le-CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile':
+    'Ifayela legrafu lelingasebenti, sicela ukhetse lifayela le-MG lelitfunyelwe yi-MindGraph noma lifayela le-CMAP le-CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Awukhoni kuhlatiya lifayela lesitfombe, sicela uphindze uzame',
-  'canvas.import.cmapHeuristicSemantics': 'Leli fayela le-CmapTools lisebentisa kulandzelana kwembhalo regression kuphetsa budlelwane bekuxhumana. Sicela ucinisekise ngekumelene nesitfombe sekucala ku-canvas.',
-  'canvas.import.cmapConnectionFallback': 'Budlelwane Semantic butfolakala ngekusebentisa IHMC igrafu uxhumano kunetintfo propositional.',
-  'canvas.import.cmapEmptyLayout': 'Node coordinates akazange abuyiselwe futsi layout seyiphindze yakhicitwa ngekuzenzakalela.',
-  'canvas.import.cmapLayoutLabelCollision': 'Emathegi emcondvo laphindvwe kabili abelana ngetikhonkwane tesakhiwo, futsi letinye tikhundla tekungenisa tingahle tingabi nguletinembile.',
-  'canvas.import.cmapLayoutFailed': 'Lokungafani kwenteka ekuhlaziyeni kwekuma, futsi ema-coordinates akhicitwe ngekuzenzakalela esikhundleni saloko.',
-  'canvas.reset.confirmBody': 'Ucinisekile yini kutsi ufuna kusetha kabusha? Kumelelwa kwanyalo, iphalethi ye-node, nako konkhe lokunye kutawulahleka futsi ngeke kubuyiselwe.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Leli fayela le-CmapTools lisebentisa kulandzelana kwembhalo regression kuphetsa budlelwane bekuxhumana. Sicela ucinisekise ngekumelene nesitfombe sekucala ku-canvas.',
+  'canvas.import.cmapConnectionFallback':
+    'Budlelwane Semantic butfolakala ngekusebentisa IHMC igrafu uxhumano kunetintfo propositional.',
+  'canvas.import.cmapEmptyLayout':
+    'Node coordinates akazange abuyiselwe futsi layout seyiphindze yakhicitwa ngekuzenzakalela.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Emathegi emcondvo laphindvwe kabili abelana ngetikhonkwane tesakhiwo, futsi letinye tikhundla tekungenisa tingahle tingabi nguletinembile.',
+  'canvas.import.cmapLayoutFailed':
+    'Lokungafani kwenteka ekuhlaziyeni kwekuma, futsi ema-coordinates akhicitwe ngekuzenzakalela esikhundleni saloko.',
+  'canvas.reset.confirmBody':
+    'Ucinisekile yini kutsi ufuna kusetha kabusha? Kumelelwa kwanyalo, iphalethi ye-node, nako konkhe lokunye kutawulahleka futsi ngeke kubuyiselwe.',
   'canvas.reset.confirmButton': 'setha kabusha',
   'canvas.reset.confirmTitle': 'Setha kabusha kusifanekiso lesijwayelekile',
-  'canvas.reset.warnSelectType': 'Ayikhoni kusetha kabusha: Sicela ukhetse luhlobo lwesithonjana kucala',
+  'canvas.reset.warnSelectType':
+    'Ayikhoni kusetha kabusha: Sicela ukhetse luhlobo lwesithonjana kucala',
   'canvas.shortcutGuide.title': 'Umhlahlandlela wendlela lencane',
   'canvas.shortcutGuide.shortLabel': 'Inkinobho yekunciphisa',
   'canvas.shortcutGuide.collapse': 'Umhlahlandlela wemfisha wekubhidlika',
   'canvas.shortcutGuide.addChild': 'Ngeta inothi yemntfwana',
-  'canvas.shortcutGuide.addChildDesc': 'Ngekushesha engeza ema-node ebantfwana ku-node lekhetsiwe njengamanje.',
+  'canvas.shortcutGuide.addChildDesc':
+    'Ngekushesha engeza ema-node ebantfwana ku-node lekhetsiwe njengamanje.',
   'canvas.shortcutGuide.addSibling': 'Ngeta inothi yemzalwane',
-  'canvas.shortcutGuide.addSiblingDesc': 'Ngekushesha faka ema-node lafanana ne-node lekhetsiwe kwanyalo.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Ngekushesha faka ema-node lafanana ne-node lekhetsiwe kwanyalo.',
   'canvas.shortcutGuide.editText': 'Hlela umbhalo',
-  'canvas.shortcutGuide.editTextDesc': 'Bita ngco libhokisi lekufaka lelisendzaweni kute ugucule umbhalo, cindezela Faka noma ulahlekelwe kugcila kute ugcine ngekuzenzakalela bese ubala ngekushesha usayizi lomusha.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Bita ngco libhokisi lekufaka lelisendzaweni kute ugucule umbhalo, cindezela Faka noma ulahlekelwe kugcila kute ugcine ngekuzenzakalela bese ubala ngekushesha usayizi lomusha.',
   'canvas.shortcutGuide.doubleClick': 'Chafata kabili kute ugucule umbhalo',
   'canvas.shortcutGuide.deleteNode': 'Cisha inothi',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Susa ngekushesha i-node lekhetsiwe kanye nemagala ayo lamancane (i-node yemphandze ivikelwe ekucishweni ngengoti).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Susa ngekushesha i-node lekhetsiwe kanye nemagala ayo lamancane (i-node yemphandze ivikelwe ekucishweni ngengoti).',
   'canvas.shortcutGuide.arrowNav': 'Kuzulazula ngekhiye yemcibisholo',
   'canvas.shortcutGuide.selectNav': 'Khetsa indlela yekuhamba',
-  'canvas.shortcutGuide.arrowNavDesc': 'Injini yekubala ye-Euclidean geometry lehamba embili kulemboni. Kungakhatsaliseki kutsi imodi yekuthayipha, tikhiye temcibisholo titawuvele tigcume tiye futsi tikhetse i-node lencono kakhulu lesedvute kakhulu lesekelwe kuma-coordinates labonakalako lanema-dimensional lamabili e-node ku-canvas, kuletsa umuva we-shuttle longenamthungo njengekusebentisa isoftware yemdzabu ku-desktop.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Injini yekubala ye-Euclidean geometry lehamba embili kulemboni. Kungakhatsaliseki kutsi imodi yekuthayipha, tikhiye temcibisholo titawuvele tigcume tiye futsi tikhetse i-node lencono kakhulu lesedvute kakhulu lesekelwe kuma-coordinates labonakalako lanema-dimensional lamabili e-node ku-canvas, kuletsa umuva we-shuttle longenamthungo njengekusebentisa isoftware yemdzabu ku-desktop.',
   'canvas.shortcutGuide.cancel': 'Susa kuhlola/Hlela',
   'canvas.shortcutGuide.cancelDesc': 'Susa luhlolo nobe uhlele ngekuchofota kanye.',
   'canvas.shortcutGuide.undo': 'Hlehlisa tingucuko',
@@ -137,7 +168,8 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Khombisa/fihla timphendvulo letibhekiswe kuto',
   'canvas.shortcutGuide.recalcLayout': 'Bala kabusha lendlela',
   'canvas.shortcutGuide.multiSelect': 'Node kukhetsa lokunyenti',
-  'canvas.shortcutGuide.multiSelectDesc': 'Bamba phansi Ctrl bese udvonsa kukhetsa emanothi lamanyenti.',
+  'canvas.shortcutGuide.multiSelectDesc':
+    'Bamba phansi Ctrl bese udvonsa kukhetsa emanothi lamanyenti.',
   'canvas.shortcutGuide.multiSelectHint': 'Lawula kudvonsa',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Kudvonsa likhanvasi',
@@ -148,9 +180,14 @@ export default {
   'canvas.gestureGuide.tap': 'Chafata kute ukhetse',
   'canvas.gestureGuide.tapHint': 'Thepha ngemunwe munye',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
@@ -164,16 +201,21 @@ export default {
   'canvas.gestureGuide.pan': 'Phan lelikhanvasi',
   'canvas.gestureGuide.panHint': 'Kudvonsa ngeminwe lemibili',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'Hlela inothi',
   'canvas.gestureGuide.editNodeHint': 'Chafata kabili ku-node',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'Lungisa esikrinini',
   'canvas.gestureGuide.fitViewHint': 'Chafata kabili esikhaleni lesingenalutfo',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'Kululama 100%',
   'canvas.gestureGuide.resetZoomHint': 'Thepha ngeminwe lemibili',
   'canvas.gestureGuide.contextMenu': 'Vula imenyu',
   'canvas.gestureGuide.contextMenuHint': 'Kucindzetela sikhatsi lesidze',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Shintsha emaslayidi',
   'canvas.gestureGuide.slideSwipeHint': 'Swayipha ngasencele noma ngasekudla ngeminwe lemibili',
   'canvas.gestureGuide.slashDelete': 'Cisha inothi',
@@ -232,19 +274,29 @@ export default {
   'canvas.toolbar.import': 'ngenisa',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Kucinisekisa ngesandla',
-  'canvas.toolbar.importHanddrawnManualHint': 'Cinisekisa luhlobo lwesithonjana lesibonwako kanye nembhalo we-node, bese uyayingenisa ku-canvas.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Cinisekisa luhlobo lwesithonjana lesibonwako kanye nembhalo we-node, bese uyayingenisa ku-canvas.',
   'canvas.toolbar.importHanddrawnManualType': 'Luhlobo lwemfanekiso',
   'canvas.toolbar.importHanddrawnManualImport': 'Ngenisa likhanvasi',
   'canvas.toolbar.importHanddrawnManualCancel': 'Khansela',
-  'canvas.toolbar.importHanddrawnManualEmpty': 'Sicela ugcine lokungenani sihloko kanye nenothi yinye',
+  'canvas.toolbar.importHanddrawnManualEmpty':
+    'Sicela ugcine lokungenani sihloko kanye nenothi yinye',
   'canvas.toolbar.importHanddrawnFieldTopic': 'indzaba',
   'canvas.toolbar.importHanddrawnFieldTitle': 'sihloko',
   'canvas.toolbar.importHanddrawnFieldWhole': 'konkhe',
@@ -260,7 +312,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'sizatfu',
   'canvas.toolbar.importHanddrawnFieldEffects': 'umphumela',
   'canvas.toolbar.importHanddrawnFieldOutline': 'igatja',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Kukhona node yinye ngemugca, futsi tikhala letimbili tekucala emgceni timelele lizinga lelilandzelako.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Kukhona node yinye ngemugca, futsi tikhala letimbili tekucala emgceni timelele lizinga lelilandzelako.',
   'canvas.toolbar.importHanddrawnFieldStep': 'nyatsela',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'sinyatselo lesincane',
   'canvas.toolbar.importHanddrawnAddStep': 'Ngeta tinyatselo',
@@ -269,7 +322,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'umbhangqwana wekufanisa',
   'canvas.toolbar.importHanddrawnPairsHint': 'Umugca ngamunye ubhalwe "ngasencele | ngasekudla".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'budlelwane',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Umugca ngamunye ubhalwe ngekutsi "indzawo yekucala | budlelwane | indzawo yekugcina".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Umugca ngamunye ubhalwe ngekutsi "indzawo yekucala | budlelwane | indzawo yekugcina".',
   'canvas.toolbar.importSuccess': 'Sithonjana singeniswe ngemphumelelo',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -305,15 +359,20 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Nsomi',
   'canvas.toolbar.mindMapThemeRainbow': 'ligatja le rainbow',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'lokuklasikhi',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Sikhungo se-angle yekudla · Lizinga le-1 leyindingilizi le-engeli · Dvwebela lizinga 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Sikhungo se-angle yekudla · Lizinga le-1 leyindingilizi le-engeli · Dvwebela lizinga 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'engela lefanele',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Sikhungo Se-Angle Lesekudla · Lizinga Le-Angle Lesekudla 1 · Lizinga Le-Angle Lesekudla 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Sikhungo Se-Angle Lesekudla · Lizinga Le-Angle Lesekudla 1 · Lizinga Le-Angle Lesekudla 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'libhamuza',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Sikhungo semabhubhu · Lizinga lemabhubhu 1 · Dvwebela lizinga 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
+    'Sikhungo semabhubhu · Lizinga lemabhubhu 1 · Dvwebela lizinga 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Dvwebela',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Sikhungo se-angle yekudla · Dvwebela lizinga 1 · Dvwebela lizinga 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Sikhungo se-angle yekudla · Dvwebela lizinga 1 · Dvwebela lizinga 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Emakhona layindingilizi kancane',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Sikhungo se-Fillet · Lizinga le-Ellipse 1 · Dvwebela lizinga 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
+    'Sikhungo se-Fillet · Lizinga le-Ellipse 1 · Dvwebela lizinga 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Morandi Lomuhle',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Luhlata sasibhakabhaka lweNordic',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Umnyama',
@@ -349,14 +408,19 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Khicita ngekusebentisa ingcikitsi lesemkhatsini',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Kukhicita...',
   'canvas.toolbar.professionalContent.label': 'Lokucuketfwe kwebungcweti',
-  'canvas.toolbar.professionalContent.tooltip': 'Khetsa bumatima bebalaleli bekucuketfwe lokwentiwe yi-AI',
-  'canvas.toolbar.professionalContent.panelTitle': 'Bucwepheshe lobufiswako bekucuketfwe lokwentiwe yi-AI',
+  'canvas.toolbar.professionalContent.tooltip':
+    'Khetsa bumatima bebalaleli bekucuketfwe lokwentiwe yi-AI',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'Bucwepheshe lobufiswako bekucuketfwe lokwentiwe yi-AI',
   'canvas.toolbar.professionalContent.guideTitle': 'Khetsa bumatima bebalaleli kucala',
-  'canvas.toolbar.professionalContent.guideBody': 'Chafata lapha kukhetsa sigaba noma indzawo, futsi lokucuketfwe njengekukhicitwa kwe-AI, tingucuko tenkhulumomphendvulwano, njll kutawuhlelwa ngekuya kwebumatima. Ngemuva kwekukhetsa, inkinobho itawutfola ilebuli yesigaba setifundvo.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Chafata lapha kukhetsa sigaba noma indzawo, futsi lokucuketfwe njengekukhicitwa kwe-AI, tingucuko tenkhulumomphendvulwano, njll kutawuhlelwa ngekuya kwebumatima. Ngemuva kwekukhetsa, inkinobho itawutfola ilebuli yesigaba setifundvo.',
   'canvas.toolbar.professionalContent.guideAction': 'kukhetsa',
   'canvas.toolbar.professionalContent.guideDismiss': 'yati',
   'canvas.toolbar.professionalContent.level.general.title': 'Yonkhe indzawo',
@@ -368,17 +432,23 @@ export default {
   'canvas.toolbar.professionalContent.level.senior.title': 'sikolwa lesisetulu',
   'canvas.toolbar.professionalContent.level.senior.description': 'Sifinyeto siphelele',
   'canvas.toolbar.professionalContent.level.university.title': 'Nyuvesi',
-  'canvas.toolbar.professionalContent.level.university.description': 'luhlaka lwekucondzisa tigwegwe',
+  'canvas.toolbar.professionalContent.level.university.description':
+    'luhlaka lwekucondzisa tigwegwe',
   'canvas.toolbar.professionalContent.level.adult.title': 'umuntfu lomdzala',
   'canvas.toolbar.professionalContent.level.adult.description': 'Tindzawo letisebentako',
   'canvas.toolbar.professionalContent.level.expert.title': 'lonelikhono',
   'canvas.toolbar.professionalContent.level.expert.description': 'Kucwengisiswe ngalokujulile',
-  'canvas.toolbar.professionalContent.notify.preference': 'Lokucuketfwe lokulandzelako lokukhicitwa yi-AI kutawuhambisana kakhulu nelizinga lekucaphela tilaleli le- "{level}"',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Lokucuketfwe lokulandzelako lokukhicitwa yi-AI kutawuba ngesitayela "semhlaba wonkhe", ngaphandle kwemikhawulo yebumatima lengetiwe.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Lokucuketfwe kwanyalo "{current}" bumatima; esikhatsini lesitako, ngitawucindzetela "{next}" kukusita ekuyikhiciteni.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Tilaleli letikhona nyalo: {level} (kusuka ngephansi [Lokucuketfwe kwebungcweti])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Lokucuketfwe lokulandzelako lokukhicitwa yi-AI kutawuhambisana kakhulu nelizinga lekucaphela tilaleli le- "{level}"',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Lokucuketfwe lokulandzelako lokukhicitwa yi-AI kutawuba ngesitayela "semhlaba wonkhe", ngaphandle kwemikhawulo yebumatima lengetiwe.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Lokucuketfwe kwanyalo "{current}" bumatima; esikhatsini lesitako, ngitawucindzetela "{next}" kukusita ekuyikhiciteni.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Tilaleli letikhona nyalo: {level} (kusuka ngephansi [Lokucuketfwe kwebungcweti])',
   'canvas.toolbar.educationStage': 'sigaba semfundvo',
-  'canvas.toolbar.educationStageTooltip': 'Khetsa sigaba setifundvo kute sitsintse kujula kwekucuketfwe lokukhicitwa yi-AI.',
+  'canvas.toolbar.educationStageTooltip':
+    'Khetsa sigaba setifundvo kute sitsintse kujula kwekucuketfwe lokukhicitwa yi-AI.',
   'canvas.toolbar.educationStageClear': 'Yonkhe indzawo',
   'canvas.toolbar.educationStagePrimary': 'sikolwa semabanga laphansi',
   'canvas.toolbar.educationStageMiddle': 'sikolwa lesisetulu',
@@ -404,12 +474,15 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Ayikhoni kucisha inothi yesihloko',
   'canvas.toolbar.keepOneDifference': 'Gcina lokungenani umehluko munye',
   'canvas.toolbar.keepOneSimilarity': 'Gcina lokungenani kufana lokukodwa',
-  'canvas.toolbar.keepOneSimilarityAndDifference': 'Gcina lokungenani kufana lokukodwa kanye nemehluko munye .',
+  'canvas.toolbar.keepOneSimilarityAndDifference':
+    'Gcina lokungenani kufana lokukodwa kanye nemehluko munye .',
   'canvas.toolbar.cannotGenerate': 'Ayikhoni kukhicita',
   'canvas.toolbar.causeAdded': 'Sizatfu sekutsi kwengetiwe',
   'canvas.toolbar.childAdded': 'Umntfwana wengetiwe',
-  'canvas.toolbar.collabAiBlocked': 'Ngendlela yekubambisana, ngumnikati wesithonjana kuphela longasebentisa situkulwane se-AI',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Lesici asitfolakali uma ujoyina njengesivakashi sekubambisana.',
+  'canvas.toolbar.collabAiBlocked':
+    'Ngendlela yekubambisana, ngumnikati wesithonjana kuphela longasebentisa situkulwane se-AI',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Lesici asitfolakali uma ujoyina njengesivakashi sekubambisana.',
   'canvas.toolbar.colorLabel': 'umbala',
   'canvas.toolbar.conceptGeneration': 'kwenta imicondvo',
   'canvas.toolbar.conceptMapModesDev': 'Umsebenti wemodi yemephu yemcondvo usatfutfukiswa',
@@ -430,11 +503,13 @@ export default {
   'canvas.toolbar.exit': 'yeka',
   'canvas.toolbar.exitFullscreen': 'Phuma esikrinini sonkhe',
   'canvas.toolbar.highlighter': 'Ipeni lekugcizelela',
-  'canvas.toolbar.highlighterTooltip': 'Penda tichasiselo ku-canvas bese uyatisusa ngekuzenzakalela uma uphuma ku-demo',
+  'canvas.toolbar.highlighterTooltip':
+    'Penda tichasiselo ku-canvas bese uyatisusa ngekuzenzakalela uma uphuma ku-demo',
   'canvas.toolbar.highlighterChooseColor': 'umbala wekugcizelela',
   'canvas.toolbar.highlighterPaletteAria': 'Khetsa umbala wekugcizelela',
   'canvas.toolbar.insertEquation': 'Faka ifomula',
-  'canvas.toolbar.insertEquationTooltip': 'Faka ifomula lesemgceni ($...$) kusikhombisi; uma ungahleli, faka ku-node lekhetsiwe',
+  'canvas.toolbar.insertEquationTooltip':
+    'Faka ifomula lesemgceni ($...$) kusikhombisi; uma ungahleli, faka ku-node lekhetsiwe',
   'canvas.toolbar.insertEquationSelectNode': 'Ucelwa kutsi ukhetse inothi kucala',
   'canvas.toolbar.insertEquationDialogTitle': 'Faka ifomula',
   'canvas.toolbar.insertEquationLoading': 'Kulayisha umhleli wesibalo...',
@@ -468,7 +543,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'liphuzu lelisemkhatsini',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=x+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax2+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr2',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2h',
@@ -489,7 +564,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Ithioremu ye-Sine',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Ikhosine (α ± β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'I-Sine (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Engela lephindvwe kabili',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+...+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Ithemu yekuphasa yetibalo',
@@ -555,10 +630,12 @@ export default {
   'canvas.presentationTimer.exitTimer': 'yeka',
   'canvas.presentationTimer.startPresenting': 'kucala inkhulumo',
   'canvas.presentationTimer.closeHud': 'Vala sikhatsi',
-  'canvas.cachedResult.notice': 'Imiphumela ye-Cache bese uphindze usebentise lomsebenti kute utfole imiphumela lemisha',
+  'canvas.cachedResult.notice':
+    'Imiphumela ye-Cache bese uphindze usebentise lomsebenti kute utfole imiphumela lemisha',
   'canvas.classroomRemote.ariaLabel': 'Lithulusi Lelintantako Ekilasini',
   'canvas.classroomRemote.formatPainter': 'Fometha umdwebi',
-  'canvas.classroomRemote.resetPosition': 'Chafata kabili ibha yesihloko kute usethe kabusha indzawo nebukhulu',
+  'canvas.classroomRemote.resetPosition':
+    'Chafata kabili ibha yesihloko kute usethe kabusha indzawo nebukhulu',
   'canvas.classroomRemote.resize': 'Dvonsa kute ushintshe usayizi',
   'canvas.classroomRemote.tabTopics': 'indzaba',
   'canvas.classroomRemote.tabView': 'kubuka',
@@ -573,7 +650,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Buyisela lokujwayelekile',
   'canvas.classroomRemote.topicsTitle': 'Tingcikitsi letisetjentisiwe',
   'canvas.presentation.learningSheetConfirmTitle': 'Ungena ekuhlolweni?',
-  'canvas.presentation.learningSheetConfirmBody': 'Usahlela umdvwebo webakaki be-knockout. Kungena kulombukiso kutawucedza kuhlela lokunembobo, futsi lokucuketfwe lokunembobo kutawugcinwa. Chubeka?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Usahlela umdvwebo webakaki be-knockout. Kungena kulombukiso kutawucedza kuhlela lokunembobo, futsi lokucuketfwe lokunembobo kutawugcinwa. Chubeka?',
   'canvas.presentation.learningSheetConfirmProceed': 'Iya kukhombisa',
   'canvas.presentationContextMenu.laserPointer': 'sikhombi se-laser',
   'canvas.presentationContextMenu.spotlight': 'kukhanya',
@@ -595,7 +673,8 @@ export default {
   'canvas.floatingToolbar.textColor': 'libala lembhalo',
   'canvas.floatingToolbar.typography': 'kuthayipha',
   'canvas.floatingToolbar.explain': 'Incazelo yenodi',
-  'canvas.floatingToolbar.explainNeedsConfirm': 'Ucelwa kutsi ucinisekise lokucuketfwe yi-node kucala',
+  'canvas.floatingToolbar.explainNeedsConfirm':
+    'Ucelwa kutsi ucinisekise lokucuketfwe yi-node kucala',
   'canvas.floatingToolbar.fontDefault': 'Ifonti levamile',
   'canvas.floatingToolbar.fontSimSun': 'Ingoma Yebukhosi',
   'canvas.floatingToolbar.fontKaiTi': 'script levamile',
@@ -612,7 +691,8 @@ export default {
   'canvas.floatingToolbar.summaryLineDashed': 'umugca lonemachashazi',
   'canvas.floatingToolbar.summaryLineDotted': 'umugca lonemachashazi',
   'canvas.floatingToolbar.assocStyle': 'Sitayela semugca lesihlobene',
-  'canvas.floatingToolbar.assocCurveDrag': 'Dvonsa umbuthano wemaphuzu lamatsatfu kute ulungise i-radian',
+  'canvas.floatingToolbar.assocCurveDrag':
+    'Dvonsa umbuthano wemaphuzu lamatsatfu kute ulungise i-radian',
   'canvas.floatingToolbar.assocShape': 'Kuma umugca wenhlangano',
   'canvas.floatingToolbar.assocShapeCurve': 'lijika',
   'canvas.floatingToolbar.assocStartArrow': 'umcibisholo wekucala',
@@ -628,58 +708,80 @@ export default {
   'canvas.subgraphPreview.generationFailed': 'Kukhicitwa kwe-subgraph kwehlulekile',
   'canvas.subgraphPreview.emptyResult': 'I-AI ayizange ibuyisele ema-node ebantfwana lakhonakalako',
   'canvas.subgraphPreview.mergeFailed': 'Ayikhoni kuhlanganisa i-subgraph ibe yi-node yamanje',
-  'canvas.subgraphPreview.enterNodeTextFirst': 'Ucelwa kutsi ufake umbhalo wesihloko lovumelekile we-node kucala',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'Ucelwa kutsi ukhetse emanothi eligatja kute ukhicite emagrafu lamancane',
+  'canvas.subgraphPreview.enterNodeTextFirst':
+    'Ucelwa kutsi ufake umbhalo wesihloko lovumelekile we-node kucala',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'Ucelwa kutsi ukhetse emanothi eligatja kute ukhicite emagrafu lamancane',
   'canvas.subgraphPreview.historyLabel': 'Situkulwane lesihlakaniphile sema-subgraph',
-  'canvas.toolbar.formatBrushActivated': 'Isitayela sesikopishiwe, chafata node lecondziwe kanye kute uyisebentise. Chafata kabili ku-Format Painter kute uyisebentise njalo (Esc nobe chafata esikhaleni lesingenalutfo kute ukhansele)',
+  'canvas.toolbar.formatBrushActivated':
+    'Isitayela sesikopishiwe, chafata node lecondziwe kanye kute uyisebentise. Chafata kabili ku-Format Painter kute uyisebentise njalo (Esc nobe chafata esikhaleni lesingenalutfo kute ukhansele)',
   'canvas.toolbar.formatBrushApplied': 'Ifomethi lesetjentiswe kumanothi {count}',
   'canvas.toolbar.formatBrushApplyFailed': 'Ayikhoni kusebentisa kufometha kumanothi lakhetsiwe',
   'canvas.toolbar.formatBrushCancelled': 'Libhulashi lekufometha likhanseliwe',
-  'canvas.toolbar.formatBrushSelectSource': 'Ucelwa kutsi ukhetse inothi njengemtfombo wesitayela kucala',
+  'canvas.toolbar.formatBrushSelectSource':
+    'Ucelwa kutsi ukhetse inothi njengemtfombo wesitayela kucala',
   'canvas.toolbar.formatBrushStyleEmpty': 'Ayikhoni kufundza isitayela senode lekhetsiwe',
   'canvas.toolbar.formatLabel': 'Fometha',
   'canvas.toolbar.formatPainter': 'Fometha Umdwebi (chafata kabili kute usebentise njalo)',
   'canvas.toolbar.layoutDirectionToggled': 'Indlela yekuhleleka ishintjiwe',
   'canvas.toolbar.learningSheetRestored': 'Liphepha lekufundza libuyiselwe',
   'canvas.toolbar.moreAppConceptMapModes': 'iphethini yemephu yemcondvo',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'Kwanyalo imodi lejwayelekile, tindlela letinyenti titawukhishwa masinyane',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'Kwanyalo imodi lejwayelekile, tindlela letinyenti titawukhishwa masinyane',
   'canvas.toolbar.moreAppLearningSheet': 'Umdvwebo wekubakaki lonemgodzi',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'Shiya lingakabhalwa lutfo ngekuhlakanipha, kuyindlela lenhle yekufundza nekubuyeketa',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'Shiya lingakabhalwa lutfo ngekuhlakanipha, kuyindlela lenhle yekufundza nekubuyeketa',
   'canvas.toolbar.moreAppWaterfall': 'Kucocisana ngengcondvo nge-AI',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Khetsa emkhatsini wema-node e-batch kwenta kucabanga lokuhlukile nalokuhlanganako kucace',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Khetsa emkhatsini wema-node e-batch kwenta kucabanga lokuhlukile nalokuhlanganako kucace',
   'canvas.toolbar.moreAppSnapshot': 'Sitfombe',
   'canvas.toolbar.moreAppSnapshotDesc': 'Gcina luhlobo lwesithonjana samanje (kuze kube ngu-10)',
   'canvas.toolbar.moreAppTranslateLabel': 'humusha',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Sebentisa i-AI kuhumusha onkhe ema-node kanye nemalebuli ekuchumana emdvwebeni ngekuya kwelulwimi lwanyalo lwe-interface',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Sebentisa i-AI kuhumusha onkhe ema-node kanye nemalebuli ekuchumana emdvwebeni ngekuya kwelulwimi lwanyalo lwe-interface',
   'canvas.toolbar.translateLabelTitle': 'Sithonjana sekuhumusha',
   'canvas.toolbar.translateLabelSource': 'Emathegi latawuhunyushwa ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'lulwimi loluhlosiwe',
   'canvas.toolbar.translateLabelCancel': 'Khansela',
   'canvas.toolbar.translateLabelConfirm': 'humusha',
-  'canvas.toolbar.translateLabelSelectOne': 'Ucelwa kutsi ukhetse inothi yinye kuphela ngaphambi kwekutsi uhumushe',
+  'canvas.toolbar.translateLabelSelectOne':
+    'Ucelwa kutsi ukhetse inothi yinye kuphela ngaphambi kwekutsi uhumushe',
   'canvas.toolbar.translateLabelEmpty': 'Inothi lekhetsiwe ayinawo umbhalo lohunyushekako',
-  'canvas.toolbar.translateLabelDiagramEmpty': 'Lesibonakaliso lesikhona nyalo asinawo umbhalo lohunyushekako',
+  'canvas.toolbar.translateLabelDiagramEmpty':
+    'Lesibonakaliso lesikhona nyalo asinawo umbhalo lohunyushekako',
   'canvas.toolbar.translateLabelAndMore': 'Kukhona {n} tintfo letingakhonjiswa...',
   'canvas.toolbar.translateLabelInProgress': 'Sithonjana sekuhumusha...',
   'canvas.toolbar.translateLabelBannerTitle': 'Sithonjana sekuhumusha',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Lulwimi lwesikhombisi lwanyalo alusekelwa njengelihloso lekuhumusha, futsi kutawusetjentiswa umphumela wesiNgisi.',
-  'canvas.toolbar.translateLabelFailed': 'Kuhumusha kwehlulekile, sicela uphindze uzame ngemuva kwesikhatsi',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Lulwimi lwesikhombisi lwanyalo alusekelwa njengelihloso lekuhumusha, futsi kutawusetjentiswa umphumela wesiNgisi.',
+  'canvas.toolbar.translateLabelFailed':
+    'Kuhumusha kwehlulekile, sicela uphindze uzame ngemuva kwesikhatsi',
   'canvas.toolbar.translateLabelDone': 'Sekucedziwe kuhumusha',
   'canvas.toolbar.moreAppVirtualKeyboard': 'Ikhibhodi lebonakalako',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Ikhibhodi yesiNgisi lesesikrinini; ngesiShayina naletinye tilwimi, sicela usebentise indlela yekufaka yeluhlelo',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'Ikhibhodi yesiNgisi lesesikrinini; ngesiShayina naletinye tilwimi, sicela usebentise indlela yekufaka yeluhlelo',
   'canvas.toolbar.virtualKeyboardClose': 'Vala ikhibhodi',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Kukhetsa i-node bese uyifaka ngco kutawususa lokucuketfwe kwasekucaleni; ungaphindze uchafate kabili ilebuli kute ufake kuhlela.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Kukhetsa i-node bese uyifaka ngco kutawususa lokucuketfwe kwasekucaleni; ungaphindze uchafate kabili ilebuli kute ufake kuhlela.',
   'canvas.toolbar.virtualKeyboardIme': 'Indlela yekufaka luhlelo',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Sicela usebentise ikhibhodi lebonakalako noma ikhibhodi yeluhlelo kufaka. Ifasitela le-candidate liniketwa yindlela yekufaka yeluhlelo.',
-  'canvas.toolbar.snapshotSaveFirst': 'Ucelwa kutsi ugcine lesithonjana kucala bese utsatsa sitfombe',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Sicela usebentise ikhibhodi lebonakalako noma ikhibhodi yeluhlelo kufaka. Ifasitela le-candidate liniketwa yindlela yekufaka yeluhlelo.',
+  'canvas.toolbar.snapshotSaveFirst':
+    'Ucelwa kutsi ugcine lesithonjana kucala bese utsatsa sitfombe',
   'canvas.toolbar.snapshotTaken': 'Sitfombe {n} sigcinwe',
   'canvas.toolbar.snapshotFailed': 'Kugcina sitfombe kwehlulekile, sicela uphindze uzame',
-  'canvas.toolbar.snapshotTooLarge': 'Sitfombe sikhulu kakhulu (silinganiso {max} KB). Sicela wente lula lokucuketfwe ngulesitfombe bese uyazama futsi.',
-  'canvas.toolbar.snapshotRateLimited': 'Umsebenti wekutsatsa sitfombe uvame kakhulu, sicela uphindze uzame kamuva.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Kute umfanekiso lotfolakele. Sicela uvuselele lelikhasi nobe ulivule kusuka emtapweni wetincwadzi.',
-  'canvas.library.diagramNotFound': 'Icon ayitfolakali, kungenteka kutsi isusiwe. Sicela uvule lamanye emabalave lasuka egalari.',
-  'canvas.library.saveBeforeSwitchFailed': 'Imephu lekhona nyalo ayikhoni kugcinwa ngaphambi kwekutsi ushintje, sicela uhlale lapha bese uyazama futsi.',
-  'canvas.toolbar.snapshotConflict': 'Ayikhoni kugcina sitfombe (kungcubutana). Sicela uphindze uzame.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Sitfombe sikhulu kakhulu (silinganiso {max} KB). Sicela wente lula lokucuketfwe ngulesitfombe bese uyazama futsi.',
+  'canvas.toolbar.snapshotRateLimited':
+    'Umsebenti wekutsatsa sitfombe uvame kakhulu, sicela uphindze uzame kamuva.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Kute umfanekiso lotfolakele. Sicela uvuselele lelikhasi nobe ulivule kusuka emtapweni wetincwadzi.',
+  'canvas.library.diagramNotFound':
+    'Icon ayitfolakali, kungenteka kutsi isusiwe. Sicela uvule lamanye emabalave lasuka egalari.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Imephu lekhona nyalo ayikhoni kugcinwa ngaphambi kwekutsi ushintje, sicela uhlale lapha bese uyazama futsi.',
+  'canvas.toolbar.snapshotConflict':
+    'Ayikhoni kugcina sitfombe (kungcubutana). Sicela uphindze uzame.',
   'canvas.toolbar.newAssociation': 'Inhlangano lensha',
   'canvas.toolbar.newAttribute': 'tindzawo letinsha',
   'canvas.toolbar.newBranch': 'ligatja lelisha',
@@ -705,19 +807,28 @@ export default {
   'canvas.toolbar.delete': 'sula',
   'canvas.toolbar.saveShortcut': 'Lawula + S',
   'canvas.toolbar.selectBranchOrChild': 'Ucelwa kutsi ukhetse ligatja noma i-subnode kucala',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Sicela ukhetse sigaba noma inothi yentfo lencane (emanothi esihloko angeke asuswe)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Sicela ukhetse imbangela noma i-node yemphumela kucala (ungakhetsi umcimbi losemkhatsini), bese ucindetela Faka kufaka kukholomu lefanako .',
-  'canvas.toolbar.selectTreeBranchForChild': 'Sicela ukhetse sigaba nobe lokufakiwe ngaphansi kwesigaba kute wengete tintfo letincane, nobe ukhetse sihloko kute wengete sigaba lesisha .',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Sicela ukhetse sigaba noma inothi yentfo lencane (emanothi esihloko angeke asuswe)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Sicela ukhetse imbangela noma i-node yemphumela kucala (ungakhetsi umcimbi losemkhatsini), bese ucindetela Faka kufaka kukholomu lefanako .',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Sicela ukhetse sigaba nobe lokufakiwe ngaphansi kwesigaba kute wengete tintfo letincane, nobe ukhetse sihloko kute wengete sigaba lesisha .',
   'canvas.toolbar.selectNodesFirst': 'Ucelwa kutsi ukhetse i-node bese usebenta',
   'canvas.toolbar.nodeStyleFollow': 'landzelela inothi',
-  'canvas.toolbar.nodeStyleFollowHint': 'Uma ivuliwe, ibha yesitayela se-node ilandzela i-node lekhetsiwe; uma icishiwe, kufihlekile.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Uma ivuliwe, ibha yesitayela se-node ilandzela i-node lekhetsiwe; uma icishiwe, kufihlekile.',
   'canvas.toolbar.selectNodesToDelete': 'Ucelwa kutsi ukhetse i-node lotawuyicisha kucala',
-  'canvas.toolbar.selectPartForSubpart': 'Ucelwa kutsi ucale ukhetse inothi lofuna kwengeta kuyo sigatjana .',
+  'canvas.toolbar.selectPartForSubpart':
+    'Ucelwa kutsi ucale ukhetse inothi lofuna kwengeta kuyo sigatjana .',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter': 'Sicela ukhetse lamanye emanothi bese ucindetela Faka kute wengete tincenye letincane',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Sicela ukhetse inothi lefanako noma leyehlukile (emanothi esihloko angeke asuswe)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Ucelwa kutsi ukhetse kufana noma umehluko node kucala',
-  'canvas.toolbar.selectStepForSubstep': 'Sicela ucale ukhetse inothi yesinyatselo lapho ufuna kwengeta khona tinyatselo letincane',
+  'canvas.toolbar.selectPartThenEnter':
+    'Sicela ukhetse lamanye emanothi bese ucindetela Faka kute wengete tincenye letincane',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Sicela ukhetse inothi lefanako noma leyehlukile (emanothi esihloko angeke asuswe)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Ucelwa kutsi ukhetse kufana noma umehluko node kucala',
+  'canvas.toolbar.selectStepForSubstep':
+    'Sicela ucale ukhetse inothi yesinyatselo lapho ufuna kwengeta khona tinyatselo letincane',
   'canvas.toolbar.similarityWithIndex': 'Tintfo letifanako {n}',
   'canvas.toolbar.stepAdded': 'Sinyatselo lengetiwe',
   'canvas.toolbar.styleApplied': 'Kusetjentisiwe sitayela',
@@ -767,7 +878,8 @@ export default {
   'canvas.topBar.schoolCollab': 'Kusebentisana ekhampasini',
   'canvas.topBar.zhihuiUnavailable': 'Emashadi Ekudvweba Lokuhlakaniphile awatfolakali njengamanje',
   'canvas.topBar.zhihuiNeedMindmap': 'Umfanekiso usekela kuphela imephu yengcondvo',
-  'canvas.topBar.zhihuiSaveFailed': 'Kwehlulekile kugcina imephu futsi akukhoni kuvula imephu leyakhiwe.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'Kwehlulekile kugcina imephu futsi akukhoni kuvula imephu leyakhiwe.',
   'canvas.topBar.sharedCollab': 'Bambisanani ndzawonye',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Imibhalo lephansi lebukhoma (umbhobho)',
@@ -775,26 +887,32 @@ export default {
   'canvas.subtitles.listening': 'Kulalela…',
   'canvas.subtitles.micFailed': 'Ayikhoni kusebentisa umbhobho.',
   'canvas.subtitles.micUnavailable': 'Siphequluli lesikhona nyalo asikhoni kusebentisa umbhobho.',
-  'canvas.subtitles.wsError': 'Kuxhumana kwesihloko lesincane kwehlulekile, sicela uhlole inethiwekhi kanye nesimo sekungena ngemvume.',
+  'canvas.subtitles.wsError':
+    'Kuxhumana kwesihloko lesincane kwehlulekile, sicela uhlole inethiwekhi kanye nesimo sekungena ngemvume.',
   'canvas.subtitles.genericError': 'Liphutsa lesihloko lesincane',
   'canvas.translation.tooltip': 'Kuhumusha bukhoma (umbhobho)',
   'canvas.translation.aria': 'Shintja lihumusho lesikhatsi sangempela',
   'canvas.translation.listening': 'Ngilalela kuhumusha...',
   'canvas.translation.micFailed': 'Ayikhoni kusebentisa umbhobho.',
   'canvas.translation.micUnavailable': 'Siphequluli lesikhona nyalo asikhoni kusebentisa umbhobho.',
-  'canvas.translation.wsError': 'Kuchumana ngekuhumusha kwehlulekile, sicela uhlole inethiwekhi kanye nesimo sekungena ngemvume.',
+  'canvas.translation.wsError':
+    'Kuchumana ngekuhumusha kwehlulekile, sicela uhlole inethiwekhi kanye nesimo sekungena ngemvume.',
   'canvas.translation.genericError': 'Liphutsa lekuhumusha',
   'canvas.translation.start': 'Cala kuhumusha',
   'canvas.translation.stop': 'Yekela kuhumusha',
   'canvas.topBar.snapshotRecallTooltip': 'Buyisela sitfombe {n}',
   'canvas.topBar.snapshotRecallTitle': 'Buyisela sitfombe',
-  'canvas.topBar.snapshotRecallConfirm': 'Buyisela sitfombe {n}? Tingucuko letikhona nyalo titawutsatfwa esikhundleni sato.',
+  'canvas.topBar.snapshotRecallConfirm':
+    'Buyisela sitfombe {n}? Tingucuko letikhona nyalo titawutsatfwa esikhundleni sato.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'tfola futsi',
   'canvas.topBar.snapshotRecallCancelBtn': 'Khansela',
   'canvas.topBar.snapshotRecallHistory': 'Sitfombe {n} ngaphambi kwekubuyisela',
-  'canvas.topBar.snapshotRecallFailed': 'Kubuyiselwa kwesitfombe kwehlulekile, sicela uphindze uzame',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Sicela ugcine lesithonjana kugalari kucala bese ubuyisela lesitfombe.',
-  'canvas.topBar.snapshotRecallNoType': 'Luhlobo lwesithonjana alukalungeli, sicela uphindze uzame kamuva.',
+  'canvas.topBar.snapshotRecallFailed':
+    'Kubuyiselwa kwesitfombe kwehlulekile, sicela uphindze uzame',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Sicela ugcine lesithonjana kugalari kucala bese ubuyisela lesitfombe.',
+  'canvas.topBar.snapshotRecallNoType':
+    'Luhlobo lwesithonjana alukalungeli, sicela uphindze uzame kamuva.',
   'canvas.topBar.snapshotDeleted': 'Sitfombe lesicishiwe {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Kwehlulekile kucisha sitfombe, sicela uphindze uzame',
   'canvas.topBar.snapshotBadgeTooltip': 'Chafata kubuyisela sitfombe {n} · Ctrl+chafata kucisha',
@@ -815,7 +933,8 @@ export default {
   'canvas.mindMapPresentationToolbar.colorGroup': 'umbala weshoki',
   'canvas.mindMapPresentationToolbar.thicknessGroup': 'bukhulu bemugca',
   'canvas.mindMapPresentationToolbar.colorRed': 'sinabha lebovu',
-  'canvas.mindMapPresentationToolbar.colorBlue': 'sibhakabhaka lesiluhlata sasibhakabhaka lesinetinkhanyeti',
+  'canvas.mindMapPresentationToolbar.colorBlue':
+    'sibhakabhaka lesiluhlata sasibhakabhaka lesinetinkhanyeti',
   'canvas.mindMapPresentationToolbar.colorGreen': 'luhlata lolukhanyako',
   'canvas.mindMapPresentationToolbar.colorOrange': 'Liwolintji leliphilako',
   'canvas.mindMapPresentationToolbar.colorWhite': 'lokumhlophe lokuncane',
@@ -851,7 +970,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'igatja',
   'canvas.mindMapSlideOverlay.region': 'Kulawula umbukiso wemaslayidi',
   'canvas.mindMapSlideOverlay.progress': 'Slayidi inchubekelembili, chafata kute ugcume',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Chafata ku-canvas nobe ucindetele Sikhala/→ Likhasi lelilandzelako · ← Likhasi lelidlule · Ekhaya/Ekupheleni Ekhaya/Ekupheleni kweLikhasi · Esc kute uphume ku-slideshow',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Chafata ku-canvas nobe ucindetele Sikhala/→ Likhasi lelilandzelako · ← Likhasi lelidlule · Ekhaya/Ekupheleni Ekhaya/Ekupheleni kweLikhasi · Esc kute uphume ku-slideshow',
   'canvas.mindMapSlideOverlay.exit': 'Phuma embukisweni wemaslayidi',
   'canvas.mindMapSlideOverlay.collapse': 'Kudzilika kwebha yekulawula',
   'canvas.mindMapSlideOverlay.expand': 'Nweba ibha yekulawula',
@@ -862,17 +982,24 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Vala kubambisana ku-inthanethi',
   'canvasPage.collaborationFooter': 'Kusebentisana nge-inthanethi',
   'canvasPage.collaborationFooterOwner': 'Kusebentisana nge-inthanethi ne {username}',
-  'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" sithonjana sekusebentisana se-{username}',
-  'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Kusebentisana nge-inthanethi',
-  'canvasPage.collaborationFooterSchool': 'Kusebentisana ekhampasini kuyachubeka-balingani bangajoyina kusuka eluhlwini lwengcoco.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'Kusebentisana kwekhampasi "{diagramTitle}" kuyachubeka - balingani bangajoyina kusuka eluhlwini lwengcoco.',
-  'canvasPage.collabRoomIdleEnding': 'Kusebentisana kwetimphawu kutawuphela ngekuzenzakalela ngemuva kwekungasebenti cishe imizuzwane {seconds} - kuhlela timphawu kungabambezeleka',
+  'canvasPage.collaborationFooterOwnerDiagram':
+    '"{diagramTitle}" sithonjana sekusebentisana se-{username}',
+  'canvasPage.collaborationFooterNetworkDiagramTitle':
+    '「{diagramTitle}」Kusebentisana nge-inthanethi',
+  'canvasPage.collaborationFooterSchool':
+    'Kusebentisana ekhampasini kuyachubeka-balingani bangajoyina kusuka eluhlwini lwengcoco.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'Kusebentisana kwekhampasi "{diagramTitle}" kuyachubeka - balingani bangajoyina kusuka eluhlwini lwengcoco.',
+  'canvasPage.collabRoomIdleEnding':
+    'Kusebentisana kwetimphawu kutawuphela ngekuzenzakalela ngemuva kwekungasebenti cishe imizuzwane {seconds} - kuhlela timphawu kungabambezeleka',
   'conceptMap.focus.noResult': 'Kute imiphumela',
   'conceptMap.focus.validationRequestFailed': 'Sicelo sekucinisekisa sehlulekile',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Letinye tilinganiso letingaba khona talesihloko:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Letinye tifaniso letingaba khona talesihloko:',
-  'diagram.alternativeDimensions.treeMapTitle': 'Letinye tilinganiso tekuhlukanisa letingaba khona talesihloko:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
+    'Letinye tifaniso letingaba khona talesihloko:',
+  'diagram.alternativeDimensions.treeMapTitle':
+    'Letinye tilinganiso tekuhlukanisa letingaba khona talesihloko:',
   'diagram.bridgeMap.alternativesEmpty': '[Lobunye budlelwane butawukhonjiswa lapha].',
   'diagram.conceptMap.focusQuestionPrefix': 'Imibuto yekugcila:',
   'diagram.conceptMap.focusQuestionSuffix': 'Ngicela ufake',
@@ -897,7 +1024,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Kufaka umsebenti we-node kusatfutfukiswa',
   'diagram.contextMenu.paste': 'Namatsisela',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Ucelwa kutsi wente umfanekiso kucala',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Ucelwa kutsi ukhetse kufana noma umehluko node kucala',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Ucelwa kutsi ukhetse kufana noma umehluko node kucala',
   'diagram.defaultNewConcept': 'umcondvo lomusha',
   'diagram.dimension.classificationAz': 'Sisekelo sekuhlukanisa',
   'diagram.dimension.classificationEn': 'Sisekelo sekuhlukanisa',
@@ -922,31 +1050,49 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Giza ibha yemathulusi',
   'canvas.mindMapSideToolbar.outline': 'luhlaka lolulandzelanako',
   'canvas.mindMapSideToolbar.waterfall': 'Kucocisana ngengcondvo nge-AI',
-  'canvas.mindMapWaterfall.panelHint': 'Khetsa i-node kute ukhicite tiphakamiso teligatja bese uyatidvonsa ku-canvas kute utifake.',
-  'canvas.mindMapWaterfall.emptyHint': 'Kute tiphakamiso okwamanje, sicela ukhetse node ku canvas kucala noma uchafate kuvuselela.',
-  'canvas.mindMapWaterfall.dragHint': 'Chafata multi-select bese uyidvonsela ku-node yebalave kute uyifake; lidvonsele esikhaleni lesingenalutfo kute ulifake njengeligatja lelizinga lekucala.',
-  'canvas.mindMapWaterfall.historyAddFromPalette': 'Dvonsa emanothi kusuka ekucoceni ngengcondvo ye-AI',
-  'canvas.mindMapOneSentence.intro': 'Faka sihloko, noma uchaze tidzingo tesakhiwo njengenani lemagala, tilinganiso tekuhlukanisa, tinyatselo, njll.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Sibonelo: Beijing luhlelo lwekuvakasha lwemalanga lamatsatfu, emagala lamane: timphahla, kudla, indzawo yekuhlala kanye netekutfutsa .',
+  'canvas.mindMapWaterfall.panelHint':
+    'Khetsa i-node kute ukhicite tiphakamiso teligatja bese uyatidvonsa ku-canvas kute utifake.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Kute tiphakamiso okwamanje, sicela ukhetse node ku canvas kucala noma uchafate kuvuselela.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Chafata multi-select bese uyidvonsela ku-node yebalave kute uyifake; lidvonsele esikhaleni lesingenalutfo kute ulifake njengeligatja lelizinga lekucala.',
+  'canvas.mindMapWaterfall.historyAddFromPalette':
+    'Dvonsa emanothi kusuka ekucoceni ngengcondvo ye-AI',
+  'canvas.mindMapOneSentence.intro':
+    'Faka sihloko, noma uchaze tidzingo tesakhiwo njengenani lemagala, tilinganiso tekuhlukanisa, tinyatselo, njll.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'Sibonelo: Beijing luhlelo lwekuvakasha lwemalanga lamatsatfu, emagala lamane: timphahla, kudla, indzawo yekuhlala kanye netekutfutsa .',
   'canvas.mindMapOneSentence.examplesTitle': 'Kugcugcutela lokunconyiwe',
   'canvas.mindMapOneSentence.generateButton': 'Cala kukhicita',
-  'canvas.mindMapOneSentence.example1': 'Beijing luhlelo lwekuhamba lwemalanga lamatsatfu, emagatja lamane: timphahla, kudla, indzawo yekuhlala kanye nekutfutsa',
-  'canvas.mindMapOneSentence.example2': 'Sebentisa i-SWOT kuhlatiya "kwetfulwa kwemkhicito lomusha": emandla, butsakatsaka, ematfuba, tinsongo',
-  'canvas.mindMapOneSentence.example3': 'Ekilasini lesayensi yesikolwa lesiphansi "Tingucuko Letintsatfu Tembuso Temanti", lulwimi lolulula, hhayi ngetulu kwemagama langu-6 ngelizinga',
+  'canvas.mindMapOneSentence.example1':
+    'Beijing luhlelo lwekuhamba lwemalanga lamatsatfu, emagatja lamane: timphahla, kudla, indzawo yekuhlala kanye nekutfutsa',
+  'canvas.mindMapOneSentence.example2':
+    'Sebentisa i-SWOT kuhlatiya "kwetfulwa kwemkhicito lomusha": emandla, butsakatsaka, ematfuba, tinsongo',
+  'canvas.mindMapOneSentence.example3':
+    'Ekilasini lesayensi yesikolwa lesiphansi "Tingucuko Letintsatfu Tembuso Temanti", lulwimi lolulula, hhayi ngetulu kwemagama langu-6 ngelizinga',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Ngeta ligatja lesiShayina',
-  'canvas.mindMapOneSentence.suggestion.update_node': 'Shintja kuhlatiya kwetinatfo kube kuhlatiya kwetinatfo',
-  'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Shintja 2.1 ube litiye leliluhlata',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Ngemuva kwekusebentisa inombolo, ungatsi "Shintsha 2.1 ku..." "Shintsha 2nd ku..."',
+  'canvas.mindMapOneSentence.suggestion.update_node':
+    'Shintja kuhlatiya kwetinatfo kube kuhlatiya kwetinatfo',
+  'canvas.mindMapOneSentence.suggestion.update_node.by_number':
+    'Shintja 2.1 ube litiye leliluhlata',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Ngemuva kwekusebentisa inombolo, ungatsi "Shintsha 2.1 ku..." "Shintsha 2nd ku..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Ingcikitsi ishintjwa yaba itiye .',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Cisha ligatja lekuhlatiya tinatfo',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Gcwalisa ligatja laseShayina .',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Ngisite ngigcwalise lelibalave',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Shintja lokucuketfwe kwebungcweti kube jikelele, esikolweni lesisetulu, esikolweni lesisetulu lesincane, esikolweni lesisetulu, ekolishi, umuntfu lomdzala noma uchwepheshe',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Lokucuketfwe kwebungcweti kwashintjwa kwaba {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Izinga lesikhombisa lihambisana ne "Lokucuketfwe Kwebungcweti" ngephansi .',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Nika emandla tinombolo, siShayina, imibutsano, tinhlavugama noma tinombolo tesehluko',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Nika emandla inombolo {style}',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Ungasho kutsi "nika emandla inombolo yedijithali" "nika emandla inombolo yesiShayina".',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Shintja lokucuketfwe kwebungcweti kube jikelele, esikolweni lesisetulu, esikolweni lesisetulu lesincane, esikolweni lesisetulu, ekolishi, umuntfu lomdzala noma uchwepheshe',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Lokucuketfwe kwebungcweti kwashintjwa kwaba {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Izinga lesikhombisa lihambisana ne "Lokucuketfwe Kwebungcweti" ngephansi .',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Nika emandla tinombolo, siShayina, imibutsano, tinhlavugama noma tinombolo tesehluko',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase':
+    'Nika emandla inombolo {style}',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Ungasho kutsi "nika emandla inombolo yedijithali" "nika emandla inombolo yesiShayina".',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'nombolo',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'SiShayina',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'ndzingiliti',
@@ -956,9 +1102,11 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Inombolo lefihlekile',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Chaza leli ligatja lase China .',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Yetfula le node',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Ungasho kutsi "Chaza iChina" kanye "Yetfula le node"; ngemuva kwekukhetsa i-node, ungaphindze usho kutsi "Yetfula loku".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Ungasho kutsi "Chaza iChina" kanye "Yetfula le node"; ngemuva kwekukhetsa i-node, ungaphindze usho kutsi "Yetfula loku".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Umhlahlandlela Wekusebenta Kwemanothi',
-  'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Umhlahlandlela wekusebenta kwe-node yekubhidlika',
+  'canvas.mindMapOneSentence.nodeActionGuide.collapse':
+    'Umhlahlandlela wekusebenta kwe-node yekubhidlika',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'ngeligama',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.thisNode': 'le node',
   'canvas.mindMapOneSentence.inputPlaceholder': 'Chaza sihloko noma ugucula sicelo...',
@@ -967,54 +1115,89 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Kufaka ngelivi',
   'canvas.mindMapOneSentence.photoButton': 'Layisha titfombe',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Titfombe',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Ucelwa kutsi ugcine lesithonjana kugalari ngaphambi kwekutsi ulayishe lesitfombe.',
-  'canvas.mindMapOneSentence.photoInvalidType': 'Ucelwa kutsi ukhetse sitfombe se-JPG, se-PNG nobe se-WebP.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Ucelwa kutsi ugcine lesithonjana kugalari ngaphambi kwekutsi ulayishe lesitfombe.',
+  'canvas.mindMapOneSentence.photoInvalidType':
+    'Ucelwa kutsi ukhetse sitfombe se-JPG, se-PNG nobe se-WebP.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Sitfombe sikhulu kakhulu, 10MB ngetulu.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'imephu yengcondvo',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Imephu yengcondvo ledvwetjwe ngesandla "{topic}" itfolakele. Yakhiwe kabusha yaba yi-canvas, luhlaka lwesakhiwo lwagcinwa kusifinyeto sedokhumenti.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Imephu yengcondvo ledvwetjwe ngesandla "{topic}" itfolakele. Yakhiwe kabusha nge-canvas yemdzabu, luhlaka lwesakhiwo lugcinwe kusifinyeto sedokhumenti. Kuvumelanisa kwegalari akukapheleli, sicela ugcine noma uphindze uzame.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Umbhalo wesitfombe lobonwako:\n{excerpt}\n\nUmbhalo lophelele ugcinwe esifinyezweni sedokhumenti.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Imephu yengcondvo ledvwetjwe ngesandla "{topic}" itfolakele. Yakhiwe kabusha yaba yi-canvas, luhlaka lwesakhiwo lwagcinwa kusifinyeto sedokhumenti.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Imephu yengcondvo ledvwetjwe ngesandla "{topic}" itfolakele. Yakhiwe kabusha nge-canvas yemdzabu, luhlaka lwesakhiwo lugcinwe kusifinyeto sedokhumenti. Kuvumelanisa kwegalari akukapheleli, sicela ugcine noma uphindze uzame.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Umbhalo wesitfombe lobonwako:\n{excerpt}\n\nUmbhalo lophelele ugcinwe esifinyezweni sedokhumenti.',
   'canvas.mindMapOneSentence.photoFailed': 'Lesitfombe angeke sisetjentwe.',
   'canvas.mindMapOneSentence.micDenied': 'I-microphone ayikho, sicela uhlole timvume tesiphequluli',
-  'canvas.mindMapOneSentence.ttsToggle': 'Fundza ngekumemeta switch',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Sawubona, ngitjele kutsi ngumuphi umdvwebo wengcondvo lofuna kuwudvweba, noma ngikusite ngiwulungise kamuva.',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Sawubona, ngitjele kutsi ngumuphi umdvwebo wengcondvo lofuna kuwudvweba, noma ngikusite ngiwulungise kamuva.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Kulungile, kushintjela ku {type}...',
   'canvas.mindMapOneSentence.kittyGenerating': 'Kulungile, kwenta imephu...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Sekwentiwe imephu. Chubeka uthayiphe kute ugucule ligatja nobe inothi.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Kukhicitwa kwemephu kwehlulekile, sicela wetame futsi noma ulungise inchazelo.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Awukhoni kucedza kuguculwa, sicela uphindze uzame ngalelinye ligama.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Loku kuguculwa akuzange kusebente ku-canvas (kungenteka kutsi sekuphelelwa sikhatsi noma kute lushintjo), sicela uphindze uzame.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'I-Canvas yehlulekile kucinisekisa lolushintjo futsi libalave lihlala linjalo.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Ifayela lendzawo lilungisiwe, kepha kuvumelanisa kwehlulekile. Sicela uphindze uzame ngemuva kwesikhatsi.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Kuvumelanisa kwe-canvas kwehlulekile, sicela uphindze uzame ngemuva kwesikhatsi.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Kuvumelanisa kwe-canvas kwehlulekile ({detail}), sicela uphindze uzame ngemuva kwesikhatsi.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Libalave liyakhiwa, sicela ulindze lize liphele ngaphambi kwekutsi wente tingucuko.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Imiphumela ye {models} isakhicitwa, futsi sicelo sakho sitawufezeka ngekuzenzakalela ngemuva kwekucedvwa.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Imiphumela yalamanye emamodeli isakhicitwa, futsi sicelo sakho sitawufezwa ngekuzenzakalela ngemuva kwekucedvwa.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Lamanye emamodeli aphelile futsi ayachubeka nekwenta sicelo sakho...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Sekwentiwe imephu. Chubeka uthayiphe kute ugucule ligatja nobe inothi.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Kukhicitwa kwemephu kwehlulekile, sicela wetame futsi noma ulungise inchazelo.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Awukhoni kucedza kuguculwa, sicela uphindze uzame ngalelinye ligama.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Loku kuguculwa akuzange kusebente ku-canvas (kungenteka kutsi sekuphelelwa sikhatsi noma kute lushintjo), sicela uphindze uzame.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'I-Canvas yehlulekile kucinisekisa lolushintjo futsi libalave lihlala linjalo.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Ifayela lendzawo lilungisiwe, kepha kuvumelanisa kwehlulekile. Sicela uphindze uzame ngemuva kwesikhatsi.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Kuvumelanisa kwe-canvas kwehlulekile, sicela uphindze uzame ngemuva kwesikhatsi.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Kuvumelanisa kwe-canvas kwehlulekile ({detail}), sicela uphindze uzame ngemuva kwesikhatsi.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Libalave liyakhiwa, sicela ulindze lize liphele ngaphambi kwekutsi wente tingucuko.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'Imiphumela ye {models} isakhicitwa, futsi sicelo sakho sitawufezeka ngekuzenzakalela ngemuva kwekucedvwa.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Imiphumela yalamanye emamodeli isakhicitwa, futsi sicelo sakho sitawufezwa ngekuzenzakalela ngemuva kwekucedvwa.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Lamanye emamodeli aphelile futsi ayachubeka nekwenta sicelo sakho...',
   'canvas.mindMapOneSentence.requestQueued': 'Kulayini',
   'canvas.mindMapOneSentence.requestFailed': 'Akukagcwaliswa',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Kwanyalo awunayo imvume yekushintja lelibalave.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Lelibalave lisandza kuvuselelwa futsi lokuguculwa sekuphelelwe sikhatsi. Ngicela uphindze usho kuguculwa kwakho.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Lokuguculwa sekuphelile futsi kungenteka kutsi imephu ayikavuselelwa. Sicela uphindze uzame.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'I-canvas lehlelekako ayitfolakali ngalesikhatsi. Sicela ucinisekise kutsi le-canvas ivulekile bese uyazama futsi.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Siyacolisa, le node ayikwatanga kungetwa. Sicela ucinisekise leligama bese uyazama futsi.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Siyacolisa, le node ayikhoni kuguculwa. Sicela ucinisekise leligama bese uyazama futsi.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Siyacolisa, sihloko asizange sibuyeketwe. Sicela uphindze uzame.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Siyacolisa, le node ayikwatanga kususwa. Sicela ucinisekise leligama bese uyazama futsi.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Siyacolisa, kute kucedvwa lokuzenzakalelako kwaleligatja. Ungasho kutsi "kugcwalisa ngekuzenzakalela" futsi.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'Kwanyalo awunayo imvume yekushintja lelibalave.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Lelibalave lisandza kuvuselelwa futsi lokuguculwa sekuphelelwe sikhatsi. Ngicela uphindze usho kuguculwa kwakho.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Lokuguculwa sekuphelile futsi kungenteka kutsi imephu ayikavuselelwa. Sicela uphindze uzame.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'I-canvas lehlelekako ayitfolakali ngalesikhatsi. Sicela ucinisekise kutsi le-canvas ivulekile bese uyazama futsi.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Siyacolisa, le node ayikwatanga kungetwa. Sicela ucinisekise leligama bese uyazama futsi.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Siyacolisa, le node ayikhoni kuguculwa. Sicela ucinisekise leligama bese uyazama futsi.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Siyacolisa, sihloko asizange sibuyeketwe. Sicela uphindze uzame.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Siyacolisa, le node ayikwatanga kususwa. Sicela ucinisekise leligama bese uyazama futsi.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Siyacolisa, kute kucedvwa lokuzenzakalelako kwaleligatja. Ungasho kutsi "kugcwalisa ngekuzenzakalela" futsi.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Leligatja seliphelile.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Lamagala sekaphelile.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Lamanye emagatja sekaphelile, kantsi lamanye akakapheli. Ungasho kutsi "kugcwalisa ngekuzenzakalela" futsi.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Lamanye emagatja sekaphelile, kantsi lamanye akakapheli. Ungasho kutsi "kugcwalisa ngekuzenzakalela" futsi.',
   'canvas.mindMapOneSentence.kittyWorking': 'Kulungile, kucubungula...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Ayikhoni kuxhumana ne-canvas Kitty ngalesikhatsi. Sicela ucinisekise kutsi lelibalave livulekile kukhompyutha bese uyazama futsi.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Ayikhoni kuxhumana ne-canvas Kitty ngalesikhatsi. Sicela ucinisekise kutsi lelibalave livulekile kukhompyutha bese uyazama futsi.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Ucelwa kutsi ukhetse munye',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Makhalekhikhini Kitty utfolakele futsi uyaxhuma kulesitfombe. Sicela ucindetele bese ubamba kute ukhulume nobe uthayiphe kumakhalekhikhini wakho. Kuthayipha kukhompyutha kuyamiswa.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty wavula lelinye libalave kumakhalekhikhini wakhe. Sicela uyivumelanise efonini yakho, nobe uvule imephu lapha.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Ngicela ufake ku Kitty efonini yakho...',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Makhalekhikhini Kitty utfolakele futsi uyaxhuma kulesitfombe. Sicela ucindetele bese ubamba kute ukhulume nobe uthayiphe kumakhalekhikhini wakho. Kuthayipha kukhompyutha kuyamiswa.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Kitty wavula lelinye libalave kumakhalekhikhini wakhe. Sicela uyivumelanise efonini yakho, nobe uvule imephu lapha.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
+    'Ngicela ufake ku Kitty efonini yakho...',
   'canvas.mindMapNodeExplain.titleFallback': 'Incazelo yenodi',
-  'canvas.mindMapNodeExplain.requestFailed': 'Angisakhoni kuchaza ngalesikhatsi, sicela uphindze uzame ngemuva kwesikhatsi.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Angisakhoni kuchaza ngalesikhatsi, sicela uphindze uzame ngemuva kwesikhatsi.',
   'canvas.mindMapNodeExplain.thinking': 'Kucabanga',
   'canvas.mindMapNodeExplain.thinkingDone': 'Ngicedzile kucabanga',
   'canvas.mindMapNodeExplain.pageStats': 'Kutfolakele emakhasi {found}, fundza {fetched} emakhasi',
@@ -1031,17 +1214,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Umlandvo wengcoco',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Layisha lifayela',
   'canvas.mindMapDocumentSummary.tabPaste': 'Kunamatsisela umbhalo',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Namatsisela emaphepheni, emanothi noma imizuzu yemhlangano bese sitawucolisa sakhiwo bese sikhicita imephu yengcondvo.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Namatsisela emaphepheni, emanothi noma imizuzu yemhlangano bese sitawucolisa sakhiwo bese sikhicita imephu yengcondvo.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Umlandvo wengcoco',
-  'canvas.mindMapDocumentSummary.intro': 'Kucwengisisa emaphuzu lamcoka kanye nekukhicita emabalave engcondvo lanembile kakhulu',
+  'canvas.mindMapDocumentSummary.intro':
+    'Kucwengisisa emaphuzu lamcoka kanye nekukhicita emabalave engcondvo lanembile kakhulu',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Chafata kute ulayishe lifayela',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Isekela i-PDF, Livi, i-PPT, i-Excel, umbhalo, titfombe, umsindvo; kuphela iMarkdown lekhishiwe legcinwako',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'Isekela i-PDF, Livi, i-PPT, i-Excel, umbhalo, titfombe, umsindvo; kuphela iMarkdown lekhishiwe legcinwako',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Loluhlobo lwefayela alusekelwa',
   'canvas.mindMapDocumentSummary.saveContent': 'Gcina lokucuketfwe',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Bamba bese ugcina',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Lokucuketfwe kwewebhu lokukhasako...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Namatsisela sixhumanisi selikhasi lewebhu lemmango futsi sitawuzama ngako konkhe lokusemandleni etfu kukhasa umbhalo bese siwugcina njenge Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Kunamatsisela ngco lesixhumanisi kutawukhasa yiseva, futsi simo sakho sekungena ngemvume angeke sisetjentiswe. Lamanye emakhasi ladzinga kungena ngemvume noma timvume kungenteka angatsatfwa ngalokuphelele. Kute utfole sitfombe lesiphelele selikhasi lewebhu, sicela usebentise seluleko se-Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Namatsisela sixhumanisi selikhasi lewebhu lemmango futsi sitawuzama ngako konkhe lokusemandleni etfu kukhasa umbhalo bese siwugcina njenge Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Kunamatsisela ngco lesixhumanisi kutawukhasa yiseva, futsi simo sakho sekungena ngemvume angeke sisetjentiswe. Lamanye emakhasi ladzinga kungena ngemvume noma timvume kungenteka angatsatfwa ngalokuphelele. Kute utfole sitfombe lesiphelele selikhasi lewebhu, sicela usebentise seluleko se-Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Landza seluleko se-Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Kukhipha...',
   'canvas.mindMapDocumentSummary.stageStarting': 'Ngesikhatsi silungiselela...',
@@ -1050,17 +1238,22 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Kubona umbhalo wesitfombe...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Kubhala umsindvo...',
   'canvas.mindMapDocumentSummary.stageStoring': 'Kugcina imiphumela yekukhipha...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Kulayisha futsi kutawutsatsa sikhundla semtfombo wanyalo kuphela walesitfombe',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Kulayisha futsi kutawutsatsa sikhundla semtfombo wanyalo kuphela walesitfombe',
   'canvas.mindMapDocumentSummary.fromSource': 'Kusukela ku{name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Susa umtfombo',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Umtfombo ususiwe futsi ungaphindze ulayishwe',
   'canvas.mindMapDocumentSummary.extractStarted': 'Kukhipha lokucuketfwe...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Ayikhoni kukhipha umbhalo kulelifayela',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Kubeka emamaki phansi sekulungile. Emabalave engcondvo angakhicitwa, noma umtfombo ungasuswa bese ulayishwa kabusha.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Ucelwa kutsi ususe lomtfombo ngaphambi kwekutsi ulayishe, unamatsisele, nobe unamatsisele sixhumanisi sewebhu futsi.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Landa lithuluzi lekufundza emafayela, faka ikhodi yekubhaca, bese utfumela umlandvo wengcoco we-WeChat nobe we-DingTalk kulelishadi.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Kubeka emamaki phansi sekulungile. Emabalave engcondvo angakhicitwa, noma umtfombo ungasuswa bese ulayishwa kabusha.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Ucelwa kutsi ususe lomtfombo ngaphambi kwekutsi ulayishe, unamatsisele, nobe unamatsisele sixhumanisi sewebhu futsi.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Landa lithuluzi lekufundza emafayela, faka ikhodi yekubhaca, bese utfumela umlandvo wengcoco we-WeChat nobe we-DingTalk kulelishadi.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Umlandvo wengcoco utfoliwe',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Umlandvo wengcoco ugciniwe futsi ungakhicitwa ngekuchafata .',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Umlandvo wengcoco ugciniwe futsi ungakhicitwa ngekuchafata .',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Imithombo lekhonjisiwe',
   'canvas.mindMapDocumentSummary.noSources': 'Kute umtfombo, sicela uwufake kuthebhu lengentansi.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Kute i-database leyakhiwe',
@@ -1071,87 +1264,125 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Kukhombisa...',
   'canvas.mindMapDocumentSummary.statusFailed': 'hluleka',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Sikhala selwati asivunyelwe',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Tifinyeto temadokhumenti tiyatfolakala nangabe sici seSikhala Selwati sinikwe emandla.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Sicela ugcine lishadi kucala kuhlanganisa iphakheji bese unika emandla kubuyiselwa kwe-RAG.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Landa lithuluzi lekufundza emafayela, faka ikhodi yekubhaca lengentansi, bese utfumela emarekhodi ekucoca e-WeChat nobe e-DingTalk kule-database.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Tifinyeto temadokhumenti tiyatfolakala nangabe sici seSikhala Selwati sinikwe emandla.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Sicela ugcine lishadi kucala kuhlanganisa iphakheji bese unika emandla kubuyiselwa kwe-RAG.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Landa lithuluzi lekufundza emafayela, faka ikhodi yekubhaca lengentansi, bese utfumela emarekhodi ekucoca e-WeChat nobe e-DingTalk kule-database.',
   'canvas.mindMapDocumentSummary.pairingCode': 'ikhodi yekubhaca',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Tfola ikhodi yekubhaca',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Kusebenta kungakapheli {minutes} imizuzu',
   'canvas.mindMapDocumentSummary.downloadReader': 'Landa Lithuluzi Lekufundza Emafayela (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Ngilindzele kulayishwa...',
-  'canvas.mindMapDocumentSummary.chatReceived': 'Umlandvo wengcoco sewutfoliwe futsi wengetwe ku-database',
+  'canvas.mindMapDocumentSummary.chatReceived':
+    'Umlandvo wengcoco sewutfoliwe futsi wengetwe ku-database',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Kukhombisa umlandvo wengcoco...',
   'canvas.mindMapDocumentSummary.chatDone': 'Umlandvo wengcoco wengetiwe ku-database',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Kulayisha noma kukhombisa kwehlulekile, sicela uvuselele ikhodi yekubhaca bese uyazama futsi',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Kulayisha noma kukhombisa kwehlulekile, sicela uvuselele ikhodi yekubhaca bese uyazama futsi',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Ayikhoni kwenta ikhodi yekubhaca',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Ikhodi yekubhaca iphelelwe sikhatsi, sicela uvuselele kute utfole ikhodi lensha',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Ikhodi yekubhaca iphelelwe sikhatsi, sicela uvuselele kute utfole ikhodi lensha',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Vuselela ikhodi yekubhaca',
-  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Ayikhoni kucala seshini yesifinyeto sedokhumenti',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'Lesitfombe sikhulu kakhulu, sicela ulayishe lifayela lelingaphansi kwa-10MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Sicela wengete lokungenani umtfombo munye kucala, bese uchafata Khicita .',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Ucelwa kutsi ulayishe, unamatsisele nobe ukhase lokucuketfwe kuwebhu kucala, bese uchafata Khicita',
+  'canvas.mindMapDocumentSummary.sessionStartFailed':
+    'Ayikhoni kucala seshini yesifinyeto sedokhumenti',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'Lesitfombe sikhulu kakhulu, sicela ulayishe lifayela lelingaphansi kwa-10MB',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Sicela wengete lokungenani umtfombo munye kucala, bese uchafata Khicita .',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Ucelwa kutsi ulayishe, unamatsisele nobe ukhase lokucuketfwe kuwebhu kucala, bese uchafata Khicita',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Ayitfolakali ngesikhatsi sekubambisana bukhoma',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Umtfombo wengetiwe ku-database',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Lokucuketfwe kugcinwe, ungachafata kute wente imephu yengcondvo',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Lokucuketfwe kugcinwe, ungachafata kute wente imephu yengcondvo',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Kwehlulekile kwengeta umtfombo',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Imibhalo yendzawo:',
-  'canvas.mindMapDocumentSummary.uploadDocHint': 'Chafata kute ulayishe emadokhumenti e-Word nobe e-PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Sitawuhlatiya ngekuzenzakalela lokucuketfwe ngudokhumenti bese sicolisa sakhiwo',
+  'canvas.mindMapDocumentSummary.uploadDocHint':
+    'Chafata kute ulayishe emadokhumenti e-Word nobe e-PDF',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Sitawuhlatiya ngekuzenzakalela lokucuketfwe ngudokhumenti bese sicolisa sakhiwo',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Noma unamatsisele noma nguyiphi inothi lendze ngco:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Unganamatsisela ngekukhululeka tincetu tendzaba, tifinyeto tekufundza, imizuzu yekucocisana ngemsebenti, imibhalo yetidzingo, njll lapha. Sitakuhlelela yona ngesendlalelo ngesendlalelo!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Unganamatsisela ngekukhululeka tincetu tendzaba, tifinyeto tekufundza, imizuzu yekucocisana ngemsebenti, imibhalo yetidzingo, njll lapha. Sitakuhlelela yona ngesendlalelo ngesendlalelo!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Layisha titfombe:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Chafata kute ulayishe titfombe te-JPG, te-PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Emabalave engcondvo ladvwetjwe ngesandla atawuphindze akhiwe kabusha ngekuzenzakalela ku-canvas; titfombe letivamile titawukhipha umbhalo.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Emabalave engcondvo ladvwetjwe ngesandla akhonjwe futsi akhiwe kabusha abe yi-canvas',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Kubona emabalave engcondvo ladvwetjwe ngesandla...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Isekela titfombe leticuketse umbhalo njengetitfombe tesikrini setinothi, titfombe tebhodi lemhlophe, kanye nemadokhumenti laskeniwe.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Emabalave engcondvo ladvwetjwe ngesandla atawuphindze akhiwe kabusha ngekuzenzakalela ku-canvas; titfombe letivamile titawukhipha umbhalo.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Emabalave engcondvo ladvwetjwe ngesandla akhonjwe futsi akhiwe kabusha abe yi-canvas',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting':
+    'Kubona emabalave engcondvo ladvwetjwe ngesandla...',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Isekela titfombe leticuketse umbhalo njengetitfombe tesikrini setinothi, titfombe tebhodi lemhlophe, kanye nemadokhumenti laskeniwe.',
   'canvas.mindMapDocumentSummary.removeImage': 'Susa sitfombe',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Sixhumanisi sewebhu:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Namatsisela sixhumanisi sesihloko, ibhulogi noma likhasi letindzaba',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Sitawukhasa umbhalo welikhasi lewebhu bese siwufaka ku-database kute sibe ne-index.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Namatsisela sixhumanisi sesihloko, ibhulogi noma likhasi letindzaba',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Sitawukhasa umbhalo welikhasi lewebhu bese siwufaka ku-database kute sibe ne-index.',
   'canvas.mindMapDocumentSummary.generateButton': 'Khicita emabalave engcondvo',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Sekwentiwe imephu yengcondvo',
-  'canvas.mindMapDocumentSummary.generateFailed': 'Situkulwane sehlulekile, sicela uphindze uzame ngemuva kwesikhatsi',
+  'canvas.mindMapDocumentSummary.generateFailed':
+    'Situkulwane sehlulekile, sicela uphindze uzame ngemuva kwesikhatsi',
   'canvas.mindMapDocumentSummary.loadFailed': 'Ayikhoni kulayisha imephu leyakhiwe',
-  'canvas.mindMapDocumentSummary.emptyDocument': 'Ucelwa kutsi ulayishe idokhumenti nobe unamatsisele umbhalo',
+  'canvas.mindMapDocumentSummary.emptyDocument':
+    'Ucelwa kutsi ulayishe idokhumenti nobe unamatsisele umbhalo',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Ucelwa kutsi ufake sixhumanisi sewebhu',
-  'canvas.mindMapDocumentSummary.invalidDocType': 'Isekela kuphela emafayela e-Word (.docx) kanye ne-PDF',
+  'canvas.mindMapDocumentSummary.invalidDocType':
+    'Isekela kuphela emafayela e-Word (.docx) kanye ne-PDF',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Isekela kuphela titfombe te-JPG ne-PNG',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'Leliphepha likhulu kakhulu, sicela ulayishe lifayela lelingaphansi kwa-20MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Umbhalo lonamatsiselwe wendlula umkhawulo wekufaka imodeli (cishe tinhlavu letingu-900,000), sicela uwufinyete bese uyazama futsi.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Umbhalo lokhishiwe wedlula umkhawulo wekufaka imodeli (cishe 900,000 tinhlavu / qwen3.6-flash 991K emathokheni), sicela usebentise idokhumenti lemfisha.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Umbhalo lokhishwe kulelifayela mudze kakhulu futsi angeke utfunyelwe kumodeli. Ucelwa kutsi ulayishe idokhumenti lemfisha (umbhalo lokhishiwe ngekhatsi kwetinhlavu leticishe tibe ngu-900,000)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Lesicumbi lesigciniwe besingekho noma singavumelani nesitoreji futsi sesihlanjululwe ngekuzenzakalela. Ucelwa kutsi uphindze ulayishe nobe unamatsisele lelidokhumenti.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Lokucuketfwe kwehlulekile kubuyeketwa kwekuphepha, sicela ugucule umbhalo bese uyazama futsi.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'Leliphepha likhulu kakhulu, sicela ulayishe lifayela lelingaphansi kwa-20MB',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Umbhalo lonamatsiselwe wendlula umkhawulo wekufaka imodeli (cishe tinhlavu letingu-900,000), sicela uwufinyete bese uyazama futsi.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Umbhalo lokhishiwe wedlula umkhawulo wekufaka imodeli (cishe 900,000 tinhlavu), sicela usebentise idokhumenti lemfisha.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Umbhalo lokhishwe kulelifayela mudze kakhulu futsi angeke utfunyelwe kumodeli. Ucelwa kutsi ulayishe idokhumenti lemfisha (umbhalo lokhishiwe ngekhatsi kwetinhlavu leticishe tibe ngu-900,000)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Lesicumbi lesigciniwe besingekho noma singavumelani nesitoreji futsi sesihlanjululwe ngekuzenzakalela. Ucelwa kutsi uphindze ulayishe nobe unamatsisele lelidokhumenti.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Lokucuketfwe kwehlulekile kubuyeketwa kwekuphepha, sicela ugucule umbhalo bese uyazama futsi.',
   'canvas.mindMapSideToolbar.learningSheet': 'Umdvwebo wekubakaki lonemgodzi',
   'canvas.mobile.learningSheet': 'liphepha lekufundza',
-  'canvas.mobile.learningSheetCustomDesc': 'Chafata le-node kute uyikhiphe bese uyayichafata futsi kute uyibuyisele.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'Chafata le-node kute uyikhiphe bese uyayichafata futsi kute uyibuyisele.',
   'canvas.mindMapSideToolbar.oneSentence': 'Kuguculwa kwengcoco',
   'canvas.mindMapSideToolbar.mindClassroom': 'Ihholo letinkhulumo tekucabanga',
   'canvas.mindClassroom.title': 'Ihholo letinkhulumo tekucabanga',
-  'canvas.mindClassroom.intro': 'Chaza eceleni kwelibalave: Ungakhetsa luhambo lwelivi lwe-canvas nobe inchazelo ye-slide lenemakholomu lamabili.',
+  'canvas.mindClassroom.intro':
+    'Chaza eceleni kwelibalave: Ungakhetsa luhambo lwelivi lwe-canvas nobe inchazelo ye-slide lenemakholomu lamabili.',
   'canvas.mindClassroom.lead': 'Vumela thishela we-AI akhulume nawe ngalelibalave lengcondvo',
   'canvas.mindClassroom.mascotBubble': 'Ihholo letinkhulumo leticabangako lilapha!',
   'canvas.mindClassroom.mascotDismiss': 'Tuck kuya phansi',
-  'canvas.mindClassroom.audienceLine': 'Tilaleli letikhona nyalo: {level} (kusuka ngephansi [Lokucuketfwe kwebungcweti])',
+  'canvas.mindClassroom.audienceLine':
+    'Tilaleli letikhona nyalo: {level} (kusuka ngephansi [Lokucuketfwe kwebungcweti])',
   'canvas.mindClassroom.start': 'Cala kuchaza',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'Kukhetsiwe "{mastery}" · "{presentation}" · "{tone}" · Tetsamelilwati "{audience}". Ngemuva kwekungena ngemvume, layini kute ukhicite emanothi enkhulumo/tinhlelo tekufundzisa; tivakashi tisebentisa tifanekiso tendzawo.',
+  'canvas.mindClassroom.startPreview':
+    'Kukhetsiwe "{mastery}" · "{presentation}" · "{tone}" · Tetsamelilwati "{audience}". Ngemuva kwekungena ngemvume, layini kute ukhicite emanothi enkhulumo/tinhlelo tekufundzisa; tivakashi tisebentisa tifanekiso tendzawo.',
   'canvas.mindClassroom.queue.queued': 'Sewuvele ujoyine umugca wetifundvo...',
   'canvas.mindClassroom.queue.planning': 'Kukhicita emanothi enkhulumo/tinhlelo tekufundzisa...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Kubhala tinhlelo tesifundvo teligatja {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining': 'Kubhala letinye tinhlelo tesifundvo ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptRemaining':
+    'Kubhala letinye tinhlelo tesifundvo ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'Kubhala emanothi enkhulumo/tinhlelo tesifundvo...',
   'canvas.mindClassroom.queue.generating': 'Kukhicita umbukiso wemaslayidi...',
   'canvas.mindClassroom.queue.loadingVoice': 'Kulayisha emavi...',
   'canvas.mindClassroom.queue.ready': 'Ngingacala inkhulumo',
-  'canvas.mindClassroom.queue.readyHint': 'Emanothi enkhulumo/tinhlelo tesifundvo setilungile futsi inkhulumo ingacala.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Emanothi enkhulumo/tinhlelo tesifundvo setilungile futsi inkhulumo ingacala.',
   'canvas.mindClassroom.queue.failed': 'Chaza kwehluleka kwekulungiselela',
   'canvas.mindClassroom.queue.cancel': 'Khansela umugca',
   'canvas.mindClassroom.queue.restart': 'Bhala kabusha tinhlelo tesifundvo',
-  'canvas.mindClassroom.queue.restartHint': 'Vuselela emanothi enkhulumo/tinhlelo tesifundvo ngekukhetsa kwanyalo',
-  'canvas.mindClassroom.queue.guestHint': 'Tivakashi tisebentisa tifanekiso tendzawo kute titfole tincazelo; ngemuva kwekungena ngemvume, injini ikhicita emanothi enkhulumo / tinhlelo tekufundzisa.',
-  'canvas.mindClassroom.queue.loginRequired': 'Sicela ungene ngemvume kucala ngaphambi kwekutsi ucale inchazelo.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Vuselela emanothi enkhulumo/tinhlelo tesifundvo ngekukhetsa kwanyalo',
+  'canvas.mindClassroom.queue.guestHint':
+    'Tivakashi tisebentisa tifanekiso tendzawo kute titfole tincazelo; ngemuva kwekungena ngemvume, injini ikhicita emanothi enkhulumo / tinhlelo tekufundzisa.',
+  'canvas.mindClassroom.queue.loginRequired':
+    'Sicela ungene ngemvume kucala ngaphambi kwekutsi ucale inchazelo.',
   'canvas.mindClassroom.queue.preparing': 'Ngilungiselela kuchaza...',
   'canvas.mindClassroom.settings.masteryTitle': 'Ngijwayele kangakanani lesitfombe .',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'Kwati kwekucala',
@@ -1159,15 +1390,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Kulungiselela sifundvo nekufundzisa',
   'canvas.mindClassroom.settings.presentationTitle': 'Ngifuna inchazelo yetfulwe njani .',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Luhambo Lwelivi Lelikhanvasi',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Gcila enchazelweni ye-audio ku-canvas yemephu, khetsa ligatja lelikhulu noma inothi ngenothi.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Gcila enchazelweni ye-audio ku-canvas yemephu, khetsa ligatja lelikhulu noma inothi ngenothi.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Incazelo yesilayidi',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'I-AI ikhicita emaslayidi, anemephu ngasencele yekucatsanisa kanye nenchazelo legucula emakhasi ngasekudla.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Ngaphansi kwekutfutfukiswa, kutawuba ku-inthanethi masinyane',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'I-AI ikhicita emaslayidi, anemephu ngasencele yekucatsanisa kanye nenchazelo legucula emakhasi ngasekudla.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'Ngaphansi kwekutfutfukiswa, kutawuba ku-inthanethi masinyane',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Luhlavu lwekuvakasha',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Ngeligatja lelikhulu',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Emagala elizinga lekucala afundziswa sinyatselo ngesinyatselo futsi sigci sizinzile kakhulu.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Emagala elizinga lekucala afundziswa sinyatselo ngesinyatselo futsi sigci sizinzile kakhulu.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Inode ngenode',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Hamba ujule kuwo onkhe ema-node, alungele kufundza lokujulile.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Hamba ujule kuwo onkhe ema-node, alungele kufundza lokujulile.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Sitayela sembukiso wemaslayidi',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Emaslayidi lasemhlabeni wonkhe',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'umbiko webhodi lelimnyama',
@@ -1185,10 +1421,12 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'kufundza lokujulile',
   'canvas.mindClassroom.settings.tone.examples': 'Tibonelo leticebile',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Luhlaka lweluhlolo',
-  'canvas.mindClassroom.lecture.needDiagram': 'Sicela wente imephu yengcondvo ku-canvas ngaphambi kwekutsi ucale inchazelo.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Sicela wente imephu yengcondvo ku-canvas ngaphambi kwekutsi ucale inchazelo.',
   'canvas.mindClassroom.lecture.emptySteps': 'Kute ema-node langachaza kulelibalave lamanje.',
   'canvas.mindClassroom.lecture.cancelled': 'Umugca wetifundvo sewukhanseliwe.',
-  'canvas.mindClassroom.lecture.queueFailed': 'Kulungiselela sifundvo kwehlulekile, sicela uphindze uzame ngemuva kwesikhatsi.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Kulungiselela sifundvo kwehlulekile, sicela uphindze uzame ngemuva kwesikhatsi.',
   'canvas.mindClassroom.lecture.pause': 'yeka kancane',
   'canvas.mindClassroom.lecture.resume': 'chubeka',
   'canvas.mindClassroom.lecture.prev': 'Sigaba lesengcile',
@@ -1197,34 +1435,60 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Cisha kufundza ngekumemeta',
   'canvas.mindClassroom.lecture.unmute': 'Cala kufundza ngekumemeta',
   'canvas.mindClassroom.lecture.script.noBranches': 'Lamanye emaphuzu',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Kute leminye imininingwane ngaleligatja okwamanje.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Sanibonani, lengifundza nabo. Namuhla sifundza nga "{topic}", sibhekene nebalaleli "{audience}", futsi sivela ngesivinini se "{mastery}". Sonkhe lesitfombe sifaka ekhatsi kakhulu: {branches}. Buka sitfombe sonkhe kucala, bese uyasihlunga sicucu ngesicucu.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Kwekucala cabanga nge "{topic}" njengesihloko sendzaba. Sibhekene na "{audience}", sitawusuka kuso sonkhe sitfombe siye emininingwaneni: kunetehluko leti kulendzaba-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Ake sibuke "{topic}" ndzawonye kucala. Kube bewungu "{audience}", ngutiphi tincenye lebewutawutibona kucala? Sonkhe lesitfombe cishe sifaka ekhatsi: {branches}. Sehla sibuta imibuto futsi siphendvula imibuto.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Ungaphutfumi kutsi ubambe ngekhanda siphetfo. Ubhekene ne "{topic}", ucabanga kutsi kungani kufanelekile kwenta sitfombe? Silandzela kujula kwa "{mastery}" bese sicela kulamagala: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'Buka ngekushesha "{topic}" ({audience}). Sicu: {branches}. Ngemuva kwaloko, finyelela leliphuzu ngalinye.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Kuvulwa kwekufundza lokujulile: Ingcikitsi itsi "{topic}". Sicela ubambe sakhiwo sonkhe kucala - {branches} - bese uyasifundza kahle egatjeni ngalinye. Kubeka tilaleli: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Cala ngesibonelo. Ingcikitsi letsi "{topic}" ingacatjangwa njengesigameko empilweni noma ekilasini; emagala esitfombe sonkhe afana netindzawo letehlukene: {branches}. Tilaleli: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Umbiko jikelele wemaphuzu ekuhlolwa: "{topic}". Bhala emaphuzu lamcoka ngekuya kweluhlaka——{branches}. Lobumatima buhambisana ne "{audience}" bese sigci "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Ligatja {index}/{total}: Buka "{title}". Futsi ngaphansi kwayo: {children}. Sicela ubheke indzawo yemephu kute uvisise indzima yalesigaba sonkhe.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Lendzaba ifika esahlukweni {index} "{title}". Kuvele kulesehluko: {children}. Cabanga ngendlela labachubela embili ngayo luhlelo lonkhe lwesitfombe.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Asengibute loku: Uma ukhuluma nge "{title}", ucabangani? Lomdvwebo uniketa: {children}. Ake sicatsanise ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Umbuto wekulandzelela: Kungani "{title}" kudzingeka kutsi kube ligatja lelehlukile? Bunjani budlelwane bayo nephuzu lelincane "{children}"? Ngicela utiphendvule wena kucala, bese ubheka kumephu ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode':
+    'Kute leminye imininingwane ngaleligatja okwamanje.',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Sanibonani, lengifundza nabo. Namuhla sifundza nga "{topic}", sibhekene nebalaleli "{audience}", futsi sivela ngesivinini se "{mastery}". Sonkhe lesitfombe sifaka ekhatsi kakhulu: {branches}. Buka sitfombe sonkhe kucala, bese uyasihlunga sicucu ngesicucu.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Kwekucala cabanga nge "{topic}" njengesihloko sendzaba. Sibhekene na "{audience}", sitawusuka kuso sonkhe sitfombe siye emininingwaneni: kunetehluko leti kulendzaba-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Ake sibuke "{topic}" ndzawonye kucala. Kube bewungu "{audience}", ngutiphi tincenye lebewutawutibona kucala? Sonkhe lesitfombe cishe sifaka ekhatsi: {branches}. Sehla sibuta imibuto futsi siphendvula imibuto.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Ungaphutfumi kutsi ubambe ngekhanda siphetfo. Ubhekene ne "{topic}", ucabanga kutsi kungani kufanelekile kwenta sitfombe? Silandzela kujula kwa "{mastery}" bese sicela kulamagala: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'Buka ngekushesha "{topic}" ({audience}). Sicu: {branches}. Ngemuva kwaloko, finyelela leliphuzu ngalinye.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Kuvulwa kwekufundza lokujulile: Ingcikitsi itsi "{topic}". Sicela ubambe sakhiwo sonkhe kucala - {branches} - bese uyasifundza kahle egatjeni ngalinye. Kubeka tilaleli: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Cala ngesibonelo. Ingcikitsi letsi "{topic}" ingacatjangwa njengesigameko empilweni noma ekilasini; emagala esitfombe sonkhe afana netindzawo letehlukene: {branches}. Tilaleli: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Umbiko jikelele wemaphuzu ekuhlolwa: "{topic}". Bhala emaphuzu lamcoka ngekuya kweluhlaka——{branches}. Lobumatima buhambisana ne "{audience}" bese sigci "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Ligatja {index}/{total}: Buka "{title}". Futsi ngaphansi kwayo: {children}. Sicela ubheke indzawo yemephu kute uvisise indzima yalesigaba sonkhe.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Lendzaba ifika esahlukweni {index} "{title}". Kuvele kulesehluko: {children}. Cabanga ngendlela labachubela embili ngayo luhlelo lonkhe lwesitfombe.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Asengibute loku: Uma ukhuluma nge "{title}", ucabangani? Lomdvwebo uniketa: {children}. Ake sicatsanise ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Umbuto wekulandzelela: Kungani "{title}" kudzingeka kutsi kube ligatja lelehlukile? Bunjani budlelwane bayo nephuzu lelincane "{children}"? Ngicela utiphendvule wena kucala, bese ubheka kumephu ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'Fundza "{title}" kakhulu. Sicela ufundze lwati lolungaphansi ngamunye ngamunye: {children}. Leligatja lisesigabeni {index}/{total}. Naka emagama kanye nelizinga.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'Niketa sibonelo sekusita kuvisisa "{title}": ungacabanga ngako njengesigameko lesitsite lesine {children} kuso. Sisegatjeni {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Liphuzu lekuhlola {index}/{total}: "{title}". Emaphuzu Laphansi: {children}. Nawubuyeketa, kucala ngekhanda sihloko bese ugcwalisa imininingwane.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Kubuyeketwa jikelele: Sisandza kwati umgogodla we "{topic}". Kunconywa kutsi uphindze uskene sonkhe lesitfombe, umake emaphuzu lamabili nobe lamatsatfu longakawatayele, bese ucala lapho esikhatsini lesitako.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Siphetfo sekubuyeketa: Ungaphindze uwalandzise emaphuzu lamcoka ngekuvala incwadzi letsi "{topic}"? Nangabe sigaba sinye sibhajwe, vele ubuyele esigabeni lesisebalazweni bese uphindze udlule kuso.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Kulungiselela sifundvo nekuvala: Uma ufundzisa "{topic}" kuya ku "{audience}", ungalandzela kulandzelana kwemephu: kuvula - kunweba - kuvala. Ungaphindze uhlukanise ligatja lelitsite libe yimibuto yekilasi.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Sebentisa umusho munye kute uchaze sihloko nobe tidzingo tekugucula, bese ngekuhlakanipha ukhicita futsi ulungise libalave .',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'Fundza "{title}" kakhulu. Sicela ufundze lwati lolungaphansi ngamunye ngamunye: {children}. Leligatja lisesigabeni {index}/{total}. Naka emagama kanye nelizinga.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'Niketa sibonelo sekusita kuvisisa "{title}": ungacabanga ngako njengesigameko lesitsite lesine {children} kuso. Sisegatjeni {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Liphuzu lekuhlola {index}/{total}: "{title}". Emaphuzu Laphansi: {children}. Nawubuyeketa, kucala ngekhanda sihloko bese ugcwalisa imininingwane.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Kubuyeketwa jikelele: Sisandza kwati umgogodla we "{topic}". Kunconywa kutsi uphindze uskene sonkhe lesitfombe, umake emaphuzu lamabili nobe lamatsatfu longakawatayele, bese ucala lapho esikhatsini lesitako.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Siphetfo sekubuyeketa: Ungaphindze uwalandzise emaphuzu lamcoka ngekuvala incwadzi letsi "{topic}"? Nangabe sigaba sinye sibhajwe, vele ubuyele esigabeni lesisebalazweni bese uphindze udlule kuso.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Kulungiselela sifundvo nekuvala: Uma ufundzisa "{topic}" kuya ku "{audience}", ungalandzela kulandzelana kwemephu: kuvula - kunweba - kuvala. Ungaphindze uhlukanise ligatja lelitsite libe yimibuto yekilasi.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Sebentisa umusho munye kute uchaze sihloko nobe tidzingo tekugucula, bese ngekuhlakanipha ukhicita futsi ulungise libalave .',
   'canvas.mindMapSideToolbar.documentSummary': 'Sifinyeto sedokhumenti',
-  'fileCenter.intro': 'Iphakheji iqoqo lemitfombo lehlelwe ishadi lamanje. Nawungeta emafayela, emanothi, nobe emakhasi e- web, lomdvwebo uyavele ugcwalise emagala lasekelwe kuleyo mitfombo.',
+  'fileCenter.intro':
+    'Iphakheji iqoqo lemitfombo lehlelwe ishadi lamanje. Nawungeta emafayela, emanothi, nobe emakhasi e- web, lomdvwebo uyavele ugcwalise emagala lasekelwe kuleyo mitfombo.',
   'fileCenter.defaultPackageName': 'Iphakheji yedatha lengakabitwa ngeligama',
   'fileCenter.packageNameLabel': 'Ligama lephakheji',
   'fileCenter.createPackage': 'Dala iphakheji',
   'fileCenter.deletePackage': 'Cisha iphakheji',
-  'fileCenter.confirmDeletePackage': 'Cisha leliphakheji kanye nayo yonkhe imithombo yalo? Lesento angeke sihlehliswe.',
+  'fileCenter.confirmDeletePackage':
+    'Cisha leliphakheji kanye nayo yonkhe imithombo yalo? Lesento angeke sihlehliswe.',
   'fileCenter.corpusStatus': 'Imithombo lekhonjisiwe',
   'fileCenter.noSources': 'Kute umtfombo, sicela wengete ngezansi.',
   'fileCenter.addSource': 'engeta umtfombo',
@@ -1235,8 +1499,10 @@ export default {
   'fileCenter.pasteTitlePlaceholder': 'Sihloko (ungakhetsa)',
   'fileCenter.pastePlaceholder': 'Namatsisela emanothi noma umbhalo njengemtfombo...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
-  'fileCenter.webContentPlaceholder': 'Namatsisela noma ufake umbhalo welikhasi lewebhu njengemtfombo...',
-  'fileCenter.saveDiagramForRag': 'Sicela ugcine lishadi kucala kuhlanganisa iphakheji bese unika emandla kubuyiselwa kwe-RAG.',
+  'fileCenter.webContentPlaceholder':
+    'Namatsisela noma ufake umbhalo welikhasi lewebhu njengemtfombo...',
+  'fileCenter.saveDiagramForRag':
+    'Sicela ugcine lishadi kucala kuhlanganisa iphakheji bese unika emandla kubuyiselwa kwe-RAG.',
   'fileCenter.statusReady': 'Ukulungele · I-RAG inikwe emandla',
   'fileCenter.statusPending': 'Kwengetiwe',
   'fileCenter.statusIndexing': 'Kukhombisa...',
@@ -1244,7 +1510,8 @@ export default {
   'fileCenter.statusFailed': 'hluleka',
   'fileCenter.chunkingTooltip': 'Kuhlukanisa tinjini kanye netindlela (H = Kuhleleka)',
   'fileCenter.featureDisabledTitle': 'Sikhala selwati asivunyelwe',
-  'fileCenter.featureDisabledHint': 'Tifinyeto temadokhumenti tiyatfolakala nangabe sici seSikhala Selwati sinikwe emandla.',
+  'fileCenter.featureDisabledHint':
+    'Tifinyeto temadokhumenti tiyatfolakala nangabe sici seSikhala Selwati sinikwe emandla.',
   'fileCenter.createFailed': 'Kwehlulekile kwenta iphakheji',
   'fileCenter.updateFailed': 'Kwehlulekile kubuyeketa iphakheji',
   'fileCenter.deleteFailed': 'Kususa kwehlulekile',
@@ -1253,10 +1520,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Vala luhlaka',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Kute lokucuketfwe yi-node',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'Situkulwane lesihlakaniphile se-AI',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Chafata kabili umbhalo we-node kute uwuguculele ngco ngesikhatsi sangempela.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Sebentisa luhlaka kute uhlele sakhiwo selibalave, dvonsa bese ulahla kute ulungise i-oda, bese unamatsisela imigca leminyenti kute uyifake ngemaqoqo.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Dvonsa bese ulahla kute ulungise i-oda; uyibeke ngetulu/ngephansi kwe node yekuguculwa kwemzalwane, bese uyibeka emkhatsini we node yemntfwana',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Ngemuva kwekukhetsa i-node bese unamatsisela imigca leminyenti yembhalo, ema-node lasesigabeni lesifanako angafakwa ngemaqoqo .',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Chafata kabili umbhalo we-node kute uwuguculele ngco ngesikhatsi sangempela.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Sebentisa luhlaka kute uhlele sakhiwo selibalave, dvonsa bese ulahla kute ulungise i-oda, bese unamatsisela imigca leminyenti kute uyifake ngemaqoqo.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Dvonsa bese ulahla kute ulungise i-oda; uyibeke ngetulu/ngephansi kwe node yekuguculwa kwemzalwane, bese uyibeka emkhatsini we node yemntfwana',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Ngemuva kwekukhetsa i-node bese unamatsisela imigca leminyenti yembhalo, ema-node lasesigabeni lesifanako angafakwa ngemaqoqo .',
   'canvas.mindMapPaste.inserted': '{count} emanothi lafananako afakiwe',
   'canvas.mindMapPaste.truncated': 'Umkhawulo wendluliwe, kufakwe imigca lengu-50 yekucala kuphela',
   'canvas.mindMapSideToolbar.realtimeSync': 'Kuvumelanisa ngesikhatsi sangempela',
@@ -1266,40 +1537,55 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'susa ligatja',
   'canvas.mindMapSideToolbar.expandBranch': 'Nweba ligatja',
   'canvas.mindMapSideToolbar.collapseBranch': 'ligatja lelivaliwe',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Kususelwa esihlokweni samanje, ngekuhlakanipha kwandzisa sakhiwo semephu yengcondvo ngemusho munye.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Kususelwa esihlokweni samanje, ngekuhlakanipha kwandzisa sakhiwo semephu yengcondvo ngemusho munye.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Vula umdvwebo webakaki lonemgodzi',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Phuma kulomdvwebo webakaki lonemgodzi',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Buyisela esitfombeni lesiphelele',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'sithonjana sekubuyisela',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Buyisela kutawubhala ngetulu kwesitfombe samanje ngesitfombe ngaphambi kwekungena hollowing. Ema-node lavulekile atawugcwaliswa, futsi umbhalo lowushintjile utawumbonywa. Chubeka?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Khetsa indlela yekwakha umdvwebo we-scaffolding lonemgodzi, lofanele kuprakthiza ekilasini kanye nekubuyeketa.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Buyisela kutawubhala ngetulu kwesitfombe samanje ngesitfombe ngaphambi kwekungena hollowing. Ema-node lavulekile atawugcwaliswa, futsi umbhalo lowushintjile utawumbonywa. Chubeka?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Khetsa indlela yekwakha umdvwebo we-scaffolding lonemgodzi, lofanele kuprakthiza ekilasini kanye nekubuyeketa.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Shiya konkhe kungenalutfo',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Ngaphandle kwengcikitsi lesemkhatsini, onkhe lamanye emanothi avulekile, futsi timphendvulo tekubhekisa tikhonjiswa ngephansi kwemdvwebo.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Ngaphandle kwengcikitsi lesemkhatsini, onkhe lamanye emanothi avulekile, futsi timphendvulo tekubhekisa tikhonjiswa ngephansi kwemdvwebo.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Khipha onkhe emanothi',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Kushiywe kungenalutfo ngekuhlakanipha',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Luhlelo luvele lukhiphe cishe 20% wema-node ngekungahleleki, bese imphendvulo yekubhekisa ikhonjiswa ngezansi kwemdvwebo.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} emanothi akhishiwe · Esc kuvalwe',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Luhlelo luvele lukhiphe cishe 20% wema-node ngekungahleleki, bese imphendvulo yekubhekisa ikhonjiswa ngezansi kwemdvwebo.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} emanothi akhishiwe · Esc kuvalwe',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Kukhipha umgodzi ngekwemkhuba',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Igundvwane liphenduka isando, chafata ku-node kute uyigobe; chafata futsi kute ubuyisele.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Igundvwane liphenduka isando, chafata ku-node kute uyigobe; chafata futsi kute ubuyisele.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Kuvuliwe · Kuvulekile {count} emanothi',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Kumodi yekugoba · Ucelwa kutsi uchafate inothi ku-canvas',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'Kumodi yekugoba · Ucelwa kutsi uchafate inothi ku-canvas',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Imodi yekushaya ngekwemkhuba',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Chafata le node kute ukhiphe umgodzi, chafata futsi kute ubuyisele · {count} sewukhishiwe · Esc kute uphume',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Chafata le node kute ukhiphe umgodzi, chafata futsi kute ubuyisele · {count} sewukhishiwe · Esc kute uphume',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Cedza',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'I-node lesemkhatsini kanye ne-node yesakhiwo angeke ivulwe',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'I-node lesemkhatsini kanye ne-node yesakhiwo angeke ivulwe',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Emanothi laphumile',
-  'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Emanothi lakhipha umgodzi ngekungahleleki',
+  'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory':
+    'Emanothi lakhipha umgodzi ngekungahleleki',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Buyisela umbhalo we-node',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Fihla timphendvulo letibhekiswe kuto',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Gcina timphendvulo letisetjentiswako',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Uma kuvaliwe, imphendvulo ayikhonjiswa ku-canvas endzaweni yekushaya .',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Uma kuvaliwe, imphendvulo ayikhonjiswa ku-canvas endzaweni yekushaya .',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Timphendvulo tesikhombo se-canvas',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'bonisa',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'fihla',
-  'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Inkinobho yekunciphisa: Lawula + Shift + H',
+  'canvas.mindMapSideToolbar.learningSheetAnswersShortcut':
+    'Inkinobho yekunciphisa: Lawula + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Open MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Dala emaphepha ekufundza ngekuchofota kanye kwenta kubuyeketa kusebente kahle kakhulu',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Tfumela titfombe noma ema-PDF kutsi uwaphrinte futsi wabelane nebafundzi kute baprakthize.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Dala emaphepha ekufundza ngekuchofota kanye kwenta kubuyeketa kusebente kahle kakhulu',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Tfumela titfombe noma ema-PDF kutsi uwaphrinte futsi wabelane nebafundzi kute baprakthize.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'yati',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Ungaphindze ukhumbute',
   'diagram.flow.newCause': 'tizatfu letinsha',
@@ -1378,9 +1664,12 @@ export default {
   'editor.unsavedChanges': 'Kukhona tingucuko letingakagcinwa',
   'editor.savedSuccess': 'kusindzisiwe',
   'editor.saveNeedsLogin': 'Sicela ungene ngemvume bese ugcina',
-  'editor.saveWaitForGeneration': 'Sicela ulindze kuze kube ngulapho situkulwane se-AI sesiphelile ngaphambi kwekutsi ugcine.',
-  'editor.saveBlockedSubgraphPreview': 'Ucelwa kutsi wemukele nobe ulahle sitfombe lesincane se-AI ngaphambi kwekutsi ugcine.',
-  'editor.saveBlockedCollabActive': 'Gcina tingucuko ngeseshini yekubambisana ngesikhatsi sekubambisana bukhoma',
+  'editor.saveWaitForGeneration':
+    'Sicela ulindze kuze kube ngulapho situkulwane se-AI sesiphelile ngaphambi kwekutsi ugcine.',
+  'editor.saveBlockedSubgraphPreview':
+    'Ucelwa kutsi wemukele nobe ulahle sitfombe lesincane se-AI ngaphambi kwekutsi ugcine.',
+  'editor.saveBlockedCollabActive':
+    'Gcina tingucuko ngeseshini yekubambisana ngesikhatsi sekubambisana bukhoma',
   'editor.saveBlockedCollabGuest': 'Ngumsingatsi kuphela longagcina ngesikhatsi sekubambisana',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Kugcina kwehlulekile, sicela uphindze uzame',
@@ -1390,7 +1679,8 @@ export default {
   'editor.redo': 'Yenta kabusha',
   'editor.saveDiagram': 'Gcina lishadi',
   'editor.selectDiagramType': 'Khetsa luhlobo lweshadi',
-  'editor.slotsFull': 'Sikhala sigcwele futsi konga lokuzenzakalelayo akunakwenteka. Sicela ususe timphawu letikhona kute ukhulule sikhala.',
+  'editor.slotsFull':
+    'Sikhala sigcwele futsi konga lokuzenzakalelayo akunakwenteka. Sicela ususe timphawu letikhona kute ukhulule sikhala.',
   'editor.undo': 'Khansela',
   'editor.zoomIn': 'khulisa',
   'editor.zoomOut': 'sondzeta',
@@ -1415,6 +1705,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'lishadi lemabhamuza',
   'landing.diagramGrid.circle_map.desc': 'Umngani',
   'landing.diagramGrid.circle_map.title': 'umdvwebo wembutsano',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'Kwakhiwa kweluhlelo lwelwati',
   'landing.diagramGrid.concept_map.title': 'imephu yemcondvo',
   'landing.diagramGrid.double_bubble_map.desc': 'catsanisa futsi ucatsanise',
@@ -1430,7 +1721,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'umdvwebo wesihlahla',
   'landing.diagramGrid.voice_notes.desc': 'Kurekhoda imephu leyakhiwe',
   'landing.diagramGrid.voice_notes.title': 'Emanothi elivi',
-  'landing.template.freePlaceholder': 'Chaza sihloko noma tidzingo tesakhiwo, njengemagala, tinyatselo, tigaba...noma ukhetse ithempulethi yemfanekiso kusuka ngephansi .',
+  'landing.template.freePlaceholder':
+    'Chaza sihloko noma tidzingo tesakhiwo, njengemagala, tinyatselo, tigaba...noma ukhetse ithempulethi yemfanekiso kusuka ngephansi .',
   'landing.template.slot.criterion': 'Indlela yekuhlukanisa',
   'landing.template.slot.event': 'umcimbi',
   'landing.template.slot.itemA': 'Intfo A',
@@ -1443,17 +1735,20 @@ export default {
   'discovery.gallery.sectionTitle': 'Tfola timphawu letinhle',
   'discovery.gallery.item1.title': 'Tingucuko letibonakalako vs. tingucuko temakhemikhali',
   'discovery.gallery.item2.title': 'Imephu yengcondvo yekuhlela iphrojekthi',
-  'discovery.gallery.item3.title': 'Tinyatselo tekusombulula tilinganiso te-quadratic te-variable yinye',
+  'discovery.gallery.item3.title':
+    'Tinyatselo tekusombulula tilinganiso te-quadratic te-variable yinye',
   'discovery.gallery.item4.title': 'Budlelwane emkhatsini wemandla nensimu',
   'mindgraphLanding.cancel': 'Khansela',
-  'mindgraphLanding.codeFormatInvalid': 'Ifomethi yekhodi yekubonisa ayilungile (kufanele ibe ngu-xxx-xxx)',
+  'mindgraphLanding.codeFormatInvalid':
+    'Ifomethi yekhodi yekubonisa ayilungile (kufanele ibe ngu-xxx-xxx)',
   'mindgraphLanding.codeIncomplete': 'Ucelwa kutsi ufake ikhodi lephelele yekubonisa',
   'mindgraphLanding.collaborate': 'Kusebentisana',
   'mindgraphLanding.dialogSchoolTitle': 'Kusebentisana ekhampasini',
   'mindgraphLanding.dialogSharedTitle': 'Bambisanani ndzawonye',
   'mindgraphLanding.import': 'ngenisa',
   'mindgraphLanding.languageMenuTitle': 'Lulwimi (sikhombisi-mbono sivumelaniswe nemphumela we-AI)',
-  'mindgraphLanding.inputPlaceholder': 'Chaza sithonjana sakho, noma ukhetse ithempulethi yesithonjana lesitsite ngetansi...',
+  'mindgraphLanding.inputPlaceholder':
+    'Chaza sithonjana sakho, noma ukhetse ithempulethi yesithonjana lesitsite ngetansi...',
   'mindgraphLanding.join': 'hlanganyela',
   'mindgraphLanding.joinFailed': 'Kwehlulekile kujoyina',
   'mindgraphLanding.joinPresentationFailed': 'Kwehlulekile kujoyina demo',
@@ -1462,13 +1757,16 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Ayikhoni kulayisha seshini lesekhampasini',
   'mindgraphLanding.networkError': 'liphutsa lenethiwekhi',
   'mindgraphLanding.networkErrorJoin': 'Liphutsa lenethiwekhi, kujoyina kwehlulekile',
-  'mindgraphLanding.orgSessionsEmpty': 'Kwanyalo kute tikhatsi tekubambisana ekhampasini tekujoyina (balingani badzinga kutsi "kubambisana ekhampasini" kuvulwe).',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Kwanyalo kute tikhatsi tekubambisana ekhampasini tekujoyina (balingani badzinga kutsi "kubambisana ekhampasini" kuvulwe).',
   'mindgraphLanding.participantsOnline': '{n} bantfu ku-inthanethi',
   'mindgraphLanding.schoolCollab': 'Kusebentisana ekhampasini',
-  'mindgraphLanding.sharedCodeHint': 'Faka ikhodi yesimemo (xxx-xxx) kute ujoyine seshini yekubambisana yalelinye licembu.',
+  'mindgraphLanding.sharedCodeHint':
+    'Faka ikhodi yesimemo (xxx-xxx) kute ujoyine seshini yekubambisana yalelinye licembu.',
   'mindgraphLanding.sharedCollab': 'Bambisanani ndzawonye',
   'mindgraphLanding.joinDiagramEdit': 'Ngeta umhleli wesithonjana',
-  'mindgraphLanding.welcome': '{username}Sawubona, nginguMsiti weMdvwebo wekucabanga we-MindGraph AI',
+  'mindgraphLanding.welcome':
+    '{username}Sawubona, nginguMsiti weMdvwebo wekucabanga we-MindGraph AI',
   'canvasPage.collabReconnecting': 'Kuphindze kuhlanganiswe kubambisana...',
   'canvasPage.collabConnectionFailed': 'Kuxhumana kwekubambisana sekucinywe.',
   'canvasPage.collabRetryConnection': 'Zama futsi',
@@ -1521,6 +1819,14 @@ export default {
   'canvas.ribbon.tabResearchHint': 'Kusebentisana ngekhatsi esikolweni kanye nasetikolweni tonkhe',
   'canvas.ribbon.tip.structure': 'Gucula indlela lelinganiselako noma lekhula ngasekudla',
   'canvas.ribbon.tip.save': 'Gcina lelibalave lengcondvo bese urekhoda luhlobo lwemlandvo',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Susa le canvas bese ubuyela kumephu lengenalutfo',
   'canvas.ribbon.tip.formatPainter': 'Kopisha isitayela se-node bese uchafata kulamanye ema-node .',
   'canvas.ribbon.tip.appearance': 'Shintja imibala kanye nesitayela selibalave',
@@ -1550,7 +1856,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1582,7 +1889,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Sitfombe sesibitwe kabusha',
   'canvas.ribbon.historyRenameFailed': 'Kwehlulekile kushintja libito, sicela uphindze uzame',
   'canvas.ribbon.historyDelete': 'Cisha sitfombe',
-  'canvas.ribbon.historyDeleteConfirm': 'Ucinisekile kutsi ufuna kucisha "{name}"? Lesento angeke sihlehliswe.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'Ucinisekile kutsi ufuna kucisha "{name}"? Lesento angeke sihlehliswe.',
   'canvas.ribbon.historyEmpty': 'Ngemuva kwekugcina, lengucuko yemlandvo itawukhonjiswa lapha .',
   'canvas.ribbon.historyRestoreUndo': 'Ngaphambi kwekubuyisela lenguqulo yamanje',
   'canvas.ribbon.groupDanger': 'setha kabusha',
@@ -1615,45 +1923,60 @@ export default {
   'canvas.ribbon.docGenerate': 'Kukhicitwa kwemadokhumenti',
   'canvas.ribbon.webGenerate': 'Kukhicitwa kwesixhumanisi sewebhu',
   'canvas.ribbon.voiceSummary': 'Sifinyeto sekucopha',
-  'canvas.ribbon.sourceLocked': 'Imephu lekhona nyalo isebentise {source} njengemtfombo. Sicela wente imephu lensha ngaphambi kwekutsi untjintjele kulenye indlela yekukhicita.',
+  'canvas.ribbon.sourceLocked':
+    'Imephu lekhona nyalo isebentise {source} njengemtfombo. Sicela wente imephu lensha ngaphambi kwekutsi untjintjele kulenye indlela yekukhicita.',
   'canvas.ribbon.sourceKind.doc': 'incwandzi',
   'canvas.ribbon.sourceKind.web': 'Sixhumanisi sewebhu',
   'canvas.ribbon.sourceKind.voice': 'kucopha',
   'canvas.ribbon.assocLine': 'umugca lohambisanako',
-  'canvas.ribbon.assocLineHint': 'Chafata kulenye i-node kute uxhumeke. Esc noma i-canvas lengenalutfo kutsi ukhansele.',
-  'canvas.ribbon.assocLineSameSide': 'Imigca yekuhlangana ingahlanganisa kuphela emanothi eceleni lokufanako',
+  'canvas.ribbon.assocLineHint':
+    'Chafata kulenye i-node kute uxhumeke. Esc noma i-canvas lengenalutfo kutsi ukhansele.',
+  'canvas.ribbon.assocLineSameSide':
+    'Imigca yekuhlangana ingahlanganisa kuphela emanothi eceleni lokufanako',
   'canvas.ribbon.assocLineDelete': 'Cisha imigca lehambisanako',
   'canvas.ribbon.summary': 'sisonga',
   'canvas.ribbon.insertImage': 'sitfombe',
   'canvas.ribbon.insertIcon': 'sithonjana',
   'canvas.ribbon.insertLink': 'Hlanganisa',
   'canvas.ribbon.makeLearningSheet': 'Yenta liphepha lekufundza',
-  'canvas.ribbon.makeLearningSheetHint': 'Dala emaphepha ekufundza ngekuchofota kanye kwenta kubuyeketa kusebente kahle kakhulu',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Dala emaphepha ekufundza ngekuchofota kanye kwenta kubuyeketa kusebente kahle kakhulu',
   'canvas.dragPractice.toolbar': 'Dvonsa bese ulahla umsebenti',
-  'canvas.dragPractice.toolbarTip': 'Kucedvwa kwekudvonsa-nekuwisa ekilasini: kukhipha umgodzi lotimele, kudvonsa tincetu temagama emuva esitfombeni kute tihlolwe',
+  'canvas.dragPractice.toolbarTip':
+    'Kucedvwa kwekudvonsa-nekuwisa ekilasini: kukhipha umgodzi lotimele, kudvonsa tincetu temagama emuva esitfombeni kute tihlolwe',
   'canvas.dragPractice.title': 'Dvonsa bese ulahla umsebenti',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Chafata inothi kute uyente ingabi nalutho · {count} ikhetsiwe · Chafata ngezansi kute ucale uma sewucedzile',
-  'canvas.dragPractice.pickThenStart': 'Sicela uchafate kule-node kute uyibeke njengesikhala lesingenalutfo, bese uchafata "Cala Umkhuba" ngasesandleni sekudla .',
+  'canvas.dragPractice.pickHint':
+    'Chafata inothi kute uyente ingabi nalutho · {count} ikhetsiwe · Chafata ngezansi kute ucale uma sewucedzile',
+  'canvas.dragPractice.pickThenStart':
+    'Sicela uchafate kule-node kute uyibeke njengesikhala lesingenalutfo, bese uchafata "Cala Umkhuba" ngasesandleni sekudla .',
   'canvas.dragPractice.start': 'Cala kuprakthiza',
   'canvas.dragPractice.restart': 'qala kabusha',
   'canvas.dragPractice.restarted': 'Sekucalwe kabusha umkhuba',
   'canvas.dragPractice.progress': 'Kucedziwe {done}/{total}',
   'canvas.dragPractice.allDone': 'Konkhe kwentiwe, kuyamangalisa!',
-  'canvas.dragPractice.needBlanks': 'Ucelwa kutsi ukhetse lokungenani sikhala sinye sekuprakthiza kucala',
+  'canvas.dragPractice.needBlanks':
+    'Ucelwa kutsi ukhetse lokungenani sikhala sinye sekuprakthiza kucala',
   'canvas.dragPractice.fullBlankTitle': 'khipha konkhe',
-  'canvas.dragPractice.fullBlankDesc': 'Gcina inothi lesemkhatsini bese usetha konkhe lokunye kutsi kube lite ngaphambi kwekutsi ucale .',
+  'canvas.dragPractice.fullBlankDesc':
+    'Gcina inothi lesemkhatsini bese usetha konkhe lokunye kutsi kube lite ngaphambi kwekutsi ucale .',
   'canvas.dragPractice.randomTitle': 'kugoba lokungahleliwe',
-  'canvas.dragPractice.randomDesc': 'Qala ngekukhetsa ngekungahleleki lamanye ema-node njengetikhala.',
+  'canvas.dragPractice.randomDesc':
+    'Qala ngekukhetsa ngekungahleleki lamanye ema-node njengetikhala.',
   'canvas.dragPractice.customTitle': 'Chafata ngesandla',
-  'canvas.dragPractice.customDesc': 'Chafata esikhaleni lesingenalutfo ku-canvas kute ucale kuprakthiza',
-  'canvas.dragPractice.protectedNode': 'Emanothi lasemkhatsini angeke asetjentiswe njengetikhala tekuprakthiza',
-  'canvas.dragPractice.emptyNode': 'Emanothi langanalutfo angeke asetjentiswe njengetikhala tekuprakthiza',
+  'canvas.dragPractice.customDesc':
+    'Chafata esikhaleni lesingenalutfo ku-canvas kute ucale kuprakthiza',
+  'canvas.dragPractice.protectedNode':
+    'Emanothi lasemkhatsini angeke asetjentiswe njengetikhala tekuprakthiza',
+  'canvas.dragPractice.emptyNode':
+    'Emanothi langanalutfo angeke asetjentiswe njengetikhala tekuprakthiza',
   'canvas.ribbon.selectTwoNodes': 'Ucelwa kutsi ukhetse emanothi lamabili kucala',
   'canvas.ribbon.insertComingSoon': 'Ikhono lekufaka litawutfolakala masinyane .',
-  'canvas.ribbon.summaryNeedSiblings': 'Ucelwa kutsi ukhetse emanothi lalandzelanako ngaphansi kwenode lefanako yemtali',
+  'canvas.ribbon.summaryNeedSiblings':
+    'Ucelwa kutsi ukhetse emanothi lalandzelanako ngaphansi kwenode lefanako yemtali',
   'canvas.ribbon.summaryDelete': 'Cisha sifinyeto',
   'canvas.ribbon.linkName': 'libito',
   'canvas.ribbon.linkUrl': 'Likheli lekuxhumanisa',
@@ -1661,51 +1984,61 @@ export default {
   'canvas.ribbon.linkConfirm': 'Ngeta sixhumanisi',
   'canvas.ribbon.imageUrl': 'Likheli lesitfombe',
   'canvas.ribbon.imagePick': 'Khetsa sitfombe',
-  'canvas.ribbon.imageInvalid': 'Ucelwa kutsi ufake likheli lesitfombe lelifanele noma ukhetse lifayela',
-  'canvas.ribbon.imageTooLarge': 'Lesitfombe sikhulu kakhulu, sicela ushintshe ube lifayela lelincane noma usebentise i-URL',
+  'canvas.ribbon.imageInvalid':
+    'Ucelwa kutsi ufake likheli lesitfombe lelifanele noma ukhetse lifayela',
+  'canvas.ribbon.imageTooLarge':
+    'Lesitfombe sikhulu kakhulu, sicela ushintshe ube lifayela lelincane noma usebentise i-URL',
   'canvas.ribbon.imageConfirm': 'faka sitfombe',
   'canvas.ribbon.clearIcon': 'susa sithonjana',
   'canvas.ribbon.openLink': 'vula sixhumanisi',
   'canvas.ribbon.enlargeImage': 'Chafata kute ukhulise sitfombe',
   'canvas.ribbon.aiHero.doc.ribbon': 'Kulungiswa kwemadokhumenti',
   'canvas.ribbon.aiHero.doc.title': 'Layisha emadokhumenti',
-  'canvas.ribbon.aiHero.doc.line1': 'Gucula emadokhumenti abe ngemabalave engcondvo kute ucwengisise ngekuhlakanipha emaphuzu lamcoka',
+  'canvas.ribbon.aiHero.doc.line1':
+    'Gucula emadokhumenti abe ngemabalave engcondvo kute ucwengisise ngekuhlakanipha emaphuzu lamcoka',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Likhasi lewebhu lekufundza libalave',
   'canvas.ribbon.aiHero.web.title': 'Kuhumusha kwesixhumanisi sewebhu',
-  'canvas.ribbon.aiHero.web.line1': 'Faka uxhumano lwenethiwekhi bese ngekuhlakanipha ucwengisisa sifinyeto',
+  'canvas.ribbon.aiHero.web.line1':
+    'Faka uxhumano lwenethiwekhi bese ngekuhlakanipha ucwengisisa sifinyeto',
   'canvas.ribbon.aiHero.web.line2': '',
   'canvas.ribbon.aiHero.voice.ribbon': 'Intfo leyentiwe yemhlangano',
   'canvas.ribbon.aiHero.voice.title': 'Vula kucopha ngesikhatsi sangempela',
   'canvas.ribbon.aiHero.voice.line1': 'Inkhulumo yesikhatsi sangempela kuya kumbhalo',
-  'canvas.ribbon.aiHero.voice.line2': 'Kuhumusha ngaso sonkhe sikhatsi kanye nesifinyeto lesihlakaniphile semaphuzu lamcoka',
+  'canvas.ribbon.aiHero.voice.line2':
+    'Kuhumusha ngaso sonkhe sikhatsi kanye nesifinyeto lesihlakaniphile semaphuzu lamcoka',
   'canvas.ribbon.aiHero.chat.ribbon': 'Kungenisa ingcoco',
   'canvas.ribbon.aiHero.chat.title': 'Ngenisa umlandvo wengcoco',
   'canvas.ribbon.aiHero.chat.line1': 'Xhuma umfundzi usebentisa ikhodi yekubhaca',
   'canvas.ribbon.aiHero.chat.line2': 'Ngenisa tingcoco bese ukhicita emabalave ngekuchofota kanye',
   'canvas.ribbon.aiHero.classroom.ribbon': 'umsebenti wekufundza',
   'canvas.ribbon.aiHero.classroom.title': 'Vula iHholo Letinkhulumo Tekucabanga .',
-  'canvas.ribbon.aiHero.classroom.line1': 'Vumela thishela we-AI akhulume nawe ngalelibalave lengcondvo',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'Vumela thishela we-AI akhulume nawe ngalelibalave lengcondvo',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Khipha imbobo kubakaki',
   'canvas.ribbon.aiHero.learningSheet.title': 'Umdvwebo wekubakaki lonemgodzi',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Khetsa kukhipha lokungahleliwe noma lokwentiwe ngekwemvelo, lokufanele kuprakthiza ekilasini kanye nekubuyeketa',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Khetsa kukhipha lokungahleliwe noma lokwentiwe ngekwemvelo, lokufanele kuprakthiza ekilasini kanye nekubuyeketa',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'kucocisana ngengcondvo',
   'canvas.ribbon.aiHero.brainstorm.title': 'Kucocisana ngengcondvo nge-AI',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Khetsa inothi kute ukhicite tiphakamiso teligatja',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'Lihlole bese ulifaka ebalazweni, nobe ulidvonsele ku-canvas.',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'Lihlole bese ulifaka ebalazweni, nobe ulidvonsele ku-canvas.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Shintja inkhulumomphendvulwano',
   'canvas.ribbon.aiHero.oneSentence.title': 'Kuguculwa kwengcoco',
   'canvas.ribbon.aiHero.oneSentence.line1': 'Chaza sihloko noma sicelo sekuguculwa ngemusho munye',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Khicita ngekuhlakanipha futsi ulungise emabalave',
   'canvas.ribbon.aiHero.link.ribbon': 'faka',
   'canvas.ribbon.aiHero.link.title': 'Ngeta sixhumanisi',
-  'canvas.ribbon.aiHero.link.line1': 'Ligama lekubonisa le-node, likheli leliphelele lifihlekile kusithonjana sesixhumanisi',
+  'canvas.ribbon.aiHero.link.line1':
+    'Ligama lekubonisa le-node, likheli leliphelele lifihlekile kusithonjana sesixhumanisi',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'faka',
   'canvas.hero.image.title': 'faka sitfombe',
-  'canvas.hero.image.line1': 'Namatsisela likheli lesitfombe, nobe ukhetse lelifayela kukhompyutha yakho yasendzaweni .',
+  'canvas.hero.image.line1':
+    'Namatsisela likheli lesitfombe, nobe ukhetse lelifayela kukhompyutha yakho yasendzaweni .',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'faka',
   'canvas.hero.icon.title': 'engeta sithonjana',
@@ -1713,19 +2046,23 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'faka',
   'canvas.hero.math.title': 'Faka ifomula',
-  'canvas.hero.math.line1': 'Sebentisa ikhibhodi yefomula kufaka LaTeX, bese ubhala node ngemuva kwekucinisekisa.',
+  'canvas.hero.math.line1':
+    'Sebentisa ikhibhodi yefomula kufaka LaTeX, bese ubhala node ngemuva kwekucinisekisa.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'kusebentisana',
   'canvas.hero.collab.title': 'Kusebentisana nge-inthanethi',
-  'canvas.hero.collab.line1': 'Niketa emandla kubambisana ngekhatsi esikolweni noma ngekhodi yesimemo kute umeme balingani kutsi bagucule titfombe ndzawonye',
+  'canvas.hero.collab.line1':
+    'Niketa emandla kubambisana ngekhatsi esikolweni noma ngekhodi yesimemo kute umeme balingani kutsi bagucule titfombe ndzawonye',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Tfumela',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1': 'Setha inhloko yeliphepha lekufundza kanye netinketho temaphepha, buka ngaphambilini bese utfumela ngaphandle',
+  'canvas.hero.worksheet.line1':
+    'Setha inhloko yeliphepha lekufundza kanye netinketho temaphepha, buka ngaphambilini bese utfumela ngaphandle',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Igalari',
   'canvas.hero.slotFull.title': 'Igalari igcwele',
-  'canvas.hero.slotFull.line1': 'Ucelwa kutsi ususe sithonjana lesikhona bese ugcina sithonjana lesikhona nyalo',
+  'canvas.hero.slotFull.line1':
+    'Ucelwa kutsi ususe sithonjana lesikhona bese ugcina sithonjana lesikhona nyalo',
   'canvas.hero.slotFull.line2': '',
   'canvas.voiceCommandGuide.title': 'Voice command guide',
   'canvas.voiceCommandGuide.collapse': 'Collapse voice command guide',

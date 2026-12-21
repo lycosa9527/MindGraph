@@ -29,7 +29,7 @@ export function useMindMapRibbonChromeActions() {
     registerEventBusListeners: false,
   })
   const { handleAIGenerate } = useCanvasToolbarApps()
-  const { triggerImportInPlace } = useDiagramImport()
+  const { triggerImportInPlace, triggerConceptMapImportInPlace } = useDiagramImport()
   const { llmMenu, selectedLlm, selectedLlmRow, selectLlm } = useCanvasLlmMenu()
 
   const nodeCount = computed(() => diagramStore.data?.nodes?.length ?? 0)
@@ -107,7 +107,13 @@ export function useMindMapRibbonChromeActions() {
     saveMg: () => {
       eventBus.emit('toolbar:export_requested', { format: 'mg' })
     },
-    importMg: triggerImportInPlace,
+    importMg: () => {
+      if (diagramStore.type === 'concept_map') {
+        triggerConceptMapImportInPlace()
+        return
+      }
+      triggerImportInPlace()
+    },
     fitView,
     selectLlm,
   }

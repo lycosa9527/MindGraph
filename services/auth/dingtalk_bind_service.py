@@ -36,6 +36,7 @@ from services.auth.dingtalk_bind_redis import (
     try_acquire_pair_claim_lock,
 )
 from services.auth.quick_register_room_code import verify_room_code_submitted
+from services.redis.cache.redis_dify_conversation_list_cache import invalidate_conversation_list_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
 from utils.db.rls_context import RlsContext, rls_async_session
 
@@ -326,6 +327,7 @@ async def claim_dingtalk_pair_bind(
         if not consumed:
             release_lock = False
         if ok:
+            await invalidate_conversation_list_cache(token_user_id)
             log_claim_ok(
                 action="bind",
                 user_id=token_user_id,
@@ -482,6 +484,7 @@ async def claim_dingtalk_unbind_pair(
         if not consumed:
             release_lock = False
         if ok:
+            await invalidate_conversation_list_cache(token_user_id)
             log_claim_ok(
                 action="unbind",
                 user_id=token_user_id,

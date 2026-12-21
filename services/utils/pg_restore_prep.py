@@ -84,15 +84,6 @@ def build_pg_restore_toc_for_migrate_role(
     return toc_path
 
 
-def build_pg_restore_toc_excluding_extensions(
-    backup_path: Path,
-    *,
-    find_pg_restore: Any,
-) -> Path | None:
-    """Backward-compatible alias for :func:`build_pg_restore_toc_for_migrate_role`."""
-    return build_pg_restore_toc_for_migrate_role(backup_path, find_pg_restore=find_pg_restore)
-
-
 def _db_user_and_name_from_url(db_url: str) -> tuple[str, str]:
     """Parse PostgreSQL URL for username and database name (path after host)."""
     parsed = urlparse(db_url)

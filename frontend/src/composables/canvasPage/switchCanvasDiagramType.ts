@@ -4,6 +4,7 @@ import { applyCanvasSessionReset } from '@/composables/canvasPage/applyCanvasSes
 import { applyKittyTopicSeedToDiagram } from '@/composables/canvasPage/applyKittyTopicSeedToDiagram'
 import type { KittyTopicSeed } from '@/composables/canvasPage/diagramTypeFromPrompt'
 import { loadBlankCanvasForType } from '@/composables/canvasPage/newCanvasBootstrap'
+import { canLoadComingSoonBlankCanvas } from '@/config/diagramAvailability'
 import { useDiagramStore, useSavedDiagramsStore, useUIStore } from '@/stores'
 import type { DiagramType } from '@/types'
 
@@ -24,6 +25,10 @@ export function switchCanvasDiagramType(
   const diagramStore = useDiagramStore()
   const uiStore = useUIStore()
   const savedDiagramsStore = useSavedDiagramsStore()
+
+  if (!canLoadComingSoonBlankCanvas(targetType, diagramStore.type)) {
+    return false
+  }
 
   applyCanvasSessionReset()
 

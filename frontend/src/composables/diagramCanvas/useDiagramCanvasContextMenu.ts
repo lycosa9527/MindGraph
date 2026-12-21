@@ -27,6 +27,8 @@ export function useDiagramCanvasContextMenu(options: {
   emitPaneClick: () => void
   diagramStore: DiagramCanvasContextMenuStore
   shouldSuppressPaneClear?: () => boolean
+  /** Laptop / touch: double-click empty canvas fits the view. Mouse mode leaves this off. */
+  canFitOnPaneDoubleClick?: () => boolean
 }) {
   const {
     vueFlowWrapper,
@@ -36,6 +38,7 @@ export function useDiagramCanvasContextMenu(options: {
     emitPaneClick,
     diagramStore,
     shouldSuppressPaneClear,
+    canFitOnPaneDoubleClick,
   } = options
 
   function newConceptLabel() {
@@ -65,15 +68,15 @@ export function useDiagramCanvasContextMenu(options: {
       return
     }
     const now = Date.now()
+    const previous = lastPaneClickPosition.value
     const isDoubleClick =
-      diagramStore.type === 'concept_map' &&
-      event &&
+      event !== undefined &&
+      previous !== null &&
       now - lastPaneClickTime.value < DOUBLE_CLICK_THRESHOLD_MS &&
-      lastPaneClickPosition.value &&
-      Math.abs(event.clientX - lastPaneClickPosition.value.x) < DOUBLE_CLICK_POSITION_THRESHOLD &&
-      Math.abs(event.clientY - lastPaneClickPosition.value.y) < DOUBLE_CLICK_POSITION_THRESHOLD
+      Math.abs(event.clientX - previous.x) < DOUBLE_CLICK_POSITION_THRESHOLD &&
+      Math.abs(event.clientY - previous.y) < DOUBLE_CLICK_POSITION_THRESHOLD
 
-    if (isDoubleClick && event) {
+    if (isDoubleClick && event && diagramStore.type === 'concept_map') {
       const flowPos = screenToFlowCoordinate({
         x: event.clientX,
         y: event.clientY,
@@ -87,6 +90,10 @@ export function useDiagramCanvasContextMenu(options: {
       diagramStore.pushHistory('Add concept')
       lastPaneClickTime.value = 0
       lastPaneClickPosition.value = null
+    } else if (isDoubleClick && canFitOnPaneDoubleClick?.()) {
+      lastPaneClickTime.value = 0
+      lastPaneClickPosition.value = null
+      eventBus.emit('view:fit_to_canvas_requested', { animate: true, userInitiated: true })
     } else {
       if (event) {
         lastPaneClickTime.value = now

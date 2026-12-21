@@ -24,6 +24,7 @@ import {
 import { ChangePasswordModal, ChangePhoneModal } from '@/components/auth'
 import AvatarSelectModal from '@/components/auth/AvatarSelectModal.vue'
 import SetPasswordWithSmsModal from '@/components/auth/SetPasswordWithSmsModal.vue'
+import SettingsAskDownloadLocationSection from '@/components/settings/SettingsAskDownloadLocationSection.vue'
 import { useLanguage } from '@/composables'
 import { useNotifications } from '@/composables/core/useNotifications'
 import { formatGalleryLanguageMenuLabel } from '@/i18n/galleryLanguageMenuLabel'
@@ -437,6 +438,12 @@ async function handleLogout() {
           <p class="px-3 pb-2 text-xs text-gray-400">
             <I18nText k="auth.clientShellHint" />
           </p>
+        </div>
+
+        <div class="border-t border-gray-100 mx-4" />
+
+        <div class="language-settings-swiss px-4 py-3.5">
+          <SettingsAskDownloadLocationSection />
         </div>
 
         <div class="border-t border-gray-100 mx-4" />

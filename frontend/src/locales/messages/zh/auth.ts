@@ -423,6 +423,12 @@ export default {
   'auth.clientShellHint': '点选后记在这台设备上，旋转屏幕不再自动切换。',
   'auth.clientShellSaveError': '无法保存界面版本，请重试',
   'auth.clientShellSaved': '已记在这台设备上',
+  'auth.askDownloadLocation': '导出文件',
+  'auth.askDownloadLocationToggle': '始终询问下载文件的保存位置',
+  'auth.askDownloadLocationHint':
+    '关闭时，导出文件会保存到浏览器的下载文件夹。开启后，每次导出都会询问保存位置。此设置记在这台设备上。',
+  'auth.askDownloadLocationUnsupported':
+    '当前无法选择保存位置。导出文件会通过系统分享或浏览器下载交给你。',
   'auth.bayiNamePrompt.toast': '首次从小致平台跳转，建议填写姓名并保存。保存后，此窗口不再出现。',
   'auth.dingtalkBindSection': '钉钉 MindBot',
   'auth.glassesBindSection': '智能设备绑定',

@@ -5,6 +5,8 @@ import { computed, ref } from 'vue'
 
 import { defineStore } from 'pinia'
 
+import { kittyTtsEnabledPref, writeKittyTtsEnabled } from '@/utils/kittyTtsPref'
+
 export type KittyWriteLockHolder = 'llm' | 'tool' | null
 
 export type KittyMutationAckSender = (payload: Record<string, unknown>) => void
@@ -12,7 +14,7 @@ export type KittyMutationAckSender = (payload: Record<string, unknown>) => void
 export const useKittySessionStore = defineStore('kittySession', () => {
   const hubScopeRevision = ref<number | null>(null)
   const writeLockHolder = ref<KittyWriteLockHolder>(null)
-  const ttsEnabled = ref(true)
+  const ttsEnabled = computed(() => kittyTtsEnabledPref.value)
   const asrListening = ref(false)
   const asrPartialTranscript = ref('')
   /** True while this browser tab holds the Kitty WS (owning tab). */
@@ -33,7 +35,7 @@ export const useKittySessionStore = defineStore('kittySession', () => {
   }
 
   function setTtsEnabled(enabled: boolean): void {
-    ttsEnabled.value = enabled
+    writeKittyTtsEnabled(enabled)
   }
 
   function setAsrListening(listening: boolean): void {

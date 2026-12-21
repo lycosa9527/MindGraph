@@ -4,6 +4,7 @@
  *
  * Desktop: move the pointer → ghost follows the cursor → release on a slot.
  * Touch: hold still → ghost sits above the finger → drag onto a slot → lift.
+ * Laptop touch: move the finger to drag, same as the pointer.
  * Lifting before the finger moves, or with no slot under the aim point, cancels.
  *
  * Mindmap & tree_map use moveMindMapBranch / moveTreeMapBranch (hierarchical).
@@ -84,7 +85,11 @@ export interface BranchMoveState {
   draggedGhost: BranchMoveGhostPreview | null
 }
 
-export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
+export function useBranchMoveDrag(options?: {
+  allowNodeMove?: () => boolean
+  /** Laptop: a finger drag starts on movement, without waiting for a long-press. */
+  touchDragStartsOnMove?: () => boolean
+}) {
   const diagramStore = useDiagramSession()
   const { screenToFlowCoordinate, getNodes, getViewport } = useVueFlow(diagramStore.vueFlowId)
 
@@ -399,6 +404,7 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     document.removeEventListener('touchend', handleCancelTimer, captureOpt)
     document.removeEventListener('touchcancel', handleCancelTimer, captureOpt)
     document.removeEventListener('touchmove', handleCancelTouchMove, captureOpt)
+    document.removeEventListener('touchmove', handlePreDragTouchMove, captureOpt)
     document.removeEventListener('mousemove', handlePreDragMouseMove, captureOpt)
     document.documentElement.removeEventListener('mouseleave', handleMouseLeave)
     document.removeEventListener('keydown', handleEscape)
@@ -490,6 +496,7 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     document.removeEventListener('touchend', handleCancelTimer, captureOpt)
     document.removeEventListener('touchcancel', handleCancelTimer, captureOpt)
     document.removeEventListener('touchmove', handleCancelTouchMove, captureOpt)
+    document.removeEventListener('touchmove', handlePreDragTouchMove, captureOpt)
     document.removeEventListener('mousemove', handlePreDragMouseMove, captureOpt)
 
     if (touchOrigin) {
@@ -593,6 +600,18 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     }
   }
 
+  function handlePreDragTouchMove(e: TouchEvent): void {
+    if (active.value || !longPressNodeId.value || !lastMouseDownPos.value) return
+    if (e.touches.length !== 1) return
+    const touch = e.touches[0]
+    const dx = touch.clientX - lastMouseDownPos.value.clientX
+    const dy = touch.clientY - lastMouseDownPos.value.clientY
+    if (dx * dx + dy * dy < DRAG_START_THRESHOLD_SQ) return
+    if (e.cancelable) e.preventDefault()
+    beginDragForNode(longPressNodeId.value)
+    handleDocumentTouchMove(e)
+  }
+
   // ---- Activation (shared by mouse & touch) ----
 
   function activateDragMode(nodeId: string): void {
@@ -680,13 +699,16 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
       lastMouseDownPos.value = { clientX, clientY }
     }
     longPressNodeId.value = nodeId
-    const armMs = fromTouch ? ANIMATION.TOUCH_LONG_PRESS_MS : ANIMATION.LONG_PRESS_MS
-    longPressTimer.value = setTimeout(() => {
-      longPressTimer.value = null
-      if (longPressNodeId.value) {
-        beginDragForNode(longPressNodeId.value)
-      }
-    }, armMs)
+    const laptopTouchDrag = Boolean(fromTouch && options?.touchDragStartsOnMove?.())
+    if (!laptopTouchDrag) {
+      const armMs = fromTouch ? ANIMATION.TOUCH_LONG_PRESS_MS : ANIMATION.LONG_PRESS_MS
+      longPressTimer.value = setTimeout(() => {
+        longPressTimer.value = null
+        if (longPressNodeId.value) {
+          beginDragForNode(longPressNodeId.value)
+        }
+      }, armMs)
+    }
 
     document.addEventListener('mouseup', handleCancelTimer, captureOpt)
     if (!fromTouch) {
@@ -695,14 +717,18 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
     if (fromTouch) {
       document.addEventListener('touchend', handleCancelTimer, captureOpt)
       document.addEventListener('touchcancel', handleCancelTimer, captureOpt)
-      document.addEventListener('touchmove', handleCancelTouchMove, captureOpt)
+      document.addEventListener(
+        'touchmove',
+        laptopTouchDrag ? handlePreDragTouchMove : handleCancelTouchMove,
+        captureOpt
+      )
     }
     return false
   }
 
   function handleCancelTimer(event?: Event): void {
     if (event instanceof MouseEvent && event.button !== 0) return
-    if (longPressTimer.value) {
+    if (longPressTimer.value || longPressNodeId.value) {
       clearTimer()
       longPressNodeId.value = null
       lastMouseDownPos.value = null
@@ -711,6 +737,7 @@ export function useBranchMoveDrag(options?: { allowNodeMove?: () => boolean }) {
       document.removeEventListener('touchend', handleCancelTimer, captureOpt)
       document.removeEventListener('touchcancel', handleCancelTimer, captureOpt)
       document.removeEventListener('touchmove', handleCancelTouchMove, captureOpt)
+      document.removeEventListener('touchmove', handlePreDragTouchMove, captureOpt)
       document.removeEventListener('mousemove', handlePreDragMouseMove, captureOpt)
     }
   }

@@ -6,7 +6,7 @@
  * and other desktop-only features. Concept map: 启用 AI in the top bar.
  */
 import { computed, onUnmounted, provide, ref, watch } from 'vue'
-import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
 
@@ -56,6 +56,7 @@ import {
 } from '@/composables/canvas/diagramShareSession'
 import { useCanvasMouseButtonGuard } from '@/composables/canvas/useCanvasMouseButtonGuard'
 import { clearBlankCanvasLoadDedupe } from '@/composables/canvasPage/newCanvasBootstrap'
+import { redirectComingSoonBlankCanvas } from '@/composables/canvasPage/rejectComingSoonBlankCanvas'
 import { useCanvasAutoSaveStatus } from '@/composables/canvasPage/useCanvasAutoSaveStatus'
 import { useCanvasUnsavedLeaveGuard } from '@/composables/canvasPage/useCanvasUnsavedLeaveGuard'
 import { useDiagramSnapshotCapture } from '@/composables/canvasPage/useDiagramSnapshotCapture'
@@ -124,6 +125,7 @@ const { activeEntry: relationshipActiveEntry } = storeToRefs(relationshipStore)
 const featureFlagsStore = useFeatureFlagsStore()
 const { t, currentLanguage, promptLanguage } = useLanguage()
 const notify = useNotifications()
+const router = useRouter()
 
 getPanelCoordinator()
 const { startSession: startDiagramBrainstormSession } = getDiagramBrainstorm({
@@ -329,6 +331,14 @@ useNewCanvasTypeQueryBootstrap({
   loadDefaultTemplate: (type) => diagramStore.loadDefaultTemplate(type),
   setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
   hasDiagramData: () => Boolean(diagramStore.data),
+  currentDiagramType: () => diagramStore.type,
+  onComingSoonBlocked: () => {
+    void redirectComingSoonBlankCanvas({
+      router,
+      routePath: route.path,
+      notifyWarningKey: (key) => notify.warningKey(key),
+    })
+  },
   afterBlankLoad: (type) => {
     paintInteractEditSpec((spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType), type)
   },

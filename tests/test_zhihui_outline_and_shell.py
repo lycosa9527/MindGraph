@@ -541,7 +541,7 @@ def test_lesson_planner_user_message_has_pedagogy() -> None:
         language="zh",
         diagram_title="光合作用",
     )
-    assert "反直觉" in open_msg
+    assert "topic_overview 一句点名本图示中心" in open_msg
     assert "style_seed" in open_msg
     branch_msg = build_branch_planner_message(
         {"topic": "光合作用", "branches": [{"id": "b1", "text": "光反应", "children": []}]},

@@ -18,6 +18,28 @@ SKIP_TABLES: FrozenSet[str] = frozenset(
         "gewe_contacts",
         "gewe_group_members",
         "gewe_messages",
+        "canvas_input_devices",
+        "client_shell_devices",
+        "admin_activity_log",
+        "case_square_cover_jobs",
+        "thinking_coin_settings",
+    }
+)
+
+# Merge copies row pointers. The bytes live on disk or object storage.
+FILE_POINTER_TABLES: FrozenSet[str] = frozenset(
+    {
+        "file_attachments",
+        "library_documents",
+        "knowledge_documents",
+        "chunk_attachments",
+        "document_versions",
+        "mindmate_seminar_background_files",
+        "training_course_assets",
+        "clip_lessons",
+        "training_center_courses",
+        "training_center_lessons",
+        "case_square_posts",
     }
 )
 
@@ -259,6 +281,16 @@ TABLE_MERGE_CONFIG: Dict[str, Dict[str, Any]] = {
             "grantee_user_id": "users",
             "shared_by_user_id": "users",
             "folder_id": "diagram_folders",
+        },
+    },
+    "diagram_share_links": {
+        "order": 4,
+        "pk_type": "serial",
+        "dedup_key": "diagram_id",
+        "alt_dedup_keys": ("token",),
+        "fk_remaps": {
+            "diagram_id": "diagrams",
+            "created_by_user_id": "users",
         },
     },
     "token_usage": {

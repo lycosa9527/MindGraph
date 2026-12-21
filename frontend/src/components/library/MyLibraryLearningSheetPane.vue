@@ -8,8 +8,12 @@ import { ElMessageBox } from 'element-plus'
 
 import LibraryLearningSheetViewer from '@/components/library/LibraryLearningSheetViewer.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
+import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { matchesSearchQuery } from '@/composables/sidebar/myResourceLibrary'
+import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
+import { useMyLibraryListView } from '@/composables/sidebar/useMyLibraryViewMode'
+import { learningSheetLibraryMeta } from '@/utils/learningSheetLibraryMeta'
 import {
   type LibraryLearningSheet,
   deleteLibraryLearningSheet,
@@ -34,6 +38,7 @@ const emit = defineEmits<{
 
 const { t } = useLanguage()
 const notify = useNotifications()
+const isListView = useMyLibraryListView()
 const openingId = ref('')
 const viewerTitle = ref('')
 const viewerFormat = ref<'pdf' | 'docx'>('pdf')
@@ -53,9 +58,7 @@ function kindLabel(): string {
 }
 
 function itemMeta(sheet: LibraryLearningSheet): string {
-  const time = formatStamp(sheet.updated_at)
-  const label = kindLabel()
-  return time ? `${label} | ${time}` : label
+  return learningSheetLibraryMeta(kindLabel(), sheet.file_format, formatStamp(sheet.updated_at))
 }
 
 function haystack(sheet: LibraryLearningSheet): string {
@@ -74,6 +77,14 @@ function onViewerFailed(): void {
 
 const visibleSheets = computed(() =>
   props.sheets.filter((sheet) => matchesSearchQuery(haystack(sheet), props.searchQuery))
+)
+const {
+  visibleItems: windowedSheets,
+  hasMoreVisible: sheetsHaveMore,
+  revealMore: revealSheets,
+} = useLibraryVisibleWindow(
+  () => visibleSheets.value,
+  () => props.searchQuery
 )
 
 async function openSheet(sheet: LibraryLearningSheet): Promise<void> {
@@ -99,8 +110,8 @@ async function openSheet(sheet: LibraryLearningSheet): Promise<void> {
 }
 
 async function downloadSheet(sheet: LibraryLearningSheet): Promise<void> {
-  const ok = await downloadLibraryLearningSheet(sheet)
-  if (!ok) {
+  const result = await downloadLibraryLearningSheet(sheet)
+  if (result === 'failed') {
     notify.errorKey('sidebar.resource.learningSheetDownloadFailed')
   }
 }
@@ -146,7 +157,7 @@ onBeforeUnmount(() => {
 <template>
   <section
     class="sheet-pane"
-    :class="{ 'sheet-pane--flush': !showHeading }"
+    :class="{ 'sheet-pane--flush': !showHeading, 'is-list': isListView }"
   >
     <h2
       v-if="showHeading"
@@ -183,7 +194,7 @@ onBeforeUnmount(() => {
       class="sheet-pane-list"
     >
       <MyLibraryResourceCard
-        v-for="sheet in visibleSheets"
+        v-for="sheet in windowedSheets"
         :key="sheet.id"
         kind="learning_sheet"
         :title="sheet.title"
@@ -196,6 +207,11 @@ onBeforeUnmount(() => {
         sheet-actions
         @open="openSheet(sheet)"
         @command="(command: string) => onSheetCommand(sheet, command)"
+      />
+      <MyLibraryScrollSentinel
+        v-if="sheetsHaveMore"
+        :stamp="windowedSheets.length"
+        @visible="revealSheets"
       />
     </div>
     <LibraryLearningSheetViewer
@@ -235,5 +251,10 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 14px;
+}
+
+.sheet-pane.is-list .sheet-pane-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
 }
 </style>

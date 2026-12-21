@@ -132,6 +132,9 @@ describe('mind map ribbon chrome (V2 title row + status bar)', () => {
     expect(status).toContain('data-testid="mindmap-ribbon-fit-view"')
     expect(status).toContain('<CanvasMindMapGestureGuide')
     expect(status).toContain('data-testid="mindmap-ribbon-floating-toolbar"')
+    expect(status).toContain('data-testid="mindmap-ribbon-hand-tool"')
+    expect(status).toContain('canvas.zoomControls.hand')
+    expect(status).toContain('actions.toggleHand(!props.handToolActive)')
     expect(status).not.toContain('mindmap-ribbon-virtual-keyboard')
     expect(status).not.toContain('toggleVirtualKeyboard')
     const keyboard = readSrc('src/components/canvas/CanvasVirtualKeyboardPanel.vue')
@@ -179,6 +182,34 @@ describe('mind map ribbon chrome (V2 title row + status bar)', () => {
     expect(overlay).toContain('canvas.mindMapPresentationToolbar.exit')
   })
 
+  it('reuses one three-source import menu on the File and Draw tabs', () => {
+    const mmToolbar = readSrc('src/components/canvas/CanvasToolbarMindMap.vue')
+    const importMenu = readSrc('src/components/canvas/CanvasImportExistingDiagram.vue')
+    const importApi = readSrc('src/composables/editor/useDiagramImport.ts')
+    const fileTab = mmToolbar.slice(
+      mmToolbar.indexOf('template v-if="ribbonTab === \'file\'"'),
+      mmToolbar.indexOf("ribbonTab === 'teaching'")
+    )
+    const aiTab = mmToolbar.slice(
+      mmToolbar.indexOf("ribbonTab === 'ai'"),
+      mmToolbar.indexOf("ribbonTab === 'research'")
+    )
+    expect(fileTab).toContain('<CanvasImportExistingDiagram')
+    expect(fileTab).toContain('label-key="canvas.toolbar.import"')
+    expect(aiTab).toContain('<CanvasImportExistingDiagram')
+    expect(mmToolbar).not.toContain('canvas.toolbar.importMg')
+    expect(mmToolbar).not.toContain('handleImportMgCommand')
+    expect(importMenu).toContain('canvas.toolbar.importExistingHanddrawn')
+    expect(importMenu).toContain('canvas.toolbar.importExistingMg')
+    expect(importMenu).toContain('canvas.toolbar.importExistingOther')
+    expect(mmToolbar).toContain('<HanddrawnImportManualDialog')
+    expect(importApi).toContain("const MG_FILE_IMPORT: readonly DiagramImportExtension[] = ['mg']")
+    expect(importApi).toContain('canvas.import.invalidMgFile')
+    expect(importApi).toContain('triggerMgImportInPlace')
+    expect(importApi).toContain('triggerOtherSoftwareImportInPlace')
+    expect(importApi).toContain("'cmap'")
+  })
+
   it('puts share-to-seminar on the research tab', () => {
     const mmToolbar = readSrc('src/components/canvas/CanvasToolbarMindMap.vue')
     const teachingTab = mmToolbar.slice(
@@ -209,10 +240,19 @@ describe('mind map ribbon chrome (V2 title row + status bar)', () => {
       mmToolbar.indexOf("ribbonTab === 'teaching'")
     )
     const researchTab = mmToolbar.slice(mmToolbar.indexOf("ribbonTab === 'research'"))
+    expect(fileTab).toContain('<CanvasToolbarMindMapSave')
     expect(fileTab).toContain('<CanvasToolbarMindMapHistoryVersions')
-    expect(fileTab.indexOf('ribbon.requestSave')).toBeLessThan(
+    expect(fileTab.indexOf('<CanvasToolbarMindMapSave')).toBeLessThan(
       fileTab.indexOf('<CanvasToolbarMindMapHistoryVersions')
     )
+    const saveControl = readSrc('src/components/canvas/CanvasToolbarMindMapSave.vue')
+    expect(saveControl).toContain('ribbon.requestSave()')
+    expect(saveControl).toContain('ribbon.requestSave(folderId)')
+    expect(saveControl).toContain('canvas.ribbon.saveToFolder')
+    expect(saveControl).toContain('mindmap-ribbon-save-now')
+    expect(saveControl).toContain('mindmap-ribbon-save-menu')
+    expect(saveControl).toContain('editor.saveNeedsLogin')
+    expect(saveControl).toContain('common.loading')
     expect(researchTab).not.toContain('<CanvasToolbarMindMapHistoryVersions')
     expect(history).toContain('canvas.ribbon.historyVersions')
     expect(history).toContain('canvas.ribbon.historyBackToLatest')

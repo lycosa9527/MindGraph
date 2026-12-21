@@ -17,12 +17,18 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'Η εξαγωγή PDF απέτυχε, δοκιμάστε ξανά',
   'canvas.export.pdfSuccess': 'Επιτυχής εξαγωγή PDF',
-  'canvas.export.clipboardFallback': 'Δεν είναι δυνατή η εγγραφή στο πρόχειρο, αντ\' αυτού έγινε λήψη του PNG',
+  'canvas.export.clipboardFallback':
+    "Δεν είναι δυνατή η εγγραφή στο πρόχειρο, αντ' αυτού έγινε λήψη του PNG",
   'canvas.export.pngError': 'Η εξαγωγή PNG απέτυχε, δοκιμάστε ξανά',
   'canvas.export.pngSuccess': 'Η εξαγωγή εικόνας PNG έγινε με επιτυχία',
   'canvas.export.svgError': 'Η εξαγωγή SVG απέτυχε, δοκιμάστε ξανά',
   'canvas.export.svgSuccess': 'Επιτυχής εξαγωγή SVG',
   'canvas.export.unknownFormat': 'Άγνωστη μορφή εξαγωγής: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Δεν περιλαμβάνεται απάντηση',
   'canvas.exportOptions.answerInclude': 'με απαντήσεις',
   'canvas.exportOptions.answerLabel': 'Απάντηση',
@@ -33,17 +39,22 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Οριζόντιος',
   'canvas.exportOptions.layoutPortrait': 'πορτρέτο',
   'canvas.worksheetText.cancel': 'Ματαίωση',
-  'canvas.worksheetText.defaultInstruction': 'Προσθέστε το αντίστοιχο περιεχόμενο στον κενό χώρο για να βελτιώσετε τη συνολική δομή του διαγράμματος.',
-  'canvas.worksheetText.dragDiagramHint': 'Σύρετε για να προσαρμόσετε τη θέση · Σύρετε τις γωνίες για μεγέθυνση',
+  'canvas.worksheetText.defaultInstruction':
+    'Προσθέστε το αντίστοιχο περιεχόμενο στον κενό χώρο για να βελτιώσετε τη συνολική δομή του διαγράμματος.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Σύρετε για να προσαρμόσετε τη θέση · Σύρετε τις γωνίες για μεγέθυνση',
   'canvas.worksheetText.alignGroup': 'Ευθυγράμμιση εικονιδίων',
   'canvas.worksheetText.alignLeft': 'αριστερή στοίχιση',
   'canvas.worksheetText.alignRight': 'Στοίχιση δεξιά',
   'canvas.worksheetText.sheetQr': 'Κωδικός QR',
-  'canvas.worksheetText.sheetQrHint': 'Εμφανίστε τον κωδικό QR στην κάτω δεξιά γωνία του φύλλου μελέτης',
+  'canvas.worksheetText.sheetQrHint':
+    'Εμφανίστε τον κωδικό QR στην κάτω δεξιά γωνία του φύλλου μελέτης',
   'canvas.worksheetText.sheetQrFailed': 'Η δημιουργία κωδικού QR απέτυχε, δοκιμάστε ξανά',
   'canvas.worksheetText.classPersonal': 'Εξατομίκευση τάξης',
-  'canvas.worksheetText.classPersonalHint': 'Εξαγωγή ανά τάξη μεγέθους, μία σελίδα ανά άτομο, κωδικός QR με σειριακό αριθμό',
-  'canvas.worksheetText.classPersonalFailed': 'Δεν είναι δυνατή η δημιουργία του φύλλου μελέτης της τάξης, δοκιμάστε ξανά',
+  'canvas.worksheetText.classPersonalHint':
+    'Εξαγωγή ανά τάξη μεγέθους, μία σελίδα ανά άτομο, κωδικός QR με σειριακό αριθμό',
+  'canvas.worksheetText.classPersonalFailed':
+    'Δεν είναι δυνατή η δημιουργία του φύλλου μελέτης της τάξης, δοκιμάστε ξανά',
   'canvas.worksheetText.classPersonalEmpty': 'Δεν υπάρχουν ακόμη μαθητές σε αυτήν την τάξη',
   'canvas.worksheetText.classPersonalNone': 'Δεν υπάρχουν ακόμη διαθέσιμες τάξεις για εξαγωγή',
   'canvas.worksheetText.centerDiagram': 'κέντρο',
@@ -57,17 +68,21 @@ export default {
   'canvas.worksheetText.hide': 'κρύβω',
   'canvas.worksheetText.instructionLabel': 'Κείμενο περιγραφής',
   'canvas.worksheetText.instructionPrefix': 'Απαιτώ:',
-  'canvas.worksheetText.modalHint': 'Η εξαγωγή PDF είναι εύκολη στην εκτύπωση. Κατά την εξαγωγή του εγγράφου, πεδία όπως το όνομα μπορούν να επεξεργαστούν και το εικονίδιο παραμένει εικόνα.',
-  'canvas.worksheetText.headerCaptureFailed': 'Η δημιουργία κεφαλίδας φύλλου μελέτης απέτυχε και έχει εξαχθεί ένα PDF χωρίς κεφαλίδα.',
+  'canvas.worksheetText.modalHint':
+    'Η εξαγωγή PDF είναι εύκολη στην εκτύπωση. Κατά την εξαγωγή του εγγράφου, πεδία όπως το όνομα μπορούν να επεξεργαστούν και το εικονίδιο παραμένει εικόνα.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Η δημιουργία κεφαλίδας φύλλου μελέτης απέτυχε και έχει εξαχθεί ένα PDF χωρίς κεφαλίδα.',
   'canvas.worksheetText.modalTitle': 'Εξαγωγή σε DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Μελέτη single mode',
   'canvas.worksheetText.learningSheetModeOn': 'ανάβω',
   'canvas.worksheetText.learningSheetModeOff': 'κλείσιμο',
   'canvas.worksheetText.learningSheetPanelTitle': 'Μελέτη μεμονωμένης κεφαλίδας',
-  'canvas.worksheetText.learningSheetPanelHint': 'Οι ακόλουθες επιλογές είναι διαθέσιμες μόνο σε λειτουργία φύλλου μελέτης και θα εμφανίζονται πάνω από το εικονίδιο.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Οι ακόλουθες επιλογές είναι διαθέσιμες μόνο σε λειτουργία φύλλου μελέτης και θα εμφανίζονται πάνω από το εικονίδιο.',
   'canvas.worksheetText.exportSettings': 'Επιλογές εξαγωγής',
   'canvas.worksheetText.previewDiagram': 'Εικόνα',
-  'canvas.worksheetText.previewEmpty': 'Αφού ενεργοποιήσετε το πεδίο, μπορείτε να κάνετε προεπισκόπηση της κεφαλίδας του φύλλου μελέτης.',
+  'canvas.worksheetText.previewEmpty':
+    'Αφού ενεργοποιήσετε το πεδίο, μπορείτε να κάνετε προεπισκόπηση της κεφαλίδας του φύλλου μελέτης.',
   'canvas.worksheetText.previewFailed': 'Δεν είναι δυνατή η δημιουργία γραφικής προεπισκόπησης.',
   'canvas.worksheetText.previewLabel': 'Πρεμιέρα',
   'canvas.worksheetText.previewLoading': 'Εικονίδιο λήψης…',
@@ -99,17 +114,27 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Αντίθεση πάνω-κάτω',
   'canvas.worksheetText.compareSourceCurrent': 'τρέχων καμβάς',
   'canvas.worksheetText.compareSnapshotOption': 'Έκδοση {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'Μπορείτε να επιλέξετε τον τρέχοντα καμβά. εάν υπάρχουν πολλά αποτελέσματα μοντέλων ή ιστορικές εκδόσεις, θα εμφανίζονται επίσης στη λίστα.',
-  'canvas.worksheetText.compareCaptureFailed': 'Η εξαγωγή διπλής σύγκρισης εικόνων απέτυχε, δοκιμάστε ξανά αργότερα.',
+  'canvas.worksheetText.compareSourcesHint':
+    'Μπορείτε να επιλέξετε τον τρέχοντα καμβά. εάν υπάρχουν πολλά αποτελέσματα μοντέλων ή ιστορικές εκδόσεις, θα εμφανίζονται επίσης στη λίστα.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Η εξαγωγή διπλής σύγκρισης εικόνων απέτυχε, δοκιμάστε ξανά αργότερα.',
   'canvas.worksheetText.compareNeedTwo': 'Επιλέξτε μια πηγή εικονιδίου για κάθε πλευρά.',
-  'canvas.import.invalidFile': 'Μη έγκυρο αρχείο διαγράμματος. Επιλέξτε MindGraph .mg, .cmap, .xmind, .mm ή .emmx.',
+  'canvas.import.invalidFile':
+    'Μη έγκυρο αρχείο διαγράμματος. Επιλέξτε MindGraph .mg, .cmap, .xmind, .mm ή .emmx.',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Δεν είναι δυνατή η ανάλυση του αρχείου εικόνας, δοκιμάστε ξανά',
-  'canvas.import.cmapHeuristicSemantics': 'Αυτό το αρχείο CmapTools χρησιμοποιεί παλινδρόμηση ακολουθίας κειμένου για να συμπεράνει τη σχέση σύνδεσης. Επαληθεύστε το σε σχέση με την αρχική εικόνα στον καμβά.',
-  'canvas.import.cmapConnectionFallback': 'Οι σημασιολογικές σχέσεις ανακτώνται με βάση τις συνδέσεις γραφημάτων IHMC και όχι από προτασιακά αντικείμενα.',
-  'canvas.import.cmapEmptyLayout': 'Οι συντεταγμένες κόμβων δεν έχουν αποκατασταθεί και η διάταξη έχει δημιουργηθεί ξανά αυτόματα.',
-  'canvas.import.cmapLayoutLabelCollision': 'Διπλότυπες ετικέτες έννοιας μοιράζονται άγκυρες διάταξης και ορισμένες θέσεις εισαγωγής μπορεί να είναι ανακριβείς.',
-  'canvas.import.cmapLayoutFailed': 'Παρουσιάστηκε μια εξαίρεση στην ανάλυση διάταξης και οι συντεταγμένες δημιουργήθηκαν αυτόματα.',
-  'canvas.reset.confirmBody': 'Είστε βέβαιοι ότι θέλετε να κάνετε επαναφορά; Η τρέχουσα αναπαράσταση, η παλέτα κόμβου και οτιδήποτε άλλο θα χαθούν και δεν μπορούν να αποκατασταθούν.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Αυτό το αρχείο CmapTools χρησιμοποιεί παλινδρόμηση ακολουθίας κειμένου για να συμπεράνει τη σχέση σύνδεσης. Επαληθεύστε το σε σχέση με την αρχική εικόνα στον καμβά.',
+  'canvas.import.cmapConnectionFallback':
+    'Οι σημασιολογικές σχέσεις ανακτώνται με βάση τις συνδέσεις γραφημάτων IHMC και όχι από προτασιακά αντικείμενα.',
+  'canvas.import.cmapEmptyLayout':
+    'Οι συντεταγμένες κόμβων δεν έχουν αποκατασταθεί και η διάταξη έχει δημιουργηθεί ξανά αυτόματα.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Διπλότυπες ετικέτες έννοιας μοιράζονται άγκυρες διάταξης και ορισμένες θέσεις εισαγωγής μπορεί να είναι ανακριβείς.',
+  'canvas.import.cmapLayoutFailed':
+    'Παρουσιάστηκε μια εξαίρεση στην ανάλυση διάταξης και οι συντεταγμένες δημιουργήθηκαν αυτόματα.',
+  'canvas.reset.confirmBody':
+    'Είστε βέβαιοι ότι θέλετε να κάνετε επαναφορά; Η τρέχουσα αναπαράσταση, η παλέτα κόμβου και οτιδήποτε άλλο θα χαθούν και δεν μπορούν να αποκατασταθούν.',
   'canvas.reset.confirmButton': 'επαναφορά',
   'canvas.reset.confirmTitle': 'Επαναφορά στο προεπιλεγμένο πρότυπο',
   'canvas.reset.warnSelectType': 'Δεν είναι δυνατή η επαναφορά: Επιλέξτε πρώτα τον τύπο εικονιδίου',
@@ -117,17 +142,22 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'πλήκτρο συντόμευσης',
   'canvas.shortcutGuide.collapse': 'Σύμπτυξη οδηγού συντόμευσης',
   'canvas.shortcutGuide.addChild': 'Προσθήκη θυγατρικού κόμβου',
-  'canvas.shortcutGuide.addChildDesc': 'Προσθέστε γρήγορα θυγατρικούς κόμβους στον τρέχοντα επιλεγμένο κόμβο.',
+  'canvas.shortcutGuide.addChildDesc':
+    'Προσθέστε γρήγορα θυγατρικούς κόμβους στον τρέχοντα επιλεγμένο κόμβο.',
   'canvas.shortcutGuide.addSibling': 'Προσθήκη αδελφικού κόμβου',
-  'canvas.shortcutGuide.addSiblingDesc': 'Εισαγάγετε γρήγορα αδελφικούς κόμβους για τον τρέχοντα επιλεγμένο κόμβο.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Εισαγάγετε γρήγορα αδελφικούς κόμβους για τον τρέχοντα επιλεγμένο κόμβο.',
   'canvas.shortcutGuide.editText': 'Επεξεργασία κειμένου',
-  'canvas.shortcutGuide.editTextDesc': 'Καλέστε απευθείας το πλαίσιο εισαγωγής για να τροποποιήσετε το κείμενο, πατήστε Enter ή χάσετε την εστίαση για να αποθηκεύσετε αυτόματα και να υπολογίσετε αμέσως το νέο μέγεθος.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Καλέστε απευθείας το πλαίσιο εισαγωγής για να τροποποιήσετε το κείμενο, πατήστε Enter ή χάσετε την εστίαση για να αποθηκεύσετε αυτόματα και να υπολογίσετε αμέσως το νέο μέγεθος.',
   'canvas.shortcutGuide.doubleClick': 'Κάντε διπλό κλικ για να τροποποιήσετε το κείμενο',
   'canvas.shortcutGuide.deleteNode': 'Διαγραφή κόμβου',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Αφαιρέστε γρήγορα τον επιλεγμένο κόμβο και τους υποκλαδούς του (ο ριζικός κόμβος προστατεύεται από τυχαία διαγραφή).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Αφαιρέστε γρήγορα τον επιλεγμένο κόμβο και τους υποκλαδούς του (ο ριζικός κόμβος προστατεύεται από τυχαία διαγραφή).',
   'canvas.shortcutGuide.arrowNav': 'Πλοήγηση με βέλος',
   'canvas.shortcutGuide.selectNav': 'Επιλέξτε πλοήγηση',
-  'canvas.shortcutGuide.arrowNavDesc': 'Η κορυφαία μηχανή υπολογισμού της Ευκλείδειας γεωμετρίας του κλάδου. Ανεξάρτητα από τη λειτουργία στοιχειοθέτησης, τα πλήκτρα βέλους θα μεταπηδήσουν αυτόματα και θα επιλέξουν τον πλησιέστερο καλύτερο κόμβο με βάση τις πραγματικές φυσικές δισδιάστατες συντεταγμένες του κόμβου στον καμβά, φέρνοντας μια αίσθηση απρόσκοπτης μεταφοράς σαν τη λειτουργία εγγενούς λογισμικού στην επιφάνεια εργασίας.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Η κορυφαία μηχανή υπολογισμού της Ευκλείδειας γεωμετρίας του κλάδου. Ανεξάρτητα από τη λειτουργία στοιχειοθέτησης, τα πλήκτρα βέλους θα μεταπηδήσουν αυτόματα και θα επιλέξουν τον πλησιέστερο καλύτερο κόμβο με βάση τις πραγματικές φυσικές δισδιάστατες συντεταγμένες του κόμβου στον καμβά, φέρνοντας μια αίσθηση απρόσκοπτης μεταφοράς σαν τη λειτουργία εγγενούς λογισμικού στην επιφάνεια εργασίας.',
   'canvas.shortcutGuide.cancel': 'Καταργήστε την επιλογή/Επεξεργασία',
   'canvas.shortcutGuide.cancelDesc': 'Καταργήστε την επιλογή ή επεξεργαστείτε με ένα κλικ.',
   'canvas.shortcutGuide.undo': 'Αναίρεση αλλαγών',
@@ -137,7 +167,8 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Εμφάνιση/απόκρυψη απαντήσεων αναφοράς',
   'canvas.shortcutGuide.recalcLayout': 'Υπολογισμός εκ νέου διάταξης',
   'canvas.shortcutGuide.multiSelect': 'Πολλαπλή επιλογή κόμβου',
-  'canvas.shortcutGuide.multiSelectDesc': 'Σύρετε και αποθέστε για να επιλέξετε πολλούς κόμβους σε λειτουργία δείκτη.',
+  'canvas.shortcutGuide.multiSelectDesc':
+    'Σύρετε και αποθέστε για να επιλέξετε πολλούς κόμβους σε λειτουργία δείκτη.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl + σύρσιμο',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Σύρσιμο καμβά',
@@ -148,9 +179,15 @@ export default {
   'canvas.gestureGuide.tap': 'Κάντε κλικ για να επιλέξετε',
   'canvas.gestureGuide.tapHint': 'Χτυπήστε με ένα δάχτυλο',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Σύρετε και αποθέστε για να προσαρμόσετε τη θέση',
   'canvas.gestureGuide.dragDropHintLaptop': 'Σύρετε κόμβο, μπλε διακεκομμένο πλαίσιο',
-  'canvas.gestureGuide.dragDropHintTouch': 'Πατήστε παρατεταμένα και σύρετε, μπλε διάστικτο πλαίσιο',
+  'canvas.gestureGuide.dragDropHintTouch':
+    'Πατήστε παρατεταμένα και σύρετε, μπλε διάστικτο πλαίσιο',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'Σύρετε ένα δάχτυλο',
   'canvas.gestureGuide.panHintMouse': 'Κρατήστε πατημένο τον τροχό κύλισης και σύρετε',
   'canvas.gestureGuide.pinchHintMouse': 'τροχός κύλισης',
@@ -164,16 +201,21 @@ export default {
   'canvas.gestureGuide.pan': 'Περάστε τον καμβά',
   'canvas.gestureGuide.panHint': 'Σύρετε με δύο δάχτυλα',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'Επεξεργασία κόμβου',
   'canvas.gestureGuide.editNodeHint': 'Κάντε διπλό κλικ στον κόμβο',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'Προσαρμογή στην οθόνη',
   'canvas.gestureGuide.fitViewHint': 'Κάντε διπλό κλικ στο κενό διάστημα',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'ανάκτηση 100%',
   'canvas.gestureGuide.resetZoomHint': 'Χτυπήστε με δύο δάχτυλα',
   'canvas.gestureGuide.contextMenu': 'Άνοιγμα μενού',
   'canvas.gestureGuide.contextMenuHint': 'Παρατεταμένο πάτημα',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Εναλλαγή διαφανειών',
   'canvas.gestureGuide.slideSwipeHint': 'Σύρετε προς τα αριστερά ή προς τα δεξιά με δύο δάχτυλα',
   'canvas.gestureGuide.slashDelete': 'Διαγραφή κόμβου',
@@ -232,19 +274,28 @@ export default {
   'canvas.toolbar.import': 'εισαγωγή',
   'canvas.toolbar.importMg': 'Εισαγωγή αρχείου διαγράμματος',
   'canvas.toolbar.importHanddrawn': 'Εικόνες/σχέδια με τα χέρια',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Επιλέξτε μια εικόνα JPG, PNG ή WebP',
   'canvas.toolbar.importHanddrawnTooLarge': 'Η εικόνα είναι πολύ μεγάλη, μέγιστο 10 MB',
   'canvas.toolbar.importHanddrawnProgress': 'Αναγνώριση σχεδίων με τα χέρια...',
-  'canvas.toolbar.importHanddrawnSuccess': 'Εντοπίστηκε και ανακατασκευάστηκε σε επεξεργάσιμο μυαλό χάρτη',
-  'canvas.toolbar.importHanddrawnNotDetected': 'Ο νοητικός χάρτης που σχεδιάστηκε με το χέρι δεν αναγνωρίστηκε, αλλάξτε τον σε μια εικόνα με πιο καθαρή δομή.',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Εντοπίστηκε και ανακατασκευάστηκε σε επεξεργάσιμο μυαλό χάρτη',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'Ο νοητικός χάρτης που σχεδιάστηκε με το χέρι δεν αναγνωρίστηκε, αλλάξτε τον σε μια εικόνα με πιο καθαρή δομή.',
   'canvas.toolbar.importHanddrawnFailed': 'Η αναγνώριση σχεδίου με το χέρι απέτυχε, δοκιμάστε ξανά',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Ο έλεγχος ταυτότητας μοντέλου Vision απέτυχε: Ελέγξτε εάν το QWEN_API_KEY στο .env είναι έγκυρο κλειδί DashScope',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Ο έλεγχος ταυτότητας μοντέλου Vision απέτυχε: Ελέγξτε εάν το QWEN_API_KEY στο .env είναι έγκυρο κλειδί DashScope',
   'canvas.toolbar.importHanddrawnManualTitle': 'Μη αυτόματη επιβεβαίωση',
-  'canvas.toolbar.importHanddrawnManualHint': 'Επιβεβαιώστε τον αναγνωρισμένο τύπο εικονιδίου και το κείμενο κόμβου και, στη συνέχεια, εισαγάγετέ το στον καμβά.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Επιβεβαιώστε τον αναγνωρισμένο τύπο εικονιδίου και το κείμενο κόμβου και, στη συνέχεια, εισαγάγετέ το στον καμβά.',
   'canvas.toolbar.importHanddrawnManualType': 'Εικονογραφικός τύπος',
   'canvas.toolbar.importHanddrawnManualImport': 'Εισαγωγή καμβά',
   'canvas.toolbar.importHanddrawnManualCancel': 'Ματαίωση',
-  'canvas.toolbar.importHanddrawnManualEmpty': 'Παρακαλώ κρατήστε τουλάχιστον το θέμα και έναν κόμβο',
+  'canvas.toolbar.importHanddrawnManualEmpty':
+    'Παρακαλώ κρατήστε τουλάχιστον το θέμα και έναν κόμβο',
   'canvas.toolbar.importHanddrawnFieldTopic': 'θέμα',
   'canvas.toolbar.importHanddrawnFieldTitle': 'τίτλος',
   'canvas.toolbar.importHanddrawnFieldWhole': 'ολικός',
@@ -260,7 +311,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'λόγος',
   'canvas.toolbar.importHanddrawnFieldEffects': 'αποτέλεσμα',
   'canvas.toolbar.importHanddrawnFieldOutline': 'υποκατάστημα',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Υπάρχει ένας κόμβος ανά γραμμή και τα δύο πρώτα κενά στη γραμμή αντιπροσωπεύουν το επόμενο επίπεδο.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Υπάρχει ένας κόμβος ανά γραμμή και τα δύο πρώτα κενά στη γραμμή αντιπροσωπεύουν το επόμενο επίπεδο.',
   'canvas.toolbar.importHanddrawnFieldStep': 'βήμα',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'υποβήμα',
   'canvas.toolbar.importHanddrawnAddStep': 'Προσθήκη βημάτων',
@@ -269,7 +321,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'αναλογικό ζεύγος',
   'canvas.toolbar.importHanddrawnPairsHint': 'Κάθε γραμμή γράφεται "αριστερά | δεξιά".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'σχέση',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Κάθε γραμμή γράφεται ως "σημείο εκκίνησης | σχέση | σημείο λήξης".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Κάθε γραμμή γράφεται ως "σημείο εκκίνησης | σχέση | σημείο λήξης".',
   'canvas.toolbar.importSuccess': 'Το εικονίδιο εισήχθη με επιτυχία',
   'canvas.toolbar.flowStructureApplied': 'Η λειτουργία δομής άλλαξε',
   'canvas.toolbar.flowStructureVertical': 'κατακόρυφη διάταξη',
@@ -305,15 +358,20 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Μωβ',
   'canvas.toolbar.mindMapThemeRainbow': 'κλαδί ουράνιο τόξο',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'κλασσικός',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Κέντρο ορθής γωνίας · Στρογγυλεμένη γωνία επίπεδο 1 · Υπογράμμιση επιπέδου 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Κέντρο ορθής γωνίας · Στρογγυλεμένη γωνία επίπεδο 1 · Υπογράμμιση επιπέδου 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'ορθή γωνία',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Ορθή γωνία Κέντρο · Ορθή γωνία Επίπεδο 1 · Ορθή γωνία Επίπεδο 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Ορθή γωνία Κέντρο · Ορθή γωνία Επίπεδο 1 · Ορθή γωνία Επίπεδο 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'φυσαλλίδα',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Κέντρο φυσαλίδων · Επίπεδο φυσαλίδων 1 · Υπογραμμίστε το επίπεδο 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
+    'Κέντρο φυσαλίδων · Επίπεδο φυσαλίδων 1 · Υπογραμμίστε το επίπεδο 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Υπογραμμίζω',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Κέντρο ορθής γωνίας · Υπογράμμιση επιπέδου 1 · Υπογράμμιση επιπέδου 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Κέντρο ορθής γωνίας · Υπογράμμιση επιπέδου 1 · Υπογράμμιση επιπέδου 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Απαλά στρογγυλεμένες γωνίες',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Κέντρο φιλέτου · Επίπεδο έλλειψης 1 · Υπογράμμιση επιπέδου 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
+    'Κέντρο φιλέτου · Επίπεδο έλλειψης 1 · Υπογράμμιση επιπέδου 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Κομψό Μοράντι',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Classic Nordic Blue',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -349,20 +407,26 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'Δημιουργήθηκε AI',
   'canvas.toolbar.aiGenerateTooltip': 'Δημιουργήθηκε με βάση το κεντρικό θέμα',
   'canvas.toolbar.personalKnowledge': 'προσωπική βάση γνώσεων',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Επιλέξτε έναν φάκελο προσωπικής βάσης γνώσεων για αυτό το διάγραμμα. Τα νέα εικονίδια δεν χρησιμοποιούνται από προεπιλογή.',
-  'canvas.knowledge.emptyIgnored': 'Κενοί φάκελοι ή αρχεία που δεν έχουν υποστεί ακόμη επεξεργασία δεν θα συμμετέχουν στη δημιουργία.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Επιλέξτε έναν φάκελο προσωπικής βάσης γνώσεων για αυτό το διάγραμμα. Τα νέα εικονίδια δεν χρησιμοποιούνται από προεπιλογή.',
+  'canvas.knowledge.emptyIgnored':
+    'Κενοί φάκελοι ή αρχεία που δεν έχουν υποστεί ακόμη επεξεργασία δεν θα συμμετέχουν στη δημιουργία.',
   'canvas.toolbar.aiGenerating': 'Δημιουργία…',
   'canvas.toolbar.professionalContent.label': 'Επαγγελματικό περιεχόμενο',
-  'canvas.toolbar.professionalContent.tooltip': 'Επιλέξτε τη δυσκολία κοινού για περιεχόμενο που δημιουργείται από AI',
-  'canvas.toolbar.professionalContent.panelTitle': 'Επιθυμητός επαγγελματισμός περιεχομένου που δημιουργείται από AI',
+  'canvas.toolbar.professionalContent.tooltip':
+    'Επιλέξτε τη δυσκολία κοινού για περιεχόμενο που δημιουργείται από AI',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'Επιθυμητός επαγγελματισμός περιεχομένου που δημιουργείται από AI',
   'canvas.toolbar.professionalContent.guideTitle': 'Επιλέξτε πρώτα τη δυσκολία κοινού',
-  'canvas.toolbar.professionalContent.guideBody': 'Κάντε κλικ εδώ για να επιλέξετε μια σκηνή ή μια σκηνή και το περιεχόμενο όπως η δημιουργία AI, οι αλλαγές διαλόγων κ.λπ. θα οργανωθούν ανάλογα με τη δυσκολία. Μετά την επιλογή, το κουμπί θα λάβει την ετικέτα ακαδημαϊκού σταδίου.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Κάντε κλικ εδώ για να επιλέξετε μια σκηνή ή μια σκηνή και το περιεχόμενο όπως η δημιουργία AI, οι αλλαγές διαλόγων κ.λπ. θα οργανωθούν ανάλογα με τη δυσκολία. Μετά την επιλογή, το κουμπί θα λάβει την ετικέτα ακαδημαϊκού σταδίου.',
   'canvas.toolbar.professionalContent.guideAction': 'να επιλέξει',
   'canvas.toolbar.professionalContent.guideDismiss': 'γνώριζε',
   'canvas.toolbar.professionalContent.level.general.title': 'Παγκόσμιος',
   'canvas.toolbar.professionalContent.level.general.description': 'Προεπιλεγμένο στυλ',
   'canvas.toolbar.professionalContent.level.primary.title': 'δημοτικό σχολείο',
-  'canvas.toolbar.professionalContent.level.primary.description': 'σύντομες συγκεκριμένες προτάσεις',
+  'canvas.toolbar.professionalContent.level.primary.description':
+    'σύντομες συγκεκριμένες προτάσεις',
   'canvas.toolbar.professionalContent.level.junior.title': 'γυμνασίου',
   'canvas.toolbar.professionalContent.level.junior.description': 'βασικές έννοιες',
   'canvas.toolbar.professionalContent.level.senior.title': 'γυμνάσιο',
@@ -373,12 +437,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Πρακτικά σενάρια',
   'canvas.toolbar.professionalContent.level.expert.title': 'εμπειρογνώμονας',
   'canvas.toolbar.professionalContent.level.expert.description': 'Βαθιά εκλεπτυσμένο',
-  'canvas.toolbar.professionalContent.notify.preference': 'Το επόμενο περιεχόμενο που δημιουργείται από AI θα είναι περισσότερο σύμφωνο με το επίπεδο ευαισθητοποίησης κοινού "{level}"',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Το επόμενο περιεχόμενο που δημιουργείται από AI θα είναι σε "καθολικό" στυλ, χωρίς πρόσθετους περιορισμούς δυσκολίας.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Το τρέχον περιεχόμενο είναι δυσκολίας "{current}". στο μέλλον, θα πατήσω "{next}" για να σας βοηθήσω στη δημιουργία του.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Τρέχον κοινό: {level} (από το κάτω μέρος [Επαγγελματικό περιεχόμενο])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Το επόμενο περιεχόμενο που δημιουργείται από AI θα είναι περισσότερο σύμφωνο με το επίπεδο ευαισθητοποίησης κοινού "{level}"',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Το επόμενο περιεχόμενο που δημιουργείται από AI θα είναι σε "καθολικό" στυλ, χωρίς πρόσθετους περιορισμούς δυσκολίας.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Το τρέχον περιεχόμενο είναι δυσκολίας "{current}". στο μέλλον, θα πατήσω "{next}" για να σας βοηθήσω στη δημιουργία του.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Τρέχον κοινό: {level} (από το κάτω μέρος [Επαγγελματικό περιεχόμενο])',
   'canvas.toolbar.educationStage': 'ακαδημαϊκό στάδιο',
-  'canvas.toolbar.educationStageTooltip': 'Επιλέξτε το ακαδημαϊκό στάδιο που θα επηρεάσει το βάθος του περιεχομένου που δημιουργείται από AI.',
+  'canvas.toolbar.educationStageTooltip':
+    'Επιλέξτε το ακαδημαϊκό στάδιο που θα επηρεάσει το βάθος του περιεχομένου που δημιουργείται από AI.',
   'canvas.toolbar.educationStageClear': 'Παγκόσμιος',
   'canvas.toolbar.educationStagePrimary': 'δημοτικό σχολείο',
   'canvas.toolbar.educationStageMiddle': 'γυμνασίου',
@@ -404,12 +473,15 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Δεν είναι δυνατή η διαγραφή του κόμβου θέματος',
   'canvas.toolbar.keepOneDifference': 'Κρατήστε τουλάχιστον μια διαφορά',
   'canvas.toolbar.keepOneSimilarity': 'Διατηρήστε τουλάχιστον μια ομοιότητα',
-  'canvas.toolbar.keepOneSimilarityAndDifference': 'Διατηρήστε τουλάχιστον μια ομοιότητα και μια διαφορά',
+  'canvas.toolbar.keepOneSimilarityAndDifference':
+    'Διατηρήστε τουλάχιστον μια ομοιότητα και μια διαφορά',
   'canvas.toolbar.cannotGenerate': 'Δεν είναι δυνατή η δημιουργία',
   'canvas.toolbar.causeAdded': 'Προστέθηκε κόμβος αιτίας',
   'canvas.toolbar.childAdded': 'Το παιδί προστέθηκε',
-  'canvas.toolbar.collabAiBlocked': 'Στη λειτουργία συνεργασίας, μόνο ο κάτοχος του εικονιδίου μπορεί να χρησιμοποιήσει τη δημιουργία AI',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Αυτή η λειτουργία δεν είναι διαθέσιμη όταν συμμετέχετε ως συνεργαζόμενος επισκέπτης.',
+  'canvas.toolbar.collabAiBlocked':
+    'Στη λειτουργία συνεργασίας, μόνο ο κάτοχος του εικονιδίου μπορεί να χρησιμοποιήσει τη δημιουργία AI',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Αυτή η λειτουργία δεν είναι διαθέσιμη όταν συμμετέχετε ως συνεργαζόμενος επισκέπτης.',
   'canvas.toolbar.colorLabel': 'χρώμα',
   'canvas.toolbar.conceptGeneration': 'δημιουργούν έννοιες',
   'canvas.toolbar.conceptMapModesDev': 'Η λειτουργία εννοιολογικού χάρτη είναι υπό ανάπτυξη',
@@ -430,11 +502,13 @@ export default {
   'canvas.toolbar.exit': 'εγκαταλείπω',
   'canvas.toolbar.exitFullscreen': 'Έξοδος από πλήρη οθόνη',
   'canvas.toolbar.highlighter': 'στυλό επισήμανσης',
-  'canvas.toolbar.highlighterTooltip': 'Εφαρμόστε σχολιασμούς στον καμβά και διαγράψτε τους αυτόματα κατά την έξοδο από την επίδειξη',
+  'canvas.toolbar.highlighterTooltip':
+    'Εφαρμόστε σχολιασμούς στον καμβά και διαγράψτε τους αυτόματα κατά την έξοδο από την επίδειξη',
   'canvas.toolbar.highlighterChooseColor': 'χρώμα του highlighter',
   'canvas.toolbar.highlighterPaletteAria': 'Επιλέξτε το χρώμα του highlighter',
   'canvas.toolbar.insertEquation': 'Εισαγάγετε τον τύπο',
-  'canvas.toolbar.insertEquationTooltip': 'Εισαγάγετε έναν ενσωματωμένο τύπο ($...$) στον κέρσορα. Εάν δεν γίνεται επεξεργασία, προσαρτήστε τον στον επιλεγμένο κόμβο',
+  'canvas.toolbar.insertEquationTooltip':
+    'Εισαγάγετε έναν ενσωματωμένο τύπο ($...$) στον κέρσορα. Εάν δεν γίνεται επεξεργασία, προσαρτήστε τον στον επιλεγμένο κόμβο',
   'canvas.toolbar.insertEquationSelectNode': 'Επιλέξτε πρώτα έναν κόμβο',
   'canvas.toolbar.insertEquationDialogTitle': 'Εισαγάγετε τον τύπο',
   'canvas.toolbar.insertEquationLoading': 'Φόρτωση προγράμματος επεξεργασίας τύπων...',
@@ -468,7 +542,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'μεσαίο σημείο',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -489,7 +563,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Θεώρημα ημιτόνου',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Συνημίτονο (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Ημιτονικό (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Διπλή γωνία',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Αριθμητικός όρος επιτυχίας',
@@ -555,10 +629,12 @@ export default {
   'canvas.presentationTimer.exitTimer': 'εγκαταλείπω',
   'canvas.presentationTimer.startPresenting': 'έναρξη της ομιλίας',
   'canvas.presentationTimer.closeHud': 'Κλείσιμο χρονοδιακόπτη',
-  'canvas.cachedResult.notice': 'Αποθηκεύστε προσωρινά τα αποτελέσματα και χρησιμοποιήστε ξανά τη συνάρτηση για να λάβετε νέα αποτελέσματα',
+  'canvas.cachedResult.notice':
+    'Αποθηκεύστε προσωρινά τα αποτελέσματα και χρησιμοποιήστε ξανά τη συνάρτηση για να λάβετε νέα αποτελέσματα',
   'canvas.classroomRemote.ariaLabel': 'Πλωτό εργαλείο τάξης',
   'canvas.classroomRemote.formatPainter': 'Format Painter',
-  'canvas.classroomRemote.resetPosition': 'Κάντε διπλό κλικ στη γραμμή τίτλου για επαναφορά της θέσης και του μεγέθους',
+  'canvas.classroomRemote.resetPosition':
+    'Κάντε διπλό κλικ στη γραμμή τίτλου για επαναφορά της θέσης και του μεγέθους',
   'canvas.classroomRemote.resize': 'Σύρετε για αλλαγή μεγέθους',
   'canvas.classroomRemote.tabTopics': 'θέμα',
   'canvas.classroomRemote.tabView': 'θέα',
@@ -573,7 +649,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Επαναφορά προεπιλογής',
   'canvas.classroomRemote.topicsTitle': 'Προκαθορισμένα θέματα',
   'canvas.presentation.learningSheetConfirmTitle': 'Μπαίνοντας στην προβολή;',
-  'canvas.presentation.learningSheetConfirmBody': 'Εξακολουθείτε να επεξεργάζεστε το διάγραμμα αγκύλης νοκ άουτ. Η είσοδος στην εκπομπή θα τερματίσει την επεξεργασία με κούφια και θα διατηρηθεί το κούφιο περιεχόμενο. Συνεχίζω;',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Εξακολουθείτε να επεξεργάζεστε το διάγραμμα αγκύλης νοκ άουτ. Η είσοδος στην εκπομπή θα τερματίσει την επεξεργασία με κούφια και θα διατηρηθεί το κούφιο περιεχόμενο. Συνεχίζω;',
   'canvas.presentation.learningSheetConfirmProceed': 'Πήγαινε για εμφάνιση',
   'canvas.presentationContextMenu.laserPointer': 'δείκτη λέιζερ',
   'canvas.presentationContextMenu.spotlight': 'κέντρο προσοχής',
@@ -612,7 +689,8 @@ export default {
   'canvas.floatingToolbar.summaryLineDashed': 'διακεκομμένη γραμμή',
   'canvas.floatingToolbar.summaryLineDotted': 'διακεκομμένη γραμμή',
   'canvas.floatingToolbar.assocStyle': 'Σχετικό στυλ γραμμής',
-  'canvas.floatingToolbar.assocCurveDrag': 'Σύρετε τον κύκλο των τριών σημείων για να ρυθμίσετε το ακτίνιο',
+  'canvas.floatingToolbar.assocCurveDrag':
+    'Σύρετε τον κύκλο των τριών σημείων για να ρυθμίσετε το ακτίνιο',
   'canvas.floatingToolbar.assocShape': 'Σχήμα γραμμής συσχέτισης',
   'canvas.floatingToolbar.assocShapeCurve': 'καμπύλη',
   'canvas.floatingToolbar.assocStartArrow': 'βέλος έναρξης',
@@ -627,30 +705,40 @@ export default {
   'canvas.subgraphPreview.discarded': 'Καταργήθηκε υπογράφημα AI',
   'canvas.subgraphPreview.generationFailed': 'Η δημιουργία υπογραφών απέτυχε',
   'canvas.subgraphPreview.emptyResult': 'Το AI δεν επέστρεψε διαθέσιμους θυγατρικούς κόμβους',
-  'canvas.subgraphPreview.mergeFailed': 'Δεν είναι δυνατή η συγχώνευση υπογραφήματος στον τρέχοντα κόμβο',
-  'canvas.subgraphPreview.enterNodeTextFirst': 'Εισαγάγετε πρώτα έγκυρο κείμενο θέματος για τον κόμβο',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'Επιλέξτε τους κόμβους διακλάδωσης για να δημιουργήσετε υπογραφήματα',
+  'canvas.subgraphPreview.mergeFailed':
+    'Δεν είναι δυνατή η συγχώνευση υπογραφήματος στον τρέχοντα κόμβο',
+  'canvas.subgraphPreview.enterNodeTextFirst':
+    'Εισαγάγετε πρώτα έγκυρο κείμενο θέματος για τον κόμβο',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'Επιλέξτε τους κόμβους διακλάδωσης για να δημιουργήσετε υπογραφήματα',
   'canvas.subgraphPreview.historyLabel': 'Έξυπνη παραγωγή υπογραφών',
-  'canvas.toolbar.formatBrushActivated': 'Το στυλ έχει αντιγραφεί, κάντε κλικ στον κόμβο προορισμού μία φορά για να το εφαρμόσετε. Κάντε διπλό κλικ στο Format Painter για να το εφαρμόσετε συνεχώς (Esc ή κάντε κλικ στον κενό χώρο για ακύρωση)',
+  'canvas.toolbar.formatBrushActivated':
+    'Το στυλ έχει αντιγραφεί, κάντε κλικ στον κόμβο προορισμού μία φορά για να το εφαρμόσετε. Κάντε διπλό κλικ στο Format Painter για να το εφαρμόσετε συνεχώς (Esc ή κάντε κλικ στον κενό χώρο για ακύρωση)',
   'canvas.toolbar.formatBrushApplied': 'Η μορφή έχει εφαρμοστεί σε {count} κόμβους',
-  'canvas.toolbar.formatBrushApplyFailed': 'Δεν είναι δυνατή η εφαρμογή μορφοποίησης σε επιλεγμένους κόμβους',
+  'canvas.toolbar.formatBrushApplyFailed':
+    'Δεν είναι δυνατή η εφαρμογή μορφοποίησης σε επιλεγμένους κόμβους',
   'canvas.toolbar.formatBrushCancelled': 'Το πινέλο μορφοποίησης ακυρώθηκε',
   'canvas.toolbar.formatBrushSelectSource': 'Επιλέξτε πρώτα έναν κόμβο ως πηγή στυλ',
-  'canvas.toolbar.formatBrushStyleEmpty': 'Δεν είναι δυνατή η ανάγνωση του στυλ του επιλεγμένου κόμβου',
+  'canvas.toolbar.formatBrushStyleEmpty':
+    'Δεν είναι δυνατή η ανάγνωση του στυλ του επιλεγμένου κόμβου',
   'canvas.toolbar.formatLabel': 'Σχήμα και διάταξις βιβλίου',
   'canvas.toolbar.formatPainter': 'Format Painter (κάντε διπλό κλικ για συνεχή εφαρμογή)',
   'canvas.toolbar.layoutDirectionToggled': 'Η κατεύθυνση διάταξης άλλαξε',
   'canvas.toolbar.learningSheetRestored': 'Το φύλλο μελέτης έχει αποκατασταθεί',
   'canvas.toolbar.moreAppConceptMapModes': 'εννοιολογικό μοτίβο χάρτη',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'Επί του παρόντος, η τυπική λειτουργία, περισσότερες λειτουργίες θα κυκλοφορήσουν σύντομα',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'Επί του παρόντος, η τυπική λειτουργία, περισσότερες λειτουργίες θα κυκλοφορήσουν σύντομα',
   'canvas.toolbar.moreAppLearningSheet': 'Διάγραμμα κοίλης αγκύλης',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'Αφήστε το κενό τυχαία, είναι ένας καλός τρόπος για να μάθετε και να αναθεωρήσετε',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'Αφήστε το κενό τυχαία, είναι ένας καλός τρόπος για να μάθετε και να αναθεωρήσετε',
   'canvas.toolbar.moreAppWaterfall': 'Καταιγισμός ιδεών AI',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Επιλέξτε μεταξύ των κόμβων παρτίδας για να κάνετε ξεκάθαρη την αποκλίνουσα και συγκλίνουσα σκέψη',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Επιλέξτε μεταξύ των κόμβων παρτίδας για να κάνετε ξεκάθαρη την αποκλίνουσα και συγκλίνουσα σκέψη',
   'canvas.toolbar.moreAppSnapshot': 'Στιγμιότυπο',
   'canvas.toolbar.moreAppSnapshotDesc': 'Αποθηκεύστε μια έκδοση του τρέχοντος εικονιδίου (έως 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'μεταφράζω',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Χρησιμοποιήστε AI για να μεταφράσετε όλες τις ετικέτες κόμβων και συνδέσεων στο διάγραμμα σύμφωνα με την τρέχουσα γλώσσα διεπαφής',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Χρησιμοποιήστε AI για να μεταφράσετε όλες τις ετικέτες κόμβων και συνδέσεων στο διάγραμμα σύμφωνα με την τρέχουσα γλώσσα διεπαφής',
   'canvas.toolbar.translateLabelTitle': 'Εικονίδιο μετάφρασης',
   'canvas.toolbar.translateLabelSource': 'Ετικέτες προς μετάφραση ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'γλώσσα-στόχος',
@@ -662,24 +750,35 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Υπάρχουν {n} στοιχεία που δεν εμφανίζονται...',
   'canvas.toolbar.translateLabelInProgress': 'Εικονίδιο μετάφρασης…',
   'canvas.toolbar.translateLabelBannerTitle': 'Μετάφραση εικονίδιο',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Η τρέχουσα γλώσσα διεπαφής δεν υποστηρίζεται ως στόχος μετάφρασης και θα χρησιμοποιηθεί η αγγλική έξοδος.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Η τρέχουσα γλώσσα διεπαφής δεν υποστηρίζεται ως στόχος μετάφρασης και θα χρησιμοποιηθεί η αγγλική έξοδος.',
   'canvas.toolbar.translateLabelFailed': 'Η μετάφραση απέτυχε, δοκιμάστε ξανά αργότερα',
   'canvas.toolbar.translateLabelDone': 'Η μετάφραση ολοκληρώθηκε',
   'canvas.toolbar.moreAppVirtualKeyboard': 'εικονικό πληκτρολόγιο',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Αγγλικό πληκτρολόγιο οθόνης. για κινέζικα και άλλες γλώσσες, χρησιμοποιήστε τη μέθοδο εισαγωγής συστήματος',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'Αγγλικό πληκτρολόγιο οθόνης. για κινέζικα και άλλες γλώσσες, χρησιμοποιήστε τη μέθοδο εισαγωγής συστήματος',
   'canvas.toolbar.virtualKeyboardClose': 'Κλείσιμο πληκτρολογίου',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Η επιλογή ενός κόμβου και η απευθείας εισαγωγή του θα διαγράψει το αρχικό περιεχόμενο. μπορείτε επίσης να κάνετε διπλό κλικ στην ετικέτα για να εισέλθετε στην επεξεργασία.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Η επιλογή ενός κόμβου και η απευθείας εισαγωγή του θα διαγράψει το αρχικό περιεχόμενο. μπορείτε επίσης να κάνετε διπλό κλικ στην ετικέτα για να εισέλθετε στην επεξεργασία.',
   'canvas.toolbar.virtualKeyboardIme': 'Μέθοδος εισαγωγής συστήματος',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Χρησιμοποιήστε το φυσικό πληκτρολόγιο ή το πληκτρολόγιο συστήματος για εισαγωγή. Το υποψήφιο παράθυρο παρέχεται με τη μέθοδο εισαγωγής συστήματος.',
-  'canvas.toolbar.snapshotSaveFirst': 'Αποθηκεύστε πρώτα το εικονίδιο και μετά τραβήξτε ένα στιγμιότυπο',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Χρησιμοποιήστε το φυσικό πληκτρολόγιο ή το πληκτρολόγιο συστήματος για εισαγωγή. Το υποψήφιο παράθυρο παρέχεται με τη μέθοδο εισαγωγής συστήματος.',
+  'canvas.toolbar.snapshotSaveFirst':
+    'Αποθηκεύστε πρώτα το εικονίδιο και μετά τραβήξτε ένα στιγμιότυπο',
   'canvas.toolbar.snapshotTaken': 'Το στιγμιότυπο {n} αποθηκεύτηκε',
   'canvas.toolbar.snapshotFailed': 'Η αποθήκευση στιγμιότυπου απέτυχε, δοκιμάστε ξανά',
-  'canvas.toolbar.snapshotTooLarge': 'Το στιγμιότυπο είναι πολύ μεγάλο (μέγιστο {max} KB). Απλοποιήστε το περιεχόμενο της εικόνας και δοκιμάστε ξανά.',
-  'canvas.toolbar.snapshotRateLimited': 'Η λειτουργία στιγμιότυπου είναι πολύ συχνή, δοκιμάστε ξανά αργότερα.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Δεν βρέθηκε εικονίδιο. Ανανεώστε τη σελίδα ή ανοίξτε τη σελίδα από τη βιβλιοθήκη.',
-  'canvas.library.diagramNotFound': 'Το εικονίδιο δεν βρέθηκε, μπορεί να έχει διαγραφεί. Ανοίξτε άλλους χάρτες από τη συλλογή.',
-  'canvas.library.saveBeforeSwitchFailed': 'Δεν είναι δυνατή η αποθήκευση του τρέχοντος χάρτη πριν από την εναλλαγή, παρακαλούμε μείνετε εδώ και δοκιμάστε ξανά.',
-  'canvas.toolbar.snapshotConflict': 'Δεν είναι δυνατή η αποθήκευση στιγμιότυπου (σύγκρουση). Δοκιμάστε ξανά.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Το στιγμιότυπο είναι πολύ μεγάλο (μέγιστο {max} KB). Απλοποιήστε το περιεχόμενο της εικόνας και δοκιμάστε ξανά.',
+  'canvas.toolbar.snapshotRateLimited':
+    'Η λειτουργία στιγμιότυπου είναι πολύ συχνή, δοκιμάστε ξανά αργότερα.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Δεν βρέθηκε εικονίδιο. Ανανεώστε τη σελίδα ή ανοίξτε τη σελίδα από τη βιβλιοθήκη.',
+  'canvas.library.diagramNotFound':
+    'Το εικονίδιο δεν βρέθηκε, μπορεί να έχει διαγραφεί. Ανοίξτε άλλους χάρτες από τη συλλογή.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Δεν είναι δυνατή η αποθήκευση του τρέχοντος χάρτη πριν από την εναλλαγή, παρακαλούμε μείνετε εδώ και δοκιμάστε ξανά.',
+  'canvas.toolbar.snapshotConflict':
+    'Δεν είναι δυνατή η αποθήκευση στιγμιότυπου (σύγκρουση). Δοκιμάστε ξανά.',
   'canvas.toolbar.newAssociation': 'Νέα συσχέτιση',
   'canvas.toolbar.newAttribute': 'νέα ακίνητα',
   'canvas.toolbar.newBranch': 'νέο υποκατάστημα',
@@ -705,19 +804,29 @@ export default {
   'canvas.toolbar.delete': 'διαγράφω',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Επιλέξτε πρώτα έναν κλάδο ή έναν υποκόμβο',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Επιλέξτε μια κατηγορία ή έναν κόμβο υποστοιχείου (οι θεματικοί κόμβοι δεν μπορούν να διαγραφούν)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Επιλέξτε πρώτα την αιτία ή τον κόμβο αποτελέσματος (μην επιλέξετε το ενδιάμεσο συμβάν) και μετά πατήστε Enter για να προσθέσετε στην ίδια στήλη',
-  'canvas.toolbar.selectTreeBranchForChild': 'Επιλέξτε μια κατηγορία ή μια καταχώριση κάτω από μια κατηγορία για να προσθέσετε υποστοιχεία ή επιλέξτε ένα θέμα για να προσθέσετε μια νέα κατηγορία',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Επιλέξτε μια κατηγορία ή έναν κόμβο υποστοιχείου (οι θεματικοί κόμβοι δεν μπορούν να διαγραφούν)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Επιλέξτε πρώτα την αιτία ή τον κόμβο αποτελέσματος (μην επιλέξετε το ενδιάμεσο συμβάν) και μετά πατήστε Enter για να προσθέσετε στην ίδια στήλη',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Επιλέξτε μια κατηγορία ή μια καταχώριση κάτω από μια κατηγορία για να προσθέσετε υποστοιχεία ή επιλέξτε ένα θέμα για να προσθέσετε μια νέα κατηγορία',
   'canvas.toolbar.selectNodesFirst': 'Επιλέξτε τον κόμβο και λειτουργήστε',
   'canvas.toolbar.nodeStyleFollow': 'ακολουθήστε τον κόμβο',
-  'canvas.toolbar.nodeStyleFollowHint': 'Όταν είναι ενεργοποιημένη, η γραμμή στυλ κόμβου ακολουθεί τον επιλεγμένο κόμβο. όταν είναι απενεργοποιημένο, είναι κρυμμένο.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Όταν είναι ενεργοποιημένη, η γραμμή στυλ κόμβου ακολουθεί τον επιλεγμένο κόμβο. όταν είναι απενεργοποιημένο, είναι κρυμμένο.',
   'canvas.toolbar.selectNodesToDelete': 'Επιλέξτε πρώτα τον κόμβο που θέλετε να διαγράψετε',
-  'canvas.toolbar.selectPartForSubpart': 'Επιλέξτε πρώτα τον κόμβο στον οποίο θέλετε να προσθέσετε μια υποενότητα',
-  'canvas.toolbar.selectNodeForNextLevel': 'Επιλέξτε τον κόμβο για να προσθέσετε πρώτα το επόμενο επίπεδο',
-  'canvas.toolbar.selectPartThenEnter': 'Επιλέξτε ορισμένους κόμβους και πατήστε Enter για να προσθέσετε υποτμήματα',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Επιλέξτε έναν κόμβο ομοιότητας ή διαφοράς (οι θεματικοί κόμβοι δεν μπορούν να διαγραφούν)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Επιλέξτε πρώτα τον κόμβο ομοιότητας ή διαφοράς',
-  'canvas.toolbar.selectStepForSubstep': 'Επιλέξτε πρώτα τον κόμβο βήματος στον οποίο θέλετε να προσθέσετε υποβήματα',
+  'canvas.toolbar.selectPartForSubpart':
+    'Επιλέξτε πρώτα τον κόμβο στον οποίο θέλετε να προσθέσετε μια υποενότητα',
+  'canvas.toolbar.selectNodeForNextLevel':
+    'Επιλέξτε τον κόμβο για να προσθέσετε πρώτα το επόμενο επίπεδο',
+  'canvas.toolbar.selectPartThenEnter':
+    'Επιλέξτε ορισμένους κόμβους και πατήστε Enter για να προσθέσετε υποτμήματα',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Επιλέξτε έναν κόμβο ομοιότητας ή διαφοράς (οι θεματικοί κόμβοι δεν μπορούν να διαγραφούν)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Επιλέξτε πρώτα τον κόμβο ομοιότητας ή διαφοράς',
+  'canvas.toolbar.selectStepForSubstep':
+    'Επιλέξτε πρώτα τον κόμβο βήματος στον οποίο θέλετε να προσθέσετε υποβήματα',
   'canvas.toolbar.similarityWithIndex': 'Ομοιότητες {n}',
   'canvas.toolbar.stepAdded': 'Το βήμα προστέθηκε',
   'canvas.toolbar.styleApplied': 'Εφαρμόστηκε στυλ',
@@ -765,39 +874,49 @@ export default {
   'canvas.topBar.resetTemplate': 'Επαναφορά στο προεπιλεγμένο πρότυπο',
   'canvas.topBar.resetCanvas': 'επαναφορά καμβά',
   'canvas.topBar.schoolCollab': 'Συνεργασία στην πανεπιστημιούπολη',
-  'canvas.topBar.zhihuiUnavailable': 'Τα γραφήματα Smart Drawing δεν είναι διαθέσιμα αυτήν τη στιγμή',
+  'canvas.topBar.zhihuiUnavailable':
+    'Τα γραφήματα Smart Drawing δεν είναι διαθέσιμα αυτήν τη στιγμή',
   'canvas.topBar.zhihuiNeedMindmap': 'Η εικονογράφηση υποστηρίζει μόνο χαρτογράφηση μυαλού',
-  'canvas.topBar.zhihuiSaveFailed': 'Η αποθήκευση του χάρτη απέτυχε και δεν είναι δυνατό να ανοίξει ο χάρτης που δημιουργήθηκε.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'Η αποθήκευση του χάρτη απέτυχε και δεν είναι δυνατό να ανοίξει ο χάρτης που δημιουργήθηκε.',
   'canvas.topBar.sharedCollab': 'Συνεργαστείτε μαζί',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Ζωντανοί υπότιτλοι (μικρόφωνο)',
   'canvas.subtitles.aria': 'Ενεργοποιήστε και απενεργοποιήστε τους ζωντανούς υπότιτλους',
   'canvas.subtitles.listening': 'Ακούγοντας…',
   'canvas.subtitles.micFailed': 'Δεν είναι δυνατή η χρήση του μικροφώνου.',
-  'canvas.subtitles.micUnavailable': 'Το τρέχον πρόγραμμα περιήγησης δεν μπορεί να χρησιμοποιήσει το μικρόφωνο.',
-  'canvas.subtitles.wsError': 'Η σύνδεση υποτίτλων απέτυχε, ελέγξτε το δίκτυο και την κατάσταση σύνδεσης.',
+  'canvas.subtitles.micUnavailable':
+    'Το τρέχον πρόγραμμα περιήγησης δεν μπορεί να χρησιμοποιήσει το μικρόφωνο.',
+  'canvas.subtitles.wsError':
+    'Η σύνδεση υποτίτλων απέτυχε, ελέγξτε το δίκτυο και την κατάσταση σύνδεσης.',
   'canvas.subtitles.genericError': 'Σφάλμα υποτίτλων',
   'canvas.translation.tooltip': 'Ζωντανή μετάφραση (μικρόφωνο)',
   'canvas.translation.aria': 'Εναλλαγή μετάφρασης σε πραγματικό χρόνο',
   'canvas.translation.listening': 'Ακούγοντας τη μετάφραση…',
   'canvas.translation.micFailed': 'Δεν είναι δυνατή η χρήση του μικροφώνου.',
-  'canvas.translation.micUnavailable': 'Το τρέχον πρόγραμμα περιήγησης δεν μπορεί να χρησιμοποιήσει το μικρόφωνο.',
-  'canvas.translation.wsError': 'Η σύνδεση μετάφρασης απέτυχε, ελέγξτε το δίκτυο και την κατάσταση σύνδεσης.',
+  'canvas.translation.micUnavailable':
+    'Το τρέχον πρόγραμμα περιήγησης δεν μπορεί να χρησιμοποιήσει το μικρόφωνο.',
+  'canvas.translation.wsError':
+    'Η σύνδεση μετάφρασης απέτυχε, ελέγξτε το δίκτυο και την κατάσταση σύνδεσης.',
   'canvas.translation.genericError': 'Μεταφραστικό λάθος',
   'canvas.translation.start': 'Έναρξη μετάφρασης',
   'canvas.translation.stop': 'Σταματήστε τη μετάφραση',
   'canvas.topBar.snapshotRecallTooltip': 'Επαναφορά στιγμιότυπου {n}',
   'canvas.topBar.snapshotRecallTitle': 'Επαναφορά στιγμιότυπου',
-  'canvas.topBar.snapshotRecallConfirm': 'Επαναφορά στιγμιότυπου {n}; Οι τρέχουσες αλλαγές θα αντικατασταθούν.',
+  'canvas.topBar.snapshotRecallConfirm':
+    'Επαναφορά στιγμιότυπου {n}; Οι τρέχουσες αλλαγές θα αντικατασταθούν.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'ανακτώ',
   'canvas.topBar.snapshotRecallCancelBtn': 'Ματαίωση',
   'canvas.topBar.snapshotRecallHistory': 'Στιγμιότυπο {n} πριν από την επαναφορά',
   'canvas.topBar.snapshotRecallFailed': 'Η ανάκτηση στιγμιότυπου απέτυχε, δοκιμάστε ξανά',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Αποθηκεύστε πρώτα το εικονίδιο στη συλλογή και μετά επαναφέρετε το στιγμιότυπο.',
-  'canvas.topBar.snapshotRecallNoType': 'Ο τύπος εικονιδίου δεν είναι ακόμη έτοιμος, δοκιμάστε ξανά αργότερα.',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Αποθηκεύστε πρώτα το εικονίδιο στη συλλογή και μετά επαναφέρετε το στιγμιότυπο.',
+  'canvas.topBar.snapshotRecallNoType':
+    'Ο τύπος εικονιδίου δεν είναι ακόμη έτοιμος, δοκιμάστε ξανά αργότερα.',
   'canvas.topBar.snapshotDeleted': 'Διαγράφηκε στιγμιότυπο {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Αποτυχία διαγραφής στιγμιότυπου, δοκιμάστε ξανά',
-  'canvas.topBar.snapshotBadgeTooltip': 'Κάντε κλικ για επαναφορά στιγμιότυπου {n} · Ctrl+κλικ για διαγραφή',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'Κάντε κλικ για επαναφορά στιγμιότυπου {n} · Ctrl+κλικ για διαγραφή',
   'canvas.topBar.snapshotRecallingTooltip': 'Επαναφορά στιγμιότυπου {n}…',
   'canvas.zoomControls.exitFullscreen': 'Έξοδος από πλήρη οθόνη',
   'canvas.zoomControls.fitCanvas': 'Προσαρμογή σε καμβά',
@@ -851,7 +970,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'υποκατάστημα',
   'canvas.mindMapSlideOverlay.region': 'Έλεγχος προβολής διαφανειών',
   'canvas.mindMapSlideOverlay.progress': 'Πρόοδος διαφάνειας, κάντε κλικ για μετάβαση',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Κάντε κλικ στον καμβά ή πατήστε Κενό/→ Επόμενη σελίδα · ← Προηγούμενη σελίδα · Αρχική/Τέλος Αρχική/Τελική σελίδα · Esc για έξοδο από την προβολή διαφανειών',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Κάντε κλικ στον καμβά ή πατήστε Κενό/→ Επόμενη σελίδα · ← Προηγούμενη σελίδα · Αρχική/Τέλος Αρχική/Τελική σελίδα · Esc για έξοδο από την προβολή διαφανειών',
   'canvas.mindMapSlideOverlay.exit': 'Έξοδος από την παρουσίαση',
   'canvas.mindMapSlideOverlay.collapse': 'Σύμπτυξη γραμμής ελέγχου',
   'canvas.mindMapSlideOverlay.expand': 'Αναπτύξτε τη γραμμή ελέγχου',
@@ -862,17 +982,22 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Κλείσιμο διαδικτυακής συνεργασίας',
   'canvasPage.collaborationFooter': 'Διαδικτυακή συνεργασία',
   'canvasPage.collaborationFooterOwner': 'Διαδικτυακή συνεργασία για {username}',
-  'canvasPage.collaborationFooterOwnerDiagram': 'Το διάγραμμα «{diagramTitle}» του χρήστη {username} — συνεργασία',
+  'canvasPage.collaborationFooterOwnerDiagram':
+    'Το διάγραμμα «{diagramTitle}» του χρήστη {username} — συνεργασία',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Διαδικτυακή συνεργασία',
-  'canvasPage.collaborationFooterSchool': 'Η συνεργασία στην πανεπιστημιούπολη βρίσκεται σε εξέλιξη—οι συνάδελφοι μπορούν να συμμετάσχουν από τη λίστα συνομιλιών.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'Η συνεργασία στην πανεπιστημιούπολη "{diagramTitle}" βρίσκεται σε εξέλιξη - οι συνάδελφοι μπορούν να εγγραφούν από τη λίστα συνομιλιών.',
-  'canvasPage.collabRoomIdleEnding': 'Η συνεργασία των εικονιδίων θα λήξει αυτόματα αφού παραμείνει σε αδράνεια για περίπου {seconds} δευτερόλεπτα - η επεξεργασία των εικονιδίων μπορεί να καθυστερήσει',
+  'canvasPage.collaborationFooterSchool':
+    'Η συνεργασία στην πανεπιστημιούπολη βρίσκεται σε εξέλιξη—οι συνάδελφοι μπορούν να συμμετάσχουν από τη λίστα συνομιλιών.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'Η συνεργασία στην πανεπιστημιούπολη "{diagramTitle}" βρίσκεται σε εξέλιξη - οι συνάδελφοι μπορούν να εγγραφούν από τη λίστα συνομιλιών.',
+  'canvasPage.collabRoomIdleEnding':
+    'Η συνεργασία των εικονιδίων θα λήξει αυτόματα αφού παραμείνει σε αδράνεια για περίπου {seconds} δευτερόλεπτα - η επεξεργασία των εικονιδίων μπορεί να καθυστερήσει',
   'conceptMap.focus.noResult': 'Κανένα αποτέλεσμα',
   'conceptMap.focus.validationRequestFailed': 'Το αίτημα επαλήθευσης απέτυχε',
   'diagram.aiGenerating': 'ΟΛΑ ΣΥΜΠΕΡΙΛΑΜΒΑΝΟΝΤΑΙ...',
   'diagram.alternativeDimensions.braceTitle': 'Άλλες πιθανές διαστάσεις αυτού του θέματος:',
   'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Άλλες πιθανές αναλογίες για αυτό το θέμα:',
-  'diagram.alternativeDimensions.treeMapTitle': 'Άλλες πιθανές διαστάσεις ταξινόμησης για αυτό το θέμα:',
+  'diagram.alternativeDimensions.treeMapTitle':
+    'Άλλες πιθανές διαστάσεις ταξινόμησης για αυτό το θέμα:',
   'diagram.bridgeMap.alternativesEmpty': '[Οι εναλλακτικές σχέσεις θα εμφανίζονται εδώ]',
   'diagram.conceptMap.focusQuestionPrefix': 'Ερώτηση εστίασης: ',
   'diagram.conceptMap.focusQuestionSuffix': 'Παρακαλώ εισάγετε',
@@ -897,7 +1022,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Η προσθήκη της συνάρτησης κόμβου είναι υπό ανάπτυξη',
   'diagram.contextMenu.paste': 'Πάστα',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Δημιουργήστε πρώτα ένα εικονίδιο',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Επιλέξτε πρώτα τον κόμβο ομοιότητας ή διαφοράς',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Επιλέξτε πρώτα τον κόμβο ομοιότητας ή διαφοράς',
   'diagram.defaultNewConcept': 'νέα έννοια',
   'diagram.dimension.classificationAz': 'Βάση ταξινόμησης',
   'diagram.dimension.classificationEn': 'Βάση ταξινόμησης',
@@ -922,31 +1048,47 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Σύμπτυξη γραμμής εργαλείων',
   'canvas.mindMapSideToolbar.outline': 'ιεραρχικό περίγραμμα',
   'canvas.mindMapSideToolbar.waterfall': 'Καταιγισμός ιδεών AI',
-  'canvas.mindMapWaterfall.panelHint': 'Επιλέξτε έναν κόμβο για να δημιουργήσετε μια πρόταση διακλάδωσης και σύρετέ τον στον καμβά για να τον εισαγάγετε.',
-  'canvas.mindMapWaterfall.emptyHint': 'Δεν υπάρχουν ακόμη προτάσεις, επιλέξτε πρώτα τον κόμβο στον καμβά ή κάντε κλικ για αναγέννηση.',
-  'canvas.mindMapWaterfall.dragHint': 'Κάντε κλικ στην επιλογή πολλαπλών επιλογών και σύρετέ το στον κόμβο χάρτη για εισαγωγή. σύρετέ το σε ένα κενό διάστημα για να το προσθέσετε ως κλάδο πρώτου επιπέδου.',
+  'canvas.mindMapWaterfall.panelHint':
+    'Επιλέξτε έναν κόμβο για να δημιουργήσετε μια πρόταση διακλάδωσης και σύρετέ τον στον καμβά για να τον εισαγάγετε.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Δεν υπάρχουν ακόμη προτάσεις, επιλέξτε πρώτα τον κόμβο στον καμβά ή κάντε κλικ για αναγέννηση.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Κάντε κλικ στην επιλογή πολλαπλών επιλογών και σύρετέ το στον κόμβο χάρτη για εισαγωγή. σύρετέ το σε ένα κενό διάστημα για να το προσθέσετε ως κλάδο πρώτου επιπέδου.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Σύρετε κόμβους από το AI Brainstorm',
-  'canvas.mindMapOneSentence.intro': 'Εισαγάγετε το θέμα ή περιγράψτε τις δομικές απαιτήσεις όπως ο αριθμός των διακλαδώσεων, οι διαστάσεις ταξινόμησης, τα βήματα κ.λπ.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Για παράδειγμα: Τριήμερο πρόγραμμα περιοδείας στο Πεκίνο, τέσσερις κλάδοι: ένδυση, φαγητό, διαμονή και μεταφορά',
+  'canvas.mindMapOneSentence.intro':
+    'Εισαγάγετε το θέμα ή περιγράψτε τις δομικές απαιτήσεις όπως ο αριθμός των διακλαδώσεων, οι διαστάσεις ταξινόμησης, τα βήματα κ.λπ.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'Για παράδειγμα: Τριήμερο πρόγραμμα περιοδείας στο Πεκίνο, τέσσερις κλάδοι: ένδυση, φαγητό, διαμονή και μεταφορά',
   'canvas.mindMapOneSentence.examplesTitle': 'Προτεινόμενη έμπνευση',
   'canvas.mindMapOneSentence.generateButton': 'Ξεκινήστε τη δημιουργία',
-  'canvas.mindMapOneSentence.example1': 'Τριήμερο ταξιδιωτικό σχέδιο του Πεκίνου, τέσσερις κλάδοι: ένδυση, φαγητό, διαμονή και μεταφορά',
-  'canvas.mindMapOneSentence.example2': 'Χρησιμοποιήστε το SWOT για να αναλύσετε την "παρουσίαση νέου προϊόντος": δυνατά σημεία, αδυναμίες, ευκαιρίες, απειλές',
-  'canvas.mindMapOneSentence.example3': 'Μάθημα φυσικών επιστημών δημοτικού σχολείου "Τρεις πολιτειακές αλλαγές του νερού", απλή γλώσσα, όχι περισσότερες από 6 λέξεις ανά επίπεδο',
+  'canvas.mindMapOneSentence.example1':
+    'Τριήμερο ταξιδιωτικό σχέδιο του Πεκίνου, τέσσερις κλάδοι: ένδυση, φαγητό, διαμονή και μεταφορά',
+  'canvas.mindMapOneSentence.example2':
+    'Χρησιμοποιήστε το SWOT για να αναλύσετε την "παρουσίαση νέου προϊόντος": δυνατά σημεία, αδυναμίες, ευκαιρίες, απειλές',
+  'canvas.mindMapOneSentence.example3':
+    'Μάθημα φυσικών επιστημών δημοτικού σχολείου "Τρεις πολιτειακές αλλαγές του νερού", απλή γλώσσα, όχι περισσότερες από 6 λέξεις ανά επίπεδο',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Προσθέστε ένα κινεζικό υποκατάστημα',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Αλλάξτε την ανάλυση ποτών σε ανάλυση ποτών',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Αλλαγή 2.1 σε πράσινο τσάι',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Αφού ενεργοποιήσετε τον αριθμό, μπορείτε να πείτε "Change 2.1 to..." "Change the 2nd to..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Αφού ενεργοποιήσετε τον αριθμό, μπορείτε να πείτε "Change 2.1 to..." "Change the 2nd to..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Το θέμα αλλάζει σε τσάι',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Διαγραφή κλάδου ανάλυσης ποτών',
-  'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Ολοκληρώστε το υποκατάστημα της Κίνας',
+  'canvas.mindMapOneSentence.suggestion.auto_complete_branch':
+    'Ολοκληρώστε το υποκατάστημα της Κίνας',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Βοηθήστε με να ολοκληρώσω τον χάρτη',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Αλλαγή του επαγγελματικού περιεχομένου σε γενικό, δημοτικό σχολείο, γυμνάσιο, γυμνάσιο, κολέγιο, ενήλικες ή ειδικοί',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Το επαγγελματικό περιεχόμενο άλλαξε σε {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Το έβδομο επίπεδο είναι συνεπές με το "Επαγγελματικό περιεχόμενο" στο κάτω μέρος',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Ενεργοποιήστε αριθμούς, κινέζικα, κύκλους, γράμματα ή αριθμούς κεφαλαίων',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Ενεργοποίηση {style} αριθμού',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Μπορείτε να πείτε "ενεργοποίηση ψηφιακής αρίθμησης" "ενεργοποίηση κινεζικής αρίθμησης"',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Αλλαγή του επαγγελματικού περιεχομένου σε γενικό, δημοτικό σχολείο, γυμνάσιο, γυμνάσιο, κολέγιο, ενήλικες ή ειδικοί',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Το επαγγελματικό περιεχόμενο άλλαξε σε {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Το έβδομο επίπεδο είναι συνεπές με το "Επαγγελματικό περιεχόμενο" στο κάτω μέρος',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Ενεργοποιήστε αριθμούς, κινέζικα, κύκλους, γράμματα ή αριθμούς κεφαλαίων',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase':
+    'Ενεργοποίηση {style} αριθμού',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Μπορείτε να πείτε "ενεργοποίηση ψηφιακής αρίθμησης" "ενεργοποίηση κινεζικής αρίθμησης"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'αριθμός',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'κινέζικα',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'κύκλος',
@@ -956,7 +1098,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Κρυφός αριθμός',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Εξηγήστε αυτόν τον κλάδο της Κίνας',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Εισαγάγετε αυτόν τον κόμβο',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Μπορείτε να πείτε "Explain China" και "Introduce this node". αφού επιλέξετε έναν κόμβο, μπορείτε επίσης να πείτε "Εισαγωγή αυτού".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Μπορείτε να πείτε "Explain China" και "Introduce this node". αφού επιλέξετε έναν κόμβο, μπορείτε επίσης να πείτε "Εισαγωγή αυτού".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Οδηγός λειτουργίας κόμβου',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Οδηγός λειτουργίας σύμπτυξης κόμβου',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'με το όνομα',
@@ -967,54 +1110,88 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Φωνητική είσοδος',
   'canvas.mindMapOneSentence.photoButton': 'Ανεβάστε φωτογραφίες',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Φωτογραφίες',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Αποθηκεύστε το εικονίδιο στη συλλογή πριν ανεβάσετε την εικόνα.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Αποθηκεύστε το εικονίδιο στη συλλογή πριν ανεβάσετε την εικόνα.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Επιλέξτε μια εικόνα JPG, PNG ή WebP.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Η εικόνα είναι πολύ μεγάλη, μέγιστο 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'μυαλό χάρτη',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Εντοπίστηκε χειροποίητος νοητικός χάρτης "{topic}". Ανακατασκευάστηκε σε καμβά, το περίγραμμα δομής αποθηκεύτηκε στη σύνοψη του εγγράφου.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Εντοπίστηκε χειροποίητος νοητικός χάρτης "{topic}". Ανακατασκευάστηκε σε εγγενή καμβά, το περίγραμμα δομής αποθηκεύτηκε στη σύνοψη του εγγράφου. Ο συγχρονισμός της συλλογής δεν ολοκληρώθηκε, αποθηκεύστε ή δοκιμάστε ξανά.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Αναγνωρισμένο κείμενο εικόνας:\n{excerpt}\n\nΤο πλήρες κείμενο έχει αποθηκευτεί στη σύνοψη του εγγράφου.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Εντοπίστηκε χειροποίητος νοητικός χάρτης "{topic}". Ανακατασκευάστηκε σε καμβά, το περίγραμμα δομής αποθηκεύτηκε στη σύνοψη του εγγράφου.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Εντοπίστηκε χειροποίητος νοητικός χάρτης "{topic}". Ανακατασκευάστηκε σε εγγενή καμβά, το περίγραμμα δομής αποθηκεύτηκε στη σύνοψη του εγγράφου. Ο συγχρονισμός της συλλογής δεν ολοκληρώθηκε, αποθηκεύστε ή δοκιμάστε ξανά.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Αναγνωρισμένο κείμενο εικόνας:\n{excerpt}\n\nΤο πλήρες κείμενο έχει αποθηκευτεί στη σύνοψη του εγγράφου.',
   'canvas.mindMapOneSentence.photoFailed': 'Δεν είναι δυνατή η επεξεργασία της εικόνας.',
-  'canvas.mindMapOneSentence.micDenied': 'Το μικρόφωνο δεν είναι διαθέσιμο, ελέγξτε τα δικαιώματα του προγράμματος περιήγησης',
-  'canvas.mindMapOneSentence.ttsToggle': 'Διακόπτης ανάγνωσης δυνατά',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Γεια, πείτε μου ποιο διάγραμμα μυαλού θέλετε να σχεδιάσετε ή επιτρέψτε μου να σας βοηθήσω να το τροποποιήσετε αργότερα.',
+  'canvas.mindMapOneSentence.micDenied':
+    'Το μικρόφωνο δεν είναι διαθέσιμο, ελέγξτε τα δικαιώματα του προγράμματος περιήγησης',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Γεια, πείτε μου ποιο διάγραμμα μυαλού θέλετε να σχεδιάσετε ή επιτρέψτε μου να σας βοηθήσω να το τροποποιήσετε αργότερα.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Εντάξει, εναλλαγή σε {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'Εντάξει, δημιουργία χάρτη...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Ο χάρτης δημιουργήθηκε. Συνεχίστε να πληκτρολογείτε για να τροποποιήσετε τον κλάδο ή τον κόμβο.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Η δημιουργία χάρτη απέτυχε, δοκιμάστε ξανά ή προσαρμόστε την περιγραφή.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Δεν είναι δυνατή η ολοκλήρωση της τροποποίησης, δοκιμάστε ξανά με άλλη λέξη.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Αυτή η τροποποίηση δεν τέθηκε σε ισχύ στον καμβά (μπορεί να έχει λήξει ή να μην υπάρχει αλλαγή), δοκιμάστε ξανά.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Ο Καμβάς απέτυχε να επιβεβαιώσει αυτήν την αλλαγή και ο χάρτης παρέμεινε ως έχει.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Το τοπικό αρχείο έχει τροποποιηθεί, αλλά ο συγχρονισμός απέτυχε. Δοκιμάστε ξανά αργότερα.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Ο συγχρονισμός καμβά απέτυχε, δοκιμάστε ξανά αργότερα.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Ο συγχρονισμός καμβά απέτυχε ({detail}), δοκιμάστε ξανά αργότερα.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Ο χάρτης δημιουργείται, περιμένετε μέχρι να ολοκληρωθεί πριν κάνετε αλλαγές.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Τα αποτελέσματα του {models} δημιουργούνται ακόμα και το αίτημά σας θα εκτελεστεί αυτόματα μετά την ολοκλήρωση.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Τα αποτελέσματα άλλων μοντέλων εξακολουθούν να δημιουργούνται και το αίτημά σας θα εκτελεστεί αυτόματα μετά την ολοκλήρωση.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Άλλα μοντέλα έχουν ολοκληρωθεί και συνεχίζουν να εκτελούν το αίτημά σας...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Ο χάρτης δημιουργήθηκε. Συνεχίστε να πληκτρολογείτε για να τροποποιήσετε τον κλάδο ή τον κόμβο.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Η δημιουργία χάρτη απέτυχε, δοκιμάστε ξανά ή προσαρμόστε την περιγραφή.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Δεν είναι δυνατή η ολοκλήρωση της τροποποίησης, δοκιμάστε ξανά με άλλη λέξη.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Αυτή η τροποποίηση δεν τέθηκε σε ισχύ στον καμβά (μπορεί να έχει λήξει ή να μην υπάρχει αλλαγή), δοκιμάστε ξανά.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Ο Καμβάς απέτυχε να επιβεβαιώσει αυτήν την αλλαγή και ο χάρτης παρέμεινε ως έχει.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Το τοπικό αρχείο έχει τροποποιηθεί, αλλά ο συγχρονισμός απέτυχε. Δοκιμάστε ξανά αργότερα.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Ο συγχρονισμός καμβά απέτυχε, δοκιμάστε ξανά αργότερα.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Ο συγχρονισμός καμβά απέτυχε ({detail}), δοκιμάστε ξανά αργότερα.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Ο χάρτης δημιουργείται, περιμένετε μέχρι να ολοκληρωθεί πριν κάνετε αλλαγές.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'Τα αποτελέσματα του {models} δημιουργούνται ακόμα και το αίτημά σας θα εκτελεστεί αυτόματα μετά την ολοκλήρωση.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Τα αποτελέσματα άλλων μοντέλων εξακολουθούν να δημιουργούνται και το αίτημά σας θα εκτελεστεί αυτόματα μετά την ολοκλήρωση.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Άλλα μοντέλα έχουν ολοκληρωθεί και συνεχίζουν να εκτελούν το αίτημά σας...',
   'canvas.mindMapOneSentence.requestQueued': 'Ουρά',
   'canvas.mindMapOneSentence.requestFailed': 'Δεν έχει ολοκληρωθεί',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Αυτήν τη στιγμή δεν έχετε άδεια να τροποποιήσετε αυτόν τον χάρτη.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Ο χάρτης μόλις ενημερώθηκε και αυτή η τροποποίηση έχει λήξει. Δηλώστε ξανά την τροποποίησή σας.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Αυτή η τροποποίηση έχει λήξει και ο χάρτης ενδέχεται να μην έχει ενημερωθεί. Δοκιμάστε ξανά.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Δεν είναι δυνατή η εύρεση του επεξεργάσιμου καμβά προς το παρόν. Επιβεβαιώστε ότι ο καμβάς είναι ανοιχτός και δοκιμάστε ξανά.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Λυπούμαστε, δεν ήταν δυνατή η προσθήκη του κόμβου. Επιβεβαιώστε το όνομα και δοκιμάστε ξανά.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Λυπούμαστε, ο κόμβος δεν μπορεί να τροποποιηθεί. Επιβεβαιώστε το όνομα και δοκιμάστε ξανά.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Λυπούμαστε, δεν ήταν δυνατή η ενημέρωση του θέματος. Δοκιμάστε ξανά.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Λυπούμαστε, δεν ήταν δυνατή η διαγραφή του κόμβου. Επιβεβαιώστε το όνομα και δοκιμάστε ξανά.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Λυπούμαστε, δεν υπάρχει αυτόματη συμπλήρωση για αυτόν τον κλάδο. Μπορείτε να πείτε ξανά "αυτόματη συμπλήρωση".',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'Αυτήν τη στιγμή δεν έχετε άδεια να τροποποιήσετε αυτόν τον χάρτη.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Ο χάρτης μόλις ενημερώθηκε και αυτή η τροποποίηση έχει λήξει. Δηλώστε ξανά την τροποποίησή σας.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Αυτή η τροποποίηση έχει λήξει και ο χάρτης ενδέχεται να μην έχει ενημερωθεί. Δοκιμάστε ξανά.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'Δεν είναι δυνατή η εύρεση του επεξεργάσιμου καμβά προς το παρόν. Επιβεβαιώστε ότι ο καμβάς είναι ανοιχτός και δοκιμάστε ξανά.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Λυπούμαστε, δεν ήταν δυνατή η προσθήκη του κόμβου. Επιβεβαιώστε το όνομα και δοκιμάστε ξανά.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Λυπούμαστε, ο κόμβος δεν μπορεί να τροποποιηθεί. Επιβεβαιώστε το όνομα και δοκιμάστε ξανά.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Λυπούμαστε, δεν ήταν δυνατή η ενημέρωση του θέματος. Δοκιμάστε ξανά.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Λυπούμαστε, δεν ήταν δυνατή η διαγραφή του κόμβου. Επιβεβαιώστε το όνομα και δοκιμάστε ξανά.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Λυπούμαστε, δεν υπάρχει αυτόματη συμπλήρωση για αυτόν τον κλάδο. Μπορείτε να πείτε ξανά "αυτόματη συμπλήρωση".',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Αυτός ο κλάδος έχει ολοκληρωθεί.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Οι κλάδοι αυτοί έχουν ολοκληρωθεί.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Κάποιοι κλάδοι έχουν ολοκληρωθεί, ενώ άλλοι όχι. Μπορείτε να πείτε ξανά "αυτόματη συμπλήρωση".',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Κάποιοι κλάδοι έχουν ολοκληρωθεί, ενώ άλλοι όχι. Μπορείτε να πείτε ξανά "αυτόματη συμπλήρωση".',
   'canvas.mindMapOneSentence.kittyWorking': 'Εντάξει, επεξεργασία...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Το Kitty δεν είναι διαθέσιμο προς το παρόν, βεβαιωθείτε ότι το FEATURE_KITTY_AGENT είναι ενεργοποιημένο.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Δεν είναι δυνατή η σύνδεση με την καμβά Kitty αυτήν τη στιγμή. Επιβεβαιώστε ότι ο χάρτης είναι ανοιχτός στον υπολογιστή και δοκιμάστε ξανά.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Το Kitty δεν είναι διαθέσιμο προς το παρόν, βεβαιωθείτε ότι το FEATURE_KITTY_AGENT είναι ενεργοποιημένο.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Δεν είναι δυνατή η σύνδεση με την καμβά Kitty αυτήν τη στιγμή. Επιβεβαιώστε ότι ο χάρτης είναι ανοιχτός στον υπολογιστή και δοκιμάστε ξανά.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Επιλέξτε ένα',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Το κινητό τηλέφωνο Kitty έχει εντοπιστεί και συνδέεται με αυτήν την εικόνα. Πατήστε παρατεταμένα για να μιλήσετε ή να πληκτρολογήσετε στο κινητό σας τηλέφωνο. Η πληκτρολόγηση στον υπολογιστή είναι σε παύση.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Η Kitty άνοιξε άλλον έναν χάρτη στο κινητό της. Συγχρονίστε το στο τηλέφωνό σας ή ανοίξτε τον χάρτη εδώ.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Το κινητό τηλέφωνο Kitty έχει εντοπιστεί και συνδέεται με αυτήν την εικόνα. Πατήστε παρατεταμένα για να μιλήσετε ή να πληκτρολογήσετε στο κινητό σας τηλέφωνο. Η πληκτρολόγηση στον υπολογιστή είναι σε παύση.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Η Kitty άνοιξε άλλον έναν χάρτη στο κινητό της. Συγχρονίστε το στο τηλέφωνό σας ή ανοίξτε τον χάρτη εδώ.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Εισαγάγετε στο τηλέφωνό σας Kitty…',
   'canvas.mindMapNodeExplain.titleFallback': 'Επεξήγηση κόμβου',
-  'canvas.mindMapNodeExplain.requestFailed': 'Δεν μπορώ να εξηγήσω αυτήν τη στιγμή, δοκιμάστε ξανά αργότερα.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Δεν μπορώ να εξηγήσω αυτήν τη στιγμή, δοκιμάστε ξανά αργότερα.',
   'canvas.mindMapNodeExplain.thinking': 'Σκέψη',
   'canvas.mindMapNodeExplain.thinkingDone': 'Τελειωμένη σκέψη',
   'canvas.mindMapNodeExplain.pageStats': 'Βρέθηκαν {found} σελίδες, διαβάστε {fetched} σελίδες',
@@ -1031,17 +1208,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Ιστορικό συνομιλίας',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Μεταφόρτωση αρχείου',
   'canvas.mindMapDocumentSummary.tabPaste': 'Επικόλληση κειμένου',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Επικολλήστε χαρτιά, σημειώσεις ή πρακτικά συνάντησης και θα βελτιώσουμε τη δομή και θα δημιουργήσουμε έναν νοητικό χάρτη.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Επικολλήστε χαρτιά, σημειώσεις ή πρακτικά συνάντησης και θα βελτιώσουμε τη δομή και θα δημιουργήσουμε έναν νοητικό χάρτη.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Ιστορικό συνομιλίας',
-  'canvas.mindMapDocumentSummary.intro': 'Βελτιώνοντας τα βασικά σημεία και δημιουργώντας πιο ακριβείς νοητικούς χάρτες',
+  'canvas.mindMapDocumentSummary.intro':
+    'Βελτιώνοντας τα βασικά σημεία και δημιουργώντας πιο ακριβείς νοητικούς χάρτες',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Κάντε κλικ για να ανεβάσετε το αρχείο',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Υποστηρίζει PDF, Word, PPT, Excel, κείμενο, εικόνες, ήχο. διατηρείται μόνο το εξαγόμενο Markdown',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'Υποστηρίζει PDF, Word, PPT, Excel, κείμενο, εικόνες, ήχο. διατηρείται μόνο το εξαγόμενο Markdown',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Αυτός ο τύπος αρχείου δεν υποστηρίζεται',
   'canvas.mindMapDocumentSummary.saveContent': 'Αποθήκευση περιεχομένου',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Πιάσε και σώσε',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Ανάκτηση περιεχομένου ιστού...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Επικολλήστε τον σύνδεσμο της δημόσιας ιστοσελίδας και θα προσπαθήσουμε να ανιχνεύσουμε το κείμενο και να το αποθηκεύσουμε ως Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Η απευθείας επικόλληση του συνδέσμου θα ανιχνευθεί από τον διακομιστή και η κατάσταση σύνδεσής σας δεν μπορεί να χρησιμοποιηθεί. Ορισμένες σελίδες που απαιτούν σύνδεση ή δικαιώματα ενδέχεται να μην καταγράφονται πλήρως. Για ένα πλήρες στιγμιότυπο ιστοσελίδας, χρησιμοποιήστε την επέκταση Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Επικολλήστε τον σύνδεσμο της δημόσιας ιστοσελίδας και θα προσπαθήσουμε να ανιχνεύσουμε το κείμενο και να το αποθηκεύσουμε ως Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Η απευθείας επικόλληση του συνδέσμου θα ανιχνευθεί από τον διακομιστή και η κατάσταση σύνδεσής σας δεν μπορεί να χρησιμοποιηθεί. Ορισμένες σελίδες που απαιτούν σύνδεση ή δικαιώματα ενδέχεται να μην καταγράφονται πλήρως. Για ένα πλήρες στιγμιότυπο ιστοσελίδας, χρησιμοποιήστε την επέκταση Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Κατεβάστε την επέκταση του Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Εξαγωγή…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Σε προετοιμασία…',
@@ -1050,19 +1232,27 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Αναγνώριση κειμένου εικόνας...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Μεταγραφή ήχου…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Αποθήκευση αποτελεσμάτων εξαγωγής…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Η μεταφόρτωση ξανά θα αντικαταστήσει την τρέχουσα μοναδική πηγή αυτής της εικόνας',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Η μεταφόρτωση ξανά θα αντικαταστήσει την τρέχουσα μοναδική πηγή αυτής της εικόνας',
   'canvas.mindMapDocumentSummary.fromSource': 'Από {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Κατάργηση πηγής',
-  'canvas.mindMapDocumentSummary.sourceDeleted': 'Η πηγή έχει διαγραφεί και μπορεί να μεταφορτωθεί ξανά',
+  'canvas.mindMapDocumentSummary.sourceDeleted':
+    'Η πηγή έχει διαγραφεί και μπορεί να μεταφορτωθεί ξανά',
   'canvas.mindMapDocumentSummary.extractStarted': 'Εξαγωγή περιεχομένου...',
-  'canvas.mindMapDocumentSummary.extractFailed': 'Δεν είναι δυνατή η εξαγωγή κειμένου από αυτό το αρχείο',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Το Markdown είναι έτοιμο. Μπορούν να δημιουργηθούν χάρτες μυαλού ή η πηγή μπορεί να διαγραφεί και να μεταφορτωθεί ξανά.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Διαγράψτε αυτήν την πηγή προτού ανεβάσετε, επικολλήσετε ή επικολλήσετε ξανά τον σύνδεσμο Ιστού.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Κατεβάστε το εργαλείο ανάγνωσης αρχείων, εισαγάγετε τον κωδικό σύζευξης και στείλτε το ιστορικό συνομιλιών WeChat ή DingTalk σε αυτό το γράφημα.',
+  'canvas.mindMapDocumentSummary.extractFailed':
+    'Δεν είναι δυνατή η εξαγωγή κειμένου από αυτό το αρχείο',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Το Markdown είναι έτοιμο. Μπορούν να δημιουργηθούν χάρτες μυαλού ή η πηγή μπορεί να διαγραφεί και να μεταφορτωθεί ξανά.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Διαγράψτε αυτήν την πηγή προτού ανεβάσετε, επικολλήσετε ή επικολλήσετε ξανά τον σύνδεσμο Ιστού.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Κατεβάστε το εργαλείο ανάγνωσης αρχείων, εισαγάγετε τον κωδικό σύζευξης και στείλτε το ιστορικό συνομιλιών WeChat ή DingTalk σε αυτό το γράφημα.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Λήψη ιστορικού συνομιλιών',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Το ιστορικό συνομιλιών έχει αποθηκευτεί και μπορεί να δημιουργηθεί κάνοντας κλικ',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Το ιστορικό συνομιλιών έχει αποθηκευτεί και μπορεί να δημιουργηθεί κάνοντας κλικ',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Ευρετηριασμένες πηγές {completed}/{total}',
-  'canvas.mindMapDocumentSummary.noSources': 'Δεν υπάρχει ακόμα πηγή, προσθέστε την στην παρακάτω καρτέλα.',
+  'canvas.mindMapDocumentSummary.noSources':
+    'Δεν υπάρχει ακόμα πηγή, προσθέστε την στην παρακάτω καρτέλα.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Δεν έχει δημιουργηθεί ακόμη βάση δεδομένων',
   'canvas.mindMapDocumentSummary.addSource': 'προσθήκη πηγής',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Προσθήκη στη βάση δεδομένων',
@@ -1071,86 +1261,124 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Ευρετηρίαση…',
   'canvas.mindMapDocumentSummary.statusFailed': 'αποτυγχάνω',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Ο χώρος γνώσης δεν είναι ενεργοποιημένος',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Οι περιλήψεις εγγράφων είναι διαθέσιμες όταν είναι ενεργοποιημένη η λειτουργία Χώρος γνώσης.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Αποθηκεύστε πρώτα το γράφημα για να συσχετίσετε το πακέτο και να ενεργοποιήσετε την ανάκτηση RAG.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Κατεβάστε το εργαλείο ανάγνωσης αρχείων, εισαγάγετε τον κωδικό ζεύξης παρακάτω και στείλτε εγγραφές συνομιλίας WeChat ή DingTalk σε αυτήν τη βάση δεδομένων.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Οι περιλήψεις εγγράφων είναι διαθέσιμες όταν είναι ενεργοποιημένη η λειτουργία Χώρος γνώσης.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Αποθηκεύστε πρώτα το γράφημα για να συσχετίσετε το πακέτο και να ενεργοποιήσετε την ανάκτηση RAG.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Κατεβάστε το εργαλείο ανάγνωσης αρχείων, εισαγάγετε τον κωδικό ζεύξης παρακάτω και στείλτε εγγραφές συνομιλίας WeChat ή DingTalk σε αυτήν τη βάση δεδομένων.',
   'canvas.mindMapDocumentSummary.pairingCode': 'κωδικός σύζευξης',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Λήψη κωδικού σύζευξης',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Ισχύει εντός {minutes} λεπτών',
   'canvas.mindMapDocumentSummary.downloadReader': 'Λήψη εργαλείου ανάγνωσης αρχείων (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Αναμονή για μεταφόρτωση…',
-  'canvas.mindMapDocumentSummary.chatReceived': 'Το ιστορικό συνομιλιών ελήφθη και προστέθηκε στη βάση δεδομένων',
+  'canvas.mindMapDocumentSummary.chatReceived':
+    'Το ιστορικό συνομιλιών ελήφθη και προστέθηκε στη βάση δεδομένων',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Ευρετηρίαση ιστορικού συνομιλιών...',
-  'canvas.mindMapDocumentSummary.chatDone': 'Το ιστορικό συνομιλιών έχει προστεθεί στη βάση δεδομένων',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Η μεταφόρτωση ή η δημιουργία ευρετηρίου απέτυχε, ανανεώστε τον κωδικό σύζευξης και δοκιμάστε ξανά',
+  'canvas.mindMapDocumentSummary.chatDone':
+    'Το ιστορικό συνομιλιών έχει προστεθεί στη βάση δεδομένων',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Η μεταφόρτωση ή η δημιουργία ευρετηρίου απέτυχε, ανανεώστε τον κωδικό σύζευξης και δοκιμάστε ξανά',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Δεν είναι δυνατή η δημιουργία κωδικού σύζευξης',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Ο κωδικός σύζευξης έχει λήξει. Κάντε ανανέωση για να λάβετε νέο κωδικό',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Ο κωδικός σύζευξης έχει λήξει. Κάντε ανανέωση για να λάβετε νέο κωδικό',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Ανανέωση κωδικού σύζευξης',
-  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Δεν είναι δυνατή η έναρξη της συνεδρίας σύνοψης εγγράφων',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'Η εικόνα είναι πολύ μεγάλη, μεταφορτώστε ένα αρχείο εντός 10 MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Προσθέστε πρώτα τουλάχιστον μία πηγή και, στη συνέχεια, κάντε κλικ στην επιλογή Δημιουργία',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Ανεβάστε, επικολλήστε ή ανιχνεύστε το περιεχόμενο ιστού πρώτα και, στη συνέχεια, κάντε κλικ στην επιλογή Δημιουργία',
-  'canvas.mindMapDocumentSummary.collabDisabled': 'Δεν διατίθεται κατά τη διάρκεια της ζωντανής συνεργασίας',
+  'canvas.mindMapDocumentSummary.sessionStartFailed':
+    'Δεν είναι δυνατή η έναρξη της συνεδρίας σύνοψης εγγράφων',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'Η εικόνα είναι πολύ μεγάλη, μεταφορτώστε ένα αρχείο εντός 10 MB',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Προσθέστε πρώτα τουλάχιστον μία πηγή και, στη συνέχεια, κάντε κλικ στην επιλογή Δημιουργία',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Ανεβάστε, επικολλήστε ή ανιχνεύστε το περιεχόμενο ιστού πρώτα και, στη συνέχεια, κάντε κλικ στην επιλογή Δημιουργία',
+  'canvas.mindMapDocumentSummary.collabDisabled':
+    'Δεν διατίθεται κατά τη διάρκεια της ζωντανής συνεργασίας',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Η πηγή έχει προστεθεί στη βάση δεδομένων',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Το περιεχόμενο έχει αποθηκευτεί, μπορείτε να κάνετε κλικ για να δημιουργήσετε έναν νοητικό χάρτη',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Το περιεχόμενο έχει αποθηκευτεί, μπορείτε να κάνετε κλικ για να δημιουργήσετε έναν νοητικό χάρτη',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Αποτυχία προσθήκης πηγής',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Τοπική τεκμηρίωση:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Κάντε κλικ για να ανεβάσετε έγγραφα Word ή PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Θα αναλύσουμε αυτόματα το περιεχόμενο του εγγράφου και θα βελτιώσουμε τη δομή',
-  'canvas.mindMapDocumentSummary.pasteLabel': 'Ή επικολλήστε απευθείας οποιαδήποτε μεγάλη σημείωση κειμένου:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Μπορείτε να επικολλήσετε ελεύθερα αποσπάσματα δοκιμίου, περιλήψεις ανάγνωσης, πρακτικά συζήτησης εργασίας, έγγραφα απαιτήσεων κ.λπ. εδώ. Θα σας το λύσουμε στρώμα-στρώμα!',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Θα αναλύσουμε αυτόματα το περιεχόμενο του εγγράφου και θα βελτιώσουμε τη δομή',
+  'canvas.mindMapDocumentSummary.pasteLabel':
+    'Ή επικολλήστε απευθείας οποιαδήποτε μεγάλη σημείωση κειμένου:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Μπορείτε να επικολλήσετε ελεύθερα αποσπάσματα δοκιμίου, περιλήψεις ανάγνωσης, πρακτικά συζήτησης εργασίας, έγγραφα απαιτήσεων κ.λπ. εδώ. Θα σας το λύσουμε στρώμα-στρώμα!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Μεταφόρτωση εικόνας:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Κάντε κλικ για να ανεβάσετε εικόνες JPG, PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Οι χάρτες μυαλού που σχεδιάζονται με το χέρι θα ανακατασκευάζονται αυτόματα στον καμβά. Οι συνηθισμένες εικόνες θα εξάγουν κείμενο.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Χειροποίητοι νοητικοί χάρτες που εντοπίστηκαν και ανακατασκευάστηκαν σε καμβά',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Αναγνώριση νοητικών χαρτών σχεδιασμένων με το χέρι...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Υποστηρίζει εικόνες που περιέχουν κείμενο, όπως στιγμιότυπα οθόνης σημειώσεων, φωτογραφίες λευκού πίνακα και σαρωμένα έγγραφα.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Οι χάρτες μυαλού που σχεδιάζονται με το χέρι θα ανακατασκευάζονται αυτόματα στον καμβά. Οι συνηθισμένες εικόνες θα εξάγουν κείμενο.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Χειροποίητοι νοητικοί χάρτες που εντοπίστηκαν και ανακατασκευάστηκαν σε καμβά',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting':
+    'Αναγνώριση νοητικών χαρτών σχεδιασμένων με το χέρι...',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Υποστηρίζει εικόνες που περιέχουν κείμενο, όπως στιγμιότυπα οθόνης σημειώσεων, φωτογραφίες λευκού πίνακα και σαρωμένα έγγραφα.',
   'canvas.mindMapDocumentSummary.removeImage': 'Αφαίρεση εικόνας',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Σύνδεσμος Ιστού:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Επικολλήστε σύνδεσμο σε άρθρο, ιστολόγιο ή σελίδα ειδήσεων',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Θα ανιχνεύσουμε το κείμενο της ιστοσελίδας και θα το προσθέσουμε στη βάση δεδομένων για ευρετηρίαση.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Επικολλήστε σύνδεσμο σε άρθρο, ιστολόγιο ή σελίδα ειδήσεων',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Θα ανιχνεύσουμε το κείμενο της ιστοσελίδας και θα το προσθέσουμε στη βάση δεδομένων για ευρετηρίαση.',
   'canvas.mindMapDocumentSummary.generateButton': 'Δημιουργήστε νοητικούς χάρτες',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Έχει δημιουργηθεί ο νοητικός χάρτης',
   'canvas.mindMapDocumentSummary.generateFailed': 'Η γενιά απέτυχε, δοκιμάστε ξανά αργότερα',
-  'canvas.mindMapDocumentSummary.loadFailed': 'Δεν είναι δυνατή η φόρτωση του χάρτη που δημιουργήθηκε',
+  'canvas.mindMapDocumentSummary.loadFailed':
+    'Δεν είναι δυνατή η φόρτωση του χάρτη που δημιουργήθηκε',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Ανεβάστε ένα έγγραφο ή επικολλήστε κείμενο',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Εισαγάγετε τον σύνδεσμο ιστού',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Υποστηρίζει μόνο αρχεία Word (.docx) και PDF',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Υποστηρίζει μόνο εικόνες JPG και PNG',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'Το έγγραφο είναι πολύ μεγάλο, μεταφορτώστε ένα αρχείο εντός 20 MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Το επικολλημένο κείμενο υπερβαίνει το όριο εισαγωγής μοντέλου (περίπου 900.000 χαρακτήρες), συντομεύστε το και δοκιμάστε ξανά',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Το εξαγόμενο κείμενο υπερβαίνει το όριο εισαγωγής μοντέλου (περίπου 900.000 χαρακτήρες / μάρκες qwen3.6-flash 991K), χρησιμοποιήστε ένα πιο σύντομο έγγραφο.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Το κείμενο που εξάγεται από αυτό το αρχείο είναι πολύ μεγάλο και δεν μπορεί να σταλεί στο μοντέλο. Μεταφορτώστε ένα πιο σύντομο έγγραφο (εξαγόμενο κείμενο εντός περίπου 900.000 χαρακτήρων)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Το αποθηκευμένο απόσπασμα έλειπε ή ήταν εκτός συγχρονισμού με τον χώρο αποθήκευσης και εκκαθαρίστηκε αυτόματα. Ανεβάστε ξανά ή επικολλήστε το έγγραφο.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Το περιεχόμενο απέτυχε στον έλεγχο ασφαλείας, τροποποιήστε το κείμενο και δοκιμάστε ξανά.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'Το έγγραφο είναι πολύ μεγάλο, μεταφορτώστε ένα αρχείο εντός 20 MB',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Το επικολλημένο κείμενο υπερβαίνει το όριο εισαγωγής μοντέλου (περίπου 900.000 χαρακτήρες), συντομεύστε το και δοκιμάστε ξανά',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Το εξαγόμενο κείμενο υπερβαίνει το όριο εισαγωγής μοντέλου (περίπου 900.000 χαρακτήρες), χρησιμοποιήστε ένα πιο σύντομο έγγραφο.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Το κείμενο που εξάγεται από αυτό το αρχείο είναι πολύ μεγάλο και δεν μπορεί να σταλεί στο μοντέλο. Μεταφορτώστε ένα πιο σύντομο έγγραφο (εξαγόμενο κείμενο εντός περίπου 900.000 χαρακτήρων)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Το αποθηκευμένο απόσπασμα έλειπε ή ήταν εκτός συγχρονισμού με τον χώρο αποθήκευσης και εκκαθαρίστηκε αυτόματα. Ανεβάστε ξανά ή επικολλήστε το έγγραφο.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Το περιεχόμενο απέτυχε στον έλεγχο ασφαλείας, τροποποιήστε το κείμενο και δοκιμάστε ξανά.',
   'canvas.mindMapSideToolbar.learningSheet': 'Διάγραμμα κοίλης αγκύλης',
   'canvas.mobile.learningSheet': 'φύλλο μελέτης',
-  'canvas.mobile.learningSheetCustomDesc': 'Κάντε κλικ στον κόμβο για να τον ανοίξετε και κάντε ξανά κλικ για να τον επαναφέρετε.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'Κάντε κλικ στον κόμβο για να τον ανοίξετε και κάντε ξανά κλικ για να τον επαναφέρετε.',
   'canvas.mindMapSideToolbar.oneSentence': 'Τροποποίηση συνομιλίας',
   'canvas.mindMapSideToolbar.mindClassroom': 'Αίθουσα διαλέξεων σκέψης',
   'canvas.mindClassroom.title': 'Αίθουσα διαλέξεων σκέψης',
-  'canvas.mindClassroom.intro': 'Εξηγήστε γύρω από το χάρτη: Μπορείτε να επιλέξετε φωνητική περιήγηση σε καμβά ή επεξήγηση διαφάνειας διπλής στήλης.',
-  'canvas.mindClassroom.lead': 'Αφήστε τον δάσκαλο της τεχνητής νοημοσύνης να σας μιλήσει γύρω από αυτόν τον νοητικό χάρτη',
+  'canvas.mindClassroom.intro':
+    'Εξηγήστε γύρω από το χάρτη: Μπορείτε να επιλέξετε φωνητική περιήγηση σε καμβά ή επεξήγηση διαφάνειας διπλής στήλης.',
+  'canvas.mindClassroom.lead':
+    'Αφήστε τον δάσκαλο της τεχνητής νοημοσύνης να σας μιλήσει γύρω από αυτόν τον νοητικό χάρτη',
   'canvas.mindClassroom.mascotBubble': 'Η αίθουσα διαλέξεων σκέψης είναι εδώ!',
   'canvas.mindClassroom.mascotDismiss': 'Πιέστε στο κάτω μέρος',
-  'canvas.mindClassroom.audienceLine': 'Τρέχον κοινό: {level} (από το κάτω μέρος [Επαγγελματικό περιεχόμενο])',
+  'canvas.mindClassroom.audienceLine':
+    'Τρέχον κοινό: {level} (από το κάτω μέρος [Επαγγελματικό περιεχόμενο])',
   'canvas.mindClassroom.start': 'Άρχισε να εξηγείς',
   'canvas.mindClassroom.startComingSoon': 'Δεν έχει ανοίξει ακόμα, μείνετε συντονισμένοι',
-  'canvas.mindClassroom.startPreview': 'Επιλέχθηκε "{mastery}" · "{presentation}" · "{tone}" · Κοινό "{audience}". Αφού συνδεθείτε, κάντε ουρά για να δημιουργήσετε σημειώσεις διαλέξεων/σχέδια διδασκαλίας. οι επισκέπτες χρησιμοποιούν τοπικά πρότυπα.',
+  'canvas.mindClassroom.startPreview':
+    'Επιλέχθηκε "{mastery}" · "{presentation}" · "{tone}" · Κοινό "{audience}". Αφού συνδεθείτε, κάντε ουρά για να δημιουργήσετε σημειώσεις διαλέξεων/σχέδια διδασκαλίας. οι επισκέπτες χρησιμοποιούν τοπικά πρότυπα.',
   'canvas.mindClassroom.queue.queued': 'Έγινε ήδη μέλος στην ουρά του εκπαιδευτικού προγράμματος…',
   'canvas.mindClassroom.queue.planning': 'Δημιουργία σημειώσεων διαλέξεων/σχεδίων διδασκαλίας...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Συγγραφή σχεδίων μαθημάτων για τον κλάδο {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining': 'Σύνταξη άλλων σχεδίων μαθήματος ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptRemaining':
+    'Σύνταξη άλλων σχεδίων μαθήματος ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'Συγγραφή σημειώσεων διαλέξεων/σχεδίων μαθημάτων...',
   'canvas.mindClassroom.queue.generating': 'Δημιουργία παρουσίασης…',
   'canvas.mindClassroom.queue.loadingVoice': 'Φόρτωση φωνών…',
   'canvas.mindClassroom.queue.ready': 'Μπορεί να ξεκινήσει μια διάλεξη',
-  'canvas.mindClassroom.queue.readyHint': 'Οι σημειώσεις/σχέδια μαθημάτων είναι έτοιμα και η διάλεξη μπορεί να ξεκινήσει.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Οι σημειώσεις/σχέδια μαθημάτων είναι έτοιμα και η διάλεξη μπορεί να ξεκινήσει.',
   'canvas.mindClassroom.queue.failed': 'Εξηγήστε την αποτυχία προετοιμασίας',
   'canvas.mindClassroom.queue.cancel': 'Ακύρωση ουράς',
   'canvas.mindClassroom.queue.restart': 'Ξαναγράψτε τα σχέδια μαθήματος',
-  'canvas.mindClassroom.queue.restartHint': 'Αναδημιουργήστε σημειώσεις διαλέξεων/σχέδια μαθημάτων με τρέχουσες επιλογές',
-  'canvas.mindClassroom.queue.guestHint': 'Οι επισκέπτες χρησιμοποιούν τοπικά πρότυπα για επεξηγήσεις. μετά τη σύνδεση, ο κινητήρας δημιουργεί σημειώσεις διαλέξεων/σχέδια διδασκαλίας.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Αναδημιουργήστε σημειώσεις διαλέξεων/σχέδια μαθημάτων με τρέχουσες επιλογές',
+  'canvas.mindClassroom.queue.guestHint':
+    'Οι επισκέπτες χρησιμοποιούν τοπικά πρότυπα για επεξηγήσεις. μετά τη σύνδεση, ο κινητήρας δημιουργεί σημειώσεις διαλέξεων/σχέδια διδασκαλίας.',
   'canvas.mindClassroom.queue.loginRequired': 'Συνδεθείτε πρώτα πριν ξεκινήσετε την εξήγηση.',
   'canvas.mindClassroom.queue.preparing': 'Προετοιμασία να εξηγήσω...',
   'canvas.mindClassroom.settings.masteryTitle': 'Πόσο εξοικειωμένος είμαι με αυτή την εικόνα',
@@ -1159,15 +1387,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Προετοιμασία μαθήματος και διδασκαλία',
   'canvas.mindClassroom.settings.presentationTitle': 'Πώς θέλω να παρουσιαστεί η εξήγηση',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Εστιάστε στην ηχητική εξήγηση στον καμβά του χάρτη, επιλέξτε κύριο κλάδο ή κόμβο προς κόμβο.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Εστιάστε στην ηχητική εξήγηση στον καμβά του χάρτη, επιλέξτε κύριο κλάδο ή κόμβο προς κόμβο.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Επεξήγηση διαφάνειας',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'Η τεχνητή νοημοσύνη δημιουργεί διαφάνειες, με έναν χάρτη στα αριστερά για σύγκριση και μια εξήγηση σελίδας στα δεξιά.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Υπό ανάπτυξη, θα είναι σύντομα online',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'Η τεχνητή νοημοσύνη δημιουργεί διαφάνειες, με έναν χάρτη στα αριστερά για σύγκριση και μια εξήγηση σελίδας στα δεξιά.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'Υπό ανάπτυξη, θα είναι σύντομα online',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Ευκρίνεια περιήγησης',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Με κύριο υποκατάστημα',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Τα κλαδιά πρώτου επιπέδου διδάσκονται βήμα-βήμα και ο ρυθμός είναι πιο σταθερός.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Τα κλαδιά πρώτου επιπέδου διδάσκονται βήμα-βήμα και ο ρυθμός είναι πιο σταθερός.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Κόμβος με κόμβο',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Πηγαίνετε βαθιά σε κάθε κόμβο, κατάλληλο για εντατική ανάγνωση.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Πηγαίνετε βαθιά σε κάθε κόμβο, κατάλληλο για εντατική ανάγνωση.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Στυλ παρουσίασης',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Universal διαφάνειες',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'έκθεση μαυροπίνακα',
@@ -1185,10 +1418,13 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'εντατικό διάβασμα',
   'canvas.mindClassroom.settings.tone.examples': 'Πλούσια παραδείγματα',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Περίγραμμα εξέτασης',
-  'canvas.mindClassroom.lecture.needDiagram': 'Δημιουργήστε έναν νοητικό χάρτη στον καμβά πριν ξεκινήσετε την εξήγηση.',
-  'canvas.mindClassroom.lecture.emptySteps': 'Δεν υπάρχουν κόμβοι για να εξηγηθούν στον τρέχοντα χάρτη.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Δημιουργήστε έναν νοητικό χάρτη στον καμβά πριν ξεκινήσετε την εξήγηση.',
+  'canvas.mindClassroom.lecture.emptySteps':
+    'Δεν υπάρχουν κόμβοι για να εξηγηθούν στον τρέχοντα χάρτη.',
   'canvas.mindClassroom.lecture.cancelled': 'Η ουρά εκμάθησης έχει ακυρωθεί.',
-  'canvas.mindClassroom.lecture.queueFailed': 'Η προετοιμασία του εκπαιδευτικού προγράμματος απέτυχε, δοκιμάστε ξανά αργότερα.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Η προετοιμασία του εκπαιδευτικού προγράμματος απέτυχε, δοκιμάστε ξανά αργότερα.',
   'canvas.mindClassroom.lecture.pause': 'παύση',
   'canvas.mindClassroom.lecture.resume': 'συνεχίζω',
   'canvas.mindClassroom.lecture.prev': 'Προηγούμενη ενότητα',
@@ -1197,34 +1433,60 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Απενεργοποιήστε την ανάγνωση δυνατά',
   'canvas.mindClassroom.lecture.unmute': 'Ξεκινήστε να διαβάζετε δυνατά',
   'canvas.mindClassroom.lecture.script.noBranches': 'Μερικά σημεία',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Δεν υπάρχουν ακόμη περισσότερες λεπτομέρειες για αυτόν τον κλάδο.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Γεια σας συμμαθητές. Σήμερα μαθαίνουμε γύρω από το "{topic}", αντιμετωπίζοντας το κοινό "{audience}" και ξεδιπλώνουμε στο ρυθμό του "{mastery}". Η όλη εικόνα περιλαμβάνει κυρίως: {branches}. Κοιτάξτε πρώτα τη συνολική εικόνα και μετά ξεχωρίστε την κομμάτι-κομμάτι.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Πρώτα σκεφτείτε το "{topic}" ως τίτλο μιας ιστορίας. Αντιμετωπίζοντας το "{audience}", θα πάμε από την όλη εικόνα στις λεπτομέρειες: υπάρχουν αυτά τα κεφάλαια στην ιστορία-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Ας δούμε πρώτα το "{topic}" μαζί. Αν ήσασταν "{audience}", ποια μέρη θα παρατηρούσατε πρώτα; Η όλη εικόνα περιλαμβάνει χονδρικά: {branches}. Κατεβήκαμε κάνοντας ερωτήσεις και απαντώντας σε ερωτήσεις.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Μην βιαστείτε να απομνημονεύσετε ακόμα το συμπέρασμα. Αντιμέτωποι με το "{topic}", γιατί πιστεύετε ότι αξίζει να κάνετε μια φωτογραφία; Ακολουθούμε το βάθος του "{mastery}" και ζητάμε από αυτούς τους κλάδους: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'Ρίξτε μια γρήγορη ματιά στο "{topic}" ({audience}). Κορμός: {branches}. Στη συνέχεια, φτάστε ένα προς ένα στο σημείο.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Εντατικό άνοιγμα ανάγνωσης: Το θέμα είναι "{topic}". Παρακαλούμε κατανοήστε πρώτα τη συνολική δομή - {branches} - και μετά διαβάστε την προσεκτικά σε κάθε κλάδο. Ρύθμιση κοινού: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Ξεκινήστε με ένα παράδειγμα. Το θέμα "{topic}" μπορεί να θεωρηθεί ως μια σκηνή στη ζωή ή στην τάξη. τα κλαδιά ολόκληρης της εικόνας είναι σαν διαφορετικές σκηνές: {branches}. Κοινό: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Επισκόπηση σημείων δοκιμής: "{topic}". Καταγράψτε τα κύρια σημεία σύμφωνα με το περίγραμμα——{branches}. Η δυσκολία ευθυγραμμίζεται στο "{audience}" και ο ρυθμός είναι "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Υποκατάστημα {index}/{total}: Δείτε το "{title}". Επίσης από κάτω: {children}. Ανατρέξτε στη θέση του χάρτη για να κατανοήσετε το ρόλο αυτής της ενότητας στο σύνολο.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Η ιστορία φτάνει στο κεφάλαιο {index} "{title}". Εμφανίστηκε σε αυτό το κεφάλαιο: {children}. Σκεφτείτε πώς προωθούν τη συνολική πλοκή της εικόνας.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Επιτρέψτε μου να σας κάνω μια ερώτηση: Όταν αναφέρετε το "{title}", τι σκέφτεστε; Το διάγραμμα δίνει: {children}. Ας συγκρίνουμε ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Επακόλουθη ερώτηση: Γιατί το "{title}" πρέπει να είναι ξεχωριστό υποκατάστημα; Ποια είναι η σχέση του με το υποσημείο "{children}"; Απαντήστε πρώτα μόνοι σας και μετά ανατρέξτε στον χάρτη ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode':
+    'Δεν υπάρχουν ακόμη περισσότερες λεπτομέρειες για αυτόν τον κλάδο.',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Γεια σας συμμαθητές. Σήμερα μαθαίνουμε γύρω από το "{topic}", αντιμετωπίζοντας το κοινό "{audience}" και ξεδιπλώνουμε στο ρυθμό του "{mastery}". Η όλη εικόνα περιλαμβάνει κυρίως: {branches}. Κοιτάξτε πρώτα τη συνολική εικόνα και μετά ξεχωρίστε την κομμάτι-κομμάτι.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Πρώτα σκεφτείτε το "{topic}" ως τίτλο μιας ιστορίας. Αντιμετωπίζοντας το "{audience}", θα πάμε από την όλη εικόνα στις λεπτομέρειες: υπάρχουν αυτά τα κεφάλαια στην ιστορία-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Ας δούμε πρώτα το "{topic}" μαζί. Αν ήσασταν "{audience}", ποια μέρη θα παρατηρούσατε πρώτα; Η όλη εικόνα περιλαμβάνει χονδρικά: {branches}. Κατεβήκαμε κάνοντας ερωτήσεις και απαντώντας σε ερωτήσεις.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Μην βιαστείτε να απομνημονεύσετε ακόμα το συμπέρασμα. Αντιμέτωποι με το "{topic}", γιατί πιστεύετε ότι αξίζει να κάνετε μια φωτογραφία; Ακολουθούμε το βάθος του "{mastery}" και ζητάμε από αυτούς τους κλάδους: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'Ρίξτε μια γρήγορη ματιά στο "{topic}" ({audience}). Κορμός: {branches}. Στη συνέχεια, φτάστε ένα προς ένα στο σημείο.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Εντατικό άνοιγμα ανάγνωσης: Το θέμα είναι "{topic}". Παρακαλούμε κατανοήστε πρώτα τη συνολική δομή - {branches} - και μετά διαβάστε την προσεκτικά σε κάθε κλάδο. Ρύθμιση κοινού: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Ξεκινήστε με ένα παράδειγμα. Το θέμα "{topic}" μπορεί να θεωρηθεί ως μια σκηνή στη ζωή ή στην τάξη. τα κλαδιά ολόκληρης της εικόνας είναι σαν διαφορετικές σκηνές: {branches}. Κοινό: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Επισκόπηση σημείων δοκιμής: "{topic}". Καταγράψτε τα κύρια σημεία σύμφωνα με το περίγραμμα——{branches}. Η δυσκολία ευθυγραμμίζεται στο "{audience}" και ο ρυθμός είναι "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Υποκατάστημα {index}/{total}: Δείτε το "{title}". Επίσης από κάτω: {children}. Ανατρέξτε στη θέση του χάρτη για να κατανοήσετε το ρόλο αυτής της ενότητας στο σύνολο.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Η ιστορία φτάνει στο κεφάλαιο {index} "{title}". Εμφανίστηκε σε αυτό το κεφάλαιο: {children}. Σκεφτείτε πώς προωθούν τη συνολική πλοκή της εικόνας.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Επιτρέψτε μου να σας κάνω μια ερώτηση: Όταν αναφέρετε το "{title}", τι σκέφτεστε; Το διάγραμμα δίνει: {children}. Ας συγκρίνουμε ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Επακόλουθη ερώτηση: Γιατί το "{title}" πρέπει να είναι ξεχωριστό υποκατάστημα; Ποια είναι η σχέση του με το υποσημείο "{children}"; Απαντήστε πρώτα μόνοι σας και μετά ανατρέξτε στον χάρτη ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'Διαβάστε το "{title}" εντατικά. Διαβάστε τις δευτερεύουσες πληροφορίες μία προς μία: {children}. Αυτός ο κλάδος βρίσκεται στην παράγραφο {index}/{total}. Προσοχή στη διατύπωση και στο επίπεδο.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'Δώστε ένα παράδειγμα για να κατανοήσετε το "{title}": μπορείτε να το σκεφτείτε ως μια συγκεκριμένη σκηνή με {children} μέσα. Βρισκόμαστε στο υποκατάστημα {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Σημείο δοκιμής {index}/{total}: "{title}". Δευτερεύοντα σημεία: {children}. Κατά την αναθεώρηση, απομνημονεύστε πρώτα τον τίτλο και μετά συμπληρώστε τις λεπτομέρειες.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Συνολική κριτική: Μόλις γνωρίσαμε τον σκελετό του "{topic}". Συνιστάται να σαρώσετε ξανά ολόκληρη την εικόνα, να σημειώσετε δύο ή τρία σημεία που δεν σας είναι ακόμα οικεία και να ξεκινήσετε από εκεί την επόμενη φορά.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Συμπέρασμα κριτικής: Μπορείτε να επαναλάβετε τα κύρια σημεία κλείνοντας το βιβλίο "{topic}"; Εάν ένα τμήμα κολλήσει, απλώς επιστρέψτε στο τμήμα του χάρτη και περάστε το ξανά.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Προετοιμασία και κλείσιμο μαθήματος: Όταν διδάσκετε το "{topic}" στο "{audience}", μπορείτε να ακολουθήσετε τη σειρά του χάρτη: άνοιγμα - επέκταση - κλείσιμο. Μπορείτε επίσης να χωρίσετε ένα συγκεκριμένο κλάδο σε ερωτήσεις τάξης.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Περιγράψτε το θέμα ή τις απαιτήσεις τροποποίησης με μία πρόταση και δημιουργήστε και προσαρμόστε έξυπνα τον χάρτη',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'Διαβάστε το "{title}" εντατικά. Διαβάστε τις δευτερεύουσες πληροφορίες μία προς μία: {children}. Αυτός ο κλάδος βρίσκεται στην παράγραφο {index}/{total}. Προσοχή στη διατύπωση και στο επίπεδο.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'Δώστε ένα παράδειγμα για να κατανοήσετε το "{title}": μπορείτε να το σκεφτείτε ως μια συγκεκριμένη σκηνή με {children} μέσα. Βρισκόμαστε στο υποκατάστημα {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Σημείο δοκιμής {index}/{total}: "{title}". Δευτερεύοντα σημεία: {children}. Κατά την αναθεώρηση, απομνημονεύστε πρώτα τον τίτλο και μετά συμπληρώστε τις λεπτομέρειες.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Συνολική κριτική: Μόλις γνωρίσαμε τον σκελετό του "{topic}". Συνιστάται να σαρώσετε ξανά ολόκληρη την εικόνα, να σημειώσετε δύο ή τρία σημεία που δεν σας είναι ακόμα οικεία και να ξεκινήσετε από εκεί την επόμενη φορά.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Συμπέρασμα κριτικής: Μπορείτε να επαναλάβετε τα κύρια σημεία κλείνοντας το βιβλίο "{topic}"; Εάν ένα τμήμα κολλήσει, απλώς επιστρέψτε στο τμήμα του χάρτη και περάστε το ξανά.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Προετοιμασία και κλείσιμο μαθήματος: Όταν διδάσκετε το "{topic}" στο "{audience}", μπορείτε να ακολουθήσετε τη σειρά του χάρτη: άνοιγμα - επέκταση - κλείσιμο. Μπορείτε επίσης να χωρίσετε ένα συγκεκριμένο κλάδο σε ερωτήσεις τάξης.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Περιγράψτε το θέμα ή τις απαιτήσεις τροποποίησης με μία πρόταση και δημιουργήστε και προσαρμόστε έξυπνα τον χάρτη',
   'canvas.mindMapSideToolbar.documentSummary': 'Περίληψη εγγράφου',
-  'fileCenter.intro': 'Ένα πακέτο είναι μια συλλογή πηγών οργανωμένων για το τρέχον γράφημα. Όταν προσθέτετε αρχεία, σημειώσεις ή ιστοσελίδες, το διάγραμμα συμπληρώνει αυτόματα τους κλάδους με βάση αυτές τις πηγές.',
+  'fileCenter.intro':
+    'Ένα πακέτο είναι μια συλλογή πηγών οργανωμένων για το τρέχον γράφημα. Όταν προσθέτετε αρχεία, σημειώσεις ή ιστοσελίδες, το διάγραμμα συμπληρώνει αυτόματα τους κλάδους με βάση αυτές τις πηγές.',
   'fileCenter.defaultPackageName': 'Πακέτο δεδομένων χωρίς όνομα',
   'fileCenter.packageNameLabel': 'Όνομα πακέτου',
   'fileCenter.createPackage': 'Δημιουργήστε ένα πακέτο',
   'fileCenter.deletePackage': 'Διαγραφή πακέτου',
-  'fileCenter.confirmDeletePackage': 'Διαγραφή αυτού του πακέτου και όλων των πηγών του; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.',
+  'fileCenter.confirmDeletePackage':
+    'Διαγραφή αυτού του πακέτου και όλων των πηγών του; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.',
   'fileCenter.corpusStatus': 'Ευρετηριασμένες πηγές {completed}/{total}',
   'fileCenter.noSources': 'Δεν υπάρχει ακόμα πηγή, προσθέστε παρακάτω.',
   'fileCenter.addSource': 'προσθήκη πηγής',
@@ -1235,8 +1497,10 @@ export default {
   'fileCenter.pasteTitlePlaceholder': 'Τίτλος (προαιρετικό)',
   'fileCenter.pastePlaceholder': 'Επικόλληση σημειώσεων ή κειμένου ως πηγή…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
-  'fileCenter.webContentPlaceholder': 'Επικολλήστε ή εισαγάγετε το κείμενο της ιστοσελίδας ως πηγή…',
-  'fileCenter.saveDiagramForRag': 'Αποθηκεύστε πρώτα το γράφημα για να συσχετίσετε το πακέτο και να ενεργοποιήσετε την ανάκτηση RAG.',
+  'fileCenter.webContentPlaceholder':
+    'Επικολλήστε ή εισαγάγετε το κείμενο της ιστοσελίδας ως πηγή…',
+  'fileCenter.saveDiagramForRag':
+    'Αποθηκεύστε πρώτα το γράφημα για να συσχετίσετε το πακέτο και να ενεργοποιήσετε την ανάκτηση RAG.',
   'fileCenter.statusReady': 'Έτοιμο · Το RAG είναι ενεργοποιημένο',
   'fileCenter.statusPending': 'Προστέθηκε',
   'fileCenter.statusIndexing': 'Ευρετηρίαση…',
@@ -1244,7 +1508,8 @@ export default {
   'fileCenter.statusFailed': 'αποτυγχάνω',
   'fileCenter.chunkingTooltip': 'Μηχανές και λειτουργίες τεμαχισμού (H = Ιεραρχία)',
   'fileCenter.featureDisabledTitle': 'Ο χώρος γνώσης δεν είναι ενεργοποιημένος',
-  'fileCenter.featureDisabledHint': 'Οι περιλήψεις εγγράφων είναι διαθέσιμες όταν είναι ενεργοποιημένη η λειτουργία Χώρος γνώσης.',
+  'fileCenter.featureDisabledHint':
+    'Οι περιλήψεις εγγράφων είναι διαθέσιμες όταν είναι ενεργοποιημένη η λειτουργία Χώρος γνώσης.',
   'fileCenter.createFailed': 'Αποτυχία δημιουργίας πακέτου',
   'fileCenter.updateFailed': 'Η ενημέρωση του πακέτου απέτυχε',
   'fileCenter.deleteFailed': 'Η διαγραφή απέτυχε',
@@ -1253,10 +1518,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Κλείστε το περίγραμμα',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Δεν υπάρχει ακόμα περιεχόμενο κόμβου',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'Ευφυής γενιά AI',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Κάντε διπλό κλικ στο κείμενο του κόμβου για να το τροποποιήσετε απευθείας σε πραγματικό χρόνο.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Χρησιμοποιήστε το περίγραμμα για να επεξεργαστείτε τη δομή του χάρτη, σύρετε και αποθέστε για να προσαρμόσετε τη σειρά και επικολλήστε πολλές γραμμές για να τις προσθέσετε σε παρτίδες.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Σύρετε και αποθέστε για να προσαρμόσετε τη σειρά. τοποθετήστε το πάνω/κάτω από τον κόμβο για τη μεταφορά αδελφών και τοποθετήστε το στη μέση για τον θυγατρικό κόμβο',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Μετά την επιλογή του κόμβου και την επικόλληση πολλών γραμμών κειμένου, μπορούν να προστεθούν κόμβοι του ίδιου επιπέδου σε παρτίδες',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Κάντε διπλό κλικ στο κείμενο του κόμβου για να το τροποποιήσετε απευθείας σε πραγματικό χρόνο.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Χρησιμοποιήστε το περίγραμμα για να επεξεργαστείτε τη δομή του χάρτη, σύρετε και αποθέστε για να προσαρμόσετε τη σειρά και επικολλήστε πολλές γραμμές για να τις προσθέσετε σε παρτίδες.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Σύρετε και αποθέστε για να προσαρμόσετε τη σειρά. τοποθετήστε το πάνω/κάτω από τον κόμβο για τη μεταφορά αδελφών και τοποθετήστε το στη μέση για τον θυγατρικό κόμβο',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Μετά την επιλογή του κόμβου και την επικόλληση πολλών γραμμών κειμένου, μπορούν να προστεθούν κόμβοι του ίδιου επιπέδου σε παρτίδες',
   'canvas.mindMapPaste.inserted': '{count} έχουν εισαχθεί αδελφικοί κόμβοι',
   'canvas.mindMapPaste.truncated': 'Υπέρβαση του ορίου, έχουν εισαχθεί μόνο οι πρώτες 50 σειρές',
   'canvas.mindMapSideToolbar.realtimeSync': 'Συγχρονισμός σε πραγματικό χρόνο',
@@ -1266,40 +1535,53 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'διαγραφή κλάδου',
   'canvas.mindMapSideToolbar.expandBranch': 'Αναπτύξτε τον κλάδο',
   'canvas.mindMapSideToolbar.collapseBranch': 'κλείσιμο υποκαταστήματος',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Με βάση το τρέχον θέμα, επεκτείνετε έξυπνα τη δομή του νοητικού χάρτη σε μία πρόταση.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Με βάση το τρέχον θέμα, επεκτείνετε έξυπνα τη δομή του νοητικού χάρτη σε μία πρόταση.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Ανοίξτε το διάγραμμα κοίλου βραχίονα',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Βγείτε από το διάγραμμα βραχίονα με κοίλες',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Επαναφορά στην πλήρη εικόνα',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'εικονίδιο επαναφοράς',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Η Επαναφορά θα αντικαταστήσει την τρέχουσα εικόνα με την εικόνα πριν εισαγάγετε το hollowing. Οι κενοί κόμβοι θα συμπληρωθούν και το κείμενο που αλλάξατε θα καλυφθεί. Συνεχίζω;',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Επιλέξτε μια μέθοδο για να δημιουργήσετε ένα διάγραμμα σκαλωσιάς με κοιλότητα, κατάλληλο για εξάσκηση και ανασκόπηση στην τάξη.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Η Επαναφορά θα αντικαταστήσει την τρέχουσα εικόνα με την εικόνα πριν εισαγάγετε το hollowing. Οι κενοί κόμβοι θα συμπληρωθούν και το κείμενο που αλλάξατε θα καλυφθεί. Συνεχίζω;',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Επιλέξτε μια μέθοδο για να δημιουργήσετε ένα διάγραμμα σκαλωσιάς με κοιλότητα, κατάλληλο για εξάσκηση και ανασκόπηση στην τάξη.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Αφήστε όλα κενά',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Εκτός από το κεντρικό θέμα, όλοι οι άλλοι κόμβοι είναι κούφιοι και οι απαντήσεις αναφοράς εμφανίζονται κάτω από το διάγραμμα.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Εκτός από το κεντρικό θέμα, όλοι οι άλλοι κόμβοι είναι κούφιοι και οι απαντήσεις αναφοράς εμφανίζονται κάτω από το διάγραμμα.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Κοίλασε όλους τους κόμβους',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Τυχαία αφήνεται κενό',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Το σύστημα αποσπά αυτόματα περίπου το 20% των κόμβων τυχαία και η απάντηση αναφοράς εμφανίζεται κάτω από το διάγραμμα.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': 'Οι κόμβοι {count} έχουν κενωθεί · Esc για κλείσιμο',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Το σύστημα αποσπά αυτόματα περίπου το 20% των κόμβων τυχαία και η απάντηση αναφοράς εμφανίζεται κάτω από το διάγραμμα.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    'Οι κόμβοι {count} έχουν κενωθεί · Esc για κλείσιμο',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Προσαρμοσμένο κούφωμα',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Το ποντίκι μετατρέπεται σε σφυρί, κάντε κλικ στον κόμβο για να τον ανοίξετε. κάντε ξανά κλικ για επαναφορά.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Το ποντίκι μετατρέπεται σε σφυρί, κάντε κλικ στον κόμβο για να τον ανοίξετε. κάντε ξανά κλικ για επαναφορά.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Άνοιξε · Ανοίχθηκαν {count} κόμβοι',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Σε λειτουργία κοιλότητας · Κάντε κλικ στον κόμβο στον καμβά',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'Σε λειτουργία κοιλότητας · Κάντε κλικ στον κόμβο στον καμβά',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Προσαρμοσμένη λειτουργία νοκ-άουτ',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Κάντε κλικ στον κόμβο για κούφιο, κάντε ξανά κλικ για επαναφορά · Το {count} έχει κουφωθεί · Esc για έξοδο',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Κάντε κλικ στον κόμβο για κούφιο, κάντε ξανά κλικ για επαναφορά · Το {count} έχει κουφωθεί · Esc για έξοδο',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Φινίρισμα',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Ο κεντρικός κόμβος και ο κόμβος της δομής δεν μπορούν να κουφωθούν',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Ο κεντρικός κόμβος και ο κόμβος της δομής δεν μπορούν να κουφωθούν',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Κοίλαστε τους κόμβους',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Τυχαία κοιλότητα κόμβων',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Επαναφορά κειμένου κόμβου',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Απόκρυψη απαντήσεων αναφοράς',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Διατηρήστε τις απαντήσεις αναφοράς',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Όταν είναι κλειστό, η απάντηση δεν εμφανίζεται στον καμβά στην περιοχή νοκ-άουτ',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Όταν είναι κλειστό, η απάντηση δεν εμφανίζεται στον καμβά στην περιοχή νοκ-άουτ',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Απαντήσεις αναφοράς καμβά',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'επίδειξη',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'κρύβω',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Πλήκτρο συντόμευσης: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Ανοίξτε το MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Δημιουργήστε φύλλα μελέτης με ένα κλικ για να κάνετε την κριτική πιο αποτελεσματική',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Εξαγωγή σε PNG ή PDF, εκτύπωση και κοινή χρήση με μαθητές για εξάσκηση.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Δημιουργήστε φύλλα μελέτης με ένα κλικ για να κάνετε την κριτική πιο αποτελεσματική',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Εξαγωγή σε PNG ή PDF, εκτύπωση και κοινή χρήση με μαθητές για εξάσκηση.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'γνώριζε',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Μην το ξαναθυμίζεις',
   'diagram.flow.newCause': 'νέους λόγους',
@@ -1378,10 +1660,14 @@ export default {
   'editor.unsavedChanges': 'Υπάρχουν μη αποθηκευμένες αλλαγές',
   'editor.savedSuccess': 'σώθηκε',
   'editor.saveNeedsLogin': 'Παρακαλούμε συνδεθείτε και αποθηκεύστε',
-  'editor.saveWaitForGeneration': 'Περιμένετε μέχρι να ολοκληρωθεί η δημιουργία AI πριν την αποθήκευση.',
-  'editor.saveBlockedSubgraphPreview': 'Παρακαλούμε υιοθετήστε ή απορρίψτε την προεπισκόπηση δευτερεύουσας εικόνας AI πριν την αποθήκευση.',
-  'editor.saveBlockedCollabActive': 'Αποθηκεύστε τις αλλαγές ανά περίοδο συνεργασίας κατά τη διάρκεια της ζωντανής συνεργασίας',
-  'editor.saveBlockedCollabGuest': 'Μόνο ο οικοδεσπότης μπορεί να αποθηκεύσει κατά τη διάρκεια της συνεργασίας',
+  'editor.saveWaitForGeneration':
+    'Περιμένετε μέχρι να ολοκληρωθεί η δημιουργία AI πριν την αποθήκευση.',
+  'editor.saveBlockedSubgraphPreview':
+    'Παρακαλούμε υιοθετήστε ή απορρίψτε την προεπισκόπηση δευτερεύουσας εικόνας AI πριν την αποθήκευση.',
+  'editor.saveBlockedCollabActive':
+    'Αποθηκεύστε τις αλλαγές ανά περίοδο συνεργασίας κατά τη διάρκεια της ζωντανής συνεργασίας',
+  'editor.saveBlockedCollabGuest':
+    'Μόνο ο οικοδεσπότης μπορεί να αποθηκεύσει κατά τη διάρκεια της συνεργασίας',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Η αποθήκευση απέτυχε, δοκιμάστε ξανά',
   'editor.exportImage': 'Εξαγωγή εικόνων',
@@ -1390,7 +1676,8 @@ export default {
   'editor.redo': 'Ξανακάνω',
   'editor.saveDiagram': 'Αποθήκευση γραφήματος',
   'editor.selectDiagramType': 'Επιλέξτε τύπο γραφήματος',
-  'editor.slotsFull': 'Ο χώρος είναι γεμάτος και δεν είναι δυνατή η αυτόματη αποθήκευση. Διαγράψτε τα υπάρχοντα εικονίδια για να ελευθερώσετε χώρο.',
+  'editor.slotsFull':
+    'Ο χώρος είναι γεμάτος και δεν είναι δυνατή η αυτόματη αποθήκευση. Διαγράψτε τα υπάρχοντα εικονίδια για να ελευθερώσετε χώρο.',
   'editor.undo': 'Ματαίωση',
   'editor.zoomIn': 'μεγεθύνω',
   'editor.zoomOut': 'σμίκρυνση',
@@ -1415,6 +1702,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'γράφημα φυσαλίδων',
   'landing.diagramGrid.circle_map.desc': 'Συσχέτιση',
   'landing.diagramGrid.circle_map.title': 'κυκλικό διάγραμμα',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'Κατασκευή γνωστικού συστήματος',
   'landing.diagramGrid.concept_map.title': 'εννοιολογικός χάρτης',
   'landing.diagramGrid.double_bubble_map.desc': 'σύγκριση και αντίθεση',
@@ -1430,7 +1718,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'δέντρο διάγραμμα',
   'landing.diagramGrid.voice_notes.desc': 'Καταγραφή παραγόμενου χάρτη',
   'landing.diagramGrid.voice_notes.title': 'Φωνητικές σημειώσεις',
-  'landing.template.freePlaceholder': 'Περιγράψτε το θέμα ή τις δομικές απαιτήσεις, όπως κλάδους, βήματα, κατηγορίες...ή επιλέξτε ένα πρότυπο απεικόνισης από κάτω',
+  'landing.template.freePlaceholder':
+    'Περιγράψτε το θέμα ή τις δομικές απαιτήσεις, όπως κλάδους, βήματα, κατηγορίες...ή επιλέξτε ένα πρότυπο απεικόνισης από κάτω',
   'landing.template.slot.criterion': 'Κριτήρια ταξινόμησης',
   'landing.template.slot.event': 'συμβάν',
   'landing.template.slot.itemA': 'Πράγμα Α',
@@ -1446,26 +1735,31 @@ export default {
   'discovery.gallery.item3.title': 'Βήματα επίλυσης τετραγωνικών εξισώσεων μιας μεταβλητής',
   'discovery.gallery.item4.title': 'Η σχέση δύναμης και πεδίου',
   'mindgraphLanding.cancel': 'Ματαίωση',
-  'mindgraphLanding.codeFormatInvalid': 'Η μορφή κώδικα επίδειξης είναι εσφαλμένη (πρέπει να είναι xxx-xxx)',
+  'mindgraphLanding.codeFormatInvalid':
+    'Η μορφή κώδικα επίδειξης είναι εσφαλμένη (πρέπει να είναι xxx-xxx)',
   'mindgraphLanding.codeIncomplete': 'Εισαγάγετε τον πλήρη κωδικό επίδειξης',
   'mindgraphLanding.collaborate': 'Συνεργασία',
   'mindgraphLanding.dialogSchoolTitle': 'Συνεργασία στην πανεπιστημιούπολη',
   'mindgraphLanding.dialogSharedTitle': 'Συνεργαστείτε μαζί',
   'mindgraphLanding.import': 'εισαγωγή',
   'mindgraphLanding.languageMenuTitle': 'Γλώσσα (διεπαφή συγχρονισμένη με έξοδο AI)',
-  'mindgraphLanding.inputPlaceholder': 'Περιγράψτε το εικονίδιο σας ή επιλέξτε ένα συγκεκριμένο πρότυπο εικονιδίου παρακάτω...',
+  'mindgraphLanding.inputPlaceholder':
+    'Περιγράψτε το εικονίδιο σας ή επιλέξτε ένα συγκεκριμένο πρότυπο εικονιδίου παρακάτω...',
   'mindgraphLanding.join': 'συμμετέχω',
   'mindgraphLanding.joinFailed': 'Αποτυχία συμμετοχής',
   'mindgraphLanding.joinPresentationFailed': 'Αποτυχία συμμετοχής στο demo',
   'mindgraphLanding.joinedCollab': 'Εγγραφείτε στη συνεργασία: {title}',
   'mindgraphLanding.joinedPresentation': 'Συμμετείχε στο demo: {title}',
-  'mindgraphLanding.loadOrgSessionsFailed': 'Δεν είναι δυνατή η φόρτωση της συνεδρίας στην πανεπιστημιούπολη',
+  'mindgraphLanding.loadOrgSessionsFailed':
+    'Δεν είναι δυνατή η φόρτωση της συνεδρίας στην πανεπιστημιούπολη',
   'mindgraphLanding.networkError': 'σφάλμα δικτύου',
   'mindgraphLanding.networkErrorJoin': 'Σφάλμα δικτύου, η σύνδεση απέτυχε',
-  'mindgraphLanding.orgSessionsEmpty': 'Αυτήν τη στιγμή δεν υπάρχουν συνεδρίες συνεργασίας εντός της πανεπιστημιούπολης για συμμετοχή (απαιτείται από τους συναδέλφους να έχουν ενεργοποιημένη τη "συνεργασία στην πανεπιστημιούπολη").',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Αυτήν τη στιγμή δεν υπάρχουν συνεδρίες συνεργασίας εντός της πανεπιστημιούπολης για συμμετοχή (απαιτείται από τους συναδέλφους να έχουν ενεργοποιημένη τη "συνεργασία στην πανεπιστημιούπολη").',
   'mindgraphLanding.participantsOnline': '{n} άτομα στο διαδίκτυο',
   'mindgraphLanding.schoolCollab': 'Συνεργασία στην πανεπιστημιούπολη',
-  'mindgraphLanding.sharedCodeHint': 'Εισαγάγετε τον κωδικό πρόσκλησης (xxx-xxx) για να συμμετάσχετε στη συνεδρία συνεργασίας του άλλου μέρους.',
+  'mindgraphLanding.sharedCodeHint':
+    'Εισαγάγετε τον κωδικό πρόσκλησης (xxx-xxx) για να συμμετάσχετε στη συνεδρία συνεργασίας του άλλου μέρους.',
   'mindgraphLanding.sharedCollab': 'Συνεργαστείτε μαζί',
   'mindgraphLanding.joinDiagramEdit': 'Προσθήκη προγράμματος επεξεργασίας εικονιδίων',
   'mindgraphLanding.welcome': '{username}Γεια σας, είμαι βοηθός διαγράμματος σκέψης MindGraph AI',
@@ -1520,17 +1814,29 @@ export default {
   'canvas.ribbon.tabTeachingHint': 'Φύλλα εργασίας και επιδείξεις',
   'canvas.ribbon.tabResearchHint': 'Ενδοσχολική και διασχολική συνεργασία',
   'canvas.ribbon.tip.structure': 'Εναλλαγή ισορροπημένης ή δεξιάς ανάπτυξης διάταξης',
-  'canvas.ribbon.tip.save': 'Αποθηκεύστε αυτόν τον νοητικό χάρτη και καταγράψτε μια ιστορική έκδοση',
+  'canvas.ribbon.tip.save':
+    'Αποθηκεύστε αυτόν τον νοητικό χάρτη και καταγράψτε μια ιστορική έκδοση',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Καθαρίστε τον καμβά και επιστρέψτε στον κενό χάρτη',
-  'canvas.ribbon.tip.formatPainter': 'Αντιγράψτε το στυλ του κόμβου και κάντε κλικ σε άλλους κόμβους',
+  'canvas.ribbon.tip.formatPainter':
+    'Αντιγράψτε το στυλ του κόμβου και κάντε κλικ σε άλλους κόμβους',
   'canvas.ribbon.tip.appearance': 'Αλλαγή χρωμάτων και στυλ χάρτη',
   'canvas.ribbon.tip.numbering': 'Εμφάνιση ή απόκρυψη του αριθμού του κύριου υποκαταστήματος',
   'canvas.ribbon.tip.insert': 'Προσθέστε γραμμές σχέσεων, περιλήψεις ή τύπους',
   'canvas.ribbon.tip.topicGenerate': 'Δημιουργήστε έναν ολόκληρο χάρτη από ένα κεντρικό θέμα',
-  'canvas.ribbon.tip.docGenerate': 'Ανεβάστε ένα αρχείο ή επικολλήστε κείμενο για να δημιουργήσετε έναν χάρτη',
+  'canvas.ribbon.tip.docGenerate':
+    'Ανεβάστε ένα αρχείο ή επικολλήστε κείμενο για να δημιουργήσετε έναν χάρτη',
   'canvas.ribbon.tip.webGenerate': 'Ανιχνεύστε ιστοσελίδες και δημιουργήστε χάρτες',
   'canvas.ribbon.tip.voiceSummary': 'Δημιουργία χάρτη μετά την εγγραφή',
-  'canvas.ribbon.tip.waterfall': 'Προτείνετε κλάδους για τον επιλεγμένο κόμβο - μπορούν να συρθούν στον καμβά',
+  'canvas.ribbon.tip.waterfall':
+    'Προτείνετε κλάδους για τον επιλεγμένο κόμβο - μπορούν να συρθούν στον καμβά',
   'canvas.ribbon.tip.oneSentence': 'Περιγράψτε το θέμα ή την τροποποίηση με μία πρόταση',
   'canvas.ribbon.tip.aiSubgraph': 'Αναπτύξτε τον υποκλάδο από τον επιλεγμένο κόμβο',
   'canvas.ribbon.tip.addChild': 'Προσθέστε ένα υποθέμα κάτω από τον επιλεγμένο κόμβο',
@@ -1538,25 +1844,30 @@ export default {
   'canvas.ribbon.tip.deleteNode': 'Διαγράψτε τον επιλεγμένο κόμβο και τους θυγατρικούς του κόμβους',
   'canvas.ribbon.tip.import': 'Εισαγωγή νοητικών χαρτών από αρχεία',
   'canvas.ribbon.tip.export': 'Εξαγωγή ως εικόνα, έγγραφο ή κοινή χρήση',
-  'canvas.ribbon.tip.learningSheet': 'Επιλέξτε κόμβους από τον χάρτη για να δημιουργήσετε ένα φύλλο μελέτης',
+  'canvas.ribbon.tip.learningSheet':
+    'Επιλέξτε κόμβους από τον χάρτη για να δημιουργήσετε ένα φύλλο μελέτης',
   'canvas.ribbon.tip.presentation': 'Επίδειξη αυτού του χάρτη σε πλήρη οθόνη',
   'canvas.ribbon.tip.explain': 'Αφήστε το AI να ερμηνεύσει επιλεγμένους κόμβους',
   'canvas.ribbon.tip.classroom': 'Αφήστε τον δάσκαλο της AI να σας καθοδηγήσει σε αυτόν τον χάρτη',
-  'canvas.ribbon.tip.collabOrg': 'Προσκαλέστε συναδέλφους από το σχολείο μας να επεξεργαστούμε μαζί',
+  'canvas.ribbon.tip.collabOrg':
+    'Προσκαλέστε συναδέλφους από το σχολείο μας να επεξεργαστούμε μαζί',
   'canvas.ribbon.tip.collabCross': 'Συνεργαστείτε σε σχολεία για να επεξεργαστείτε αυτόν τον χάρτη',
   'canvas.ribbon.tip.collabOff': 'Τερματισμός της τρέχουσας συνεδρίας συνεργασίας',
   'canvas.ribbon.teachStudents': 'πείτε στους μαθητές',
   'canvas.ribbon.teachStudentsTip': 'Πώς διδάσκετε αυτό το διάγραμμα στους μαθητές;',
   'canvas.ribbon.shareToSeminar': 'Μοιραστείτε τον διδακτικό και ερευνητικό σύλλογο',
-  'canvas.ribbon.shareToSeminarTip': 'Στείλτε τον τρέχοντα αποθηκευμένο χάρτη σε ένα σεμινάριο που βρίσκεται σε εξέλιξη',
+  'canvas.ribbon.shareToSeminarTip':
+    'Στείλτε τον τρέχοντα αποθηκευμένο χάρτη σε ένα σεμινάριο που βρίσκεται σε εξέλιξη',
   'canvas.ribbon.shareToSeminarEmpty': 'Δεν υπάρχουν ακόμη σεμινάρια σε εξέλιξη',
-  'canvas.ribbon.shareToSeminarHint': 'Ξεκινήστε ή συμμετάσχετε πρώτα σε ένα σεμινάριο διδασκαλίας για το MindMate και μετά επιστρέψτε για να μοιραστείτε αυτόν τον χάρτη.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Ξεκινήστε ή συμμετάσχετε πρώτα σε ένα σεμινάριο διδασκαλίας για το MindMate και μετά επιστρέψτε για να μοιραστείτε αυτόν τον χάρτη.',
   'canvas.ribbon.shareToSeminarConfirm': 'μερίδιο',
   'canvas.ribbon.shareToSeminarNote': 'ΥΓ (προαιρετικό)',
   'canvas.ribbon.shareToSeminarDone': 'Κοινή χρήση στο "{title}"',
   'canvas.ribbon.shareToSeminarFailed': 'Η κοινή χρήση απέτυχε, δοκιμάστε ξανά',
   'canvas.ribbon.shareToSeminarNeedSave': 'Αποθηκεύστε πρώτα αυτόν τον χάρτη',
-  'canvas.ribbon.shareToSeminarLogin': 'Πρέπει να συνδεθείτε για να μοιραστείτε το φόρουμ διδασκαλίας και έρευνας',
+  'canvas.ribbon.shareToSeminarLogin':
+    'Πρέπει να συνδεθείτε για να μοιραστείτε το φόρουμ διδασκαλίας και έρευνας',
   'canvas.ribbon.tip.bold': 'Κάντε το κείμενο του επιλεγμένου κόμβου με έντονη γραφή',
   'canvas.ribbon.tip.italic': 'Ορίστε το επιλεγμένο κείμενο κόμβου σε πλάγια γράμματα',
   'canvas.ribbon.tip.alignLeft': 'Κείμενο κόμβου αριστερά στοιχισμένο',
@@ -1582,7 +1893,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Το στιγμιότυπο έχει μετονομαστεί',
   'canvas.ribbon.historyRenameFailed': 'Η μετονομασία απέτυχε, δοκιμάστε ξανά',
   'canvas.ribbon.historyDelete': 'Διαγραφή στιγμιότυπου',
-  'canvas.ribbon.historyDeleteConfirm': 'Είστε βέβαιοι ότι θέλετε να διαγράψετε το "{name}"; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'Είστε βέβαιοι ότι θέλετε να διαγράψετε το "{name}"; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.',
   'canvas.ribbon.historyEmpty': 'Μετά την αποθήκευση, η ιστορική έκδοση θα εμφανιστεί εδώ',
   'canvas.ribbon.historyRestoreUndo': 'Πριν επαναφέρετε την τρέχουσα έκδοση',
   'canvas.ribbon.groupDanger': 'επαναφορά',
@@ -1615,28 +1927,36 @@ export default {
   'canvas.ribbon.docGenerate': 'Δημιουργία εγγράφων',
   'canvas.ribbon.webGenerate': 'Δημιουργία συνδέσμων Ιστού',
   'canvas.ribbon.voiceSummary': 'Περίληψη ηχογράφησης',
-  'canvas.ribbon.sourceLocked': 'Ο τρέχων χάρτης έχει χρησιμοποιήσει {source} ως πηγή. Δημιουργήστε έναν νέο χάρτη πριν αλλάξετε σε άλλη μέθοδο παραγωγής.',
+  'canvas.ribbon.sourceLocked':
+    'Ο τρέχων χάρτης έχει χρησιμοποιήσει {source} ως πηγή. Δημιουργήστε έναν νέο χάρτη πριν αλλάξετε σε άλλη μέθοδο παραγωγής.',
   'canvas.ribbon.sourceKind.doc': 'έγγραφο',
   'canvas.ribbon.sourceKind.web': 'Σύνδεσμος Ιστού',
   'canvas.ribbon.sourceKind.voice': 'εγγραφή',
   'canvas.ribbon.assocLine': 'σχετική γραμμή',
-  'canvas.ribbon.assocLineHint': 'Κάντε κλικ σε έναν άλλο κόμβο για να συνδεθείτε. Esc ή κενός καμβάς για ακύρωση.',
-  'canvas.ribbon.assocLineSameSide': 'Οι γραμμές συσχέτισης μπορούν να συνδέουν μόνο κόμβους στην ίδια πλευρά',
+  'canvas.ribbon.assocLineHint':
+    'Κάντε κλικ σε έναν άλλο κόμβο για να συνδεθείτε. Esc ή κενός καμβάς για ακύρωση.',
+  'canvas.ribbon.assocLineSameSide':
+    'Οι γραμμές συσχέτισης μπορούν να συνδέουν μόνο κόμβους στην ίδια πλευρά',
   'canvas.ribbon.assocLineDelete': 'Διαγραφή συσχετισμένων γραμμών',
   'canvas.ribbon.summary': 'περίληψη',
   'canvas.ribbon.insertImage': 'εικόνα',
   'canvas.ribbon.insertIcon': 'εικόνισμα',
   'canvas.ribbon.insertLink': 'Σύνδεσμος',
   'canvas.ribbon.makeLearningSheet': 'Φτιάξτε ένα φύλλο μελέτης',
-  'canvas.ribbon.makeLearningSheetHint': 'Δημιουργήστε φύλλα μελέτης με ένα κλικ για να κάνετε την κριτική πιο αποτελεσματική',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Δημιουργήστε φύλλα μελέτης με ένα κλικ για να κάνετε την κριτική πιο αποτελεσματική',
   'canvas.dragPractice.toolbar': 'Άσκηση μεταφοράς και απόθεσης',
-  'canvas.dragPractice.toolbarTip': 'Ολοκλήρωση μεταφοράς και απόθεσης στην τάξη: ανεξάρτητη κούφωση, μεταφορά κομματιών λέξεων πίσω στην εικόνα για επιθεώρηση',
+  'canvas.dragPractice.toolbarTip':
+    'Ολοκλήρωση μεταφοράς και απόθεσης στην τάξη: ανεξάρτητη κούφωση, μεταφορά κομματιών λέξεων πίσω στην εικόνα για επιθεώρηση',
   'canvas.dragPractice.title': 'Άσκηση μεταφοράς και απόθεσης',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Κάντε κλικ στον κόμβο για να τον κάνετε κενό · Επιλέχτηκε {count} · Κάντε κλικ παρακάτω για να ξεκινήσετε όταν τελειώσετε',
-  'canvas.dragPractice.pickThenStart': 'Κάντε κλικ στον κόμβο για να τον ορίσετε ως κενό χώρο και, στη συνέχεια, κάντε κλικ στο "Έναρξη εξάσκησης" στη δεξιά πλευρά',
+  'canvas.dragPractice.pickHint':
+    'Κάντε κλικ στον κόμβο για να τον κάνετε κενό · Επιλέχτηκε {count} · Κάντε κλικ παρακάτω για να ξεκινήσετε όταν τελειώσετε',
+  'canvas.dragPractice.pickThenStart':
+    'Κάντε κλικ στον κόμβο για να τον ορίσετε ως κενό χώρο και, στη συνέχεια, κάντε κλικ στο "Έναρξη εξάσκησης" στη δεξιά πλευρά',
   'canvas.dragPractice.start': 'Ξεκινήστε την εξάσκηση',
   'canvas.dragPractice.restart': 'επανεκκίνηση',
   'canvas.dragPractice.restarted': 'Οι προπονήσεις ξεκίνησαν ξανά',
@@ -1644,13 +1964,18 @@ export default {
   'canvas.dragPractice.allDone': 'Όλα έτοιμα, φοβερά!',
   'canvas.dragPractice.needBlanks': 'Επιλέξτε πρώτα τουλάχιστον μία θέση εξάσκησης',
   'canvas.dragPractice.fullBlankTitle': 'κούφιο όλα',
-  'canvas.dragPractice.fullBlankDesc': 'Κρατήστε τον κεντρικό κόμβο και ρυθμίστε όλους τους υπόλοιπους να αδειάζουν πριν ξεκινήσετε',
+  'canvas.dragPractice.fullBlankDesc':
+    'Κρατήστε τον κεντρικό κόμβο και ρυθμίστε όλους τους υπόλοιπους να αδειάζουν πριν ξεκινήσετε',
   'canvas.dragPractice.randomTitle': 'τυχαία κοιλότητα',
-  'canvas.dragPractice.randomDesc': 'Ξεκινήστε επιλέγοντας τυχαία ορισμένους κόμβους ως κενές θέσεις.',
+  'canvas.dragPractice.randomDesc':
+    'Ξεκινήστε επιλέγοντας τυχαία ορισμένους κόμβους ως κενές θέσεις.',
   'canvas.dragPractice.customTitle': 'Χειροκίνητο κλικ',
-  'canvas.dragPractice.customDesc': 'Κάντε κλικ σε ένα κενό χώρο στον καμβά για να ξεκινήσετε την εξάσκηση',
-  'canvas.dragPractice.protectedNode': 'Οι κεντρικοί κόμβοι δεν μπορούν να χρησιμοποιηθούν ως χώροι εξάσκησης',
-  'canvas.dragPractice.emptyNode': 'Οι άδειοι κόμβοι δεν μπορούν να χρησιμοποιηθούν ως υποδοχές πρακτικής',
+  'canvas.dragPractice.customDesc':
+    'Κάντε κλικ σε ένα κενό χώρο στον καμβά για να ξεκινήσετε την εξάσκηση',
+  'canvas.dragPractice.protectedNode':
+    'Οι κεντρικοί κόμβοι δεν μπορούν να χρησιμοποιηθούν ως χώροι εξάσκησης',
+  'canvas.dragPractice.emptyNode':
+    'Οι άδειοι κόμβοι δεν μπορούν να χρησιμοποιηθούν ως υποδοχές πρακτικής',
   'canvas.ribbon.selectTwoNodes': 'Επιλέξτε πρώτα δύο κόμβους',
   'canvas.ribbon.insertComingSoon': 'Η δυνατότητα εισαγωγής θα είναι διαθέσιμη σύντομα',
   'canvas.ribbon.summaryNeedSiblings': 'Επιλέξτε διαδοχικούς κόμβους στον ίδιο γονικό κόμβο',
@@ -1662,14 +1987,16 @@ export default {
   'canvas.ribbon.imageUrl': 'Διεύθυνση εικόνας',
   'canvas.ribbon.imagePick': 'Επιλέξτε εικόνα',
   'canvas.ribbon.imageInvalid': 'Εισαγάγετε μια έγκυρη διεύθυνση εικόνας ή επιλέξτε ένα αρχείο',
-  'canvas.ribbon.imageTooLarge': 'Η εικόνα είναι πολύ μεγάλη, αλλάξτε το αρχείο σε μικρότερο ή χρησιμοποιήστε τη διεύθυνση URL',
+  'canvas.ribbon.imageTooLarge':
+    'Η εικόνα είναι πολύ μεγάλη, αλλάξτε το αρχείο σε μικρότερο ή χρησιμοποιήστε τη διεύθυνση URL',
   'canvas.ribbon.imageConfirm': 'προσθέστε εικόνα',
   'canvas.ribbon.clearIcon': 'αφαιρέστε το εικονίδιο',
   'canvas.ribbon.openLink': 'ανοιχτός σύνδεσμος',
   'canvas.ribbon.enlargeImage': 'Κάντε κλικ για μεγέθυνση της εικόνας',
   'canvas.ribbon.aiHero.doc.ribbon': 'Διευκρίνιση εγγράφων',
   'canvas.ribbon.aiHero.doc.title': 'Μεταφόρτωση εγγράφων',
-  'canvas.ribbon.aiHero.doc.line1': 'Μετατρέψτε έγγραφα σε χάρτες μυαλού για να βελτιώσετε έξυπνα τα βασικά σημεία',
+  'canvas.ribbon.aiHero.doc.line1':
+    'Μετατρέψτε έγγραφα σε χάρτες μυαλού για να βελτιώσετε έξυπνα τα βασικά σημεία',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Ιστοσελίδα ανάγνωσης χάρτη',
   'canvas.ribbon.aiHero.web.title': 'Μεταγραφή συνδέσμων Ιστού',
@@ -1681,31 +2008,39 @@ export default {
   'canvas.ribbon.aiHero.voice.line2': 'Ταυτόχρονη μετάφραση και έξυπνη περίληψη βασικών σημείων',
   'canvas.ribbon.aiHero.chat.ribbon': 'Εισαγωγή συνομιλίας',
   'canvas.ribbon.aiHero.chat.title': 'Εισαγωγή ιστορικού συνομιλίας',
-  'canvas.ribbon.aiHero.chat.line1': 'Συνδέστε τη συσκευή ανάγνωσης χρησιμοποιώντας τον κωδικό σύζευξης',
+  'canvas.ribbon.aiHero.chat.line1':
+    'Συνδέστε τη συσκευή ανάγνωσης χρησιμοποιώντας τον κωδικό σύζευξης',
   'canvas.ribbon.aiHero.chat.line2': 'Εισαγάγετε συνομιλίες και δημιουργήστε χάρτες με ένα κλικ',
   'canvas.ribbon.aiHero.classroom.ribbon': 'τεχνούργημα μάθησης',
   'canvas.ribbon.aiHero.classroom.title': 'Ανοίξτε το Thinking Lecture Hall',
-  'canvas.ribbon.aiHero.classroom.line1': 'Αφήστε τον δάσκαλο της τεχνητής νοημοσύνης να σας μιλήσει γύρω από αυτόν τον νοητικό χάρτη',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'Αφήστε τον δάσκαλο της τεχνητής νοημοσύνης να σας μιλήσει γύρω από αυτόν τον νοητικό χάρτη',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Ανοίξτε το στήριγμα',
   'canvas.ribbon.aiHero.learningSheet.title': 'Διάγραμμα κοίλης αγκύλης',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Επιλέξτε τυχαία ή προσαρμοσμένη κούφωση, κατάλληλη για εξάσκηση και επανεξέταση στην τάξη',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Επιλέξτε τυχαία ή προσαρμοσμένη κούφωση, κατάλληλη για εξάσκηση και επανεξέταση στην τάξη',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'καταιγισμός ιδεών',
   'canvas.ribbon.aiHero.brainstorm.title': 'Καταιγισμός ιδεών AI',
-  'canvas.ribbon.aiHero.brainstorm.line1': 'Επιλέξτε τον κόμβο για τη δημιουργία προτάσεων διακλάδωσης',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'Ελέγξτε το και εφαρμόστε το στον χάρτη ή σύρετέ το στον καμβά.',
+  'canvas.ribbon.aiHero.brainstorm.line1':
+    'Επιλέξτε τον κόμβο για τη δημιουργία προτάσεων διακλάδωσης',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'Ελέγξτε το και εφαρμόστε το στον χάρτη ή σύρετέ το στον καμβά.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Αλλαγή διαλόγου',
   'canvas.ribbon.aiHero.oneSentence.title': 'Τροποποίηση συνομιλίας',
-  'canvas.ribbon.aiHero.oneSentence.line1': 'Περιγράψτε το θέμα ή το αίτημα τροποποίησης με μία πρόταση',
+  'canvas.ribbon.aiHero.oneSentence.line1':
+    'Περιγράψτε το θέμα ή το αίτημα τροποποίησης με μία πρόταση',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Δημιουργήστε και προσαρμόστε έξυπνα χάρτες',
   'canvas.ribbon.aiHero.link.ribbon': 'εισάγω',
   'canvas.ribbon.aiHero.link.title': 'Προσθήκη συνδέσμου',
-  'canvas.ribbon.aiHero.link.line1': 'Το εμφανιζόμενο όνομα του κόμβου, η πλήρης διεύθυνση είναι κρυμμένα στο εικονίδιο συνδέσμου',
+  'canvas.ribbon.aiHero.link.line1':
+    'Το εμφανιζόμενο όνομα του κόμβου, η πλήρης διεύθυνση είναι κρυμμένα στο εικονίδιο συνδέσμου',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'εισάγω',
   'canvas.hero.image.title': 'προσθέστε εικόνα',
-  'canvas.hero.image.line1': 'Επικολλήστε τη διεύθυνση εικόνας ή επιλέξτε το αρχείο από τον τοπικό σας υπολογιστή',
+  'canvas.hero.image.line1':
+    'Επικολλήστε τη διεύθυνση εικόνας ή επιλέξτε το αρχείο από τον τοπικό σας υπολογιστή',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'εισάγω',
   'canvas.hero.icon.title': 'προσθήκη εικονιδίου',
@@ -1713,43 +2048,54 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'εισάγω',
   'canvas.hero.math.title': 'Εισαγάγετε τον τύπο',
-  'canvas.hero.math.line1': 'Χρησιμοποιήστε το πληκτρολόγιο τύπου για να εισέλθετε στο LaTeX και, στη συνέχεια, γράψτε τον κόμβο μετά την επιβεβαίωση.',
+  'canvas.hero.math.line1':
+    'Χρησιμοποιήστε το πληκτρολόγιο τύπου για να εισέλθετε στο LaTeX και, στη συνέχεια, γράψτε τον κόμβο μετά την επιβεβαίωση.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'συνεργασία',
   'canvas.hero.collab.title': 'Διαδικτυακή συνεργασία',
-  'canvas.hero.collab.line1': 'Ενεργοποιήστε τη συνεργασία μεταξύ του σχολείου ή του κωδικού πρόσκλησης για να προσκαλέσετε συναδέλφους να τροποποιήσουν μαζί τις εικόνες',
+  'canvas.hero.collab.line1':
+    'Ενεργοποιήστε τη συνεργασία μεταξύ του σχολείου ή του κωδικού πρόσκλησης για να προσκαλέσετε συναδέλφους να τροποποιήσουν μαζί τις εικόνες',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Εξαγωγή',
   'canvas.hero.worksheet.title': 'Εξαγωγή σε DOC/PDF',
-  'canvas.hero.worksheet.line1': 'Ορισμός επιλογών κεφαλίδας φύλλου μελέτης και χαρτιού, προεπισκόπηση και εξαγωγή',
+  'canvas.hero.worksheet.line1':
+    'Ορισμός επιλογών κεφαλίδας φύλλου μελέτης και χαρτιού, προεπισκόπηση και εξαγωγή',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Στοά',
   'canvas.hero.slotFull.title': 'Η γκαλερί είναι γεμάτη',
-  'canvas.hero.slotFull.line1': 'Διαγράψτε ένα υπάρχον εικονίδιο και αποθηκεύστε το τρέχον εικονίδιο',
+  'canvas.hero.slotFull.line1':
+    'Διαγράψτε ένα υπάρχον εικονίδιο και αποθηκεύστε το τρέχον εικονίδιο',
   'canvas.hero.slotFull.line2': '',
   'canvas.voiceCommandGuide.title': 'Οδηγός φωνητικών εντολών',
   'canvas.voiceCommandGuide.collapse': 'Σύμπτυξη οδηγού φωνητικών εντολών',
   'canvas.voiceCommandGuide.example.add_node': '"Προσθήκη υποκαταστήματος Κίνας"',
-  'canvas.voiceCommandGuide.example.auto_complete_branch': '"Ολοκληρώστε αυτό το κινεζικό υποκατάστημα"',
+  'canvas.voiceCommandGuide.example.auto_complete_branch':
+    '"Ολοκληρώστε αυτό το κινεζικό υποκατάστημα"',
   'canvas.voiceCommandGuide.example.auto_complete': '"Αυτόματη συμπλήρωση ολόκληρης της εικόνας"',
   'canvas.voiceCommandGuide.example.select_node': '"Επιλέξτε την Κίνα"',
-  'canvas.voiceCommandGuide.example.update_center': '«Αλλαγή θέματος στην επαγγελματική εκπαίδευση»',
+  'canvas.voiceCommandGuide.example.update_center':
+    '«Αλλαγή θέματος στην επαγγελματική εκπαίδευση»',
   'canvas.voiceCommandGuide.example.delete_node': '"Διαγραφή του κλάδου της Κίνας"',
   'canvas.voiceCommandGuide.example.explain_node': '"Εξήγησε την Κίνα"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations': '"Κάντε μια σύσταση συσχέτισης για αυτόν τον κόμβο."',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations':
+    '"Κάντε μια σύσταση συσχέτισης για αυτόν τον κόμβο."',
   'canvas.gestureGuide.dragNode': 'κινητό κόμβο',
   'canvas.gestureGuide.dragNodeHint': 'Σύρετε ένα δάχτυλο',
-  'canvas.gestureGuide.slashDeleteHint': 'Σύρετε από πάνω προς τα κάτω με ένα δάχτυλο ή αριστερό κλικ',
-  'canvas.gestureGuide.slashSiblingHint': 'Σύρετε προς τα αριστερά ή προς τα δεξιά με ένα δάχτυλο ή αριστερό κλικ',
+  'canvas.gestureGuide.slashDeleteHint':
+    'Σύρετε από πάνω προς τα κάτω με ένα δάχτυλο ή αριστερό κλικ',
+  'canvas.gestureGuide.slashSiblingHint':
+    'Σύρετε προς τα αριστερά ή προς τα δεξιά με ένα δάχτυλο ή αριστερό κλικ',
   'canvas.gestureGuide.slashChild': 'Προσθήκη θυγατρικού κόμβου',
-  'canvas.gestureGuide.slashChildHint': 'Σύρετε από κάτω προς τα πάνω με ένα δάχτυλο ή αριστερό κλικ',
+  'canvas.gestureGuide.slashChildHint':
+    'Σύρετε από κάτω προς τα πάνω με ένα δάχτυλο ή αριστερό κλικ',
   'canvas.inlineRecPicker.prevPage': 'Προηγούμενη σελίδα',
   'canvas.inlineRecPicker.nextPage': 'Επόμενη σελίδα',
   'canvas.toolbar.moreApps': 'Περισσότερες εφαρμογές',
   'canvas.topBar.shareCommunity': 'Κοινοποίηση στην κοινότητα',
   'canvas.hero.communityExport.ribbon': 'μερίδιο',
   'canvas.hero.communityExport.title': 'Κοινή χρήση στην κοινότητα',
-  'canvas.hero.communityExport.line1': 'Συμπληρώστε τον τίτλο και την κατηγορία, δημιουργήστε μια μικρογραφία και δημοσιεύστε την',
+  'canvas.hero.communityExport.line1':
+    'Συμπληρώστε τον τίτλο και την κατηγορία, δημιουργήστε μια μικρογραφία και δημοσιεύστε την',
   'canvas.hero.communityExport.line2': '',
   'canvas.hero.communityExport.editTitle': 'Επεξεργασία ανάρτησης κοινότητας',
 } as const

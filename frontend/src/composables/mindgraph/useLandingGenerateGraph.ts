@@ -17,6 +17,7 @@ import {
   shouldNotifyLandingError,
   topicPreviewFromPrompt,
 } from '@/composables/mindgraph/landingGenerateGraphErrors'
+import { DIAGRAM_COMING_SOON_HINT_KEY, isDiagramTypeComingSoon } from '@/config/diagramAvailability'
 import type { ModelLoadPhase } from '@/stores/llmResults'
 import { authFetch } from '@/utils/api'
 import {
@@ -226,6 +227,25 @@ export function useLandingGenerateGraph(options: {
     return { ok: true, result, diagramType }
   }
 
+  function rejectComingSoonGeneration(
+    parsed:
+      | { ok: true; result: GenerateGraphCompletePayload; diagramType: string }
+      | { ok: false; error: string; errorType?: string; showGuidance?: boolean }
+  ):
+    | { ok: true; result: GenerateGraphCompletePayload; diagramType: string }
+    | { ok: false; error: string; errorType?: string; showGuidance?: boolean } {
+    if (!parsed.ok || !isDiagramTypeComingSoon(parsed.diagramType)) {
+      return parsed
+    }
+    options.notify.warningKey(DIAGRAM_COMING_SOON_HINT_KEY)
+    resetLoadPhase()
+    return {
+      ok: false,
+      error: String(options.t(DIAGRAM_COMING_SOON_HINT_KEY)),
+      errorType: 'coming_soon',
+    }
+  }
+
   function failGeneration(
     error: string,
     errorType?: string,
@@ -306,11 +326,14 @@ export function useLandingGenerateGraph(options: {
               'generation'
             )
           }
-          const parsed = parseSuccessResult(completePayload)
+          const parsed = rejectComingSoonGeneration(parseSuccessResult(completePayload))
           if (parsed.ok) {
             noteOrgGenerationCacheResult(completePayload)
           }
           if (!parsed.ok) {
+            if (parsed.errorType === 'coming_soon') {
+              return parsed
+            }
             return failGeneration(
               parsed.error,
               parsed.errorType ||
@@ -351,11 +374,14 @@ export function useLandingGenerateGraph(options: {
       const result = (await response.json()) as GenerateGraphCompletePayload & {
         error_type?: string
       }
-      const parsed = parseSuccessResult(result)
+      const parsed = rejectComingSoonGeneration(parseSuccessResult(result))
       if (parsed.ok) {
         noteOrgGenerationCacheResult(result)
       }
       if (!parsed.ok) {
+        if (parsed.errorType === 'coming_soon') {
+          return parsed
+        }
         return failGeneration(
           parsed.error,
           parsed.errorType ||

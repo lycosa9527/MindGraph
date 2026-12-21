@@ -110,7 +110,6 @@ const trendOrg = ref<{
   expires_at?: string | null
   school_tier?: string | null
   extra_member_seats?: number
-  teaching_design_template_key?: string | null
   custom_llm_api_type?: string | null
   custom_llm_base_url?: string | null
   custom_llm_api_key_masked?: string | null
@@ -175,8 +174,6 @@ function openTrendModal(
     expires_at: row.expires_at as string | null | undefined,
     school_tier: row.school_tier as string | null | undefined,
     extra_member_seats: (row.extra_member_seats as number | undefined) ?? 0,
-    teaching_design_template_key:
-      (row.teaching_design_template_key as string | null | undefined) ?? null,
     custom_llm_api_type: row.custom_llm_api_type as string | null | undefined,
     custom_llm_base_url: row.custom_llm_base_url as string | null | undefined,
     custom_llm_api_key_masked: row.custom_llm_api_key_masked as string | null | undefined,
@@ -224,8 +221,6 @@ function syncTrendOrgFromSchools() {
       expires_at: updated.expires_at as string | null | undefined,
       school_tier: updated.school_tier as string | null | undefined,
       extra_member_seats: (updated.extra_member_seats as number | undefined) ?? 0,
-      teaching_design_template_key:
-        (updated.teaching_design_template_key as string | null | undefined) ?? null,
       dify_api_base_url: updated.dify_api_base_url as string | null | undefined,
       dify_api_key_masked: updated.dify_api_key_masked as string | null | undefined,
       dify_api_base_url_2: updated.dify_api_base_url_2 as string | null | undefined,
@@ -640,7 +635,6 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
       :org-expires-at="trendOrg?.expires_at"
       :org-school-tier="trendOrg?.school_tier"
       :org-extra-member-seats="trendOrg?.extra_member_seats ?? 0"
-      :org-teaching-design-template-key="trendOrg?.teaching_design_template_key"
       :org-custom-llm-api-type="trendOrg?.custom_llm_api_type"
       :org-custom-llm-base-url="trendOrg?.custom_llm_base_url"
       :org-custom-llm-api-key-masked="trendOrg?.custom_llm_api_key_masked"

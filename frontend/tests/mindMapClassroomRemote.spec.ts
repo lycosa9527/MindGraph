@@ -26,6 +26,8 @@ describe('mind map classroom remote', () => {
     expect(remote).toContain('useClassroomRemotePosition')
     expect(status).toContain('mindmap-ribbon-floating-toolbar')
     expect(status).toContain('toggleClassroomRemote')
+    expect(status).toContain('mindmap-ribbon-hand-tool')
+    expect(page).toContain('<MindMapStatusBar')
     expect(page).toContain('!classroomRemoteHidden')
     expect(status).toContain('mindmap-ribbon-zoom-out')
     expect([...CLASSROOM_REMOTE_TABS]).toEqual(['view', 'edit', 'teaching', 'topics', 'ai', 'file'])

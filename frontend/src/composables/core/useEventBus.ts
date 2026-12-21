@@ -780,7 +780,7 @@ export type EventTypes = {
   'canvas:resized': { width: number; height: number }
   'canvas:fit_requested': { animate?: boolean }
   'canvas:show_slot_full_modal': Record<string, never>
-  'canvas:save_requested': Record<string, never>
+  'canvas:save_requested': { folderId?: string }
   'canvas:share_requested': Record<string, never>
 
   // Window Events

@@ -118,8 +118,9 @@ export function useMindMapRibbonActions() {
     diagramStore.pasteClipboardAt({ anchorNodeId: anchor })
   }
 
-  function requestSave(): void {
-    eventBus.emit('canvas:save_requested', {})
+  function requestSave(folderId?: string): void {
+    const targetFolderId = typeof folderId === 'string' ? folderId.trim() : ''
+    eventBus.emit('canvas:save_requested', targetFolderId ? { folderId: targetFolderId } : {})
   }
 
   function exportFormat(format: string): void {

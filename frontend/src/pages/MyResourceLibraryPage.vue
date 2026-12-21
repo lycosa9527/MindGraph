@@ -7,15 +7,29 @@ import { computed } from 'vue'
 
 import { ElInput } from 'element-plus'
 
-import { Search } from '@lucide/vue'
+import { LayoutGrid, List, Search } from '@lucide/vue'
 
+import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import LibraryDiagramCardMenu from '@/components/library/LibraryDiagramCardMenu.vue'
 import LibraryLearningSheetViewer from '@/components/library/LibraryLearningSheetViewer.vue'
 import MyLibraryConversationPane from '@/components/library/MyLibraryConversationPane.vue'
 import MyLibraryDiagramPane from '@/components/library/MyLibraryDiagramPane.vue'
 import MyLibraryLearningSheetPane from '@/components/library/MyLibraryLearningSheetPane.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
+import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
+import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
+import { provideMyLibraryViewMode } from '@/composables/sidebar/useMyLibraryViewMode'
 import { useMyResourceLibraryPage } from '@/composables/sidebar/useMyResourceLibraryPage'
+import type { MyLibraryViewMode } from '@/utils/myLibraryViewMode'
+
+const VIEW_MODE_OPTIONS: Array<{
+  mode: MyLibraryViewMode
+  icon: typeof LayoutGrid
+  labelKey: string
+}> = [
+  { mode: 'thumbnail', icon: LayoutGrid, labelKey: 'sidebar.resource.viewThumbnail' },
+  { mode: 'list', icon: List, labelKey: 'sidebar.resource.viewList' },
+]
 
 const {
   t,
@@ -29,6 +43,7 @@ const {
   mixedResources,
   visibleGroups,
   isLoading,
+  catalogComplete,
   hasAny,
   isSearching,
   hasVisible,
@@ -54,6 +69,7 @@ const {
   sheets,
   sheetsLoading,
   sheetsLoadFailed,
+  seminarsLoading,
   seminarsLoadFailed,
   diagramsLoadFailed,
   conversationsLoadFailed,
@@ -75,41 +91,96 @@ const listLoadFailed = computed(
     seminarsLoadFailed.value ||
     sheetsLoadFailed.value
 )
+
+const { viewMode, setViewMode } = provideMyLibraryViewMode()
+
+const {
+  visibleItems: visibleMixedResources,
+  hasMoreVisible: mixedHasMore,
+  revealMore: revealMixed,
+} = useLibraryVisibleWindow(
+  () => mixedResources.value,
+  () => `${filter.value}:${searchQuery.value}`
+)
+
+const seminarItems = computed(() => visibleGroups.value[0]?.items ?? [])
+const {
+  visibleItems: visibleSeminarItems,
+  hasMoreVisible: seminarHasMore,
+  revealMore: revealSeminars,
+} = useLibraryVisibleWindow(
+  () => seminarItems.value,
+  () => `${filter.value}:${seminarKind.value}:${searchQuery.value}`
+)
+
+const searchPending = computed(() => isSearching.value && !catalogComplete.value)
 </script>
 
 <template>
-  <div class="my-library">
+  <div
+    class="my-library"
+    :class="{ 'is-list': viewMode === 'list' }"
+  >
     <header class="my-library-head">
       <h1><I18nText k="sidebar.recent.myLibrary" /></h1>
       <p><I18nText k="sidebar.recent.myLibraryLead" /></p>
     </header>
 
-    <div
-      class="my-library-filters"
-      role="tablist"
-    >
-      <button
-        v-for="value in filters"
-        :key="value"
-        type="button"
-        role="tab"
-        class="my-library-filter"
-        :class="{ 'is-on': filter === value }"
-        :aria-selected="filter === value"
-        @click="selectFilter(value)"
+    <div class="my-library-toolbar">
+      <div
+        class="my-library-filters"
+        role="tablist"
       >
-        {{ filterLabel(value) }}
-      </button>
-      <ElInput
-        v-model="searchQuery"
-        class="my-library-search"
-        clearable
-        :placeholder="t('sidebar.resource.searchPlaceholder')"
-      >
-        <template #prefix>
-          <Search :size="16" />
-        </template>
-      </ElInput>
+        <button
+          v-for="value in filters"
+          :key="value"
+          type="button"
+          role="tab"
+          class="my-library-filter"
+          :class="{ 'is-on': filter === value }"
+          :aria-selected="filter === value"
+          @click="selectFilter(value)"
+        >
+          {{ filterLabel(value) }}
+        </button>
+      </div>
+      <div class="my-library-tools">
+        <div
+          class="my-library-view"
+          role="group"
+          :aria-label="t('sidebar.resource.viewMode')"
+        >
+          <I18nTooltip
+            v-for="option in VIEW_MODE_OPTIONS"
+            :key="option.mode"
+            :k="option.labelKey"
+          >
+            <button
+              type="button"
+              class="my-library-view-btn"
+              :class="{ 'is-on': viewMode === option.mode }"
+              :aria-pressed="viewMode === option.mode"
+              :aria-label="t(option.labelKey)"
+              @click="setViewMode(option.mode)"
+            >
+              <component
+                :is="option.icon"
+                :size="16"
+              />
+            </button>
+          </I18nTooltip>
+        </div>
+        <ElInput
+          v-model="searchQuery"
+          class="my-library-search"
+          clearable
+          :placeholder="t('sidebar.resource.searchPlaceholder')"
+        >
+          <template #prefix>
+            <Search :size="16" />
+          </template>
+        </ElInput>
+      </div>
     </div>
 
     <div
@@ -218,50 +289,60 @@ const listLoadFailed = computed(
           <I18nText k="sidebar.resource.empty" />
         </p>
         <p
+          v-else-if="searchPending"
+          class="my-library-empty"
+        >
+          <I18nText k="common.loading" />
+        </p>
+        <p
           v-else-if="isSearching && !hasVisible"
           class="my-library-empty"
         >
           <I18nText k="sidebar.resource.searchEmpty" />
         </p>
-        <div
-          v-else-if="hasVisible"
-          class="my-library-grid my-library-grid--all"
-        >
-          <MyLibraryResourceCard
-            v-for="item in mixedResources"
-            :key="`${item.kind}:${item.id}`"
-            :kind="item.kind"
-            :title="itemTitle(item)"
-            :meta="itemMeta(item)"
-            :members="itemMembers(item)"
-            :icon-class="cardIconClass(item)"
-            :icon-label="cardIconLabel(item)"
-            :can-manage="canManage(item)"
-            :pinned="item.pinned"
-            :sheet-actions="item.kind === 'learning_sheet'"
-            :diagram-type="item.diagramType"
-            :show-copy="canCopyDiagram(item)"
-            :folders="item.kind === 'conversation' ? conversationFolderOptions : []"
-            :filed="conversationFiled(item)"
-            @open="openItem(item)"
-            @command="(command: string) => onCardCommand(item, command)"
-          >
-            <template
-              v-if="item.kind === 'diagram'"
-              #actions
+        <template v-else-if="hasVisible">
+          <div class="my-library-grid my-library-grid--all">
+            <MyLibraryResourceCard
+              v-for="item in visibleMixedResources"
+              :key="`${item.kind}:${item.id}`"
+              :kind="item.kind"
+              :title="itemTitle(item)"
+              :meta="itemMeta(item)"
+              :members="itemMembers(item)"
+              :icon-class="cardIconClass(item)"
+              :icon-label="cardIconLabel(item)"
+              :can-manage="canManage(item)"
+              :pinned="item.pinned"
+              :sheet-actions="item.kind === 'learning_sheet'"
+              :diagram-type="item.diagramType"
+              :show-copy="canCopyDiagram(item)"
+              :folders="item.kind === 'conversation' ? conversationFolderOptions : []"
+              :filed="conversationFiled(item)"
+              @open="openItem(item)"
+              @command="(command: string) => onCardCommand(item, command)"
             >
-              <LibraryDiagramCardMenu
-                v-for="diagram in diagramMenuList(item)"
-                :key="diagram.id"
-                :diagram="diagram"
-                :folders="diagramFolders"
-                :show-archive="true"
-                :show-unfile="Boolean(diagram.folder_id)"
-                @command="(command: string) => onCardCommand(item, command)"
-              />
-            </template>
-          </MyLibraryResourceCard>
-        </div>
+              <template
+                v-if="item.kind === 'diagram'"
+                #actions
+              >
+                <LibraryDiagramCardMenu
+                  v-for="diagram in diagramMenuList(item)"
+                  :key="diagram.id"
+                  :diagram="diagram"
+                  :folders="diagramFolders"
+                  :show-archive="true"
+                  :show-unfile="Boolean(diagram.folder_id)"
+                  @command="(command: string) => onCardCommand(item, command)"
+                />
+              </template>
+            </MyLibraryResourceCard>
+          </div>
+          <MyLibraryScrollSentinel
+            v-if="mixedHasMore"
+            :stamp="visibleMixedResources.length"
+            @visible="revealMixed"
+          />
+        </template>
       </template>
       <template v-else-if="filter === 'seminar'">
         <p
@@ -271,7 +352,7 @@ const listLoadFailed = computed(
           <I18nText k="sidebar.resource.seminarLoadFailed" />
         </p>
         <p
-          v-if="isLoading && !hasAny"
+          v-if="seminarsLoading && seminarItems.length === 0"
           class="my-library-empty"
         >
           <I18nText k="common.loading" />
@@ -281,6 +362,12 @@ const listLoadFailed = computed(
           class="my-library-empty"
         >
           <I18nText k="sidebar.resource.empty" />
+        </p>
+        <p
+          v-else-if="searchPending"
+          class="my-library-empty"
+        >
+          <I18nText k="common.loading" />
         </p>
         <p
           v-else-if="isSearching && !hasVisible"
@@ -310,7 +397,7 @@ const listLoadFailed = computed(
             class="my-library-grid"
           >
             <MyLibraryResourceCard
-              v-for="item in group.items"
+              v-for="item in visibleSeminarItems"
               :key="`${item.kind}:${item.id}`"
               :kind="item.kind"
               :title="itemTitle(item)"
@@ -324,6 +411,11 @@ const listLoadFailed = computed(
               @command="(command: string) => onCardCommand(item, command)"
             />
           </div>
+          <MyLibraryScrollSentinel
+            v-if="seminarHasMore"
+            :stamp="visibleSeminarItems.length"
+            @visible="revealSeminars"
+          />
         </section>
       </template>
     </div>

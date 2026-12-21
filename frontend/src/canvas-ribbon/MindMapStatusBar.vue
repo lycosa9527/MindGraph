@@ -6,7 +6,7 @@
  */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
-import { AppWindow, ListTree, Maximize2, MonitorPlay } from '@lucide/vue'
+import { AppWindow, Hand, ListTree, Maximize2, MonitorPlay } from '@lucide/vue'
 
 import { diagramRibbonCapabilities } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import CanvasMindMapGestureGuide from '@/components/canvas/CanvasMindMapGestureGuide.vue'
@@ -36,9 +36,12 @@ import { useMindMapRibbonActions } from './useMindMapRibbonActions'
 const props = withDefaults(
   defineProps<{
     zoom?: number | null
+    /** Synced with canvas hand-tool state (owned by CanvasPage). */
+    handToolActive?: boolean
   }>(),
   {
     zoom: null,
+    handToolActive: false,
   }
 )
 
@@ -189,6 +192,21 @@ watch(
         @click="toggleClassroomRemote"
       >
         <AppWindow
+          class="h-3.5 w-3.5"
+          :stroke-width="2"
+        />
+      </button>
+      <button
+        type="button"
+        class="mm-status__zoom-btn"
+        :class="{ 'is-active': props.handToolActive }"
+        :title="t('canvas.zoomControls.hand')"
+        data-testid="mindmap-ribbon-hand-tool"
+        :aria-label="t('canvas.zoomControls.hand')"
+        :aria-pressed="props.handToolActive"
+        @click="actions.toggleHand(!props.handToolActive)"
+      >
+        <Hand
           class="h-3.5 w-3.5"
           :stroke-width="2"
         />

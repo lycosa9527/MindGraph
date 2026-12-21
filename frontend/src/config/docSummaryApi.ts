@@ -7,7 +7,7 @@ export const DOC_SUMMARY_DOCUMENTS_BASE = `${DOC_SUMMARY_API_BASE}/documents`
 export const DOC_SUMMARY_CHAT_HANDOFF_BASE = `${DOC_SUMMARY_API_BASE}/chat-handoff`
 
 /**
- * Hard cap for extracted / pasted text (qwen3.6-flash ~991K max input tokens,
+ * Hard cap for extracted / pasted text (about 991K max input tokens,
  * with headroom — mirrors ``DOC_SUMMARY_MAX_INPUT_CHARS`` on the backend).
  */
 export const DOC_SUMMARY_MAX_INPUT_CHARS = 900_000

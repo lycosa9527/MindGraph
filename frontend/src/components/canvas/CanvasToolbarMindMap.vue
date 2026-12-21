@@ -29,13 +29,11 @@ import {
   Presentation,
   Redo2,
   RotateCcw,
-  Save,
   School,
   Share2,
   Sparkles,
   Trash2,
   Undo2,
-  Upload,
 } from '@lucide/vue'
 
 import {
@@ -46,12 +44,14 @@ import { diagramRibbonCapabilities } from '@/canvas-ribbon/diagramRibbonCapabili
 import type { MindMapRibbonTabId } from '@/canvas-ribbon/mindMapRibbonTypes'
 import { useMindMapRibbonActions } from '@/canvas-ribbon/useMindMapRibbonActions'
 import CanvasFileShareButton from '@/components/canvas/CanvasFileShareButton.vue'
+import CanvasImportExistingDiagram from '@/components/canvas/CanvasImportExistingDiagram.vue'
 import CanvasKnowledgeModal from '@/components/canvas/CanvasKnowledgeModal.vue'
 import CanvasShareToSeminarDialog from '@/components/canvas/CanvasShareToSeminarDialog.vue'
 import CanvasToolbarMindMapFormat from '@/components/canvas/CanvasToolbarMindMapFormat.vue'
 import CanvasToolbarMindMapHistoryVersions from '@/components/canvas/CanvasToolbarMindMapHistoryVersions.vue'
 import CanvasToolbarMindMapInsert from '@/components/canvas/CanvasToolbarMindMapInsert.vue'
 import CanvasToolbarMindMapNodeStyle from '@/components/canvas/CanvasToolbarMindMapNodeStyle.vue'
+import CanvasToolbarMindMapSave from '@/components/canvas/CanvasToolbarMindMapSave.vue'
 import HanddrawnImportManualDialog from '@/components/canvas/HanddrawnImportManualDialog.vue'
 import MindMapAppearanceDropdown from '@/components/canvas/MindMapAppearanceDropdown.vue'
 import MindMapExportOptionsPanel from '@/components/canvas/MindMapExportOptionsPanel.vue'
@@ -135,38 +135,7 @@ const savedDiagramsStore = useSavedDiagramsStore()
 const shareSeminarOpen = ref(false)
 const knowledgeOpen = ref(false)
 const { buttonOn: knowledgeButtonOn } = useDiagramKnowledgeSelection()
-const {
-  handdrawnImportBusy,
-  handdrawnManual,
-  confirmHanddrawnManual,
-  cancelHanddrawnManual,
-  triggerImportInPlace,
-  triggerConceptMapImportInPlace,
-  triggerHanddrawnImportInPlace,
-} = useDiagramImport()
-const importDropdownRef = ref<{ handleClose?: () => void } | null>(null)
-
-function closeImportMenu(): void {
-  importDropdownRef.value?.handleClose?.()
-}
-
-function handleImportMgCommand(): void {
-  closeImportMenu()
-  if (caps.value.conceptMap) {
-    triggerConceptMapImportInPlace()
-    return
-  }
-  triggerImportInPlace()
-}
-
-function handleImportHanddrawnCommand(): void {
-  closeImportMenu()
-  if (aiBlockedByCollab.value) {
-    notifyCollabGuestAiBlocked()
-    return
-  }
-  triggerHanddrawnImportInPlace()
-}
+const { handdrawnManual, confirmHanddrawnManual, cancelHanddrawnManual } = useDiagramImport()
 const { resetToDefaultTemplate } = useCanvasReset()
 const ribbon = useMindMapRibbonActions()
 const classroomStore = useMindClassroomStore()
@@ -879,79 +848,17 @@ watch(
 
       <template v-if="ribbonTab === 'file'">
         <div class="mm-btn-group">
-          <I18nTooltip
-            k="canvas.ribbon.tip.save"
-            placement="bottom"
-          >
-            <button
-              type="button"
-              class="mm-btn"
-              :aria-label="t('common.save')"
-              @click="ribbon.requestSave"
-            >
-              <Save class="w-4 h-4" />
-              <MmToolbarLabel
-                class="mm-btn__label"
-                k="common.save"
-              />
-            </button>
-          </I18nTooltip>
+          <CanvasToolbarMindMapSave :short-labels="shortLabels" />
           <CanvasToolbarMindMapHistoryVersions :compact="props.compact" />
         </div>
         <span class="mm-sep" />
         <!-- Import / Export -->
         <div class="mm-btn-group">
-          <I18nTooltip
-            k="canvas.toolbar.import"
-            placement="bottom"
-            :disabled="shortLabels || !props.compact"
-          >
-            <span class="inline-flex">
-              <ElDropdown
-                ref="importDropdownRef"
-                trigger="click"
-                placement="bottom-start"
-                popper-class="mm-toolbar-popper"
-              >
-                <button
-                  type="button"
-                  class="mm-btn"
-                  :aria-busy="handdrawnImportBusy"
-                  :aria-label="t('canvas.toolbar.import')"
-                >
-                  <Upload class="w-4 h-4" />
-                  <MmToolbarLabel
-                    class="mm-btn__label"
-                    k="canvas.toolbar.import"
-                  />
-                  <ChevronDown
-                    :size="12"
-                    class="mm-btn__chevron"
-                  />
-                </button>
-                <template #dropdown>
-                  <div class="mm-panel mm-panel--list">
-                    <button
-                      type="button"
-                      class="mm-list-item"
-                      @click="handleImportMgCommand"
-                    >
-                      <I18nText k="canvas.toolbar.importMg" />
-                    </button>
-                    <button
-                      v-if="!teacherOffline"
-                      type="button"
-                      class="mm-list-item"
-                      :disabled="handdrawnImportBusy"
-                      @click="handleImportHanddrawnCommand"
-                    >
-                      <I18nText k="canvas.toolbar.importHanddrawn" />
-                    </button>
-                  </div>
-                </template>
-              </ElDropdown>
-            </span>
-          </I18nTooltip>
+          <CanvasImportExistingDiagram
+            label-key="canvas.toolbar.import"
+            :compact="props.compact"
+            :short-labels="shortLabels"
+          />
           <I18nTooltip
             v-if="caps.conceptMap"
             k="canvas.toolbar.moreAppVirtualKeyboard"
@@ -1283,6 +1190,10 @@ watch(
 
       <template v-if="ribbonTab === 'ai' && showCanvasAiFeatures">
         <div class="mm-btn-group">
+          <CanvasImportExistingDiagram
+            :compact="props.compact"
+            :short-labels="shortLabels"
+          />
           <I18nTooltip
             :k="
               aiBlockedByCollab

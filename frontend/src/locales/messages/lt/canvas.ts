@@ -23,6 +23,11 @@ export default {
   'canvas.export.svgError': 'Nepavyko eksportuoti SVG, bandykite dar kartą',
   'canvas.export.svgSuccess': 'SVG eksportas sėkmingas',
   'canvas.export.unknownFormat': 'Nežinomas eksporto formatas: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Atsakymas neįtrauktas',
   'canvas.exportOptions.answerInclude': 'su atsakymais',
   'canvas.exportOptions.answerLabel': 'Atsakymas',
@@ -33,8 +38,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Horizontaliai',
   'canvas.exportOptions.layoutPortrait': 'portretas',
   'canvas.worksheetText.cancel': 'Atšaukti',
-  'canvas.worksheetText.defaultInstruction': 'Pridėkite atitinkamą turinį į tuščią vietą, kad pagerintumėte bendrą diagramos struktūrą.',
-  'canvas.worksheetText.dragDiagramHint': 'Vilkite, kad sureguliuotumėte padėtį · Vilkite kampus, kad padidintumėte mastelį',
+  'canvas.worksheetText.defaultInstruction':
+    'Pridėkite atitinkamą turinį į tuščią vietą, kad pagerintumėte bendrą diagramos struktūrą.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Vilkite, kad sureguliuotumėte padėtį · Vilkite kampus, kad padidintumėte mastelį',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -42,8 +49,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -57,14 +66,17 @@ export default {
   'canvas.worksheetText.hide': 'paslėpti',
   'canvas.worksheetText.instructionLabel': 'Aprašo tekstas',
   'canvas.worksheetText.instructionPrefix': 'Reikalauti:',
-  'canvas.worksheetText.modalHint': 'Eksportuoti PDF yra patogu spausdinti; Eksportuojant dokumentą galima redaguoti tokius laukus kaip pavadinimas, o piktograma lieka paveikslėliu.',
-  'canvas.worksheetText.headerCaptureFailed': 'Nepavyko sugeneruoti tyrimo lapo antraštės ir buvo eksportuotas PDF be antraštės.',
+  'canvas.worksheetText.modalHint':
+    'Eksportuoti PDF yra patogu spausdinti; Eksportuojant dokumentą galima redaguoti tokius laukus kaip pavadinimas, o piktograma lieka paveikslėliu.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Nepavyko sugeneruoti tyrimo lapo antraštės ir buvo eksportuotas PDF be antraštės.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Studijuokite vienu režimu',
   'canvas.worksheetText.learningSheetModeOn': 'įjungti',
   'canvas.worksheetText.learningSheetModeOff': 'uždarymas',
   'canvas.worksheetText.learningSheetPanelTitle': 'Studijuokite vieną antraštę',
-  'canvas.worksheetText.learningSheetPanelHint': 'Šios parinktys galimos tik tyrimo lapo režimu ir bus rodomos virš piktogramos.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Šios parinktys galimos tik tyrimo lapo režimu ir bus rodomos virš piktogramos.',
   'canvas.worksheetText.exportSettings': 'Eksporto parinktys',
   'canvas.worksheetText.previewDiagram': 'Iliustracija',
   'canvas.worksheetText.previewEmpty': 'Įjungę lauką galite peržiūrėti tyrimo lapo antraštę.',
@@ -99,35 +111,51 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Neteisingas grafiko failas, pasirinkite MindGraph eksportuotą MG failą arba CmapTools CMAP failą, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile':
+    'Neteisingas grafiko failas, pasirinkite MindGraph eksportuotą MG failą arba CmapTools CMAP failą, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Nepavyko išanalizuoti vaizdo failo, bandykite dar kartą',
-  'canvas.import.cmapHeuristicSemantics': 'Šis CmapTools failas naudoja teksto sekos regresiją, kad nustatytų ryšio ryšį. Patvirtinkite jį pagal originalų vaizdą ant drobės.',
-  'canvas.import.cmapConnectionFallback': 'Semantiniai ryšiai atkuriami remiantis IHMC grafų ryšiais, o ne teiginiais.',
-  'canvas.import.cmapEmptyLayout': 'Mazgo koordinatės nebuvo atkurtos, o maketas vėl automatiškai sugeneruotas.',
-  'canvas.import.cmapLayoutLabelCollision': 'Pasikartojančios sąvokos žymos dalijasi išdėstymo inkarais, o kai kurios importavimo pozicijos gali būti netikslios.',
-  'canvas.import.cmapLayoutFailed': 'Nagrinėjant išdėstymą įvyko išimtis, o koordinatės buvo sugeneruotos automatiškai.',
-  'canvas.reset.confirmBody': 'Ar tikrai norite nustatyti iš naujo? Dabartinis vaizdas, mazgų paletė ir visa kita bus prarasta ir jų negalima atkurti.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Šis CmapTools failas naudoja teksto sekos regresiją, kad nustatytų ryšio ryšį. Patvirtinkite jį pagal originalų vaizdą ant drobės.',
+  'canvas.import.cmapConnectionFallback':
+    'Semantiniai ryšiai atkuriami remiantis IHMC grafų ryšiais, o ne teiginiais.',
+  'canvas.import.cmapEmptyLayout':
+    'Mazgo koordinatės nebuvo atkurtos, o maketas vėl automatiškai sugeneruotas.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Pasikartojančios sąvokos žymos dalijasi išdėstymo inkarais, o kai kurios importavimo pozicijos gali būti netikslios.',
+  'canvas.import.cmapLayoutFailed':
+    'Nagrinėjant išdėstymą įvyko išimtis, o koordinatės buvo sugeneruotos automatiškai.',
+  'canvas.reset.confirmBody':
+    'Ar tikrai norite nustatyti iš naujo? Dabartinis vaizdas, mazgų paletė ir visa kita bus prarasta ir jų negalima atkurti.',
   'canvas.reset.confirmButton': 'atstatyti',
   'canvas.reset.confirmTitle': 'Iš naujo nustatyti numatytąjį šabloną',
-  'canvas.reset.warnSelectType': 'Neįmanoma iš naujo nustatyti: pirmiausia pasirinkite piktogramos tipą',
+  'canvas.reset.warnSelectType':
+    'Neįmanoma iš naujo nustatyti: pirmiausia pasirinkite piktogramos tipą',
   'canvas.shortcutGuide.title': 'Nuorodų vadovas',
   'canvas.shortcutGuide.shortLabel': 'spartusis klavišas',
   'canvas.shortcutGuide.collapse': 'Sutraukti sparčiųjų klavišų vadovą',
   'canvas.shortcutGuide.addChild': 'Pridėti antrinį mazgą',
-  'canvas.shortcutGuide.addChildDesc': 'Greitai pridėkite antrinius mazgus prie šiuo metu pasirinkto mazgo.',
+  'canvas.shortcutGuide.addChildDesc':
+    'Greitai pridėkite antrinius mazgus prie šiuo metu pasirinkto mazgo.',
   'canvas.shortcutGuide.addSibling': 'Pridėti brolio mazgą',
-  'canvas.shortcutGuide.addSiblingDesc': 'Greitai įterpkite šiuo metu pasirinkto mazgo giminingus mazgus.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Greitai įterpkite šiuo metu pasirinkto mazgo giminingus mazgus.',
   'canvas.shortcutGuide.editText': 'Redaguoti tekstą',
-  'canvas.shortcutGuide.editTextDesc': 'Tiesiogiai iškvieskite įvesties laukelį, kad pakeistumėte tekstą, paspauskite Enter arba praraskite fokusą, kad automatiškai išsaugotumėte ir iš karto apskaičiuotumėte naują dydį.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Tiesiogiai iškvieskite įvesties laukelį, kad pakeistumėte tekstą, paspauskite Enter arba praraskite fokusą, kad automatiškai išsaugotumėte ir iš karto apskaičiuotumėte naują dydį.',
   'canvas.shortcutGuide.doubleClick': 'Dukart spustelėkite, kad pakeistumėte tekstą',
   'canvas.shortcutGuide.deleteNode': 'Ištrinti mazgą',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Greitai pašalinkite pasirinktą mazgą ir jo pošakius (šakninis mazgas apsaugotas nuo atsitiktinio ištrynimo).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Greitai pašalinkite pasirinktą mazgą ir jo pošakius (šakninis mazgas apsaugotas nuo atsitiktinio ištrynimo).',
   'canvas.shortcutGuide.arrowNav': 'Naršymas su rodyklėmis',
   'canvas.shortcutGuide.selectNav': 'Pasirinkite navigaciją',
-  'canvas.shortcutGuide.arrowNavDesc': 'Pramonėje pirmaujantis Euklido geometrijos skaičiavimo variklis. Neatsižvelgiant į rinkimo režimą, rodyklių klavišai automatiškai peršoks į artimiausią geriausią mazgą ir pasirinks jį pagal faktines fizines dvimates mazgo koordinates ant drobės, suteikdami sklandų judėjimo pojūtį, kaip naudojant vietinę programinę įrangą darbalaukyje.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Pramonėje pirmaujantis Euklido geometrijos skaičiavimo variklis. Neatsižvelgiant į rinkimo režimą, rodyklių klavišai automatiškai peršoks į artimiausią geriausią mazgą ir pasirinks jį pagal faktines fizines dvimates mazgo koordinates ant drobės, suteikdami sklandų judėjimo pojūtį, kaip naudojant vietinę programinę įrangą darbalaukyje.',
   'canvas.shortcutGuide.cancel': 'Panaikinkite žymėjimą / Redaguoti',
   'canvas.shortcutGuide.cancelDesc': 'Vienu paspaudimu panaikinkite žymėjimą arba redaguokite.',
   'canvas.shortcutGuide.undo': 'Anuliuoti pakeitimus',
@@ -137,7 +165,8 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Rodyti / slėpti nuorodų atsakymus',
   'canvas.shortcutGuide.recalcLayout': 'Perskaičiuoti išdėstymą',
   'canvas.shortcutGuide.multiSelect': 'Mazgo kelių pasirinkimas',
-  'canvas.shortcutGuide.multiSelectDesc': 'Laikykite nuspaudę Ctrl ir vilkite, kad pasirinktumėte kelis mazgus.',
+  'canvas.shortcutGuide.multiSelectDesc':
+    'Laikykite nuspaudę Ctrl ir vilkite, kad pasirinktumėte kelis mazgus.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl vilkite',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Drobės vilkimas',
@@ -148,9 +177,14 @@ export default {
   'canvas.gestureGuide.tap': 'Spustelėkite norėdami pasirinkti',
   'canvas.gestureGuide.tapHint': 'Bakstelėkite vienu pirštu',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
@@ -164,16 +198,21 @@ export default {
   'canvas.gestureGuide.pan': 'Panardinkite drobę',
   'canvas.gestureGuide.panHint': 'Vilkimas dviem pirštais',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'Redaguoti mazgą',
   'canvas.gestureGuide.editNodeHint': 'Dukart spustelėkite mazgą',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'Prisitaikykite prie ekrano',
   'canvas.gestureGuide.fitViewHint': 'Dukart spustelėkite tuščią vietą',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'Atkūrimas 100 %',
   'canvas.gestureGuide.resetZoomHint': 'Bakstelėkite dviem pirštais',
   'canvas.gestureGuide.contextMenu': 'Atidaryti meniu',
   'canvas.gestureGuide.contextMenuHint': 'Ilgai paspauskite',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Perjungti skaidres',
   'canvas.gestureGuide.slideSwipeHint': 'Dviem pirštais braukite kairėn arba dešinėn',
   'canvas.gestureGuide.slashDelete': 'Ištrinti mazgą',
@@ -232,15 +271,24 @@ export default {
   'canvas.toolbar.import': 'importuoti',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Patvirtinimas rankiniu būdu',
-  'canvas.toolbar.importHanddrawnManualHint': 'Patvirtinkite atpažintą piktogramos tipą ir mazgo tekstą, tada importuokite juos į drobę.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Patvirtinkite atpažintą piktogramos tipą ir mazgo tekstą, tada importuokite juos į drobę.',
   'canvas.toolbar.importHanddrawnManualType': 'Iliustracijos tipas',
   'canvas.toolbar.importHanddrawnManualImport': 'Importuoti drobę',
   'canvas.toolbar.importHanddrawnManualCancel': 'Atšaukti',
@@ -260,7 +308,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'priežastis',
   'canvas.toolbar.importHanddrawnFieldEffects': 'rezultatas',
   'canvas.toolbar.importHanddrawnFieldOutline': 'šaka',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Kiekvienoje eilutėje yra vienas mazgas, o pirmieji du tarpai eilutėje reiškia kitą lygį.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Kiekvienoje eilutėje yra vienas mazgas, o pirmieji du tarpai eilutėje reiškia kitą lygį.',
   'canvas.toolbar.importHanddrawnFieldStep': 'žingsnis',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'požingsnis',
   'canvas.toolbar.importHanddrawnAddStep': 'Pridėkite žingsnių',
@@ -269,7 +318,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'analogijos pora',
   'canvas.toolbar.importHanddrawnPairsHint': 'Kiekviena eilutė parašyta "kairė | dešinė".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'santykį',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Kiekviena eilutė parašyta kaip „pradžios taškas | ryšys | pabaigos taškas“.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Kiekviena eilutė parašyta kaip „pradžios taškas | ryšys | pabaigos taškas“.',
   'canvas.toolbar.importSuccess': 'Piktograma sėkmingai importuota',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -305,15 +355,20 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Violetinė',
   'canvas.toolbar.mindMapThemeRainbow': 'vaivorykštės šaka',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'klasika',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Stačiojo kampo centras · 1 lygis suapvalintas kampas · 2 lygis pabrauktas',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Stačiojo kampo centras · 1 lygis suapvalintas kampas · 2 lygis pabrauktas',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'stačiu kampu',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Stačiojo kampo centras · Stačiojo kampo 1 lygis · Stačiojo kampo 2 lygis',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Stačiojo kampo centras · Stačiojo kampo 1 lygis · Stačiojo kampo 2 lygis',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'burbulas',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Burbulo centras · 1 burbulo lygis · 2 lygio pabraukimas',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
+    'Burbulo centras · 1 burbulo lygis · 2 lygio pabraukimas',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Pabraukite',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Stačiojo kampo centras · 1 pabraukimo lygis · 2 pabraukimo lygis',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Stačiojo kampo centras · 1 pabraukimo lygis · 2 pabraukimo lygis',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Švelniai užapvalinti kampai',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Filė centras · Elipsės 1 lygis · Pabraukite 3 lygį',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
+    'Filė centras · Elipsės 1 lygis · Pabraukite 3 lygį',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegantiškas Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klasikinė Nordic Blue',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -349,14 +404,19 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Generuokite pagal pagrindinę temą',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Generuojama…',
   'canvas.toolbar.professionalContent.label': 'Profesionalus turinys',
-  'canvas.toolbar.professionalContent.tooltip': 'Pasirinkite AI sukurto turinio auditorijos sunkumą',
-  'canvas.toolbar.professionalContent.panelTitle': 'Pageidaujamas dirbtinio intelekto sukurto turinio profesionalumas',
+  'canvas.toolbar.professionalContent.tooltip':
+    'Pasirinkite AI sukurto turinio auditorijos sunkumą',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'Pageidaujamas dirbtinio intelekto sukurto turinio profesionalumas',
   'canvas.toolbar.professionalContent.guideTitle': 'Pirmiausia pasirinkite auditorijos sunkumą',
-  'canvas.toolbar.professionalContent.guideBody': 'Spustelėkite čia, kad pasirinktumėte sceną ar sceną, o turinys, pvz., AI generavimas, dialogo pakeitimai ir kt., bus sutvarkytas pagal sudėtingumą. Pasirinkus mygtukas gaus akademinio etapo etiketę.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Spustelėkite čia, kad pasirinktumėte sceną ar sceną, o turinys, pvz., AI generavimas, dialogo pakeitimai ir kt., bus sutvarkytas pagal sudėtingumą. Pasirinkus mygtukas gaus akademinio etapo etiketę.',
   'canvas.toolbar.professionalContent.guideAction': 'pasirinkti',
   'canvas.toolbar.professionalContent.guideDismiss': 'žinojo',
   'canvas.toolbar.professionalContent.level.general.title': 'Universalus',
@@ -373,12 +433,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Praktiniai scenarijai',
   'canvas.toolbar.professionalContent.level.expert.title': 'ekspertas',
   'canvas.toolbar.professionalContent.level.expert.description': 'Giliai rafinuotas',
-  'canvas.toolbar.professionalContent.notify.preference': 'Vėlesnis AI sukurtas turinys labiau atitiks „{level}“ auditorijos žinomumo lygį',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Vėlesnis dirbtinio intelekto sukurtas turinys bus „universalaus“ stiliaus, be jokių papildomų sunkumų.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Dabartinis turinys yra "{current}" sudėtingumo; Ateityje paspausiu „{next}“, kad padėčiau jį sugeneruoti.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Dabartinė auditorija: {level} (iš apačios [Profesionalus turinys])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Vėlesnis AI sukurtas turinys labiau atitiks „{level}“ auditorijos žinomumo lygį',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Vėlesnis dirbtinio intelekto sukurtas turinys bus „universalaus“ stiliaus, be jokių papildomų sunkumų.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Dabartinis turinys yra "{current}" sudėtingumo; Ateityje paspausiu „{next}“, kad padėčiau jį sugeneruoti.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Dabartinė auditorija: {level} (iš apačios [Profesionalus turinys])',
   'canvas.toolbar.educationStage': 'akademinis laikotarpis',
-  'canvas.toolbar.educationStageTooltip': 'Pasirinkite akademinį etapą, kad paveiktumėte AI sukurto turinio gylį.',
+  'canvas.toolbar.educationStageTooltip':
+    'Pasirinkite akademinį etapą, kad paveiktumėte AI sukurto turinio gylį.',
   'canvas.toolbar.educationStageClear': 'Universalus',
   'canvas.toolbar.educationStagePrimary': 'pradinė mokykla',
   'canvas.toolbar.educationStageMiddle': 'vidurinę mokyklą',
@@ -404,12 +469,15 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Nepavyko ištrinti temos mazgo',
   'canvas.toolbar.keepOneDifference': 'Išsaugokite bent vieną skirtumą',
   'canvas.toolbar.keepOneSimilarity': 'Išsaugokite bent vieną panašumą',
-  'canvas.toolbar.keepOneSimilarityAndDifference': 'Išsaugokite bent vieną panašumą ir vieną skirtumą',
+  'canvas.toolbar.keepOneSimilarityAndDifference':
+    'Išsaugokite bent vieną panašumą ir vieną skirtumą',
   'canvas.toolbar.cannotGenerate': 'Nepavyko sugeneruoti',
   'canvas.toolbar.causeAdded': 'Priežasties mazgas pridėtas',
   'canvas.toolbar.childAdded': 'Pridėtas vaikas',
-  'canvas.toolbar.collabAiBlocked': 'Bendradarbiavimo režimu dirbtinio intelekto generavimą gali naudoti tik piktogramos savininkas',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Ši funkcija nepasiekiama, kai prisijungiate kaip bendradarbiaujantis svečias.',
+  'canvas.toolbar.collabAiBlocked':
+    'Bendradarbiavimo režimu dirbtinio intelekto generavimą gali naudoti tik piktogramos savininkas',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Ši funkcija nepasiekiama, kai prisijungiate kaip bendradarbiaujantis svečias.',
   'canvas.toolbar.colorLabel': 'spalva',
   'canvas.toolbar.conceptGeneration': 'generuoti sąvokas',
   'canvas.toolbar.conceptMapModesDev': 'Koncepcinio žemėlapio režimo funkcija kuriama',
@@ -430,11 +498,13 @@ export default {
   'canvas.toolbar.exit': 'mesti',
   'canvas.toolbar.exitFullscreen': 'Išeikite per visą ekraną',
   'canvas.toolbar.highlighter': 'paryškinimo rašiklis',
-  'canvas.toolbar.highlighterTooltip': 'Nupieškite komentarus ant drobės ir automatiškai išvalykite juos išėjus iš demonstracinės versijos',
+  'canvas.toolbar.highlighterTooltip':
+    'Nupieškite komentarus ant drobės ir automatiškai išvalykite juos išėjus iš demonstracinės versijos',
   'canvas.toolbar.highlighterChooseColor': 'highlighterio spalva',
   'canvas.toolbar.highlighterPaletteAria': 'Pasirinkite žymeklio spalvą',
   'canvas.toolbar.insertEquation': 'Įdėkite formulę',
-  'canvas.toolbar.insertEquationTooltip': 'Įveskite eilutę formulę ($...$) ties žymekliu; jei neredaguojate, pridėkite prie pasirinkto mazgo',
+  'canvas.toolbar.insertEquationTooltip':
+    'Įveskite eilutę formulę ($...$) ties žymekliu; jei neredaguojate, pridėkite prie pasirinkto mazgo',
   'canvas.toolbar.insertEquationSelectNode': 'Pirmiausia pasirinkite mazgą',
   'canvas.toolbar.insertEquationDialogTitle': 'Įdėkite formulę',
   'canvas.toolbar.insertEquationLoading': 'Įkeliama lygčių rengyklė...',
@@ -468,7 +538,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'vidurio taškas',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -489,7 +559,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sinuso teorema',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Kosinusas (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sinusas (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Dvigubas kampas',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Aritmetinis praėjimo terminas',
@@ -555,10 +625,12 @@ export default {
   'canvas.presentationTimer.exitTimer': 'mesti',
   'canvas.presentationTimer.startPresenting': 'pradėti kalbą',
   'canvas.presentationTimer.closeHud': 'Uždaryti laikmatį',
-  'canvas.cachedResult.notice': 'Išsaugokite rezultatus ir dar kartą naudokite funkciją, kad gautumėte naujų rezultatų',
+  'canvas.cachedResult.notice':
+    'Išsaugokite rezultatus ir dar kartą naudokite funkciją, kad gautumėte naujų rezultatų',
   'canvas.classroomRemote.ariaLabel': 'Klasėje plaukiojantis įrankis',
   'canvas.classroomRemote.formatPainter': 'Formato dažytojas',
-  'canvas.classroomRemote.resetPosition': 'Dukart spustelėkite pavadinimo juostą, kad iš naujo nustatytumėte padėtį ir dydį',
+  'canvas.classroomRemote.resetPosition':
+    'Dukart spustelėkite pavadinimo juostą, kad iš naujo nustatytumėte padėtį ir dydį',
   'canvas.classroomRemote.resize': 'Vilkite, kad pakeistumėte dydį',
   'canvas.classroomRemote.tabTopics': 'tema',
   'canvas.classroomRemote.tabView': 'peržiūrėti',
@@ -573,7 +645,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Atkurti numatytuosius nustatymus',
   'canvas.classroomRemote.topicsTitle': 'Iš anksto nustatytos temos',
   'canvas.presentation.learningSheetConfirmTitle': 'Patekti į atranką?',
-  'canvas.presentation.learningSheetConfirmBody': 'Vis dar redaguojate išmušimo skliaustų diagramą. Įeinant į laidą bus baigtas tuščiaviduris redagavimas, o ištuštintas turinys išliks. Tęsti?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Vis dar redaguojate išmušimo skliaustų diagramą. Įeinant į laidą bus baigtas tuščiaviduris redagavimas, o ištuštintas turinys išliks. Tęsti?',
   'canvas.presentation.learningSheetConfirmProceed': 'Eiti rodyti',
   'canvas.presentationContextMenu.laserPointer': 'lazerinis žymeklis',
   'canvas.presentationContextMenu.spotlight': 'dėmesio centre',
@@ -612,7 +685,8 @@ export default {
   'canvas.floatingToolbar.summaryLineDashed': 'punktyrinė linija',
   'canvas.floatingToolbar.summaryLineDotted': 'punktyrinė linija',
   'canvas.floatingToolbar.assocStyle': 'Susijęs linijos stilius',
-  'canvas.floatingToolbar.assocCurveDrag': 'Vilkite trijų taškų apskritimą, kad sureguliuotumėte radianą',
+  'canvas.floatingToolbar.assocCurveDrag':
+    'Vilkite trijų taškų apskritimą, kad sureguliuotumėte radianą',
   'canvas.floatingToolbar.assocShape': 'Asociacijos linijos forma',
   'canvas.floatingToolbar.assocShapeCurve': 'kreivė',
   'canvas.floatingToolbar.assocStartArrow': 'pradžios rodyklė',
@@ -629,9 +703,11 @@ export default {
   'canvas.subgraphPreview.emptyResult': 'AI negrąžino galimų antrinių mazgų',
   'canvas.subgraphPreview.mergeFailed': 'Nepavyko sujungti pografo į dabartinį mazgą',
   'canvas.subgraphPreview.enterNodeTextFirst': 'Pirmiausia įveskite tinkamą mazgo temos tekstą',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'Norėdami generuoti pografus, pasirinkite šakos mazgus',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'Norėdami generuoti pografus, pasirinkite šakos mazgus',
   'canvas.subgraphPreview.historyLabel': 'Sumanus subgrafų generavimas',
-  'canvas.toolbar.formatBrushActivated': 'Stilius nukopijuotas, vieną kartą spustelėkite tikslinį mazgą, kad jį pritaikytumėte. Dukart spustelėkite Format Painter, kad jį pritaikytumėte nuolat (jei norite atšaukti, paspauskite Esc arba spustelėkite tuščią vietą)',
+  'canvas.toolbar.formatBrushActivated':
+    'Stilius nukopijuotas, vieną kartą spustelėkite tikslinį mazgą, kad jį pritaikytumėte. Dukart spustelėkite Format Painter, kad jį pritaikytumėte nuolat (jei norite atšaukti, paspauskite Esc arba spustelėkite tuščią vietą)',
   'canvas.toolbar.formatBrushApplied': 'Formatas pritaikytas {count} mazgams',
   'canvas.toolbar.formatBrushApplyFailed': 'Nepavyko pritaikyti formatavimo pasirinktiems mazgams',
   'canvas.toolbar.formatBrushCancelled': 'Formatavimo teptukas atšauktas',
@@ -642,15 +718,19 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Išdėstymo kryptis pakeista',
   'canvas.toolbar.learningSheetRestored': 'Studijų lapas buvo atkurtas',
   'canvas.toolbar.moreAppConceptMapModes': 'koncepcijos žemėlapio modelis',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'Šiuo metu standartinis režimas, netrukus bus išleista daugiau režimų',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'Šiuo metu standartinis režimas, netrukus bus išleista daugiau režimų',
   'canvas.toolbar.moreAppLearningSheet': 'Tuščiavidurių skliaustų diagrama',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'Atsitiktinai palikite tuščią – tai geras būdas studijuoti ir peržiūrėti',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'Atsitiktinai palikite tuščią – tai geras būdas studijuoti ir peržiūrėti',
   'canvas.toolbar.moreAppWaterfall': 'AI smegenų šturmas',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Pasirinkite vieną iš paketinių mazgų, kad būtų aiškus skirtingas ir konvergentinis mąstymas',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Pasirinkite vieną iš paketinių mazgų, kad būtų aiškus skirtingas ir konvergentinis mąstymas',
   'canvas.toolbar.moreAppSnapshot': 'Momentinė nuotrauka',
   'canvas.toolbar.moreAppSnapshotDesc': 'Išsaugokite dabartinės piktogramos versiją (iki 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'išversti',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Naudokite AI, kad išverstumėte visas diagramos mazgų ir jungčių etiketes pagal esamą sąsajos kalbą',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Naudokite AI, kad išverstumėte visas diagramos mazgų ir jungčių etiketes pagal esamą sąsajos kalbą',
   'canvas.toolbar.translateLabelTitle': 'Vertimo piktograma',
   'canvas.toolbar.translateLabelSource': 'Žymos, kurias reikia išversti ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'tikslinę kalbą',
@@ -662,24 +742,35 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Nerodomi {n} elementai...',
   'canvas.toolbar.translateLabelInProgress': 'Verčiama piktograma…',
   'canvas.toolbar.translateLabelBannerTitle': 'Vertimo piktograma',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Dabartinė sąsajos kalba nepalaikoma kaip vertimo tikslas, todėl bus naudojama anglų kalba.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Dabartinė sąsajos kalba nepalaikoma kaip vertimo tikslas, todėl bus naudojama anglų kalba.',
   'canvas.toolbar.translateLabelFailed': 'Išversti nepavyko, bandykite dar kartą vėliau',
   'canvas.toolbar.translateLabelDone': 'Vertimas baigtas',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtualioji klaviatūra',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Angliška ekraninė klaviatūra; kinų ir kitomis kalbomis naudokite sistemos įvesties metodą',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'Angliška ekraninė klaviatūra; kinų ir kitomis kalbomis naudokite sistemos įvesties metodą',
   'canvas.toolbar.virtualKeyboardClose': 'Uždarykite klaviatūrą',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Pasirinkus mazgą ir įvedus jį tiesiogiai, pradinis turinys bus išvalytas; taip pat galite dukart spustelėti etiketę, kad pradėtumėte redaguoti.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Pasirinkus mazgą ir įvedus jį tiesiogiai, pradinis turinys bus išvalytas; taip pat galite dukart spustelėti etiketę, kad pradėtumėte redaguoti.',
   'canvas.toolbar.virtualKeyboardIme': 'Sistemos įvesties metodas',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Įvesdami naudokite fizinę klaviatūrą arba sistemos klaviatūrą. Kandidato langas pateikiamas sistemos įvesties metodu.',
-  'canvas.toolbar.snapshotSaveFirst': 'Pirmiausia išsaugokite piktogramą ir tada padarykite momentinę nuotrauką',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Įvesdami naudokite fizinę klaviatūrą arba sistemos klaviatūrą. Kandidato langas pateikiamas sistemos įvesties metodu.',
+  'canvas.toolbar.snapshotSaveFirst':
+    'Pirmiausia išsaugokite piktogramą ir tada padarykite momentinę nuotrauką',
   'canvas.toolbar.snapshotTaken': 'Momentinė nuotrauka {n} išsaugota',
   'canvas.toolbar.snapshotFailed': 'Nepavyko išsaugoti momentinės nuotraukos, bandykite dar kartą',
-  'canvas.toolbar.snapshotTooLarge': 'Momentinė nuotrauka per didelė (daugiausia {max} KB). Supaprastinkite vaizdo turinį ir bandykite dar kartą.',
-  'canvas.toolbar.snapshotRateLimited': 'Momentinės nuotraukos operacija atliekama per dažnai, bandykite dar kartą vėliau.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Piktograma nerasta. Atnaujinkite puslapį arba atidarykite iš bibliotekos.',
-  'canvas.library.diagramNotFound': 'Piktograma nerasta, galėjo būti ištrinta. Prašome atidaryti kitus žemėlapius iš galerijos.',
-  'canvas.library.saveBeforeSwitchFailed': 'Dabartinio žemėlapio negalima išsaugoti prieš perjungiant. Likite čia ir bandykite dar kartą.',
-  'canvas.toolbar.snapshotConflict': 'Nepavyko išsaugoti momentinės nuotraukos (konfliktas). Bandykite dar kartą.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Momentinė nuotrauka per didelė (daugiausia {max} KB). Supaprastinkite vaizdo turinį ir bandykite dar kartą.',
+  'canvas.toolbar.snapshotRateLimited':
+    'Momentinės nuotraukos operacija atliekama per dažnai, bandykite dar kartą vėliau.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Piktograma nerasta. Atnaujinkite puslapį arba atidarykite iš bibliotekos.',
+  'canvas.library.diagramNotFound':
+    'Piktograma nerasta, galėjo būti ištrinta. Prašome atidaryti kitus žemėlapius iš galerijos.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Dabartinio žemėlapio negalima išsaugoti prieš perjungiant. Likite čia ir bandykite dar kartą.',
+  'canvas.toolbar.snapshotConflict':
+    'Nepavyko išsaugoti momentinės nuotraukos (konfliktas). Bandykite dar kartą.',
   'canvas.toolbar.newAssociation': 'Nauja asociacija',
   'canvas.toolbar.newAttribute': 'naujų savybių',
   'canvas.toolbar.newBranch': 'nauja šaka',
@@ -705,19 +796,28 @@ export default {
   'canvas.toolbar.delete': 'ištrinti',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Pirmiausia pasirinkite šaką arba pomazgį',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Pasirinkite kategoriją arba antrinio elemento mazgą (temos mazgų negalima ištrinti)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Pirmiausia pasirinkite priežasties arba rezultato mazgą (nepasirinkite tarpinio įvykio), tada paspauskite Enter, kad įtrauktumėte į tą patį stulpelį',
-  'canvas.toolbar.selectTreeBranchForChild': 'Jei norite pridėti antrinių elementų, pasirinkite kategoriją arba įrašą po kategorija arba pasirinkite temą, kad pridėtumėte naują kategoriją',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Pasirinkite kategoriją arba antrinio elemento mazgą (temos mazgų negalima ištrinti)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Pirmiausia pasirinkite priežasties arba rezultato mazgą (nepasirinkite tarpinio įvykio), tada paspauskite Enter, kad įtrauktumėte į tą patį stulpelį',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Jei norite pridėti antrinių elementų, pasirinkite kategoriją arba įrašą po kategorija arba pasirinkite temą, kad pridėtumėte naują kategoriją',
   'canvas.toolbar.selectNodesFirst': 'Prašome pasirinkti mazgą ir veikti',
   'canvas.toolbar.nodeStyleFollow': 'sekti mazgą',
-  'canvas.toolbar.nodeStyleFollowHint': 'Kai įjungta, mazgo stiliaus juosta seka pasirinktą mazgą; išjungtas jis yra paslėptas.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Kai įjungta, mazgo stiliaus juosta seka pasirinktą mazgą; išjungtas jis yra paslėptas.',
   'canvas.toolbar.selectNodesToDelete': 'Pirmiausia pasirinkite mazgą, kurį norite ištrinti',
-  'canvas.toolbar.selectPartForSubpart': 'Pirmiausia pasirinkite mazgą, prie kurio norite pridėti poskyrį',
+  'canvas.toolbar.selectPartForSubpart':
+    'Pirmiausia pasirinkite mazgą, prie kurio norite pridėti poskyrį',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter': 'Pasirinkite kai kuriuos mazgus ir paspauskite Enter, kad pridėtumėte poskyrių',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Pasirinkite panašumo arba skirtumo mazgą (temos mazgų negalima ištrinti)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Pirmiausia pasirinkite panašumo arba skirtumo mazgą',
-  'canvas.toolbar.selectStepForSubstep': 'Pirmiausia pasirinkite žingsnio mazgą, prie kurio norite pridėti poveiksmių',
+  'canvas.toolbar.selectPartThenEnter':
+    'Pasirinkite kai kuriuos mazgus ir paspauskite Enter, kad pridėtumėte poskyrių',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Pasirinkite panašumo arba skirtumo mazgą (temos mazgų negalima ištrinti)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Pirmiausia pasirinkite panašumo arba skirtumo mazgą',
+  'canvas.toolbar.selectStepForSubstep':
+    'Pirmiausia pasirinkite žingsnio mazgą, prie kurio norite pridėti poveiksmių',
   'canvas.toolbar.similarityWithIndex': 'Panašumai {n}',
   'canvas.toolbar.stepAdded': 'Pridėtas žingsnis',
   'canvas.toolbar.styleApplied': 'Taikomas stilius',
@@ -733,7 +833,8 @@ export default {
   'canvas.toolbar.substepAdded': 'Pridėtas poveiksmis',
   'canvas.toolbar.substepDefault1': 'Pozings{n}.1',
   'canvas.toolbar.substepDefault2': 'Pozings{n}.2',
-  'canvas.toolbar.switchedLearningSheetMode': 'Perjungtas į tuščiavidurių skliaustų diagramos režimą',
+  'canvas.toolbar.switchedLearningSheetMode':
+    'Perjungtas į tuščiavidurių skliaustų diagramos režimą',
   'canvas.toolbar.switchedToRegular': 'Grįžta į normalų režimą',
   'canvas.toolbar.tagHot': 'Populiarus',
   'canvas.toolbar.tagSoon': 'netrukus',
@@ -767,7 +868,8 @@ export default {
   'canvas.topBar.schoolCollab': 'Bendradarbiavimas miestelyje',
   'canvas.topBar.zhihuiUnavailable': 'Išmaniosios piešimo diagramos šiuo metu nepasiekiamos',
   'canvas.topBar.zhihuiNeedMindmap': 'Iliustracija palaiko tik minčių sudarymą',
-  'canvas.topBar.zhihuiSaveFailed': 'Nepavyko išsaugoti žemėlapio ir nepavyko atidaryti sugeneruoto žemėlapio.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'Nepavyko išsaugoti žemėlapio ir nepavyko atidaryti sugeneruoto žemėlapio.',
   'canvas.topBar.sharedCollab': 'Bendradarbiauti kartu',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Tiesioginiai subtitrai (mikrofonas)',
@@ -775,29 +877,37 @@ export default {
   'canvas.subtitles.listening': 'Klausoma…',
   'canvas.subtitles.micFailed': 'Negalima naudoti mikrofono.',
   'canvas.subtitles.micUnavailable': 'Dabartinė naršyklė negali naudoti mikrofono.',
-  'canvas.subtitles.wsError': 'Nepavyko prisijungti prie subtitrų, patikrinkite tinklą ir prisijungimo būseną.',
+  'canvas.subtitles.wsError':
+    'Nepavyko prisijungti prie subtitrų, patikrinkite tinklą ir prisijungimo būseną.',
   'canvas.subtitles.genericError': 'Subtitrų klaida',
   'canvas.translation.tooltip': 'Tiesioginis vertimas (mikrofonas)',
   'canvas.translation.aria': 'Perjungti vertimą realiuoju laiku',
   'canvas.translation.listening': 'Klausomasi vertimo…',
   'canvas.translation.micFailed': 'Negalima naudoti mikrofono.',
   'canvas.translation.micUnavailable': 'Dabartinė naršyklė negali naudoti mikrofono.',
-  'canvas.translation.wsError': 'Vertimo ryšys nepavyko, patikrinkite tinklą ir prisijungimo būseną.',
+  'canvas.translation.wsError':
+    'Vertimo ryšys nepavyko, patikrinkite tinklą ir prisijungimo būseną.',
   'canvas.translation.genericError': 'Vertimo klaida',
   'canvas.translation.start': 'Pradėti vertimą',
   'canvas.translation.stop': 'Sustabdyti vertimą',
   'canvas.topBar.snapshotRecallTooltip': 'Atkurti momentinę nuotrauką {n}',
   'canvas.topBar.snapshotRecallTitle': 'Atkurti momentinę nuotrauką',
-  'canvas.topBar.snapshotRecallConfirm': 'Atkurti momentinę nuotrauką {n}? Dabartiniai pakeitimai bus pakeisti.',
+  'canvas.topBar.snapshotRecallConfirm':
+    'Atkurti momentinę nuotrauką {n}? Dabartiniai pakeitimai bus pakeisti.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'atsigauti',
   'canvas.topBar.snapshotRecallCancelBtn': 'Atšaukti',
   'canvas.topBar.snapshotRecallHistory': 'Momentinė nuotrauka {n} prieš atkūrimą',
-  'canvas.topBar.snapshotRecallFailed': 'Nepavyko atkurti momentinės nuotraukos, bandykite dar kartą',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Pirmiausia išsaugokite piktogramą galerijoje ir tada atkurkite momentinę nuotrauką.',
-  'canvas.topBar.snapshotRecallNoType': 'Piktogramos tipas dar neparengtas, bandykite dar kartą vėliau.',
+  'canvas.topBar.snapshotRecallFailed':
+    'Nepavyko atkurti momentinės nuotraukos, bandykite dar kartą',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Pirmiausia išsaugokite piktogramą galerijoje ir tada atkurkite momentinę nuotrauką.',
+  'canvas.topBar.snapshotRecallNoType':
+    'Piktogramos tipas dar neparengtas, bandykite dar kartą vėliau.',
   'canvas.topBar.snapshotDeleted': 'Ištrinta momentinė nuotrauka {n}',
-  'canvas.topBar.snapshotDeleteFailed': 'Nepavyko ištrinti momentinės nuotraukos, bandykite dar kartą',
-  'canvas.topBar.snapshotBadgeTooltip': 'Spustelėkite, kad atkurtumėte momentinę nuotrauką {n} · Ctrl + spustelėkite, kad ištrintumėte',
+  'canvas.topBar.snapshotDeleteFailed':
+    'Nepavyko ištrinti momentinės nuotraukos, bandykite dar kartą',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'Spustelėkite, kad atkurtumėte momentinę nuotrauką {n} · Ctrl + spustelėkite, kad ištrintumėte',
   'canvas.topBar.snapshotRecallingTooltip': 'Atkuriama momentinė nuotrauka {n}…',
   'canvas.zoomControls.exitFullscreen': 'Išeikite per visą ekraną',
   'canvas.zoomControls.fitCanvas': 'Pritaikykite prie drobės',
@@ -851,7 +961,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'šaka',
   'canvas.mindMapSlideOverlay.region': 'Skaidrių demonstravimo valdymas',
   'canvas.mindMapSlideOverlay.progress': 'Skaidrės eiga, spustelėkite, kad pereitumėte',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Spustelėkite drobę arba paspauskite tarpo klavišą/→ Kitas puslapis · ← Ankstesnis puslapis · Pagrindinis / Pabaiga Pagrindinis / Pabaigos puslapis · Esc, kad išeitumėte iš skaidrių demonstracijos',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Spustelėkite drobę arba paspauskite tarpo klavišą/→ Kitas puslapis · ← Ankstesnis puslapis · Pagrindinis / Pabaiga Pagrindinis / Pabaigos puslapis · Esc, kad išeitumėte iš skaidrių demonstracijos',
   'canvas.mindMapSlideOverlay.exit': 'Išeiti iš skaidrių demonstracijos',
   'canvas.mindMapSlideOverlay.collapse': 'Sutraukti valdymo juostą',
   'canvas.mindMapSlideOverlay.expand': 'Išskleiskite valdymo juostą',
@@ -862,11 +973,16 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Glaudus bendradarbiavimas internetu',
   'canvasPage.collaborationFooter': 'Internetinis bendradarbiavimas',
   'canvasPage.collaborationFooterOwner': 'Bendradarbiavimas internetu su {username}',
-  'canvasPage.collaborationFooterOwnerDiagram': '„{diagramTitle}“ sinergijos piktograma, skirta {username}',
-  'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Bendradarbiavimas internetu',
-  'canvasPage.collaborationFooterSchool': 'Bendradarbiavimas miestelyje vyksta – kolegos gali prisijungti iš pokalbių sąrašo.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'Bendradarbiavimas miesteliu „{diagramTitle}“ vyksta – kolegos gali prisijungti iš pokalbių sąrašo.',
-  'canvasPage.collabRoomIdleEnding': 'Bendradarbiavimas su piktogramomis bus automatiškai baigtas, kai apie {seconds} sekundės nedirbsite – piktogramų redagavimas gali būti atidėtas',
+  'canvasPage.collaborationFooterOwnerDiagram':
+    '„{diagramTitle}“ sinergijos piktograma, skirta {username}',
+  'canvasPage.collaborationFooterNetworkDiagramTitle':
+    '「{diagramTitle}」Bendradarbiavimas internetu',
+  'canvasPage.collaborationFooterSchool':
+    'Bendradarbiavimas miestelyje vyksta – kolegos gali prisijungti iš pokalbių sąrašo.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'Bendradarbiavimas miesteliu „{diagramTitle}“ vyksta – kolegos gali prisijungti iš pokalbių sąrašo.',
+  'canvasPage.collabRoomIdleEnding':
+    'Bendradarbiavimas su piktogramomis bus automatiškai baigtas, kai apie {seconds} sekundės nedirbsite – piktogramų redagavimas gali būti atidėtas',
   'conceptMap.focus.noResult': 'Jokių rezultatų',
   'conceptMap.focus.validationRequestFailed': 'Patvirtinimo užklausa nepavyko',
   'diagram.aiGenerating': 'AI...',
@@ -897,7 +1013,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Kuriama mazgo funkcija',
   'diagram.contextMenu.paste': 'Įklijuoti',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Pirmiausia sukurkite piktogramą',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Pirmiausia pasirinkite panašumo arba skirtumo mazgą',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Pirmiausia pasirinkite panašumo arba skirtumo mazgą',
   'diagram.defaultNewConcept': 'nauja koncepcija',
   'diagram.dimension.classificationAz': 'Klasifikavimo pagrindas',
   'diagram.dimension.classificationEn': 'Klasifikavimo pagrindas',
@@ -922,31 +1039,45 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Sutraukti įrankių juostą',
   'canvas.mindMapSideToolbar.outline': 'hierarchinis kontūras',
   'canvas.mindMapSideToolbar.waterfall': 'AI smegenų šturmas',
-  'canvas.mindMapWaterfall.panelHint': 'Pasirinkite mazgą, kad sukurtumėte šakų pasiūlymus, ir vilkite juos į drobę, kad įterptumėte.',
-  'canvas.mindMapWaterfall.emptyHint': 'Dar nėra pasiūlymų, pirmiausia pasirinkite mazgą drobėje arba spustelėkite, kad iš naujo sukurtumėte.',
-  'canvas.mindMapWaterfall.dragHint': 'Spustelėkite kelis pasirinkimus ir vilkite jį į žemėlapio mazgą, kad įterptumėte; vilkite jį į tuščią vietą, kad pridėtumėte kaip pirmo lygio šaką.',
+  'canvas.mindMapWaterfall.panelHint':
+    'Pasirinkite mazgą, kad sukurtumėte šakų pasiūlymus, ir vilkite juos į drobę, kad įterptumėte.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Dar nėra pasiūlymų, pirmiausia pasirinkite mazgą drobėje arba spustelėkite, kad iš naujo sukurtumėte.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Spustelėkite kelis pasirinkimus ir vilkite jį į žemėlapio mazgą, kad įterptumėte; vilkite jį į tuščią vietą, kad pridėtumėte kaip pirmo lygio šaką.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Vilkite mazgus iš AI smegenų šturmo',
-  'canvas.mindMapOneSentence.intro': 'Įveskite temą arba aprašykite struktūrinius reikalavimus, pvz., šakų skaičių, klasifikavimo matmenis, žingsnius ir kt.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Pavyzdžiui: trijų dienų Pekino kelionės planas, keturios šakos: drabužiai, maistas, apgyvendinimas ir transportas',
+  'canvas.mindMapOneSentence.intro':
+    'Įveskite temą arba aprašykite struktūrinius reikalavimus, pvz., šakų skaičių, klasifikavimo matmenis, žingsnius ir kt.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'Pavyzdžiui: trijų dienų Pekino kelionės planas, keturios šakos: drabužiai, maistas, apgyvendinimas ir transportas',
   'canvas.mindMapOneSentence.examplesTitle': 'Rekomenduojamas įkvėpimas',
   'canvas.mindMapOneSentence.generateButton': 'Pradėkite generuoti',
-  'canvas.mindMapOneSentence.example1': 'Pekino trijų dienų kelionės planas, keturios šakos: drabužiai, maistas, apgyvendinimas ir transportas',
-  'canvas.mindMapOneSentence.example2': 'Naudodami SSGG analizuokite „naujo produkto pristatymą“: stipriąsias, silpnąsias puses, galimybes, grėsmes',
-  'canvas.mindMapOneSentence.example3': 'Pradinės mokyklos gamtos mokslų klasė „Trys vandens būsenos pokyčiai“, paprasta kalba, ne daugiau kaip 6 žodžiai kiekviename lygyje',
+  'canvas.mindMapOneSentence.example1':
+    'Pekino trijų dienų kelionės planas, keturios šakos: drabužiai, maistas, apgyvendinimas ir transportas',
+  'canvas.mindMapOneSentence.example2':
+    'Naudodami SSGG analizuokite „naujo produkto pristatymą“: stipriąsias, silpnąsias puses, galimybes, grėsmes',
+  'canvas.mindMapOneSentence.example3':
+    'Pradinės mokyklos gamtos mokslų klasė „Trys vandens būsenos pokyčiai“, paprasta kalba, ne daugiau kaip 6 žodžiai kiekviename lygyje',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Pridėkite Kinijos filialą',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Pakeiskite gėrimų analizę į gėrimų analizę',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 pakeiskite į žaliąją arbatą',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Suaktyvinę numerį, galite pasakyti „Keisti 2.1 į...“ „Keisti 2-ąjį į...“',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Suaktyvinę numerį, galite pasakyti „Keisti 2.1 į...“ „Keisti 2-ąjį į...“',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Tema pakeista į arbatą',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Ištrinti gėrimų analizės šaką',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Užbaikite Kinijos filialą',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Padėkite užpildyti žemėlapį',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Pakeiskite profesinį turinį į bendrą, pradinės mokyklos, vidurinės mokyklos, vidurinės mokyklos, kolegijos, suaugusiųjų ar ekspertų',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Profesionalus turinys pakeistas į {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Septintasis lygis atitinka „Profesionalų turinį“ apačioje',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Įgalinti skaičius, kinų kalbą, apskritimus, raides arba skyrių numerius',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Pakeiskite profesinį turinį į bendrą, pradinės mokyklos, vidurinės mokyklos, vidurinės mokyklos, kolegijos, suaugusiųjų ar ekspertų',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Profesionalus turinys pakeistas į {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Septintasis lygis atitinka „Profesionalų turinį“ apačioje',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Įgalinti skaičius, kinų kalbą, apskritimus, raides arba skyrių numerius',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Įgalinti {style} numerį',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Galite pasakyti „įgalinti skaitmeninę numeraciją“ „įjungti kinų numeraciją“',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Galite pasakyti „įgalinti skaitmeninę numeraciją“ „įjungti kinų numeraciją“',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'numerį',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'kinų',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'ratas',
@@ -956,7 +1087,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Paslėptas skaičius',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Paaiškinkite šią Kinijos šaką',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Pristatykite šį mazgą',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Galite pasakyti „Paaiškinkite Kiniją“ ir „Pristatykite šį mazgą“; pasirinkę mazgą, taip pat galite pasakyti „Pristatykite tai“.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Galite pasakyti „Paaiškinkite Kiniją“ ir „Pristatykite šį mazgą“; pasirinkę mazgą, taip pat galite pasakyti „Pristatykite tai“.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Mazgo veikimo vadovas',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Sutraukti mazgo veikimo vadovą',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'vardu',
@@ -967,54 +1099,88 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Balso įvestis',
   'canvas.mindMapOneSentence.photoButton': 'Įkelti nuotraukas',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Nuotraukos',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Prieš įkeldami vaizdą, išsaugokite piktogramą galerijoje.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Prieš įkeldami vaizdą, išsaugokite piktogramą galerijoje.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Pasirinkite JPG, PNG arba WebP vaizdą.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Vaizdas per didelis, maksimalus 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'minčių žemėlapis',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Aptiktas ranka nupieštas minčių žemėlapis „{topic}“. Perstatyta į drobę, struktūros kontūras išsaugotas dokumento suvestinėje.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Aptiktas ranka nupieštas minčių žemėlapis „{topic}“. Atkurta vietinėje drobėje, struktūros kontūras išsaugotas dokumento suvestinėje. Galerijos sinchronizavimas nebaigtas, išsaugokite arba bandykite dar kartą.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Atpažintas vaizdo tekstas:\n{excerpt}\n\nVisas tekstas buvo išsaugotas dokumento santraukoje.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Aptiktas ranka nupieštas minčių žemėlapis „{topic}“. Perstatyta į drobę, struktūros kontūras išsaugotas dokumento suvestinėje.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Aptiktas ranka nupieštas minčių žemėlapis „{topic}“. Atkurta vietinėje drobėje, struktūros kontūras išsaugotas dokumento suvestinėje. Galerijos sinchronizavimas nebaigtas, išsaugokite arba bandykite dar kartą.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Atpažintas vaizdo tekstas:\n{excerpt}\n\nVisas tekstas buvo išsaugotas dokumento santraukoje.',
   'canvas.mindMapOneSentence.photoFailed': 'Vaizdas negali būti apdorotas.',
-  'canvas.mindMapOneSentence.micDenied': 'Mikrofonas nepasiekiamas, patikrinkite naršyklės leidimus',
-  'canvas.mindMapOneSentence.ttsToggle': 'Skaitymo garsiai jungiklis',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Sveiki, pasakykite man, kokią minčių diagramą norite nupiešti, arba leiskite man padėti ją pakeisti vėliau.',
+  'canvas.mindMapOneSentence.micDenied':
+    'Mikrofonas nepasiekiamas, patikrinkite naršyklės leidimus',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Sveiki, pasakykite man, kokią minčių diagramą norite nupiešti, arba leiskite man padėti ją pakeisti vėliau.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Gerai, perjungiama į {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'Gerai, generuojamas žemėlapis...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Žemėlapis buvo sugeneruotas. Toliau veskite, kad pakeistumėte šaką arba mazgą.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Žemėlapio generavimas nepavyko, bandykite dar kartą arba pakoreguokite aprašą.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Nepavyko užbaigti modifikavimo, bandykite dar kartą su kitu žodžiu.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Šis pakeitimas drobėje neįsigaliojo (gali būti, kad jo galiojimo laikas baigėsi arba pakeitimų nėra), bandykite dar kartą.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Drobei nepavyko patvirtinti šio pakeitimo ir žemėlapis liko toks, koks yra.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Vietinis failas buvo pakeistas, bet sinchronizuoti nepavyko. Bandykite dar kartą vėliau.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Drobės sinchronizavimas nepavyko, bandykite dar kartą vėliau.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Drobės sinchronizavimas nepavyko ({detail}), bandykite dar kartą vėliau.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Žemėlapis generuojamas, prieš atlikdami pakeitimus palaukite, kol jis bus baigtas.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} rezultatai vis dar generuojami, o jūsų užklausa bus automatiškai įvykdyta užbaigus.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Kitų modelių rezultatai vis dar generuojami, o užbaigus jūsų užklausa bus automatiškai įvykdyta.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Kiti modeliai buvo baigti ir toliau vykdo jūsų užklausą...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Žemėlapis buvo sugeneruotas. Toliau veskite, kad pakeistumėte šaką arba mazgą.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Žemėlapio generavimas nepavyko, bandykite dar kartą arba pakoreguokite aprašą.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Nepavyko užbaigti modifikavimo, bandykite dar kartą su kitu žodžiu.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Šis pakeitimas drobėje neįsigaliojo (gali būti, kad jo galiojimo laikas baigėsi arba pakeitimų nėra), bandykite dar kartą.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Drobei nepavyko patvirtinti šio pakeitimo ir žemėlapis liko toks, koks yra.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Vietinis failas buvo pakeistas, bet sinchronizuoti nepavyko. Bandykite dar kartą vėliau.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Drobės sinchronizavimas nepavyko, bandykite dar kartą vėliau.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Drobės sinchronizavimas nepavyko ({detail}), bandykite dar kartą vėliau.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Žemėlapis generuojamas, prieš atlikdami pakeitimus palaukite, kol jis bus baigtas.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    '{models} rezultatai vis dar generuojami, o jūsų užklausa bus automatiškai įvykdyta užbaigus.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Kitų modelių rezultatai vis dar generuojami, o užbaigus jūsų užklausa bus automatiškai įvykdyta.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Kiti modeliai buvo baigti ir toliau vykdo jūsų užklausą...',
   'canvas.mindMapOneSentence.requestQueued': 'Eilė',
   'canvas.mindMapOneSentence.requestFailed': 'Nebaigtas',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Šiuo metu jūs neturite leidimo keisti šio žemėlapio.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Žemėlapis ką tik buvo atnaujintas, o šio pakeitimo galiojimo laikas baigėsi. Dar kartą nurodykite savo pakeitimą.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Baigėsi šios modifikacijos skirtasis laikas ir žemėlapis gali būti neatnaujintas. Bandykite dar kartą.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Redaguojamos drobės šiuo metu nepavyksta rasti. Patvirtinkite, kad drobė atidaryta, ir bandykite dar kartą.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Atsiprašome, mazgo pridėti nepavyko. Patvirtinkite pavadinimą ir bandykite dar kartą.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Atsiprašome, mazgo modifikuoti negalima. Patvirtinkite pavadinimą ir bandykite dar kartą.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Atsiprašome, temos atnaujinti nepavyko. Bandykite dar kartą.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Atsiprašome, mazgo nepavyko ištrinti. Patvirtinkite pavadinimą ir bandykite dar kartą.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Atsiprašome, šiai šakai nėra automatinio užbaigimo. Galite dar kartą pasakyti „automatinis užbaigimas“.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'Šiuo metu jūs neturite leidimo keisti šio žemėlapio.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Žemėlapis ką tik buvo atnaujintas, o šio pakeitimo galiojimo laikas baigėsi. Dar kartą nurodykite savo pakeitimą.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Baigėsi šios modifikacijos skirtasis laikas ir žemėlapis gali būti neatnaujintas. Bandykite dar kartą.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'Redaguojamos drobės šiuo metu nepavyksta rasti. Patvirtinkite, kad drobė atidaryta, ir bandykite dar kartą.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Atsiprašome, mazgo pridėti nepavyko. Patvirtinkite pavadinimą ir bandykite dar kartą.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Atsiprašome, mazgo modifikuoti negalima. Patvirtinkite pavadinimą ir bandykite dar kartą.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Atsiprašome, temos atnaujinti nepavyko. Bandykite dar kartą.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Atsiprašome, mazgo nepavyko ištrinti. Patvirtinkite pavadinimą ir bandykite dar kartą.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Atsiprašome, šiai šakai nėra automatinio užbaigimo. Galite dar kartą pasakyti „automatinis užbaigimas“.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Ši šaka baigta.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Šios šakos baigtos.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Kai kurios šakos baigtos, o kitos – ne. Galite dar kartą pasakyti „automatinis užbaigimas“.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Kai kurios šakos baigtos, o kitos – ne. Galite dar kartą pasakyti „automatinis užbaigimas“.',
   'canvas.mindMapOneSentence.kittyWorking': 'Gerai, apdorojama...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Šiuo metu negalima prisijungti prie drobės Kitty. Patvirtinkite, kad žemėlapis atidarytas kompiuteryje, ir bandykite dar kartą.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Šiuo metu negalima prisijungti prie drobės Kitty. Patvirtinkite, kad žemėlapis atidarytas kompiuteryje, ir bandykite dar kartą.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Pasirinkite vieną',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Mobilusis telefonas Kitty buvo aptiktas ir prisijungia prie šio vaizdo. Paspauskite ir palaikykite, jei norite kalbėti arba rašyti savo mobiliuoju telefonu. Rašymas kompiuteryje pristabdytas.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty mobiliajame telefone atidarė kitą žemėlapį. Sinchronizuokite jį savo telefone arba atidarykite žemėlapį čia.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Mobilusis telefonas Kitty buvo aptiktas ir prisijungia prie šio vaizdo. Paspauskite ir palaikykite, jei norite kalbėti arba rašyti savo mobiliuoju telefonu. Rašymas kompiuteryje pristabdytas.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Kitty mobiliajame telefone atidarė kitą žemėlapį. Sinchronizuokite jį savo telefone arba atidarykite žemėlapį čia.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Įveskite Kitty savo telefone…',
   'canvas.mindMapNodeExplain.titleFallback': 'Mazgo paaiškinimas',
-  'canvas.mindMapNodeExplain.requestFailed': 'Šiuo metu negaliu paaiškinti, bandykite dar kartą vėliau.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Šiuo metu negaliu paaiškinti, bandykite dar kartą vėliau.',
   'canvas.mindMapNodeExplain.thinking': 'Mąstymas',
   'canvas.mindMapNodeExplain.thinkingDone': 'Baigtas mąstymas',
   'canvas.mindMapNodeExplain.pageStats': 'Rasta {found} puslapių, perskaityta {fetched} puslapių',
@@ -1031,17 +1197,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Pokalbių istorija',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Failo įkėlimas',
   'canvas.mindMapDocumentSummary.tabPaste': 'Teksto įklijavimas',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Įklijuokite dokumentus, pastabas ar posėdžio protokolus ir mes patobulinsime struktūrą bei sukursime minčių žemėlapį.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Įklijuokite dokumentus, pastabas ar posėdžio protokolus ir mes patobulinsime struktūrą bei sukursime minčių žemėlapį.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Pokalbių istorija',
-  'canvas.mindMapDocumentSummary.intro': 'Pagrindinių taškų patikslinimas ir tikslesnių minčių žemėlapių generavimas',
+  'canvas.mindMapDocumentSummary.intro':
+    'Pagrindinių taškų patikslinimas ir tikslesnių minčių žemėlapių generavimas',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Spustelėkite norėdami įkelti failą',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Palaiko PDF, Word, PPT, Excel, tekstą, paveikslėlius, garsą; išsaugomas tik ištrauktas žymėjimas',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'Palaiko PDF, Word, PPT, Excel, tekstą, paveikslėlius, garsą; išsaugomas tik ištrauktas žymėjimas',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Šis failo tipas nepalaikomas',
   'canvas.mindMapDocumentSummary.saveContent': 'Išsaugoti turinį',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Paimkite ir išsaugokite',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Tikrinamas žiniatinklio turinys...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Įklijuokite viešojo tinklalapio nuorodą ir mes pasistengsime nuskaityti tekstą ir išsaugoti jį kaip Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Tiesiogiai įklijavus nuorodą, serveris patikrins ir jūsų prisijungimo būsena nebus naudojama. Kai kurie puslapiai, kuriems reikalingas prisijungimas arba leidimai, gali būti nevisiškai užfiksuoti. Norėdami gauti visą tinklalapio momentinę nuotrauką, naudokite „Chrome“ plėtinį.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Įklijuokite viešojo tinklalapio nuorodą ir mes pasistengsime nuskaityti tekstą ir išsaugoti jį kaip Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Tiesiogiai įklijavus nuorodą, serveris patikrins ir jūsų prisijungimo būsena nebus naudojama. Kai kurie puslapiai, kuriems reikalingas prisijungimas arba leidimai, gali būti nevisiškai užfiksuoti. Norėdami gauti visą tinklalapio momentinę nuotrauką, naudokite „Chrome“ plėtinį.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Atsisiųskite „Chrome“ plėtinį',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Ištraukiama…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Ruošiantis…',
@@ -1050,19 +1221,25 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Atpažįstamas vaizdo tekstas...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Transkribuojamas garsas…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Išsaugomi išgavimo rezultatai…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Įkėlus dar kartą, dabartinis vienintelis šio vaizdo šaltinis bus pakeistas',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Įkėlus dar kartą, dabartinis vienintelis šio vaizdo šaltinis bus pakeistas',
   'canvas.mindMapDocumentSummary.fromSource': 'Nuo {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Pašalinti šaltinį',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Šaltinis buvo ištrintas ir vėl gali būti įkeltas',
   'canvas.mindMapDocumentSummary.extractStarted': 'Ištraukiamas turinys...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Nepavyko išgauti teksto iš šio failo',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown yra paruoštas. Galima sugeneruoti minčių žemėlapius arba ištrinti šaltinį ir įkelti iš naujo.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Prieš įkeldami, įklijuodami arba dar kartą įklijuodami žiniatinklio nuorodą, ištrinkite šį šaltinį.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Atsisiųskite failų skaitymo įrankį, įveskite susiejimo kodą ir išsiųskite „WeChat“ arba „DingTalk“ pokalbių istoriją į šią diagramą.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown yra paruoštas. Galima sugeneruoti minčių žemėlapius arba ištrinti šaltinį ir įkelti iš naujo.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Prieš įkeldami, įklijuodami arba dar kartą įklijuodami žiniatinklio nuorodą, ištrinkite šį šaltinį.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Atsisiųskite failų skaitymo įrankį, įveskite susiejimo kodą ir išsiųskite „WeChat“ arba „DingTalk“ pokalbių istoriją į šią diagramą.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Gauta pokalbių istorija',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Pokalbių istorija buvo išsaugota ir gali būti sugeneruota spustelėjus',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Pokalbių istorija buvo išsaugota ir gali būti sugeneruota spustelėjus',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indeksuoti {completed}/{total} šaltiniai',
-  'canvas.mindMapDocumentSummary.noSources': 'Šaltinio dar nėra, pridėkite jį toliau esančiame skirtuke.',
+  'canvas.mindMapDocumentSummary.noSources':
+    'Šaltinio dar nėra, pridėkite jį toliau esančiame skirtuke.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Dar nesukurta jokia duomenų bazė',
   'canvas.mindMapDocumentSummary.addSource': 'pridėti šaltinį',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Pridėti į duomenų bazę',
@@ -1071,72 +1248,102 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indeksuojama…',
   'canvas.mindMapDocumentSummary.statusFailed': 'nepavyks',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Žinių erdvė neįjungta',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Dokumentų santraukos pasiekiamos, kai įgalinta žinių erdvės funkcija.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Pirmiausia išsaugokite diagramą, kad susietumėte paketą ir įgalintumėte RAG gavimą.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Atsisiųskite failų skaitymo įrankį, toliau įveskite susiejimo kodą ir išsiųskite WeChat arba DingTalk pokalbių įrašus į šią duomenų bazę.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Dokumentų santraukos pasiekiamos, kai įgalinta žinių erdvės funkcija.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Pirmiausia išsaugokite diagramą, kad susietumėte paketą ir įgalintumėte RAG gavimą.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Atsisiųskite failų skaitymo įrankį, toliau įveskite susiejimo kodą ir išsiųskite WeChat arba DingTalk pokalbių įrašus į šią duomenų bazę.',
   'canvas.mindMapDocumentSummary.pairingCode': 'poravimo kodas',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Gaukite susiejimo kodą',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Galioja per {minutes} minutes',
   'canvas.mindMapDocumentSummary.downloadReader': 'Atsisiųskite failų skaitymo įrankį („Windows“)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Laukiama įkėlimo…',
-  'canvas.mindMapDocumentSummary.chatReceived': 'Pokalbių istorija gauta ir įtraukta į duomenų bazę',
+  'canvas.mindMapDocumentSummary.chatReceived':
+    'Pokalbių istorija gauta ir įtraukta į duomenų bazę',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Indeksuojama pokalbių istorija...',
   'canvas.mindMapDocumentSummary.chatDone': 'Pokalbių istorija buvo įtraukta į duomenų bazę',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Įkelti arba indeksuoti nepavyko, atnaujinkite susiejimo kodą ir bandykite dar kartą',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Įkelti arba indeksuoti nepavyko, atnaujinkite susiejimo kodą ir bandykite dar kartą',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Nepavyko sukurti susiejimo kodo',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Susiejimo kodo galiojimo laikas baigėsi, atnaujinkite, kad gautumėte naują kodą',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Susiejimo kodo galiojimo laikas baigėsi, atnaujinkite, kad gautumėte naują kodą',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Atnaujinkite susiejimo kodą',
-  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Nepavyko pradėti dokumento suvestinės sesijos',
+  'canvas.mindMapDocumentSummary.sessionStartFailed':
+    'Nepavyko pradėti dokumento suvestinės sesijos',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'Vaizdas per didelis, įkelkite 10 MB failą',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Pirmiausia pridėkite bent vieną šaltinį, tada spustelėkite Generuoti',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Pirmiausia įkelkite, įklijuokite arba patikrinkite žiniatinklio turinį, tada spustelėkite Generuoti',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Pirmiausia pridėkite bent vieną šaltinį, tada spustelėkite Generuoti',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Pirmiausia įkelkite, įklijuokite arba patikrinkite žiniatinklio turinį, tada spustelėkite Generuoti',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Nepasiekiamas tiesioginio bendradarbiavimo metu',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Šaltinis įtrauktas į duomenų bazę',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Turinys išsaugotas, galite spustelėti, kad sukurtumėte minčių žemėlapį',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Turinys išsaugotas, galite spustelėti, kad sukurtumėte minčių žemėlapį',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Nepavyko pridėti šaltinio',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Vietiniai dokumentai:',
-  'canvas.mindMapDocumentSummary.uploadDocHint': 'Spustelėkite norėdami įkelti Word arba PDF dokumentus',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Mes automatiškai analizuosime dokumento turinį ir patobulinsime struktūrą',
+  'canvas.mindMapDocumentSummary.uploadDocHint':
+    'Spustelėkite norėdami įkelti Word arba PDF dokumentus',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Mes automatiškai analizuosime dokumento turinį ir patobulinsime struktūrą',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Arba tiesiogiai įklijuokite ilgą teksto pastabą:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Čia galite laisvai įklijuoti esė fragmentus, skaitymo santraukas, darbo diskusijų protokolus, reikalavimų dokumentus ir kt. Mes surūšiuosime už jus sluoksnis po sluoksnio!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Čia galite laisvai įklijuoti esė fragmentus, skaitymo santraukas, darbo diskusijų protokolus, reikalavimų dokumentus ir kt. Mes surūšiuosime už jus sluoksnis po sluoksnio!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Įkelti nuotraukas:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Spustelėkite norėdami įkelti JPG, PNG vaizdus',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Ranka piešti minčių žemėlapiai bus automatiškai atstatyti į drobę; įprastos nuotraukos ištrauks tekstą.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Ranka piešti minčių žemėlapiai identifikuoti ir rekonstruoti į drobę',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Ranka pieštų minčių žemėlapių atpažinimas...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Palaiko vaizdus su tekstu, pvz., užrašų ekrano kopijas, lentos nuotraukas ir nuskaitytus dokumentus.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Ranka piešti minčių žemėlapiai bus automatiškai atstatyti į drobę; įprastos nuotraukos ištrauks tekstą.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Ranka piešti minčių žemėlapiai identifikuoti ir rekonstruoti į drobę',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting':
+    'Ranka pieštų minčių žemėlapių atpažinimas...',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Palaiko vaizdus su tekstu, pvz., užrašų ekrano kopijas, lentos nuotraukas ir nuskaitytus dokumentus.',
   'canvas.mindMapDocumentSummary.removeImage': 'Pašalinti vaizdą',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Interneto nuoroda:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Įklijuokite nuorodą į straipsnį, tinklaraštį ar naujienų puslapį',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Mes patikrinsime tinklalapio tekstą ir įtrauksime jį į duomenų bazę indeksavimui.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Įklijuokite nuorodą į straipsnį, tinklaraštį ar naujienų puslapį',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Mes patikrinsime tinklalapio tekstą ir įtrauksime jį į duomenų bazę indeksavimui.',
   'canvas.mindMapDocumentSummary.generateButton': 'Generuokite minčių žemėlapius',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Sukurtas minčių žemėlapis',
-  'canvas.mindMapDocumentSummary.generateFailed': 'Sugeneruoti nepavyko, bandykite dar kartą vėliau',
+  'canvas.mindMapDocumentSummary.generateFailed':
+    'Sugeneruoti nepavyko, bandykite dar kartą vėliau',
   'canvas.mindMapDocumentSummary.loadFailed': 'Nepavyko įkelti sugeneruoto žemėlapio',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Įkelkite dokumentą arba įklijuokite tekstą',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Įveskite žiniatinklio nuorodą',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Palaikomi tik Word (.docx) ir PDF failai',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Palaiko tik JPG ir PNG vaizdus',
   'canvas.mindMapDocumentSummary.docTooLarge': 'Dokumentas per didelis, įkelkite 20 MB failą',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Įklijuotas tekstas viršija modelio įvesties limitą (maždaug 900 000 simbolių), sutrumpinkite jį ir bandykite dar kartą.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Išskirtas tekstas viršija modelio įvesties limitą (apie 900 000 simbolių / qwen3.6-flash 991K žetonų), naudokite trumpesnį dokumentą.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Iš šio failo ištrauktas tekstas per ilgas ir jo negalima išsiųsti į modelį. Įkelkite trumpesnį dokumentą (ištrauktas tekstas per maždaug 900 000 simbolių)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Išsaugoto ekstrakto trūko arba jis buvo nesinchronizuotas su saugykla ir buvo automatiškai išvalytas. Iš naujo įkelkite arba įklijuokite dokumentą.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Turinio saugos peržiūra nepavyko, pakeiskite tekstą ir bandykite dar kartą.',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Įklijuotas tekstas viršija modelio įvesties limitą (maždaug 900 000 simbolių), sutrumpinkite jį ir bandykite dar kartą.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Išskirtas tekstas viršija modelio įvesties limitą (apie 900 000 simbolių), naudokite trumpesnį dokumentą.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Iš šio failo ištrauktas tekstas per ilgas ir jo negalima išsiųsti į modelį. Įkelkite trumpesnį dokumentą (ištrauktas tekstas per maždaug 900 000 simbolių)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Išsaugoto ekstrakto trūko arba jis buvo nesinchronizuotas su saugykla ir buvo automatiškai išvalytas. Iš naujo įkelkite arba įklijuokite dokumentą.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Turinio saugos peržiūra nepavyko, pakeiskite tekstą ir bandykite dar kartą.',
   'canvas.mindMapSideToolbar.learningSheet': 'Tuščiavidurių skliaustų diagrama',
   'canvas.mobile.learningSheet': 'studijų lapas',
-  'canvas.mobile.learningSheetCustomDesc': 'Spustelėkite mazgą, kad jį ištrauktumėte, ir spustelėkite dar kartą, kad atkurtumėte.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'Spustelėkite mazgą, kad jį ištrauktumėte, ir spustelėkite dar kartą, kad atkurtumėte.',
   'canvas.mindMapSideToolbar.oneSentence': 'Pokalbio modifikacija',
   'canvas.mindMapSideToolbar.mindClassroom': 'Mąstymo paskaitų salė',
   'canvas.mindClassroom.title': 'Mąstymo paskaitų salė',
-  'canvas.mindClassroom.intro': 'Paaiškinkite aplink žemėlapį: galite pasirinkti drobės balso apžvalgą arba dviejų stulpelių skaidrės paaiškinimą.',
-  'canvas.mindClassroom.lead': 'Leiskite dirbtinio intelekto mokytojui pasikalbėti su jumis šiame minčių žemėlapyje',
+  'canvas.mindClassroom.intro':
+    'Paaiškinkite aplink žemėlapį: galite pasirinkti drobės balso apžvalgą arba dviejų stulpelių skaidrės paaiškinimą.',
+  'canvas.mindClassroom.lead':
+    'Leiskite dirbtinio intelekto mokytojui pasikalbėti su jumis šiame minčių žemėlapyje',
   'canvas.mindClassroom.mascotBubble': 'Mąstymo paskaitų salė jau čia!',
   'canvas.mindClassroom.mascotDismiss': 'Priglauskite prie dugno',
-  'canvas.mindClassroom.audienceLine': 'Dabartinė auditorija: {level} (iš apačios [Profesionalus turinys])',
+  'canvas.mindClassroom.audienceLine':
+    'Dabartinė auditorija: {level} (iš apačios [Profesionalus turinys])',
   'canvas.mindClassroom.start': 'Pradėkite aiškinti',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'Pasirinkta „{mastery}“ · „{presentation}“ · „{tone}“ · Auditorija „{audience}“. Prisijungę stoti į eilę paskaitų konspektų/dėstymo planų generavimui; lankytojai naudoja vietinius šablonus.',
+  'canvas.mindClassroom.startPreview':
+    'Pasirinkta „{mastery}“ · „{presentation}“ · „{tone}“ · Auditorija „{audience}“. Prisijungę stoti į eilę paskaitų konspektų/dėstymo planų generavimui; lankytojai naudoja vietinius šablonus.',
   'canvas.mindClassroom.queue.queued': 'Jau prisijungėte prie mokymo programos eilės…',
   'canvas.mindClassroom.queue.planning': 'Generuojami paskaitų užrašai / mokymo planai...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Pamokų planų rašymas filialui {name}',
@@ -1145,12 +1352,15 @@ export default {
   'canvas.mindClassroom.queue.generating': 'Generuojama skaidrių demonstracija...',
   'canvas.mindClassroom.queue.loadingVoice': 'Įkeliami balsai…',
   'canvas.mindClassroom.queue.ready': 'Gali pradėti paskaitą',
-  'canvas.mindClassroom.queue.readyHint': 'Paskaitų konspektai/pamokų planai paruošti ir paskaita gali prasidėti.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Paskaitų konspektai/pamokų planai paruošti ir paskaita gali prasidėti.',
   'canvas.mindClassroom.queue.failed': 'Paaiškinkite pasiruošimo nesėkmę',
   'canvas.mindClassroom.queue.cancel': 'Atšaukti eilę',
   'canvas.mindClassroom.queue.restart': 'Perrašyti pamokų planus',
-  'canvas.mindClassroom.queue.restartHint': 'Atkurkite paskaitų užrašus / pamokų planus su dabartiniais pasirinkimais',
-  'canvas.mindClassroom.queue.guestHint': 'Lankytojai paaiškinimams naudoja vietinius šablonus; prisijungus variklis generuoja paskaitų konspektus/dėstymo planus.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Atkurkite paskaitų užrašus / pamokų planus su dabartiniais pasirinkimais',
+  'canvas.mindClassroom.queue.guestHint':
+    'Lankytojai paaiškinimams naudoja vietinius šablonus; prisijungus variklis generuoja paskaitų konspektus/dėstymo planus.',
   'canvas.mindClassroom.queue.loginRequired': 'Prieš pradėdami aiškinti, pirmiausia prisijunkite.',
   'canvas.mindClassroom.queue.preparing': 'Ruošiamasi paaiškinti...',
   'canvas.mindClassroom.settings.masteryTitle': 'Kaip aš susipažinau su šia nuotrauka',
@@ -1159,15 +1369,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Pamokos ruošimas ir mokymas',
   'canvas.mindClassroom.settings.presentationTitle': 'Kaip noriu, kad būtų pateiktas paaiškinimas',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Sutelkite dėmesį į garso paaiškinimą žemėlapio drobėje, pasirinkite pagrindinę šaką arba mazgą po mazgo.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Sutelkite dėmesį į garso paaiškinimą žemėlapio drobėje, pasirinkite pagrindinę šaką arba mazgą po mazgo.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Skaidrės paaiškinimas',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'Dirbtinis intelektas generuoja skaidres su žemėlapiu kairėje, kad būtų galima palyginti, o puslapio vartymo paaiškinimu dešinėje.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Kuriama, netrukus bus internete',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'Dirbtinis intelektas generuoja skaidres su žemėlapiu kairėje, kad būtų galima palyginti, o puslapio vartymo paaiškinimu dešinėje.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'Kuriama, netrukus bus internete',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Ekskursijos detalumas',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Pagal pagrindinę šaką',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Pirmo lygio šakos dėstomos žingsnis po žingsnio ir ritmas yra stabilesnis.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Pirmo lygio šakos dėstomos žingsnis po žingsnio ir ritmas yra stabilesnis.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Mazgas po mazgo',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Gilinkitės į kiekvieną mazgą, tinkantį intensyviam skaitymui.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Gilinkitės į kiekvieną mazgą, tinkantį intensyviam skaitymui.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Skaidrių demonstravimo stilius',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Universalios skaidrės',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'lentos ataskaita',
@@ -1185,10 +1400,12 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intensyvus skaitymas',
   'canvas.mindClassroom.settings.tone.examples': 'Turtingi pavyzdžiai',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Egzamino planas',
-  'canvas.mindClassroom.lecture.needDiagram': 'Prieš pradėdami aiškinti, ant drobės sukurkite minčių žemėlapį.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Prieš pradėdami aiškinti, ant drobės sukurkite minčių žemėlapį.',
   'canvas.mindClassroom.lecture.emptySteps': 'Dabartiniame žemėlapyje nėra paaiškinamų mazgų.',
   'canvas.mindClassroom.lecture.cancelled': 'Mokymo eilė buvo atšaukta.',
-  'canvas.mindClassroom.lecture.queueFailed': 'Nepavyko paruošti mokymo programos, bandykite dar kartą vėliau.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Nepavyko paruošti mokymo programos, bandykite dar kartą vėliau.',
   'canvas.mindClassroom.lecture.pause': 'pauzė',
   'canvas.mindClassroom.lecture.resume': 'tęsti',
   'canvas.mindClassroom.lecture.prev': 'Ankstesnė dalis',
@@ -1197,34 +1414,60 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Išjunkite skaitymą garsiai',
   'canvas.mindClassroom.lecture.unmute': 'Pradėkite skaityti garsiai',
   'canvas.mindClassroom.lecture.script.noBranches': 'Kai kurie punktai',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Daugiau informacijos apie šį filialą kol kas nėra.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Sveiki, klasiokai. Šiandien mes mokomės apie „{topic}“, susidurdami su „{audience}“ auditorija ir atsiskleidžiame „{mastery}“ tempu. Visą nuotrauką daugiausia sudaro: {branches}. Pirmiausia pažiūrėkite į bendrą vaizdą, o tada rūšiuokite jį po gabalėlį.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Pirmiausia pagalvokite apie „{topic}“ kaip istorijos pavadinimą. Atsidūrę „{audience}“, pereisime nuo viso paveikslo prie detalių: istorijoje yra šie skyriai-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Pirmiausia kartu pažvelkime į „{topic}“. Jei būtumėte „{audience}“, kokias dalis pastebėtumėte pirmiausia? Visą nuotrauką apytiksliai sudaro: {branches}. Nusileidome klausinėdami ir atsakinėdami į klausimus.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Dar neskubėkite mintinai išmokti išvados. Kaip manote, kodėl, susidūrus su „{topic}“, verta padaryti nuotrauką? Stebime „{mastery}“ gylį ir klausiame šių šakų: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'Greitai peržiūrėkite „{topic}“ ({audience}). Bagažinė: {branches}. Tada pasiekite tašką po vieną.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Intensyvaus skaitymo atidarymas: Tema „{topic}“. Pirmiausia supraskite bendrą struktūrą – {branches} – ir tada atidžiai perskaitykite ją kiekvienoje šakoje. Auditorijos nustatymas: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Pradėkite nuo pavyzdžio. Temą „{topic}“ galima įsivaizduoti kaip sceną gyvenime ar klasėje; viso paveikslo šakos yra tarsi skirtingos scenos: {branches}. Auditorija: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Bandymo taškų apžvalga: "{topic}". Užrašykite pagrindinius taškus pagal kontūrą—{branches}. Sunkumas yra suderintas su "{audience}", o ritmas yra "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Filialas {index}/{total}: pažiūrėkite "{title}". Taip pat po juo: {children}. Norėdami suprasti šios dalies vaidmenį visame pasaulyje, žiūrėkite žemėlapio padėtį.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Istorija pasiekia {index} skyrių „{title}“. Pasirodė šiame skyriuje: {children}. Pagalvokite, kaip jie pagerina bendrą paveikslo siužetą.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Leiskite paklausti: kai minite „{title}“, apie ką galvojate? Diagrama rodo: {children}. Palyginkime ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Tolesnis klausimas: kodėl „{title}“ turi būti atskira šaka? Koks jo ryšys su popunktu „{children}“? Pirmiausia atsakykite patys, o tada žiūrėkite žemėlapį ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode':
+    'Daugiau informacijos apie šį filialą kol kas nėra.',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Sveiki, klasiokai. Šiandien mes mokomės apie „{topic}“, susidurdami su „{audience}“ auditorija ir atsiskleidžiame „{mastery}“ tempu. Visą nuotrauką daugiausia sudaro: {branches}. Pirmiausia pažiūrėkite į bendrą vaizdą, o tada rūšiuokite jį po gabalėlį.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Pirmiausia pagalvokite apie „{topic}“ kaip istorijos pavadinimą. Atsidūrę „{audience}“, pereisime nuo viso paveikslo prie detalių: istorijoje yra šie skyriai-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Pirmiausia kartu pažvelkime į „{topic}“. Jei būtumėte „{audience}“, kokias dalis pastebėtumėte pirmiausia? Visą nuotrauką apytiksliai sudaro: {branches}. Nusileidome klausinėdami ir atsakinėdami į klausimus.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Dar neskubėkite mintinai išmokti išvados. Kaip manote, kodėl, susidūrus su „{topic}“, verta padaryti nuotrauką? Stebime „{mastery}“ gylį ir klausiame šių šakų: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'Greitai peržiūrėkite „{topic}“ ({audience}). Bagažinė: {branches}. Tada pasiekite tašką po vieną.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Intensyvaus skaitymo atidarymas: Tema „{topic}“. Pirmiausia supraskite bendrą struktūrą – {branches} – ir tada atidžiai perskaitykite ją kiekvienoje šakoje. Auditorijos nustatymas: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Pradėkite nuo pavyzdžio. Temą „{topic}“ galima įsivaizduoti kaip sceną gyvenime ar klasėje; viso paveikslo šakos yra tarsi skirtingos scenos: {branches}. Auditorija: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Bandymo taškų apžvalga: "{topic}". Užrašykite pagrindinius taškus pagal kontūrą—{branches}. Sunkumas yra suderintas su "{audience}", o ritmas yra "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Filialas {index}/{total}: pažiūrėkite "{title}". Taip pat po juo: {children}. Norėdami suprasti šios dalies vaidmenį visame pasaulyje, žiūrėkite žemėlapio padėtį.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Istorija pasiekia {index} skyrių „{title}“. Pasirodė šiame skyriuje: {children}. Pagalvokite, kaip jie pagerina bendrą paveikslo siužetą.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Leiskite paklausti: kai minite „{title}“, apie ką galvojate? Diagrama rodo: {children}. Palyginkime ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Tolesnis klausimas: kodėl „{title}“ turi būti atskira šaka? Koks jo ryšys su popunktu „{children}“? Pirmiausia atsakykite patys, o tada žiūrėkite žemėlapį ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'Intensyviai skaitykite „{title}“. Prašome po vieną perskaityti antrinę informaciją: {children}. Ši šaka yra {index}/{total} pastraipoje. Atkreipkite dėmesį į formuluotę ir lygį.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'Pateikite pavyzdį, kuris padėtų suprasti „{title}“: galite įsivaizduoti tai kaip konkrečią sceną su {children}. Esame filiale {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Bandymo taškas {index}/{total}: "{title}". Antriniai taškai: {children}. Peržiūrėdami pirmiausia įsiminkite pavadinimą ir tada užpildykite išsamią informaciją.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Bendra apžvalga: mes ką tik susipažinome su „{topic}“ skeletu. Rekomenduojama dar kartą nuskaityti visą paveikslėlį, pažymėti du ar tris jums dar nepažįstamus taškus ir kitą kartą pradėti nuo jų.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Peržiūros išvada: ar galite perpasakoti pagrindinius dalykus, užvertę knygą „{topic}“? Jei viena atkarpa užstringa, tiesiog grįžkite į atkarpą žemėlapyje ir dar kartą peržiūrėkite ją.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Pamokos ruošimas ir uždarymas: Mokant „{topic}“ į „{audience}“, galima sekti žemėlapio seką: atidarymas – išplėtimas – uždarymas. Taip pat galite padalinti tam tikrą šaką į klasės klausimus.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Vienu sakiniu apibūdinkite temą arba modifikavimo reikalavimus ir sumaniai generuokite bei koreguokite žemėlapį',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'Intensyviai skaitykite „{title}“. Prašome po vieną perskaityti antrinę informaciją: {children}. Ši šaka yra {index}/{total} pastraipoje. Atkreipkite dėmesį į formuluotę ir lygį.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'Pateikite pavyzdį, kuris padėtų suprasti „{title}“: galite įsivaizduoti tai kaip konkrečią sceną su {children}. Esame filiale {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Bandymo taškas {index}/{total}: "{title}". Antriniai taškai: {children}. Peržiūrėdami pirmiausia įsiminkite pavadinimą ir tada užpildykite išsamią informaciją.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Bendra apžvalga: mes ką tik susipažinome su „{topic}“ skeletu. Rekomenduojama dar kartą nuskaityti visą paveikslėlį, pažymėti du ar tris jums dar nepažįstamus taškus ir kitą kartą pradėti nuo jų.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Peržiūros išvada: ar galite perpasakoti pagrindinius dalykus, užvertę knygą „{topic}“? Jei viena atkarpa užstringa, tiesiog grįžkite į atkarpą žemėlapyje ir dar kartą peržiūrėkite ją.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Pamokos ruošimas ir uždarymas: Mokant „{topic}“ į „{audience}“, galima sekti žemėlapio seką: atidarymas – išplėtimas – uždarymas. Taip pat galite padalinti tam tikrą šaką į klasės klausimus.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Vienu sakiniu apibūdinkite temą arba modifikavimo reikalavimus ir sumaniai generuokite bei koreguokite žemėlapį',
   'canvas.mindMapSideToolbar.documentSummary': 'Dokumento santrauka',
-  'fileCenter.intro': 'Paketas yra esamos diagramos šaltinių rinkinys. Kai pridedate failus, pastabas ar tinklalapius, diagrama automatiškai užbaigia šakas pagal tuos šaltinius.',
+  'fileCenter.intro':
+    'Paketas yra esamos diagramos šaltinių rinkinys. Kai pridedate failus, pastabas ar tinklalapius, diagrama automatiškai užbaigia šakas pagal tuos šaltinius.',
   'fileCenter.defaultPackageName': 'Neįvardytas duomenų paketas',
   'fileCenter.packageNameLabel': 'Paketo pavadinimas',
   'fileCenter.createPackage': 'Sukurkite paketą',
   'fileCenter.deletePackage': 'Ištrinti paketą',
-  'fileCenter.confirmDeletePackage': 'Ištrinti šį paketą ir visus jo šaltinius? Šio veiksmo anuliuoti negalima.',
+  'fileCenter.confirmDeletePackage':
+    'Ištrinti šį paketą ir visus jo šaltinius? Šio veiksmo anuliuoti negalima.',
   'fileCenter.corpusStatus': 'Indeksuoti {completed}/{total} šaltiniai',
   'fileCenter.noSources': 'Šaltinio dar nėra, pridėkite žemiau.',
   'fileCenter.addSource': 'pridėti šaltinį',
@@ -1236,7 +1479,8 @@ export default {
   'fileCenter.pastePlaceholder': 'Įklijuokite pastabas arba tekstą kaip šaltinį…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Įklijuokite arba įveskite tinklalapio tekstą kaip šaltinį…',
-  'fileCenter.saveDiagramForRag': 'Pirmiausia išsaugokite diagramą, kad susietumėte paketą ir įgalintumėte RAG gavimą.',
+  'fileCenter.saveDiagramForRag':
+    'Pirmiausia išsaugokite diagramą, kad susietumėte paketą ir įgalintumėte RAG gavimą.',
   'fileCenter.statusReady': 'Parengta · RAG įjungtas',
   'fileCenter.statusPending': 'Pridėta',
   'fileCenter.statusIndexing': 'Indeksuojama…',
@@ -1244,7 +1488,8 @@ export default {
   'fileCenter.statusFailed': 'nepavyks',
   'fileCenter.chunkingTooltip': 'Variklių ir režimų suskaidymas (H = hierarchija)',
   'fileCenter.featureDisabledTitle': 'Žinių erdvė neįjungta',
-  'fileCenter.featureDisabledHint': 'Dokumentų santraukos pasiekiamos, kai įgalinta žinių erdvės funkcija.',
+  'fileCenter.featureDisabledHint':
+    'Dokumentų santraukos pasiekiamos, kai įgalinta žinių erdvės funkcija.',
   'fileCenter.createFailed': 'Nepavyko sukurti paketo',
   'fileCenter.updateFailed': 'Nepavyko atnaujinti paketo',
   'fileCenter.deleteFailed': 'Nepavyko ištrinti',
@@ -1253,10 +1498,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Uždaryti kontūrą',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Dar nėra mazgo turinio',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI intelektualioji karta',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Dukart spustelėkite mazgo tekstą, kad jį tiesiogiai pakeistumėte realiuoju laiku.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Naudokite kontūrą žemėlapio struktūrai redaguoti, vilkite ir numeskite, kad pakoreguokite tvarką, ir įklijuokite kelias eilutes, kad įtrauktumėte jas į paketus.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Norėdami pakoreguoti tvarką, vilkite ir numeskite; įdėkite jį virš / žemiau mazgo, kad perkeltumėte brolį ir seserį, ir įdėkite jį į vidurį, jei norite perkelti į kitą mazgą',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Pasirinkus mazgą ir įklijavus kelias teksto eilutes, to paties lygio mazgus galima pridėti paketais',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Dukart spustelėkite mazgo tekstą, kad jį tiesiogiai pakeistumėte realiuoju laiku.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Naudokite kontūrą žemėlapio struktūrai redaguoti, vilkite ir numeskite, kad pakoreguokite tvarką, ir įklijuokite kelias eilutes, kad įtrauktumėte jas į paketus.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Norėdami pakoreguoti tvarką, vilkite ir numeskite; įdėkite jį virš / žemiau mazgo, kad perkeltumėte brolį ir seserį, ir įdėkite jį į vidurį, jei norite perkelti į kitą mazgą',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Pasirinkus mazgą ir įklijavus kelias teksto eilutes, to paties lygio mazgus galima pridėti paketais',
   'canvas.mindMapPaste.inserted': '{count} įterpti brolių mazgai',
   'canvas.mindMapPaste.truncated': 'Viršytas limitas, įterptos tik pirmosios 50 eilučių',
   'canvas.mindMapSideToolbar.realtimeSync': 'Sinchronizavimas realiuoju laiku',
@@ -1266,40 +1515,53 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'ištrinti šaką',
   'canvas.mindMapSideToolbar.expandBranch': 'Išplėsti filialą',
   'canvas.mindMapSideToolbar.collapseBranch': 'uždaryti šaką',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Remdamiesi dabartine tema, protingai vienu sakiniu išplėskite minčių žemėlapio struktūrą.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Remdamiesi dabartine tema, protingai vienu sakiniu išplėskite minčių žemėlapio struktūrą.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Atidarykite tuščiavidurio skliausto schemą',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Išeikite iš tuščiavidurių skliaustų diagramos',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Atkurti visą vaizdą',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'atkūrimo piktograma',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Atkūrimas perrašys dabartinį vaizdą į vaizdą prieš įeinant į tuščiavidurį. Ištuštinti mazgai bus užpildyti, o pakeistas tekstas bus uždengtas. Tęsti?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Pasirinkite metodą, kad sukurtumėte tuščiavidurių pastolių diagramą, tinkančią praktikai ir peržiūrai.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Atkūrimas perrašys dabartinį vaizdą į vaizdą prieš įeinant į tuščiavidurį. Ištuštinti mazgai bus užpildyti, o pakeistas tekstas bus uždengtas. Tęsti?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Pasirinkite metodą, kad sukurtumėte tuščiavidurių pastolių diagramą, tinkančią praktikai ir peržiūrai.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Palikite visus tuščius',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Išskyrus pagrindinę temą, visi kiti mazgai yra tuščiaviduriai, o nuorodų atsakymai rodomi po diagrama.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Išskyrus pagrindinę temą, visi kiti mazgai yra tuščiaviduriai, o nuorodų atsakymai rodomi po diagrama.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Ištuštinkite visus mazgus',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Atsitiktinai paliktas tuščias',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Sistema automatiškai atsitiktinai ištraukia apie 20% mazgų, o atskaitos atsakymas rodomas po diagrama.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} mazgai buvo tuščiaviduriai · Esc, kad uždarytumėte',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Sistema automatiškai atsitiktinai ištraukia apie 20% mazgų, o atskaitos atsakymas rodomas po diagrama.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} mazgai buvo tuščiaviduriai · Esc, kad uždarytumėte',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Pasirinktinis ištuštinimas',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Pelė virsta plaktuku, spustelėkite mazgą, kad jį ištuštinkite; spustelėkite dar kartą, kad atkurtumėte.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Pelė virsta plaktuku, spustelėkite mazgą, kad jį ištuštinkite; spustelėkite dar kartą, kad atkurtumėte.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Atidaryta · Iškirpti {count} mazgai',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Tuščiavidurio režimu · Spustelėkite mazgą ant drobės',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'Tuščiavidurio režimu · Spustelėkite mazgą ant drobės',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Pasirinktinis išmušimo režimas',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Spustelėkite mazgą, kad ištrauktumėte, spustelėkite dar kartą, kad atkurtumėte · {count} buvo tuščiaviduris · Esc, kad išeitumėte',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Spustelėkite mazgą, kad ištrauktumėte, spustelėkite dar kartą, kad atkurtumėte · {count} buvo tuščiaviduris · Esc, kad išeitumėte',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Baigti',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Centrinis mazgas ir struktūros mazgas negali būti tuščiaviduriai',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Centrinis mazgas ir struktūros mazgas negali būti tuščiaviduriai',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Ištuštinti mazgai',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Atsitiktinai tuščiaviduriai mazgai',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Atkurti mazgo tekstą',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Slėpti nuorodų atsakymus',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Išsaugokite nuorodų atsakymus',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Kai uždaryta, atsakymas nerodomas ant drobės išmušimo srityje',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Kai uždaryta, atsakymas nerodomas ant drobės išmušimo srityje',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Drobės nuorodų atsakymai',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'parodyti',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'paslėpti',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Spartusis klavišas: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Atidarykite MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Sukurkite studijų lapus vienu paspaudimu, kad peržiūra būtų efektyvesnė',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Eksportuokite vaizdus arba PDF failus, kad galėtumėte spausdinti ir bendrinti su mokiniais praktikos tikslais.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Sukurkite studijų lapus vienu paspaudimu, kad peržiūra būtų efektyvesnė',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Eksportuokite vaizdus arba PDF failus, kad galėtumėte spausdinti ir bendrinti su mokiniais praktikos tikslais.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'žinojo',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Daugiau neprisimink',
   'diagram.flow.newCause': 'naujų priežasčių',
@@ -1379,8 +1641,10 @@ export default {
   'editor.savedSuccess': 'išsaugotas',
   'editor.saveNeedsLogin': 'Prašome prisijungti ir išsaugoti',
   'editor.saveWaitForGeneration': 'Prieš išsaugodami palaukite, kol AI generavimas bus baigtas.',
-  'editor.saveBlockedSubgraphPreview': 'Prieš išsaugodami pritaikykite arba atmeskite AI papildomo vaizdo peržiūrą.',
-  'editor.saveBlockedCollabActive': 'Išsaugokite pakeitimus per bendradarbiavimo sesiją tiesioginio bendradarbiavimo metu',
+  'editor.saveBlockedSubgraphPreview':
+    'Prieš išsaugodami pritaikykite arba atmeskite AI papildomo vaizdo peržiūrą.',
+  'editor.saveBlockedCollabActive':
+    'Išsaugokite pakeitimus per bendradarbiavimo sesiją tiesioginio bendradarbiavimo metu',
   'editor.saveBlockedCollabGuest': 'Bendradarbiaudamas gali išsaugoti tik šeimininkas',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Įrašyti nepavyko, bandykite dar kartą',
@@ -1390,7 +1654,8 @@ export default {
   'editor.redo': 'Perdaryti',
   'editor.saveDiagram': 'Išsaugoti diagramą',
   'editor.selectDiagramType': 'Pasirinkite diagramos tipą',
-  'editor.slotsFull': 'Vieta pilna ir automatinis taupymas negalimas. Ištrinkite esamas piktogramas, kad atlaisvintumėte vietos.',
+  'editor.slotsFull':
+    'Vieta pilna ir automatinis taupymas negalimas. Ištrinkite esamas piktogramas, kad atlaisvintumėte vietos.',
   'editor.undo': 'Atšaukti',
   'editor.zoomIn': 'padidinti',
   'editor.zoomOut': 'nutolinti',
@@ -1415,6 +1680,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'burbulų diagrama',
   'landing.diagramGrid.circle_map.desc': 'Asocijuotas asmuo',
   'landing.diagramGrid.circle_map.title': 'apskritimo diagrama',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'Žinių sistemos konstravimas',
   'landing.diagramGrid.concept_map.title': 'sąvokų žemėlapis',
   'landing.diagramGrid.double_bubble_map.desc': 'palyginti ir kontrastuoti',
@@ -1430,7 +1696,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'medžio diagrama',
   'landing.diagramGrid.voice_notes.desc': 'Sukurto žemėlapio įrašymas',
   'landing.diagramGrid.voice_notes.title': 'Balso užrašai',
-  'landing.template.freePlaceholder': 'Aprašykite temą arba struktūrinius reikalavimus, pvz., šakas, žingsnius, kategorijas... arba pasirinkite iliustracijos šabloną iš toliau',
+  'landing.template.freePlaceholder':
+    'Aprašykite temą arba struktūrinius reikalavimus, pvz., šakas, žingsnius, kategorijas... arba pasirinkite iliustracijos šabloną iš toliau',
   'landing.template.slot.criterion': 'Klasifikavimo kriterijai',
   'landing.template.slot.event': 'renginys',
   'landing.template.slot.itemA': 'Dalykas A',
@@ -1446,14 +1713,16 @@ export default {
   'discovery.gallery.item3.title': 'Vieno kintamojo kvadratinių lygčių sprendimo žingsniai',
   'discovery.gallery.item4.title': 'Jėgos ir lauko santykis',
   'mindgraphLanding.cancel': 'Atšaukti',
-  'mindgraphLanding.codeFormatInvalid': 'Netinkamas demonstracinio kodo formatas (turėtų būti xxx-xxx)',
+  'mindgraphLanding.codeFormatInvalid':
+    'Netinkamas demonstracinio kodo formatas (turėtų būti xxx-xxx)',
   'mindgraphLanding.codeIncomplete': 'Įveskite visą demonstracinį kodą',
   'mindgraphLanding.collaborate': 'Bendradarbiavimas',
   'mindgraphLanding.dialogSchoolTitle': 'Bendradarbiavimas miestelyje',
   'mindgraphLanding.dialogSharedTitle': 'Bendradarbiauti kartu',
   'mindgraphLanding.import': 'importuoti',
   'mindgraphLanding.languageMenuTitle': 'Kalba (sąsaja sinchronizuota su AI išvestimi)',
-  'mindgraphLanding.inputPlaceholder': 'Aprašykite savo piktogramą arba toliau pasirinkite konkretų piktogramos šabloną...',
+  'mindgraphLanding.inputPlaceholder':
+    'Aprašykite savo piktogramą arba toliau pasirinkite konkretų piktogramos šabloną...',
   'mindgraphLanding.join': 'prisijunk',
   'mindgraphLanding.joinFailed': 'Nepavyko prisijungti',
   'mindgraphLanding.joinPresentationFailed': 'Nepavyko prisijungti prie demonstracinės versijos',
@@ -1462,10 +1731,12 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Nepavyko įkelti universiteto sesijos',
   'mindgraphLanding.networkError': 'tinklo klaida',
   'mindgraphLanding.networkErrorJoin': 'Tinklo klaida, prisijungti nepavyko',
-  'mindgraphLanding.orgSessionsEmpty': 'Šiuo metu miestelyje nėra bendradarbiavimo sesijų, prie kurių būtų galima prisijungti (kolegoms reikia įjungti „bendradarbiavimo miestelyje“).',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Šiuo metu miestelyje nėra bendradarbiavimo sesijų, prie kurių būtų galima prisijungti (kolegoms reikia įjungti „bendradarbiavimo miestelyje“).',
   'mindgraphLanding.participantsOnline': '{n} žmonių prisijungę',
   'mindgraphLanding.schoolCollab': 'Bendradarbiavimas miestelyje',
-  'mindgraphLanding.sharedCodeHint': 'Įveskite pakvietimo kodą (xxx-xxx), kad prisijungtumėte prie kitos šalies bendradarbiavimo sesijos.',
+  'mindgraphLanding.sharedCodeHint':
+    'Įveskite pakvietimo kodą (xxx-xxx), kad prisijungtumėte prie kitos šalies bendradarbiavimo sesijos.',
   'mindgraphLanding.sharedCollab': 'Bendradarbiauti kartu',
   'mindgraphLanding.joinDiagramEdit': 'Pridėti piktogramų rengyklę',
   'mindgraphLanding.welcome': '{username}Sveiki, aš esu MindGraph AI mąstymo diagramos padėjėjas',
@@ -1521,13 +1792,22 @@ export default {
   'canvas.ribbon.tabResearchHint': 'Mokyklos viduje ir tarpmokyklinis bendradarbiavimas',
   'canvas.ribbon.tip.structure': 'Perjungti subalansuotą arba dešinėn augantį išdėstymą',
   'canvas.ribbon.tip.save': 'Išsaugokite šį minčių žemėlapį ir įrašykite istorinę versiją',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Išvalykite drobę ir grįžkite į tuščią žemėlapį',
   'canvas.ribbon.tip.formatPainter': 'Nukopijuokite mazgo stilių ir spustelėkite kitus mazgus',
   'canvas.ribbon.tip.appearance': 'Pakeiskite spalvas ir žemėlapio stilių',
   'canvas.ribbon.tip.numbering': 'Rodyti arba slėpti pagrindinio filialo numerį',
   'canvas.ribbon.tip.insert': 'Pridėkite ryšio eilutes, santraukas arba formules',
   'canvas.ribbon.tip.topicGenerate': 'Sugeneruokite visą žemėlapį iš pagrindinės temos',
-  'canvas.ribbon.tip.docGenerate': 'Įkelkite failą arba įklijuokite tekstą, kad sukurtumėte žemėlapį',
+  'canvas.ribbon.tip.docGenerate':
+    'Įkelkite failą arba įklijuokite tekstą, kad sukurtumėte žemėlapį',
   'canvas.ribbon.tip.webGenerate': 'Naršykite tinklalapius ir generuokite žemėlapius',
   'canvas.ribbon.tip.voiceSummary': 'Po įrašymo sugeneruokite žemėlapį',
   'canvas.ribbon.tip.waterfall': 'Rekomenduoti šakas pasirinktam mazgui – galima nutempti į drobę',
@@ -1541,16 +1821,19 @@ export default {
   'canvas.ribbon.tip.learningSheet': 'Pasirinkite mazgus žemėlapyje, kad sukurtumėte tyrimo lapą',
   'canvas.ribbon.tip.presentation': 'Parodykite šį žemėlapį visame ekrane',
   'canvas.ribbon.tip.explain': 'Leiskite AI interpretuoti pasirinktus mazgus',
-  'canvas.ribbon.tip.classroom': 'Leiskite dirbtinio intelekto mokytojui vadovauti šiame žemėlapyje',
+  'canvas.ribbon.tip.classroom':
+    'Leiskite dirbtinio intelekto mokytojui vadovauti šiame žemėlapyje',
   'canvas.ribbon.tip.collabOrg': 'Pakvieskite kolegas iš mūsų mokyklos redaguoti kartu',
-  'canvas.ribbon.tip.collabCross': 'Bendradarbiaukite mokyklose, kad galėtumėte redaguoti šį žemėlapį',
+  'canvas.ribbon.tip.collabCross':
+    'Bendradarbiaukite mokyklose, kad galėtumėte redaguoti šį žemėlapį',
   'canvas.ribbon.tip.collabOff': 'Baigti dabartinę bendradarbiavimo sesiją',
   'canvas.ribbon.teachStudents': 'pasakyti studentams',
   'canvas.ribbon.teachStudentsTip': 'Kaip mokote šios diagramos mokinius?',
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1582,7 +1865,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Snapshot buvo pervadintas',
   'canvas.ribbon.historyRenameFailed': 'Pervardyti nepavyko, bandykite dar kartą',
   'canvas.ribbon.historyDelete': 'Ištrinti momentinę nuotrauką',
-  'canvas.ribbon.historyDeleteConfirm': 'Ar tikrai norite ištrinti „{name}“? Šio veiksmo anuliuoti negalima.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'Ar tikrai norite ištrinti „{name}“? Šio veiksmo anuliuoti negalima.',
   'canvas.ribbon.historyEmpty': 'Išsaugojus čia bus rodoma istorinė versija',
   'canvas.ribbon.historyRestoreUndo': 'Prieš atkuriant dabartinę versiją',
   'canvas.ribbon.groupDanger': 'atstatyti',
@@ -1615,28 +1899,36 @@ export default {
   'canvas.ribbon.docGenerate': 'Dokumentų generavimas',
   'canvas.ribbon.webGenerate': 'Interneto nuorodų generavimas',
   'canvas.ribbon.voiceSummary': 'Įrašo santrauka',
-  'canvas.ribbon.sourceLocked': 'Dabartinis žemėlapis naudojo {source} kaip šaltinį. Prieš keisdami kitos kartos metodą, sukurkite naują žemėlapį.',
+  'canvas.ribbon.sourceLocked':
+    'Dabartinis žemėlapis naudojo {source} kaip šaltinį. Prieš keisdami kitos kartos metodą, sukurkite naują žemėlapį.',
   'canvas.ribbon.sourceKind.doc': 'dokumentas',
   'canvas.ribbon.sourceKind.web': 'Interneto nuoroda',
   'canvas.ribbon.sourceKind.voice': 'įrašymas',
   'canvas.ribbon.assocLine': 'susijusi linija',
-  'canvas.ribbon.assocLineHint': 'Norėdami prisijungti, spustelėkite kitą mazgą. Esc arba tuščia drobė, kurią norite atšaukti.',
-  'canvas.ribbon.assocLineSameSide': 'Asociacijos linijos gali sujungti tik toje pačioje pusėje esančius mazgus',
+  'canvas.ribbon.assocLineHint':
+    'Norėdami prisijungti, spustelėkite kitą mazgą. Esc arba tuščia drobė, kurią norite atšaukti.',
+  'canvas.ribbon.assocLineSameSide':
+    'Asociacijos linijos gali sujungti tik toje pačioje pusėje esančius mazgus',
   'canvas.ribbon.assocLineDelete': 'Ištrinkite susijusias eilutes',
   'canvas.ribbon.summary': 'santrauka',
   'canvas.ribbon.insertImage': 'paveikslėlį',
   'canvas.ribbon.insertIcon': 'piktogramą',
   'canvas.ribbon.insertLink': 'Nuoroda',
   'canvas.ribbon.makeLearningSheet': 'Padarykite studijų lapą',
-  'canvas.ribbon.makeLearningSheetHint': 'Sukurkite studijų lapus vienu paspaudimu, kad peržiūra būtų efektyvesnė',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Sukurkite studijų lapus vienu paspaudimu, kad peržiūra būtų efektyvesnė',
   'canvas.dragPractice.toolbar': '„Drag and drop“ pratimas',
-  'canvas.dragPractice.toolbarTip': 'Klasės nuvilkimas: nepriklausomas ištraukimas, žodžių gabalėlių įtraukimas atgal į paveikslėlį, kad būtų galima patikrinti',
+  'canvas.dragPractice.toolbarTip':
+    'Klasės nuvilkimas: nepriklausomas ištraukimas, žodžių gabalėlių įtraukimas atgal į paveikslėlį, kad būtų galima patikrinti',
   'canvas.dragPractice.title': '„Drag and drop“ pratimas',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Spustelėkite mazgą, kad jis būtų tuščias · Pasirinktas {count} · Spustelėkite toliau, kad pradėtumėte, kai baigsite',
-  'canvas.dragPractice.pickThenStart': 'Spustelėkite mazgą, kad nustatytumėte jį kaip tuščią vietą, tada dešinėje pusėje spustelėkite „Pradėti praktiką“',
+  'canvas.dragPractice.pickHint':
+    'Spustelėkite mazgą, kad jis būtų tuščias · Pasirinktas {count} · Spustelėkite toliau, kad pradėtumėte, kai baigsite',
+  'canvas.dragPractice.pickThenStart':
+    'Spustelėkite mazgą, kad nustatytumėte jį kaip tuščią vietą, tada dešinėje pusėje spustelėkite „Pradėti praktiką“',
   'canvas.dragPractice.start': 'Pradėkite mankštintis',
   'canvas.dragPractice.restart': 'paleisti iš naujo',
   'canvas.dragPractice.restarted': 'Praktika pradėta iš naujo',
@@ -1644,16 +1936,21 @@ export default {
   'canvas.dragPractice.allDone': 'Viskas padaryta, nuostabu!',
   'canvas.dragPractice.needBlanks': 'Pirmiausia pasirinkite bent vieną pratybų vietą',
   'canvas.dragPractice.fullBlankTitle': 'ištuštinti viską',
-  'canvas.dragPractice.fullBlankDesc': 'Prieš pradėdami, palikite centrinį mazgą ir nustatykite, kad visa kita tuščia',
+  'canvas.dragPractice.fullBlankDesc':
+    'Prieš pradėdami, palikite centrinį mazgą ir nustatykite, kad visa kita tuščia',
   'canvas.dragPractice.randomTitle': 'atsitiktinis įdubimas',
-  'canvas.dragPractice.randomDesc': 'Pradėkite atsitiktinai pasirinkdami kai kuriuos mazgus kaip laisvas vietas.',
+  'canvas.dragPractice.randomDesc':
+    'Pradėkite atsitiktinai pasirinkdami kai kuriuos mazgus kaip laisvas vietas.',
   'canvas.dragPractice.customTitle': 'Rankinis paspaudimas',
-  'canvas.dragPractice.customDesc': 'Norėdami pradėti mankštintis, spustelėkite tuščią drobės vietą',
-  'canvas.dragPractice.protectedNode': 'Centriniai mazgai negali būti naudojami kaip praktikos erdvės',
+  'canvas.dragPractice.customDesc':
+    'Norėdami pradėti mankštintis, spustelėkite tuščią drobės vietą',
+  'canvas.dragPractice.protectedNode':
+    'Centriniai mazgai negali būti naudojami kaip praktikos erdvės',
   'canvas.dragPractice.emptyNode': 'Tušti mazgai negali būti naudojami kaip praktikos lizdai',
   'canvas.ribbon.selectTwoNodes': 'Pirmiausia pasirinkite du mazgus',
   'canvas.ribbon.insertComingSoon': 'Įterpimo galimybė bus pasiekiama netrukus',
-  'canvas.ribbon.summaryNeedSiblings': 'Pasirinkite iš eilės esančius mazgus po tuo pačiu pirminiu mazgu',
+  'canvas.ribbon.summaryNeedSiblings':
+    'Pasirinkite iš eilės esančius mazgus po tuo pačiu pirminiu mazgu',
   'canvas.ribbon.summaryDelete': 'Ištrinti santrauką',
   'canvas.ribbon.linkName': 'pavadinimas',
   'canvas.ribbon.linkUrl': 'Nuorodos adresas',
@@ -1662,14 +1959,16 @@ export default {
   'canvas.ribbon.imageUrl': 'Vaizdo adresas',
   'canvas.ribbon.imagePick': 'Pasirinkite paveikslėlį',
   'canvas.ribbon.imageInvalid': 'Įveskite tinkamą vaizdo adresą arba pasirinkite failą',
-  'canvas.ribbon.imageTooLarge': 'Vaizdas per didelis, pakeiskite į mažesnį failą arba naudokite URL',
+  'canvas.ribbon.imageTooLarge':
+    'Vaizdas per didelis, pakeiskite į mažesnį failą arba naudokite URL',
   'canvas.ribbon.imageConfirm': 'pridėti paveikslėlį',
   'canvas.ribbon.clearIcon': 'pašalinti piktogramą',
   'canvas.ribbon.openLink': 'atidaryti nuorodą',
   'canvas.ribbon.enlargeImage': 'Spustelėkite norėdami padidinti vaizdą',
   'canvas.ribbon.aiHero.doc.ribbon': 'Dokumentų tobulinimas',
   'canvas.ribbon.aiHero.doc.title': 'Įkelti dokumentus',
-  'canvas.ribbon.aiHero.doc.line1': 'Konvertuokite dokumentus į minčių žemėlapius, kad sumaniai patikslintumėte pagrindinius taškus',
+  'canvas.ribbon.aiHero.doc.line1':
+    'Konvertuokite dokumentus į minčių žemėlapius, kad sumaniai patikslintumėte pagrindinius taškus',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Žemėlapio skaitymo tinklalapis',
   'canvas.ribbon.aiHero.web.title': 'Interneto nuorodų transliteracija',
@@ -1678,34 +1977,41 @@ export default {
   'canvas.ribbon.aiHero.voice.ribbon': 'Susitikimo artefaktas',
   'canvas.ribbon.aiHero.voice.title': 'Įjunkite įrašymą realiuoju laiku',
   'canvas.ribbon.aiHero.voice.line1': 'Iš kalbos į tekstą realiuoju laiku',
-  'canvas.ribbon.aiHero.voice.line2': 'Sinchroninis vertimas ir protingas pagrindinių dalykų santrauka',
+  'canvas.ribbon.aiHero.voice.line2':
+    'Sinchroninis vertimas ir protingas pagrindinių dalykų santrauka',
   'canvas.ribbon.aiHero.chat.ribbon': 'Pokalbių importavimas',
   'canvas.ribbon.aiHero.chat.title': 'Importuoti pokalbių istoriją',
   'canvas.ribbon.aiHero.chat.line1': 'Prijunkite skaitytuvą naudodami susiejimo kodą',
-  'canvas.ribbon.aiHero.chat.line2': 'Importuokite pokalbius ir generuokite žemėlapius vienu paspaudimu',
+  'canvas.ribbon.aiHero.chat.line2':
+    'Importuokite pokalbius ir generuokite žemėlapius vienu paspaudimu',
   'canvas.ribbon.aiHero.classroom.ribbon': 'mokymosi artefaktas',
   'canvas.ribbon.aiHero.classroom.title': 'Atidarykite mąstymo paskaitų salę',
-  'canvas.ribbon.aiHero.classroom.line1': 'Leiskite dirbtinio intelekto mokytojui pasikalbėti su jumis šiame minčių žemėlapyje',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'Leiskite dirbtinio intelekto mokytojui pasikalbėti su jumis šiame minčių žemėlapyje',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Ištraukite laikiklį',
   'canvas.ribbon.aiHero.learningSheet.title': 'Tuščiavidurių skliaustų diagrama',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Pasirinkite atsitiktinį arba pritaikytą tuščiavidurį ištraukimą, tinkantį praktikoms klasėje ir peržiūrai',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Pasirinkite atsitiktinį arba pritaikytą tuščiavidurį ištraukimą, tinkantį praktikoms klasėje ir peržiūrai',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'smegenų šturmas',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI smegenų šturmas',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Pasirinkite mazgą, kad sukurtumėte šakų pasiūlymus',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'Pažymėkite ir pritaikykite žemėlapyje arba vilkite ant drobės.',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'Pažymėkite ir pritaikykite žemėlapyje arba vilkite ant drobės.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Keisti dialogą',
   'canvas.ribbon.aiHero.oneSentence.title': 'Pokalbio modifikacija',
   'canvas.ribbon.aiHero.oneSentence.line1': 'Vienu sakiniu apibūdinkite temą arba prašymą pakeisti',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Sumaniai generuokite ir koreguokite žemėlapius',
   'canvas.ribbon.aiHero.link.ribbon': 'įterpti',
   'canvas.ribbon.aiHero.link.title': 'Pridėti nuorodą',
-  'canvas.ribbon.aiHero.link.line1': 'Rodomas mazgo pavadinimas, visas adresas yra paslėptas nuorodos piktogramoje',
+  'canvas.ribbon.aiHero.link.line1':
+    'Rodomas mazgo pavadinimas, visas adresas yra paslėptas nuorodos piktogramoje',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'įterpti',
   'canvas.hero.image.title': 'pridėti paveikslėlį',
-  'canvas.hero.image.line1': 'Įklijuokite vaizdo adresą arba pasirinkite failą iš vietinio kompiuterio',
+  'canvas.hero.image.line1':
+    'Įklijuokite vaizdo adresą arba pasirinkite failą iš vietinio kompiuterio',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'įterpti',
   'canvas.hero.icon.title': 'pridėti piktogramą',
@@ -1713,15 +2019,18 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'įterpti',
   'canvas.hero.math.title': 'Įdėkite formulę',
-  'canvas.hero.math.line1': 'Naudokite formulės klaviatūrą, kad įvestumėte LaTeX, o po patvirtinimo parašykite mazgą.',
+  'canvas.hero.math.line1':
+    'Naudokite formulės klaviatūrą, kad įvestumėte LaTeX, o po patvirtinimo parašykite mazgą.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'bendradarbiavimą',
   'canvas.hero.collab.title': 'Internetinis bendradarbiavimas',
-  'canvas.hero.collab.line1': 'Įgalinkite mokyklos viduje arba kvietimo kodo bendradarbiavimą, kad pakviestumėte kolegas kartu keisti paveikslėlius',
+  'canvas.hero.collab.line1':
+    'Įgalinkite mokyklos viduje arba kvietimo kodo bendradarbiavimą, kad pakviestumėte kolegas kartu keisti paveikslėlius',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Eksportuoti',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1': 'Nustatykite tyrimo lapo antraštę ir popieriaus parinktis, peržiūrėkite ir eksportuokite',
+  'canvas.hero.worksheet.line1':
+    'Nustatykite tyrimo lapo antraštę ir popieriaus parinktis, peržiūrėkite ir eksportuokite',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galerija',
   'canvas.hero.slotFull.title': 'Galerija pilna',

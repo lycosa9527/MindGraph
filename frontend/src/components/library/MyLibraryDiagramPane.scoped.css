@@ -193,3 +193,49 @@
   grid-column: 1 / -1;
   margin-top: 0;
 }
+
+.diagram-pane.is-list .diagram-pane-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.diagram-pane.is-list .diagram-pane-folders {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.diagram-pane.is-list .diagram-folder-card {
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid #eef0f3;
+  background: #fff;
+}
+
+.diagram-pane.is-list .diagram-folder-card:hover :deep(.library-folder-tile),
+.diagram-pane.is-list .diagram-folder-card.is-drop-target :deep(.library-folder-tile) {
+  transform: none;
+}
+
+.diagram-pane.is-list .diagram-folder-caption {
+  flex: 1 1 auto;
+}
+
+.diagram-pane.is-list .diagram-folder-name,
+.diagram-pane.is-list .diagram-folder-name-input {
+  text-align: left;
+}
+
+.diagram-pane.is-list .diagram-folder-more {
+  opacity: 1;
+}
+
+.diagram-pane.is-list .diagram-folder-create {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  border-radius: 12px;
+}

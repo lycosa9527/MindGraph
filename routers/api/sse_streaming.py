@@ -64,6 +64,7 @@ from services.mindmate.chain_of_thought import (
     MindmateThinkingGate,
     organization_shows_chain_of_thought,
 )
+from services.mindmate.dify_moderation_reply import rewrite_dify_moderation_answer
 from services.mindmate.scoped_chat import ScopedChat
 from services.mindmate.teaching_design_flag import (
     is_teaching_instruction_text,
@@ -71,6 +72,7 @@ from services.mindmate.teaching_design_flag import (
     mindmate_meta_payload,
 )
 from services.monitoring.module_activity import track_module_activity
+from services.redis.cache.redis_dify_conversation_list_cache import invalidate_conversation_list_cache
 from services.redis.cache.redis_org_cache import org_cache
 from services.redis.redis_token_buffer import get_token_tracker
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
@@ -393,6 +395,8 @@ async def mindmate_stream_response(
                 if event_type in ("message", "message_replace"):
                     answer_part = chunk.get("answer")
                     if isinstance(answer_part, str) and answer_part:
+                        answer_part = rewrite_dify_moderation_answer(answer_part, lang)
+                        chunk = {**chunk, "answer": answer_part}
                         visible = thinking_gate.visible_answer(answer_part)
                         if event_type == "message_replace":
                             reply_parts.clear()
@@ -592,6 +596,8 @@ async def mindmate_stream_response(
             no_chunk_response_sent = True
 
         finally:
+            if current_user and hasattr(current_user, "id") and (captured_conversation_id or chunk_count > 0):
+                await invalidate_conversation_list_cache(int(current_user.id))
             if streaming_counter_held:
                 await mindmate_streaming_end()
             if streaming_counter_held and chunk_count == 0 and not no_chunk_response_sent and not cancelled:

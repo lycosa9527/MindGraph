@@ -3,6 +3,8 @@
  * Diagram tab of My library: user folders on top, unfiled diagrams below.
  * Each card shows the type preview on the left and the name and date on the right.
  */
+import { computed } from 'vue'
+
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
 
 import { ChevronLeft, MoreHorizontal, Plus, Upload } from '@lucide/vue'
@@ -13,8 +15,11 @@ import LibraryFileImportDialog from '@/components/library/LibraryFileImportDialo
 import LibraryFolderCreateDialog from '@/components/library/LibraryFolderCreateDialog.vue'
 import LibraryFolderIcon from '@/components/library/LibraryFolderIcon.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
+import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
 import type { DiagramSheetKind } from '@/composables/sidebar/myResourceLibrary'
+import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
 import { useMyLibraryDiagramPane } from '@/composables/sidebar/useMyLibraryDiagramPane'
+import { useMyLibraryListView } from '@/composables/sidebar/useMyLibraryViewMode'
 
 const props = withDefaults(
   defineProps<{
@@ -64,10 +69,38 @@ const {
   () => props.searchQuery,
   () => props.sheetKind
 )
+
+const isListView = useMyLibraryListView()
+const folderIconSize = computed(() => (isListView.value ? 36 : 120))
+const folderDiagrams = computed(() =>
+  enteredFolder.value ? diagramsFor(enteredFolder.value.id) : []
+)
+const {
+  visibleItems: visibleFolderDiagrams,
+  hasMoreVisible: folderHasMore,
+  revealMore: revealFolderDiagrams,
+} = useLibraryVisibleWindow(
+  () => folderDiagrams.value,
+  () => `${enteredFolderId.value ?? ''}:${props.searchQuery}:${props.sheetKind}`
+)
+const {
+  visibleItems: visibleUnfiled,
+  hasMoreVisible: unfiledHasMore,
+  revealMore: revealUnfiled,
+} = useLibraryVisibleWindow(
+  () => unfiled.value,
+  () => `${props.searchQuery}:${props.sheetKind}`
+)
+const searchPending = computed(
+  () => Boolean(props.searchQuery.trim()) && savedDiagramsStore.isLoading
+)
 </script>
 
 <template>
-  <div class="diagram-pane">
+  <div
+    class="diagram-pane"
+    :class="{ 'is-list': isListView }"
+  >
     <p
       v-if="savedDiagramsStore.error"
       class="diagram-pane-empty"
@@ -123,7 +156,13 @@ const {
         </div>
       </div>
       <p
-        v-if="diagramsFor(enteredFolder.id).length === 0"
+        v-if="searchPending"
+        class="diagram-pane-empty"
+      >
+        <I18nText k="common.loading" />
+      </p>
+      <p
+        v-else-if="diagramsFor(enteredFolder.id).length === 0"
         class="diagram-pane-empty"
       >
         <I18nText
@@ -139,7 +178,7 @@ const {
         class="diagram-pane-list"
       >
         <MyLibraryResourceCard
-          v-for="diagram in diagramsFor(enteredFolder.id)"
+          v-for="diagram in visibleFolderDiagrams"
           :key="diagram.id"
           kind="diagram"
           :title="diagram.title || t('sidebar.history.untitled')"
@@ -162,6 +201,11 @@ const {
             />
           </template>
         </MyLibraryResourceCard>
+        <MyLibraryScrollSentinel
+          v-if="folderHasMore"
+          :stamp="visibleFolderDiagrams.length"
+          @visible="revealFolderDiagrams"
+        />
       </div>
     </section>
 
@@ -190,6 +234,7 @@ const {
           >
             <LibraryFolderIcon
               :folder-style="folder.style"
+              :size="folderIconSize"
               @open="enterFolder(folder.id)"
             />
             <div class="diagram-folder-caption">
@@ -267,7 +312,13 @@ const {
           </I18nTooltip>
         </h2>
         <p
-          v-if="unfiled.length === 0"
+          v-if="searchPending"
+          class="diagram-pane-empty"
+        >
+          <I18nText k="common.loading" />
+        </p>
+        <p
+          v-else-if="unfiled.length === 0"
           class="diagram-pane-empty"
         >
           <I18nText
@@ -283,7 +334,7 @@ const {
           class="diagram-pane-list"
         >
           <MyLibraryResourceCard
-            v-for="diagram in unfiled"
+            v-for="diagram in visibleUnfiled"
             :key="diagram.id"
             kind="diagram"
             :title="diagram.title || t('sidebar.history.untitled')"
@@ -308,6 +359,11 @@ const {
               />
             </template>
           </MyLibraryResourceCard>
+          <MyLibraryScrollSentinel
+            v-if="unfiledHasMore"
+            :stamp="visibleUnfiled.length"
+            @visible="revealUnfiled"
+          />
         </div>
       </section>
     </template>

@@ -1,6 +1,7 @@
 """Classroom jobs for the three LLM maps must not share one lookup."""
 
 from services.mind_classroom.job_match import (
+    CLASSROOM_SCRIPT_REV,
     classroom_ready_job_reusable,
     classroom_settings_match,
     job_matches_live_nodes,
@@ -96,6 +97,7 @@ def test_classroom_settings_match_ignores_audience_title() -> None:
         "audience_title": "大众",
         "language": "zh-CN",
         "llm_model": "deepseek",
+        "script_rev": CLASSROOM_SCRIPT_REV,
     }
     wanted = {
         **stored,
@@ -104,6 +106,9 @@ def test_classroom_settings_match_ignores_audience_title() -> None:
     }
     assert classroom_settings_match(stored, wanted) is True
     assert classroom_settings_match(stored, {**wanted, "llm_model": "qwen"}) is False
+    assert classroom_settings_match(stored, {**wanted, "script_rev": "old"}) is False
+    stale = {key: value for key, value in stored.items() if key != "script_rev"}
+    assert classroom_settings_match(stale, wanted) is False
     assert lecture_steps_bind_live(
         {"steps": [{"caption": "Hi", "focus_node_ids": ["topic"]}]},
         {"topic"},

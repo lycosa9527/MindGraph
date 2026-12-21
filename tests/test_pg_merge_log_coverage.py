@@ -33,6 +33,14 @@ def test_merge_order_covers_folder_and_activity_fks() -> None:
     assert names.index("maite_diagnosis_results") < names.index("maite_remedy_tasks")
     assert names.index("diagrams") < names.index("user_usage_activities")
     assert names.index("diagrams") < names.index("chat_channels")
+    assert names.index("diagrams") < names.index("diagram_share_links")
+    assert names.index("users") < names.index("school_sso_identities")
+    assert names.index("cert_exams") < names.index("cert_attempts")
+    assert names.index("cert_attempts") < names.index("cert_certificates")
+    assert names.index("training_center_courses") < names.index("training_center_lessons")
+    assert names.index("vod_media") < names.index("training_center_lessons")
+    assert names.index("training_center_lessons") < names.index("training_center_watches")
+    assert names.index("clip_lessons") < names.index("clip_lesson_analyses")
 
 
 def test_users_dedup_by_email_when_phone_missing() -> None:

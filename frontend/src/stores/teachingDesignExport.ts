@@ -1,5 +1,5 @@
 /**
- * App-lifetime teaching-design Word export.
+ * App-lifetime teaching-instruction Word export.
  * Fetch and download stay alive after leaving the MindMate page.
  */
 import { ref } from 'vue'

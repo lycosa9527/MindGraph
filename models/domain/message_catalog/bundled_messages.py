@@ -1444,6 +1444,11 @@ SUCCESS = {
     },
     "diagram_exported": {"zh": "图示已导出", "en": "Diagram exported", "az": "Diaqram ixrac edildi"},
     "request_processed": {"zh": "请求已处理", "en": "Request processed", "az": "Sorğu emal edildi"},
+    "mindmate_sensitive_prompt": {
+        "zh": "你的提示词包含敏感信息，请调整后重新发送。",
+        "en": "Your prompt contains sensitive information. Please adjust it and send again.",
+        "az": "Sorğunuzda həssas məlumat var. Zəhmət olmasa düzəliş edib yenidən göndərin.",
+    },
     "verification_code_sent": {
         "zh": "验证码发送成功",
         "en": "Verification code sent successfully",

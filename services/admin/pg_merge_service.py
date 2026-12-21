@@ -23,7 +23,13 @@ from typing import Any, Callable, Dict, List, Optional, Set
 from sqlalchemy import inspect, text
 from sqlalchemy.engine import Engine
 
-from services.admin.pg_merge_config import SKIP_TABLES, STATS_RECOMPUTE_TABLES, ordered_table_names
+from services.admin.pg_merge_config import (
+    FILE_POINTER_TABLES,
+    SKIP_TABLES,
+    STATS_RECOMPUTE_TABLES,
+    TABLE_MERGE_CONFIG,
+    ordered_table_names,
+)
 from services.admin.pg_merge_deferred_fk import flush_deferred_for_table
 from services.admin.pg_merge_staging import (
     StagingArea,
@@ -163,7 +169,8 @@ def analyze_pg_dump(dump_path: Path) -> Dict[str, Any]:
         staging_tables = staging_table_names(staging_eng, area.schema_name)
 
         mergeable = [t for t in ordered_table_names() if t in staging_tables and t not in SKIP_TABLES]
-        skipped = [t for t in staging_tables if t in SKIP_TABLES]
+        skipped = sorted(t for t in staging_tables if t in SKIP_TABLES)
+        uncovered = sorted(t for t in staging_tables if t not in TABLE_MERGE_CONFIG and t not in SKIP_TABLES)
 
         org_map = mappings.get("organizations", {})
         user_map = mappings.get("users", {})
@@ -201,6 +208,7 @@ def analyze_pg_dump(dump_path: Path) -> Dict[str, Any]:
             "staging_tables": staging_counts,
             "merge_tables": mergeable,
             "skipped_tables": skipped,
+            "uncovered_tables": uncovered,
             "per_table": per_table,
         }
 
@@ -243,9 +251,8 @@ def merge_pg_dump(dump_path: Path) -> Dict[str, Any]:
                         if isinstance(uid, int):
                             stats_user_ids.add(uid)
 
-                if table_name in ("file_attachments", "library_documents"):
-                    if table_result.get("inserted", 0) > 0:
-                        file_warning = True
+                if table_name in FILE_POINTER_TABLES and table_result.get("inserted", 0) > 0:
+                    file_warning = True
 
             reset_all_sequences(live_engine)
             stats_recomputed = _recompute_usage_stats(stats_user_ids)
@@ -261,9 +268,8 @@ def merge_pg_dump(dump_path: Path) -> Dict[str, Any]:
             }
             if file_warning:
                 response["file_warning"] = (
-                    "Some file_attachments or library_documents were merged. "
-                    "The referenced files on disk must be copied manually from "
-                    "the source server."
+                    "Some merged rows point at files on disk or object storage. "
+                    "Copy those objects from the source server."
                 )
             return response
 

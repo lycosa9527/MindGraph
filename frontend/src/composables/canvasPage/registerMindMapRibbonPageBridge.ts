@@ -6,7 +6,7 @@ import { type Ref } from 'vue'
 import { eventBus } from '@/composables/core/useEventBus'
 
 export function registerMindMapRibbonPageBridge(options: {
-  handleSaveKey: () => void | Promise<void>
+  handleSaveKey: (folderId?: string) => void | Promise<void>
   handleSnapshotRecall: (version: number) => void
   handleSnapshotDelete: (version: number) => void
   handleSnapshotRename: (version: number) => void
@@ -19,8 +19,8 @@ export function registerMindMapRibbonPageBridge(options: {
 }): void {
   eventBus.onWithOwner(
     'canvas:save_requested',
-    () => {
-      void options.handleSaveKey()
+    ({ folderId }) => {
+      void options.handleSaveKey(folderId)
     },
     'CanvasPage'
   )

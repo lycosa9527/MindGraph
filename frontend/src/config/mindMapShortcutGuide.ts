@@ -1,6 +1,5 @@
 import { diagramInsertActions } from '@/canvas-ribbon/diagramInsertActions'
 import { isMindMapDiagramType } from '@/canvas-ribbon/diagramRibbonCapabilities'
-import { canvasInputUsesSlash } from '@/config/canvasInputMode'
 import type { CanvasInputMode } from '@/config/canvasInputMode'
 
 /** Mind-map v2 shortcut guide rows (display-only reference panel). */
@@ -113,22 +112,24 @@ const EDIT_SECONDARY_SHORTCUT_ROW_ID = 'editSecondary'
 
 /**
  * Box-select and pan hints follow the canvas input mode.
- * Slash modes need Ctrl so a plain drag can still cut.
- * Phone pan is one finger. Laptop and tablet / board pan with the wheel or two fingers.
+ * Mouse slash needs Ctrl so a plain drag can still cut.
+ * Phone pan is one finger. Laptop pans with a two-finger pad swipe.
+ * Tablet / board pans with two fingers. A finger drag on empty canvas box-selects.
  */
 export function shortcutGuideHintKey(
   row: Extract<MindMapShortcutGuideRow, { kind: 'hint' }>,
   mode: CanvasInputMode
 ): string {
   if (row.id === 'multiSelect') {
-    return canvasInputUsesSlash(mode)
-      ? 'canvas.shortcutGuide.multiSelectHint'
-      : 'canvas.shortcutGuide.multiSelectHintLaptop'
+    if (mode === 'mouse') return 'canvas.shortcutGuide.multiSelectHint'
+    if (mode === 'board') return 'canvas.gestureGuide.boxSelectHintBoard'
+    return 'canvas.shortcutGuide.multiSelectHintLaptop'
   }
   if (row.id === 'canvasPan') {
     if (mode === 'mouse') return 'canvas.gestureGuide.panHintMouse'
     if (mode === 'mobile') return 'canvas.gestureGuide.panHintMobile'
-    return 'canvas.gestureGuide.panHintWithWheel'
+    if (mode === 'laptop') return 'canvas.gestureGuide.panHintLaptop'
+    return 'canvas.gestureGuide.panHintBoard'
   }
   return row.hintKey
 }
@@ -140,6 +141,15 @@ export function shortcutGuideRowsForBilingual(
 ): MindMapShortcutGuideRow[] {
   if (bilingual) return rows
   return rows.filter((row) => row.id !== EDIT_SECONDARY_SHORTCUT_ROW_ID)
+}
+
+/** Phone pan owns the one-finger drag, so box select stays off there. */
+export function shortcutGuideRowsForMode(
+  rows: MindMapShortcutGuideRow[],
+  mode: CanvasInputMode
+): MindMapShortcutGuideRow[] {
+  if (mode !== 'mobile') return rows
+  return rows.filter((row) => row.id !== 'multiSelect')
 }
 
 const MIND_MAP_ONLY_SHORTCUT_ROW_IDS = new Set(['tab', 'enter', 'arrows'])

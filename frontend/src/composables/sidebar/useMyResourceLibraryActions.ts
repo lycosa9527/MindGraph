@@ -20,6 +20,11 @@ import { useMindMateStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { authFetch } from '@/utils/api'
 import {
+  beginExportSavePrompt,
+  canvasExportSuggestedFilename,
+  clearPendingExportSave,
+} from '@/utils/exportSavePicker'
+import {
   downloadSavedDiagram,
   libraryExportErrorKey,
   libraryExportSuccessKey,
@@ -36,6 +41,7 @@ import {
   openLibraryMindmateSeminar,
   openSavedMindmateSeminar,
 } from '@/utils/mindmateSeminarLibrarySave'
+import { notifyCanvasExportDelivered } from '@/utils/notifyCanvasExportDelivered'
 
 interface ConversationRouteSource {
   id: string
@@ -236,8 +242,8 @@ export function useMyResourceLibraryActions(options: {
   }
 
   async function downloadSheet(sheet: LibraryLearningSheet): Promise<void> {
-    const ok = await downloadLibraryLearningSheet(sheet)
-    if (!ok) {
+    const result = await downloadLibraryLearningSheet(sheet)
+    if (result === 'failed') {
       notify.errorKey('sidebar.resource.learningSheetDownloadFailed')
     }
   }
@@ -339,8 +345,15 @@ export function useMyResourceLibraryActions(options: {
   }
 
   async function exportDiagramItem(item: LibraryResource, format: string): Promise<void> {
+    const prepared = await beginExportSavePrompt(
+      canvasExportSuggestedFilename(item.title || t('sidebar.history.untitled'), format)
+    )
+    if (prepared === 'cancelled') {
+      return
+    }
     const result = await savedDiagramsStore.getDiagram(item.id)
     if (!result.ok) {
+      clearPendingExportSave()
       notify.errorKey(libraryExportErrorKey(format))
       return
     }
@@ -355,11 +368,13 @@ export function useMyResourceLibraryActions(options: {
       )
       if (delivered !== 'cancelled') {
         notify.successKey(libraryExportSuccessKey(format))
+        notifyCanvasExportDelivered(delivered)
       }
     } catch (error) {
       console.error('Library diagram export failed:', error)
       notify.errorKey(libraryExportErrorKey(format))
     } finally {
+      clearPendingExportSave()
       loading.close()
     }
   }

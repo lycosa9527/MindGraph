@@ -70,44 +70,62 @@ async function fetchAppParameters(): Promise<DifyAppParameters> {
   return await response.json()
 }
 
+interface ConversationPage {
+  conversations: DifyConversation[]
+  hasMore: boolean
+  lastId?: string
+}
+
+/** One conversations page. Library first paint uses a short first page. */
+export async function fetchConversationsPage(
+  limit: number,
+  lastId?: string
+): Promise<ConversationPage> {
+  const params = new URLSearchParams({ limit: String(limit) })
+  if (lastId) {
+    params.set('last_id', lastId)
+  }
+  const response = await authFetch(`/api/dify/conversations?${params.toString()}`)
+
+  if (!response.ok) {
+    if (response.status === 401) {
+      const authStore = useAuthStore()
+      handle401Response(authStore)
+    }
+    throw new Error('Failed to fetch conversations')
+  }
+
+  const result = (await response.json()) as {
+    data?: DifyConversation[]
+    has_more?: boolean
+  }
+  const conversations = Array.isArray(result.data) ? result.data.filter((row) => row?.id) : []
+  return {
+    conversations,
+    hasMore: Boolean(result.has_more),
+    lastId: conversations[conversations.length - 1]?.id,
+  }
+}
+
 async function fetchConversations(): Promise<DifyConversation[]> {
   const collected: DifyConversation[] = []
   const seen = new Set<string>()
   let lastId: string | undefined
   for (let page = 0; page < 20; page += 1) {
-    const params = new URLSearchParams({ limit: '100' })
-    if (lastId) {
-      params.set('last_id', lastId)
-    }
-    const response = await authFetch(`/api/dify/conversations?${params.toString()}`)
-
-    if (!response.ok) {
-      if (response.status === 401) {
-        const authStore = useAuthStore()
-        handle401Response(authStore)
-      }
-      throw new Error('Failed to fetch conversations')
-    }
-
-    const result = (await response.json()) as {
-      data?: DifyConversation[]
-      has_more?: boolean
-    }
-    const rows = Array.isArray(result.data) ? result.data : []
+    const result = await fetchConversationsPage(100, lastId)
     let added = 0
-    for (const row of rows) {
-      if (!row?.id || seen.has(row.id)) {
+    for (const row of result.conversations) {
+      if (seen.has(row.id)) {
         continue
       }
       seen.add(row.id)
       collected.push(row)
       added += 1
     }
-    const nextLastId = rows[rows.length - 1]?.id
-    if (!result.has_more || added === 0 || !nextLastId) {
+    if (!result.hasMore || added === 0 || !result.lastId) {
       break
     }
-    lastId = nextLastId
+    lastId = result.lastId
   }
   return collected
 }

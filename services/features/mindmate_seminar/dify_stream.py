@@ -24,7 +24,10 @@ from services.diagram.generation_session_registry import register_generation_ses
 from services.diagram.home_library_handoff import HomeLibraryHandoffHold, apply_home_library_handoff
 from services.dify.org_dify_inputs import apply_persona_inputs_for_organization_id
 from services.dify.org_mindmate_client import resolve_mindmate_dify_stream_short_lived
-from services.dify.output_language_inputs import apply_output_language_inputs_for_user_id
+from services.dify.output_language_inputs import (
+    account_output_language_for_user_id,
+    apply_output_language_inputs_for_user_id,
+)
 from services.features.mindmate_seminar.cited_files import bind_cited_files_for_dify
 from services.features.mindmate_seminar.config import (
     MINDMATE_COLLAB_STREAM_FLUSH_CHARS,
@@ -48,6 +51,10 @@ from services.infrastructure.http.sse_upstream_keepalive import iter_upstream_wi
 from services.mindmate.chain_of_thought import (
     MindmateThinkingGate,
     organization_shows_chain_of_thought,
+)
+from services.mindmate.dify_moderation_reply import (
+    moderation_reply_language,
+    rewrite_dify_moderation_answer,
 )
 from services.mindmate.teaching_design_flag import (
     ensure_teaching_instruction_marker,
@@ -267,6 +274,7 @@ async def stream_assistant_reply(
             collab_inputs["mg_conversation_id"] = conversation_id
         await apply_persona_inputs_for_organization_id(collab_inputs, org_id)
         await apply_output_language_inputs_for_user_id(collab_inputs, sender_user_id)
+        reply_lang = moderation_reply_language(await account_output_language_for_user_id(sender_user_id))
         query = user_message
         dify_files = None
         if file_ids:
@@ -358,7 +366,8 @@ async def stream_assistant_reply(
                 thinking_gate.on_message_replace()
                 handoff_hold.reset()
             if answer:
-                piece = thinking_gate.visible_answer(str(answer))
+                rewritten = rewrite_dify_moderation_answer(str(answer), reply_lang)
+                piece = thinking_gate.visible_answer(rewritten)
                 if piece:
                     await _accept_visible(piece)
         if not aborted:
@@ -373,7 +382,10 @@ async def stream_assistant_reply(
             await _broadcast_aborted_end(code, partial, message_id, prev_id)
             return
         await _flush_held()
-        final_text = _answer_with_teaching_flag(full_answer, teaching_flagged)
+        final_text = rewrite_dify_moderation_answer(
+            _answer_with_teaching_flag(full_answer, teaching_flagged),
+            reply_lang,
+        )
         assistant_id: Optional[int] = None
         assistant_prev_id: Optional[int] = None
         created_stamp: Optional[str] = None

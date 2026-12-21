@@ -107,7 +107,7 @@ describe('canvasTouchGestures', () => {
     expect(shouldAttachCanvasTouchLayer('mobile', 0)).toBe(true)
     expect(shouldAttachCanvasTouchLayer('laptop', 2)).toBe(true)
     expect(shouldAttachCanvasTouchLayer('laptop', 0)).toBe(false)
-    expect(shouldAttachCanvasTouchLayer('mouse', 2)).toBe(true)
+    expect(shouldAttachCanvasTouchLayer('mouse', 2)).toBe(false)
     expect(shouldAttachCanvasTouchLayer('mouse', 0)).toBe(false)
   })
 

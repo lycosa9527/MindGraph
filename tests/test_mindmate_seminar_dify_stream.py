@@ -36,6 +36,11 @@ def seminar_generation_session():
             "services.features.mindmate_seminar.dify_stream.apply_output_language_inputs_for_user_id",
             new_callable=AsyncMock,
         ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.account_output_language_for_user_id",
+            new_callable=AsyncMock,
+            return_value="zh",
+        ),
     ):
         yield register
 

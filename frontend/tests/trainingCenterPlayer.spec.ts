@@ -263,7 +263,9 @@ describe('course classroom', () => {
       )
     )
     root.querySelector('form')?.dispatchEvent(new Event('submit'))
-    await vi.waitFor(() => expect(root.querySelector('.answer')?.textContent).toBe('An idea'))
+    await vi.waitFor(() =>
+      expect(root.querySelector('.answer')?.textContent?.trim()).toBe('An idea')
+    )
     expect(mocks.chat.mock.calls[0][1]).toEqual({
       question: 'Explain',
       position_ms: 12_000,
@@ -282,7 +284,7 @@ describe('course classroom', () => {
     expect(root.querySelectorAll('.lines button')).toHaveLength(1)
     tabs[0].click()
     await nextTick()
-    expect(root.querySelector('.answer')?.textContent).toBe('An idea')
+    expect(root.querySelector('.answer')?.textContent?.trim()).toBe('An idea')
     expect(root.querySelector('video')).toBe(video)
     input.value = 'More'
     input.dispatchEvent(new Event('input'))
@@ -292,9 +294,32 @@ describe('course classroom', () => {
       )
     )
     root.querySelector('form')?.dispatchEvent(new Event('submit'))
-    await vi.waitFor(() => expect(root.querySelectorAll('.answer')[1]?.textContent).toBe('Final'))
+    await vi.waitFor(() =>
+      expect(root.querySelectorAll('.answer')[1]?.textContent?.trim()).toBe('Final')
+    )
     expect(mocks.chat.mock.calls[1][1].conversation_id).toBe('first')
     expect(mocks.beat).not.toHaveBeenCalled()
+  })
+
+  it('renders companion answers as markdown', async () => {
+    const { root, fire } = await mount('file', { watched_ranges: [[0, 45_000]] })
+    fire('loadedmetadata')
+    fire('seeked')
+    await nextTick()
+    const input = root.querySelector('textarea')
+    if (!input) throw new Error('Missing study chat')
+    input.value = 'Explain'
+    input.dispatchEvent(new Event('input'))
+    mocks.chat.mockResolvedValueOnce(
+      new Response(
+        'data: {"event":"message","answer":"**核心**\\n\\n- 一点\\n\\n<script>alert(1)</script>"}\n\ndata: {"event":"message_end","conversation_id":"md"}\n\n'
+      )
+    )
+    root.querySelector('form')?.dispatchEvent(new Event('submit'))
+    await vi.waitFor(() => expect(root.querySelector('.answer strong')?.textContent).toBe('核心'))
+    expect(root.querySelector('.answer li')?.textContent).toBe('一点')
+    expect(root.querySelector('.answer script')).toBeNull()
+    expect(root.querySelector('.answer')?.textContent).toContain('<script>alert(1)</script>')
   })
 
   it('jumps by map node only, keeps the gap locked and returns to its start', async () => {

@@ -23,6 +23,7 @@ import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import GlassesBindModal from '@/components/settings/GlassesBindModal.vue'
 
 import SettingsAccountBindings from './SettingsAccountBindings.vue'
+import SettingsAskDownloadLocationSection from './SettingsAskDownloadLocationSection.vue'
 import SettingsClientShellSection from './SettingsClientShellSection.vue'
 import SettingsModelsPanel from './SettingsModelsPanel.vue'
 import { type AccountSettingsSection, useAccountSettings } from './useAccountSettings'
@@ -100,6 +101,8 @@ function openBrowserPluginPage(): void {
       </div>
 
       <SettingsClientShellSection />
+
+      <SettingsAskDownloadLocationSection />
 
       <div class="space-y-4">
         <div>

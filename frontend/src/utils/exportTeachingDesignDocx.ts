@@ -1,4 +1,4 @@
-/** Download a flagged MindMate teaching-design reply as a filled BNU DOCX. */
+/** Download a flagged MindMate teaching-instruction reply as a Word document. */
 import { authFetch } from '@/utils/api'
 import {
   TEACHING_INSTRUCTION_KIND,
@@ -12,7 +12,6 @@ const REVOKE_OBJECT_URL_MS = 15_000
 const DETAIL_TO_CODE: Record<string, TeachingDesignExportFailCode> = {
   teaching_design_not_flagged: 'not_flagged',
   teaching_design_too_large: 'too_large',
-  teaching_design_template_missing: 'server',
   teaching_design_build_failed: 'server',
 }
 

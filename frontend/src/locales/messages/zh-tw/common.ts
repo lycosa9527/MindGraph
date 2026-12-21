@@ -321,7 +321,7 @@ export default {
   'settings.language.canvasInputMobile': '手機',
   'settings.language.canvasInputBoard': '平板/白板',
   'settings.language.canvasInputHint':
-    '保存在這臺設備上。鍵鼠單擊選擇，滾輪縮放，按住滾輪平移，左右拖動刪除，上下拖動添加同級。筆記型電腦單指選擇，滾輪或雙指縮放，按住滾輪或雙指平移。手機單指拖動平移，雙指捏合縮放，長按後拖動節點。平板/白板長按後拖動節點，按住滾輪或雙指平移，滾輪或雙指縮放，左右劃刪除，上下劃添加同級。',
+    '保存在這臺設備上。鍵鼠單擊選擇，滾輪縮放，按住滾輪平移，Ctrl 拖拽框選，左右拖動刪除，上下拖動添加同級。筆記本輕點選擇，拖動節點，拖拽框選，雙指滑動平移，雙指捏合縮放，雙指輕點打開菜單，雙點空白適應屏幕。手機單指拖動平移，雙指捏合縮放，長按後拖動節點。平板/白板長按後拖動節點，雙指拖動平移，雙指捏合縮放，單指拖空白框選，左右劃刪除，上下劃添加同級。',
   'settings.language.bilingualUi': '雙語界面',
   'settings.language.bilingualUiOff': '關閉',
   'settings.language.bilingualUiOn': '開啟',

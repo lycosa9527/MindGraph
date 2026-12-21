@@ -73,6 +73,7 @@ import {
   useFoldableCanvasRefit,
 } from '@/composables/diagramCanvas'
 import { useDiagramCanvasMindMapBrainstormDrop } from '@/composables/diagramCanvas/useDiagramCanvasMindMapBrainstormDrop'
+import { useDiagramCanvasTrackpadWheel } from '@/composables/diagramCanvas/useDiagramCanvasTrackpadWheel'
 import { useGlassesCanvasRemote } from '@/composables/diagramCanvas/useGlassesCanvasRemote'
 import { useBranchMoveDrag } from '@/composables/editor/useBranchMoveDrag'
 import {
@@ -134,6 +135,11 @@ import { useTrainingBuilderStore } from '@/stores/trainingBuilder'
 import { type MindMapCanvasMode, useUIStore } from '@/stores/ui'
 import type { MindGraphNode, PresentationHighlightStroke, PresentationToolId } from '@/types'
 import { loadImageElement } from '@/utils/diagramPdfExport'
+import {
+  beginExportSavePrompt,
+  canvasExportSuggestedFilename,
+  clearPendingExportSave,
+} from '@/utils/exportSavePicker'
 import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
 import { isMindMapConnectorDebugEnabled } from '@/utils/mindMapConnectorDebugLevel'
 import { isMindMapSummaryNodeId } from '@/utils/mindMapSummary'
@@ -176,8 +182,9 @@ interface Props {
   mindMapSlideDimFocusNodeIds?: Set<string> | null
   panOnDragButtons?: number[] | null
   /**
-   * Laptop: one finger selects, two fingers pan when the screen is touch.
-   * Mobile: one finger pans. Tablet / board: one finger drags, two fingers pan, slash.
+   * Laptop: click selects, drag a node, drag to box-select, two-finger pad swipe pans, pinch zooms.
+   * Mobile: one finger pans. Tablet / board: long-press then drag, two fingers pan, slash.
+   * Mouse: click, wheel zoom, hold the wheel to pan, slash.
    */
   inputMode?: CanvasInputMode
   /** Two-finger horizontal swipe flips mind-map slides (when the slide HUD is up). */
@@ -305,6 +312,7 @@ const branchMove = useBranchMoveDrag({
     !exportCapturing.value &&
     ((!props.presentationRailOpen && !props.handToolActive) ||
       (props.presentationRailOpen && props.presentationPointerEditMode)),
+  touchDragStartsOnMove: () => props.inputMode === 'laptop',
 })
 provide('branchMove', branchMove)
 
@@ -699,6 +707,15 @@ async function handleWorksheetTextSave(payload: {
   librarySave?: 'only'
   onExportFailed?: () => void
 }) {
+  if (payload.librarySave !== 'only') {
+    const prepared = await beginExportSavePrompt(
+      canvasExportSuggestedFilename(getExportTitle(), payload.format)
+    )
+    if (prepared === 'cancelled') {
+      payload.onExportFailed?.()
+      return
+    }
+  }
   let comparePair: import('@/config/canvasWorksheetText').WorksheetComparePair | undefined
   try {
     if (isWorksheetCompareMode(payload.worksheetText)) {
@@ -717,6 +734,7 @@ async function handleWorksheetTextSave(payload: {
         )) ?? undefined
       if (!comparePair) {
         notify.errorKey('canvas.worksheetText.compareCaptureFailed')
+        clearPendingExportSave()
         payload.onExportFailed?.()
         return
       }
@@ -728,6 +746,7 @@ async function handleWorksheetTextSave(payload: {
         ? 'canvas.worksheetText.compareNeedTwo'
         : 'canvas.worksheetText.compareCaptureFailed'
     )
+    clearPendingExportSave()
     payload.onExportFailed?.()
     return
   }
@@ -855,6 +874,10 @@ const contextMenu = useDiagramCanvasContextMenu({
   emitPaneClick: () => emit('paneClick'),
   diagramStore,
   shouldSuppressPaneClear: () => Date.now() < suppressPaneClearUntil.value,
+  canFitOnPaneDoubleClick: () =>
+    props.inputMode !== 'mouse' &&
+    diagramStore.type !== 'concept_map' &&
+    !props.enableTwoFingerSlideSwipe,
 })
 
 const {
@@ -889,6 +912,29 @@ const { setupMobileTouchZoom, mobileTouchCleanup, setupMouseSlash } = useDiagram
     !props.presentationHandPanMode &&
     !presentationStrokeToolActive.value &&
     !(Array.isArray(props.panOnDragButtons) && props.panOnDragButtons.includes(0)),
+  canvasFrozen: () => exportCapturing.value,
+  canFingerBoxSelect: () =>
+    props.inputMode === 'board' &&
+    !props.browseMode &&
+    !props.handToolActive &&
+    !props.presentationHandPanMode &&
+    !presentationStrokeToolActive.value &&
+    !presentationDiagramEditLocked.value &&
+    !isLearningSheetPickActive.value &&
+    !exportCapturing.value,
+  selectNodes: (ids) => {
+    diagramStore.selectNodes(ids)
+  },
+  clearSelection: () => {
+    diagramStore.clearSelection()
+  },
+})
+useDiagramCanvasTrackpadWheel({
+  canvasContainer,
+  getViewport,
+  setViewport,
+  inputMode: () => props.inputMode,
+  handToolPan: () => useHandToolPanClass.value,
   canvasFrozen: () => exportCapturing.value,
 })
 let cleanupMouseSlash: (() => void) | null = null
@@ -976,6 +1022,7 @@ onMounted(() => {
     capturePngBlob,
     copyPngToClipboard,
     getExportContainer,
+    getExportTitle,
     regenerateForNodeIfNeeded,
   })
   syncTouchPanPinchLayer()
@@ -1026,6 +1073,7 @@ defineExpose({
     :class="{
       'mind-map-canvas': useMindMapV2,
       'canvas-touch': canvasTouchGesturesActive,
+      'canvas-mobile-pan': props.inputMode === 'mobile',
       'diagram-canvas--hand-tool': useHandToolPanClass,
       'diagram-canvas--browse': props.browseMode,
       'diagram-canvas--learning-sheet-pick': hammerCursorOn,

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 
+from PIL import Image
 from docx import Document as open_document
 from docx.document import Document as DocumentType
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -139,15 +140,19 @@ def test_latex_commands_become_readable_text() -> None:
     assert "$" not in text
 
 
-def test_ordered_lists_restart_and_links_keep_urls() -> None:
-    """Each numbered list keeps the author's numbers, and link targets stay visible."""
-    text = _document_text("1. 甲\n2. 乙\n\n1. 丙\n\n见 [说明](https://example.com/a)\n- [x] 已做\n")
+def test_ordered_lists_restart_and_links_are_clickable() -> None:
+    """Each numbered list keeps the author's numbers, and links become Word hyperlinks."""
+    document = _open("1. 甲\n2. 乙\n\n1. 丙\n\n见 [说明](https://example.com/a)\n- [x] 已做\n")
+    text = "\n".join(paragraph.text for paragraph in document.paragraphs)
     assert text.count("1.") == 2
     assert "2." in text
-    assert "https://example.com/a" in text
+    assert "说明" in text
+    assert "https://example.com/a" not in text
     assert "](" not in text
     assert "[x]" in text
     assert "已做" in text
+    urls = [link.url for paragraph in document.paragraphs for link in paragraph.hyperlinks]
+    assert urls == ["https://example.com/a"]
 
 
 def test_bracket_display_math_spans_lines() -> None:
@@ -180,3 +185,101 @@ def test_table_quote_and_code_are_structured() -> None:
     assert "code_sample" in text
     assert "```" not in text
     assert "| --- |" not in text
+
+
+def _png_bytes() -> bytes:
+    buffer = io.BytesIO()
+    Image.new("RGB", (8, 8), "navy").save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+def test_soft_breaks_stay_in_one_paragraph() -> None:
+    """A single newline is a line break, matching the chat renderer."""
+    document = _open("第一行\n第二行还在同一段")
+    assert len(document.paragraphs) == 1
+    assert "第一行" in document.paragraphs[0].text
+    assert "第二行还在同一段" in document.paragraphs[0].text
+
+
+def test_setext_heading_and_reference_link() -> None:
+    """Setext titles and reference links become a heading and a visible URL."""
+    source = "分数的意义\n====\n\n见 [说明][note]\n\n[note]: https://example.com/note\n"
+    document = _open(source)
+    text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+    heading_style = document.paragraphs[0].style
+    assert heading_style is not None
+    assert heading_style.name == "Heading 1"
+    assert "分数的意义" in text
+    assert "说明" in text
+    assert "https://example.com/note" not in text
+    assert "[note]" not in text
+    urls = [link.url for paragraph in document.paragraphs for link in paragraph.hyperlinks]
+    assert urls == ["https://example.com/note"]
+
+
+def test_bare_url_and_table_without_outer_pipes() -> None:
+    """Bare links stay readable, and GFM tables do not need outer pipes."""
+    source = "见 https://example.com/path\n\n概念 | 例子\n--- | ---\n绝对值 | 1\n"
+    document = _open(source)
+    text = _document_text(source)
+    assert "https://example.com/path" in text
+    assert len(document.tables) == 1
+    assert "概念" in text
+    assert "绝对值" in text
+    assert "---" not in text
+
+
+def test_markdown_image_is_embedded() -> None:
+    """A loaded markdown image becomes a Word picture, not leftover markup."""
+    url = "https://example.com/map.png"
+    document = open_document(io.BytesIO(build_markdown_docx(f"见图\n\n![思维图]({url})\n", {url: _png_bytes()})))
+    text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+    assert len(document.inline_shapes) == 1
+    assert "见图" in text
+    assert "![" not in text
+    assert url not in text
+
+
+def test_missing_image_keeps_alt_and_url() -> None:
+    """When the picture cannot be loaded, the alt text and URL stay in the file."""
+    text = _document_text("![思维图](https://example.com/missing.png)")
+    assert "思维图" in text
+    assert "https://example.com/missing.png" in text
+    assert "![" not in text
+
+
+def test_image_only_reply_is_kept() -> None:
+    """A reply that is only a diagram picture is still a valid Word file."""
+    url = "/api/temp_images/dingtalk_deadbeef_1710000000.png"
+    payload = build_markdown_docx(
+        f"![mg:aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee]({url})",
+        {url: _png_bytes()},
+    )
+    document = open_document(io.BytesIO(payload))
+    assert len(document.inline_shapes) == 1
+
+
+def test_hidden_comments_and_thinking_are_dropped() -> None:
+    """Chat-hidden comments and thinking blocks do not appear in Word."""
+    source = (
+        "<thinking>先想一遍</thinking>\n"
+        "<!-- leftover comment -->\n"
+        "正文还在\n"
+        "<!-- mg-reply-kind:teaching_instruction -->\n"
+    )
+    text = _document_text(source)
+    assert "正文还在" in text
+    assert "先想一遍" not in text
+    assert "leftover comment" not in text
+    assert "mg-reply-kind" not in text
+    assert "<!--" not in text
+
+
+def test_missing_preview_image_hides_internal_path() -> None:
+    """A missing diagram preview does not dump the temp-image URL into Word."""
+    url = "/api/temp_images/dingtalk_deadbeef_1710000000.png"
+    text = _document_text(f"见图\n\n![mg:aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee]({url})\n")
+    assert "见图" in text
+    assert url not in text
+    assert "mg:" not in text
+    assert "![" not in text

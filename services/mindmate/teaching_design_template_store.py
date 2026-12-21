@@ -73,33 +73,6 @@ def teaching_design_template_list_field(org: object) -> dict[str, str | None]:
     return {"teaching_design_template_key": None}
 
 
-def list_template_options() -> list[dict[str, str]]:
-    """Keys the school modal can pin, including named catalog rows."""
-    state = load_catalog()
-    options = [
-        {"key": TEMPLATE_KEY_SYSTEM, "source": TEMPLATE_KEY_SYSTEM, "filename": "", "name": ""},
-        {
-            "key": TEMPLATE_KEY_BUNDLED,
-            "source": TEMPLATE_KEY_BUNDLED,
-            "filename": BUNDLED_TEMPLATE_PATH.name,
-            "name": str(state.get("bundled_name") or ""),
-        },
-    ]
-    for item in state["templates"]:
-        path = template_file_path(str(item["id"]))
-        if not path.is_file() or path == BUNDLED_TEMPLATE_PATH:
-            continue
-        options.append(
-            {
-                "key": str(item["id"]),
-                "source": TEMPLATE_KEY_UPLOADED,
-                "filename": str(item.get("original_filename") or ""),
-                "name": str(item.get("name") or ""),
-            }
-        )
-    return options
-
-
 def inspect_document_tables(document: DocumentType) -> list[dict[str, Any]]:
     """Summarize Word tables for the admin edit preview."""
     rows: list[dict[str, Any]] = []

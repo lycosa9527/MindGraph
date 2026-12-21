@@ -15,6 +15,7 @@ from services.features.voice_notes_watch import (
     finish_watch_voice_note,
     normalize_watch_transcript,
 )
+from services.knowledge.doc_summary_limits import DocSummaryContentTooLongError
 
 
 def test_default_watch_title_stamp() -> None:
@@ -23,12 +24,12 @@ def test_default_watch_title_stamp() -> None:
     assert default_watch_title(stamp) == "voice recording_202609111504"
 
 
-def test_normalize_watch_transcript_strips_and_clamps() -> None:
-    """Empty after strip is empty; long text is clamped."""
+def test_normalize_watch_transcript_strips() -> None:
+    """Empty after strip is empty; over-cap text is left intact for the length check."""
     assert normalize_watch_transcript("  \n  ") == ""
     assert normalize_watch_transcript("hello") == "hello"
     huge = "字" * 900_010
-    assert len(normalize_watch_transcript(huge)) == 900_000
+    assert len(normalize_watch_transcript(huge)) == 900_010
 
 
 def test_blank_watch_mindmap_spec_shape() -> None:
@@ -159,6 +160,14 @@ async def test_finish_watch_rejects_empty_transcript() -> None:
     """Whitespace-only transcript is a client error."""
     with pytest.raises(ValueError, match="empty"):
         await finish_watch_voice_note(_user(), _request(), transcript="   ")
+
+
+@pytest.mark.asyncio
+async def test_finish_watch_rejects_over_cap_transcript() -> None:
+    """Over-cap transcripts are rejected instead of silently clipped."""
+    with pytest.raises(DocSummaryContentTooLongError) as caught:
+        await finish_watch_voice_note(_user(), _request(), transcript="字" * 900_010)
+    assert caught.value.char_count == 900_010
 
 
 @pytest.mark.asyncio

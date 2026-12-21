@@ -16,7 +16,7 @@ Proprietary License
 import logging
 from typing import Any, NoReturn, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -28,15 +28,18 @@ from clients.dify_exceptions import DifyAPIError, DifyConversationNotFoundError
 from clients.dify_http_errors import dify_error_is_upstream_outage
 from config.database import get_async_db
 from models.domain.auth import User
+from models.domain.messages import get_request_language
 from models.domain.pinned_conversations import PinnedConversation
+from services.dify.cached_conversation_list import list_cached_unified_conversations
 from services.dify.local_conversation_fallback import list_local_mindmate_conversations
 from services.dify.org_mindmate_client import resolve_mindmate_dify_client_short_lived
 from services.dify.unified_conversations import (
-    list_unified_conversations,
     resolve_client_and_dify_user,
     resolve_client_for_dify_user,
 )
 from services.mindmate.conversation_folders import delete_conversation_folder_assignment
+from services.mindmate.dify_moderation_reply import rewrite_dify_history_answers
+from services.redis.cache.redis_dify_conversation_list_cache import invalidate_conversation_list_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
 from utils.auth import get_current_user
 from utils.db.session_open import release_open_transaction
@@ -129,7 +132,7 @@ async def list_conversations(
     - dify_user: Dify API user key (pass to message/delete/rename endpoints)
     """
     try:
-        rows, has_more = await list_unified_conversations(
+        rows, has_more = await list_cached_unified_conversations(
             db,
             current_user,
             limit=limit,
@@ -212,6 +215,7 @@ async def delete_conversation(
         await release_open_transaction(db)
 
         await client.delete_conversation(conversation_id=conversation_id, user_id=dify_user_id)
+        await invalidate_conversation_list_cache(current_user.id)
         try:
             await delete_conversation_folder_assignment(db, current_user.id, conversation_id)
             await db.commit()
@@ -272,6 +276,7 @@ async def rename_conversation(
             name=request.name,
             auto_generate=request.auto_generate,
         )
+        await invalidate_conversation_list_cache(current_user.id)
 
         logger.info("Renamed conversation %s for user %s", conversation_id, current_user.id)
 
@@ -288,6 +293,7 @@ async def rename_conversation(
 @router.get("/dify/conversations/{conversation_id}/messages")
 async def get_conversation_messages(
     conversation_id: str,
+    request: Request,
     first_id: Optional[str] = Query(None, description="First message ID for pagination"),
     limit: int = Query(20, ge=1, le=100, description="Number of messages to return"),
     dify_user: Optional[str] = Query(None, description="Dify user key from conversation list"),
@@ -334,9 +340,15 @@ async def get_conversation_messages(
             conversation_id,
         )
 
+        rows = result.get("data", [])
+        lang = get_request_language(
+            request.headers.get("X-Language"),
+            request.headers.get("Accept-Language", ""),
+        )
+        rewrite_dify_history_answers(rows, lang)
         return {
             "success": True,
-            "data": result.get("data", []),
+            "data": rows,
             "has_more": result.get("has_more", False),
             "limit": result.get("limit", limit),
         }

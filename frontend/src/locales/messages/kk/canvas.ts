@@ -23,6 +23,11 @@ export default {
   'canvas.export.svgError': 'SVG экспорттау сәтсіз аяқталды, әрекетті қайталаңыз',
   'canvas.export.svgSuccess': 'SVG экспорты сәтті аяқталды',
   'canvas.export.unknownFormat': 'Белгісіз экспорт пішімі: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Жауап қосылмаған',
   'canvas.exportOptions.answerInclude': 'жауаптарымен',
   'canvas.exportOptions.answerLabel': 'Жауап',
@@ -33,8 +38,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Көлденең',
   'canvas.exportOptions.layoutPortrait': 'портрет',
   'canvas.worksheetText.cancel': 'Бас тарту',
-  'canvas.worksheetText.defaultInstruction': 'Диаграмманың жалпы құрылымын жақсарту үшін бос орынға сәйкес мазмұнды қосыңыз.',
-  'canvas.worksheetText.dragDiagramHint': 'Орынды реттеу үшін сүйреңіз · Масштабтау үшін бұрыштарды сүйреңіз',
+  'canvas.worksheetText.defaultInstruction':
+    'Диаграмманың жалпы құрылымын жақсарту үшін бос орынға сәйкес мазмұнды қосыңыз.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Орынды реттеу үшін сүйреңіз · Масштабтау үшін бұрыштарды сүйреңіз',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -42,8 +49,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -57,17 +66,21 @@ export default {
   'canvas.worksheetText.hide': 'жасыру',
   'canvas.worksheetText.instructionLabel': 'Сипаттама мәтіні',
   'canvas.worksheetText.instructionPrefix': 'Талап ету:',
-  'canvas.worksheetText.modalHint': 'PDF экспорттау басып шығаруға ыңғайлы; құжатты экспорттау кезінде атау сияқты өрістерді өңдеуге болады және белгіше сурет болып қалады.',
-  'canvas.worksheetText.headerCaptureFailed': 'Зерттеу парағының тақырыбын жасау сәтсіз аяқталды және тақырыбы жоқ PDF файлы экспортталды.',
+  'canvas.worksheetText.modalHint':
+    'PDF экспорттау басып шығаруға ыңғайлы; құжатты экспорттау кезінде атау сияқты өрістерді өңдеуге болады және белгіше сурет болып қалады.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Зерттеу парағының тақырыбын жасау сәтсіз аяқталды және тақырыбы жоқ PDF файлы экспортталды.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Жалғыз режимді оқу',
   'canvas.worksheetText.learningSheetModeOn': 'қосыңыз',
   'canvas.worksheetText.learningSheetModeOff': 'жабу',
   'canvas.worksheetText.learningSheetPanelTitle': 'Бір тақырыпты оқу',
-  'canvas.worksheetText.learningSheetPanelHint': 'Келесі опциялар тек оқу парағы режимінде қол жетімді және белгішенің үстінде пайда болады.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Келесі опциялар тек оқу парағы режимінде қол жетімді және белгішенің үстінде пайда болады.',
   'canvas.worksheetText.exportSettings': 'Экспорттау опциялары',
   'canvas.worksheetText.previewDiagram': 'Иллюстрация',
-  'canvas.worksheetText.previewEmpty': 'Өрісті қосқаннан кейін оқу парағының тақырыбын алдын ала қарауға болады.',
+  'canvas.worksheetText.previewEmpty':
+    'Өрісті қосқаннан кейін оқу парағының тақырыбын алдын ала қарауға болады.',
   'canvas.worksheetText.previewFailed': 'Графикалық алдын ала қарауды жасау мүмкін емес.',
   'canvas.worksheetText.previewLabel': 'Алдын ала қарау',
   'canvas.worksheetText.previewLoading': 'Белгіше түсірілуде…',
@@ -99,17 +112,27 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Жарамсыз графикалық файл, MindGraph арқылы экспортталған MG файлын немесе CmapTools CMAP файлын таңдаңыз, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
+  'canvas.import.invalidFile':
+    'Жарамсыз графикалық файл, MindGraph арқылы экспортталған MG файлын немесе CmapTools CMAP файлын таңдаңыз, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Кескін файлын талдау мүмкін емес, әрекетті қайталаңыз',
-  'canvas.import.cmapHeuristicSemantics': 'Бұл CmapTools файлы қосылым қатынасын шығару үшін мәтін реттілігінің регрессиясын пайдаланады. Оны кенептегі түпнұсқа суретпен салыстырыңыз.',
-  'canvas.import.cmapConnectionFallback': 'Семантикалық қатынастар ұсыныс нысандарына емес, IHMC графикалық байланыстарына негізделген қалпына келтіріледі.',
-  'canvas.import.cmapEmptyLayout': 'Түйін координаттары қалпына келтірілмеді және орналасу автоматты түрде қайта жасалды.',
-  'canvas.import.cmapLayoutLabelCollision': 'Қайталанатын тұжырымдама тегтері орналасу анкерлерін ортақ пайдаланады және кейбір импорттау орындары дұрыс емес болуы мүмкін.',
-  'canvas.import.cmapLayoutFailed': 'Орналасуды талдау кезінде ерекше жағдай орын алды және оның орнына координаттар автоматты түрде жасалды.',
-  'canvas.reset.confirmBody': 'Сіз шынымен қалпына келтіргіңіз келе ме? Ағымдағы көрініс, түйін палитрасы және қалғанының бәрі жоғалады және оны қалпына келтіру мүмкін емес.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Бұл CmapTools файлы қосылым қатынасын шығару үшін мәтін реттілігінің регрессиясын пайдаланады. Оны кенептегі түпнұсқа суретпен салыстырыңыз.',
+  'canvas.import.cmapConnectionFallback':
+    'Семантикалық қатынастар ұсыныс нысандарына емес, IHMC графикалық байланыстарына негізделген қалпына келтіріледі.',
+  'canvas.import.cmapEmptyLayout':
+    'Түйін координаттары қалпына келтірілмеді және орналасу автоматты түрде қайта жасалды.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Қайталанатын тұжырымдама тегтері орналасу анкерлерін ортақ пайдаланады және кейбір импорттау орындары дұрыс емес болуы мүмкін.',
+  'canvas.import.cmapLayoutFailed':
+    'Орналасуды талдау кезінде ерекше жағдай орын алды және оның орнына координаттар автоматты түрде жасалды.',
+  'canvas.reset.confirmBody':
+    'Сіз шынымен қалпына келтіргіңіз келе ме? Ағымдағы көрініс, түйін палитрасы және қалғанының бәрі жоғалады және оны қалпына келтіру мүмкін емес.',
   'canvas.reset.confirmButton': 'қалпына келтіру',
   'canvas.reset.confirmTitle': 'Әдепкі үлгіге қайта орнату',
   'canvas.reset.warnSelectType': 'Қалпына келтіру мүмкін емес: алдымен белгіше түрін таңдаңыз',
@@ -117,17 +140,22 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'пернелер тіркесімі',
   'canvas.shortcutGuide.collapse': 'Таңбаша нұсқаулығын жию',
   'canvas.shortcutGuide.addChild': 'еншілес түйінді қосыңыз',
-  'canvas.shortcutGuide.addChildDesc': 'Ағымдағы таңдалған түйінге еншілес түйіндерді жылдам қосыңыз.',
+  'canvas.shortcutGuide.addChildDesc':
+    'Ағымдағы таңдалған түйінге еншілес түйіндерді жылдам қосыңыз.',
   'canvas.shortcutGuide.addSibling': 'Бірлестік түйінді қосыңыз',
-  'canvas.shortcutGuide.addSiblingDesc': 'Ағымдағы таңдалған түйін үшін бауырлас түйіндерді жылдам енгізіңіз.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Ағымдағы таңдалған түйін үшін бауырлас түйіндерді жылдам енгізіңіз.',
   'canvas.shortcutGuide.editText': 'Мәтінді өңдеу',
-  'canvas.shortcutGuide.editTextDesc': 'Мәтінді өзгерту үшін орнындағы енгізу жолағын тікелей шақырыңыз, автоматты түрде сақтау және жаңа өлшемді лезде есептеу үшін Enter пернесін басыңыз немесе фокусты жоғалтыңыз.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Мәтінді өзгерту үшін орнындағы енгізу жолағын тікелей шақырыңыз, автоматты түрде сақтау және жаңа өлшемді лезде есептеу үшін Enter пернесін басыңыз немесе фокусты жоғалтыңыз.',
   'canvas.shortcutGuide.doubleClick': 'Мәтінді өзгерту үшін екі рет басыңыз',
   'canvas.shortcutGuide.deleteNode': 'Түйінді жою',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Таңдалған түйінді және оның ішкі тармақтарын жылдам жойыңыз (түбірлік түйін кездейсоқ жоюдан қорғалған).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Таңдалған түйінді және оның ішкі тармақтарын жылдам жойыңыз (түбірлік түйін кездейсоқ жоюдан қорғалған).',
   'canvas.shortcutGuide.arrowNav': 'Көрсеткі пернені шарлау',
   'canvas.shortcutGuide.selectNav': 'Навигацияны таңдаңыз',
-  'canvas.shortcutGuide.arrowNavDesc': 'Саланың жетекші евклидтік геометрияны есептеу қозғалтқышы. Теру режиміне қарамастан, көрсеткі пернелер кенептегі түйіннің нақты физикалық екі өлшемді координаталары негізінде ең жақын ең жақсы түйінге автоматты түрде секіріп, таңдап, жұмыс үстеліндегі жергілікті бағдарламалық құралды пайдалану сияқты үздіксіз шаттл сезімін береді.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Саланың жетекші евклидтік геометрияны есептеу қозғалтқышы. Теру режиміне қарамастан, көрсеткі пернелер кенептегі түйіннің нақты физикалық екі өлшемді координаталары негізінде ең жақын ең жақсы түйінге автоматты түрде секіріп, таңдап, жұмыс үстеліндегі жергілікті бағдарламалық құралды пайдалану сияқты үздіксіз шаттл сезімін береді.',
   'canvas.shortcutGuide.cancel': 'Құсбелгіні алып тастаңыз/Өңдеу',
   'canvas.shortcutGuide.cancelDesc': 'Бір рет басу арқылы құсбелгіні алып тастаңыз немесе өңдеңіз.',
   'canvas.shortcutGuide.undo': 'Өзгерістерді болдырмау',
@@ -137,7 +165,8 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Анықтамалық жауаптарды көрсету/жасыру',
   'canvas.shortcutGuide.recalcLayout': 'Орналасуды қайта есептеңіз',
   'canvas.shortcutGuide.multiSelect': 'Түйінді көп таңдау',
-  'canvas.shortcutGuide.multiSelectDesc': 'Бірнеше түйінді таңдау үшін Ctrl пернесін басып тұрып, сүйреңіз.',
+  'canvas.shortcutGuide.multiSelectDesc':
+    'Бірнеше түйінді таңдау үшін Ctrl пернесін басып тұрып, сүйреңіз.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl пернесін сүйреңіз',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Кенепті сүйреу',
@@ -148,9 +177,14 @@ export default {
   'canvas.gestureGuide.tap': 'Таңдау үшін басыңыз',
   'canvas.gestureGuide.tapHint': 'Бір саусақпен түртіңіз',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
@@ -164,16 +198,21 @@ export default {
   'canvas.gestureGuide.pan': 'Кенепті жылжытыңыз',
   'canvas.gestureGuide.panHint': 'Екі саусақпен сүйреу',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'Түйінді өңдеу',
   'canvas.gestureGuide.editNodeHint': 'Түйінді екі рет басыңыз',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'Экранға бейімделу',
   'canvas.gestureGuide.fitViewHint': 'Бос орынды екі рет басыңыз',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'Қалпына келтіру 100%',
   'canvas.gestureGuide.resetZoomHint': 'Екі саусақпен түртіңіз',
   'canvas.gestureGuide.contextMenu': 'Мәзірді ашу',
   'canvas.gestureGuide.contextMenuHint': 'Ұзақ басыңыз',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Слайдтарды ауыстырыңыз',
   'canvas.gestureGuide.slideSwipeHint': 'Екі саусақпен солға немесе оңға сырғытыңыз',
   'canvas.gestureGuide.slashDelete': 'Түйінді жою',
@@ -232,15 +271,24 @@ export default {
   'canvas.toolbar.import': 'импорт',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Қолмен растау',
-  'canvas.toolbar.importHanddrawnManualHint': 'Танылған белгіше түрін және түйін мәтінін растаңыз, содан кейін оны кенепке импорттаңыз.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Танылған белгіше түрін және түйін мәтінін растаңыз, содан кейін оны кенепке импорттаңыз.',
   'canvas.toolbar.importHanddrawnManualType': 'Иллюстрация түрі',
   'canvas.toolbar.importHanddrawnManualImport': 'Кенепті импорттау',
   'canvas.toolbar.importHanddrawnManualCancel': 'Болдырмау',
@@ -260,7 +308,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'себебі',
   'canvas.toolbar.importHanddrawnFieldEffects': 'нәтиже',
   'canvas.toolbar.importHanddrawnFieldOutline': 'филиалы',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Әр жолда бір түйін бар және жолдағы алғашқы екі бос орын келесі деңгейді білдіреді.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Әр жолда бір түйін бар және жолдағы алғашқы екі бос орын келесі деңгейді білдіреді.',
   'canvas.toolbar.importHanddrawnFieldStep': 'қадам',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'қосалқы қадам',
   'canvas.toolbar.importHanddrawnAddStep': 'Қадамдарды қосыңыз',
@@ -269,7 +318,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'аналогиялық жұп',
   'canvas.toolbar.importHanddrawnPairsHint': 'Әрбір жол «солға | оңға» деп жазылады.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'қатынас',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Әрбір жол «бастапқы нүкте | қатынас | аяқталу нүктесі» ретінде жазылады.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Әрбір жол «бастапқы нүкте | қатынас | аяқталу нүктесі» ретінде жазылады.',
   'canvas.toolbar.importSuccess': 'Белгіше сәтті импортталды',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -305,15 +355,20 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Күлгін',
   'canvas.toolbar.mindMapThemeRainbow': 'кемпірқосақ бұтағы',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'классикалық',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Оң жақ бұрыштың ортасы · Дөңгеленген бұрыштың 1-деңгейі · 2-деңгейдің астын сызу',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Оң жақ бұрыштың ортасы · Дөңгеленген бұрыштың 1-деңгейі · 2-деңгейдің астын сызу',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'тік бұрыш',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Тік бұрыштың орталығы · Оң бұрыштың 1-деңгейі · Оң бұрыштың 2-деңгейі',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Тік бұрыштың орталығы · Оң бұрыштың 1-деңгейі · Оң бұрыштың 2-деңгейі',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'көпіршік',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Көпіршікті орталық · Көпіршік 1-деңгей · 2-деңгейдің астын сызу',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
+    'Көпіршікті орталық · Көпіршік 1-деңгей · 2-деңгейдің астын сызу',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Астын сызу',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Тік бұрыштың ортасы · 1-деңгейдің астын сызу · 2-деңгейдің астын сызу',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Тік бұрыштың ортасы · 1-деңгейдің астын сызу · 2-деңгейдің астын сызу',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Жұмсақ дөңгелектелген бұрыштар',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Филе ортасы · Эллипс 1-деңгей · 3-деңгейдің астын сызу',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
+    'Филе ортасы · Эллипс 1-деңгей · 3-деңгейдің астын сызу',
   'canvas.toolbar.mindMapThemeMorandi': 'Керемет Моранди',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Классикалық солтүстік көк',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -349,14 +404,19 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Орталық тақырып негізінде құру',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Жасалуда…',
   'canvas.toolbar.professionalContent.label': 'Кәсіби мазмұн',
-  'canvas.toolbar.professionalContent.tooltip': 'AI жасаған мазмұн үшін аудиторияның қиындығын таңдаңыз',
-  'canvas.toolbar.professionalContent.panelTitle': 'AI-генерацияланған мазмұнның қалаған кәсібилігі',
+  'canvas.toolbar.professionalContent.tooltip':
+    'AI жасаған мазмұн үшін аудиторияның қиындығын таңдаңыз',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'AI-генерацияланған мазмұнның қалаған кәсібилігі',
   'canvas.toolbar.professionalContent.guideTitle': 'Алдымен аудиторияның қиындығын таңдаңыз',
-  'canvas.toolbar.professionalContent.guideBody': 'Сахнаны немесе көріністі таңдау үшін осы жерді басыңыз және AI құру, диалогты өзгерту және т.б. сияқты мазмұн қиындыққа сәйкес ұйымдастырылады. Таңдағаннан кейін түйме академиялық кезең белгісін алады.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Сахнаны немесе көріністі таңдау үшін осы жерді басыңыз және AI құру, диалогты өзгерту және т.б. сияқты мазмұн қиындыққа сәйкес ұйымдастырылады. Таңдағаннан кейін түйме академиялық кезең белгісін алады.',
   'canvas.toolbar.professionalContent.guideAction': 'таңдау',
   'canvas.toolbar.professionalContent.guideDismiss': 'білген',
   'canvas.toolbar.professionalContent.level.general.title': 'Әмбебап',
@@ -373,12 +433,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Практикалық сценарийлер',
   'canvas.toolbar.professionalContent.level.expert.title': 'сарапшы',
   'canvas.toolbar.professionalContent.level.expert.description': 'Терең тазартылған',
-  'canvas.toolbar.professionalContent.notify.preference': 'Кейінгі AI жасалған мазмұн "{level}" аудиторияның хабардар болу деңгейіне көбірек сәйкес келеді.',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Кейінгі AI-генерацияланған мазмұн «әмбебап» стильде болады, қосымша қиындық шектеулері жоқ.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Ағымдағы мазмұн «{current}» қиындығы; болашақта оны жасауға көмектесу үшін «{next}» түймесін басамын.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Ағымдағы аудитория: {level} (төменнен [Кәсіби мазмұн])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Кейінгі AI жасалған мазмұн "{level}" аудиторияның хабардар болу деңгейіне көбірек сәйкес келеді.',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Кейінгі AI-генерацияланған мазмұн «әмбебап» стильде болады, қосымша қиындық шектеулері жоқ.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Ағымдағы мазмұн «{current}» қиындығы; болашақта оны жасауға көмектесу үшін «{next}» түймесін басамын.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Ағымдағы аудитория: {level} (төменнен [Кәсіби мазмұн])',
   'canvas.toolbar.educationStage': 'академиялық кезең',
-  'canvas.toolbar.educationStageTooltip': 'AI жасаған мазмұнның тереңдігіне әсер ету үшін академиялық кезеңді таңдаңыз.',
+  'canvas.toolbar.educationStageTooltip':
+    'AI жасаған мазмұнның тереңдігіне әсер ету үшін академиялық кезеңді таңдаңыз.',
   'canvas.toolbar.educationStageClear': 'Әмбебап',
   'canvas.toolbar.educationStagePrimary': 'бастауыш мектеп',
   'canvas.toolbar.educationStageMiddle': 'орта мектеп',
@@ -404,12 +469,15 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Тақырып түйінін жою мүмкін емес',
   'canvas.toolbar.keepOneDifference': 'Кем дегенде бір айырмашылықты сақтаңыз',
   'canvas.toolbar.keepOneSimilarity': 'Кем дегенде бір ұқсастықты сақтаңыз',
-  'canvas.toolbar.keepOneSimilarityAndDifference': 'Кем дегенде бір ұқсастық пен бір айырмашылықты сақтаңыз',
+  'canvas.toolbar.keepOneSimilarityAndDifference':
+    'Кем дегенде бір ұқсастық пен бір айырмашылықты сақтаңыз',
   'canvas.toolbar.cannotGenerate': 'Жасау мүмкін емес',
   'canvas.toolbar.causeAdded': 'Себеп түйіні қосылды',
   'canvas.toolbar.childAdded': 'Бала қосылды',
-  'canvas.toolbar.collabAiBlocked': 'Бірлескен режимде тек белгіше иесі AI генерациясын пайдалана алады',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Бірлескен қонақ ретінде қосылған кезде бұл мүмкіндік қолжетімді емес.',
+  'canvas.toolbar.collabAiBlocked':
+    'Бірлескен режимде тек белгіше иесі AI генерациясын пайдалана алады',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Бірлескен қонақ ретінде қосылған кезде бұл мүмкіндік қолжетімді емес.',
   'canvas.toolbar.colorLabel': 'түс',
   'canvas.toolbar.conceptGeneration': 'ұғымдарды қалыптастыру',
   'canvas.toolbar.conceptMapModesDev': 'Тұжырымдама картасы режимінің функциясы әзірленуде',
@@ -430,11 +498,13 @@ export default {
   'canvas.toolbar.exit': 'шығу',
   'canvas.toolbar.exitFullscreen': 'Толық экраннан шығу',
   'canvas.toolbar.highlighter': 'бөлектеуіш қалам',
-  'canvas.toolbar.highlighterTooltip': 'Кенепте аннотацияларды бояңыз және демонстрациядан шыққан кезде оларды автоматты түрде тазалаңыз',
+  'canvas.toolbar.highlighterTooltip':
+    'Кенепте аннотацияларды бояңыз және демонстрациядан шыққан кезде оларды автоматты түрде тазалаңыз',
   'canvas.toolbar.highlighterChooseColor': 'бөлектеуіш түсі',
   'canvas.toolbar.highlighterPaletteAria': 'Бөлектеу құралының түсін таңдаңыз',
   'canvas.toolbar.insertEquation': 'Формула енгізу',
-  'canvas.toolbar.insertEquationTooltip': 'Курсорға кірістірілген формуланы ($...$) енгізіңіз; өңделмесе, таңдалған түйінге қосыңыз',
+  'canvas.toolbar.insertEquationTooltip':
+    'Курсорға кірістірілген формуланы ($...$) енгізіңіз; өңделмесе, таңдалған түйінге қосыңыз',
   'canvas.toolbar.insertEquationSelectNode': 'Алдымен түйінді таңдаңыз',
   'canvas.toolbar.insertEquationDialogTitle': 'Формула енгізу',
   'canvas.toolbar.insertEquationLoading': 'Теңдеу өңдегіші жүктелуде...',
@@ -468,7 +538,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'ортаңғы нүкте',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2бсағ',
@@ -489,7 +559,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Синустар теоремасы',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Косинус(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Синус(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Қос бұрыш',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Арифметикадан өту мерзімі',
@@ -555,10 +625,12 @@ export default {
   'canvas.presentationTimer.exitTimer': 'шығу',
   'canvas.presentationTimer.startPresenting': 'сөйлеуді бастау',
   'canvas.presentationTimer.closeHud': 'Таймерді жабу',
-  'canvas.cachedResult.notice': 'Нәтижелерді кэштеңіз және жаңа нәтижелерді алу үшін функцияны қайта пайдаланыңыз',
+  'canvas.cachedResult.notice':
+    'Нәтижелерді кэштеңіз және жаңа нәтижелерді алу үшін функцияны қайта пайдаланыңыз',
   'canvas.classroomRemote.ariaLabel': 'Сыныптың қалқымалы құралы',
   'canvas.classroomRemote.formatPainter': 'Формат Painter',
-  'canvas.classroomRemote.resetPosition': 'Орын мен өлшемді қалпына келтіру үшін тақырып жолағын екі рет басыңыз',
+  'canvas.classroomRemote.resetPosition':
+    'Орын мен өлшемді қалпына келтіру үшін тақырып жолағын екі рет басыңыз',
   'canvas.classroomRemote.resize': 'Өлшемін өзгерту үшін сүйреңіз',
   'canvas.classroomRemote.tabTopics': 'тақырып',
   'canvas.classroomRemote.tabView': 'көрініс',
@@ -573,7 +645,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Әдепкі мәнді қалпына келтіру',
   'canvas.classroomRemote.topicsTitle': 'Алдын ала орнатылған тақырыптар',
   'canvas.presentation.learningSheetConfirmTitle': 'Скринингке кіресіз бе?',
-  'canvas.presentation.learningSheetConfirmBody': 'Сіз әлі де нокаут жақшасының диаграммасын өңдеудесіз. Шоуға кіру қуыс өңдеуді аяқтайды және қуыс мазмұн сақталады. Жалғастыру керек пе?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Сіз әлі де нокаут жақшасының диаграммасын өңдеудесіз. Шоуға кіру қуыс өңдеуді аяқтайды және қуыс мазмұн сақталады. Жалғастыру керек пе?',
   'canvas.presentation.learningSheetConfirmProceed': 'Көрсетуге барыңыз',
   'canvas.presentationContextMenu.laserPointer': 'лазерлік көрсеткіш',
   'canvas.presentationContextMenu.spotlight': 'назар аударарлық',
@@ -628,10 +701,13 @@ export default {
   'canvas.subgraphPreview.generationFailed': 'Субграф генерацияланбады',
   'canvas.subgraphPreview.emptyResult': 'AI қол жетімді еншілес түйіндерді қайтармады',
   'canvas.subgraphPreview.mergeFailed': 'Ішкі графты ағымдағы түйінге біріктіру мүмкін емес',
-  'canvas.subgraphPreview.enterNodeTextFirst': 'Алдымен түйін үшін жарамды тақырып мәтінін енгізіңіз',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'Субграфтарды құру үшін тармақ түйіндерін таңдаңыз',
+  'canvas.subgraphPreview.enterNodeTextFirst':
+    'Алдымен түйін үшін жарамды тақырып мәтінін енгізіңіз',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'Субграфтарды құру үшін тармақ түйіндерін таңдаңыз',
   'canvas.subgraphPreview.historyLabel': 'Субграфтардың интеллектуалды генерациясы',
-  'canvas.toolbar.formatBrushActivated': 'Мәнер көшірілді, оны қолдану үшін мақсатты түйінді бір рет басыңыз. Үздіксіз қолдану үшін Пішім бояушысын екі рет басыңыз (Esc немесе бас тарту үшін бос орынды басыңыз)',
+  'canvas.toolbar.formatBrushActivated':
+    'Мәнер көшірілді, оны қолдану үшін мақсатты түйінді бір рет басыңыз. Үздіксіз қолдану үшін Пішім бояушысын екі рет басыңыз (Esc немесе бас тарту үшін бос орынды басыңыз)',
   'canvas.toolbar.formatBrushApplied': 'Пішім {count} түйіндеріне қолданылды',
   'canvas.toolbar.formatBrushApplyFailed': 'Таңдалған түйіндерге пішімдеуді қолдану мүмкін емес',
   'canvas.toolbar.formatBrushCancelled': 'Пішім щеткасынан бас тартылды',
@@ -642,15 +718,19 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Орналасу бағыты ауыстырылды',
   'canvas.toolbar.learningSheetRestored': 'Оқу парағы қалпына келтірілді',
   'canvas.toolbar.moreAppConceptMapModes': 'тұжырымдамалық карта үлгісі',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'Қазіргі уақытта стандартты режим, жақын арада көбірек режимдер шығарылады',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'Қазіргі уақытта стандартты режим, жақын арада көбірек режимдер шығарылады',
   'canvas.toolbar.moreAppLearningSheet': 'Шұңқыр жақша диаграммасы',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'Кездейсоқ бос қалдырыңыз, бұл зерттеу мен шолудың жақсы тәсілі',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'Кездейсоқ бос қалдырыңыз, бұл зерттеу мен шолудың жақсы тәсілі',
   'canvas.toolbar.moreAppWaterfall': 'AI ми шабуылы',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Дивергентті және конвергентті ойлауды айқын ету үшін пакеттік түйіндердің арасынан таңдаңыз',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Дивергентті және конвергентті ойлауды айқын ету үшін пакеттік түйіндердің арасынан таңдаңыз',
   'canvas.toolbar.moreAppSnapshot': 'Сурет',
   'canvas.toolbar.moreAppSnapshotDesc': 'Ағымдағы белгішенің нұсқасын сақтаңыз (10-ға дейін)',
   'canvas.toolbar.moreAppTranslateLabel': 'аудару',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Ағымдағы интерфейс тіліне сәйкес диаграммадағы барлық түйін мен қосылым белгілерін аудару үшін AI пайдаланыңыз',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Ағымдағы интерфейс тіліне сәйкес диаграммадағы барлық түйін мен қосылым белгілерін аудару үшін AI пайдаланыңыз',
   'canvas.toolbar.translateLabelTitle': 'Аударма белгішесі',
   'canvas.toolbar.translateLabelSource': 'Аударылатын тегтер ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'мақсатты тіл',
@@ -662,23 +742,32 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Көрсетілмеген {n} элементтер бар...',
   'canvas.toolbar.translateLabelInProgress': 'Белгіше аударылуда…',
   'canvas.toolbar.translateLabelBannerTitle': 'Аудару белгішесі',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Ағымдағы интерфейс тіліне аударма мақсаты ретінде қолдау көрсетілмейді және ағылшын шығысы пайдаланылады.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Ағымдағы интерфейс тіліне аударма мақсаты ретінде қолдау көрсетілмейді және ағылшын шығысы пайдаланылады.',
   'canvas.toolbar.translateLabelFailed': 'Аударма сәтсіз аяқталды, әрекетті кейінірек қайталаңыз',
   'canvas.toolbar.translateLabelDone': 'Аударма аяқталды',
   'canvas.toolbar.moreAppVirtualKeyboard': 'виртуалды пернетақта',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Ағылшын тіліндегі экрандық пернетақта; қытай және басқа тілдер үшін жүйе енгізу әдісін пайдаланыңыз',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'Ағылшын тіліндегі экрандық пернетақта; қытай және басқа тілдер үшін жүйе енгізу әдісін пайдаланыңыз',
   'canvas.toolbar.virtualKeyboardClose': 'Пернетақтаны жабу',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Түйінді таңдау және оны тікелей енгізу бастапқы мазмұнды тазартады; өңдеуге кіру үшін белгіні екі рет басуға болады.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Түйінді таңдау және оны тікелей енгізу бастапқы мазмұнды тазартады; өңдеуге кіру үшін белгіні екі рет басуға болады.',
   'canvas.toolbar.virtualKeyboardIme': 'Жүйені енгізу әдісі',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Енгізу үшін физикалық пернетақтаны немесе жүйелік пернетақтаны пайдаланыңыз. Үміткерлер терезесі жүйелік енгізу әдісімен қамтамасыз етіледі.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Енгізу үшін физикалық пернетақтаны немесе жүйелік пернетақтаны пайдаланыңыз. Үміткерлер терезесі жүйелік енгізу әдісімен қамтамасыз етіледі.',
   'canvas.toolbar.snapshotSaveFirst': 'Алдымен белгішені сақтаңыз, содан кейін суретке түсіріңіз',
   'canvas.toolbar.snapshotTaken': '{n} суреті сақталды',
   'canvas.toolbar.snapshotFailed': 'Суретті сақтау сәтсіз аяқталды, әрекетті қайталаңыз',
-  'canvas.toolbar.snapshotTooLarge': 'Сурет тым үлкен (максималды {max} КБ). Кескін мазмұнын жеңілдетіп, әрекетті қайталаңыз.',
-  'canvas.toolbar.snapshotRateLimited': 'Суретке түсіру әрекеті тым жиі, кейінірек қайталап көріңіз.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Ешбір белгіше табылмады. Бетті жаңартыңыз немесе кітапханадан ашыңыз.',
-  'canvas.library.diagramNotFound': 'Белгіше табылмады, жойылған болуы мүмкін. Галереядан басқа карталарды ашыңыз.',
-  'canvas.library.saveBeforeSwitchFailed': 'Ағымдағы картаны ауыстырмай тұрып сақтау мүмкін емес, осы жерде қалып, әрекетті қайталаңыз.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Сурет тым үлкен (максималды {max} КБ). Кескін мазмұнын жеңілдетіп, әрекетті қайталаңыз.',
+  'canvas.toolbar.snapshotRateLimited':
+    'Суретке түсіру әрекеті тым жиі, кейінірек қайталап көріңіз.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Ешбір белгіше табылмады. Бетті жаңартыңыз немесе кітапханадан ашыңыз.',
+  'canvas.library.diagramNotFound':
+    'Белгіше табылмады, жойылған болуы мүмкін. Галереядан басқа карталарды ашыңыз.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Ағымдағы картаны ауыстырмай тұрып сақтау мүмкін емес, осы жерде қалып, әрекетті қайталаңыз.',
   'canvas.toolbar.snapshotConflict': 'Суретті сақтау мүмкін емес (қақтығыс). Қайталап көріңіз.',
   'canvas.toolbar.newAssociation': 'Жаңа бірлестік',
   'canvas.toolbar.newAttribute': 'жаңа қасиеттер',
@@ -705,19 +794,27 @@ export default {
   'canvas.toolbar.delete': 'жою',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Алдымен тармақты немесе ішкі түйінді таңдаңыз',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Санат немесе ішкі тармақ түйінін таңдаңыз (тақырып түйіндерін жою мүмкін емес)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Алдымен себеп немесе нәтиже түйінін таңдаңыз (аралық оқиғаны таңдамаңыз), содан кейін сол бағанға қосу үшін Enter пернесін басыңыз.',
-  'canvas.toolbar.selectTreeBranchForChild': 'Ішкі элементтерді қосу үшін санатты немесе санат астындағы жазбаны таңдаңыз немесе жаңа санат қосу үшін тақырыпты таңдаңыз',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Санат немесе ішкі тармақ түйінін таңдаңыз (тақырып түйіндерін жою мүмкін емес)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Алдымен себеп немесе нәтиже түйінін таңдаңыз (аралық оқиғаны таңдамаңыз), содан кейін сол бағанға қосу үшін Enter пернесін басыңыз.',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Ішкі элементтерді қосу үшін санатты немесе санат астындағы жазбаны таңдаңыз немесе жаңа санат қосу үшін тақырыпты таңдаңыз',
   'canvas.toolbar.selectNodesFirst': 'Түйінді таңдап, іске қосыңыз',
   'canvas.toolbar.nodeStyleFollow': 'түйінді ұстаныңыз',
-  'canvas.toolbar.nodeStyleFollowHint': 'Қосылған кезде түйін мәнері жолағы таңдалған түйіннен кейін жүреді; өшірілген кезде ол жасырылады.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Қосылған кезде түйін мәнері жолағы таңдалған түйіннен кейін жүреді; өшірілген кезде ол жасырылады.',
   'canvas.toolbar.selectNodesToDelete': 'Алдымен жойылатын түйінді таңдаңыз',
   'canvas.toolbar.selectPartForSubpart': 'Алдымен ішкі бөлім қосқыңыз келетін түйінді таңдаңыз',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter': 'Кейбір түйіндерді таңдап, ішкі бөліктерді қосу үшін Enter пернесін басыңыз',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Ұқсастық немесе айырмашылық түйінін таңдаңыз (тақырып түйіндерін жою мүмкін емес)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Алдымен ұқсастық немесе айырмашылық түйінін таңдаңыз',
-  'canvas.toolbar.selectStepForSubstep': 'Алдымен қосалқы қадамдар қосқыңыз келетін қадам түйінін таңдаңыз',
+  'canvas.toolbar.selectPartThenEnter':
+    'Кейбір түйіндерді таңдап, ішкі бөліктерді қосу үшін Enter пернесін басыңыз',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Ұқсастық немесе айырмашылық түйінін таңдаңыз (тақырып түйіндерін жою мүмкін емес)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Алдымен ұқсастық немесе айырмашылық түйінін таңдаңыз',
+  'canvas.toolbar.selectStepForSubstep':
+    'Алдымен қосалқы қадамдар қосқыңыз келетін қадам түйінін таңдаңыз',
   'canvas.toolbar.similarityWithIndex': 'Ұқсастықтар {n}',
   'canvas.toolbar.stepAdded': 'Қадам қосылды',
   'canvas.toolbar.styleApplied': 'Стиль қолданылды',
@@ -767,7 +864,8 @@ export default {
   'canvas.topBar.schoolCollab': 'Кампустағы ынтымақтастық',
   'canvas.topBar.zhihuiUnavailable': 'Смарт сызу диаграммалары қазір қолжетімсіз',
   'canvas.topBar.zhihuiNeedMindmap': 'Иллюстрация тек ақыл-ой картасын қолдайды',
-  'canvas.topBar.zhihuiSaveFailed': 'Картаны сақтау сәтсіз аяқталды және жасалған картаны аша алмайды.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'Картаны сақтау сәтсіз аяқталды және жасалған картаны аша алмайды.',
   'canvas.topBar.sharedCollab': 'Бірге ынтымақтасу',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Тікелей субтитрлер (микрофон)',
@@ -788,16 +886,21 @@ export default {
   'canvas.translation.stop': 'Аударманы тоқтату',
   'canvas.topBar.snapshotRecallTooltip': 'Суретті қалпына келтіру {n}',
   'canvas.topBar.snapshotRecallTitle': 'Суретті қалпына келтіру',
-  'canvas.topBar.snapshotRecallConfirm': '{n} суретін қалпына келтіру керек пе? Ағымдағы өзгерістер ауыстырылады.',
+  'canvas.topBar.snapshotRecallConfirm':
+    '{n} суретін қалпына келтіру керек пе? Ағымдағы өзгерістер ауыстырылады.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'қалпына келтіру',
   'canvas.topBar.snapshotRecallCancelBtn': 'Бас тарту',
   'canvas.topBar.snapshotRecallHistory': 'Қалпына келтіру алдындағы сурет {n}',
-  'canvas.topBar.snapshotRecallFailed': 'Суретті қалпына келтіру сәтсіз аяқталды, әрекетті қайталаңыз',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Алдымен белгішені галереяға сақтаңыз, содан кейін суретті қалпына келтіріңіз.',
-  'canvas.topBar.snapshotRecallNoType': 'Белгіше түрі әлі дайын емес, әрекетті кейінірек қайталаңыз.',
+  'canvas.topBar.snapshotRecallFailed':
+    'Суретті қалпына келтіру сәтсіз аяқталды, әрекетті қайталаңыз',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Алдымен белгішені галереяға сақтаңыз, содан кейін суретті қалпына келтіріңіз.',
+  'canvas.topBar.snapshotRecallNoType':
+    'Белгіше түрі әлі дайын емес, әрекетті кейінірек қайталаңыз.',
   'canvas.topBar.snapshotDeleted': 'Жойылған сурет {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Суретті жою мүмкін болмады, әрекетті қайталаңыз',
-  'canvas.topBar.snapshotBadgeTooltip': 'Суретті қалпына келтіру үшін басыңыз {n} · Жою үшін Ctrl+ басыңыз',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'Суретті қалпына келтіру үшін басыңыз {n} · Жою үшін Ctrl+ басыңыз',
   'canvas.topBar.snapshotRecallingTooltip': 'Сурет {n} қалпына келтірілуде…',
   'canvas.zoomControls.exitFullscreen': 'Толық экраннан шығу',
   'canvas.zoomControls.fitCanvas': 'Кенепке бейімделу',
@@ -851,7 +954,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'филиалы',
   'canvas.mindMapSlideOverlay.region': 'Слайд көрсетілімін басқару',
   'canvas.mindMapSlideOverlay.progress': 'Слайд барысы, секіру үшін басыңыз',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Слайд көрсетілімінен шығу үшін кенепті басыңыз немесе Space/→ Келесі бет · ← Алдыңғы бет · Басты/Соңы Басты/Соңғы бет · Esc пернесін басыңыз.',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Слайд көрсетілімінен шығу үшін кенепті басыңыз немесе Space/→ Келесі бет · ← Алдыңғы бет · Басты/Соңы Басты/Соңғы бет · Esc пернесін басыңыз.',
   'canvas.mindMapSlideOverlay.exit': 'Слайдшоудан шығу',
   'canvas.mindMapSlideOverlay.collapse': 'Басқару жолағын жию',
   'canvas.mindMapSlideOverlay.expand': 'Басқару жолағын кеңейтіңіз',
@@ -862,17 +966,23 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Желідегі ынтымақтастықты жабу',
   'canvasPage.collaborationFooter': 'Онлайн ынтымақтастық',
   'canvasPage.collaborationFooterOwner': '{username} үшін онлайн ынтымақтастық',
-  'canvasPage.collaborationFooterOwnerDiagram': '{username} үшін "{diagramTitle}" синергия белгішесі',
+  'canvasPage.collaborationFooterOwnerDiagram':
+    '{username} үшін "{diagramTitle}" синергия белгішесі',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Онлайн ынтымақтастық',
-  'canvasPage.collaborationFooterSchool': 'Студенттік қалашықта бірлесіп жұмыс істеу жүріп жатыр — әріптестер сөйлесулер тізімінен қосыла алады.',
-  'canvasPage.collaborationFooterSchoolDiagram': '"{diagramTitle}" кампус ынтымақтастығы жүріп жатыр - әріптестер сөйлесулер тізімінен қосыла алады.',
-  'canvasPage.collabRoomIdleEnding': '{seconds} секундтай бос тұрғаннан кейін белгішенің бірлесе жұмысы автоматты түрде аяқталады - белгішелерді өңдеу кешіктірілуі мүмкін',
+  'canvasPage.collaborationFooterSchool':
+    'Студенттік қалашықта бірлесіп жұмыс істеу жүріп жатыр — әріптестер сөйлесулер тізімінен қосыла алады.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    '"{diagramTitle}" кампус ынтымақтастығы жүріп жатыр - әріптестер сөйлесулер тізімінен қосыла алады.',
+  'canvasPage.collabRoomIdleEnding':
+    '{seconds} секундтай бос тұрғаннан кейін белгішенің бірлесе жұмысы автоматты түрде аяқталады - белгішелерді өңдеу кешіктірілуі мүмкін',
   'conceptMap.focus.noResult': 'Нәтиже жоқ',
   'conceptMap.focus.validationRequestFailed': 'Растау сұрауы орындалмады',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Осы тақырыптың басқа мүмкін өлшемдері:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Осы тақырып бойынша басқа ықтимал ұқсастықтар:',
-  'diagram.alternativeDimensions.treeMapTitle': 'Осы тақырып бойынша басқа ықтимал жіктеу өлшемдері:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
+    'Осы тақырып бойынша басқа ықтимал ұқсастықтар:',
+  'diagram.alternativeDimensions.treeMapTitle':
+    'Осы тақырып бойынша басқа ықтимал жіктеу өлшемдері:',
   'diagram.bridgeMap.alternativesEmpty': '[Балама қарым-қатынастар осы жерде көрсетіледі]',
   'diagram.conceptMap.focusQuestionPrefix': 'Фокус сұрақтар:',
   'diagram.conceptMap.focusQuestionSuffix': 'Кіріңіз',
@@ -897,7 +1007,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Түйін функциясын қосу әзірленуде',
   'diagram.contextMenu.paste': 'Қою',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Алдымен белгішені жасаңыз',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Алдымен ұқсастық немесе айырмашылық түйінін таңдаңыз',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Алдымен ұқсастық немесе айырмашылық түйінін таңдаңыз',
   'diagram.defaultNewConcept': 'жаңа тұжырымдама',
   'diagram.dimension.classificationAz': 'Классификация негізі',
   'diagram.dimension.classificationEn': 'Классификация негізі',
@@ -922,31 +1033,45 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Құралдар тақтасын жию',
   'canvas.mindMapSideToolbar.outline': 'иерархиялық контур',
   'canvas.mindMapSideToolbar.waterfall': 'AI ми шабуылы',
-  'canvas.mindMapWaterfall.panelHint': 'Тармақ ұсыныстарын жасау үшін түйінді таңдаңыз және оларды кірістіру үшін кенепке сүйреңіз.',
-  'canvas.mindMapWaterfall.emptyHint': 'Әзірге ұсыныстар жоқ, алдымен кенептегі түйінді таңдаңыз немесе қалпына келтіру үшін басыңыз.',
-  'canvas.mindMapWaterfall.dragHint': 'Көп таңдауды басыңыз және кірістіру үшін оны карта түйініне сүйреңіз; оны бірінші деңгейлі тармақ ретінде қосу үшін оны бос орынға сүйреңіз.',
+  'canvas.mindMapWaterfall.panelHint':
+    'Тармақ ұсыныстарын жасау үшін түйінді таңдаңыз және оларды кірістіру үшін кенепке сүйреңіз.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Әзірге ұсыныстар жоқ, алдымен кенептегі түйінді таңдаңыз немесе қалпына келтіру үшін басыңыз.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Көп таңдауды басыңыз және кірістіру үшін оны карта түйініне сүйреңіз; оны бірінші деңгейлі тармақ ретінде қосу үшін оны бос орынға сүйреңіз.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'AI ми шабуылынан түйіндерді сүйреңіз',
-  'canvas.mindMapOneSentence.intro': 'Тақырыпты енгізіңіз немесе тармақтар саны, жіктеу өлшемдері, қадамдар және т.б. сияқты құрылымдық талаптарды сипаттаңыз.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Мысалы: Бейжіңнің үш күндік тур жоспары, төрт сала: киім-кешек, тамақ, тұру және көлік',
+  'canvas.mindMapOneSentence.intro':
+    'Тақырыпты енгізіңіз немесе тармақтар саны, жіктеу өлшемдері, қадамдар және т.б. сияқты құрылымдық талаптарды сипаттаңыз.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'Мысалы: Бейжіңнің үш күндік тур жоспары, төрт сала: киім-кешек, тамақ, тұру және көлік',
   'canvas.mindMapOneSentence.examplesTitle': 'Ұсынылған шабыт',
   'canvas.mindMapOneSentence.generateButton': 'Жасауды бастаңыз',
-  'canvas.mindMapOneSentence.example1': 'Бейжің үш күндік саяхат жоспары, төрт сала: киім-кешек, тамақ, тұру және көлік',
-  'canvas.mindMapOneSentence.example2': '«Жаңа өнімді шығаруды» талдау үшін SWOT пайдаланыңыз: күшті, әлсіз жақтар, мүмкіндіктер, қауіптер',
-  'canvas.mindMapOneSentence.example3': 'Бастауыш мектептің жаратылыстану сабағы «Судың үш күйінің өзгеруі», қарапайым тіл, әр деңгейде 6 сөзден аспайды',
+  'canvas.mindMapOneSentence.example1':
+    'Бейжің үш күндік саяхат жоспары, төрт сала: киім-кешек, тамақ, тұру және көлік',
+  'canvas.mindMapOneSentence.example2':
+    '«Жаңа өнімді шығаруды» талдау үшін SWOT пайдаланыңыз: күшті, әлсіз жақтар, мүмкіндіктер, қауіптер',
+  'canvas.mindMapOneSentence.example3':
+    'Бастауыш мектептің жаратылыстану сабағы «Судың үш күйінің өзгеруі», қарапайым тіл, әр деңгейде 6 сөзден аспайды',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Қытай филиалын қосыңыз',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Сусын талдауын сусын талдауына өзгертіңіз',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 жасыл шайға ауыстырыңыз',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Нөмірді іске қосқаннан кейін «2.1-ді...-ге өзгерту» «2-ні...-ге өзгерту» деуге болады.',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Нөмірді іске қосқаннан кейін «2.1-ді...-ге өзгерту» «2-ні...-ге өзгерту» деуге болады.',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Тақырып шайға ауыстырылды',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Сусынды талдау бөлімін жойыңыз',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Қытай филиалын аяқтаңыз',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Маған картаны толтыруға көмектес',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Кәсіби мазмұнды жалпы, бастауыш мектеп, орта мектеп, орта мектеп, колледж, ересек немесе сарапшыға өзгерту',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Кәсіби мазмұн {level} болып өзгертілді',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Жетінші деңгей төменгі жағындағы «Кәсіби мазмұнға» сәйкес келеді',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Сандарды, қытай тілін, шеңберлерді, әріптерді немесе тарау нөмірлерін қосыңыз',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Кәсіби мазмұнды жалпы, бастауыш мектеп, орта мектеп, орта мектеп, колледж, ересек немесе сарапшыға өзгерту',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Кәсіби мазмұн {level} болып өзгертілді',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Жетінші деңгей төменгі жағындағы «Кәсіби мазмұнға» сәйкес келеді',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Сандарды, қытай тілін, шеңберлерді, әріптерді немесе тарау нөмірлерін қосыңыз',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} нөмірін қосыңыз',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': '"Сандық нөмірлеуді қосу" "Қытай нөмірлеуін қосу" деп айтуға болады.',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    '"Сандық нөмірлеуді қосу" "Қытай нөмірлеуін қосу" деп айтуға болады.',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'саны',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'қытай',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'шеңбер',
@@ -956,7 +1081,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Жасырын нөмір',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Қытайдың осы саласын түсіндіріңіз',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Бұл түйінді енгізіңіз',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Сіз «Қытайды түсіндіріңіз» және «Осы түйінді енгізіңіз» деп айта аласыз; түйінді таңдағаннан кейін «Мұны енгізу» деуге болады.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Сіз «Қытайды түсіндіріңіз» және «Осы түйінді енгізіңіз» деп айта аласыз; түйінді таңдағаннан кейін «Мұны енгізу» деуге болады.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Түйінмен жұмыс істеу нұсқаулығы',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Түйіннің жұмыс нұсқаулығын жию',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'аты бойынша',
@@ -967,54 +1093,87 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Дауыс енгізу',
   'canvas.mindMapOneSentence.photoButton': 'Суреттерді жүктеп салу',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Фотосуреттер',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Кескінді жүктеп салмас бұрын белгішені галереяға сақтаңыз.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Кескінді жүктеп салмас бұрын белгішені галереяға сақтаңыз.',
   'canvas.mindMapOneSentence.photoInvalidType': 'JPG, PNG немесе WebP кескінін таңдаңыз.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Кескін тым үлкен, ең көбі 10 МБ.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'ақыл картасы',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Қолмен сызылған "{topic}" сана картасы анықталды. Кенепке қайта құрылды, құрылым контуры құжат қорытындысында сақталды.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Қолмен сызылған "{topic}" сана картасы анықталды. Түпнұсқа кенепте қайта құрастырылған, құрылым контуры құжат қорытындысында сақталған. Галереяны синхрондау аяқталмады, сақтаңыз немесе әрекетті қайталаңыз.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Танылған сурет мәтіні:\n{excerpt}\n\nТолық мәтін құжаттың қысқаша мазмұнына сақталды.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Қолмен сызылған "{topic}" сана картасы анықталды. Кенепке қайта құрылды, құрылым контуры құжат қорытындысында сақталды.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Қолмен сызылған "{topic}" сана картасы анықталды. Түпнұсқа кенепте қайта құрастырылған, құрылым контуры құжат қорытындысында сақталған. Галереяны синхрондау аяқталмады, сақтаңыз немесе әрекетті қайталаңыз.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Танылған сурет мәтіні:\n{excerpt}\n\nТолық мәтін құжаттың қысқаша мазмұнына сақталды.',
   'canvas.mindMapOneSentence.photoFailed': 'Кескінді өңдеу мүмкін емес.',
   'canvas.mindMapOneSentence.micDenied': 'Микрофон қолжетімді емес, шолғыш рұқсаттарын тексеріңіз',
-  'canvas.mindMapOneSentence.ttsToggle': 'Дауысты оқыңыз',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Сәлеметсіз бе, қандай ой диаграммасын салғыңыз келетінін айтыңыз немесе кейінірек өзгертуге көмектесуге рұқсат етіңіз.',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Сәлеметсіз бе, қандай ой диаграммасын салғыңыз келетінін айтыңыз немесе кейінірек өзгертуге көмектесуге рұқсат етіңіз.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Жарайды, {type} ауыстырылуда…',
   'canvas.mindMapOneSentence.kittyGenerating': 'Жарайды, карта жасалуда...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Карта жасалды. Тармақ немесе түйінді өзгерту үшін теруді жалғастырыңыз.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Картаны жасау сәтсіз аяқталды, әрекетті қайталаңыз немесе сипаттаманы реттеңіз.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Өзгертуді аяқтау мүмкін емес, басқа сөзбен әрекетті қайталаңыз.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Бұл өзгерту кенепте күшіне енген жоқ (мүмкін оның мерзімі өтіп кеткен немесе өзгеріс жоқ), әрекетті қайталаңыз.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Кенеп бұл өзгерісті растай алмады және карта сол күйінде қалды.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Жергілікті файл өзгертілді, бірақ синхрондау сәтсіз аяқталды. Тағы жасауды сәл кейінірек көріңізді өтінеміз.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Кенепті синхрондау сәтсіз аяқталды, әрекетті кейінірек қайталаңыз.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Кенепті синхрондау сәтсіз аяқталды ({detail}), әрекетті кейінірек қайталаңыз.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Карта жасалып жатыр, өзгертулер енгізбес бұрын оның аяқталуын күтіңіз.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} нәтижелері әлі де жасалуда және сіздің сұрауыңыз аяқталғаннан кейін автоматты түрде орындалады.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Басқа үлгілердің нәтижелері әлі де жасалуда және сұрауыңыз аяқталғаннан кейін автоматты түрде орындалады.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Басқа үлгілер аяқталды және сіздің сұранысыңызды орындауды жалғастыруда...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Карта жасалды. Тармақ немесе түйінді өзгерту үшін теруді жалғастырыңыз.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Картаны жасау сәтсіз аяқталды, әрекетті қайталаңыз немесе сипаттаманы реттеңіз.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Өзгертуді аяқтау мүмкін емес, басқа сөзбен әрекетті қайталаңыз.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Бұл өзгерту кенепте күшіне енген жоқ (мүмкін оның мерзімі өтіп кеткен немесе өзгеріс жоқ), әрекетті қайталаңыз.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Кенеп бұл өзгерісті растай алмады және карта сол күйінде қалды.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Жергілікті файл өзгертілді, бірақ синхрондау сәтсіз аяқталды. Тағы жасауды сәл кейінірек көріңізді өтінеміз.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Кенепті синхрондау сәтсіз аяқталды, әрекетті кейінірек қайталаңыз.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Кенепті синхрондау сәтсіз аяқталды ({detail}), әрекетті кейінірек қайталаңыз.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Карта жасалып жатыр, өзгертулер енгізбес бұрын оның аяқталуын күтіңіз.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    '{models} нәтижелері әлі де жасалуда және сіздің сұрауыңыз аяқталғаннан кейін автоматты түрде орындалады.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Басқа үлгілердің нәтижелері әлі де жасалуда және сұрауыңыз аяқталғаннан кейін автоматты түрде орындалады.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Басқа үлгілер аяқталды және сіздің сұранысыңызды орындауды жалғастыруда...',
   'canvas.mindMapOneSentence.requestQueued': 'Кезек',
   'canvas.mindMapOneSentence.requestFailed': 'Аяқталмаған',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Қазіргі уақытта бұл картаны өзгертуге рұқсатыңыз жоқ.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Карта жаңа ғана жаңартылды және бұл өзгертудің мерзімі аяқталды. Өзгертуіңізді қайта көрсетіңіз.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Бұл өзгертудің уақыты аяқталды және карта жаңартылмаған болуы мүмкін. Қайталап көріңіз.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Өңделетін кенепті қазір табу мүмкін емес. Кенептің ашық екенін растап, әрекетті қайталаңыз.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Кешіріңіз, түйінді қосу мүмкін емес. Атты растап, әрекетті қайталаңыз.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Кешіріңіз, түйінді өзгерту мүмкін емес. Атты растап, әрекетті қайталаңыз.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Кешіріңіз, тақырыпты жаңарту мүмкін болмады. Қайталап көріңіз.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Кешіріңіз, түйінді жою мүмкін болмады. Атты растап, әрекетті қайталаңыз.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Кешіріңіз, бұл филиал үшін автоматты толтыру жоқ. Қайтадан «автотолтыру» деп айтуға болады.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'Қазіргі уақытта бұл картаны өзгертуге рұқсатыңыз жоқ.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Карта жаңа ғана жаңартылды және бұл өзгертудің мерзімі аяқталды. Өзгертуіңізді қайта көрсетіңіз.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Бұл өзгертудің уақыты аяқталды және карта жаңартылмаған болуы мүмкін. Қайталап көріңіз.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'Өңделетін кенепті қазір табу мүмкін емес. Кенептің ашық екенін растап, әрекетті қайталаңыз.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Кешіріңіз, түйінді қосу мүмкін емес. Атты растап, әрекетті қайталаңыз.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Кешіріңіз, түйінді өзгерту мүмкін емес. Атты растап, әрекетті қайталаңыз.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Кешіріңіз, тақырыпты жаңарту мүмкін болмады. Қайталап көріңіз.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Кешіріңіз, түйінді жою мүмкін болмады. Атты растап, әрекетті қайталаңыз.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Кешіріңіз, бұл филиал үшін автоматты толтыру жоқ. Қайтадан «автотолтыру» деп айтуға болады.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Бұл филиал аяқталды.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Бұл филиалдар аяқталды.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Кейбір филиалдар аяқталды, ал басқалары аяқталмады. Қайтадан «автотолтыру» деп айтуға болады.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Кейбір филиалдар аяқталды, ал басқалары аяқталмады. Қайтадан «автотолтыру» деп айтуға болады.',
   'canvas.mindMapOneSentence.kittyWorking': 'Жарайды, өңделуде...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Қазіргі уақытта Kitty кенепіне қосылу мүмкін емес. Картаның компьютерде ашық екенін растап, әрекетті қайталаңыз.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Қазіргі уақытта Kitty кенепіне қосылу мүмкін емес. Картаның компьютерде ашық екенін растап, әрекетті қайталаңыз.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Біреуін таңдаңыз',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Kitty ұялы телефоны анықталды және осы кескінге қосылуда. Ұялы телефонда сөйлеу немесе теру үшін басып тұрыңыз. Компьютерде теру кідіртілді.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Кити ұялы телефонында тағы бір карта ашты. Оны телефонда синхрондаңыз немесе картаны осы жерден ашыңыз.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Kitty ұялы телефоны анықталды және осы кескінге қосылуда. Ұялы телефонда сөйлеу немесе теру үшін басып тұрыңыз. Компьютерде теру кідіртілді.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Кити ұялы телефонында тағы бір карта ашты. Оны телефонда синхрондаңыз немесе картаны осы жерден ашыңыз.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Телефоныңызға Kitty-ге кіріңіз…',
   'canvas.mindMapNodeExplain.titleFallback': 'Түйіннің түсіндірмесі',
-  'canvas.mindMapNodeExplain.requestFailed': 'Қазіргі уақытта түсіндіру мүмкін емес, кейінірек қайталап көріңіз.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Қазіргі уақытта түсіндіру мүмкін емес, кейінірек қайталап көріңіз.',
   'canvas.mindMapNodeExplain.thinking': 'Ойлау',
   'canvas.mindMapNodeExplain.thinkingDone': 'Аяқталған ой',
   'canvas.mindMapNodeExplain.pageStats': '{found} бетін таптым, {fetched} бетті оқыдым',
@@ -1031,17 +1190,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Чат тарихы',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Файлды жүктеп салу',
   'canvas.mindMapDocumentSummary.tabPaste': 'Мәтінді қою',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Қағаздарға, жазбаларға немесе жиналыс хаттамаларына қойыңыз, біз құрылымды нақтылаймыз және ақыл-ой картасын жасаймыз.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Қағаздарға, жазбаларға немесе жиналыс хаттамаларына қойыңыз, біз құрылымды нақтылаймыз және ақыл-ой картасын жасаймыз.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Чат тарихы',
-  'canvas.mindMapDocumentSummary.intro': 'Негізгі нүктелерді нақтылау және дәлірек ақыл карталарын жасау',
+  'canvas.mindMapDocumentSummary.intro':
+    'Негізгі нүктелерді нақтылау және дәлірек ақыл карталарын жасау',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Файлды жүктеп салу үшін басыңыз',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'PDF, Word, PPT, Excel, мәтін, суреттер, аудионы қолдайды; тек шығарылған Markdown сақталады',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'PDF, Word, PPT, Excel, мәтін, суреттер, аудионы қолдайды; тек шығарылған Markdown сақталады',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Бұл файл түріне қолдау көрсетілмейді',
   'canvas.mindMapDocumentSummary.saveContent': 'Мазмұнды сақтау',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Ұстаңыз және сақтаңыз',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Веб-мазмұн тексерілуде...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Жалпыға қолжетімді веб-бет сілтемесін қойыңыз, біз мәтінді қарап шығуға және оны Markdown ретінде сақтауға бар күшімізді саламыз.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Сілтемені тікелей қоюды сервер тексеріп шығады және кіру күйін пайдалану мүмкін емес. Жүйеге кіруді немесе рұқсаттарды талап ететін кейбір беттер толығымен түсірілмеуі мүмкін. Толық веб-бет суретін алу үшін Chrome кеңейтімін пайдаланыңыз.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Жалпыға қолжетімді веб-бет сілтемесін қойыңыз, біз мәтінді қарап шығуға және оны Markdown ретінде сақтауға бар күшімізді саламыз.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Сілтемені тікелей қоюды сервер тексеріп шығады және кіру күйін пайдалану мүмкін емес. Жүйеге кіруді немесе рұқсаттарды талап ететін кейбір беттер толығымен түсірілмеуі мүмкін. Толық веб-бет суретін алу үшін Chrome кеңейтімін пайдаланыңыз.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Chrome кеңейтімін жүктеп алыңыз',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Шығарылуда…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Дайындықта…',
@@ -1050,19 +1214,26 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Кескін мәтіні тану...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Аудио транскрипциялануда…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Шығару нәтижелері сақталуда…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Қайта жүктеп салу осы кескіннің ағымдағы жалғыз көзін ауыстырады',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Қайта жүктеп салу осы кескіннің ағымдағы жалғыз көзін ауыстырады',
   'canvas.mindMapDocumentSummary.fromSource': '{name} бастап',
   'canvas.mindMapDocumentSummary.deleteSource': 'Дереккөзді жою',
-  'canvas.mindMapDocumentSummary.sourceDeleted': 'Дереккөз жойылды және оны қайта жүктеп салуға болады',
+  'canvas.mindMapDocumentSummary.sourceDeleted':
+    'Дереккөз жойылды және оны қайта жүктеп салуға болады',
   'canvas.mindMapDocumentSummary.extractStarted': 'Мазмұн шығарылуда...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Бұл файлдан мәтінді шығару мүмкін емес',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown дайын. Ақыл карталарын жасауға немесе дереккөзді жоюға және қайта жүктеуге болады.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Веб сілтемесін қайта жүктеп салу, қою немесе қою алдында осы дереккөзді жойыңыз.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Файлды оқу құралын жүктеп алыңыз, жұптау кодын енгізіңіз және осы диаграммаға WeChat немесе DingTalk чат тарихын жіберіңіз.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown дайын. Ақыл карталарын жасауға немесе дереккөзді жоюға және қайта жүктеуге болады.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Веб сілтемесін қайта жүктеп салу, қою немесе қою алдында осы дереккөзді жойыңыз.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Файлды оқу құралын жүктеп алыңыз, жұптау кодын енгізіңіз және осы диаграммаға WeChat немесе DingTalk чат тарихын жіберіңіз.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Чат тарихы алынды',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Сөйлесу тарихы сақталды және оны басу арқылы жасауға болады',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Сөйлесу тарихы сақталды және оны басу арқылы жасауға болады',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Индекстелген {completed}/{total} көздері',
-  'canvas.mindMapDocumentSummary.noSources': 'Әзірге дереккөз жоқ, оны төмендегі қойындыға қосыңыз.',
+  'canvas.mindMapDocumentSummary.noSources':
+    'Әзірге дереккөз жоқ, оны төмендегі қойындыға қосыңыз.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Әзірге деректер базасы жасалған жоқ',
   'canvas.mindMapDocumentSummary.addSource': 'дереккөзді қосыңыз',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Дерекқорға қосу',
@@ -1071,9 +1242,12 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Индекстелу…',
   'canvas.mindMapDocumentSummary.statusFailed': 'сәтсіз',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Білім кеңістігі қосылмаған',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Құжат жиынтықтары Білім кеңістігі мүмкіндігі қосылғанда қолжетімді болады.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Пакетті байланыстыру және RAG іздеуді қосу үшін алдымен диаграмманы сақтаңыз.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Файлды оқу құралын жүктеп алыңыз, төмендегі жұптау кодын енгізіңіз және WeChat немесе DingTalk чат жазбаларын осы дерекқорға жіберіңіз.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Құжат жиынтықтары Білім кеңістігі мүмкіндігі қосылғанда қолжетімді болады.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Пакетті байланыстыру және RAG іздеуді қосу үшін алдымен диаграмманы сақтаңыз.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Файлды оқу құралын жүктеп алыңыз, төмендегі жұптау кодын енгізіңіз және WeChat немесе DingTalk чат жазбаларын осы дерекқорға жіберіңіз.',
   'canvas.mindMapDocumentSummary.pairingCode': 'жұптау коды',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Жұптау кодын алыңыз',
   'canvas.mindMapDocumentSummary.pairingExpires': '{minutes} минут ішінде жарамды',
@@ -1082,61 +1256,87 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'Чат тарихы алынды және дерекқорға қосылды',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Чат тарихы индекстелуде...',
   'canvas.mindMapDocumentSummary.chatDone': 'Чат тарихы дерекқорға қосылды',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Жүктеп салу немесе индекстеу сәтсіз аяқталды, жұптау кодын жаңартып, әрекетті қайталаңыз',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Жүктеп салу немесе индекстеу сәтсіз аяқталды, жұптау кодын жаңартып, әрекетті қайталаңыз',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Жұптау кодын жасау мүмкін емес',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Жұптастыру кодының мерзімі аяқталды, жаңа кодты алу үшін жаңартыңыз',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Жұптастыру кодының мерзімі аяқталды, жаңа кодты алу үшін жаңартыңыз',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Жұптау кодын жаңартыңыз',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'Құжаттың жиынтық сеансын бастау мүмкін емес',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'Кескін тым үлкен, файлды 10 МБ ішінде жүктеп салыңыз',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Алдымен кемінде бір көзді қосыңыз, содан кейін Жасау түймесін басыңыз',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Алдымен веб-мазмұнды жүктеп салыңыз, қойыңыз немесе тексеріп алыңыз, содан кейін Жасау түймесін басыңыз',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'Кескін тым үлкен, файлды 10 МБ ішінде жүктеп салыңыз',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Алдымен кемінде бір көзді қосыңыз, содан кейін Жасау түймесін басыңыз',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Алдымен веб-мазмұнды жүктеп салыңыз, қойыңыз немесе тексеріп алыңыз, содан кейін Жасау түймесін басыңыз',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Тікелей ынтымақтастық кезінде қолжетімді емес',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Дереккөз дерекқорға қосылды',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Мазмұн сақталды, сіз ақыл картасын жасау үшін басуға болады',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Мазмұн сақталды, сіз ақыл картасын жасау үшін басуға болады',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Дереккөзді қосу мүмкін болмады',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Жергілікті құжаттама:',
-  'canvas.mindMapDocumentSummary.uploadDocHint': 'Word немесе PDF құжаттарын жүктеп салу үшін басыңыз',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Құжат мазмұнын автоматты түрде талдап, құрылымды нақтылаймыз',
-  'canvas.mindMapDocumentSummary.pasteLabel': 'Немесе кез келген ұзын мәтіндік жазбаны тікелей қойыңыз:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Мұнда эссе фрагменттерін, оқу қорытындыларын, жұмысты талқылау хаттамаларын, талаптар құжаттарын және т.б. еркін қоюға болады. Біз оны сіз үшін қабат-қабат сұрыптаймыз!',
+  'canvas.mindMapDocumentSummary.uploadDocHint':
+    'Word немесе PDF құжаттарын жүктеп салу үшін басыңыз',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Құжат мазмұнын автоматты түрде талдап, құрылымды нақтылаймыз',
+  'canvas.mindMapDocumentSummary.pasteLabel':
+    'Немесе кез келген ұзын мәтіндік жазбаны тікелей қойыңыз:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Мұнда эссе фрагменттерін, оқу қорытындыларын, жұмысты талқылау хаттамаларын, талаптар құжаттарын және т.б. еркін қоюға болады. Біз оны сіз үшін қабат-қабат сұрыптаймыз!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Суреттерді жүктеп салу:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'JPG, PNG кескіндерін жүктеп салу үшін басыңыз',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Қолмен жасалған ақыл-ой карталары кенепте автоматты түрде қайта құрылады; кәдімгі суреттер мәтінді шығарып алады.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Қолмен салынған ақыл-ой карталары анықталды және кенепке қайта құрылды',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Қолмен жасалған ақыл-ой карталары кенепте автоматты түрде қайта құрылады; кәдімгі суреттер мәтінді шығарып алады.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Қолмен салынған ақыл-ой карталары анықталды және кенепке қайта құрылды',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Қолмен салынған ақыл картасын тану...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Жазба скриншоттары, тақта фотосуреттері және сканерленген құжаттар сияқты мәтіні бар кескіндерді қолдайды.',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Жазба скриншоттары, тақта фотосуреттері және сканерленген құжаттар сияқты мәтіні бар кескіндерді қолдайды.',
   'canvas.mindMapDocumentSummary.removeImage': 'Кескінді жою',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Веб сілтемесі:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Мақалаға, блогқа немесе жаңалықтар бетіне сілтеме қойыңыз',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Біз веб-беттің мәтінін тексеріп, оны индекстеу үшін дерекқорға қосамыз.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Мақалаға, блогқа немесе жаңалықтар бетіне сілтеме қойыңыз',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Біз веб-беттің мәтінін тексеріп, оны индекстеу үшін дерекқорға қосамыз.',
   'canvas.mindMapDocumentSummary.generateButton': 'Ақыл-ой карталарын жасаңыз',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Ақыл картасы жасалды',
-  'canvas.mindMapDocumentSummary.generateFailed': 'Жасау сәтсіз аяқталды, әрекетті кейінірек қайталаңыз',
+  'canvas.mindMapDocumentSummary.generateFailed':
+    'Жасау сәтсіз аяқталды, әрекетті кейінірек қайталаңыз',
   'canvas.mindMapDocumentSummary.loadFailed': 'Жасалған картаны жүктеу мүмкін емес',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Құжатты жүктеп салыңыз немесе мәтінді қойыңыз',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Веб сілтемесін енгізіңіз',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Тек Word (.docx) және PDF файлдарын қолдайды',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Тек JPG және PNG кескіндерін қолдайды',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'Құжат тым үлкен, файлды 20 МБ ішінде жүктеп салыңыз',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Қойылған мәтін үлгі енгізу шегінен асып кетті (шамамен 900 000 таңба), оны қысқартып, әрекетті қайталаңыз.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Шығарылған мәтін үлгі енгізу шегінен асып кетті (шамамен 900 000 таңба / qwen3.6-flash 991K таңбалауышы), қысқарақ құжатты пайдаланыңыз.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Бұл файлдан алынған мәтін тым ұзын және оны үлгіге жіберу мүмкін емес. Қысқарақ құжатты жүктеп салыңыз (шамамен 900 000 таңбадан алынған мәтін)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Сақталған үзінді жоқ немесе жадпен синхрондалмаған және автоматты түрде тазартылды. Құжатты қайта жүктеп салыңыз немесе қойыңыз.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Мазмұн қауіпсіздікті тексеруден өтпеді, мәтінді өзгертіп, әрекетті қайталаңыз.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'Құжат тым үлкен, файлды 20 МБ ішінде жүктеп салыңыз',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Қойылған мәтін үлгі енгізу шегінен асып кетті (шамамен 900 000 таңба), оны қысқартып, әрекетті қайталаңыз.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Шығарылған мәтін үлгі енгізу шегінен асып кетті (шамамен 900 000 таңба), қысқарақ құжатты пайдаланыңыз.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Бұл файлдан алынған мәтін тым ұзын және оны үлгіге жіберу мүмкін емес. Қысқарақ құжатты жүктеп салыңыз (шамамен 900 000 таңбадан алынған мәтін)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Сақталған үзінді жоқ немесе жадпен синхрондалмаған және автоматты түрде тазартылды. Құжатты қайта жүктеп салыңыз немесе қойыңыз.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Мазмұн қауіпсіздікті тексеруден өтпеді, мәтінді өзгертіп, әрекетті қайталаңыз.',
   'canvas.mindMapSideToolbar.learningSheet': 'Шұңқыр жақша диаграммасы',
   'canvas.mobile.learningSheet': 'оқу парағы',
-  'canvas.mobile.learningSheetCustomDesc': 'Түйінді басып шығару үшін оны басып, оны қалпына келтіру үшін қайта басыңыз.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'Түйінді басып шығару үшін оны басып, оны қалпына келтіру үшін қайта басыңыз.',
   'canvas.mindMapSideToolbar.oneSentence': 'Әңгімелесуді өзгерту',
   'canvas.mindMapSideToolbar.mindClassroom': 'Ойлау дәрісханасы',
   'canvas.mindClassroom.title': 'Ойлау дәрісханасы',
-  'canvas.mindClassroom.intro': 'Картаның айналасында түсіндіріңіз: кенеп дауыстық турды немесе қос бағанды ​​слайд түсіндірмесін таңдауға болады.',
-  'canvas.mindClassroom.lead': 'AI мұғаліміне осы ақыл-ой картасының айналасында сөйлесуге рұқсат етіңіз',
+  'canvas.mindClassroom.intro':
+    'Картаның айналасында түсіндіріңіз: кенеп дауыстық турды немесе қос бағанды ​​слайд түсіндірмесін таңдауға болады.',
+  'canvas.mindClassroom.lead':
+    'AI мұғаліміне осы ақыл-ой картасының айналасында сөйлесуге рұқсат етіңіз',
   'canvas.mindClassroom.mascotBubble': 'Ойлау дәрісханасы осында!',
   'canvas.mindClassroom.mascotDismiss': 'Төменгі жағына қарай тартыңыз',
   'canvas.mindClassroom.audienceLine': 'Ағымдағы аудитория: {level} (төменнен [Кәсіби мазмұн])',
   'canvas.mindClassroom.start': 'Түсіндіруді бастаңыз',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'Таңдалған "{mastery}" · "{presentation}" · "{tone}" · Аудитория "{audience}". Жүйеге кіргеннен кейін дәріс конспектілерін/оқыту жоспарларын жасау үшін кезекке тұрыңыз; келушілер жергілікті үлгілерді пайдаланады.',
+  'canvas.mindClassroom.startPreview':
+    'Таңдалған "{mastery}" · "{presentation}" · "{tone}" · Аудитория "{audience}". Жүйеге кіргеннен кейін дәріс конспектілерін/оқыту жоспарларын жасау үшін кезекке тұрыңыз; келушілер жергілікті үлгілерді пайдаланады.',
   'canvas.mindClassroom.queue.queued': 'Оқулық кезегіне қосылып қойған…',
   'canvas.mindClassroom.queue.planning': 'Дәріс конспектілерін/оқыту жоспарларын жасау...',
   'canvas.mindClassroom.queue.transcriptBranch': '{name} филиалы бойынша сабақ жоспарларын жазу',
@@ -1145,12 +1345,15 @@ export default {
   'canvas.mindClassroom.queue.generating': 'Слайдшоу жасалуда...',
   'canvas.mindClassroom.queue.loadingVoice': 'Дауыстар жүктелуде…',
   'canvas.mindClassroom.queue.ready': 'Лекцияны бастауға болады',
-  'canvas.mindClassroom.queue.readyHint': 'Дәріс конспектілері/сабақ жоспарлары дайын және лекцияны бастауға болады.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Дәріс конспектілері/сабақ жоспарлары дайын және лекцияны бастауға болады.',
   'canvas.mindClassroom.queue.failed': 'Дайындық сәтсіздігін түсіндіріңіз',
   'canvas.mindClassroom.queue.cancel': 'Кезектен бас тарту',
   'canvas.mindClassroom.queue.restart': 'Сабақ жоспарларын қайта жазу',
-  'canvas.mindClassroom.queue.restartHint': 'Дәріс конспектілерін/сабақ жоспарларын ағымдағы таңдаулармен қайта жасаңыз',
-  'canvas.mindClassroom.queue.guestHint': 'Келушілер түсіндіру үшін жергілікті үлгілерді пайдаланады; жүйеге кіргеннен кейін қозғалтқыш дәріс жазбаларын/оқыту жоспарларын жасайды.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Дәріс конспектілерін/сабақ жоспарларын ағымдағы таңдаулармен қайта жасаңыз',
+  'canvas.mindClassroom.queue.guestHint':
+    'Келушілер түсіндіру үшін жергілікті үлгілерді пайдаланады; жүйеге кіргеннен кейін қозғалтқыш дәріс жазбаларын/оқыту жоспарларын жасайды.',
   'canvas.mindClassroom.queue.loginRequired': 'Түсіндіруді бастамас бұрын жүйеге кіріңіз.',
   'canvas.mindClassroom.queue.preparing': 'Түсіндіруге дайындалуда...',
   'canvas.mindClassroom.settings.masteryTitle': 'Мен бұл суретпен қаншалықты таныспын',
@@ -1159,15 +1362,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Сабаққа дайындық және оқыту',
   'canvas.mindClassroom.settings.presentationTitle': 'Түсіндірме қалай берілгенін қалаймын',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Кенеп дауыстық тур',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Карта кенепіндегі аудио түсіндірмеге назар аударыңыз, негізгі тармақты немесе түйін бойынша түйінді таңдаңыз.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Карта кенепіндегі аудио түсіндірмеге назар аударыңыз, негізгі тармақты немесе түйін бойынша түйінді таңдаңыз.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Слайд арқылы түсіндіру',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI слайдтарды жасайды, салыстыру үшін сол жақта карта және оң жақта бетті айналдыру түсіндірмесі бар.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Әзірлеу үстінде, жақын арада желіде болады',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'AI слайдтарды жасайды, салыстыру үшін сол жақта карта және оң жақта бетті айналдыру түсіндірмесі бар.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'Әзірлеу үстінде, жақын арада желіде болады',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Турдың түйіршіктілігі',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Негізгі филиал бойынша',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Бірінші деңгей тармақтары кезең-кезеңімен оқытылады және ырғақ тұрақтырақ.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Бірінші деңгей тармақтары кезең-кезеңімен оқытылады және ырғақ тұрақтырақ.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Түйін бойынша түйін',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Қарқынды оқу үшін қолайлы әрбір түйінге тереңірек еніңіз.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Қарқынды оқу үшін қолайлы әрбір түйінге тереңірек еніңіз.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Слайд көрсету стилі',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Әмбебап слайдтар',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'тақтадағы есеп',
@@ -1185,10 +1393,12 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'қарқынды оқу',
   'canvas.mindClassroom.settings.tone.examples': 'Бай мысалдар',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Емтихан жоспары',
-  'canvas.mindClassroom.lecture.needDiagram': 'Түсіндіруді бастамас бұрын кенепте ақыл-ой картасын жасаңыз.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Түсіндіруді бастамас бұрын кенепте ақыл-ой картасын жасаңыз.',
   'canvas.mindClassroom.lecture.emptySteps': 'Ағымдағы картада түсіндіретін түйіндер жоқ.',
   'canvas.mindClassroom.lecture.cancelled': 'Оқулық кезегі жойылды.',
-  'canvas.mindClassroom.lecture.queueFailed': 'Оқу құралын дайындау сәтсіз аяқталды, әрекетті кейінірек қайталаңыз.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Оқу құралын дайындау сәтсіз аяқталды, әрекетті кейінірек қайталаңыз.',
   'canvas.mindClassroom.lecture.pause': 'үзіліс',
   'canvas.mindClassroom.lecture.resume': 'жалғастыру',
   'canvas.mindClassroom.lecture.prev': 'Алдыңғы бөлім',
@@ -1197,34 +1407,60 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Дауыстап оқуды өшіріңіз',
   'canvas.mindClassroom.lecture.unmute': 'Дауыстап оқуды бастаңыз',
   'canvas.mindClassroom.lecture.script.noBranches': 'Кейбір нүктелер',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Бұл филиал туралы әзірге қосымша мәліметтер жоқ.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Сәлем, сыныптастар. Бүгін біз «{topic}» төңірегінде білім алып, «{audience}» аудиториясымен бетпе-бет келіп, «{mastery}» қарқынымен дамып жатырмыз. Бүкіл сурет негізінен мыналарды қамтиды: {branches}. Алдымен жалпы суретті қараңыз, содан кейін оны бөліктерге бөліңіз.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Алдымен "{topic}" сөзін әңгіменің тақырыбы ретінде қарастырыңыз. «{audience}» бетпе-бет келіп, біз бүкіл суреттен егжей-тегжейге көшеміз: әңгімеде бұл тараулар бар-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Алдымен бірге "{topic}" қарастырайық. Егер сіз "{audience}" болсаңыз, бірінші кезекте қандай бөліктерді байқайсыз? Бүкіл сурет шамамен мыналарды қамтиды: {branches}. Біз сұрақтар қойып, сұрақтарға жауап бердік.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Қорытындыны әлі жаттап алуға асықпаңыз. "{topic}"-мен бетпе-бет келіп, неге сурет салу керек деп ойлайсыз? Біз «{mastery}» тереңдігін қадағалаймыз және осы филиалдардан сұраймыз: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': '"{topic}" ({audience}) жылдам қараңыз. Магистраль: {branches}. Әрі қарай, нүктеге бір-бірден жетіңіз.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Қарқынды оқуды ашу: Тақырыбы «{topic}». Алдымен жалпы құрылымды түсініп алыңыз - {branches} - содан кейін оны әр тармақта мұқият оқып шығыңыз. Аудитория параметрі: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Мысалдан бастаңыз. «{topic}» тақырыбын өмірдегі немесе сыныптағы көрініс ретінде қарастыруға болады; бүкіл суреттің тармақтары әртүрлі көріністерге ұқсайды: {branches}. Аудитория: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Тест ұпайларына шолу: «{topic}». Негізгі ойларды сызба бойынша жазып алыңыз——{branches}. Қиындық «{audience}» және ырғағы «{mastery}» теңестіріледі.',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Филиал {index}/{total}: «{title}» қараңыз. Сондай-ақ оның астында: {children}. Бұл бөлімнің тұтастай алғанда рөлін түсіну үшін картаның орнын қараңыз.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Әңгіме {index} "{title}" тарауына жетеді. Осы тарауда пайда болды: {children}. Олар суреттің жалпы сюжетін қалай алға жылжытатыны туралы ойланыңыз.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Сізден сұрайын: "{title}" дегенді айтқанда, ойыңызға не келеді? Диаграмма береді: {children}. Салыстырайық ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Қосымша сұрақ: «{title}» неліктен бөлек филиал болуы керек? Оның «{children}» тармақшасымен байланысы қандай? Алдымен өзіңіз жауап беріңіз, содан кейін картаны қараңыз ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode':
+    'Бұл филиал туралы әзірге қосымша мәліметтер жоқ.',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Сәлем, сыныптастар. Бүгін біз «{topic}» төңірегінде білім алып, «{audience}» аудиториясымен бетпе-бет келіп, «{mastery}» қарқынымен дамып жатырмыз. Бүкіл сурет негізінен мыналарды қамтиды: {branches}. Алдымен жалпы суретті қараңыз, содан кейін оны бөліктерге бөліңіз.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Алдымен "{topic}" сөзін әңгіменің тақырыбы ретінде қарастырыңыз. «{audience}» бетпе-бет келіп, біз бүкіл суреттен егжей-тегжейге көшеміз: әңгімеде бұл тараулар бар-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Алдымен бірге "{topic}" қарастырайық. Егер сіз "{audience}" болсаңыз, бірінші кезекте қандай бөліктерді байқайсыз? Бүкіл сурет шамамен мыналарды қамтиды: {branches}. Біз сұрақтар қойып, сұрақтарға жауап бердік.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Қорытындыны әлі жаттап алуға асықпаңыз. "{topic}"-мен бетпе-бет келіп, неге сурет салу керек деп ойлайсыз? Біз «{mastery}» тереңдігін қадағалаймыз және осы филиалдардан сұраймыз: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    '"{topic}" ({audience}) жылдам қараңыз. Магистраль: {branches}. Әрі қарай, нүктеге бір-бірден жетіңіз.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Қарқынды оқуды ашу: Тақырыбы «{topic}». Алдымен жалпы құрылымды түсініп алыңыз - {branches} - содан кейін оны әр тармақта мұқият оқып шығыңыз. Аудитория параметрі: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Мысалдан бастаңыз. «{topic}» тақырыбын өмірдегі немесе сыныптағы көрініс ретінде қарастыруға болады; бүкіл суреттің тармақтары әртүрлі көріністерге ұқсайды: {branches}. Аудитория: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Тест ұпайларына шолу: «{topic}». Негізгі ойларды сызба бойынша жазып алыңыз——{branches}. Қиындық «{audience}» және ырғағы «{mastery}» теңестіріледі.',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Филиал {index}/{total}: «{title}» қараңыз. Сондай-ақ оның астында: {children}. Бұл бөлімнің тұтастай алғанда рөлін түсіну үшін картаның орнын қараңыз.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Әңгіме {index} "{title}" тарауына жетеді. Осы тарауда пайда болды: {children}. Олар суреттің жалпы сюжетін қалай алға жылжытатыны туралы ойланыңыз.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Сізден сұрайын: "{title}" дегенді айтқанда, ойыңызға не келеді? Диаграмма береді: {children}. Салыстырайық ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Қосымша сұрақ: «{title}» неліктен бөлек филиал болуы керек? Оның «{children}» тармақшасымен байланысы қандай? Алдымен өзіңіз жауап беріңіз, содан кейін картаны қараңыз ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': '«{title}» қарқынды оқыңыз. Бағыныңқы ақпаратты бір-бірден оқып шығыңыз: {children}. Бұл тармақ {index}/{total} тармағында. Сөздер мен деңгейге назар аударыңыз.',
-  'canvas.mindClassroom.lecture.script.branch.examples': '«{title}» түсінуге көмектесу үшін мысал келтіріңіз: оны {children} бар нақты көрініс ретінде қарастыруға болады. Біз {index}/{total} филиалындамыз.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Сынақ нүктесі {index}/{total}: "{title}". Бағынышты нүктелер: {children}. Қарап шығу кезінде алдымен тақырыпты есте сақтаңыз, содан кейін мәліметтерді толтырыңыз.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Жалпы шолу: «{topic}» қаңқасын енді ғана білдік. Бүкіл суретті қайта сканерлеп, сізге әлі таныс емес екі немесе үш нүктені белгілеп, келесі жолы сол жерден бастау ұсынылады.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Қайталау қорытындысы: «{topic}» кітабын жабу арқылы негізгі ойларды қайталап айта аласыз ба? Егер бір бөлім кептеліп қалса, картадағы бөлімге оралып, оны қайтадан өтіңіз.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Сабақты дайындау және жабу: «{topic}»-ді «{audience}»-ге оқыту кезінде картаның реттілігін сақтауға болады: ашу – кеңейту – жабу. Сондай-ақ белгілі бір тармақты сынып сұрақтарына бөлуге болады.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Тақырыпты немесе өзгерту талаптарын сипаттау үшін бір сөйлемді пайдаланыңыз және картаны саналы түрде жасаңыз және реттеңіз',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    '«{title}» қарқынды оқыңыз. Бағыныңқы ақпаратты бір-бірден оқып шығыңыз: {children}. Бұл тармақ {index}/{total} тармағында. Сөздер мен деңгейге назар аударыңыз.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    '«{title}» түсінуге көмектесу үшін мысал келтіріңіз: оны {children} бар нақты көрініс ретінде қарастыруға болады. Біз {index}/{total} филиалындамыз.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Сынақ нүктесі {index}/{total}: "{title}". Бағынышты нүктелер: {children}. Қарап шығу кезінде алдымен тақырыпты есте сақтаңыз, содан кейін мәліметтерді толтырыңыз.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Жалпы шолу: «{topic}» қаңқасын енді ғана білдік. Бүкіл суретті қайта сканерлеп, сізге әлі таныс емес екі немесе үш нүктені белгілеп, келесі жолы сол жерден бастау ұсынылады.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Қайталау қорытындысы: «{topic}» кітабын жабу арқылы негізгі ойларды қайталап айта аласыз ба? Егер бір бөлім кептеліп қалса, картадағы бөлімге оралып, оны қайтадан өтіңіз.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Сабақты дайындау және жабу: «{topic}»-ді «{audience}»-ге оқыту кезінде картаның реттілігін сақтауға болады: ашу – кеңейту – жабу. Сондай-ақ белгілі бір тармақты сынып сұрақтарына бөлуге болады.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Тақырыпты немесе өзгерту талаптарын сипаттау үшін бір сөйлемді пайдаланыңыз және картаны саналы түрде жасаңыз және реттеңіз',
   'canvas.mindMapSideToolbar.documentSummary': 'Құжаттың қысқаша мазмұны',
-  'fileCenter.intro': 'Бума – ағымдағы диаграмма үшін ұйымдастырылған көздердің жинағы. Файлдарды, жазбаларды немесе веб-беттерді қосқанда, диаграмма сол көздерге негізделген тармақтарды автоматты түрде аяқтайды.',
+  'fileCenter.intro':
+    'Бума – ағымдағы диаграмма үшін ұйымдастырылған көздердің жинағы. Файлдарды, жазбаларды немесе веб-беттерді қосқанда, диаграмма сол көздерге негізделген тармақтарды автоматты түрде аяқтайды.',
   'fileCenter.defaultPackageName': 'Аты жоқ деректер пакеті',
   'fileCenter.packageNameLabel': 'Пакет атауы',
   'fileCenter.createPackage': 'Пакет жасаңыз',
   'fileCenter.deletePackage': 'Пакетті жою',
-  'fileCenter.confirmDeletePackage': 'Осы пакетті және оның барлық көздерін жою қажет пе? Бұл әрекетті қайтару мүмкін емес.',
+  'fileCenter.confirmDeletePackage':
+    'Осы пакетті және оның барлық көздерін жою қажет пе? Бұл әрекетті қайтару мүмкін емес.',
   'fileCenter.corpusStatus': 'Индекстелген {completed}/{total} көздері',
   'fileCenter.noSources': 'Әзірге дереккөз жоқ, төменде қосыңыз.',
   'fileCenter.addSource': 'дереккөзді қосыңыз',
@@ -1235,8 +1471,10 @@ export default {
   'fileCenter.pasteTitlePlaceholder': 'Тақырып (міндетті емес)',
   'fileCenter.pastePlaceholder': 'Жазбаларды немесе мәтінді дереккөз ретінде қою…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
-  'fileCenter.webContentPlaceholder': 'Веб-беттің мәтінін бастапқы ретінде қойыңыз немесе енгізіңіз…',
-  'fileCenter.saveDiagramForRag': 'Пакетті байланыстыру және RAG іздеуді қосу үшін алдымен диаграмманы сақтаңыз.',
+  'fileCenter.webContentPlaceholder':
+    'Веб-беттің мәтінін бастапқы ретінде қойыңыз немесе енгізіңіз…',
+  'fileCenter.saveDiagramForRag':
+    'Пакетті байланыстыру және RAG іздеуді қосу үшін алдымен диаграмманы сақтаңыз.',
   'fileCenter.statusReady': 'Дайын · RAG қосылды',
   'fileCenter.statusPending': 'Қосылды',
   'fileCenter.statusIndexing': 'Индекстелу…',
@@ -1244,7 +1482,8 @@ export default {
   'fileCenter.statusFailed': 'сәтсіз',
   'fileCenter.chunkingTooltip': 'Қозғалтқыштар мен режимдерді бөлу (H = иерархия)',
   'fileCenter.featureDisabledTitle': 'Білім кеңістігі қосылмаған',
-  'fileCenter.featureDisabledHint': 'Құжат жиынтықтары Білім кеңістігі мүмкіндігі қосылғанда қолжетімді болады.',
+  'fileCenter.featureDisabledHint':
+    'Құжат жиынтықтары Білім кеңістігі мүмкіндігі қосылғанда қолжетімді болады.',
   'fileCenter.createFailed': 'Пакетті жасау мүмкін болмады',
   'fileCenter.updateFailed': 'Пакетті жаңарту мүмкін болмады',
   'fileCenter.deleteFailed': 'Жою сәтсіз аяқталды',
@@ -1253,10 +1492,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Контурды жабыңыз',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Әлі түйін мазмұны жоқ',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI интеллектуалды ұрпақ',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Түйін мәтінін нақты уақытта тікелей өзгерту үшін оны екі рет басыңыз.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Карта құрылымын өңдеу үшін контурды пайдаланыңыз, ретті реттеу үшін сүйреп апарыңыз және оларды пакеттерге қосу үшін бірнеше жолды қойыңыз.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Тәртіпті реттеу үшін сүйреп апарыңыз; оны бауырлас транспозицияға арналған түйіннің үстіне/астына қойыңыз және еншілес түйін үшін ортасына қойыңыз',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Түйінді таңдап, мәтіннің бірнеше жолын қойғаннан кейін бір деңгейдегі түйіндерді пакеттерге қосуға болады',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Түйін мәтінін нақты уақытта тікелей өзгерту үшін оны екі рет басыңыз.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Карта құрылымын өңдеу үшін контурды пайдаланыңыз, ретті реттеу үшін сүйреп апарыңыз және оларды пакеттерге қосу үшін бірнеше жолды қойыңыз.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Тәртіпті реттеу үшін сүйреп апарыңыз; оны бауырлас транспозицияға арналған түйіннің үстіне/астына қойыңыз және еншілес түйін үшін ортасына қойыңыз',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Түйінді таңдап, мәтіннің бірнеше жолын қойғаннан кейін бір деңгейдегі түйіндерді пакеттерге қосуға болады',
   'canvas.mindMapPaste.inserted': '{count} бауырлас түйіндер енгізілді',
   'canvas.mindMapPaste.truncated': 'Шектен асты, тек алғашқы 50 жол енгізілді',
   'canvas.mindMapSideToolbar.realtimeSync': 'Нақты уақыттағы синхрондау',
@@ -1266,40 +1509,53 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'филиалды жою',
   'canvas.mindMapSideToolbar.expandBranch': 'Филиалды кеңейту',
   'canvas.mindMapSideToolbar.collapseBranch': 'филиалды жабу',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Ағымдағы тақырыпқа сүйене отырып, ақыл-ой картасының құрылымын бір сөйлеммен интеллектуалды түрде кеңейтіңіз.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Ағымдағы тақырыпқа сүйене отырып, ақыл-ой картасының құрылымын бір сөйлеммен интеллектуалды түрде кеңейтіңіз.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Қуыс жақша диаграммасын ашыңыз',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Шұңқырлы жақша диаграммасынан шығыңыз',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Толық кескінге қалпына келтіріңіз',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'қалпына келтіру белгішесі',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Қалпына келтіру қуысты енгізу алдында ағымдағы кескінді кескінмен қайта жазады. Шұңқырлы түйіндер толтырылады, ал сіз өзгерткен мәтін жабылады. Жалғастыру керек пе?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Сыныптағы тәжірибе мен шолу үшін қолайлы, ойық тірек сызбасын құру әдісін таңдаңыз.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Қалпына келтіру қуысты енгізу алдында ағымдағы кескінді кескінмен қайта жазады. Шұңқырлы түйіндер толтырылады, ал сіз өзгерткен мәтін жабылады. Жалғастыру керек пе?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Сыныптағы тәжірибе мен шолу үшін қолайлы, ойық тірек сызбасын құру әдісін таңдаңыз.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Барлығын бос қалдырыңыз',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Орталық тақырыпты қоспағанда, барлық басқа түйіндер ойылып, анықтамалық жауаптар диаграмманың астында көрсетіледі.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Орталық тақырыпты қоспағанда, барлық басқа түйіндер ойылып, анықтамалық жауаптар диаграмманың астында көрсетіледі.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Барлық түйіндерді босатыңыз',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Кездейсоқ бос қалдырылды',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Жүйе түйіндердің шамамен 20% кездейсоқ түрде автоматты түрде ойып тастайды және анықтамалық жауап диаграмманың астында көрсетіледі.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} түйіндері ойып алынды · Жабу үшін Esc',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Жүйе түйіндердің шамамен 20% кездейсоқ түрде автоматты түрде ойып тастайды және анықтамалық жауап диаграмманың астында көрсетіледі.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} түйіндері ойып алынды · Жабу үшін Esc',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Арнайы ойып шығару',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Тінтуір балғаға айналады, оны шығару үшін түйінді басыңыз; қалпына келтіру үшін қайтадан басыңыз.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Тінтуір балғаға айналады, оны шығару үшін түйінді басыңыз; қалпына келтіру үшін қайтадан басыңыз.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Ашылған · {count} түйіндері тесілген',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Шұңқыр режимінде · Кенептегі түйінді басыңыз',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'Шұңқыр режимінде · Кенептегі түйінді басыңыз',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Арнайы нокаут режимі',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Шұңқырды шығару үшін түйінді басыңыз, қалпына келтіру үшін қайта басыңыз · {count} ойып алынды · Шығу үшін Esc пернесін басыңыз',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Шұңқырды шығару үшін түйінді басыңыз, қалпына келтіру үшін қайта басыңыз · {count} ойып алынды · Шығу үшін Esc пернесін басыңыз',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Аяқтау',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Орталық түйін мен құрылым түйінін ойып тастау мүмкін емес',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Орталық түйін мен құрылым түйінін ойып тастау мүмкін емес',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Түйіндерді шұңқырлаңыз',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Түйіндерді кездейсоқ қуып тастаңыз',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Түйін мәтінін қалпына келтіру',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Анықтамалық жауаптарды жасыру',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Анықтамалық жауаптарды сақтаңыз',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Жабылған кезде жауап нокаут аймағындағы кенепте көрсетілмейді',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Жабылған кезде жауап нокаут аймағындағы кенепте көрсетілмейді',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Кенеп анықтамалық жауаптары',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'көрсету',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'жасыру',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Пернелер тіркесімі: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Open MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Тексеруді тиімдірек ету үшін бір рет басу арқылы оқу парақтарын жасаңыз',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Басып шығару және тәжірибе үшін студенттермен бөлісу үшін кескіндерді немесе PDF файлдарын экспорттаңыз.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Тексеруді тиімдірек ету үшін бір рет басу арқылы оқу парақтарын жасаңыз',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Басып шығару және тәжірибе үшін студенттермен бөлісу үшін кескіндерді немесе PDF файлдарын экспорттаңыз.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'білген',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Қайта еске түсірмеңіз',
   'diagram.flow.newCause': 'жаңа себептер',
@@ -1379,8 +1635,10 @@ export default {
   'editor.savedSuccess': 'сақталды',
   'editor.saveNeedsLogin': 'Жүйеге кіріп, сақтаңыз',
   'editor.saveWaitForGeneration': 'Сақтау алдында AI буыны аяқталғанша күтіңіз.',
-  'editor.saveBlockedSubgraphPreview': 'Сақтау алдында AI қосалқы кескінді алдын ала қарауды қабылдаңыз немесе алып тастаңыз.',
-  'editor.saveBlockedCollabActive': 'Тікелей әрекеттесу кезінде ынтымақтастық сеансы арқылы өзгертулерді сақтаңыз',
+  'editor.saveBlockedSubgraphPreview':
+    'Сақтау алдында AI қосалқы кескінді алдын ала қарауды қабылдаңыз немесе алып тастаңыз.',
+  'editor.saveBlockedCollabActive':
+    'Тікелей әрекеттесу кезінде ынтымақтастық сеансы арқылы өзгертулерді сақтаңыз',
   'editor.saveBlockedCollabGuest': 'Бірлескен жұмыс кезінде тек хост сақтай алады',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Сақтау сәтсіз аяқталды, әрекетті қайталаңыз',
@@ -1390,7 +1648,8 @@ export default {
   'editor.redo': 'Қайталау',
   'editor.saveDiagram': 'Диаграмманы сақтау',
   'editor.selectDiagramType': 'Диаграмма түрін таңдаңыз',
-  'editor.slotsFull': 'Орын толы және автоматты түрде сақтау мүмкін емес. Орын босату үшін бар белгішелерді жойыңыз.',
+  'editor.slotsFull':
+    'Орын толы және автоматты түрде сақтау мүмкін емес. Орын босату үшін бар белгішелерді жойыңыз.',
   'editor.undo': 'Бас тарту',
   'editor.zoomIn': 'үлкейту',
   'editor.zoomOut': 'кішірейту',
@@ -1415,6 +1674,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'көпіршікті диаграмма',
   'landing.diagramGrid.circle_map.desc': 'Қауымдас',
   'landing.diagramGrid.circle_map.title': 'шеңбер диаграммасы',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'Білім жүйесінің құрылысы',
   'landing.diagramGrid.concept_map.title': 'тұжырымдамалық карта',
   'landing.diagramGrid.double_bubble_map.desc': 'салыстыру және салыстыру',
@@ -1430,7 +1690,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'ағаш диаграммасы',
   'landing.diagramGrid.voice_notes.desc': 'Жасалған картаны жазу',
   'landing.diagramGrid.voice_notes.title': 'Дауыстық жазбалар',
-  'landing.template.freePlaceholder': 'Тақырыпты немесе құрылымдық талаптарды сипаттаңыз, мысалы, тармақтар, қадамдар, санаттар... немесе төменнен иллюстрациялық үлгіні таңдаңыз.',
+  'landing.template.freePlaceholder':
+    'Тақырыпты немесе құрылымдық талаптарды сипаттаңыз, мысалы, тармақтар, қадамдар, санаттар... немесе төменнен иллюстрациялық үлгіні таңдаңыз.',
   'landing.template.slot.criterion': 'Жіктеу критерийлері',
   'landing.template.slot.event': 'оқиға',
   'landing.template.slot.itemA': 'Нәрсе А',
@@ -1453,7 +1714,8 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Бірге ынтымақтасу',
   'mindgraphLanding.import': 'импорт',
   'mindgraphLanding.languageMenuTitle': 'Тіл (AI шығысымен синхрондалған интерфейс)',
-  'mindgraphLanding.inputPlaceholder': 'Белгішеңізді сипаттаңыз немесе төменде белгілі бір белгіше үлгісін таңдаңыз...',
+  'mindgraphLanding.inputPlaceholder':
+    'Белгішеңізді сипаттаңыз немесе төменде белгілі бір белгіше үлгісін таңдаңыз...',
   'mindgraphLanding.join': 'қосылыңыз',
   'mindgraphLanding.joinFailed': 'Қосылу сәтсіз аяқталды',
   'mindgraphLanding.joinPresentationFailed': 'Демонстрацияға қосылу мүмкін болмады',
@@ -1462,13 +1724,16 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Кампустағы сессияны жүктеу мүмкін емес',
   'mindgraphLanding.networkError': 'желі қатесі',
   'mindgraphLanding.networkErrorJoin': 'Желі қатесі, қосылу сәтсіз аяқталды',
-  'mindgraphLanding.orgSessionsEmpty': 'Қазіргі уақытта қосылатын кампустағы бірлескен жұмыс сеанстары жоқ (әріптестерде "кампустағы ынтымақтастық" қосулы болуы керек).',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Қазіргі уақытта қосылатын кампустағы бірлескен жұмыс сеанстары жоқ (әріптестерде "кампустағы ынтымақтастық" қосулы болуы керек).',
   'mindgraphLanding.participantsOnline': '{n} адамдар желіде',
   'mindgraphLanding.schoolCollab': 'Кампустағы ынтымақтастық',
-  'mindgraphLanding.sharedCodeHint': 'Басқа тараптың бірлескен сессиясына қосылу үшін шақыру кодын (xxx-xxx) енгізіңіз.',
+  'mindgraphLanding.sharedCodeHint':
+    'Басқа тараптың бірлескен сессиясына қосылу үшін шақыру кодын (xxx-xxx) енгізіңіз.',
   'mindgraphLanding.sharedCollab': 'Бірге ынтымақтасу',
   'mindgraphLanding.joinDiagramEdit': 'Белгіше өңдегішін қосыңыз',
-  'mindgraphLanding.welcome': '{username}Сәлеметсіз бе, мен MindGraph AI ойлау диаграммасының көмекшісімін',
+  'mindgraphLanding.welcome':
+    '{username}Сәлеметсіз бе, мен MindGraph AI ойлау диаграммасының көмекшісімін',
   'canvasPage.collabReconnecting': 'Ынтымақтастық қайта қосылуда...',
   'canvasPage.collabConnectionFailed': 'Ынтымақтастық байланысы ажыратылды.',
   'canvasPage.collabRetryConnection': 'Қайтадан байқап көріңіз',
@@ -1521,16 +1786,26 @@ export default {
   'canvas.ribbon.tabResearchHint': 'Мектепішілік және мектепаралық ынтымақтастық',
   'canvas.ribbon.tip.structure': 'Теңгерімді немесе оңға өсетін орналасуды ауыстырып-қосыңыз',
   'canvas.ribbon.tip.save': 'Осы ақыл-ой картасын сақтаңыз және тарихи нұсқасын жазыңыз',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Кенепті тазалап, бос картаға оралыңыз',
   'canvas.ribbon.tip.formatPainter': 'Түйін мәнерін көшіріп, басқа түйіндерді басыңыз',
   'canvas.ribbon.tip.appearance': 'Түстер мен карта стилін өзгертіңіз',
   'canvas.ribbon.tip.numbering': 'Негізгі филиал нөмірін көрсетіңіз немесе жасырыңыз',
   'canvas.ribbon.tip.insert': 'Қатынас сызықтарын, қорытындыларды немесе формулаларды қосыңыз',
   'canvas.ribbon.tip.topicGenerate': 'Орталық тақырыптан бүкіл картаны жасаңыз',
-  'canvas.ribbon.tip.docGenerate': 'Картаны жасау үшін файлды жүктеп салыңыз немесе мәтінді қойыңыз',
+  'canvas.ribbon.tip.docGenerate':
+    'Картаны жасау үшін файлды жүктеп салыңыз немесе мәтінді қойыңыз',
   'canvas.ribbon.tip.webGenerate': 'Веб-беттерді қарап шығып, карталарды жасаңыз',
   'canvas.ribbon.tip.voiceSummary': 'Жазудан кейін картаны жасаңыз',
-  'canvas.ribbon.tip.waterfall': 'Таңдалған түйін үшін тармақтарды ұсыныңыз - кенепке апаруға болады',
+  'canvas.ribbon.tip.waterfall':
+    'Таңдалған түйін үшін тармақтарды ұсыныңыз - кенепке апаруға болады',
   'canvas.ribbon.tip.oneSentence': 'Тақырыпты немесе түрлендіруді бір сөйлеммен сипаттаңыз',
   'canvas.ribbon.tip.aiSubgraph': 'Таңдалған түйіннен ішкі тармақты кеңейтіңіз',
   'canvas.ribbon.tip.addChild': 'Таңдалған түйіннің астына ішкі тақырып қосыңыз',
@@ -1541,16 +1816,19 @@ export default {
   'canvas.ribbon.tip.learningSheet': 'Оқу парағын жасау үшін картадан түйіндерді таңдаңыз',
   'canvas.ribbon.tip.presentation': 'Бұл картаны толық экранда көрсетіңіз',
   'canvas.ribbon.tip.explain': 'AI таңдалған түйіндерді түсіндіруге мүмкіндік беріңіз',
-  'canvas.ribbon.tip.classroom': 'AI мұғаліміне сізге осы карта арқылы бағыт-бағдар беруге рұқсат етіңіз',
+  'canvas.ribbon.tip.classroom':
+    'AI мұғаліміне сізге осы карта арқылы бағыт-бағдар беруге рұқсат етіңіз',
   'canvas.ribbon.tip.collabOrg': 'Біздің мектептегі әріптестерді бірге өңдеуге шақырыңыз',
-  'canvas.ribbon.tip.collabCross': 'Осы картаны өңдеу үшін мектептер арасында бірлесіп жұмыс жасаңыз',
+  'canvas.ribbon.tip.collabCross':
+    'Осы картаны өңдеу үшін мектептер арасында бірлесіп жұмыс жасаңыз',
   'canvas.ribbon.tip.collabOff': 'Ағымдағы ынтымақтастық сеансын аяқтаңыз',
   'canvas.ribbon.teachStudents': 'оқушыларға айту',
   'canvas.ribbon.teachStudentsTip': 'Бұл сызбаны оқушыларға қалай үйретесіз?',
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1582,7 +1860,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Суреттің атауы өзгертілді',
   'canvas.ribbon.historyRenameFailed': 'Атын өзгерту сәтсіз аяқталды, әрекетті қайталаңыз',
   'canvas.ribbon.historyDelete': 'Суретті жою',
-  'canvas.ribbon.historyDeleteConfirm': '"{name}" файлын шынымен жойғыңыз келе ме? Бұл әрекетті қайтару мүмкін емес.',
+  'canvas.ribbon.historyDeleteConfirm':
+    '"{name}" файлын шынымен жойғыңыз келе ме? Бұл әрекетті қайтару мүмкін емес.',
   'canvas.ribbon.historyEmpty': 'Сақтағаннан кейін тарихи нұсқа осы жерде көрсетіледі',
   'canvas.ribbon.historyRestoreUndo': 'Ағымдағы нұсқаны қалпына келтірмес бұрын',
   'canvas.ribbon.groupDanger': 'қалпына келтіру',
@@ -1615,28 +1894,36 @@ export default {
   'canvas.ribbon.docGenerate': 'Құжатты құру',
   'canvas.ribbon.webGenerate': 'Веб-сілтеме жасау',
   'canvas.ribbon.voiceSummary': 'Жазбаның қысқаша мазмұны',
-  'canvas.ribbon.sourceLocked': 'Ағымдағы карта дереккөз ретінде {source} пайдаланды. Басқа буын әдісіне ауыспас бұрын жаңа карта жасаңыз.',
+  'canvas.ribbon.sourceLocked':
+    'Ағымдағы карта дереккөз ретінде {source} пайдаланды. Басқа буын әдісіне ауыспас бұрын жаңа карта жасаңыз.',
   'canvas.ribbon.sourceKind.doc': 'құжат',
   'canvas.ribbon.sourceKind.web': 'Веб сілтемесі',
   'canvas.ribbon.sourceKind.voice': 'жазу',
   'canvas.ribbon.assocLine': 'байланысты сызық',
-  'canvas.ribbon.assocLineHint': 'Қосылу үшін басқа түйінді басыңыз. Бас тарту үшін Esc немесе бос кенеп.',
-  'canvas.ribbon.assocLineSameSide': 'Қауымдастық сызықтары тек бір жағындағы түйіндерді қоса алады',
+  'canvas.ribbon.assocLineHint':
+    'Қосылу үшін басқа түйінді басыңыз. Бас тарту үшін Esc немесе бос кенеп.',
+  'canvas.ribbon.assocLineSameSide':
+    'Қауымдастық сызықтары тек бір жағындағы түйіндерді қоса алады',
   'canvas.ribbon.assocLineDelete': 'Байланысты жолдарды жою',
   'canvas.ribbon.summary': 'түйіндеме',
   'canvas.ribbon.insertImage': 'сурет',
   'canvas.ribbon.insertIcon': 'белгішесі',
   'canvas.ribbon.insertLink': 'Сілтеме',
   'canvas.ribbon.makeLearningSheet': 'Оқу парағын жасаңыз',
-  'canvas.ribbon.makeLearningSheetHint': 'Тексеруді тиімдірек ету үшін бір рет басу арқылы оқу парақтарын жасаңыз',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Тексеруді тиімдірек ету үшін бір рет басу арқылы оқу парақтарын жасаңыз',
   'canvas.dragPractice.toolbar': 'Сүйреп апару жаттығуы',
-  'canvas.dragPractice.toolbarTip': 'Сыныптағы сүйреп апару: тәуелсіз ойып алу, тексеру үшін сөз бөліктерін суретке кері сүйреп апару',
+  'canvas.dragPractice.toolbarTip':
+    'Сыныптағы сүйреп апару: тәуелсіз ойып алу, тексеру үшін сөз бөліктерін суретке кері сүйреп апару',
   'canvas.dragPractice.title': 'Сүйреп апару жаттығуы',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Оны босату үшін түйінді басыңыз · {count} таңдалды · Аяқтаған кезде бастау үшін төмендегіні басыңыз',
-  'canvas.dragPractice.pickThenStart': 'Оны бос орын ретінде орнату үшін түйінді нұқыңыз, содан кейін оң жақтағы «Практиканы бастау» түймесін басыңыз.',
+  'canvas.dragPractice.pickHint':
+    'Оны босату үшін түйінді басыңыз · {count} таңдалды · Аяқтаған кезде бастау үшін төмендегіні басыңыз',
+  'canvas.dragPractice.pickThenStart':
+    'Оны бос орын ретінде орнату үшін түйінді нұқыңыз, содан кейін оң жақтағы «Практиканы бастау» түймесін басыңыз.',
   'canvas.dragPractice.start': 'Жаттығуды бастаңыз',
   'canvas.dragPractice.restart': 'қайтадан қосу',
   'canvas.dragPractice.restarted': 'Жаттығу қайта басталды',
@@ -1644,12 +1931,15 @@ export default {
   'canvas.dragPractice.allDone': 'Барлығы орындалды, керемет!',
   'canvas.dragPractice.needBlanks': 'Алдымен кем дегенде бір жаттығу ұясын таңдаңыз',
   'canvas.dragPractice.fullBlankTitle': 'барлығын сызыңыз',
-  'canvas.dragPractice.fullBlankDesc': 'Бастамас бұрын орталық түйінді ұстаңыз және қалғанын бос етіп орнатыңыз',
+  'canvas.dragPractice.fullBlankDesc':
+    'Бастамас бұрын орталық түйінді ұстаңыз және қалғанын бос етіп орнатыңыз',
   'canvas.dragPractice.randomTitle': 'кездейсоқ қуыс',
-  'canvas.dragPractice.randomDesc': 'Кейбір түйіндерді бос орындар ретінде кездейсоқ таңдау арқылы бастаңыз.',
+  'canvas.dragPractice.randomDesc':
+    'Кейбір түйіндерді бос орындар ретінде кездейсоқ таңдау арқылы бастаңыз.',
   'canvas.dragPractice.customTitle': 'Қолмен басыңыз',
   'canvas.dragPractice.customDesc': 'Жаттығуды бастау үшін кенептегі бос орынды басыңыз',
-  'canvas.dragPractice.protectedNode': 'Орталық түйіндерді тәжірибе кеңістігі ретінде пайдалану мүмкін емес',
+  'canvas.dragPractice.protectedNode':
+    'Орталық түйіндерді тәжірибе кеңістігі ретінде пайдалану мүмкін емес',
   'canvas.dragPractice.emptyNode': 'Бос түйіндерді тәжірибе ұялары ретінде пайдалану мүмкін емес',
   'canvas.ribbon.selectTwoNodes': 'Алдымен екі түйінді таңдаңыз',
   'canvas.ribbon.insertComingSoon': 'Енгізу мүмкіндігі жақын арада қолжетімді болады',
@@ -1662,14 +1952,16 @@ export default {
   'canvas.ribbon.imageUrl': 'Кескін мекенжайы',
   'canvas.ribbon.imagePick': 'Суретті таңдаңыз',
   'canvas.ribbon.imageInvalid': 'Жарамды сурет мекенжайын енгізіңіз немесе файлды таңдаңыз',
-  'canvas.ribbon.imageTooLarge': 'Кескін тым үлкен, кішірек файлға өзгертіңіз немесе URL мекенжайын пайдаланыңыз',
+  'canvas.ribbon.imageTooLarge':
+    'Кескін тым үлкен, кішірек файлға өзгертіңіз немесе URL мекенжайын пайдаланыңыз',
   'canvas.ribbon.imageConfirm': 'сурет қосу',
   'canvas.ribbon.clearIcon': 'белгішесін алып тастаңыз',
   'canvas.ribbon.openLink': 'сілтемені ашу',
   'canvas.ribbon.enlargeImage': 'Кескінді үлкейту үшін басыңыз',
   'canvas.ribbon.aiHero.doc.ribbon': 'Құжаттарды нақтылау',
   'canvas.ribbon.aiHero.doc.title': 'Құжаттарды жүктеп салу',
-  'canvas.ribbon.aiHero.doc.line1': 'Негізгі ойларды ақылды түрде нақтылау үшін құжаттарды ақыл картасына түрлендіру',
+  'canvas.ribbon.aiHero.doc.line1':
+    'Негізгі ойларды ақылды түрде нақтылау үшін құжаттарды ақыл картасына түрлендіру',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Картаны оқу веб-парағы',
   'canvas.ribbon.aiHero.web.title': 'Веб-сілтеме транслитерациясы',
@@ -1678,34 +1970,42 @@ export default {
   'canvas.ribbon.aiHero.voice.ribbon': 'Кездесу артефакті',
   'canvas.ribbon.aiHero.voice.title': 'Нақты уақыттағы жазуды қосыңыз',
   'canvas.ribbon.aiHero.voice.line1': 'Мәтінге нақты уақыттағы сөйлеу',
-  'canvas.ribbon.aiHero.voice.line2': 'Синхронды аударма және негізгі ойлардың интеллектуалды қысқаша мазмұны',
+  'canvas.ribbon.aiHero.voice.line2':
+    'Синхронды аударма және негізгі ойлардың интеллектуалды қысқаша мазмұны',
   'canvas.ribbon.aiHero.chat.ribbon': 'Чатты импорттау',
   'canvas.ribbon.aiHero.chat.title': 'Сөйлесу тарихын импорттау',
   'canvas.ribbon.aiHero.chat.line1': 'Жұптау кодын пайдаланып оқырманды қосыңыз',
-  'canvas.ribbon.aiHero.chat.line2': 'Бір рет басу арқылы сөйлесулерді импорттаңыз және карталарды жасаңыз',
+  'canvas.ribbon.aiHero.chat.line2':
+    'Бір рет басу арқылы сөйлесулерді импорттаңыз және карталарды жасаңыз',
   'canvas.ribbon.aiHero.classroom.ribbon': 'оқу артефакті',
   'canvas.ribbon.aiHero.classroom.title': '«Ойлау» дәрісханасын ашыңыз',
-  'canvas.ribbon.aiHero.classroom.line1': 'AI мұғаліміне осы ақыл-ой картасының айналасында сөйлесуге рұқсат етіңіз',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'AI мұғаліміне осы ақыл-ой картасының айналасында сөйлесуге рұқсат етіңіз',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Кронштейнді ойып алыңыз',
   'canvas.ribbon.aiHero.learningSheet.title': 'Шұңқыр жақша диаграммасы',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Сыныптағы тәжірибе мен шолу үшін қолайлы кездейсоқ немесе теңшелген ойықтарды таңдаңыз',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Сыныптағы тәжірибе мен шолу үшін қолайлы кездейсоқ немесе теңшелген ойықтарды таңдаңыз',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'миға шабуыл',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI ми шабуылы',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Тармақ ұсыныстарын жасау үшін түйінді таңдаңыз',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'Оны тексеріп, картаға қолданыңыз немесе кенепке сүйреңіз.',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'Оны тексеріп, картаға қолданыңыз немесе кенепке сүйреңіз.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Диалогты өзгерту',
   'canvas.ribbon.aiHero.oneSentence.title': 'Әңгімелесуді өзгерту',
-  'canvas.ribbon.aiHero.oneSentence.line1': 'Тақырыпты немесе өзгерту сұрауын бір сөйлеммен сипаттаңыз',
+  'canvas.ribbon.aiHero.oneSentence.line1':
+    'Тақырыпты немесе өзгерту сұрауын бір сөйлеммен сипаттаңыз',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Карталарды ақылды түрде жасаңыз және реттеңіз',
   'canvas.ribbon.aiHero.link.ribbon': 'кірістіру',
   'canvas.ribbon.aiHero.link.title': 'Сілтеме қосу',
-  'canvas.ribbon.aiHero.link.line1': 'Түйіннің көрсетілетін атауы, толық мекенжай сілтеме белгішесінде жасырылған',
+  'canvas.ribbon.aiHero.link.line1':
+    'Түйіннің көрсетілетін атауы, толық мекенжай сілтеме белгішесінде жасырылған',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'кірістіру',
   'canvas.hero.image.title': 'сурет қосу',
-  'canvas.hero.image.line1': 'Кескін мекенжайын қойыңыз немесе жергілікті компьютерден файлды таңдаңыз',
+  'canvas.hero.image.line1':
+    'Кескін мекенжайын қойыңыз немесе жергілікті компьютерден файлды таңдаңыз',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'кірістіру',
   'canvas.hero.icon.title': 'белгішесін қосыңыз',
@@ -1713,15 +2013,18 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'кірістіру',
   'canvas.hero.math.title': 'Формула енгізу',
-  'canvas.hero.math.line1': 'LaTeX енгізу үшін формула пернетақтасын пайдаланыңыз, содан кейін растаудан кейін түйінді жазыңыз.',
+  'canvas.hero.math.line1':
+    'LaTeX енгізу үшін формула пернетақтасын пайдаланыңыз, содан кейін растаудан кейін түйінді жазыңыз.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'ынтымақтастық',
   'canvas.hero.collab.title': 'Онлайн ынтымақтастық',
-  'canvas.hero.collab.line1': 'Әріптестеріңізді суреттерді бірге өзгертуге шақыру үшін мектепішілік немесе шақыру коды бірлесіп жұмыс істеуді қосыңыз',
+  'canvas.hero.collab.line1':
+    'Әріптестеріңізді суреттерді бірге өзгертуге шақыру үшін мектепішілік немесе шақыру коды бірлесіп жұмыс істеуді қосыңыз',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Экспорттау',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1': 'Оқу парағының тақырыбы мен қағаз опцияларын орнату, алдын ала қарау және экспорттау',
+  'canvas.hero.worksheet.line1':
+    'Оқу парағының тақырыбы мен қағаз опцияларын орнату, алдын ала қарау және экспорттау',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Галерея',
   'canvas.hero.slotFull.title': 'Галерея толы',

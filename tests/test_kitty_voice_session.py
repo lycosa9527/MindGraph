@@ -151,6 +151,46 @@ async def test_hello_and_listen_aliases() -> None:
 
 
 @pytest.mark.asyncio
+async def test_tts_set_enabled_persists_user_default() -> None:
+    """Speaker mute is stored on the account so the next diagram session stays quiet."""
+    sid = _make_session()
+    ctx = KittyWsInboundContext(
+        websocket=MagicMock(),
+        current_user=MagicMock(id=9),
+        diagram_session_id="scope-voice",
+        voice_session_id=sid,
+        hub_session_id="hub",
+        hub=None,
+        agent_session_id="agent",
+        user_id="9",
+    )
+    try:
+        with (
+            patch(
+                "services.kitty.ws.inbound.save_user_kitty_defaults",
+                new_callable=AsyncMock,
+            ) as save_defaults,
+            patch(
+                "services.kitty.ws.inbound.safe_websocket_send",
+                new_callable=AsyncMock,
+            ) as send_ack,
+        ):
+            flow = await dispatch_kitty_ws_inbound_message(
+                ctx,
+                {"type": "tts_set_enabled", "enabled": False},
+            )
+            assert flow == "continue"
+            assert voice_sessions[sid]["_kitty_tts_enabled"] is False
+            save_defaults.assert_awaited_once_with(9, tts_enabled=False)
+            send_ack.assert_awaited()
+            called = send_ack.await_args
+            assert called is not None
+            assert called.args[1] == {"type": "tts_enabled", "enabled": False}
+    finally:
+        voice_sessions.pop(sid, None)
+
+
+@pytest.mark.asyncio
 async def test_asr_start_forwards_opus_format() -> None:
     """asr_start format=opus reaches Fun-ASR; omitted format stays PCM."""
     sid = _make_session()

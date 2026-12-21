@@ -84,6 +84,15 @@ TTL_DIFY_URL_HEALTH = 900  # safety net; poller refreshes every ~120 s by defaul
 TTL_DIFY_HEALTH_POLLER_LOCK = 300  # must exceed worst-case probe cycle duration
 
 # ---------------------------------------------------------------------------
+# MindMate conversation list  (redis_dify_conversation_list_cache.py)
+# Merged web + MindBot catalog. TTL 0 disables the cache.
+# ---------------------------------------------------------------------------
+DIFY_CONVERSATION_LIST = "dify:conversations:user:{user_id}"
+DIFY_CONVERSATION_LIST_GEN = "dify:conversations:user:{user_id}:gen"
+TTL_DIFY_CONVERSATION_LIST = int(os.getenv("DIFY_CONVERSATION_LIST_CACHE_TTL", "45"))
+TTL_DIFY_CONVERSATION_LIST_GEN = max(TTL_DIFY_CONVERSATION_LIST * 4, 300)
+
+# ---------------------------------------------------------------------------
 # Cache loader lock  (redis_cache_loader.py)
 # ---------------------------------------------------------------------------
 CACHE_LOADER_LOCK = "cache:loader:lock"

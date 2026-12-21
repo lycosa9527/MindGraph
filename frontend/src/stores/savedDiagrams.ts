@@ -393,15 +393,35 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
         }
 
         const data: DiagramListResponse = await diagramResponse.json()
+        if (currentAuthUserId() !== requestUserId) {
+          return false
+        }
+        if (folderResponse.ok) {
+          const folderData: DiagramFolderListResponse = await folderResponse.json()
+          folders.value = folderData.folders.map(asDiagramFolder)
+        } else {
+          foldersLoadFailed.value = true
+        }
+
         let merged = [...data.diagrams]
+        const seedFirstPage = diagrams.value.length === 0
+        if (seedFirstPage) {
+          diagrams.value = merged
+          total.value = data.total
+          maxDiagrams.value = data.max_diagrams
+          applyFolderCounts()
+        }
+
         if (data.has_more && merged.length < data.total) {
           const lastPage = Math.max(data.page, Math.ceil(data.total / pageSize))
           const restPages: number[] = []
-          for (let page = data.page + 1; page <= lastPage; page += 1) {
-            restPages.push(page)
+          for (let nextPage = data.page + 1; nextPage <= lastPage; nextPage += 1) {
+            restPages.push(nextPage)
           }
           const restResponses = await Promise.all(
-            restPages.map((page) => authFetch(`/api/diagrams?page=${page}&page_size=${pageSize}`))
+            restPages.map((nextPage) =>
+              authFetch(`/api/diagrams?page=${nextPage}&page_size=${pageSize}`)
+            )
           )
           for (const nextResponse of restResponses) {
             if (!nextResponse.ok) {
@@ -416,19 +436,15 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
         }
 
         if (currentAuthUserId() !== requestUserId) {
+          if (seedFirstPage) {
+            clearListCacheState()
+          }
           return false
         }
 
         diagrams.value = merged
         total.value = data.total
         maxDiagrams.value = data.max_diagrams
-
-        if (folderResponse.ok) {
-          const folderData: DiagramFolderListResponse = await folderResponse.json()
-          folders.value = folderData.folders.map(asDiagramFolder)
-        } else {
-          foldersLoadFailed.value = true
-        }
         applyFolderCounts()
         lastListFetchAt = Date.now()
         listOwnerUserId = requestUserId
@@ -437,6 +453,9 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
       } catch (e) {
         error.value = e instanceof Error ? e.message : 'Failed to load diagrams'
         console.error('[SavedDiagrams] Fetch error:', e)
+        if (currentAuthUserId() !== requestUserId) {
+          clearListCacheState()
+        }
         return false
       } finally {
         isLoading.value = false
@@ -782,6 +801,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
         thumbnail: saved.thumbnail,
         updated_at: saved.updated_at,
         is_pinned: false,
+        folder_id: saved.folder_id ?? null,
         is_learning_sheet: spec.is_learning_sheet === true || spec.isLearningSheet === true,
         source_channel: sourceChannel,
       })

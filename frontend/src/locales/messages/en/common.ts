@@ -309,7 +309,7 @@ export default {
   'settings.language.canvasInputLaptop': 'Laptop',
   'settings.language.canvasInputMobile': 'Mobile',
   'settings.language.canvasInputBoard': 'Tablet / Board',
-  'settings.language.canvasInputHint': 'Saved on this device. Mouse: click to select, wheel zoom, hold the wheel to pan, drag left or right to delete, drag up or down to add a same-level node. Laptop: one finger selects, wheel or pinch to zoom, hold the wheel or two fingers to pan. Mobile: one finger pans, pinch to zoom, long-press then drag a node. Tablet / board: long-press then drag a node, hold the wheel or two fingers to pan, wheel or pinch to zoom, slash to add or delete.',
+  'settings.language.canvasInputHint': 'Saved on this device. Mouse: click to select, wheel zoom, hold the wheel to pan, Ctrl-drag to box-select, drag left or right to delete, drag up or down to add a same-level node. Laptop: tap to select, drag a node, drag to box-select, two-finger swipe to pan, pinch to zoom, two-finger tap for the menu, double-tap empty to fit. Mobile: one finger pans, pinch to zoom, long-press then drag a node. Tablet / board: long-press then drag a node, two-finger drag to pan, pinch to zoom, one-finger drag on empty to box-select, slash to add or delete.',
   'settings.language.bilingualUi': 'Bilingual interface',
   'settings.language.bilingualUiOff': 'Off',
   'settings.language.bilingualUiOn': 'On',

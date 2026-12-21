@@ -101,7 +101,6 @@ const props = defineProps<{
   orgExpiresAt?: string | null
   orgSchoolTier?: string | null
   orgExtraMemberSeats?: number
-  orgTeachingDesignTemplateKey?: string | null
   orgCustomLlmApiType?: string | null
   orgCustomLlmBaseUrl?: string | null
   orgCustomLlmApiKeyMasked?: string | null
@@ -330,7 +329,6 @@ const deleteLoading = ref(false)
 const expiresAtEdit = ref<string | null>(null)
 const schoolTierEdit = ref<SchoolTier>('trial')
 const extraMemberSeatsEdit = ref(0)
-const teachingDesignTemplateKeyEdit = ref('system')
 
 const selectedTierLimits = computed(() => SCHOOL_TIER_LIMITS[schoolTierEdit.value])
 
@@ -626,7 +624,6 @@ async function saveGeneralSettings() {
         expires_at: expiresAtPayload,
         school_tier: schoolTierEdit.value,
         extra_member_seats: schoolTierEdit.value === 'trial' ? 0 : extraMemberSeatsEdit.value,
-        teaching_design_template_key: teachingDesignTemplateKeyEdit.value,
         ...(orgGeneralTabRef.value?.getCustomLlmPayload() ?? {}),
       },
     })
@@ -638,9 +635,6 @@ async function saveGeneralSettings() {
     if (typeof savedExtra === 'number' && Number.isFinite(savedExtra)) {
       extraMemberSeatsEdit.value = Math.max(0, Math.trunc(savedExtra))
     }
-    const savedTemplate = updated.teaching_design_template_key
-    teachingDesignTemplateKeyEdit.value =
-      typeof savedTemplate === 'string' && savedTemplate.trim() ? savedTemplate.trim() : 'system'
     const savedSubdomain = updated.public_subdomain
     publicSubdomainEdit.value =
       typeof savedSubdomain === 'string' && savedSubdomain.trim() ? savedSubdomain.trim() : ''
@@ -759,7 +753,6 @@ watch(
         expiresAtEdit.value = parseExpiresAtToDate(props.orgExpiresAt)
         schoolTierEdit.value = normalizeSchoolTier(props.orgSchoolTier)
         extraMemberSeatsEdit.value = Math.max(0, Math.trunc(props.orgExtraMemberSeats ?? 0))
-        teachingDesignTemplateKeyEdit.value = props.orgTeachingDesignTemplateKey?.trim() || 'system'
         loadGeneralTabData()
       }
     } else {
@@ -811,7 +804,6 @@ watch(
       props.orgExpiresAt,
       props.orgSchoolTier,
       props.orgExtraMemberSeats,
-      props.orgTeachingDesignTemplateKey,
       props.userId,
       props.userName,
     ] as const,
@@ -831,7 +823,6 @@ watch(
       expiresAtEdit.value = parseExpiresAtToDate(props.orgExpiresAt)
       schoolTierEdit.value = normalizeSchoolTier(props.orgSchoolTier)
       extraMemberSeatsEdit.value = Math.max(0, Math.trunc(props.orgExtraMemberSeats ?? 0))
-      teachingDesignTemplateKeyEdit.value = props.orgTeachingDesignTemplateKey?.trim() || 'system'
       if (schoolDialogTab.value === 'general') {
         loadGeneralTabData()
       }
@@ -1016,7 +1007,6 @@ onBeforeUnmount(() => {
               v-model:expires-at-edit="expiresAtEdit"
               v-model:school-tier-edit="schoolTierEdit"
               v-model:extra-member-seats-edit="extraMemberSeatsEdit"
-              v-model:teaching-design-template-key-edit="teachingDesignTemplateKeyEdit"
               v-model:pending-manager-ids="pendingManagerIds"
               :org-id="orgId"
               :org-name="orgName"

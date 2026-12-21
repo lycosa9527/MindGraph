@@ -125,6 +125,15 @@ export function handleKittyServerMessage(
       eventBus.emit('voice:connected', { sessionId: String(data.session_id ?? '') })
       break
 
+    case 'tts_enabled':
+      {
+        const kittySession = useKittySessionStore()
+        if (typeof data.enabled === 'boolean') {
+          kittySession.setTtsEnabled(data.enabled)
+        }
+      }
+      break
+
     case 'llm_model_update': {
       void applyKittyRemoteLlmModel(data.selected_llm_model)
       break

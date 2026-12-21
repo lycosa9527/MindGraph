@@ -334,5 +334,8 @@ export default {
   'sidebar.resource.empty': '暂无资源',
   'sidebar.resource.searchEmpty': '没有匹配的资源',
   'sidebar.resource.searchPlaceholder': '搜索资源名称、关键词',
+  'sidebar.resource.viewMode': '显示方式',
+  'sidebar.resource.viewThumbnail': '缩略图',
+  'sidebar.resource.viewList': '列表',
   'sidebar.resource.sectionEmpty': '这一类还没有',
 } as const

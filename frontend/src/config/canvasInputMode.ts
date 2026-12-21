@@ -55,14 +55,21 @@ export function canvasInputUsesSlash(mode: CanvasInputMode): boolean {
   return mode === 'mouse' || mode === 'board'
 }
 
+/** Laptop and tablet / board pan with a two-finger trackpad swipe. */
+export function canvasInputUsesTrackpadPan(mode: CanvasInputMode): boolean {
+  return mode === 'laptop' || mode === 'board'
+}
+
 /**
  * Attach the touch pan/pinch layer.
- * Board and mobile always listen. Mouse and laptop listen only when the hardware has a touch screen.
+ * Board and mobile always listen. Laptop listens when the screen is touch.
+ * Mouse stays on pointer, wheel, and slash.
  */
 export function shouldAttachCanvasTouchLayer(
   mode: CanvasInputMode,
   maxTouchPoints: number
 ): boolean {
   if (mode === 'mobile' || mode === 'board') return true
-  return maxTouchPoints >= 2
+  if (mode === 'laptop') return maxTouchPoints >= 2
+  return false
 }

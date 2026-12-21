@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import re
+from collections.abc import Mapping
 
 from docx import Document as create_document
 from docx.document import Document as DocumentType
@@ -15,68 +16,34 @@ from docx.styles.style import ParagraphStyle
 from docx.text.paragraph import Paragraph
 from docx.text.run import Run
 
+from services.mindmate.reply_markdown_clean import visible_reply_markdown
+from services.mindmate.reply_markdown_hyperlink import add_markdown_hyperlink
 from services.mindmate.reply_markdown_inline import (
     InlineSpan,
     clean_docx_text,
-    inline_plain_text,
     linearize_latex,
     parse_inline,
 )
+from services.mindmate.reply_markdown_title import (
+    normalize_title_phrase,
+    reply_docx_filename,
+    stated_reply_title,
+)
+from services.utils.error_types import FILE_IO_ERRORS
 
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+_SETEXT_RE = re.compile(r"^(=+|-+)\s*$")
 _LIST_RE = re.compile(r"^([ \t]*)([-+*]|\d{1,3}[.)])\s+(.*?)\s*$")
 _HR_RE = re.compile(r"^([-*_])\1{2,}\s*$")
-_TABLE_ROW_RE = re.compile(r"^\s*\|.+\|\s*$")
 _TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$")
 _BOLD_TITLE_RE = re.compile(r"^\*\*(.+)\*\*$")
-_SAFE_NAME = re.compile(r"[^\w\-.\u4e00-\u9fff]+", re.UNICODE)
-_TITLE_BOOK_LINE_RE = re.compile(r"^[《“\"]([^》”\"]{1,40})[》”\"]\s*教学设计")
-_LESSON_NAME_RE = re.compile(r"^(?:课例名称|课题名称|课程名称|课题|课名|题目|标题)\s*[：:]\s*(.+)$")
-_LABEL_PREFIX_RE = re.compile(r"^(?:标题|题目|课题名称|课例名称|课程名称|课题|课名)\s*[：:]\s*")
-_OUTLINE_PREFIX_RE = re.compile(
-    r"^(?:(?:[0-9]{1,2}|[一二三四五六七八九十]+)\s*[、.．)）]|[（(][0-9一二三四五六七八九十]+[)）])"
-)
-_CLAUSE_PUNCT_RE = re.compile(r"[。！？；：:，,]")
-_EDGE_PUNCT = "。！？；：:，,.!?;、\"'“”「」"
-_TITLE_MAX_CHARS = 18
-_OPENING_LINES = 16
-_GENERIC_DOCX_STEMS = frozenset(
-    {
-        "基本信息",
-        "摘要",
-        "总结",
-        "教学内容分析",
-        "学习者分析",
-        "学习目标及重难点",
-        "学习目标",
-        "思维训练点",
-        "学习活动设计",
-        "课例结构",
-        "板书设计",
-        "作业与拓展学习设计",
-        "作业与拓展",
-        "素材设计",
-        "研讨文档",
-        "教学设计",
-        "导入",
-        "新授",
-        "练习",
-        "小结",
-        "反思",
-        "教学过程",
-        "教学反思",
-        "学情分析",
-        "教材分析",
-        "教学目标",
-        "教学重难点",
-        "设计意图",
-        "附录",
-    }
-)
+_REF_DEF_RE = re.compile(r"^\[([^\]]+)\]:\s+(\S+)")
+_REF_USE_RE = re.compile(r"(!?)\[([^\]]*)\]\[([^\]]*)\]")
 _MATH_FONT = "Cambria Math"
 _CODE_FONT = "Consolas"
 _ORDERED_HANG_CM = 1.0
 _BULLET_HANG_CM = 0.6
+_IMAGE_WIDTH_CM = 14.5
 _INK = RGBColor(0x1C, 0x19, 0x17)
 _INK_STYLES = (
     "Normal",
@@ -88,90 +55,27 @@ _INK_STYLES = (
     "Heading 6",
 )
 
-
-def sanitize_docx_stem(name: str, fallback: str) -> str:
-    """Keep a short filename stem that is safe on disk and in headers."""
-    cleaned = _SAFE_NAME.sub("-", (name or "").strip())[:80].strip("-.")
-    return cleaned or fallback
-
-
-def reply_docx_filename(markdown: str, fallback: str) -> str:
-    """Name the file from a stated lesson title, or the caller fallback."""
-    return f"{stated_reply_title(markdown) or fallback}.docx"
+__all__ = [
+    "build_markdown_docx",
+    "normalize_title_phrase",
+    "reply_docx_filename",
+    "stated_reply_title",
+]
 
 
-def normalize_title_phrase(text: str) -> str:
-    """One line into a filename stem. Section labels and sentences return empty."""
-    raw = (text or "").strip()
-    if not raw:
-        return ""
-    line = _LABEL_PREFIX_RE.sub("", raw.splitlines()[0].strip().strip("\"'“”"), count=1).strip()
-    return _book_title_stem(line) or _title_phrase_stem(line)
-
-
-def stated_reply_title(markdown: str) -> str:
-    """Lesson title written at the top. Later section headings are not titles."""
-    opening = [line.strip() for line in (markdown or "").splitlines() if line.strip()]
-    opening = opening[:_OPENING_LINES]
-    for line in opening:
-        stem = _book_title_stem(line) or _lesson_field_stem(line)
-        if stem:
-            return stem
-    for line in opening:
-        phrase = _section_phrase(line)
-        if phrase is None:
-            continue
-        return _book_title_stem(phrase) or _title_phrase_stem(phrase)
-    return ""
-
-
-def _book_title_stem(line: str) -> str:
-    match = _TITLE_BOOK_LINE_RE.match(line.strip())
-    if match is None:
-        return ""
-    stem = sanitize_docx_stem(f"{match.group(1).strip()}教学设计", "")
-    if not stem or stem in _GENERIC_DOCX_STEMS:
-        return ""
-    return stem
-
-
-def _lesson_field_stem(line: str) -> str:
-    match = _LESSON_NAME_RE.match(line.strip())
-    if match is None:
-        return ""
-    return normalize_title_phrase(match.group(1))
-
-
-def _section_phrase(line: str) -> str | None:
-    heading = _HEADING_RE.match(line.strip())
-    if heading:
-        return heading.group(2)
-    return _bold_title(line)
-
-
-def _title_phrase_stem(text: str) -> str:
-    plain = inline_plain_text(text or "").strip().strip(_EDGE_PUNCT).lstrip("#").strip()
-    if not plain or _OUTLINE_PREFIX_RE.match(plain) or _CLAUSE_PUNCT_RE.search(plain):
-        return ""
-    stem = sanitize_docx_stem(plain, "")
-    if not stem or stem in _GENERIC_DOCX_STEMS or "-" in stem:
-        return ""
-    if len(stem) < 2 or len(stem) > _TITLE_MAX_CHARS:
-        return ""
-    return stem
-
-
-def build_markdown_docx(markdown: str) -> bytes:
-    """Write headings, lists, tables, and formulas into a new docx."""
+def build_markdown_docx(markdown: str, images: Mapping[str, bytes] | None = None) -> bytes:
+    """Write headings, lists, tables, images, and formulas into a new docx."""
     document = create_document()
     _apply_ink_styles(document)
-    lines = (markdown or "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    loaded = dict(images or {})
+    visible = visible_reply_markdown(markdown)
+    lines = _expand_reference_links(visible).replace("\r\n", "\n").replace("\r", "\n").split("\n")
     index = 0
     while index < len(lines):
         if not lines[index].strip():
             index += 1
             continue
-        next_index = _write_block(document, lines, index)
+        next_index = _write_block(document, lines, index, loaded)
         if next_index <= index:
             index += 1
             continue
@@ -183,32 +87,64 @@ def build_markdown_docx(markdown: str) -> bytes:
     return buffer.getvalue()
 
 
-def _write_block(document: DocumentType, lines: list[str], index: int) -> int:
+def _expand_reference_links(markdown: str) -> str:
+    defs: dict[str, str] = {}
+    kept: list[str] = []
+    for line in (markdown or "").splitlines():
+        match = _REF_DEF_RE.match(line.strip())
+        if match:
+            defs[match.group(1).strip().lower()] = match.group(2)
+            continue
+        kept.append(line)
+    text = "\n".join(kept)
+
+    def _replace(match: re.Match[str]) -> str:
+        label = match.group(2)
+        key = (match.group(3) or label).strip().lower()
+        url = defs.get(key)
+        if not url:
+            return match.group(0)
+        return f"{match.group(1)}[{label}]({url})"
+
+    return _REF_USE_RE.sub(_replace, text)
+
+
+def _write_block(
+    document: DocumentType,
+    lines: list[str],
+    index: int,
+    images: dict[str, bytes],
+) -> int:
     line = lines[index]
     if _opening_fence(line):
         return _write_fence(document, lines, index)
     if _is_table(lines, index):
-        return _write_table(document, lines, index)
+        return _write_table(document, lines, index, images)
     heading = _HEADING_RE.match(line.strip())
     if heading:
-        _write_heading(document, len(heading.group(1)), heading.group(2).strip())
+        _write_heading(document, len(heading.group(1)), heading.group(2).strip(), images)
         return index + 1
+    setext = _setext_level(lines, index)
+    if setext is not None:
+        _write_heading(document, setext, line.strip(), images)
+        return index + 2
     if _HR_RE.match(line.strip()):
         _write_rule(document)
         return index + 1
     if line.lstrip().startswith(">"):
-        return _write_quote(document, lines, index)
+        return _write_quote(document, lines, index, images)
     if _LIST_RE.match(line):
-        return _write_list(document, lines, index)
+        return _write_list(document, lines, index, images)
+    if _is_indented_code(line):
+        return _write_indented_code(document, lines, index)
     title = _bold_title(line)
     if title is not None:
-        _write_heading(document, 2, title)
+        _write_heading(document, 2, title, images)
         return index + 1
     display_end = _write_display_math(document, lines, index)
     if display_end is not None:
         return display_end
-    _write_paragraph(document, line.strip())
-    return index + 1
+    return _write_paragraph_run(document, lines, index, images)
 
 
 def _apply_ink_styles(document: DocumentType) -> None:
@@ -224,32 +160,70 @@ def _ink(run: Run) -> None:
     run.font.color.rgb = _INK
 
 
-def _write_heading(document: DocumentType, level: int, text: str) -> None:
+def _write_heading(document: DocumentType, level: int, text: str, images: dict[str, bytes]) -> None:
     style = f"Heading {min(max(level, 1), 6)}"
     paragraph = document.add_paragraph(style=style)
-    _write_spans(paragraph, parse_inline(text))
+    _write_spans(paragraph, parse_inline(text), images)
 
 
-def _write_paragraph(document: DocumentType, text: str, *, quote: bool = False) -> None:
+def _write_paragraph(
+    document: DocumentType,
+    text: str,
+    images: dict[str, bytes],
+    *,
+    quote: bool = False,
+) -> None:
     paragraph = document.add_paragraph()
     if quote:
         paragraph.paragraph_format.left_indent = Cm(0.75)
-    spans = parse_inline(text, italic=quote)
-    if _is_display_math(text, spans):
+    chunks = text.split("\n")
+    spans = parse_inline(chunks[0], italic=quote)
+    if len(chunks) == 1 and _is_display_math(chunks[0], spans):
         paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    _write_spans(paragraph, spans)
+    _write_spans(paragraph, spans, images)
+    for chunk in chunks[1:]:
+        paragraph.add_run().add_break()
+        _write_spans(paragraph, parse_inline(chunk, italic=quote), images)
 
 
-def _write_quote(document: DocumentType, lines: list[str], index: int) -> int:
-    while index < len(lines) and lines[index].lstrip().startswith(">"):
-        body = re.sub(r"^\s*>\s?", "", lines[index]).strip()
-        if body:
-            _write_paragraph(document, body, quote=True)
+def _write_paragraph_run(
+    document: DocumentType,
+    lines: list[str],
+    index: int,
+    images: dict[str, bytes],
+) -> int:
+    parts = [lines[index].rstrip()]
+    index += 1
+    while index < len(lines) and lines[index].strip() and not _starts_block(lines, index):
+        parts.append(lines[index].rstrip())
         index += 1
+    _write_paragraph(document, "\n".join(parts), images)
     return index
 
 
-def _write_list(document: DocumentType, lines: list[str], index: int) -> int:
+def _write_quote(
+    document: DocumentType,
+    lines: list[str],
+    index: int,
+    images: dict[str, bytes],
+) -> int:
+    parts: list[str] = []
+    while index < len(lines) and lines[index].lstrip().startswith(">"):
+        body = re.sub(r"^\s*>\s?", "", lines[index]).rstrip()
+        if body:
+            parts.append(body)
+        index += 1
+    if parts:
+        _write_paragraph(document, "\n".join(parts), images, quote=True)
+    return index
+
+
+def _write_list(
+    document: DocumentType,
+    lines: list[str],
+    index: int,
+    images: dict[str, bytes],
+) -> int:
     while index < len(lines):
         match = _LIST_RE.match(lines[index])
         if match is None:
@@ -260,7 +234,7 @@ def _write_list(document: DocumentType, lines: list[str], index: int) -> int:
         while index < len(lines) and _is_list_continuation(lines[index]):
             extras.append(lines[index].strip())
             index += 1
-        _write_list_item(document, indent, marker, body, extras)
+        _write_list_item(document, indent, marker, body, extras, images)
     return index
 
 
@@ -270,6 +244,7 @@ def _write_list_item(
     marker: str,
     body: str,
     extras: list[str],
+    images: dict[str, bytes],
 ) -> None:
     ordered = marker[:1].isdigit()
     task, rest = _split_task(body)
@@ -287,10 +262,10 @@ def _write_list_item(
     else:
         prefix = "• "
     _ink(paragraph.add_run(clean_docx_text(prefix)))
-    _write_spans(paragraph, parse_inline(rest))
+    _write_spans(paragraph, parse_inline(rest), images)
     for extra in extras:
         paragraph.add_run().add_break()
-        _write_spans(paragraph, parse_inline(extra))
+        _write_spans(paragraph, parse_inline(extra), images)
 
 
 def _write_fence(document: DocumentType, lines: list[str], index: int) -> int:
@@ -299,21 +274,38 @@ def _write_fence(document: DocumentType, lines: list[str], index: int) -> int:
         return index + 1
     index += 1
     while index < len(lines) and not _closing_fence(lines[index], marker):
-        paragraph = document.add_paragraph()
-        run = paragraph.add_run(clean_docx_text(lines[index]))
-        _ink(run)
-        run.font.name = _CODE_FONT
-        run.font.size = Pt(10)
+        _write_code_line(document, lines[index])
         index += 1
     if index < len(lines):
         index += 1
     return index
 
 
-def _write_table(document: DocumentType, lines: list[str], index: int) -> int:
+def _write_indented_code(document: DocumentType, lines: list[str], index: int) -> int:
+    while index < len(lines) and (_is_indented_code(lines[index]) or not lines[index].strip()):
+        if lines[index].strip():
+            _write_code_line(document, _strip_code_indent(lines[index]))
+        index += 1
+    return index
+
+
+def _write_code_line(document: DocumentType, text: str) -> None:
+    paragraph = document.add_paragraph()
+    run = paragraph.add_run(clean_docx_text(text))
+    _ink(run)
+    run.font.name = _CODE_FONT
+    run.font.size = Pt(10)
+
+
+def _write_table(
+    document: DocumentType,
+    lines: list[str],
+    index: int,
+    images: dict[str, bytes],
+) -> int:
     rows = [_split_cells(lines[index])]
     index += 2
-    while index < len(lines) and _TABLE_ROW_RE.match(lines[index]):
+    while index < len(lines) and _is_table_row(lines[index]):
         rows.append(_split_cells(lines[index]))
         index += 1
     width = max(len(row) for row in rows)
@@ -323,7 +315,7 @@ def _write_table(document: DocumentType, lines: list[str], index: int) -> int:
         for col_index in range(width):
             source = row[col_index] if col_index < len(row) else ""
             paragraph = table.cell(row_index, col_index).paragraphs[0]
-            _write_spans(paragraph, parse_inline(source, bold=row_index == 0))
+            _write_spans(paragraph, parse_inline(source, bold=row_index == 0), images)
     return index
 
 
@@ -341,12 +333,18 @@ def _write_rule(document: DocumentType) -> None:
     properties.append(borders)
 
 
-def _write_spans(paragraph: Paragraph, spans: list[InlineSpan]) -> None:
+def _write_spans(paragraph: Paragraph, spans: list[InlineSpan], images: dict[str, bytes]) -> None:
     if not spans:
         if not paragraph.runs:
             paragraph.add_run("")
         return
     for span in spans:
+        if span.image:
+            _write_image_span(paragraph, span, images)
+            continue
+        if span.link:
+            add_markdown_hyperlink(paragraph, span)
+            continue
         run = paragraph.add_run(clean_docx_text(span.text))
         _ink(run)
         if span.bold:
@@ -359,14 +357,77 @@ def _write_spans(paragraph: Paragraph, spans: list[InlineSpan]) -> None:
             run.font.name = _CODE_FONT
         elif span.math:
             run.font.name = _MATH_FONT
-        if span.link and span.link not in span.text:
-            _ink(paragraph.add_run(clean_docx_text(f" ({span.link})")))
+
+
+def _write_image_span(paragraph: Paragraph, span: InlineSpan, images: dict[str, bytes]) -> None:
+    data = images.get(span.image)
+    if data and _embed_picture(paragraph, data):
+        if span.text:
+            _ink(paragraph.add_run(clean_docx_text(f" {span.text}")))
+        return
+    label = _missing_image_label(span)
+    if not label:
+        return
+    _ink(paragraph.add_run(clean_docx_text(label)))
+    if span.image and span.image not in label and not _internal_image_url(span.image):
+        _ink(paragraph.add_run(clean_docx_text(f" ({span.image})")))
+
+
+def _missing_image_label(span: InlineSpan) -> str:
+    if span.text:
+        return span.text
+    if _internal_image_url(span.image):
+        return ""
+    return span.image
+
+
+def _internal_image_url(url: str) -> bool:
+    lowered = (url or "").lower()
+    return "/api/temp_images/" in lowered or lowered.startswith("mg:")
+
+
+def _embed_picture(paragraph: Paragraph, data: bytes) -> bool:
+    try:
+        paragraph.add_run().add_picture(io.BytesIO(data), width=Cm(_IMAGE_WIDTH_CM))
+    except FILE_IO_ERRORS:
+        return False
+    return True
+
+
+def _starts_block(lines: list[str], index: int) -> bool:
+    line = lines[index]
+    if _opening_fence(line) or _is_table(lines, index) or _HEADING_RE.match(line.strip()):
+        return True
+    if _setext_level(lines, index) is not None or _HR_RE.match(line.strip()):
+        return True
+    if line.lstrip().startswith(">") or _LIST_RE.match(line) or _is_indented_code(line):
+        return True
+    if _bold_title(line) is not None:
+        return True
+    stripped = line.strip()
+    return stripped.startswith("$$") or stripped.startswith(r"\[")
+
+
+def _setext_level(lines: list[str], index: int) -> int | None:
+    if index + 1 >= len(lines) or not lines[index].strip():
+        return None
+    underline = _SETEXT_RE.match(lines[index + 1].strip())
+    if underline is None:
+        return None
+    if _HEADING_RE.match(lines[index].strip()) or _LIST_RE.match(lines[index]):
+        return None
+    return 1 if underline.group(1).startswith("=") else 2
 
 
 def _is_table(lines: list[str], index: int) -> bool:
     if index + 1 >= len(lines):
         return False
-    return _TABLE_ROW_RE.match(lines[index]) is not None and _TABLE_SEP_RE.match(lines[index + 1]) is not None
+    return _is_table_row(lines[index]) and _TABLE_SEP_RE.match(lines[index + 1]) is not None
+
+
+def _is_table_row(line: str) -> bool:
+    stripped = line.strip()
+    return "|" in stripped and not stripped.startswith("#")
 
 
 def _split_cells(line: str) -> list[str]:
@@ -411,6 +472,20 @@ def _is_list_continuation(line: str) -> bool:
     if _HEADING_RE.match(line.strip()) or _opening_fence(line) or line.lstrip().startswith(">"):
         return False
     return line.startswith((" ", "\t"))
+
+
+def _is_indented_code(line: str) -> bool:
+    if _LIST_RE.match(line):
+        return False
+    return line.startswith("    ") or line.startswith("\t")
+
+
+def _strip_code_indent(line: str) -> str:
+    if line.startswith("\t"):
+        return line[1:]
+    if line.startswith("    "):
+        return line[4:]
+    return line
 
 
 def _bold_title(line: str) -> str | None:
@@ -474,13 +549,15 @@ def _write_math_paragraph(document: DocumentType, body: str) -> None:
         return
     paragraph = document.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    _write_spans(paragraph, [InlineSpan(linear, math=True)])
+    _write_spans(paragraph, [InlineSpan(linear, math=True)], {})
 
 
 def _document_has_text(document: DocumentType) -> bool:
     if any(paragraph.text.strip() for paragraph in document.paragraphs):
         return True
-    return bool(document.tables)
+    if document.tables or document.inline_shapes:
+        return True
+    return False
 
 
 def _opening_fence(line: str) -> str | None:

@@ -31,6 +31,7 @@ _STATUS_FOR_CODE = {
     "empty_image": 400,
     "unsupported_image": 400,
     "not_a_diagram": 422,
+    "content_too_long": 413,
     "vision_unauthorized": 502,
     "vision_failed": 502,
     "library_full": 409,

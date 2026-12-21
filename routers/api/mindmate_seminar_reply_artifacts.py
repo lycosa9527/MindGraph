@@ -21,8 +21,7 @@ from services.features.mindmate_seminar.transcript_visuals import (
     list_transcript_visuals,
     merge_diagram_visuals,
 )
-from services.mindmate.teaching_design_template_store import DOCX_READ_ERRORS
-from services.utils.error_types import DATABASE_ERRORS
+from services.utils.error_types import DATABASE_ERRORS, FILE_IO_ERRORS
 from utils.auth import get_current_user
 
 router = APIRouter()
@@ -113,7 +112,7 @@ async def create_seminar_reply_artifact(
             exc,
         )
         raise _http_error(exc) from exc
-    except (FileNotFoundError, *DOCX_READ_ERRORS) as exc:
+    except FILE_IO_ERRORS as exc:
         reason = seminar_file_failure_reason(exc)
         if reason in {"name_too_long", "permission_denied"}:
             logger.warning(

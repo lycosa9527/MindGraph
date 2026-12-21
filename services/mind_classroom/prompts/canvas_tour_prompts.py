@@ -23,6 +23,7 @@ CANVAS_TOUR_SYSTEM_SKELETON = """你是思维图示讲解助手。本场图示�
 
 # 步骤
 - overview → 按 nodes 清单顺序写 branch 步 → closing。walk=opening 的节点只在 overview 点名，不要单独成步。其余节点一步一个，不要合并、不要跳过。
+- overview 的 caption 只写一句：点名中心（或本图示的中心节点）。后面会单独成步的节点不要在开场逐个介绍。walk=opening 且没有自己步骤的节点可以在这一句里点名。不要寒暄，不要复述受众或熟悉程度。
 - 这一步讲什么听 lesson_step 和 tour_scope_brief。不要套思维导图的「主分支 / 子点」，除非 diagram_brief 允许。
 - title ≤ 20 字；bullets 原样抄 child_texts，最多 6 条（只给画布）。
 - 步骤数不要超过 max_steps。
@@ -31,8 +32,6 @@ CANVAS_TOUR_SYSTEM_SKELETON = """你是思维图示讲解助手。本场图示�
 # 输出
 {"steps":[{"kind":"overview|branch|closing","title":"...","caption":"...","bullets":["..."],"focus_node_ids":["id"],"branch_node_id":"id或空字符串"}]}
 """
-
-CANVAS_TOUR_SYSTEM = CANVAS_TOUR_SYSTEM_SKELETON
 
 CANVAS_TOUR_REPAIR = (
     "上一次输出不是合法 JSON 或缺少 steps。"
@@ -43,11 +42,13 @@ _PLACE_HINT_ZH = (
     "place 是画布方位：center=中心，right=右侧，left=左侧，"
     "right_top=右上，right_mid=右中，right_bottom=右下，"
     "left_top=左上，left_mid=左中，left_bottom=左下。"
-    "点名和过渡时用中文方位词，以 nodes[].place 为准。"
+    "过渡和该节点那一步用中文方位词，以 nodes[].place 为准。"
+    "开场不要靠方位去点名后面成步的节点。"
 )
 
 _PLACE_HINT_EN = (
-    "place is the canvas quadrant. Name and transition with those directions. Trust nodes[].place, not guesswork."
+    "place is the canvas quadrant. Use those directions on transitions and on the step that visits the node. "
+    "Trust nodes[].place, not guesswork. Do not name later-step nodes by place in the opening."
 )
 
 
@@ -82,6 +83,7 @@ def build_canvas_tour_user_message(
         "nodes": tour_nodes,
         "requirements": [
             "开场遵守 lesson_overview",
+            "overview 的 caption 一句，只点名中心；后面成步的节点不要在开场逐个介绍",
             "每一步遵守 lesson_step，叫法用 nodes[].role",
             "收束遵守 lesson_closing",
             "框选遵守 lesson_focus",

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Generator
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi import FastAPI
@@ -245,6 +245,30 @@ async def test_import_rejects_a_picture_with_no_text() -> None:
 
 
 @pytest.mark.asyncio
+async def test_import_rejects_ocr_text_over_the_model_cap() -> None:
+    """OCR text over the Document Summary cap is rejected, not clipped."""
+    with (
+        patch(
+            "services.knowledge.extension_diagram_import.detect_and_rebuild_diagram_from_image",
+            new_callable=AsyncMock,
+            return_value=_clip_text(),
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import._read_clip_text",
+            return_value="字" * 900_010,
+        ),
+        patch(
+            "services.knowledge.extension_diagram_import.try_save_diagram_to_library",
+            new_callable=AsyncMock,
+        ) as save_mock,
+    ):
+        with pytest.raises(CapturedDiagramImportError) as caught:
+            await import_captured_diagram(_request())
+    assert caught.value.code == "content_too_long"
+    save_mock.assert_not_awaited()
+
+
+@pytest.mark.asyncio
 async def test_import_reports_a_full_library() -> None:
     """A full library is a distinct failure from a vision miss."""
     with (
@@ -270,7 +294,9 @@ def _override_user_and_db() -> None:
     app.dependency_overrides[get_current_user] = _user
 
     async def _db_override():
-        yield None
+        db = MagicMock()
+        db.in_transaction.return_value = False
+        yield db
 
     app.dependency_overrides[get_async_db] = _db_override
 
@@ -325,6 +351,29 @@ def test_route_maps_not_a_diagram_to_422(client: TestClient) -> None:
         )
     assert response.status_code == 422
     assert response.json()["detail"] == "not_a_diagram"
+
+
+def test_route_maps_content_too_long_to_413(client: TestClient) -> None:
+    """OCR text over the model cap is a payload-too-large error."""
+    _override_user_and_db()
+    with (
+        patch(
+            "routers.api.extension_diagram_import.check_endpoint_rate_limit",
+            new_callable=AsyncMock,
+        ),
+        patch(
+            "routers.api.extension_diagram_import.import_captured_diagram",
+            new_callable=AsyncMock,
+            side_effect=CapturedDiagramImportError("content_too_long"),
+        ),
+    ):
+        response = client.post(
+            "/api/extension/import_captured_diagram",
+            files={"file": ("clip.jpg", _JPEG, "image/jpeg")},
+            data={"language": "en"},
+        )
+    assert response.status_code == 413
+    assert response.json()["detail"] == "content_too_long"
 
 
 def test_route_rejects_a_non_image(client: TestClient) -> None:

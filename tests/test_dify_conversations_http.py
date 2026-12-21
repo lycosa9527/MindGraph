@@ -108,7 +108,7 @@ def test_conversation_list_returns_503_when_dify_is_restarting(
     client: TestClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Listing history during a Dify restart fails closed instead of returning no rows."""
+    """Listing history during a Dify restart falls back to locally recorded chats."""
     app.dependency_overrides[get_current_user] = _make_user
 
     async def _fake_db():
@@ -120,11 +120,32 @@ def test_conversation_list_returns_503_when_dify_is_restarting(
         raise DifyAPIError("HTTP 502", status_code=502)
 
     monkeypatch.setattr(
-        "routers.api.dify_conversations.list_unified_conversations",
+        "routers.api.dify_conversations.list_cached_unified_conversations",
         _raise_outage,
+    )
+
+    async def _local_rows(*_args, **_kwargs):
+        return [
+            {
+                "id": "local-1",
+                "name": "Saved chat",
+                "created_at": 1,
+                "updated_at": 2,
+                "channel": "web",
+                "dify_user": "mg_user_3",
+                "server": 1,
+                "mindbot_config_id": None,
+            }
+        ]
+
+    monkeypatch.setattr(
+        "routers.api.dify_conversations.list_local_mindmate_conversations",
+        _local_rows,
     )
 
     response = client.get("/api/dify/conversations?limit=20", headers={"X-Language": "zh"})
 
-    assert response.status_code == 503
-    assert "暂时不可用" in response.json()["detail"]
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["success"] is True
+    assert payload["data"][0]["id"] == "local-1"

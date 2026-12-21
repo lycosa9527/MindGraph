@@ -29,6 +29,7 @@ export interface UseDiagramCanvasVueFlowUiOptions {
   /**
    * Canvas input profile. Laptop (default) keeps always-on marquee; mouse and
    * tablet/board reserve plain left-drag for slash, so box select needs Control.
+   * Mobile pans with one finger, so box select stays off.
    */
   inputMode?: Ref<CanvasInputMode>
 }
@@ -185,7 +186,7 @@ export function useDiagramCanvasVueFlowUi(
    * Separate from selectNodesOnDrag.
    * Laptop (default): always-on marquee — plain left-drag box-selects.
    * Mouse / board: Control + drag, so plain left-drag can still slash.
-   * Phone page pans on the primary button, so box select stays off there.
+   * Mobile pans with one finger, so box select stays off.
    */
   const selectionKeyCode = computed<true | CanvasGroupSelectKey | null>(() => {
     if (interactionHeld()) return null
@@ -196,6 +197,7 @@ export function useDiagramCanvasVueFlowUi(
     if (presentationDiagramEditLocked.value) return null
     if (handToolActive.value || presentationHandPanMode.value) return null
     const mode = inputMode?.value ?? 'laptop'
+    if (mode === 'mobile') return null
     // Slash owns the unmodified left-drag — require Control for marquee.
     if (canvasInputUsesSlash(mode)) return CANVAS_GROUP_SELECT_KEY
     return true

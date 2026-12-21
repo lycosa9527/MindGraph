@@ -10,6 +10,6 @@ Proprietary License
 """
 
 from .mind_map_agent import MindMapAgent
-from .web_content_mind_map_agent import ContentMindMapAgent, WebContentMindMapAgent
+from .web_content_mind_map_agent import WebContentMindMapAgent
 
-__all__ = ["MindMapAgent", "ContentMindMapAgent", "WebContentMindMapAgent"]
+__all__ = ["MindMapAgent", "WebContentMindMapAgent"]

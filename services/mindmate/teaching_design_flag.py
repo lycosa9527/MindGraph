@@ -61,7 +61,7 @@ _TEACHING_MARKER = f"<!-- mg-reply-kind:{REPLY_KIND_TEACHING_INSTRUCTION} -->"
 
 
 def ensure_teaching_instruction_marker(text: str) -> str:
-    """Keep the Word-template button after reload when the workflow flagged the reply."""
+    """Keep the Word export button after reload when the workflow flagged the reply."""
     if is_teaching_instruction_text(text):
         return text
     body = (text or "").rstrip()
@@ -95,7 +95,7 @@ def parse_reply_kind_from_outputs(outputs: Any) -> str | None:
 
 
 def teaching_instruction_from_request(reply_kind: str | None, markdown: str) -> bool:
-    """True when the export API may build the official BNU form."""
+    """True when the export API may turn this teaching-instruction reply into Word."""
     if _normalized_kind(reply_kind) == REPLY_KIND_TEACHING_INSTRUCTION:
         return True
     return is_teaching_instruction_text(markdown)

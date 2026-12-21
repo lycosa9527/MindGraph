@@ -3,6 +3,8 @@
  * Conversation section of My library: folders on top, unfiled chats below.
  * Folder tiles follow the diagram library.
  */
+import { computed } from 'vue'
+
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
 
 import { ChevronLeft, MoreHorizontal, Plus } from '@lucide/vue'
@@ -10,7 +12,10 @@ import { ChevronLeft, MoreHorizontal, Plus } from '@lucide/vue'
 import LibraryFolderCreateDialog from '@/components/library/LibraryFolderCreateDialog.vue'
 import LibraryFolderIcon from '@/components/library/LibraryFolderIcon.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
+import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
+import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
 import { useMyLibraryConversationPane } from '@/composables/sidebar/useMyLibraryConversationPane'
+import { useMyLibraryListView } from '@/composables/sidebar/useMyLibraryViewMode'
 
 const FOLDER_OVERLAY_LABEL = 'MindMate'
 const FOLDER_OVERLAY_BRAND = ''
@@ -35,6 +40,7 @@ const {
   styleFolder,
   unfiled,
   isLoading,
+  catalogComplete,
   hasContent,
   conversationsLoadFailed,
   foldersLoadFailed,
@@ -58,10 +64,36 @@ const {
   onFolderDragLeave,
   onFolderDrop,
 } = useMyLibraryConversationPane(() => props.searchQuery)
+
+const isListView = useMyLibraryListView()
+const folderIconSize = computed(() => (isListView.value ? 36 : 120))
+const folderConversations = computed(() =>
+  enteredFolder.value ? conversationsFor(enteredFolder.value.id) : []
+)
+const {
+  visibleItems: visibleFolderConversations,
+  hasMoreVisible: folderHasMore,
+  revealMore: revealFolderConversations,
+} = useLibraryVisibleWindow(
+  () => folderConversations.value,
+  () => `${enteredFolder.value?.id ?? ''}:${props.searchQuery}`
+)
+const {
+  visibleItems: visibleUnfiled,
+  hasMoreVisible: unfiledHasMore,
+  revealMore: revealUnfiled,
+} = useLibraryVisibleWindow(
+  () => unfiled.value,
+  () => props.searchQuery
+)
+const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catalogComplete.value)
 </script>
 
 <template>
-  <div class="conversation-pane">
+  <div
+    class="conversation-pane"
+    :class="{ 'is-list': isListView }"
+  >
     <p
       v-if="conversationsLoadFailed"
       class="conversation-pane-empty"
@@ -93,7 +125,13 @@ const {
         {{ enteredFolder.name }}
       </button>
       <p
-        v-if="conversationsFor(enteredFolder.id).length === 0"
+        v-if="searchPending"
+        class="conversation-pane-empty"
+      >
+        <I18nText k="common.loading" />
+      </p>
+      <p
+        v-else-if="conversationsFor(enteredFolder.id).length === 0"
         class="conversation-pane-empty"
       >
         <I18nText
@@ -109,7 +147,7 @@ const {
         class="conversation-pane-list"
       >
         <MyLibraryResourceCard
-          v-for="conversation in conversationsFor(enteredFolder.id)"
+          v-for="conversation in visibleFolderConversations"
           :key="conversation.id"
           kind="conversation"
           :title="conversationTitle(conversation)"
@@ -123,6 +161,11 @@ const {
           filed
           @open="openConversation(conversation)"
           @command="(command: string) => onCardCommand(conversation, command)"
+        />
+        <MyLibraryScrollSentinel
+          v-if="folderHasMore"
+          :stamp="visibleFolderConversations.length"
+          @visible="revealFolderConversations"
         />
       </div>
     </section>
@@ -143,6 +186,7 @@ const {
             <LibraryFolderIcon
               :folder-style="folder.style"
               artwork="conversation"
+              :size="folderIconSize"
               :label="FOLDER_OVERLAY_LABEL"
               :brand="FOLDER_OVERLAY_BRAND"
               @open="enterFolder(folder.id)"
@@ -211,7 +255,13 @@ const {
           <span>{{ unfiled.length }}</span>
         </h2>
         <p
-          v-if="unfiled.length === 0"
+          v-if="searchPending"
+          class="conversation-pane-empty"
+        >
+          <I18nText k="common.loading" />
+        </p>
+        <p
+          v-else-if="unfiled.length === 0"
           class="conversation-pane-empty"
         >
           <I18nText
@@ -227,7 +277,7 @@ const {
           class="conversation-pane-list"
         >
           <MyLibraryResourceCard
-            v-for="conversation in unfiled"
+            v-for="conversation in visibleUnfiled"
             :key="conversation.id"
             kind="conversation"
             :title="conversationTitle(conversation)"
@@ -243,6 +293,11 @@ const {
             @command="(command: string) => onCardCommand(conversation, command)"
             @dragstart="(event: DragEvent) => onConversationDragStart(conversation, event)"
             @dragend="onItemDragEnd"
+          />
+          <MyLibraryScrollSentinel
+            v-if="unfiledHasMore"
+            :stamp="visibleUnfiled.length"
+            @visible="revealUnfiled"
           />
         </div>
       </section>

@@ -123,7 +123,7 @@ def build_open_planner_message(
         },
         "requirements": [
             _writer(settings, language).planner_open,
-            "只设计开场：反直觉钩子 topic_overview，只问不答",
+            "只设计开场：topic_overview 一句点名本图示中心，不要列出后面各帧的节点",
             "给出全课件统一 style_seed（媒介、配色、光感；视觉年龄听 audience_brief）",
             "batches 仅含一个 batch_role=open；通常 1 帧，最多 2 帧",
             "focus_branch 与 focus_child 必须为空字符串",

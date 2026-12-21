@@ -3,7 +3,9 @@
  */
 import { authFetch } from '@/utils/api'
 import { apiUpload } from '@/utils/apiClient'
-import { deliverExportFile } from '@/utils/deliverExportFile'
+import { deliverCanvasExportFile } from '@/utils/deliverExportFile'
+import { beginExportSavePrompt, clearPendingExportSave } from '@/utils/exportSavePicker'
+import { notifyCanvasExportDelivered } from '@/utils/notifyCanvasExportDelivered'
 
 export type LibraryLearningSheetFormat = 'pdf' | 'docx'
 
@@ -39,7 +41,7 @@ export async function saveLibraryLearningSheet(input: {
   filename: string
   title: string
   diagramId?: string | null
-}): Promise<boolean> {
+}): Promise<string | null> {
   const formData = new FormData()
   formData.append('file', input.blob, input.filename)
   formData.append('title', input.title)
@@ -47,7 +49,15 @@ export async function saveLibraryLearningSheet(input: {
     formData.append('diagram_id', input.diagramId)
   }
   const response = await apiUpload('/api/library-learning-sheets', formData)
-  return response.ok
+  if (!response.ok) {
+    return null
+  }
+  try {
+    const body = (await response.json()) as { id?: unknown }
+    return typeof body.id === 'string' && body.id.trim() ? body.id : null
+  } catch {
+    return null
+  }
 }
 
 export async function fetchLibraryLearningSheetBlob(sheetId: string): Promise<Blob | null> {
@@ -58,13 +68,27 @@ export async function fetchLibraryLearningSheetBlob(sheetId: string): Promise<Bl
   return response.blob()
 }
 
-export async function downloadLibraryLearningSheet(sheet: LibraryLearningSheet): Promise<boolean> {
-  const blob = await fetchLibraryLearningSheetBlob(sheet.id)
-  if (!blob) {
-    return false
+export async function downloadLibraryLearningSheet(
+  sheet: LibraryLearningSheet
+): Promise<'ok' | 'cancelled' | 'failed'> {
+  const prepared = await beginExportSavePrompt(sheet.filename)
+  if (prepared === 'cancelled') {
+    return 'cancelled'
   }
-  const result = await deliverExportFile(blob, sheet.filename)
-  return result !== 'cancelled'
+  try {
+    const blob = await fetchLibraryLearningSheetBlob(sheet.id)
+    if (!blob) {
+      return 'failed'
+    }
+    const result = await deliverCanvasExportFile(blob, sheet.filename)
+    if (result === 'cancelled') {
+      return 'cancelled'
+    }
+    notifyCanvasExportDelivered(result)
+    return 'ok'
+  } finally {
+    clearPendingExportSave()
+  }
 }
 
 export async function deleteLibraryLearningSheet(sheetId: string): Promise<boolean> {

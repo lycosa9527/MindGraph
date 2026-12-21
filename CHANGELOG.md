@@ -5,6 +5,49 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.287] - 2026-12-22
+
+> **Canvas gestures, library browsing, and lecture captions are easier to control. Concept maps stay on the gallery and stay closed for new blank canvases.**
+
+### Added
+
+- **概念图** — The gallery, quick access, and mobile gallery still show 概念图. A new blank canvas stays closed, and a coming-soon warning sends the teacher back to the gallery. Saved diagrams and file import still open.
+- **保存到文件夹** — 文件 → 保存 keeps a one-click save. The chevron lists folders, or creates a folder and files the diagram there.
+- **导入已有图示** — 文件 and AI both offer sketch/photo, `.mg`, or another app’s diagram file.
+- **导出保存位置** — 设置 → 账户 can ask where to save each canvas export. Off by default, files still go to the browser download folder. After a download or share, a hint points to the downloads list, Files, or Photos.
+- **成果库显示** — 我的成果库 switches between thumbnails and a compact list. The choice stays on this device. Long lists load more as the page scrolls. Learning-sheet cards show PDF or DOCX.
+- **思维讲堂字幕** — Canvas-tour captions start in a one-line short view. The lecture bar can expand the caption or hide it.
+- **Kitty 朗读** — 对话式修改 and mobile Kitty keep a speaker toggle. The choice stays on this device and on the account.
+- **抓手工具** — The mind-map status bar can turn the hand tool on for panning.
+
+### Changed
+
+- **画布操作** — Mouse: Ctrl-drag box-selects. Laptop: tap to select, drag a node, drag to box-select, two-finger swipe to pan, pinch to zoom, two-finger tap for the menu, double-tap empty to fit. Tablet / board: two-finger drag to pan, one-finger drag on empty to box-select. Phone pan stays one finger, so box-select stays off there.
+- **文档导图** — Document Summary and uploaded files follow the source outline. Main branches can be 4 to 8, including 5 or 7. Node text stays close to the source wording. Document generation uses the current Qwen Flash route.
+- **思维讲堂** — The opening names the topic only. Branches, attributes, and pairs wait for their own steps. A stored lecture from the previous script does not replay.
+- **导出 Word** — A MindMate teaching-instruction reply exports as a Word document of that reply. Schools no longer pick a lesson-design template.
+- **学习单入库** — Saving a learning sheet to 我的成果库 keeps both the PDF and the DOCX copies.
+- **数据库恢复** — A full restore checks the dump manifest row counts. Merge analysis lists tables that the merge does not cover.
+- **会话列表** — MindMate, the library, and the extension reuse a short-lived merged conversation list. `DIFY_CONVERSATION_LIST_CACHE_TTL` defaults to 45 seconds. `0` disables the cache.
+
+### Fixed
+
+- **敏感提示** — When Dify blocks a prompt with its short preset, MindMate asks the user to adjust the prompt and send again.
+- **成果库加载** — The library shows the first page of diagrams and a conversation preview while the rest of the catalog loads. Search waits until the catalog is complete.
+- **超长文本** — Document Summary, image OCR, clip import, and watch transcripts report when extracted text exceeds the model input limit.
+
+### Removed
+
+- **教学设计模板** — 组织管理 no longer assigns a per-school Word template. Template upload and preview stay in admin.
+- **数据库转储列表** — Removed the unused `/dumps` listing. Backup folder scan still lists dump files.
+
+### Tests
+
+- [`frontend/tests/diagramAvailability.spec.ts`](frontend/tests/diagramAvailability.spec.ts), [`frontend/tests/fileCanvasDiagramInFolder.spec.ts`](frontend/tests/fileCanvasDiagramInFolder.spec.ts), [`frontend/tests/askDownloadLocationPref.spec.ts`](frontend/tests/askDownloadLocationPref.spec.ts), [`frontend/tests/exportSavePicker.spec.ts`](frontend/tests/exportSavePicker.spec.ts), and [`frontend/tests/notifyCanvasExportDelivered.spec.ts`](frontend/tests/notifyCanvasExportDelivered.spec.ts) cover coming-soon canvases, save-to-folder, and export delivery.
+- [`frontend/tests/canvasTrackpadWheel.spec.ts`](frontend/tests/canvasTrackpadWheel.spec.ts), [`frontend/tests/canvasBoardMarquee.spec.ts`](frontend/tests/canvasBoardMarquee.spec.ts), [`frontend/tests/useDiagramCanvasTrackpadWheel.spec.ts`](frontend/tests/useDiagramCanvasTrackpadWheel.spec.ts), [`frontend/tests/mindMapGestureGuide.spec.ts`](frontend/tests/mindMapGestureGuide.spec.ts), and [`frontend/tests/mindMapShortcutGuide.spec.ts`](frontend/tests/mindMapShortcutGuide.spec.ts) cover laptop, board, and mouse canvas input.
+- [`frontend/tests/myLibraryViewMode.spec.ts`](frontend/tests/myLibraryViewMode.spec.ts), [`frontend/tests/libraryVisibleWindow.spec.ts`](frontend/tests/libraryVisibleWindow.spec.ts), [`frontend/tests/learningSheetLibraryMeta.spec.ts`](frontend/tests/learningSheetLibraryMeta.spec.ts), [`frontend/tests/persistWorksheetLibrarySave.spec.ts`](frontend/tests/persistWorksheetLibrarySave.spec.ts), [`frontend/tests/mindClassroomLectureOverlay.spec.ts`](frontend/tests/mindClassroomLectureOverlay.spec.ts), [`frontend/tests/useMindClassroomCaptionLayout.spec.ts`](frontend/tests/useMindClassroomCaptionLayout.spec.ts), and [`frontend/tests/kittyTtsPref.spec.ts`](frontend/tests/kittyTtsPref.spec.ts) cover library view, learning-sheet copies, lecture captions, and Kitty speech.
+- [`tests/test_content_mindmap_prompts.py`](tests/test_content_mindmap_prompts.py), [`tests/test_web_content_generate_request.py`](tests/test_web_content_generate_request.py), [`tests/test_mind_classroom_diagram_prompts.py`](tests/test_mind_classroom_diagram_prompts.py), [`tests/test_dify_conversation_list_cache.py`](tests/test_dify_conversation_list_cache.py), [`tests/test_dify_moderation_reply.py`](tests/test_dify_moderation_reply.py), [`tests/test_pg_backup_manifest_compare.py`](tests/test_pg_backup_manifest_compare.py), and [`tests/test_pg_merge_schema_coverage.py`](tests/test_pg_merge_schema_coverage.py) cover document maps, classroom openings, conversation cache, sensitive-prompt replies, and database restore checks.
+
 ## [5.180.286] - 2026-12-20
 
 > **文件 → 分享 now opens the panel immediately and loads the diagram’s share link once.**

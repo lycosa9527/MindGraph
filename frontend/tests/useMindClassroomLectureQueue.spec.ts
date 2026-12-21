@@ -4,6 +4,7 @@ import { createPinia } from 'pinia'
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { MIND_CLASSROOM_SCRIPT_REV } from '@/config/mindClassroom'
 import { eventBus } from '@/composables/core/useEventBus'
 import { ClassroomJobsBusyError } from '@/composables/mindMap/mindClassroomJobApi'
 import {
@@ -62,6 +63,7 @@ const matchingSettings = {
   slide_style: 'general',
   audience_level: 'general',
   language: 'en',
+  script_rev: MIND_CLASSROOM_SCRIPT_REV,
 }
 
 function readyClassroomJob(
@@ -679,6 +681,7 @@ describe('useMindClassroomLecture queued start', () => {
         slide_style: 'general',
         audience_level: 'general',
         llm_model: 'qwen',
+        script_rev: MIND_CLASSROOM_SCRIPT_REV,
       },
       result_json: {
         steps: [
@@ -767,6 +770,7 @@ describe('useMindClassroomLecture queued start', () => {
         slide_style: 'general',
         audience_level: 'general',
         llm_model: 'deepseek',
+        script_rev: MIND_CLASSROOM_SCRIPT_REV,
       },
       result_json: {
         steps: [

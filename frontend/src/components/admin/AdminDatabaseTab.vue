@@ -44,6 +44,7 @@ interface PgDumpAnalysis {
   staging_tables: Record<string, number>
   merge_tables: string[]
   skipped_tables: string[]
+  uncovered_tables: string[]
   per_table: Record<
     string,
     {
@@ -518,6 +519,14 @@ onMounted(() => {
         >
           <I18nText k="admin.database.pgSkippedTables" />:
           <span class="font-mono">{{ pgDumpAnalysis.skipped_tables.join(', ') }}</span>
+        </div>
+
+        <div
+          v-if="(pgDumpAnalysis.uncovered_tables ?? []).length > 0"
+          class="text-sm text-amber-700 mb-3"
+        >
+          <I18nText k="admin.database.pgUncoveredTables" />:
+          <span class="font-mono">{{ pgDumpAnalysis.uncovered_tables.join(', ') }}</span>
         </div>
 
         <el-table

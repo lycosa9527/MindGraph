@@ -17,6 +17,7 @@ import {
 } from '@/composables/kitty/kittyPendingCanvasAction'
 import { applyKittySelectionTarget } from '@/composables/kitty/kittySelectionApply'
 import { traceKittyWorkflow } from '@/composables/kitty/kittyWorkflowTrace'
+import { isDiagramTypeComingSoon } from '@/config/diagramAvailability'
 import { useDiagramStore } from '@/stores/diagram'
 import { useLLMResultsStore } from '@/stores/llmResults'
 import { splitSavedLlmResultsFromSpec } from '@/stores/llmResultsPersist'
@@ -270,6 +271,9 @@ export async function handleKittyOpenCanvasAction(
   }
   const dt = act.diagram_type
   if (!isDiagramType(dt)) {
+    return
+  }
+  if (isDiagramTypeComingSoon(dt)) {
     return
   }
 

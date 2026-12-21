@@ -17,7 +17,7 @@ from services.features.voice_notes_markdown import (
 )
 from services.knowledge.doc_summary_ingest import DocSummaryIngestService
 from services.knowledge.doc_summary_limits import (
-    DOC_SUMMARY_MAX_INPUT_CHARS,
+    DocSummaryContentTooLongError,
     content_exceeds_model_input,
 )
 from services.knowledge.knowledge_package_service import KnowledgePackageService
@@ -63,11 +63,8 @@ def default_watch_title(now: Optional[datetime] = None) -> str:
 
 
 def normalize_watch_transcript(raw: str) -> str:
-    """Strip Voice Notes meta and clamp to the Document Summary budget."""
-    text = strip_voice_notes_markdown_meta(raw).strip()
-    if len(text) > DOC_SUMMARY_MAX_INPUT_CHARS:
-        return text[:DOC_SUMMARY_MAX_INPUT_CHARS]
-    return text
+    """Strip Voice Notes meta from a watch transcript."""
+    return strip_voice_notes_markdown_meta(raw).strip()
 
 
 def _http_request_id(request: Request) -> Optional[str]:
@@ -135,7 +132,7 @@ async def _generate_and_persist(
     title: str,
     transcript: str,
 ) -> None:
-    agent = WebContentMindMapAgent(model="express")
+    agent = WebContentMindMapAgent()
     result = await agent.generate_from_page_content(
         page_content=transcript,
         language=account_output_language(user),
@@ -182,8 +179,8 @@ async def finish_watch_voice_note(
     text = normalize_watch_transcript(transcript)
     if not text:
         raise ValueError("Transcript is empty")
-    if content_exceeds_model_input(len(text)) and generate:
-        raise ValueError("Transcript exceeds model input limit")
+    if content_exceeds_model_input(len(text)):
+        raise DocSummaryContentTooLongError(len(text))
 
     stored_title = title.strip() or default_watch_title()
     saved_id, stored_title = await _ensure_diagram(user, stored_title, diagram_id.strip())

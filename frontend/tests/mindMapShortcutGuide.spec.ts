@@ -13,6 +13,7 @@ import {
   resolveMindMapShortcutGuideRows,
   shortcutGuideHintKey,
   shortcutGuideRowsForBilingual,
+  shortcutGuideRowsForMode,
 } from '@/config/mindMapShortcutGuide'
 
 describe('canvasPageEditorShortcutRouting', () => {
@@ -206,13 +207,22 @@ describe('mindMapShortcutGuide parity', () => {
     const pan = MIND_MAP_SHORTCUT_GUIDE_ROWS.find((row) => row.id === 'canvasPan')
     if (multi?.kind !== 'hint' || pan?.kind !== 'hint') throw new Error('missing hint rows')
     expect(shortcutGuideHintKey(multi, 'mouse')).toBe('canvas.shortcutGuide.multiSelectHint')
-    expect(shortcutGuideHintKey(multi, 'board')).toBe('canvas.shortcutGuide.multiSelectHint')
+    expect(shortcutGuideHintKey(multi, 'board')).toBe('canvas.gestureGuide.boxSelectHintBoard')
     expect(shortcutGuideHintKey(multi, 'laptop')).toBe('canvas.shortcutGuide.multiSelectHintLaptop')
-    expect(shortcutGuideHintKey(multi, 'mobile')).toBe('canvas.shortcutGuide.multiSelectHintLaptop')
+    expect(
+      shortcutGuideRowsForMode(MIND_MAP_SHORTCUT_GUIDE_ROWS, 'mobile').some(
+        (row) => row.id === 'multiSelect'
+      )
+    ).toBe(false)
+    expect(
+      shortcutGuideRowsForMode(MIND_MAP_SHORTCUT_GUIDE_ROWS, 'laptop').some(
+        (row) => row.id === 'multiSelect'
+      )
+    ).toBe(true)
     expect(shortcutGuideHintKey(pan, 'mouse')).toBe('canvas.gestureGuide.panHintMouse')
     expect(shortcutGuideHintKey(pan, 'mobile')).toBe('canvas.gestureGuide.panHintMobile')
-    expect(shortcutGuideHintKey(pan, 'laptop')).toBe('canvas.gestureGuide.panHintWithWheel')
-    expect(shortcutGuideHintKey(pan, 'board')).toBe('canvas.gestureGuide.panHintWithWheel')
+    expect(shortcutGuideHintKey(pan, 'laptop')).toBe('canvas.gestureGuide.panHintLaptop')
+    expect(shortcutGuideHintKey(pan, 'board')).toBe('canvas.gestureGuide.panHintBoard')
     const copy = MIND_MAP_SHORTCUT_GUIDE_ROWS.find((row) => row.id === 'copy')
     const cut = MIND_MAP_SHORTCUT_GUIDE_ROWS.find((row) => row.id === 'cut')
     const paste = MIND_MAP_SHORTCUT_GUIDE_ROWS.find((row) => row.id === 'paste')

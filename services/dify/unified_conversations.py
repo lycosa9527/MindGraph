@@ -9,27 +9,33 @@ Proprietary License
 from __future__ import annotations
 
 import logging
-import os
-from dataclasses import dataclass
-from typing import List, Optional, Tuple, Type
+from typing import List, Optional, Tuple
 
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from clients.dify import AsyncDifyClient
 from clients.dify_exceptions import DifyAPIError, DifyConversationNotFoundError
 from clients.dify_http_errors import dify_error_is_upstream_outage
 from models.domain.auth import Organization, User
-from services.dify.export.endpoints import (
-    ExportDifyEndpoint,
-    endpoints_for_target,
-    resolve_endpoint_for_message_fetch,
-)
+from services.dify.export.endpoints import ExportDifyEndpoint, resolve_endpoint_for_message_fetch
 from services.dify.export.target_resolution import build_user_dify_targets
 from services.dify.export.transcript import ExportConversationSummary
 from services.dify.export.types import UserTarget
 from services.dify.org_mindmate_client import resolve_mindmate_dify_client
-from utils.db.session_open import release_open_transaction, system_rls_session
+from services.dify.unified_conversation_support import (
+    UNIFIED_CATALOG_MAX_ROWS,
+    UNIFIED_CATALOG_PAGE_SIZE,
+    UNIFIED_LIST_MAX_PAGES,
+    UnifiedConversation,
+    client_for_endpoint as _client_for_endpoint,
+    dify_client_errors,
+    endpoints_for_list_target as _endpoints_for_target,
+    load_org as _load_org,
+    summary_dedupe_key as _summary_dedupe_key,
+    summary_from_dify_row as _summary_from_dify_row,
+    summary_to_unified as _summary_to_unified,
+)
+from utils.db.session_open import release_open_transaction
 from utils.dify_mindmate_user_id import mindmate_dify_user_id
 
 logger = logging.getLogger(__name__)
@@ -37,138 +43,6 @@ logger = logging.getLogger(__name__)
 
 class MindmateStreamDifyUserRejected(Exception):
     """Client named a Dify user key this account does not own."""
-
-
-DEFAULT_LIST_TIMEOUT = int(os.getenv("DIFY_TIMEOUT", "300"))
-
-dify_client_errors: Tuple[Type[Exception], ...] = (
-    DifyAPIError,
-    ConnectionError,
-    TimeoutError,
-    OSError,
-    RuntimeError,
-    ValueError,
-    TypeError,
-    KeyError,
-)
-
-try:
-    from aiohttp import ClientError as _aiohttp_client_error
-except ImportError:
-    pass
-else:
-    dify_client_errors = dify_client_errors + (_aiohttp_client_error,)
-
-
-@dataclass(frozen=True)
-class UnifiedConversation:
-    """One conversation row in the merged web + MindBot history list."""
-
-    id: str
-    name: str
-    created_at: int
-    updated_at: int
-    channel: str
-    dify_user: str
-    server: int = 1
-    mindbot_config_id: Optional[int] = None
-
-
-async def _load_org(db: AsyncSession, org_id: int) -> Optional[Organization]:
-    """Load an org across tenants without holding two pooled connections at once."""
-    await release_open_transaction(db)
-    async with system_rls_session() as system_db:
-        return (await system_db.execute(select(Organization).where(Organization.id == org_id))).scalar_one_or_none()
-
-
-def _client_for_endpoint(endpoint: ExportDifyEndpoint) -> AsyncDifyClient:
-    return AsyncDifyClient(
-        api_key=endpoint.api_key,
-        api_url=endpoint.api_url,
-        timeout=DEFAULT_LIST_TIMEOUT,
-    )
-
-
-async def _endpoints_for_target(
-    db: AsyncSession,
-    target: UserTarget,
-    org_by_id: dict[int, Organization],
-) -> List[ExportDifyEndpoint]:
-    org_id = int(target.organization_id)
-    if org_id > 0:
-        org = org_by_id.get(org_id)
-        if org is None:
-            org = await _load_org(db, org_id)
-            if org is not None:
-                org_by_id[org_id] = org
-        if org is not None:
-            endpoint_items = await endpoints_for_target(
-                org,
-                channel=target.channel,
-                dify_user=target.dify_user,
-                db=db,
-                strict_org=False,
-            )
-            if endpoint_items:
-                return endpoint_items
-
-    client = await resolve_mindmate_dify_client(db, org_id if org_id > 0 else None)
-    return [
-        ExportDifyEndpoint(
-            organization_id=max(org_id, 0),
-            source="org_server",
-            server=1,
-            mindbot_config_id=None,
-            api_key=client.api_key,
-            api_url=client.api_url,
-        )
-    ]
-
-
-def _summary_from_dify_row(
-    item: dict,
-    target: UserTarget,
-    endpoint: ExportDifyEndpoint,
-) -> Optional[ExportConversationSummary]:
-    conv_id = str(item.get("id") or "").strip()
-    if not conv_id:
-        return None
-    created = int(item.get("created_at") or 0)
-    updated = int(item.get("updated_at") or created)
-    return ExportConversationSummary(
-        conversation_id=conv_id,
-        name=str(item.get("name") or ""),
-        server=int(endpoint.server),
-        organization_id=int(target.organization_id),
-        dify_user=target.dify_user,
-        user_id=target.user_id,
-        user_label=target.label,
-        channel=target.channel,
-        mindbot_config_id=endpoint.mindbot_config_id,
-        endpoint_source=endpoint.source,
-        created_at=created,
-        updated_at=updated,
-    )
-
-
-def _summary_dedupe_key(summary: ExportConversationSummary) -> str:
-    return f"{summary.server}:{summary.dify_user}:{summary.conversation_id}"
-
-
-def _summary_to_unified(summary: ExportConversationSummary) -> UnifiedConversation:
-    return UnifiedConversation(
-        id=summary.conversation_id,
-        name=summary.name,
-        created_at=summary.created_at,
-        updated_at=summary.updated_at,
-        channel=summary.channel,
-        dify_user=summary.dify_user,
-        server=int(summary.server),
-        mindbot_config_id=summary.mindbot_config_id,
-    )
-
-
-_UNIFIED_LIST_MAX_PAGES = 20
 
 
 async def _fetch_endpoint_summaries(
@@ -255,6 +129,99 @@ async def _fetch_target_summaries_page(
     return list(merged.values())
 
 
+async def _orgs_for_targets(
+    db: AsyncSession,
+    targets: List[UserTarget],
+) -> dict[int, Organization]:
+    """Load organizations referenced by the current Dify identities."""
+    org_by_id: dict[int, Organization] = {}
+    for org_id in {int(target.organization_id) for target in targets if int(target.organization_id) > 0}:
+        org = await _load_org(db, org_id)
+        if org is not None:
+            org_by_id[org_id] = org
+    return org_by_id
+
+
+async def _merge_target_summaries(
+    db: AsyncSession,
+    targets: List[UserTarget],
+    org_by_id: dict[int, Organization],
+    *,
+    limit: int,
+    max_pages: int,
+) -> List[ExportConversationSummary]:
+    """Fetch and merge conversation summaries across identities."""
+    flat: List[ExportConversationSummary] = []
+    outages = 0
+    last_outage: Optional[BaseException] = None
+    for target in targets:
+        try:
+            endpoint_summaries = await _fetch_target_summaries_page(
+                db,
+                target,
+                org_by_id,
+                limit=limit,
+                max_pages=max_pages,
+            )
+        except dify_client_errors as exc:
+            if isinstance(exc, DifyAPIError) and not dify_error_is_upstream_outage(exc):
+                raise
+            outages += 1
+            last_outage = exc
+            continue
+        flat.extend(endpoint_summaries)
+
+    if outages == len(targets) and last_outage is not None:
+        if isinstance(last_outage, DifyAPIError):
+            raise last_outage
+        raise DifyAPIError("HTTP 502", status_code=502) from last_outage
+    return flat
+
+
+def page_unified_conversations(
+    rows: List[UnifiedConversation],
+    *,
+    limit: int,
+    last_id: Optional[str] = None,
+) -> Tuple[List[UnifiedConversation], bool]:
+    """Slice a newest-first catalog with the history-list cursor."""
+    page_size = max(1, min(limit, 100))
+    ordered = list(rows)
+    if last_id:
+        cursor = next((index for index, row in enumerate(ordered) if row.id == last_id), None)
+        ordered = ordered[cursor + 1 :] if cursor is not None else []
+    page = ordered[:page_size]
+    return page, len(ordered) > page_size
+
+
+async def load_unified_conversation_catalog(
+    db: AsyncSession,
+    user: User,
+) -> List[UnifiedConversation]:
+    """Load the merged conversation catalog from Dify, newest first."""
+    targets = await build_user_dify_targets(db, user)
+    if not targets:
+        return []
+
+    org_by_id = await _orgs_for_targets(db, targets)
+    flat = await _merge_target_summaries(
+        db,
+        targets,
+        org_by_id,
+        limit=UNIFIED_CATALOG_PAGE_SIZE,
+        max_pages=UNIFIED_LIST_MAX_PAGES,
+    )
+    ordered = sorted(flat, key=lambda row: row.updated_at, reverse=True)
+    capped = ordered[:UNIFIED_CATALOG_MAX_ROWS]
+    logger.info(
+        "[UnifiedConversations] catalog user=%s targets=%d rows=%d",
+        getattr(user, "id", "?"),
+        len(targets),
+        len(capped),
+    )
+    return [_summary_to_unified(row) for row in capped]
+
+
 async def list_unified_conversations(
     db: AsyncSession,
     user: User,
@@ -303,47 +270,18 @@ async def list_unified_conversations(
             return rows, bool(result.get("has_more", False))
 
     page_size = max(1, min(limit, 100))
-    org_by_id = {}
-    for org_id in {int(target.organization_id) for target in targets if int(target.organization_id) > 0}:
-        org = await _load_org(db, org_id)
-        if org is not None:
-            org_by_id[org_id] = org
+    org_by_id = await _orgs_for_targets(db, targets)
+    max_pages = UNIFIED_LIST_MAX_PAGES if last_id else 1
+    flat = await _merge_target_summaries(
+        db,
+        targets,
+        org_by_id,
+        limit=page_size,
+        max_pages=max_pages,
+    )
 
-    flat: List[ExportConversationSummary] = []
-    outages = 0
-    last_outage: Optional[BaseException] = None
-    max_pages = _UNIFIED_LIST_MAX_PAGES if last_id else 1
-    for target in targets:
-        try:
-            endpoint_summaries = await _fetch_target_summaries_page(
-                db,
-                target,
-                org_by_id,
-                limit=page_size,
-                max_pages=max_pages,
-            )
-        except dify_client_errors as exc:
-            if isinstance(exc, DifyAPIError) and not dify_error_is_upstream_outage(exc):
-                raise
-            outages += 1
-            last_outage = exc
-            continue
-        flat.extend(endpoint_summaries)
-
-    if outages == len(targets) and last_outage is not None:
-        if isinstance(last_outage, DifyAPIError):
-            raise last_outage
-        raise DifyAPIError("HTTP 502", status_code=502) from last_outage
-
-    ordered = sorted(flat, key=lambda row: row.updated_at, reverse=True)
-    if last_id:
-        cursor = next(
-            (index for index, row in enumerate(ordered) if row.conversation_id == last_id),
-            None,
-        )
-        ordered = ordered[cursor + 1 :] if cursor is not None else []
-    page = ordered[:page_size]
-    has_more = len(ordered) > page_size
+    ordered = [_summary_to_unified(row) for row in sorted(flat, key=lambda row: row.updated_at, reverse=True)]
+    page, has_more = page_unified_conversations(ordered, limit=page_size, last_id=last_id)
     mindbot_count = sum(1 for row in page if row.channel == "mindbot")
     logger.info(
         "[UnifiedConversations] listed user=%s targets=%d rows=%d mindbot=%d",
@@ -352,7 +290,7 @@ async def list_unified_conversations(
         len(page),
         mindbot_count,
     )
-    return [_summary_to_unified(row) for row in page], has_more
+    return page, has_more
 
 
 def _ordered_dify_targets(targets: List[UserTarget]) -> List[UserTarget]:
@@ -369,6 +307,7 @@ async def _resolve_endpoint_for_conversation(
     server_hint: Optional[int] = None,
     mindbot_config_id_hint: Optional[int] = None,
 ) -> Optional[ExportDifyEndpoint]:
+    """Find the Dify endpoint that owns one conversation for this identity."""
     org_id = int(target.organization_id)
     org: Optional[Organization] = None
     if org_id > 0:

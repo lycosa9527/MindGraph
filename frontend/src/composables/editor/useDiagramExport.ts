@@ -23,13 +23,13 @@ import {
 import { specHasSecondaryText } from '@/diagramBilingual/mirror'
 import { useDiagramStore } from '@/stores/diagram'
 import { useUIStore } from '@/stores/ui'
-import { apiRequestJson, apiUpload } from '@/utils/apiClient'
+import { apiRequestJson } from '@/utils/apiClient'
 import { copyPngBlobWithFallback } from '@/utils/copyPngBlobToClipboard'
 import {
   type DeliverExportResult,
   dataUrlToBlob,
-  deliverExportDataUrl,
-  deliverExportFile,
+  deliverCanvasExportDataUrl,
+  deliverCanvasExportFile,
 } from '@/utils/deliverExportFile'
 import { loadHtmlToImageModule } from '@/utils/diagramExportHtmlToImage'
 import {
@@ -71,9 +71,11 @@ import {
   resolvePdfOrientationFromExportOptions,
 } from '@/utils/diagramPdfExport'
 import { type WorksheetHeaderLabels, captureWorksheetHeader } from '@/utils/diagramWorksheetHeader'
+import { canvasExportSuggestedFilename } from '@/utils/exportSavePicker'
 import { applyLlmExportWatermarkToCanvas } from '@/utils/llmExportWatermark'
 import { mergeCanvasExportOptions } from '@/utils/mergeCanvasExportOptions'
 import { encodeMgFileContents } from '@/utils/mgInterchange'
+import { notifyCanvasExportDelivered } from '@/utils/notifyCanvasExportDelivered'
 import {
   persistWorksheetLibrarySave,
   worksheetLibrarySaveMode,
@@ -84,20 +86,15 @@ import {
   worksheetDiagramCropIsActive,
   worksheetDiagramHasCustomPlacement,
 } from '@/utils/worksheetDiagramCrop'
-
-function sanitizeFilename(name: string): string {
-  return name.replace(/[/\\?%*:|"<>]/g, '-').trim() || 'diagram'
-}
-
-function exportFilename(title: string, extension: string): string {
-  const baseName = sanitizeFilename(title)
-  const timestamp = new Date().toISOString().slice(0, 10)
-  return `${baseName}_${timestamp}.${extension}`
-}
+import { uploadWorksheetDocx } from '@/utils/worksheetDocxUpload'
 
 async function handOffExportFile(blob: Blob, filename: string): Promise<boolean> {
-  const result = await deliverExportFile(blob, filename)
-  return result !== 'cancelled'
+  const result = await deliverCanvasExportFile(blob, filename)
+  if (result === 'cancelled') {
+    return false
+  }
+  notifyCanvasExportDelivered(result)
+  return true
 }
 
 function worksheetAnswerOptions(
@@ -157,17 +154,35 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     const mode = worksheetLibrarySaveMode(merged)
     let librarySaved = false
     if (mode) {
-      const saved = await persistWorksheetLibrarySave(blob, filename, getTitle(), merged)
+      const copies = [{ blob, filename }]
+      let companionReady = true
+      if (merged.worksheetText) {
+        try {
+          const companion = await buildLibraryCompanionFile(filename, merged)
+          if (companion) {
+            copies.push(companion)
+          } else {
+            companionReady = false
+          }
+        } catch (error) {
+          companionReady = false
+          console.error('Learning-sheet library companion failed:', error)
+        }
+      }
+      const saved = companionReady
+        ? await persistWorksheetLibrarySave(copies, getTitle(), merged)
+        : 'failed'
+      const libraryOk = saved === 'saved'
       if (mode === 'only') {
-        if (saved === 'saved') {
+        if (libraryOk) {
           notify.successKey('canvas.worksheetText.librarySaved')
         } else {
           notify.errorKey('canvas.worksheetText.librarySaveFailed')
         }
-        return saved === 'saved'
+        return libraryOk
       }
-      librarySaved = saved === 'saved'
-      if (saved === 'failed') {
+      librarySaved = libraryOk
+      if (!libraryOk) {
         notify.warningKey('canvas.export.librarySaveFailed')
       }
     }
@@ -470,7 +485,7 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
   }
 
   function downloadPngBlob(blob: Blob): Promise<DeliverExportResult> {
-    return deliverExportFile(blob, exportFilename(getTitle(), 'png'))
+    return deliverCanvasExportFile(blob, canvasExportSuggestedFilename(getTitle(), 'png'))
   }
 
   function notifyCanvasNotReady(error: unknown): boolean {
@@ -485,9 +500,11 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     isExporting.value = true
     try {
       const blob = await capturePngBlob()
-      if ((await downloadPngBlob(blob)) === 'cancelled') return
+      const delivered = await downloadPngBlob(blob)
+      if (delivered === 'cancelled') return
       logDiagramExport('png')
       notify.successKey('canvas.export.pngSuccess')
+      notifyCanvasExportDelivered(delivered)
     } catch (error) {
       if (notifyCanvasNotReady(error)) {
         return
@@ -506,11 +523,13 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     isExporting.value = true
     try {
       let sharedFile = false
+      let fallbackDelivery: DeliverExportResult = 'downloaded'
       const outcome = await copyPngBlobWithFallback(blobSource, async (blob) => {
         const delivery = await downloadPngBlob(blob)
         if (delivery === 'cancelled') {
           throw new Error('export-share-cancelled')
         }
+        fallbackDelivery = delivery
         sharedFile = delivery === 'shared'
       })
       if (outcome === 'copied') {
@@ -521,9 +540,11 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
       logDiagramExport('png')
       if (sharedFile) {
         notify.successKey('canvas.export.pngSuccess')
+        notifyCanvasExportDelivered('shared')
         return
       }
       notify.warningKey('canvas.export.clipboardFallback')
+      notifyCanvasExportDelivered(fallbackDelivery)
     } catch (error) {
       if (error instanceof Error && error.message === 'export-share-cancelled') {
         return
@@ -549,7 +570,7 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     try {
       await waitForExportFonts()
 
-      const filename = exportFilename(getTitle(), 'svg')
+      const filename = canvasExportSuggestedFilename(getTitle(), 'svg')
       let delivered: DeliverExportResult
       // Vector markup has no answer row. When that row is on the canvas, capture the DOM.
       const useVector =
@@ -558,7 +579,7 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
         // Write the markup itself. A data: URL would have to be fetched to become
         // a file, and production connect-src does not allow data:.
         const vector = await runAsShownRasterCapture(() => captureMindMapVectorSvg())
-        delivered = await deliverExportFile(
+        delivered = await deliverCanvasExportFile(
           new Blob([vector.svg], { type: 'image/svg+xml' }),
           filename
         )
@@ -566,13 +587,14 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
         const { toSvg } = await loadHtmlToImageModule()
         const captureOptions = getDiagramCanvasHtmlToImageOptions()
         const dataUrl = await runAsShownRasterCapture(() => toSvg(container, captureOptions))
-        delivered = await deliverExportDataUrl(dataUrl, filename)
+        delivered = await deliverCanvasExportDataUrl(dataUrl, filename)
       }
 
       if (delivered === 'cancelled') return
 
       logDiagramExport('svg')
       notify.successKey('canvas.export.svgSuccess')
+      notifyCanvasExportDelivered(delivered)
     } catch (error) {
       console.error('SVG export failed:', error)
       notify.errorKey('canvas.export.svgError')
@@ -589,12 +611,11 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     return result
   }
 
-  async function exportLearningSheetPdf(
+  async function buildLearningSheetPdfDocument(
     container: HTMLElement,
     orientation: PdfPageOrientation,
-    format: string,
     exportOptions?: CanvasExportOptions
-  ): Promise<void> {
+  ): Promise<InstanceType<(typeof import('jspdf'))['jsPDF']> | null> {
     // One page, matching the 挖空支架图. Vector markup has no answer row, so a
     // visible row is captured from the canvas instead of a second filled-node page.
     const includeAnswers = diagramStore.learningSheetShowAnswers
@@ -602,35 +623,14 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     const useVector = canUseMindMapVectorExport(diagramStore) && !includeAnswers
 
     const headerCaptureEarly = await resolveWorksheetHeaderCapture(exportOptions)
-    if (isWorksheetCompareMode(resolveExportOptions(exportOptions).worksheetText)) {
-      const comparePdf = await buildCompareWorksheetPdf(
-        orientation,
-        headerCaptureEarly,
-        exportOptions
-      )
-      if (comparePdf) {
-        const filename = exportFilename(getTitle(), 'pdf')
-        if (!(await finishWorksheetPdf(comparePdf, filename, exportOptions))) return
-        logDiagramExport(format)
-        return
-      }
-      notify.errorKey('canvas.worksheetText.compareCaptureFailed')
-      return
-    }
-
     if (useVector) {
       const vector = await captureMindMapVectorSvg()
-      const headerCapture = headerCaptureEarly
-      const pdf = await exportMindMapVectorPdfDocument({
+      return exportMindMapVectorPdfDocument({
         orientation,
         vectors: [vector],
-        headerCapture,
+        headerCapture: headerCaptureEarly,
         exportOptions,
       })
-      const filename = exportFilename(getTitle(), 'pdf')
-      if (!(await finishWorksheetPdf(pdf, filename, exportOptions))) return
-      logDiagramExport(format)
-      return
     }
 
     const captures: PdfRasterCapture[] = [
@@ -642,13 +642,54 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
         container
       ),
     ]
+    return buildA4PdfFromImages(captures, orientation, headerCaptureEarly, exportOptions)
+  }
 
-    const headerCapture = headerCaptureEarly
-    const pdf = await buildA4PdfFromImages(captures, orientation, headerCapture, exportOptions)
-    const filename = exportFilename(getTitle(), 'pdf')
-    if (!(await finishWorksheetPdf(pdf, filename, exportOptions))) return
+  async function buildCanvasPdfDocument(
+    format: string,
+    container: HTMLElement,
+    mergedOptions: CanvasExportOptions
+  ): Promise<InstanceType<(typeof import('jspdf'))['jsPDF']> | null> {
+    if (isWorksheetCompareMode(mergedOptions.worksheetText)) {
+      if (!mergedOptions.comparePair?.left || !mergedOptions.comparePair?.right) {
+        notify.errorKey('canvas.worksheetText.compareNeedTwo')
+        return null
+      }
+      const orientation = resolvePdfOrientation(format, container, mergedOptions)
+      const headerCapture = await resolveWorksheetHeaderCapture(mergedOptions)
+      const comparePdf = await buildCompareWorksheetPdf(orientation, headerCapture, mergedOptions)
+      if (!comparePdf) {
+        notify.errorKey('canvas.worksheetText.compareCaptureFailed')
+        return null
+      }
+      return comparePdf
+    }
 
-    logDiagramExport(format)
+    if (isLearningSheetRasterCapture(diagramStore)) {
+      const orientation = resolvePdfOrientation(format, container, mergedOptions)
+      return buildLearningSheetPdfDocument(container, orientation, mergedOptions)
+    }
+
+    if (canUseMindMapVectorExport(diagramStore)) {
+      await waitForExportCanvasPaint()
+      const vector = await captureMindMapVectorSvg()
+      const orientation = resolvePdfOrientation(format, container, mergedOptions, {
+        width: vector.width,
+        height: vector.height,
+      })
+      const headerCapture = await resolveWorksheetHeaderCapture(mergedOptions)
+      return exportMindMapVectorPdfDocument({
+        orientation,
+        vectors: [vector],
+        headerCapture,
+        exportOptions: mergedOptions,
+      })
+    }
+
+    const capture = await captureContainerForPdf(container, mergedOptions)
+    const orientation = resolvePdfOrientation(format, container, mergedOptions, capture)
+    const headerCapture = await resolveWorksheetHeaderCapture(mergedOptions)
+    return buildA4PdfFromImages([capture], orientation, headerCapture, mergedOptions)
   }
 
   async function exportAsPdf(format: string, exportOptions?: CanvasExportOptions): Promise<void> {
@@ -663,56 +704,11 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     isExporting.value = true
     try {
       await waitForExportFonts()
-
-      if (isWorksheetCompareMode(mergedOptions.worksheetText)) {
-        if (!mergedOptions.comparePair?.left || !mergedOptions.comparePair?.right) {
-          notify.errorKey('canvas.worksheetText.compareNeedTwo')
-          return
-        }
-        const orientation = resolvePdfOrientation(format, container, mergedOptions)
-        const headerCapture = await resolveWorksheetHeaderCapture(mergedOptions)
-        const comparePdf = await buildCompareWorksheetPdf(orientation, headerCapture, mergedOptions)
-        if (!comparePdf) {
-          notify.errorKey('canvas.worksheetText.compareCaptureFailed')
-          return
-        }
-        const filename = exportFilename(getTitle(), 'pdf')
-        if (!(await finishWorksheetPdf(comparePdf, filename, mergedOptions))) return
-        logDiagramExport(format)
+      const pdf = await buildCanvasPdfDocument(format, container, mergedOptions)
+      if (!pdf) {
         return
       }
-
-      if (isLearningSheetRasterCapture(diagramStore)) {
-        const orientation = resolvePdfOrientation(format, container, mergedOptions)
-        await exportLearningSheetPdf(container, orientation, format, mergedOptions)
-        return
-      }
-
-      if (canUseMindMapVectorExport(diagramStore)) {
-        await waitForExportCanvasPaint()
-        const vector = await captureMindMapVectorSvg()
-        const orientation = resolvePdfOrientation(format, container, mergedOptions, {
-          width: vector.width,
-          height: vector.height,
-        })
-        const headerCapture = await resolveWorksheetHeaderCapture(mergedOptions)
-        const pdf = await exportMindMapVectorPdfDocument({
-          orientation,
-          vectors: [vector],
-          headerCapture,
-          exportOptions: mergedOptions,
-        })
-        const filename = exportFilename(getTitle(), 'pdf')
-        if (!(await finishWorksheetPdf(pdf, filename, mergedOptions))) return
-        logDiagramExport(format)
-        return
-      }
-
-      const capture = await captureContainerForPdf(container, mergedOptions)
-      const orientation = resolvePdfOrientation(format, container, mergedOptions, capture)
-      const headerCapture = await resolveWorksheetHeaderCapture(mergedOptions)
-      const pdf = await buildA4PdfFromImages([capture], orientation, headerCapture, mergedOptions)
-      const filename = exportFilename(getTitle(), 'pdf')
+      const filename = canvasExportSuggestedFilename(getTitle(), 'pdf')
       if (!(await finishWorksheetPdf(pdf, filename, mergedOptions))) return
       logDiagramExport(format)
     } catch (error) {
@@ -735,7 +731,7 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
       const json = JSON.stringify(spec)
       const bytes = await encodeMgFileContents(json, specHasSecondaryText(spec) ? '2.0' : '1.1')
       const blob = new Blob([new Uint8Array(bytes)], { type: 'application/octet-stream' })
-      if (!(await handOffExportFile(blob, exportFilename(getTitle(), 'mg')))) return
+      if (!(await handOffExportFile(blob, canvasExportSuggestedFilename(getTitle(), 'mg')))) return
 
       logDiagramExport('mg')
       notify.successKey('canvas.export.jsonSuccess')
@@ -747,6 +743,97 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     }
   }
 
+  async function buildWorksheetDocxBlob(
+    container: HTMLElement,
+    mergedOptions: CanvasExportOptions
+  ): Promise<Blob | null> {
+    const worksheetText = mergedOptions.worksheetText
+    if (!worksheetText) {
+      return null
+    }
+    const includeAnswers =
+      isLearningSheetRasterCapture(diagramStore) && diagramStore.learningSheetShowAnswers
+    const sheetOptions = worksheetAnswerOptions(
+      mergedOptions,
+      includeAnswers ? 'include' : 'exclude'
+    )
+    const comparePair = mergedOptions.comparePair
+    if (isWorksheetCompareMode(worksheetText)) {
+      if (!comparePair?.left?.blob || !comparePair?.right?.blob) {
+        notify.errorKey('canvas.worksheetText.compareNeedTwo')
+        return null
+      }
+    }
+    const isCompare = Boolean(
+      isWorksheetCompareMode(worksheetText) && comparePair?.left?.blob && comparePair?.right?.blob
+    )
+
+    let diagramBlob: Blob
+    if (isCompare && comparePair) {
+      diagramBlob = comparePair.left.blob
+    } else if (canUseMindMapVectorExport(diagramStore) && !includeAnswers) {
+      const raster = await runLearningSheetRasterCapture(
+        diagramStore,
+        sheetOptions,
+        () => exportMindMapVectorDocxPng(diagramStore, uiStore),
+        'in-node'
+      )
+      if (!raster) {
+        throw new Error('Mind-map vector DOCX raster produced empty PNG')
+      }
+      diagramBlob = raster.blob
+    } else {
+      const capture = await captureContainerForPdf(container, sheetOptions)
+      diagramBlob = dataUrlToBlob(capture.dataUrl)
+    }
+    return uploadWorksheetDocx({
+      diagramBlob,
+      diagramBBlob: isCompare && comparePair ? comparePair.right.blob : undefined,
+      title: getTitle(),
+      layout: mergedOptions.layout,
+      worksheetText,
+      compare: isCompare,
+      labelA: isCompare && comparePair ? comparePair.left.label : '',
+      labelB: isCompare && comparePair ? comparePair.right.label : '',
+      labels: {
+        name: t('canvas.worksheetText.fieldName'),
+        className: t('canvas.worksheetText.fieldClass'),
+        date: t('canvas.worksheetText.fieldDate'),
+        instructionPrefix: t('canvas.worksheetText.instructionPrefix'),
+        defaultInstruction: t('canvas.worksheetText.defaultInstruction'),
+      },
+    })
+  }
+
+  async function buildLibraryCompanionFile(
+    primaryFilename: string,
+    mergedOptions: CanvasExportOptions
+  ): Promise<{ blob: Blob; filename: string } | null> {
+    const container = getContainer()
+    if (!container || !mergedOptions.worksheetText) {
+      return null
+    }
+    const lowered = primaryFilename.toLowerCase()
+    if (lowered.endsWith('.pdf')) {
+      const blob = await buildWorksheetDocxBlob(container, mergedOptions)
+      if (!blob) {
+        return null
+      }
+      return { blob, filename: canvasExportSuggestedFilename(getTitle(), 'docx') }
+    }
+    if (lowered.endsWith('.docx')) {
+      const pdf = await buildCanvasPdfDocument('pdf', container, mergedOptions)
+      if (!pdf) {
+        return null
+      }
+      return {
+        blob: pdf.output('blob'),
+        filename: canvasExportSuggestedFilename(getTitle(), 'pdf'),
+      }
+    }
+    return null
+  }
+
   async function exportAsWorksheetDocx(exportOptions?: CanvasExportOptions): Promise<void> {
     const container = getContainer()
     if (!container) {
@@ -755,8 +842,7 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     }
 
     const mergedOptions = resolveExportOptions(exportOptions)
-    const worksheetText = mergedOptions.worksheetText
-    if (!worksheetText) {
+    if (!mergedOptions.worksheetText) {
       notify.warningKey('canvas.export.docxError')
       return
     }
@@ -764,95 +850,14 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     isExporting.value = true
     try {
       await waitForExportFonts()
-      const includeAnswers =
-        isLearningSheetRasterCapture(diagramStore) && diagramStore.learningSheetShowAnswers
-      const sheetOptions = worksheetAnswerOptions(
-        mergedOptions,
-        includeAnswers ? 'include' : 'exclude'
-      )
-      const comparePair = mergedOptions.comparePair
-      if (isWorksheetCompareMode(worksheetText)) {
-        if (!comparePair?.left?.blob || !comparePair?.right?.blob) {
-          notify.errorKey('canvas.worksheetText.compareNeedTwo')
-          return
-        }
+      const docxBlob = await buildWorksheetDocxBlob(container, mergedOptions)
+      if (!docxBlob) {
+        return
       }
-      const isCompare = Boolean(
-        isWorksheetCompareMode(worksheetText) && comparePair?.left?.blob && comparePair?.right?.blob
-      )
-
-      let diagramBlob: Blob
-      if (isCompare && comparePair) {
-        diagramBlob = comparePair.left.blob
-      } else if (canUseMindMapVectorExport(diagramStore) && !includeAnswers) {
-        const raster = await runLearningSheetRasterCapture(
-          diagramStore,
-          sheetOptions,
-          () => exportMindMapVectorDocxPng(diagramStore, uiStore),
-          'in-node'
-        )
-        if (!raster) {
-          throw new Error('Mind-map vector DOCX raster produced empty PNG')
-        }
-        diagramBlob = raster.blob
-      } else {
-        const capture = await captureContainerForPdf(container, sheetOptions)
-        diagramBlob = dataUrlToBlob(capture.dataUrl)
-      }
-      const title = getTitle()
-      const formData = new FormData()
-      formData.append('diagram', diagramBlob, 'diagram.png')
-      if (isCompare && comparePair) {
-        formData.append('diagram_b', comparePair.right.blob, 'diagram_b.png')
-      }
-      formData.append(
-        'meta',
-        JSON.stringify({
-          title,
-          layout: mergedOptions.layout,
-          showTopic: worksheetText.showTopic,
-          showName: worksheetText.showName,
-          showClass: worksheetText.showClass,
-          showDate: worksheetText.showDate,
-          showInstruction: worksheetText.showInstruction,
-          topicText: resolveWorksheetTopicText(worksheetText, title),
-          instructionText: worksheetText.instructionText,
-          diagramOffsetX: worksheetText.diagramOffsetX,
-          diagramOffsetY: worksheetText.diagramOffsetY,
-          diagramScale: worksheetText.diagramScale,
-          diagramCropTop: worksheetText.diagramCropTop,
-          diagramCropRight: worksheetText.diagramCropRight,
-          diagramCropBottom: worksheetText.diagramCropBottom,
-          diagramCropLeft: worksheetText.diagramCropLeft,
-          compareLayout: worksheetText.compareLayout ?? 'horizontal',
-          compareRightOffsetX: worksheetText.compareRightOffsetX ?? 0,
-          compareRightOffsetY: worksheetText.compareRightOffsetY ?? 0,
-          compareRightScale: worksheetText.compareRightScale ?? 1,
-          compareRightCropTop: worksheetText.compareRightCropTop ?? 0,
-          compareRightCropRight: worksheetText.compareRightCropRight ?? 0,
-          compareRightCropBottom: worksheetText.compareRightCropBottom ?? 0,
-          compareRightCropLeft: worksheetText.compareRightCropLeft ?? 0,
-          labelA: isCompare && comparePair ? comparePair.left.label : '',
-          labelB: isCompare && comparePair ? comparePair.right.label : '',
-          labels: {
-            name: t('canvas.worksheetText.fieldName'),
-            className: t('canvas.worksheetText.fieldClass'),
-            date: t('canvas.worksheetText.fieldDate'),
-            instructionPrefix: t('canvas.worksheetText.instructionPrefix'),
-            defaultInstruction: t('canvas.worksheetText.defaultInstruction'),
-          },
-        })
-      )
-
-      const response = await apiUpload('/api/export_worksheet_docx', formData)
-      if (!response.ok) {
-        throw new Error(`DOCX export failed (${response.status})`)
-      }
-      const docxBlob = await response.blob()
       if (
         !(await finishWorksheetBlob(
           docxBlob,
-          exportFilename(title, 'docx'),
+          canvasExportSuggestedFilename(getTitle(), 'docx'),
           mergedOptions,
           'canvas.export.docxSuccess'
         ))

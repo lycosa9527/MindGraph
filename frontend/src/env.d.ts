@@ -12,6 +12,10 @@ interface BeforeInstallPromptEvent extends Event {
 
 interface Window {
   __mgPwaInstallEarly?: BeforeInstallPromptEvent | null
+  showSaveFilePicker?: (options?: {
+    suggestedName?: string
+    types?: Array<{ description?: string; accept: Record<string, string[]> }>
+  }) => Promise<FileSystemFileHandle>
 }
 
 declare module 'vue3-carousel-3d' {

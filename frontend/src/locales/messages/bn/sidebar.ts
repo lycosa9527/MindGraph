@@ -323,5 +323,8 @@ export default {
   'sidebar.resource.empty': 'Nothing here yet',
   'sidebar.resource.searchEmpty': 'No matching resources',
   'sidebar.resource.searchPlaceholder': 'Search resource names or keywords',
+  'sidebar.resource.viewMode': 'View',
+  'sidebar.resource.viewThumbnail': 'Thumbnails',
+  'sidebar.resource.viewList': 'List',
   'sidebar.resource.sectionEmpty': 'Nothing in this group yet',
 } as const

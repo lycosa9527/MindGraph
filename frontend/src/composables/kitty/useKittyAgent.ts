@@ -22,6 +22,7 @@ import { KittyConnectCloseError } from '@/composables/kitty/kittyConnectFailure'
 import { traceKittyWorkflow } from '@/composables/kitty/kittyWorkflowTrace'
 import { useKittySessionStore } from '@/stores/kittySession'
 import { useUIStore } from '@/stores/ui'
+import { syncKittyTtsOnConnect } from '@/utils/kittyTtsPref'
 import {
   notifySimplifiedChineseUnsupported,
   textHasSimplifiedChinese,
@@ -376,6 +377,9 @@ export function useKittyAgent(options: KittyAgentOptions = {}) {
           if (data.type === 'connected') {
             isActive.value = true
             settleResolve()
+            syncKittyTtsOnConnect(data.tts_enabled, (enabled) => {
+              socket.send(JSON.stringify({ type: 'tts_set_enabled', enabled }))
+            })
           }
           handleServerMessage(data)
         } catch (error) {
@@ -708,10 +712,12 @@ export function useKittyAgent(options: KittyAgentOptions = {}) {
 
   function setTtsEnabled(enabled: boolean): void {
     kittySession.setTtsEnabled(enabled)
+    if (!enabled) {
+      stopAudioPlayback()
+    }
     if (!ws.value || ws.value.readyState !== WebSocket.OPEN) return
     ws.value.send(JSON.stringify({ type: 'tts_set_enabled', enabled }))
     if (!enabled) {
-      stopAudioPlayback()
       ws.value.send(JSON.stringify({ type: 'tts_interrupt' }))
     }
   }

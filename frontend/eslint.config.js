@@ -110,6 +110,7 @@ export default tseslint.config(
   {
     files: [
       'src/components/panels/mindmate/MessageBubble.vue',
+      'src/components/trainingCenter/CourseCompanionAnswer.vue',
       'src/components/workshop-chat/ChatMessageItem.vue',
       'src/components/workshop-chat/ChatComposeBox.vue',
       'src/components/workshop-chat/MessageEditForm.vue',

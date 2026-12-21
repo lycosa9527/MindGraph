@@ -6,6 +6,9 @@ from typing import Any, Optional
 
 from services.diagram.thinking_map_identity import diagram_spec_identity_aliases
 
+# Bump when lecture prompts change enough that a stored script must not replay.
+CLASSROOM_SCRIPT_REV = "opening-center-1"
+
 _LAUNCH_SETTING_KEYS = (
     "mode",
     "mastery",
@@ -14,6 +17,7 @@ _LAUNCH_SETTING_KEYS = (
     "slide_style",
     "audience_level",
     "llm_model",
+    "script_rev",
 )
 
 

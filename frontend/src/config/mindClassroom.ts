@@ -29,6 +29,9 @@ export const MIND_CLASSROOM_TONE_IDS = [
 export type MindClassroomToneId = (typeof MIND_CLASSROOM_TONE_IDS)[number]
 export const DEFAULT_MIND_CLASSROOM_TONE: MindClassroomToneId = 'classroom'
 
+/** Must match backend ``CLASSROOM_SCRIPT_REV``. Old stored openings do not replay. */
+export const MIND_CLASSROOM_SCRIPT_REV = 'opening-center-1'
+
 /** Visual presets for 幻灯片讲解 (few, distinct). */
 export const MIND_CLASSROOM_SLIDE_STYLE_IDS = [
   'general',

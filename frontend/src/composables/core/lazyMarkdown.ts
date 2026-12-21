@@ -71,6 +71,7 @@ const MARKDOWN_ROUTE_PREFIXES = [
   '/m/canvas',
   '/mindgraph',
   '/m/mindgraph',
+  '/certification/courses',
   '/export-render',
 ] as const
 

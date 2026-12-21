@@ -14,7 +14,7 @@ export type MindMapGestureGuideRow = {
 const ALL_MODES: readonly CanvasInputMode[] = CANVAS_INPUT_MODES
 const SLASH_MODES: readonly CanvasInputMode[] = ['mouse', 'board']
 const BOARD_ONLY: readonly CanvasInputMode[] = ['board']
-/** Double-tap on empty canvas fits the view. A mouse click does not. */
+/** Double-click or double-tap on empty canvas fits the view. Mouse mode leaves fit on the toolbar. */
 const TOUCH_FIT_MODES: readonly CanvasInputMode[] = ['laptop', 'mobile', 'board']
 
 export const MIND_MAP_GESTURE_GUIDE_ROWS: MindMapGestureGuideRow[] = [
@@ -24,6 +24,7 @@ export const MIND_MAP_GESTURE_GUIDE_ROWS: MindMapGestureGuideRow[] = [
     hintKey: 'canvas.gestureGuide.tapHint',
     hintKeyByMode: {
       mouse: 'canvas.gestureGuide.tapHintMouse',
+      laptop: 'canvas.gestureGuide.tapHintLaptop',
     },
     modes: ALL_MODES,
   },
@@ -38,14 +39,24 @@ export const MIND_MAP_GESTURE_GUIDE_ROWS: MindMapGestureGuideRow[] = [
     modes: ALL_MODES,
   },
   {
+    id: 'boxSelect',
+    labelKey: 'canvas.gestureGuide.boxSelect',
+    hintKey: 'canvas.gestureGuide.boxSelectHint',
+    hintKeyByMode: {
+      mouse: 'canvas.gestureGuide.boxSelectHintCtrl',
+      board: 'canvas.gestureGuide.boxSelectHintBoard',
+    },
+    modes: ['mouse', 'laptop', 'board'],
+  },
+  {
     id: 'pan',
     labelKey: 'canvas.gestureGuide.pan',
     hintKey: 'canvas.gestureGuide.panHint',
     hintKeyByMode: {
       mouse: 'canvas.gestureGuide.panHintMouse',
       mobile: 'canvas.gestureGuide.panHintMobile',
-      laptop: 'canvas.gestureGuide.panHintWithWheel',
-      board: 'canvas.gestureGuide.panHintWithWheel',
+      laptop: 'canvas.gestureGuide.panHintLaptop',
+      board: 'canvas.gestureGuide.panHintBoard',
     },
     modes: ALL_MODES,
   },
@@ -56,7 +67,7 @@ export const MIND_MAP_GESTURE_GUIDE_ROWS: MindMapGestureGuideRow[] = [
     hintKeyByMode: {
       mouse: 'canvas.gestureGuide.pinchHintMouse',
       laptop: 'canvas.gestureGuide.pinchHintLaptop',
-      board: 'canvas.gestureGuide.pinchHintLaptop',
+      board: 'canvas.gestureGuide.pinchHint',
     },
     modes: ALL_MODES,
   },
@@ -66,6 +77,7 @@ export const MIND_MAP_GESTURE_GUIDE_ROWS: MindMapGestureGuideRow[] = [
     hintKey: 'canvas.gestureGuide.editNodeHint',
     hintKeyByMode: {
       mouse: 'canvas.gestureGuide.editNodeHintMouse',
+      laptop: 'canvas.gestureGuide.editNodeHintLaptop',
     },
     modes: ALL_MODES,
   },
@@ -73,6 +85,9 @@ export const MIND_MAP_GESTURE_GUIDE_ROWS: MindMapGestureGuideRow[] = [
     id: 'fitView',
     labelKey: 'canvas.gestureGuide.fitView',
     hintKey: 'canvas.gestureGuide.fitViewHint',
+    hintKeyByMode: {
+      laptop: 'canvas.gestureGuide.fitViewHintLaptop',
+    },
     modes: TOUCH_FIT_MODES,
   },
   {
@@ -81,6 +96,7 @@ export const MIND_MAP_GESTURE_GUIDE_ROWS: MindMapGestureGuideRow[] = [
     hintKey: 'canvas.gestureGuide.contextMenuHint',
     hintKeyByMode: {
       mouse: 'canvas.gestureGuide.contextMenuHintMouse',
+      laptop: 'canvas.gestureGuide.contextMenuHintLaptop',
     },
     modes: ALL_MODES,
   },

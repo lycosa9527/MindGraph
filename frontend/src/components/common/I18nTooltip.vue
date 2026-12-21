@@ -27,6 +27,12 @@ withDefaults(
       | 'right-end'
     disabled?: boolean
     popperClass?: string
+    trigger?:
+      | 'hover'
+      | 'click'
+      | 'focus'
+      | 'contextmenu'
+      | Array<'hover' | 'click' | 'focus' | 'contextmenu'>
     /** False so a fast pass across the trigger cannot hold the label open. */
     enterable?: boolean
     showAfter?: number
@@ -38,6 +44,7 @@ withDefaults(
     placement: 'top',
     disabled: false,
     popperClass: '',
+    trigger: 'hover',
     enterable: true,
     showAfter: 0,
     hideAfter: 200,
@@ -50,6 +57,7 @@ withDefaults(
     :placement="placement"
     :disabled="disabled"
     :popper-class="popperClass"
+    :trigger="trigger"
     :enterable="enterable"
     :show-after="showAfter"
     :hide-after="hideAfter"

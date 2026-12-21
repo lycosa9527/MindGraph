@@ -20,6 +20,7 @@ from repositories.dingtalk_staff_link_repo import DingtalkStaffLinkRepository
 from services.mindbot.errors import MindbotErrorCode
 from services.mindbot.platforms.dingtalk import extract_dingtalk_sender_profile
 from services.admin.user_usage_activity import record_user_usage_activity
+from services.redis.cache.redis_dify_conversation_list_cache import invalidate_conversation_list_cache
 from services.utils.error_types import DATABASE_ERRORS
 from utils.db.rls_context import RlsContext, rls_async_session
 from utils.env_helpers import env_bool
@@ -59,14 +60,7 @@ async def persist_mindbot_usage_event(
     conversation_user_turn: Optional[int],
 ) -> None:
     """Persist mindbot usage event."""
-    if not mindbot_usage_tracking_enabled():
-        return
     staff_id, sender_nick, sender_ding_id = extract_dingtalk_sender_profile(body)
-    duration = max(0.0, time.monotonic() - started_mono)
-    pt = usage.get("prompt_tokens") if usage else None
-    ct = usage.get("completion_tokens") if usage else None
-    tt = usage.get("total_tokens") if usage else None
-
     linked_user_id: Optional[int] = None
     if staff_id:
         ctx_lookup = RlsContext.for_mindbot_service(
@@ -82,6 +76,14 @@ async def persist_mindbot_usage_event(
                 )
         except DATABASE_ERRORS:
             linked_user_id = None
+    if linked_user_id is not None and linked_user_id > 0:
+        await invalidate_conversation_list_cache(int(linked_user_id))
+    if not mindbot_usage_tracking_enabled():
+        return
+    duration = max(0.0, time.monotonic() - started_mono)
+    pt = usage.get("prompt_tokens") if usage else None
+    ct = usage.get("completion_tokens") if usage else None
+    tt = usage.get("total_tokens") if usage else None
 
     row = MindbotUsageEvent(
         organization_id=cfg.organization_id,

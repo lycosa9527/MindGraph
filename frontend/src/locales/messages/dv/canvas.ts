@@ -23,6 +23,11 @@ export default {
   'canvas.export.svgError': 'އެސްވީޖީ އެކްސްޕޯޓް ފޭލްވެއްޖެ، އަލުން މަސައްކަތް ކުރައްވާ',
   'canvas.export.svgSuccess': 'އެސްވީޖީ އެކްސްޕޯޓް ކާމިޔާބު',
   'canvas.export.unknownFormat': 'ނޭނގޭ އެކްސްޕޯޓް ފޯމެޓެއް: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'ޖަވާބެއް ހިމަނާފައެއް ނުވެއެވެ',
   'canvas.exportOptions.answerInclude': 'ޖަވާބުތަކާއެކުގައެވެ',
   'canvas.exportOptions.answerLabel': 'ޖަވާބު',
@@ -33,7 +38,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'ދިގަށް',
   'canvas.exportOptions.layoutPortrait': 'ޕޯޓްރެއިޓް އެވެ',
   'canvas.worksheetText.cancel': 'ކެންސަލް',
-  'canvas.worksheetText.defaultInstruction': 'ޑައިގްރާމްގެ ޖުމްލަ އޮނިގަނޑު ރަނގަޅު ކުރުމަށްޓަކައި ހުސް ޖާގައަށް އެއާ ގުޅޭ ކޮންޓެންޓް އިތުރުކުރުން.',
+  'canvas.worksheetText.defaultInstruction':
+    'ޑައިގްރާމްގެ ޖުމްލަ އޮނިގަނޑު ރަނގަޅު ކުރުމަށްޓަކައި ހުސް ޖާގައަށް އެއާ ގުޅޭ ކޮންޓެންޓް އިތުރުކުރުން.',
   'canvas.worksheetText.dragDiagramHint': 'ޕޮޒިޝަން އެޖެސްޓް ކުރުމަށް ޑްރެގް · ޒޫމް ކުރުމަށް ކޮޅުތައް ޑްރެގް ކުރާށެވެ',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
@@ -42,8 +48,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -57,14 +65,17 @@ export default {
   'canvas.worksheetText.hide': 'ފޮރުވުން',
   'canvas.worksheetText.instructionLabel': 'ޑިސްކްރިޕްޝަން ޓެކްސްޓް',
   'canvas.worksheetText.instructionPrefix': 'ބޭނުންވުން:',
-  'canvas.worksheetText.modalHint': 'ޕީޑީއެފް އެކްސްޕޯޓް ކުރުމަކީ ޕްރިންޓް ކުރުމަށް ފަސޭހަ ކަމެކެވެ؛ ޑޮކިއުމަންޓް އެކްސްޕޯޓް ކުރާއިރު ނަން ފަދަ ދާއިރާތައް އެޑިޓް ކުރެވޭއިރު، އައިކޮން ތަސްވީރެއްގެ ގޮތުގައި ދެމިއޮވެއެވެ.',
-  'canvas.worksheetText.headerCaptureFailed': 'ސްޓަޑީ ޝީޓް ހެޑަރ ޖެނެރޭޝަން ފެއިލްވެ ހެޑަރ ނެތް ޕީޑީއެފް އެއް އެކްސްޕޯޓް ކުރެވިފައިވެއެވެ.',
+  'canvas.worksheetText.modalHint':
+    'ޕީޑީއެފް އެކްސްޕޯޓް ކުރުމަކީ ޕްރިންޓް ކުރުމަށް ފަސޭހަ ކަމެކެވެ؛ ޑޮކިއުމަންޓް އެކްސްޕޯޓް ކުރާއިރު ނަން ފަދަ ދާއިރާތައް އެޑިޓް ކުރެވޭއިރު، އައިކޮން ތަސްވީރެއްގެ ގޮތުގައި ދެމިއޮވެއެވެ.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'ސްޓަޑީ ޝީޓް ހެޑަރ ޖެނެރޭޝަން ފެއިލްވެ ހެޑަރ ނެތް ޕީޑީއެފް އެއް އެކްސްޕޯޓް ކުރެވިފައިވެއެވެ.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'ސްޓަޑީ ސިންގަލް މޯޑް',
   'canvas.worksheetText.learningSheetModeOn': 'އޮން ކޮށްލާށެވެ',
   'canvas.worksheetText.learningSheetModeOff': 'ބަންދުކުރުން',
   'canvas.worksheetText.learningSheetPanelTitle': 'ސްޓަޑީ ސިންގަލް ހެޑަރ',
-  'canvas.worksheetText.learningSheetPanelHint': 'ތިރީގައިވާ އިޚްތިޔާރުތައް ހަމައެކަނި ސްޓަޑީ ޝީޓް މޯޑުގައި ލިބޭއިރު، އައިކޮންގެ މަތީގައި ފެންނާނެއެވެ.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'ތިރީގައިވާ އިޚްތިޔާރުތައް ހަމައެކަނި ސްޓަޑީ ޝީޓް މޯޑުގައި ލިބޭއިރު، އައިކޮންގެ މަތީގައި ފެންނާނެއެވެ.',
   'canvas.worksheetText.exportSettings': 'އެކްސްޕޯޓް ކުރުމުގެ ފުރުސަތުތައް',
   'canvas.worksheetText.previewDiagram': 'އިލްސްޓްރޭޝަން',
   'canvas.worksheetText.previewEmpty': 'ފީލްޑް އޮން ކުރުމަށްފަހު ސްޓަޑީ ޝީޓް ހެޑަރ ޕްރިވިއު ކުރެވޭނެއެވެ.',
@@ -99,17 +110,25 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Invalid diagram file. Choose a MindGraph .mg, CmapTools .cmap, XMind .xmind, FreeMind .mm, or EdrawMind .emmx file.',
+  'canvas.import.invalidFile':
+    'Invalid diagram file. Choose a MindGraph .mg, CmapTools .cmap, XMind .xmind, FreeMind .mm, or EdrawMind .emmx file.',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'އިމޭޖް ފައިލް ޕާރސް ނުކުރެވޭތީ، އަލުން މަސައްކަތް ކުރައްވާ',
-  'canvas.import.cmapHeuristicSemantics': 'މި ސީމެޕްޓޫލްސް ފައިލް އިން ކަނެކްޝަން ރިލޭޝަން ޑިޑަކްޓް ކުރުމަށް ޓެކްސްޓް ސިކުއެންސް ރިގްރެޝަން ބޭނުން ކުރެއެވެ. ކެންވަސްގައިވާ އަސްލު ތަސްވީރާ އެއްގޮތަށް ޔަގީން ކުރައްވާށެވެ.',
-  'canvas.import.cmapConnectionFallback': 'ސެމެންޓިކް ރިލޭޝަންސް ރިކަވަރ ކުރެވެނީ ޕްރޮޕޮޒިޝަނަލް އޮބްޖެކްޓްތަކަށްވުރެ ބޮޑަށް އައިއެޗްއެމްސީ ގްރާފް ކަނެކްޝަންތަކުގެ މައްޗަށެވެ.',
+  'canvas.import.cmapHeuristicSemantics':
+    'މި ސީމެޕްޓޫލްސް ފައިލް އިން ކަނެކްޝަން ރިލޭޝަން ޑިޑަކްޓް ކުރުމަށް ޓެކްސްޓް ސިކުއެންސް ރިގްރެޝަން ބޭނުން ކުރެއެވެ. ކެންވަސްގައިވާ އަސްލު ތަސްވީރާ އެއްގޮތަށް ޔަގީން ކުރައްވާށެވެ.',
+  'canvas.import.cmapConnectionFallback':
+    'ސެމެންޓިކް ރިލޭޝަންސް ރިކަވަރ ކުރެވެނީ ޕްރޮޕޮޒިޝަނަލް އޮބްޖެކްޓްތަކަށްވުރެ ބޮޑަށް އައިއެޗްއެމްސީ ގްރާފް ކަނެކްޝަންތަކުގެ މައްޗަށެވެ.',
   'canvas.import.cmapEmptyLayout': 'ނޯޑް ކޯޑިނޭޓްސް ރިސްޓޯރ ނުކުރެވި އަނެއްކާވެސް ލޭއައުޓް އޮޓޮމެޓިކުން ޖެނެރޭޓް ކުރެވިފައިވެއެވެ.',
-  'canvas.import.cmapLayoutLabelCollision': 'ޑަބިލިކޭޓް ކޮންސެޕްޓް ޓެގްތަކުން ލޭއައުޓް އެންކަރުތައް ހިއްސާކުރާއިރު، ބައެއް އިމްޕޯޓް ޕޮޒިޝަންތައް ތެދު ނުވެދާނެ އެވެ.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'ޑަބިލިކޭޓް ކޮންސެޕްޓް ޓެގްތަކުން ލޭއައުޓް އެންކަރުތައް ހިއްސާކުރާއިރު، ބައެއް އިމްޕޯޓް ޕޮޒިޝަންތައް ތެދު ނުވެދާނެ އެވެ.',
   'canvas.import.cmapLayoutFailed': 'ލޭއައުޓް ޕާރސިންގ ގައި އިސްތިސްނާއެއް ދިމާވެ، އޭގެ ބަދަލުގައި ކޯޑިނޭޓްތައް އޮޓޮމެޓިކުން އުފައްދާފައިވެއެވެ.',
-  'canvas.reset.confirmBody': 'ރީސެޓް ކުރަން ބޭނުންވާކަން ޔަގީން ހެއްޔެވެ؟ މިހާރު ހުރި ރިޕްރެޒެންޓޭޝަން، ނޯޑް ޕެލެޓް، އަދި އެހެން ހުރިހާ އެއްޗެއް ގެއްލިގެން ގޮސް ރިސްޓޯރ ނުކުރެވޭނެއެވެ.',
+  'canvas.reset.confirmBody':
+    'ރީސެޓް ކުރަން ބޭނުންވާކަން ޔަގީން ހެއްޔެވެ؟ މިހާރު ހުރި ރިޕްރެޒެންޓޭޝަން، ނޯޑް ޕެލެޓް، އަދި އެހެން ހުރިހާ އެއްޗެއް ގެއްލިގެން ގޮސް ރިސްޓޯރ ނުކުރެވޭނެއެވެ.',
   'canvas.reset.confirmButton': 'ރީސެޓް ކުރުން',
   'canvas.reset.confirmTitle': 'ޑިފޯލްޓް ޓެމްޕްލޭޓަށް ރީސެޓްކުރުން',
   'canvas.reset.warnSelectType': 'ރީސެޓް ނުކުރެވޭ: ފުރަތަމަ އައިކޮން ޓައިޕް ހޮވާށެވެ',
@@ -121,13 +140,16 @@ export default {
   'canvas.shortcutGuide.addSibling': 'އެއްބަނޑު އެއްބަފާ ނޯޑް އިތުރުކުރުން',
   'canvas.shortcutGuide.addSiblingDesc': 'މިހާރު ހޮވާފައިވާ ނޯޑަށް އެއްބަނޑު އެއްބަފާ ނޯޑްސް އަވަހަށް ޖައްސާށެވެ.',
   'canvas.shortcutGuide.editText': 'ޓެކްސްޓް އެޑިޓްކުރުން',
-  'canvas.shortcutGuide.editTextDesc': 'ސީދާ އިންޕުޓް ބޮކްސް އަށް ގުޅައިގެން ޓެކްސްޓް ބަދަލުކޮށް، އެންޓަރ އަށް ފިތާ ނުވަތަ ފޯކަސް ގެއްލިގެން އޮޓޮމެޓިކުން ސޭވްކޮށް ވަގުތުން އާ ސައިޒު ހިސާބު ކުރެވޭނެއެވެ.',
+  'canvas.shortcutGuide.editTextDesc':
+    'ސީދާ އިންޕުޓް ބޮކްސް އަށް ގުޅައިގެން ޓެކްސްޓް ބަދަލުކޮށް، އެންޓަރ އަށް ފިތާ ނުވަތަ ފޯކަސް ގެއްލިގެން އޮޓޮމެޓިކުން ސޭވްކޮށް ވަގުތުން އާ ސައިޒު ހިސާބު ކުރެވޭނެއެވެ.',
   'canvas.shortcutGuide.doubleClick': 'ލިޔުން ބަދަލުކުރުމަށް ޑަބަލް ކްލިކް ކުރާށެވެ',
   'canvas.shortcutGuide.deleteNode': 'ޑިލީޓް ނޯޑް',
-  'canvas.shortcutGuide.deleteNodeDesc': 'ހޮވާފައިވާ ނޯޑާއި އޭގެ ސަބް ބްރާންޗްތައް އަވަހަށް ނައްތާލާށެވެ (ރޫޓް ނޯޑް އެކްސިޑެންޓްވެގެން ޑިލީޓް ވުމުން ރައްކާތެރިވެފައި ހުރެއެވެ).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'ހޮވާފައިވާ ނޯޑާއި އޭގެ ސަބް ބްރާންޗްތައް އަވަހަށް ނައްތާލާށެވެ (ރޫޓް ނޯޑް އެކްސިޑެންޓްވެގެން ޑިލީޓް ވުމުން ރައްކާތެރިވެފައި ހުރެއެވެ).',
   'canvas.shortcutGuide.arrowNav': 'އެރޯ ކީ ނޭވިގޭޝަން',
   'canvas.shortcutGuide.selectNav': 'ނޭވިގޭޝަން ހޮވާށެވެ',
-  'canvas.shortcutGuide.arrowNavDesc': 'މި ސިނާއަތުގެ ކުރިއަރާފައިވާ ޔޫކްލިޑިއަން ޖިއޮމެޓްރީ ކަލަކުލެޝަން އިންޖީނެކެވެ. ޓައިޕްސެޓިން މޯޑަށް ބެލުމެއްނެތި، ކެންވަސްގައި ހުންނަ ނޯޑްގެ ހަގީގީ ފިޒިކަލް ޓޫ-ޑައިމަންޝަނަލް ކޯޑިނޭޓްތަކަށް ބަލައިގެން، އެރޯ ކީތައް އޮޓޮމެޓިކުން ފުންމާލައިގެން އެންމެ ކައިރީގައި ހުންނަ އެންމެ ރަނގަޅު ނޯޑަށް ހޮވައި، ޑެސްކްޓޮޕްގައި ނެޓިވް ސޮފްޓްވެއާ އޮޕަރޭޓް ކުރާ ފަދަ ސީމްލޭސް ޝަޓަލް އިހުސާސެއް ގެނެސްދޭނެ އެވެ.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'މި ސިނާއަތުގެ ކުރިއަރާފައިވާ ޔޫކްލިޑިއަން ޖިއޮމެޓްރީ ކަލަކުލެޝަން އިންޖީނެކެވެ. ޓައިޕްސެޓިން މޯޑަށް ބެލުމެއްނެތި، ކެންވަސްގައި ހުންނަ ނޯޑްގެ ހަގީގީ ފިޒިކަލް ޓޫ-ޑައިމަންޝަނަލް ކޯޑިނޭޓްތަކަށް ބަލައިގެން، އެރޯ ކީތައް އޮޓޮމެޓިކުން ފުންމާލައިގެން އެންމެ ކައިރީގައި ހުންނަ އެންމެ ރަނގަޅު ނޯޑަށް ހޮވައި، ޑެސްކްޓޮޕްގައި ނެޓިވް ސޮފްޓްވެއާ އޮޕަރޭޓް ކުރާ ފަދަ ސީމްލޭސް ޝަޓަލް އިހުސާސެއް ގެނެސްދޭނެ އެވެ.',
   'canvas.shortcutGuide.cancel': 'އަންޗެކް/އެޑިޓްކުރުން',
   'canvas.shortcutGuide.cancelDesc': 'އެއް ކްލިކުން އަންޗެކް ނުވަތަ އެޑިޓް ކުރާށެވެ.',
   'canvas.shortcutGuide.undo': 'ބަދަލުތައް އަންޑޯ',
@@ -148,9 +170,14 @@ export default {
   'canvas.gestureGuide.tap': 'ސެލެކްޓް ކުރުމަށް ކްލިކް ކުރާށެވެ',
   'canvas.gestureGuide.tapHint': 'އެއް އިނގިލިން ފިއްތާލާށެވެ',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
@@ -164,16 +191,21 @@ export default {
   'canvas.gestureGuide.pan': 'ކެންވަސް ޕެން ކޮށްލާށެވެ',
   'canvas.gestureGuide.panHint': 'ދެ އިނގިލީގެ ދަމައިގަތުން',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'އެޑިޓް ނޯޑް',
   'canvas.gestureGuide.editNodeHint': 'ނޯޑް އަށް ޑަބަލް ކްލިކް ކުރާށެވެ',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'ސްކްރީނަށް އެޑެޕްޓް ވުން',
   'canvas.gestureGuide.fitViewHint': 'ހުސް ޖާގައަށް ޑަބަލް ކްލިކް ކުރާށެވެ',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'ރިކަވަރީ 100%',
   'canvas.gestureGuide.resetZoomHint': 'ދެ އިނގިލިން ފިއްތާލާށެވެ',
   'canvas.gestureGuide.contextMenu': 'މެނޫ ހުޅުވާލާށެވެ',
   'canvas.gestureGuide.contextMenuHint': 'ދިގު ޕްރެސް',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'ސްލައިޑްތައް ބަދަލުކުރުން',
   'canvas.gestureGuide.slideSwipeHint': 'ދެ އިނގިލިން ކަނާތް ނުވަތަ ވާތް ފަރާތަށް ސްވައިޕް ކުރާށެވެ',
   'canvas.gestureGuide.slashDelete': 'ޑިލީޓް ނޯޑް',
@@ -232,15 +264,24 @@ export default {
   'canvas.toolbar.import': 'އެތެރެކުރުން',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'މެނުއަލްކޮށް ކޮންފަރމް ކުރުން',
-  'canvas.toolbar.importHanddrawnManualHint': 'ދެނެގަނެވޭ އައިކޮން ވައްތަރާއި ނޯޑް ޓެކްސްޓް ކޮންފަރމްކޮށް، ދެން ކެންވަސް އަށް އިމްޕޯޓް ކުރާށެވެ.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'ދެނެގަނެވޭ އައިކޮން ވައްތަރާއި ނޯޑް ޓެކްސްޓް ކޮންފަރމްކޮށް، ދެން ކެންވަސް އަށް އިމްޕޯޓް ކުރާށެވެ.',
   'canvas.toolbar.importHanddrawnManualType': 'އިލްސްޓްރޭޝަން ޓައިޕް',
   'canvas.toolbar.importHanddrawnManualImport': 'ކެންވަސް އިމްޕޯޓްކުރުން',
   'canvas.toolbar.importHanddrawnManualCancel': 'ކެންސަލް',
@@ -260,7 +301,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'ސަބަބު',
   'canvas.toolbar.importHanddrawnFieldEffects': 'ނަތީޖާ',
   'canvas.toolbar.importHanddrawnFieldOutline': 'ބްރާންޗް',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'ކޮންމެ ލައިނަކަށް އެއް ނޯޑް ހުންނައިރު، ލައިނުގައި ފުރަތަމަ ދެ ޖާގަ ތަމްސީލުކުރަނީ ދެން އޮންނަ ލެވެލް އެވެ.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'ކޮންމެ ލައިނަކަށް އެއް ނޯޑް ހުންނައިރު، ލައިނުގައި ފުރަތަމަ ދެ ޖާގަ ތަމްސީލުކުރަނީ ދެން އޮންނަ ލެވެލް އެވެ.',
   'canvas.toolbar.importHanddrawnFieldStep': 'ފިޔަވަޅު',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'ސަބްސްޓެޕް',
   'canvas.toolbar.importHanddrawnAddStep': 'ފިޔަވަޅުތައް އިތުރުކުރުން',
@@ -269,7 +311,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'އެނަލޮޖީ ޖޯޑު',
   'canvas.toolbar.importHanddrawnPairsHint': 'ކޮންމެ ސަފުހާއެއްގައި ލިޔެފައިވަނީ "ކަނާތް | ވާތް" އެވެ.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'ގުޅުން',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'ކޮންމެ ސަފުހާއެއް ލިޔެފައިވަނީ "ފެށޭ ހިސާބު | ގުޅުން | ނިމޭ ހިސާބު" ގެ ގޮތުގައެވެ.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'ކޮންމެ ސަފުހާއެއް ލިޔެފައިވަނީ "ފެށޭ ހިސާބު | ގުޅުން | ނިމޭ ހިސާބު" ގެ ގޮތުގައެވެ.',
   'canvas.toolbar.importSuccess': 'އައިކޮން ކާމިޔާބުކަމާއެކު އިމްޕޯޓް ކޮށްފި',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -305,13 +348,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'ޖަންބު',
   'canvas.toolbar.mindMapThemeRainbow': 'ވިލާގަނޑެއްގެ ގޮފިގަނޑެކެވެ',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'ކްލާސިކް އެވެ',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'ކަނާތު އޭންގަލް ސެންޓަރ · ވަށައިގެންވާ ކަނެއް ލެވެލް 1 · އަންޑަލައިން ލެވެލް 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'ކަނާތު އޭންގަލް ސެންޓަރ · ވަށައިގެންވާ ކަނެއް ލެވެލް 1 · އަންޑަލައިން ލެވެލް 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'ރަނގަޅު އޭންގަލެއްގައެވެ',
   'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'ރައިޓް އެންގްލް ސެންޓަރ · ރައިޓް އެންގްލް ލެވެލް 1 · ރައިޓް އެންގްލް ލެވެލް 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'ބުރުގާ',
   'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'ބަބުލް ސެންޓަރ · ބަބުލް ލެވެލް 1 · ލެވެލް 2 ގެ ދަށު ދަރަޖަ',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'އަޑީގައި ލިޔެލާށެވެ',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'ރައިޓް އެންގްލް ސެންޓަރ · އަންޑަރލައިން ލެވެލް 1 · އަންޑަރލައިން ލެވެލް 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'ރައިޓް އެންގްލް ސެންޓަރ · އަންޑަރލައިން ލެވެލް 1 · އަންޑަރލައިން ލެވެލް 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'މަޑުމަޑުން ވަށައިގެންވާ ކަނެއް',
   'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'ފިލެޓް ސެންޓަރ · އެލިޕްސް ލެވެލް 1 · އަންޑަރލައިން ލެވެލް 3',
   'canvas.toolbar.mindMapThemeMorandi': 'އެލިގަންޓް މޮރަންޑީ އެވެ',
@@ -349,14 +394,17 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'މަރުކަޒީ މައުޟޫޢެއްގެ މައްޗަށް ބިނާކޮށް ޖެނެރޭޓްކުރުން',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'ޖެނެރޭޓް ކުރަމުން...',
   'canvas.toolbar.professionalContent.label': 'ޕްރޮފެޝަނަލް ކޮންޓެންޓް',
   'canvas.toolbar.professionalContent.tooltip': 'އެއައި އިން އުފައްދާ ކޮންޓެންޓަށް އޯޑިއަންސް ޑިފިކަލްޓީ ހޮވުން',
   'canvas.toolbar.professionalContent.panelTitle': 'އެއައި އިން އުފައްދާ ކޮންޓެންޓްގެ އެދެވޭ ޕްރޮފެޝަނަލިޒަމް',
   'canvas.toolbar.professionalContent.guideTitle': 'ފުރަތަމަ ބެލުންތެރިންގެ ދަތިކަން ހޮވާށެވެ',
-  'canvas.toolbar.professionalContent.guideBody': 'ސްޓޭޖެއް ނުވަތަ މަންޒަރެއް ހޮވަން މިތަނަށް ފިތާލުމުން، އެއައި ޖެނެރޭޝަން، ޑައިލޮގް ބަދަލުކުރުން ފަދަ ކޮންޓެންޓްތައް ދަތިވާ ގޮތަށް އިންތިޒާމު ކުރެވޭނެއެވެ. ސެލެކްޓް ކުރުމަށްފަހު ބަޓަންއަށް އެކަޑަމިކް ސްޓޭޖް ލޭބަލް ލިބޭނެއެވެ.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'ސްޓޭޖެއް ނުވަތަ މަންޒަރެއް ހޮވަން މިތަނަށް ފިތާލުމުން، އެއައި ޖެނެރޭޝަން، ޑައިލޮގް ބަދަލުކުރުން ފަދަ ކޮންޓެންޓްތައް ދަތިވާ ގޮތަށް އިންތިޒާމު ކުރެވޭނެއެވެ. ސެލެކްޓް ކުރުމަށްފަހު ބަޓަންއަށް އެކަޑަމިކް ސްޓޭޖް ލޭބަލް ލިބޭނެއެވެ.',
   'canvas.toolbar.professionalContent.guideAction': 'އިޚްތިޔާރު ކުރުމަށްޓަކައެވެ',
   'canvas.toolbar.professionalContent.guideDismiss': 'އެނގުން',
   'canvas.toolbar.professionalContent.level.general.title': 'ޔުނިވާސަލް އެވެ',
@@ -373,9 +421,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'އަމަލީ މަންޒަރުތަކެވެ',
   'canvas.toolbar.professionalContent.level.expert.title': 'މާހިރުން',
   'canvas.toolbar.professionalContent.level.expert.description': 'ފުންކޮށް ރީފައިން ކޮށްފައި',
-  'canvas.toolbar.professionalContent.notify.preference': 'އޭގެ ފަހުން އޭއައި އިން އުފައްދާ ކޮންޓެންޓް ވާނީ "{level}" އޯޑިއަންސް އެވޭރެންސް ލެވެލް އާއި މާ ބޮޑަށް އެއްގޮތަށެވެ',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'އޭގެ ފަހުން އޭއައި އިން އުފައްދާ ކޮންޓެންޓް ހުންނާނީ "ޔުނިވާސަލް" ސްޓައިލެއްގައި ކަމަށާއި، އިތުރު ދަތިކަމުގެ އެއްވެސް ހުރަހެއް ނެތް ކަމަށެވެ.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'މިހާރު ކޮންޓެންޓަކީ "{current}" ދަތިކަން؛ ކުރިއަށް އޮތްތަނުގައި، އެކަން އުފެއްދުމުގައި އެހީތެރިވުމަށްޓަކައި "{next}" އަށް ފިތާލާނަމެވެ.',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'އޭގެ ފަހުން އޭއައި އިން އުފައްދާ ކޮންޓެންޓް ވާނީ "{level}" އޯޑިއަންސް އެވޭރެންސް ލެވެލް އާއި މާ ބޮޑަށް އެއްގޮތަށެވެ',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'އޭގެ ފަހުން އޭއައި އިން އުފައްދާ ކޮންޓެންޓް ހުންނާނީ "ޔުނިވާސަލް" ސްޓައިލެއްގައި ކަމަށާއި، އިތުރު ދަތިކަމުގެ އެއްވެސް ހުރަހެއް ނެތް ކަމަށެވެ.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'މިހާރު ކޮންޓެންޓަކީ "{current}" ދަތިކަން؛ ކުރިއަށް އޮތްތަނުގައި، އެކަން އުފެއްދުމުގައި އެހީތެރިވުމަށްޓަކައި "{next}" އަށް ފިތާލާނަމެވެ.',
   'canvas.toolbar.professionalContent.audienceLine': 'މިހާރު ބެލުންތެރިން: {level} (ތިރީން [ޕްރޮފެޝަނަލް ކޮންޓެންޓް])',
   'canvas.toolbar.educationStage': 'އެކަޑަމިކް މުއްދަތެވެ',
   'canvas.toolbar.educationStageTooltip': 'އެއައި އިން އުފައްދާ ކޮންޓެންޓްގެ އަޑިއަށް އަސަރުކުރާނެ އެކަޑަމިކް ސްޓޭޖް ހޮވުން.',
@@ -434,7 +485,8 @@ export default {
   'canvas.toolbar.highlighterChooseColor': 'ހައިލައިޓަރ ކުލައެވެ',
   'canvas.toolbar.highlighterPaletteAria': 'ހައިލައިޓަރ ކުލަ ހޮވާށެވެ',
   'canvas.toolbar.insertEquation': 'ފޯމިއުލާ ޖައްސާށެވެ',
-  'canvas.toolbar.insertEquationTooltip': 'ކަރސަރުގައި އިންލައިން ފޯމިއުލާއެއް ($...$) ޖައްސަވާށެވެ؛ އެޑިޓް ނުކުރާނަމަ، ހޮވާފައިވާ ނޯޑަށް އެޕެންޑް ކުރާށެވެ',
+  'canvas.toolbar.insertEquationTooltip':
+    'ކަރސަރުގައި އިންލައިން ފޯމިއުލާއެއް ($...$) ޖައްސަވާށެވެ؛ އެޑިޓް ނުކުރާނަމަ، ހޮވާފައިވާ ނޯޑަށް އެޕެންޑް ކުރާށެވެ',
   'canvas.toolbar.insertEquationSelectNode': 'ފުރަތަމަ ނޯޑެއް ހޮވާށެވެ',
   'canvas.toolbar.insertEquationDialogTitle': 'ފޯމިއުލާ ޖައްސާށެވެ',
   'canvas.toolbar.insertEquationLoading': 'އިކުއެޝަން އެޑިޓަރ ލޯޑް ކުރަނީ...',
@@ -468,7 +520,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'މެދު ޕޮއިންޓެވެ',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b އެވެ',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax2+bx+c އެވެ',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}އެކްސް{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}އެކްސް{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr2 އެވެ',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr އެވެ',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'އޭ=1/2ބީއެޗް',
@@ -489,7 +541,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'ސައިން ތިއަރީ އެވެ',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'ކޯސައިން(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'ސައިން(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'ޑަބަލް އެންގަލް އެވެ',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+...+ނ',
   'canvas.toolbar.mathKeyboardEqArithAn': 'އެރިތްމެޓިކް ފާސް ޓާމް',
@@ -573,7 +625,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'ޑިފޯލްޓް ރިސްޓޯރ ކުރާށެވެ',
   'canvas.classroomRemote.topicsTitle': 'ޕްރީސެޓް ތީމްތަކެވެ',
   'canvas.presentation.learningSheetConfirmTitle': 'ސްކްރީނިން އަށް ވަންނަނީ ހެއްޔެވެ؟',
-  'canvas.presentation.learningSheetConfirmBody': 'އަދިވެސް ތިޔަ ގެންދަވަނީ ނޮކްއައުޓް ބްރެކެޓް ޑައިގްރާމް އެޑިޓް ކުރައްވަމުންނެވެ. ޝޯއަށް ވަނުމުން ހޮލޯވިންގް-އައުޓް އެޑިޓިން ނިމޭނެ ކަމަށާއި، ހޮލޯވިންގް-އައުޓް ކޮންޓެންޓް ހިފެހެއްޓޭނެ ކަމަށް ވެސް ވިދާޅުވި އެވެ. ކުރިއަށްގެންދިޔުން؟',
+  'canvas.presentation.learningSheetConfirmBody':
+    'އަދިވެސް ތިޔަ ގެންދަވަނީ ނޮކްއައުޓް ބްރެކެޓް ޑައިގްރާމް އެޑިޓް ކުރައްވަމުންނެވެ. ޝޯއަށް ވަނުމުން ހޮލޯވިންގް-އައުޓް އެޑިޓިން ނިމޭނެ ކަމަށާއި، ހޮލޯވިންގް-އައުޓް ކޮންޓެންޓް ހިފެހެއްޓޭނެ ކަމަށް ވެސް ވިދާޅުވި އެވެ. ކުރިއަށްގެންދިޔުން؟',
   'canvas.presentation.learningSheetConfirmProceed': 'ދައްކަން ދާށެވެ',
   'canvas.presentationContextMenu.laserPointer': 'ލޭޒަރ ޕޮއިންޓަރެވެ',
   'canvas.presentationContextMenu.spotlight': 'ސްޕޮޓްލައިޓް އެވެ',
@@ -631,7 +684,8 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'ފުރަތަމަ ނޯޑަށް ސައްހަ ޓޮޕިކް ޓެކްސްޓް ލިޔުއްވާށެވެ',
   'canvas.subgraphPreview.topicNodeNotSupported': 'ސަބްގްރާފްތައް އުފެއްދުމަށްޓަކައި ބްރާންޗް ނޯޑްސް ހޮވުން އެދެމެވެ',
   'canvas.subgraphPreview.historyLabel': 'ސަބްގްރާފްތަކުގެ ވިސްނުންތޫނު ޖެނެރޭޝަން',
-  'canvas.toolbar.formatBrushActivated': 'ސްޓައިލް ކޮޕީކޮށްފިނަމަ، ޓާގެޓް ނޯޑަށް އެއްފަހަރު ކްލިކްކޮށް އެޕްލައި ކޮށްލާށެވެ. ފޯމެޓް ޕެއިންޓަރ އަށް ޑަބަލް ކްލިކް ކޮށްގެން މެދުނުކެނޑި އެޕްލައި ކުރާށެވެ (Esc ނުވަތަ ކެންސަލް ކުރުމަށް ހުސް ޖާގައަށް ކްލިކް ކުރާށެވެ)',
+  'canvas.toolbar.formatBrushActivated':
+    'ސްޓައިލް ކޮޕީކޮށްފިނަމަ، ޓާގެޓް ނޯޑަށް އެއްފަހަރު ކްލިކްކޮށް އެޕްލައި ކޮށްލާށެވެ. ފޯމެޓް ޕެއިންޓަރ އަށް ޑަބަލް ކްލިކް ކޮށްގެން މެދުނުކެނޑި އެޕްލައި ކުރާށެވެ (Esc ނުވަތަ ކެންސަލް ކުރުމަށް ހުސް ޖާގައަށް ކްލިކް ކުރާށެވެ)',
   'canvas.toolbar.formatBrushApplied': '{count} ނޯޑްސް އަށް އެޕްލައި ކުރެވޭ ފޯމެޓް',
   'canvas.toolbar.formatBrushApplyFailed': 'ހޮވާފައިވާ ނޯޑްތަކަށް ފޯމެޓިންގ އެޕްލައި ކުރަން ނުކުޅެދިއްޖެއެވެ',
   'canvas.toolbar.formatBrushCancelled': 'ފޯމެޓް ބުރުސް ކެންސަލް ކޮށްފި އެވެ',
@@ -650,7 +704,8 @@ export default {
   'canvas.toolbar.moreAppSnapshot': 'ސްނެޕްޝޮޓެއް',
   'canvas.toolbar.moreAppSnapshotDesc': 'މިހާރު ހުރި އައިކޮންގެ ވަރޝަނެއް ސޭވްކުރުން (10 އާ ހަމައަށް)',
   'canvas.toolbar.moreAppTranslateLabel': 'ތަރުޖަމާކުރުން',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'ޑައިގްރާމްގައިވާ ހުރިހާ ނޯޑް އަދި ކަނެކްޝަން ލޭބަލްތައް މިހާރު ބޭނުންކުރާ އިންޓަރފޭސް ލޭންގުއޭޖަށް ތަރުޖަމާކުރުމަށް އޭއައި ބޭނުންކުރުން',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'ޑައިގްރާމްގައިވާ ހުރިހާ ނޯޑް އަދި ކަނެކްޝަން ލޭބަލްތައް މިހާރު ބޭނުންކުރާ އިންޓަރފޭސް ލޭންގުއޭޖަށް ތަރުޖަމާކުރުމަށް އޭއައި ބޭނުންކުރުން',
   'canvas.toolbar.translateLabelTitle': 'ތަރުޖަމާ އައިކޮން',
   'canvas.toolbar.translateLabelSource': 'ތަރުޖަމާކުރަންޖެހޭ ޓެގްތައް ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'ޓާގެޓް ލޭންގުއޭޖް އެވެ',
@@ -662,23 +717,29 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'ނުދައްކާ {n} ތަކެތި އެބަހުރި...',
   'canvas.toolbar.translateLabelInProgress': 'ތަރުޖަމާ ކުރަމުންދާ އައިކޮން...',
   'canvas.toolbar.translateLabelBannerTitle': 'ތަރުޖަމާ ކުރުމުގެ އައިކޮން',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'މިހާރު ބޭނުންކުރާ އިންޓަރފޭސް ލޭންގުއޭޖް ތަރުޖަމާ ޓާގެޓެއްގެ ގޮތުގައި ސަޕޯޓް ނުކުރާއިރު، އިނގިރޭސި އައުޓްޕުޓް ބޭނުންކުރާނެއެވެ.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'މިހާރު ބޭނުންކުރާ އިންޓަރފޭސް ލޭންގުއޭޖް ތަރުޖަމާ ޓާގެޓެއްގެ ގޮތުގައި ސަޕޯޓް ނުކުރާއިރު، އިނގިރޭސި އައުޓްޕުޓް ބޭނުންކުރާނެއެވެ.',
   'canvas.toolbar.translateLabelFailed': 'ތަރުޖަމާ ނާކާމިޔާބު ވުމުން ފަހުން އަލުން މަސައްކަތް ކުރައްވާށެވެ',
   'canvas.toolbar.translateLabelDone': 'ތަރުޖަމާ ނިމިއްޖެއެވެ',
   'canvas.toolbar.moreAppVirtualKeyboard': 'ވާޗުއަލް ކީބޯޑެވެ',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'އިނގިރޭސި އޮން ސްކްރީން ކީބޯޑް؛ ޗައިނީސް އަދި އެހެން ބަސްބަހަށް ސިސްޓަމް އިންޕުޓް މެތޯޑް ބޭނުން ކުރައްވާށެވެ',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'އިނގިރޭސި އޮން ސްކްރީން ކީބޯޑް؛ ޗައިނީސް އަދި އެހެން ބަސްބަހަށް ސިސްޓަމް އިންޕުޓް މެތޯޑް ބޭނުން ކުރައްވާށެވެ',
   'canvas.toolbar.virtualKeyboardClose': 'ކީބޯޑް ބަންދުކުރުން',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'ނޯޑެއް ހޮވައި ސީދާ އިންޕުޓް ކުރުމުން އަސްލު ކޮންޓެންޓް ސާފުވާނެ؛ އަދި އެޑިޓިންގ އަށް ވަނުމަށްޓަކައި ލޭބަލް އަށް ޑަބަލް ކްލިކް ކުރެވިދާނެއެވެ.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'ނޯޑެއް ހޮވައި ސީދާ އިންޕުޓް ކުރުމުން އަސްލު ކޮންޓެންޓް ސާފުވާނެ؛ އަދި އެޑިޓިންގ އަށް ވަނުމަށްޓަކައި ލޭބަލް އަށް ޑަބަލް ކްލިކް ކުރެވިދާނެއެވެ.',
   'canvas.toolbar.virtualKeyboardIme': 'ސިސްޓަމް އިންޕުޓް މެތޯޑް',
-  'canvas.toolbar.virtualKeyboardImeHint': 'އިންޕުޓް ކުރުމަށް ފިޒިކަލް ކީބޯޑް ނުވަތަ ސިސްޓަމް ކީބޯޑް ބޭނުން ކުރައްވާށެވެ. ކެންޑިޑޭޓް ވިންޑޯ ފޯރުކޮށްދެނީ ސިސްޓަމް އިންޕުޓް މެތޯޑުންނެވެ.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'އިންޕުޓް ކުރުމަށް ފިޒިކަލް ކީބޯޑް ނުވަތަ ސިސްޓަމް ކީބޯޑް ބޭނުން ކުރައްވާށެވެ. ކެންޑިޑޭޓް ވިންޑޯ ފޯރުކޮށްދެނީ ސިސްޓަމް އިންޕުޓް މެތޯޑުންނެވެ.',
   'canvas.toolbar.snapshotSaveFirst': 'ފުރަތަމަ އައިކޮން ސޭވްކޮށްލުމަށްފަހު ސްނެޕްޝޮޓެއް ނަގާށެވެ',
   'canvas.toolbar.snapshotTaken': 'ސްނެޕްޝޮޓް {n} ސޭވް ކޮށްފައިވެއެވެ',
   'canvas.toolbar.snapshotFailed': 'ސްނެޕްޝޮޓް ސޭވިންގ ފޭލްވެއްޖެ، އަލުން މަސައްކަތް ކޮށްލައްވާ',
-  'canvas.toolbar.snapshotTooLarge': 'ސްނެޕްޝޮޓް މާ ބޮޑު (ގިނަވެގެން {max} KB) އެވެ. އިމޭޖް ކޮންޓެންޓް ފަސޭހަކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.toolbar.snapshotTooLarge':
+    'ސްނެޕްޝޮޓް މާ ބޮޑު (ގިނަވެގެން {max} KB) އެވެ. އިމޭޖް ކޮންޓެންޓް ފަސޭހަކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
   'canvas.toolbar.snapshotRateLimited': 'ސްނެޕްޝޮޓް އޮޕަރޭޝަން މާ ގިނައިން ކުރާތީ، ފަހުން އަލުން މަސައްކަތް ކޮށްލައްވާށެވެ.',
   'canvas.toolbar.snapshotDiagramNotFound': 'އައިކޮނެއް ނުފެނެއެވެ. ޕޭޖް ރިފްރެޝް ނުވަތަ ލައިބްރަރީން ހުޅުވާށެވެ.',
   'canvas.library.diagramNotFound': 'އައިކޮން ނުފެނުނު، ޑިލީޓް ވެދާނެ. ގެލެރީން އެހެން މެޕްތައް ހުޅުވާލައްވާށެވެ.',
-  'canvas.library.saveBeforeSwitchFailed': 'މިހާރު ހުރި މެޕް ބަދަލުވުމުގެ ކުރިން ސޭވް ނުކުރެވޭނެ، މިތަނުގައި މަޑުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'މިހާރު ހުރި މެޕް ބަދަލުވުމުގެ ކުރިން ސޭވް ނުކުރެވޭނެ، މިތަނުގައި މަޑުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
   'canvas.toolbar.snapshotConflict': 'ސްނެޕްޝޮޓް ސޭވް ނުކުރެވޭ (ކޮންފްލިކްޓް) އެވެ. އަނެއްކާވެސް މަސައްކަތް ކުރައްވާށެވެ.',
   'canvas.toolbar.newAssociation': 'އައު ލެނޯވޯ އެވެ',
   'canvas.toolbar.newAttribute': 'އައު މުދަލެވެ',
@@ -706,11 +767,14 @@ export default {
   'canvas.toolbar.saveShortcut': 'ސީޓީއާރުއެލް + ސ',
   'canvas.toolbar.selectBranchOrChild': 'ފުރަތަމަ ބްރާންޗެއް ނުވަތަ ސަބްނޯޑެއް ހޮވާށެވެ',
   'canvas.toolbar.selectCategoryOrLeafDelete': 'ކެޓަގަރީ ނުވަތަ ސަބް އައިޓަމް ނޯޑެއް ހޮވާ (ޓޮޕިކް ނޯޑްތައް ޑިލީޓް ނުކުރެވޭނެ)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'ފުރަތަމަ ސަބަބު ނުވަތަ ނަތީޖާ ނޯޑް ހޮވާ (އިންޓަރމިޑިއަޓް އިވެންޓް ނުހޮވާ)، ދެން ހަމަ އެ ކޮލަމްގައި އިތުރު ކުރުމަށް އެންޓަރ އަށް ފިތާލާށެވެ',
-  'canvas.toolbar.selectTreeBranchForChild': 'ސަބް އައިޓަމްތައް އިތުރުކުރުމަށް ކެޓަގަރީއެއް ނުވަތަ ކެޓަގަރީއެއްގެ ދަށުން އެންޓްރީއެއް ހޮވުން، ނުވަތަ އާ ކެޓަގަރީއެއް އިތުރުކުރުމަށް މައުޟޫއެއް ހޮވުން އެދެމެވެ',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'ފުރަތަމަ ސަބަބު ނުވަތަ ނަތީޖާ ނޯޑް ހޮވާ (އިންޓަރމިޑިއަޓް އިވެންޓް ނުހޮވާ)، ދެން ހަމަ އެ ކޮލަމްގައި އިތުރު ކުރުމަށް އެންޓަރ އަށް ފިތާލާށެވެ',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'ސަބް އައިޓަމްތައް އިތުރުކުރުމަށް ކެޓަގަރީއެއް ނުވަތަ ކެޓަގަރީއެއްގެ ދަށުން އެންޓްރީއެއް ހޮވުން، ނުވަތަ އާ ކެޓަގަރީއެއް އިތުރުކުރުމަށް މައުޟޫއެއް ހޮވުން އެދެމެވެ',
   'canvas.toolbar.selectNodesFirst': 'ނޯޑް ހޮވައި އޮޕަރޭޓް ކުރައްވާށެވެ',
   'canvas.toolbar.nodeStyleFollow': 'ފޮލޯ ނޯޑް',
-  'canvas.toolbar.nodeStyleFollowHint': 'އޮން ކުރާއިރު، ނޯޑް ސްޓައިލް ބާރ އިން ހޮވާފައިވާ ނޯޑަށް ތަބާވެއެވެ؛ ނިއްވާލާއިރު ފޮރުވިފައި ހުރެއެވެ.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'އޮން ކުރާއިރު، ނޯޑް ސްޓައިލް ބާރ އިން ހޮވާފައިވާ ނޯޑަށް ތަބާވެއެވެ؛ ނިއްވާލާއިރު ފޮރުވިފައި ހުރެއެވެ.',
   'canvas.toolbar.selectNodesToDelete': 'ފުރަތަމަ ޑިލީޓް ކުރަން ބޭނުންވާ ނޯޑް ހޮވާށެވެ',
   'canvas.toolbar.selectPartForSubpart': 'ފުރަތަމަ ސަބްސެކްޝަނެއް އިތުރުކުރަން ބޭނުންވާ ނޯޑް ހޮވާށެވެ',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
@@ -851,7 +915,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'ބްރާންޗް',
   'canvas.mindMapSlideOverlay.region': 'ސްލައިޑް ޝޯ ކޮންޓްރޯލް',
   'canvas.mindMapSlideOverlay.progress': 'ޕްރޮގްރެސް ސްލައިޑްކޮށް، ފުންމާލުމަށް ކްލިކް ކުރާށެވެ',
-  'canvas.mindMapSlideOverlay.shortcuts': 'ކެންވަސް އަށް ކްލިކް ނުވަތަ ސްޕޭސް/→ ދެން އޮތް ޞަފްޙާ · ← ކުރީގެ ޞަފްޙާ · ހޯމް/އެންޑް ހޯމް/އެންޑް ޕޭޖް · Esc އަށް ފިތާލުމުން ސްލައިޑްޝޯއިން ނުކުމެވޭނެއެވެ',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'ކެންވަސް އަށް ކްލިކް ނުވަތަ ސްޕޭސް/→ ދެން އޮތް ޞަފްޙާ · ← ކުރީގެ ޞަފްޙާ · ހޯމް/އެންޑް ހޯމް/އެންޑް ޕޭޖް · Esc އަށް ފިތާލުމުން ސްލައިޑްޝޯއިން ނުކުމެވޭނެއެވެ',
   'canvas.mindMapSlideOverlay.exit': 'ސްލައިޑްޝޯއިން ނުކުތުން',
   'canvas.mindMapSlideOverlay.collapse': 'ކޮލަޕްސް ކޮންޓްރޯލް ބާރ',
   'canvas.mindMapSlideOverlay.expand': 'ކޮންޓްރޯލް ބާރ ފުޅާކުރުން',
@@ -864,9 +929,12 @@ export default {
   'canvasPage.collaborationFooterOwner': '{username} އާއި އެކު އޮންލައިންކޮށް ގުޅިގެން މަސައްކަތް ކުރުން',
   'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" ސިނަޖީ އައިކޮން އަށް {username}',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」އޮންލައިން އެއްބާރުލުން ދިނުމެވެ',
-  'canvasPage.collaborationFooterSchool': 'އޮން ކެމްޕަސް ކޯލަބަރޭޝަން ކުރިއަށްދާއިރު- އެކުވެރިންނަށް ވާހަކަ ދައްކާ ލިސްޓުން ޖޮއިން ކުރެވޭނެ އެވެ.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'ކެމްޕަސް ކޯލަބަރޭޝަން "{diagramTitle}" ކުރިއަށްދާއިރު - ވާހަކަ ދައްކާ ލިސްޓުން އެކުވެރިންނަށް ޖޮއިން ކުރެވޭނެ އެވެ.',
-  'canvasPage.collabRoomIdleEnding': 'އައިކޮން ކޯލަބަރޭޝަން އޮޓޮމެޓިކުން ނިމޭނީ ގާތްގަނޑަކަށް {seconds} ސިކުންތު ވަންދެން އައިޑަލް ވުމުން - އައިކޮންތައް އެޑިޓްކުރުން ލަސްވެދާނެއެވެ',
+  'canvasPage.collaborationFooterSchool':
+    'އޮން ކެމްޕަސް ކޯލަބަރޭޝަން ކުރިއަށްދާއިރު- އެކުވެރިންނަށް ވާހަކަ ދައްކާ ލިސްޓުން ޖޮއިން ކުރެވޭނެ އެވެ.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'ކެމްޕަސް ކޯލަބަރޭޝަން "{diagramTitle}" ކުރިއަށްދާއިރު - ވާހަކަ ދައްކާ ލިސްޓުން އެކުވެރިންނަށް ޖޮއިން ކުރެވޭނެ އެވެ.',
+  'canvasPage.collabRoomIdleEnding':
+    'އައިކޮން ކޯލަބަރޭޝަން އޮޓޮމެޓިކުން ނިމޭނީ ގާތްގަނޑަކަށް {seconds} ސިކުންތު ވަންދެން އައިޑަލް ވުމުން - އައިކޮންތައް އެޑިޓްކުރުން ލަސްވެދާނެއެވެ',
   'conceptMap.focus.noResult': 'ނަތީޖާއެއް ނެތެވެ',
   'conceptMap.focus.validationRequestFailed': 'ވެރިފިކޭޝަން ރިކުއެސްޓް ފެއިލްވެއްޖެއެވެ',
   'diagram.aiGenerating': 'އައި...',
@@ -922,31 +990,45 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'ކޮލަޕްސް ޓޫލްބާރ',
   'canvas.mindMapSideToolbar.outline': 'ހައިރާރކިކަލް އައުޓްލައިން އެވެ',
   'canvas.mindMapSideToolbar.waterfall': 'އޭއައި ބްރޭންސްޓޯމިންގ',
-  'canvas.mindMapWaterfall.panelHint': 'ބްރާންޗް ސަޖެޝަންސް ޖެނެރޭޓް ކުރުމަށް ނޯޑް ހޮވައި، އެކަންކަން އިންސަރޓް ކުރުމަށް ކެންވަސް އަށް ދަމާލާށެވެ.',
-  'canvas.mindMapWaterfall.emptyHint': 'އަދި އެއްވެސް ހުށަހެޅުމެއް ނެތް، ފުރަތަމަ ކެންވަސްގައިވާ ނޯޑް ހޮއްވަވާ ނުވަތަ ރިޖެނެރޭޓް ކުރުމަށް ކްލިކް ކުރައްވާ.',
-  'canvas.mindMapWaterfall.dragHint': 'މަލްޓި-ސެލެކްޓް އަށް ކްލިކްކޮށް އިންސަރޓް ކުރުމަށް މެޕް ނޯޑަށް ދަމާލާށެވެ؛ ފުރަތަމަ ލެވެލްގެ ގޮފިއެއްގެ ގޮތުގައި އިތުރުކުރުމަށްޓަކައި ހުސް ޖާގައަކަށް ދަމާލާށެވެ.',
+  'canvas.mindMapWaterfall.panelHint':
+    'ބްރާންޗް ސަޖެޝަންސް ޖެނެރޭޓް ކުރުމަށް ނޯޑް ހޮވައި، އެކަންކަން އިންސަރޓް ކުރުމަށް ކެންވަސް އަށް ދަމާލާށެވެ.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'އަދި އެއްވެސް ހުށަހެޅުމެއް ނެތް، ފުރަތަމަ ކެންވަސްގައިވާ ނޯޑް ހޮއްވަވާ ނުވަތަ ރިޖެނެރޭޓް ކުރުމަށް ކްލިކް ކުރައްވާ.',
+  'canvas.mindMapWaterfall.dragHint':
+    'މަލްޓި-ސެލެކްޓް އަށް ކްލިކްކޮށް އިންސަރޓް ކުރުމަށް މެޕް ނޯޑަށް ދަމާލާށެވެ؛ ފުރަތަމަ ލެވެލްގެ ގޮފިއެއްގެ ގޮތުގައި އިތުރުކުރުމަށްޓަކައި ހުސް ޖާގައަކަށް ދަމާލާށެވެ.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'އެއައި ބްރޭންސްޓޯމިންގ އިން ނޯޑްސް ޑްރެގް އިން ކުރާށެވެ',
-  'canvas.mindMapOneSentence.intro': 'މައުޟޫޢު ލިޔެ، ނުވަތަ ގޮފިތަކުގެ އަދަދާއި، ގިންތިކުރުމުގެ ޑިމޭންޝަންތަކާއި، ފިޔަވަޅުތައް ފަދަ ސްޓްރަކްޗަރަލް ރިކުއަރމަންޓްތައް ބަޔާންކުރުން.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'މިސާލަކަށް: ބެއިޖިންގ ތިން ދުވަހުގެ ޓުއާ ޕްލޭން، ހަތަރު ބްރާންޗެއް: ހެދުން، ކާނާ، ދިރިއުޅުމާއި ދަތުރުފަތުރު',
+  'canvas.mindMapOneSentence.intro':
+    'މައުޟޫޢު ލިޔެ، ނުވަތަ ގޮފިތަކުގެ އަދަދާއި، ގިންތިކުރުމުގެ ޑިމޭންޝަންތަކާއި، ފިޔަވަޅުތައް ފަދަ ސްޓްރަކްޗަރަލް ރިކުއަރމަންޓްތައް ބަޔާންކުރުން.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'މިސާލަކަށް: ބެއިޖިންގ ތިން ދުވަހުގެ ޓުއާ ޕްލޭން، ހަތަރު ބްރާންޗެއް: ހެދުން، ކާނާ، ދިރިއުޅުމާއި ދަތުރުފަތުރު',
   'canvas.mindMapOneSentence.examplesTitle': 'ރެކޮމެންޑް ކުރެވިފައިވާ އިންސްޕިރޭޝަން',
   'canvas.mindMapOneSentence.generateButton': 'ޖެނެރޭޓް ކުރަން ފަށާށެވެ',
-  'canvas.mindMapOneSentence.example1': 'ބެއިޖިން ތިން ދުވަހުގެ ޓްރެވަލް ޕްލޭން، ހަތަރު ބްރާންޗެއް: ހެދުން، ކާބޯތަކެތި، ދިރިއުޅުމާއި ދަތުރުފަތުރު',
-  'canvas.mindMapOneSentence.example2': '"އާ ޕްރޮޑަކްޓް ލޯންޗް" ތަހުލީލު ކުރުމަށް ސްވޮޓް ބޭނުންކުރުން: ވަރުގަދަ ކަންތައްތައް، ބަލިކަށިކަންތައްތައް، ފުރުސަތުތައް، ނުރައްކާތައް',
-  'canvas.mindMapOneSentence.example3': 'ޕްރައިމަރީ ސްކޫލްގެ ސައިންސް ކްލާސް "ފެނުގެ ތިން ދައުލަތުގެ ބަދަލު"، ސާދާ ބަހެއް، ލެވެލް އެއްގައި 6 ބަހަށްވުރެ ގިނަ ނުވާނެއެވެ',
+  'canvas.mindMapOneSentence.example1':
+    'ބެއިޖިން ތިން ދުވަހުގެ ޓްރެވަލް ޕްލޭން، ހަތަރު ބްރާންޗެއް: ހެދުން، ކާބޯތަކެތި، ދިރިއުޅުމާއި ދަތުރުފަތުރު',
+  'canvas.mindMapOneSentence.example2':
+    '"އާ ޕްރޮޑަކްޓް ލޯންޗް" ތަހުލީލު ކުރުމަށް ސްވޮޓް ބޭނުންކުރުން: ވަރުގަދަ ކަންތައްތައް، ބަލިކަށިކަންތައްތައް، ފުރުސަތުތައް، ނުރައްކާތައް',
+  'canvas.mindMapOneSentence.example3':
+    'ޕްރައިމަރީ ސްކޫލްގެ ސައިންސް ކްލާސް "ފެނުގެ ތިން ދައުލަތުގެ ބަދަލު"، ސާދާ ބަހެއް، ލެވެލް އެއްގައި 6 ބަހަށްވުރެ ގިނަ ނުވާނެއެވެ',
   'canvas.mindMapOneSentence.suggestion.add_node': 'ޗައިނާގެ ގޮފިއެއް އިތުރުކޮށްލާށެވެ',
   'canvas.mindMapOneSentence.suggestion.update_node': 'ބުއިންތަކުގެ ތަޙުލީލު ބުއިން ތަޙުލީލުކުރުމަށް ބަދަލުކުރުން',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 ގްރީން ޓީ އަށް ބަދަލުކުރުން',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'ނަންބަރު އެކްޓިވޭޓް ކުރުމަށްފަހު "2.1 އަށް ބަދަލުކުރުން..." "2 ވަނަ އަށް ބަދަލުކުރުން..." ކަމަށް ބުނެވިދާނެއެވެ.',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'ނަންބަރު އެކްޓިވޭޓް ކުރުމަށްފަހު "2.1 އަށް ބަދަލުކުރުން..." "2 ވަނަ އަށް ބަދަލުކުރުން..." ކަމަށް ބުނެވިދާނެއެވެ.',
   'canvas.mindMapOneSentence.suggestion.update_center': 'ތީމް ބަދަލުކޮށްފައިވަނީ ސައިއަށެވެ',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'ބެވަރޭޖް އެނަލިސިސް ބްރާންޗް ޑިލީޓްކުރުން',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'ޗައިނާގެ ބްރާންޗް ފުރިހަމަކުރުން',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'މެޕް ފުރިހަމަ ކުރުމަށް އެހީތެރިވެދެއްވާށެވެ',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'ޕްރޮފެޝަނަލް ކޮންޓެންޓް ޖެނެރަލް، އެލިމެންޓަރީ ސްކޫލް، ޖޫނިއަރ ހައި ސްކޫލް، ހައި ސްކޫލް، ކޮލެޖް، އެޑަލްޓް ނުވަތަ އެކްސްޕާރޓް އަށް ބަދަލުކުރުން',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'ޕްރޮފެޝަނަލް ކޮންޓެންޓް ބަދަލުކޮށްފައިވަނީ {level} އަށެވެ.',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'ހަތްވަނަ ލެވެލް އެއްގޮތްވަނީ ތިރީގައި "ޕްރޮފެޝަނަލް ކޮންޓެންޓް" އާއެވެ',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'ނަންބަރު، ޗައިނީޒް، ވަށައިގަނޑު، އަކުރު ނުވަތަ ބާބު ނަންބަރުތައް އެނެބަލް ކުރާށެވެ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'ޕްރޮފެޝަނަލް ކޮންޓެންޓް ޖެނެރަލް، އެލިމެންޓަރީ ސްކޫލް، ޖޫނިއަރ ހައި ސްކޫލް، ހައި ސްކޫލް، ކޮލެޖް، އެޑަލްޓް ނުވަތަ އެކްސްޕާރޓް އަށް ބަދަލުކުރުން',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'ޕްރޮފެޝަނަލް ކޮންޓެންޓް ބަދަލުކޮށްފައިވަނީ {level} އަށެވެ.',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'ހަތްވަނަ ލެވެލް އެއްގޮތްވަނީ ތިރީގައި "ޕްރޮފެޝަނަލް ކޮންޓެންޓް" އާއެވެ',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'ނަންބަރު، ޗައިނީޒް، ވަށައިގަނޑު، އަކުރު ނުވަތަ ބާބު ނަންބަރުތައް އެނެބަލް ކުރާށެވެ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} ނަންބަރު އެނެބަލް ކުރާށެވެ',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': '"ޑިޖިޓަލް ނަމްބަރިންގ އެނެބަލް" "ޗައިނީސް ނަމްބަރިންގ އެނެބަލް" ކަމަށް ބުނެވިދާނެއެވެ.',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    '"ޑިޖިޓަލް ނަމްބަރިންގ އެނެބަލް" "ޗައިނީސް ނަމްބަރިންގ އެނެބަލް" ކަމަށް ބުނެވިދާނެއެވެ.',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'ނަންބަރު',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'ޗައިނީސް އެވެ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'ބުރު',
@@ -956,7 +1038,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'ފޮރުވިފައިވާ ނަންބަރެވެ',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'ޗައިނާގެ މި ގޮފި ކިޔައިދީބަލަ',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'މި ނޯޑް ތަޢާރަފް ކުރާށެވެ',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': '"ޗައިނާ ވިސްނައިދީ" އަދި "މި ނޯޑް ތައާރަފްކުރުން" ކަމަށް ބުނެވިދާނެއެވެ؛ ނޯޑެއް ހޮވުމަށްފަހު "މިކަން ތަޢާރަފް ކުރައްވާ" ވެސް ބުނެވިދާނެއެވެ.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    '"ޗައިނާ ވިސްނައިދީ" އަދި "މި ނޯޑް ތައާރަފްކުރުން" ކަމަށް ބުނެވިދާނެއެވެ؛ ނޯޑެއް ހޮވުމަށްފަހު "މިކަން ތަޢާރަފް ކުރައްވާ" ވެސް ބުނެވިދާނެއެވެ.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'ނޯޑް އޮޕަރޭޝަން ގައިޑް',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'ކޮލަޕްސް ނޯޑް އޮޕަރޭޝަން ގައިޑް',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'ނަމުންނެވެ',
@@ -971,47 +1054,74 @@ export default {
   'canvas.mindMapOneSentence.photoInvalidType': 'ޖޭޕީޖީ، ޕީއެންޖީ ނުވަތަ ވެބްޕީ އިމޭޖެއް ހޮވާށެވެ.',
   'canvas.mindMapOneSentence.photoTooLarge': 'އިމޭޖް މާ ބޮޑު، ގިނަވެގެން 10އެމްބީ.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'މައިންޑް މެޕް އެވެ',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'އަތުން ކުރެހިފައިވާ މައިންޑް މެޕް "{topic}" ހޯދިއްޖެއެވެ. ކެންވަސް އަށް އަލުން ބިލްޑްކޮށް، ސްޓްރަކްޗަރ އައުޓްލައިން ޑޮކިއުމަންޓް ސުމާރީއަށް ސޭވްކޮށްފައި.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'އަތުން ކުރެހިފައިވާ މައިންޑް މެޕް "{topic}" ހޯދިއްޖެއެވެ. ނެޓިވް ކެންވަސްގައި އަލުން ބިނާކޮށްފައިވާ، ސްޓްރަކްޗަރ އައުޓްލައިން ޑޮކިއުމަންޓް ސުމާރީއަށް ސޭވްކޮށްފައިވެއެވެ. ގެލެރީ ސިންކްރޮނައިޒޭޝަން ފުރިހަމަ ނުވާތީ، ސޭވް ކޮށްލައްވާ ނުވަތަ އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'ދެނެގަނެވޭ ތަސްވީރު ލިޔުން:\n{excerpt}\n\nފުރިހަމަ ލިޔުން ލިޔެކިޔުމުގެ ޚުލާސާގައި ސޭވްކޮށްފައިވެއެވެ.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'އަތުން ކުރެހިފައިވާ މައިންޑް މެޕް "{topic}" ހޯދިއްޖެއެވެ. ކެންވަސް އަށް އަލުން ބިލްޑްކޮށް، ސްޓްރަކްޗަރ އައުޓްލައިން ޑޮކިއުމަންޓް ސުމާރީއަށް ސޭވްކޮށްފައި.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'އަތުން ކުރެހިފައިވާ މައިންޑް މެޕް "{topic}" ހޯދިއްޖެއެވެ. ނެޓިވް ކެންވަސްގައި އަލުން ބިނާކޮށްފައިވާ، ސްޓްރަކްޗަރ އައުޓްލައިން ޑޮކިއުމަންޓް ސުމާރީއަށް ސޭވްކޮށްފައިވެއެވެ. ގެލެރީ ސިންކްރޮނައިޒޭޝަން ފުރިހަމަ ނުވާތީ، ސޭވް ކޮށްލައްވާ ނުވަތަ އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'ދެނެގަނެވޭ ތަސްވީރު ލިޔުން:\n{excerpt}\n\nފުރިހަމަ ލިޔުން ލިޔެކިޔުމުގެ ޚުލާސާގައި ސޭވްކޮށްފައިވެއެވެ.',
   'canvas.mindMapOneSentence.photoFailed': 'އެ ތަސްވީރު ޕްރޮސެސް ނުކުރެވޭނެއެވެ.',
   'canvas.mindMapOneSentence.micDenied': 'މައިކްރޯފޯން ނުލިބޭތީ، ބްރައުޒާގެ ހުއްދަތައް ޗެކް ކުރައްވާށެވެ',
-  'canvas.mindMapOneSentence.ttsToggle': 'އަޑުގަދަކޮށް ކިޔާ ސްވިޗް',
-  'canvas.mindMapOneSentence.kittyWelcome': 'ހެލޯ، ކުރަހަން ބޭނުންވަނީ ކޮން މައިންޑް ޑައިގްރާމެއްކަން ކިޔައިދީ، ނުވަތަ ފަހުން މޮޑިފައި ކުރުމަށް އެހީތެރިވެދެއްވާށެވެ.',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'ހެލޯ، ކުރަހަން ބޭނުންވަނީ ކޮން މައިންޑް ޑައިގްރާމެއްކަން ކިޔައިދީ، ނުވަތަ ފަހުން މޮޑިފައި ކުރުމަށް އެހީތެރިވެދެއްވާށެވެ.',
   'canvas.mindMapOneSentence.switchDiagramType': 'އޯކޭ، {type} އަށް ބަދަލުވަނީ...',
   'canvas.mindMapOneSentence.kittyGenerating': 'އޯކޭ، ޖެނެރޭޓް ކުރަނީ މެޕް...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'މެޕް ވަނީ އުފައްދާފައެވެ. ގޮފި ނުވަތަ ނޯޑް ބަދަލުކުރުމަށް ޓައިޕްކުރުން ކުރިއަށް ގެންދިއުން.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'މެޕް ޖެނެރޭޓް ކުރުން ނާކާމިޔާބު ވުމުން އަލުން މަސައްކަތް ކުރައްވާ ނުވަތަ ޑިސްކްރިޕްޝަން އެޖެސްޓް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'މެޕް ވަނީ އުފައްދާފައެވެ. ގޮފި ނުވަތަ ނޯޑް ބަދަލުކުރުމަށް ޓައިޕްކުރުން ކުރިއަށް ގެންދިއުން.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'މެޕް ޖެނެރޭޓް ކުރުން ނާކާމިޔާބު ވުމުން އަލުން މަސައްކަތް ކުރައްވާ ނުވަތަ ޑިސްކްރިޕްޝަން އެޖެސްޓް ކުރައްވާށެވެ.',
   'canvas.mindMapOneSentence.kittyEditFailed': 'ބަދަލު ފުރިހަމަ ނުކުރެވިއްޖެނަމަ، އެހެން ބަހަކުން އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'މި ބަދަލު ކެންވަސްއަށް އަމަލުކުރަން ނުފެނުނު (މުއްދަތު ހަމަވެދާނެ ނުވަތަ ބަދަލެއް އައިސްފައި ނުވާ)، އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'މި ބަދަލު ކެންވަސް އިން ކަށަވަރު ނުވުމުން މެޕް އޮތީ އެގޮތުގައި ކަމަށް ވެސް ވިދާޅުވި އެވެ.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'ލޯކަލް ފައިލް ބަދަލުކޮށްފައިވީނަމަވެސް ސިންކްރޮނައިޒޭޝަން ނާކާމިޔާބުވިއެވެ. ފަހުން އަނެއްކާވެސް މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'މި ބަދަލު ކެންވަސްއަށް އަމަލުކުރަން ނުފެނުނު (މުއްދަތު ހަމަވެދާނެ ނުވަތަ ބަދަލެއް އައިސްފައި ނުވާ)، އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'މި ބަދަލު ކެންވަސް އިން ކަށަވަރު ނުވުމުން މެޕް އޮތީ އެގޮތުގައި ކަމަށް ވެސް ވިދާޅުވި އެވެ.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'ލޯކަލް ފައިލް ބަދަލުކޮށްފައިވީނަމަވެސް ސިންކްރޮނައިޒޭޝަން ނާކާމިޔާބުވިއެވެ. ފަހުން އަނެއްކާވެސް މަސައްކަތް ކުރައްވާށެވެ.',
   'canvas.mindMapOneSentence.kittyContextSyncFailed': 'ކެންވަސް ސިންކް ފެއިލްވެއްޖެ، ފަހުން އަލުން މަސައްކަތް ކުރައްވާ.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'ކެންވަސް ސިންކްރޮނައިޒޭޝަން ފެއިލްވެއްޖެ ({detail})، ފަހުން އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'ކެންވަސް ސިންކްރޮނައިޒޭޝަން ފެއިލްވެއްޖެ ({detail})، ފަހުން އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
   'canvas.mindMapOneSentence.kittyEditBusy': 'މެޕް އުފައްދަމުންދާއިރު، ބަދަލުތައް ގެނައުމުގެ ކުރިން ނިމެންދެން މަޑުކޮށްލައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} ގެ ނަތީޖާ އަދިވެސް އުފައްދަމުންދާއިރު، ތިބާގެ ރިކުއެސްޓް ނިމުމުން އޮޓޮމެޓިކުން އެގްޒެކެޓް ކުރެވޭނެއެވެ.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'އެހެން މޮޑެލްތަކުގެ ނަތީޖާ އަދިވެސް އުފައްދަމުންދާއިރު، ތިބާގެ ރިކުއެސްޓް ނިމުމުން އޮޓޮމެޓިކުން އެގްޒެކެޓް ކުރެވޭނެއެވެ.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'އެހެން މޮޑެލްތައް ނިމި، ތިޔަބޭފުޅުންގެ ރިކުއެސްޓް އެގްޒެކެޓް ކުރުމުގެ މަސައްކަތް ކުރިއަށް އެބަދެއެވެ...',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    '{models} ގެ ނަތީޖާ އަދިވެސް އުފައްދަމުންދާއިރު، ތިބާގެ ރިކުއެސްޓް ނިމުމުން އޮޓޮމެޓިކުން އެގްޒެކެޓް ކުރެވޭނެއެވެ.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'އެހެން މޮޑެލްތަކުގެ ނަތީޖާ އަދިވެސް އުފައްދަމުންދާއިރު، ތިބާގެ ރިކުއެސްޓް ނިމުމުން އޮޓޮމެޓިކުން އެގްޒެކެޓް ކުރެވޭނެއެވެ.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'އެހެން މޮޑެލްތައް ނިމި، ތިޔަބޭފުޅުންގެ ރިކުއެސްޓް އެގްޒެކެޓް ކުރުމުގެ މަސައްކަތް ކުރިއަށް އެބަދެއެވެ...',
   'canvas.mindMapOneSentence.requestQueued': 'ކިއު ހެދުމެވެ',
   'canvas.mindMapOneSentence.requestFailed': 'ނިމިފައެއް ނުވެއެވެ',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'މި މެޕް ބަދަލުކުރުމުގެ ހުއްދަ މިވަގުތު ތިބާގެ އަތުގައި ނެތެވެ.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'ދެންމެ މެޕް އަޕްޑޭޓް ކޮށްފައިވާއިރު މި ބަދަލުގެ މުއްދަތު ވަނީ ހަމަވެފައެވެ. އަނެއްކާވެސް ތިޔަބޭފުޅުންގެ ބަދަލު ބަޔާންކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'މި ބަދަލު ގެނައުމުގެ މުއްދަތު ހަމަވެފައިވާއިރު، މެޕް އަޕްޑޭޓް ނުކުރެވިދާނެ އެވެ. އަނެއްކާވެސް މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'އެޑިޓް ކުރެވޭ ކެންވަސް މިވަގުތު ނުފެނެއެވެ. ކެންވަސް ހުޅުވާފައި ހުރިކަން ކަށަވަރުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'މާފަށް އެދެން، ނޯޑް އިތުރު ނުކުރެވުނެވެ. ނަން ކޮންފަރމްކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'މާފަށް އެދެން، ނޯޑް ބަދަލު ނުކުރެވޭނެ. ނަން ކޮންފަރމްކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'މާފަށް އެދެން، މައުޟޫޢު އަޕްޑޭޓް ކުރެވޭ ގޮތެއް ނުވި. އަނެއްކާވެސް މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'މާފަށް އެދެން، ނޯޑް ޑިލީޓް ނުކުރެވުނެވެ. ނަން ކޮންފަރމްކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'މާފަށް އެދެން، މި ބްރާންޗަށް އޮޓޯ ކޮމްޕްލީޝަން އެއް ނެތް. އަނެއްކާވެސް "އޮޓޯކޮމްޕްލީޓް" އޭ ބުނެވިދާނެއެވެ.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'ދެންމެ މެޕް އަޕްޑޭޓް ކޮށްފައިވާއިރު މި ބަދަލުގެ މުއްދަތު ވަނީ ހަމަވެފައެވެ. އަނެއްކާވެސް ތިޔަބޭފުޅުންގެ ބަދަލު ބަޔާންކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'މި ބަދަލު ގެނައުމުގެ މުއްދަތު ހަމަވެފައިވާއިރު، މެޕް އަޕްޑޭޓް ނުކުރެވިދާނެ އެވެ. އަނެއްކާވެސް މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'އެޑިޓް ކުރެވޭ ކެންވަސް މިވަގުތު ނުފެނެއެވެ. ކެންވަސް ހުޅުވާފައި ހުރިކަން ކަށަވަރުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'މާފަށް އެދެން، ނޯޑް އިތުރު ނުކުރެވުނެވެ. ނަން ކޮންފަރމްކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'މާފަށް އެދެން، ނޯޑް ބަދަލު ނުކުރެވޭނެ. ނަން ކޮންފަރމްކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'މާފަށް އެދެން، މައުޟޫޢު އަޕްޑޭޓް ކުރެވޭ ގޮތެއް ނުވި. އަނެއްކާވެސް މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'މާފަށް އެދެން، ނޯޑް ޑިލީޓް ނުކުރެވުނެވެ. ނަން ކޮންފަރމްކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'މާފަށް އެދެން، މި ބްރާންޗަށް އޮޓޯ ކޮމްޕްލީޝަން އެއް ނެތް. އަނެއްކާވެސް "އޮޓޯކޮމްޕްލީޓް" އޭ ބުނެވިދާނެއެވެ.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'މި ބްރާންޗް ވަނީ ނިމިފައެވެ.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'މި ބްރާންޗްތައް ވަނީ ނިމިފައެވެ.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'ބައެއް ބްރާންޗްތައް ނިމިފައިވާއިރު އަނެއްބައި ބްރާންޗްތައް ނިމިފައެއް ނުވެއެވެ. އަނެއްކާވެސް "އޮޓޯކޮމްޕްލީޓް" އޭ ބުނެވިދާނެއެވެ.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'ބައެއް ބްރާންޗްތައް ނިމިފައިވާއިރު އަނެއްބައި ބްރާންޗްތައް ނިމިފައެއް ނުވެއެވެ. އަނެއްކާވެސް "އޮޓޯކޮމްޕްލީޓް" އޭ ބުނެވިދާނެއެވެ.',
   'canvas.mindMapOneSentence.kittyWorking': 'އޯކޭ، ޕްރޮސެސިންގ...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'މިވަގުތު ކެންވަސް ކިޓީ އާއި ގުޅެވޭކަށް ނެތެވެ. ކޮމްޕިއުޓަރުގައި މެޕް ހުޅުވާފައި ހުރިކަން ކަށަވަރުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'މިވަގުތު ކެންވަސް ކިޓީ އާއި ގުޅެވޭކަށް ނެތެވެ. ކޮމްޕިއުޓަރުގައި މެޕް ހުޅުވާފައި ހުރިކަން ކަށަވަރުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
   'canvas.mindMapOneSentence.clarifyChoices': 'އެއްޗެއް ހޮވާށެވެ',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'ސެލްފޯން ކިޓީ ފެނިގެން މި ތަސްވީރާ ގުޅެމުން އެބަދެއެވެ. މޯބައިލް ފޯނުގައި ވާހަކަ ދައްކަން ނުވަތަ ޓައިޕް ކުރުމަށް ފިއްތާފައި ބަހައްޓާށެވެ. ކޮމްޕިއުޓަރުގައި ޓައިޕްކުރުން މަޑުޖައްސާލައެވެ.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'ކިޓީ އޭނާގެ މޯބައިލް ފޯނުން އެހެން މެޕެއް ހުޅުވާލިއެވެ. ފޯނުގައި ސިންކް ކޮށްލައްވާ، ނުވަތަ މިތަނުގައި މެޕް ހުޅުވާލައްވާށެވެ.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'ސެލްފޯން ކިޓީ ފެނިގެން މި ތަސްވީރާ ގުޅެމުން އެބަދެއެވެ. މޯބައިލް ފޯނުގައި ވާހަކަ ދައްކަން ނުވަތަ ޓައިޕް ކުރުމަށް ފިއްތާފައި ބަހައްޓާށެވެ. ކޮމްޕިއުޓަރުގައި ޓައިޕްކުރުން މަޑުޖައްސާލައެވެ.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'ކިޓީ އޭނާގެ މޯބައިލް ފޯނުން އެހެން މެޕެއް ހުޅުވާލިއެވެ. ފޯނުގައި ސިންކް ކޮށްލައްވާ، ނުވަތަ މިތަނުގައި މެޕް ހުޅުވާލައްވާށެވެ.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'ފޯނުން ކިޓީ އަށް ވަދެލައްވާ...',
   'canvas.mindMapNodeExplain.titleFallback': 'ނޯޑް ބަޔާންކުރުން',
   'canvas.mindMapNodeExplain.requestFailed': 'މިވަގުތު ވިސްނައިދޭން ނުކުޅެދިގެން ފަހުން އަނެއްކާވެސް މަސައްކަތް ކޮށްލައްވާށެވެ.',
@@ -1031,17 +1141,21 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'ޗެޓް ތާރީޚެވެ',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'ފައިލް އަޕްލޯޑް ކުރުން',
   'canvas.mindMapDocumentSummary.tabPaste': 'ޓެކްސްޓް ޕޭސްޓް ކުރުން',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'ކަރުދާސްތަކާއި ނޯޓްތަކާއި ނުވަތަ ބައްދަލުވުމުގެ މިނިޓްތަކުގައި ޕޭސްޓް ކޮށްލުމުން އަޅުގަނޑުމެން ސްޓްރަކްޗަރ ރީފައިންކޮށް މައިންޑް މެޕެއް އުފައްދާނަމެވެ.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'ކަރުދާސްތަކާއި ނޯޓްތަކާއި ނުވަތަ ބައްދަލުވުމުގެ މިނިޓްތަކުގައި ޕޭސްޓް ކޮށްލުމުން އަޅުގަނޑުމެން ސްޓްރަކްޗަރ ރީފައިންކޮށް މައިންޑް މެޕެއް އުފައްދާނަމެވެ.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'ޗެޓް ތާރީޚެވެ',
   'canvas.mindMapDocumentSummary.intro': 'ކޯރ ޕޮއިންޓްތައް ރީފައިންކޮށް، މާ ޞައްޙަ މައިންޑް މެޕްތައް އުފެއްދުން',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'ފައިލް އަޕްލޯޑް ކުރުމަށް ކްލިކް ކުރާށެވެ',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'ޕީޑީއެފް، ވޯޑް، ޕީޕީޓީ، އެކްސެލް، ޓެކްސްޓް، ޕިކްޗަރސް، އޯޑިއޯ އަށް ސަޕޯޓް ކުރެއެވެ؛ ހަމައެކަނި ނަގާފައިވާ މާކްޑައުން ހިފެހެއްޓިފައި ހުރެއެވެ',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'ޕީޑީއެފް، ވޯޑް، ޕީޕީޓީ، އެކްސެލް، ޓެކްސްޓް، ޕިކްޗަރސް، އޯޑިއޯ އަށް ސަޕޯޓް ކުރެއެވެ؛ ހަމައެކަނި ނަގާފައިވާ މާކްޑައުން ހިފެހެއްޓިފައި ހުރެއެވެ',
   'canvas.mindMapDocumentSummary.invalidFileType': 'މި ފައިލް ވައްތަރަކީ ސަޕޯޓްކުރާ އެއްޗެއް ނޫނެވެ',
   'canvas.mindMapDocumentSummary.saveContent': 'ކޮންޓެންޓް ސޭވްކުރުން',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'ހިފައިގެން ރައްކާކުރާށެވެ',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'ވެބް ކޮންޓެންޓް ކްރޯލް ކުރަމުން...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'ޕަބްލިކް ވެބް ޕޭޖް ލިންކް ޕޭސްޓް ކޮށްލުމުން އަޅުގަނޑުމެން ކުރެވެން އޮތް ހުރިހާ މަސައްކަތެއް ކުރާނީ ޓެކްސްޓް ކްރޯލްކޮށް މާކްޑައުންގެ ގޮތުގައި ސޭވް ކުރުމަށެވެ.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'ސީދާ ލިންކް ޕޭސްޓް ކުރުމުން ސަރވަރ އިން ކްރޯލް ކުރާއިރު، ތިބާގެ ލޮގިން ސްޓޭޓަސް ބޭނުން ނުކުރެވޭނެއެވެ. ލޮގިން ނުވަތަ ހުއްދަ ބޭނުންވާ ބައެއް ޕޭޖްތައް ފުރިހަމައަށް ކެޕްޗާ ނުކުރެވިދާނެއެވެ. ފުރިހަމަ ވެބް ޕޭޖް ސްނެޕްޝޮޓަކަށް ކްރޯމް އެކްސްޓެންޝަން ބޭނުން ކުރައްވާށެވެ.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'ޕަބްލިކް ވެބް ޕޭޖް ލިންކް ޕޭސްޓް ކޮށްލުމުން އަޅުގަނޑުމެން ކުރެވެން އޮތް ހުރިހާ މަސައްކަތެއް ކުރާނީ ޓެކްސްޓް ކްރޯލްކޮށް މާކްޑައުންގެ ގޮތުގައި ސޭވް ކުރުމަށެވެ.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'ސީދާ ލިންކް ޕޭސްޓް ކުރުމުން ސަރވަރ އިން ކްރޯލް ކުރާއިރު، ތިބާގެ ލޮގިން ސްޓޭޓަސް ބޭނުން ނުކުރެވޭނެއެވެ. ލޮގިން ނުވަތަ ހުއްދަ ބޭނުންވާ ބައެއް ޕޭޖްތައް ފުރިހަމައަށް ކެޕްޗާ ނުކުރެވިދާނެއެވެ. ފުރިހަމަ ވެބް ޕޭޖް ސްނެޕްޝޮޓަކަށް ކްރޯމް އެކްސްޓެންޝަން ބޭނުން ކުރައްވާށެވެ.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'ކްރޯމް އެކްސްޓެންޝަން ޑައުންލޯޑް ކޮށްލައްވާށެވެ',
   'canvas.mindMapDocumentSummary.statusExtracting': 'އެކްސްޓްރެކްޓް ކުރަމުން...',
   'canvas.mindMapDocumentSummary.stageStarting': 'ތައްޔާރުވުމުގެ ގޮތުން...',
@@ -1050,15 +1164,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'އިމޭޖް ޓެކްސްޓް ދެނެގަތުން...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'އޯޑިއޯ ޓްރާންސްކްރިޕްޓް ކުރަމުން...',
   'canvas.mindMapDocumentSummary.stageStoring': 'އެކްސްޓްރެކްޝަންގެ ނަތީޖާ ސަލާމަތް ކުރަމުން...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'އަލުން އަޕްލޯޑް ކުރުމުން މި ތަސްވީރުގެ މިހާރުގެ ހަމައެކަނި މަސްދަރުގެ ބަދަލުގައި ލިބޭނެއެވެ',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'އަލުން އަޕްލޯޑް ކުރުމުން މި ތަސްވީރުގެ މިހާރުގެ ހަމައެކަނި މަސްދަރުގެ ބަދަލުގައި ލިބޭނެއެވެ',
   'canvas.mindMapDocumentSummary.fromSource': '{name} އިންނެވެ.',
   'canvas.mindMapDocumentSummary.deleteSource': 'ސޯސް ނައްތާލާށެވެ',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'ސޯސް ޑިލީޓްކޮށްފައިވާއިރު އަލުން އަޕްލޯޑް ކުރެވޭނެ އެވެ',
   'canvas.mindMapDocumentSummary.extractStarted': 'ކޮންޓެންޓް ނެގުން...',
   'canvas.mindMapDocumentSummary.extractFailed': 'މި ފައިލުން ޓެކްސްޓް ނެގުމަށް ނުކުޅެދިއްޖެއެވެ',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'މާކްޑައުން ތައްޔާރުވެއްޖެއެވެ. މައިންޑް މެޕްތައް އުފައްދައި، ނުވަތަ ސޯސް ޑިލީޓްކޮށް އަލުން އަޕްލޯޑް ކުރެވިދާނެ އެވެ.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'އަލުން ވެބް ލިންކް އަޕްލޯޑް، ޕޭސްޓް، ނުވަތަ ޕޭސްޓް ކުރުމުގެ ކުރިން މި ސޯސް ޑިލީޓް ކޮށްލައްވާށެވެ.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'ފައިލް ރީޑިންގ ޓޫލް ޑައުންލޯޑްކޮށް، ޕެއަރިންގ ކޯޑް ލިޔެ، ވީޗެޓް ނުވަތަ ޑިންގްޓޯކް ޗެޓް ހީސްޓްރީ މި ޗާޓަށް ފޮނުވުން.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'މާކްޑައުން ތައްޔާރުވެއްޖެއެވެ. މައިންޑް މެޕްތައް އުފައްދައި، ނުވަތަ ސޯސް ޑިލީޓްކޮށް އަލުން އަޕްލޯޑް ކުރެވިދާނެ އެވެ.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'އަލުން ވެބް ލިންކް އަޕްލޯޑް، ޕޭސްޓް، ނުވަތަ ޕޭސްޓް ކުރުމުގެ ކުރިން މި ސޯސް ޑިލީޓް ކޮށްލައްވާށެވެ.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'ފައިލް ރީޑިންގ ޓޫލް ޑައުންލޯޑްކޮށް، ޕެއަރިންގ ކޯޑް ލިޔެ، ވީޗެޓް ނުވަތަ ޑިންގްޓޯކް ޗެޓް ހީސްޓްރީ މި ޗާޓަށް ފޮނުވުން.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'ޗެޓް ހީސްޓްރީ ލިބިއްޖެއެވެ',
   'canvas.mindMapDocumentSummary.chatDoneLite': 'ޗެޓް ހީސްޓްރީ ސޭވްކޮށްފައިވާއިރު، ކްލިކްކޮށްގެން ޖެނެރޭޓް ކުރެވޭނެ އެވެ',
   'canvas.mindMapDocumentSummary.corpusStatus': 'އިންޑެކްސް ކުރެވިފައިވާ {completed}/{total} ސޯސްތަކެވެ',
@@ -1071,9 +1189,12 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'އިންޑެކްސް ކުރުން...',
   'canvas.mindMapDocumentSummary.statusFailed': 'ނާކާމިޔާބުވުން',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'ނޮލެޖް ސްޕޭސް އެނެބަލް ނުވެއެވެ',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'ޑޮކިއުމަންޓް ސުމާރީތައް ލިބެނީ ނޮލެޖް ސްޕޭސް ފީޗާ އެނެބަލް ކޮށްފައި ހުންނަ ވަގުތުތަކުގައެވެ.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'ޕެކޭޖާ ގުޅުވައި، ރެގް ރިޓްރީވަލް އެނެބަލް ކުރުމަށްޓަކައި ފުރަތަމަ ޗާޓް ސޭވް ކޮށްލައްވާށެވެ.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'ފައިލް ރީޑިންގ ޓޫލް ޑައުންލޯޑްކޮށް، ތިރީގައިވާ ޕެއަރިންގ ކޯޑް ލިޔެ، ވީޗެޓް ނުވަތަ ޑިންގްޓޯކް ޗެޓް ރެކޯޑްތައް މި ޑޭޓާބޭސްއަށް ފޮނުވުން.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'ޑޮކިއުމަންޓް ސުމާރީތައް ލިބެނީ ނޮލެޖް ސްޕޭސް ފީޗާ އެނެބަލް ކޮށްފައި ހުންނަ ވަގުތުތަކުގައެވެ.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'ޕެކޭޖާ ގުޅުވައި، ރެގް ރިޓްރީވަލް އެނެބަލް ކުރުމަށްޓަކައި ފުރަތަމަ ޗާޓް ސޭވް ކޮށްލައްވާށެވެ.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'ފައިލް ރީޑިންގ ޓޫލް ޑައުންލޯޑްކޮށް، ތިރީގައިވާ ޕެއަރިންގ ކޯޑް ލިޔެ، ވީޗެޓް ނުވަތަ ޑިންގްޓޯކް ޗެޓް ރެކޯޑްތައް މި ޑޭޓާބޭސްއަށް ފޮނުވުން.',
   'canvas.mindMapDocumentSummary.pairingCode': 'ޖޯޑުކުރުމުގެ ކޯޑެވެ',
   'canvas.mindMapDocumentSummary.startPairingCode': 'ޕެއަރިންގ ކޯޑް ހޯދާށެވެ',
   'canvas.mindMapDocumentSummary.pairingExpires': '{minutes} މިނެޓް ތެރޭގައި ސައްހަވާނެއެވެ',
@@ -1082,33 +1203,42 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'ޗެޓް ހީސްޓްރީ ލިބި ޑޭޓާބޭސްއަށް އިތުރުކޮށްފައިވާ ކަމަށް ވެސް ވިދާޅުވި އެވެ',
   'canvas.mindMapDocumentSummary.chatIndexing': 'ޗެޓް ހީސްޓްރީ އިންޑެކްސް ކުރުން...',
   'canvas.mindMapDocumentSummary.chatDone': 'ޗެޓް ހީސްޓްރީ ވަނީ ޑޭޓާބޭސްއަށް އިތުރުކޮށްފައެވެ',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'އަޕްލޯޑް ނުވަތަ އިންޑެކްސް ކުރުން ނާކާމިޔާބުވުމުން، ޕެއަރިންގ ކޯޑް ރިފްރެޝްކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'އަޕްލޯޑް ނުވަތަ އިންޑެކްސް ކުރުން ނާކާމިޔާބުވުމުން، ޕެއަރިންގ ކޯޑް ރިފްރެޝްކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'ޕެއަރިންގ ކޯޑް އުފެއްދުމަށް ނުކުޅެދިއްޖެއެވެ',
   'canvas.mindMapDocumentSummary.chatExpired': 'ޕެއަރިންގ ކޯޑް މުއްދަތު ހަމަވެފައިވާތީ، އާ ކޯޑެއް ހޯދުމަށް ރިފްރެޝް ކޮށްލައްވާށެވެ',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'ޕެއަރިންގ ކޯޑް ރިފްރެޝްކުރުން',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'ޑޮކިއުމެންޓް ސުމާރީ ސެޝަން ފެށުމަށް ނުކުޅެދިއްޖެއެވެ',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'ތަސްވީރު މާ ބޮޑު ކަމުން 10އެމްބީގެ ތެރޭގައި ފައިލެއް އަޕްލޯޑް ކޮށްލައްވާށެވެ',
   'canvas.mindMapDocumentSummary.generateNoCorpus': 'ފުރަތަމަ މަދުވެގެން އެއް ސޯސް އިތުރުކޮށްލުމަށްފަހު ޖެނެރޭޓް އަށް ފިތާލާށެވެ',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'ފުރަތަމަ ވެބް ކޮންޓެންޓް އަޕްލޯޑް، ޕޭސްޓް ނުވަތަ ކްރޯލް ކޮށްލުމަށްފަހު ޖެނެރޭޓް އަށް ފިތާލާށެވެ',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'ފުރަތަމަ ވެބް ކޮންޓެންޓް އަޕްލޯޑް، ޕޭސްޓް ނުވަތަ ކްރޯލް ކޮށްލުމަށްފަހު ޖެނެރޭޓް އަށް ފިތާލާށެވެ',
   'canvas.mindMapDocumentSummary.collabDisabled': 'ލައިވް ކޮލަބަރޭޝަންގެ ތެރޭގައި ނުލިބޭނެއެވެ',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'އެ ސޯސް ޑޭޓާބޭސްއަށް އިތުރުކޮށްފައިވާ ކަމަށް ވެސް ވިދާޅުވި އެވެ',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'އެ ކޮންޓެންޓް ސޭވްކޮށްފައިވާއިރު، ކްލިކްކޮށްގެން މައިންޑް މެޕެއް އުފެއްދިދާނެ އެވެ',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'އެ ކޮންޓެންޓް ސޭވްކޮށްފައިވާއިރު، ކްލިކްކޮށްގެން މައިންޑް މެޕެއް އުފެއްދިދާނެ އެވެ',
   'canvas.mindMapDocumentSummary.ingestFailed': 'ސޯސް އިތުރުކުރަން ނާކާމިޔާބުވިއެވެ',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'ލޯކަލް ޑޮކިއުމަންޓޭޝަން:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'ވޯޑް ނުވަތަ ޕީޑީއެފް ޑޮކިއުމަންޓްތައް އަޕްލޯޑް ކުރުމަށް ކްލިކް ކުރާށެވެ',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'އަޅުގަނޑުމެން އޮޓޮމެޓިކުން ޑޮކިއުމެންޓް ކޮންޓެންޓް ޕާރސްކޮށް ސްޓްރަކްޗަރ ރީފައިން ކުރާނަމެވެ',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'އަޅުގަނޑުމެން އޮޓޮމެޓިކުން ޑޮކިއުމެންޓް ކޮންޓެންޓް ޕާރސްކޮށް ސްޓްރަކްޗަރ ރީފައިން ކުރާނަމެވެ',
   'canvas.mindMapDocumentSummary.pasteLabel': 'ނުވަތަ އެއްވެސް ދިގު ޓެކްސްޓް ނޯޓެއް ސީދާ ޕޭސްޓް ކުރާށެވެ:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'މިތަނުން މިނިވަންކަމާއެކު މަޒުމޫނު ފޮތިކޮޅުތަކާއި، ކިޔެވުމުގެ ޚުލާސާތަކާއި، މަސައްކަތުގެ މަޝްވަރާގެ މިނިޓްތަކާއި، ޝަރުޠުތަކުގެ ލިޔެކިޔުންތައް ފަދަ ތަކެތި ޕޭސްޓް ކުރެވޭނެއެވެ. އަޅުގަނޑުމެން ތިޔަބޭފުޅުންނަށް ލޭޔަރ ބައި ލޭޔަރ ސޯރޓް އައުޓް ކުރާނަން!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'މިތަނުން މިނިވަންކަމާއެކު މަޒުމޫނު ފޮތިކޮޅުތަކާއި، ކިޔެވުމުގެ ޚުލާސާތަކާއި، މަސައްކަތުގެ މަޝްވަރާގެ މިނިޓްތަކާއި، ޝަރުޠުތަކުގެ ލިޔެކިޔުންތައް ފަދަ ތަކެތި ޕޭސްޓް ކުރެވޭނެއެވެ. އަޅުގަނޑުމެން ތިޔަބޭފުޅުންނަށް ލޭޔަރ ބައި ލޭޔަރ ސޯރޓް އައުޓް ކުރާނަން!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'ފޮޓޯތައް އަޕްލޯޑްކުރުން:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'ޖޭޕީޖީ، ޕީއެންޖީ ތަސްވީރުތައް އަޕްލޯޑް ކުރުމަށް ކްލިކް ކުރާށެވެ',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'އަތުން ކުރެހިފައިވާ މައިންޑް މެޕްތައް އޮޓޮމެޓިކުން ކެންވަހަށް އަލުން ބިނާކުރެވޭނެ؛ އާދައިގެ ތަސްވީރުތަކުން ލިޔުން ނެގޭނެއެވެ.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'އަތުން ކުރެހިފައިވާ މައިންޑް މެޕްތައް ދެނެގަނެ ކެންވަސް އަށް އަލުން ބިނާކޮށްފައިވެ އެވެ',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'އަތުން ކުރެހިފައިވާ މައިންޑް މެޕްތައް އޮޓޮމެޓިކުން ކެންވަހަށް އަލުން ބިނާކުރެވޭނެ؛ އާދައިގެ ތަސްވީރުތަކުން ލިޔުން ނެގޭނެއެވެ.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'އަތުން ކުރެހިފައިވާ މައިންޑް މެޕްތައް ދެނެގަނެ ކެންވަސް އަށް އަލުން ބިނާކޮށްފައިވެ އެވެ',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'އަތުން ކުރެހިފައިވާ މައިންޑް މެޕްތައް ދެނެގަނެ...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'ނޯޓް ސްކްރީންޝޮޓް، ވައިޓްބޯޑް ފޮޓޯ، އަދި ސްކޭން ކުރެވިފައިވާ ލިޔެކިޔުންތައް ފަދަ ޓެކްސްޓް ހިމެނޭ ތަސްވީރުތަކަށް ސަޕޯޓް ކުރެއެވެ.',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'ނޯޓް ސްކްރީންޝޮޓް، ވައިޓްބޯޑް ފޮޓޯ، އަދި ސްކޭން ކުރެވިފައިވާ ލިޔެކިޔުންތައް ފަދަ ޓެކްސްޓް ހިމެނޭ ތަސްވީރުތަކަށް ސަޕޯޓް ކުރެއެވެ.',
   'canvas.mindMapDocumentSummary.removeImage': 'އިމޭޖް ނައްތާލާށެވެ',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'ވެބް ލިންކް:',
   'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'އާޓިކަލް، ބްލޮގް ނުވަތަ ނިއުސް ޕޭޖަށް ލިންކް ޕޭސްޓް ކުރާށެވެ',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'އަޅުގަނޑުމެން ވެބް ޕޭޖްގެ ޓެކްސްޓް ކްރޯލްކޮށް އިންޑެކްސް ކުރުމަށްޓަކައި ޑޭޓާބޭސްއަށް އެޑް ކުރާނަމެވެ.',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'އަޅުގަނޑުމެން ވެބް ޕޭޖްގެ ޓެކްސްޓް ކްރޯލްކޮށް އިންޑެކްސް ކުރުމަށްޓަކައި ޑޭޓާބޭސްއަށް އެޑް ކުރާނަމެވެ.',
   'canvas.mindMapDocumentSummary.generateButton': 'މައިންޑް މެޕްތައް އުފެއްދުން',
   'canvas.mindMapDocumentSummary.generateSuccess': 'މައިންޑް މެޕް ވަނީ އުފައްދާފައެވެ',
   'canvas.mindMapDocumentSummary.generateFailed': 'ޖެނެރޭޝަން ފެއިލްވީ، ފަހުން އަނެއްކާވެސް ޓްރައި ކޮށްލައްވާ',
@@ -1118,11 +1248,16 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'ހަމައެކަނި ސަޕޯޓް ކުރަނީ ވޯޑް (.docx) އަދި ޕީޑީއެފް ފައިލްތަކަށެވެ',
   'canvas.mindMapDocumentSummary.invalidImageType': 'ހަމައެކަނި ޖޭޕީޖީ އަދި ޕީއެންޖީ އިމޭޖްތަކަށް ސަޕޯޓްކުރެއެވެ',
   'canvas.mindMapDocumentSummary.docTooLarge': 'ޑޮކިއުމަންޓް މާ ބޮޑު ކަމުން 20އެމްބީގެ ތެރޭގައި ފައިލެއް އަޕްލޯޑް ކޮށްލައްވާށެވެ',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'ޕޭސްޓް ކުރެވިފައިވާ ޓެކްސްޓް މޮޑެލް އިންޕުޓް ލިމިޓަށްވުރެ އިތުރުވެއްޖެ (ގާތްގަނޑަކަށް 900،000 އަކުރު)، ކުރުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'އެކްސްޓްރެކްޓް ކުރެވޭ ޓެކްސްޓް މޮޑެލް އިންޕުޓް ލިމިޓަށްވުރެ އިތުރުވެއްޖެ (ގާތްގަނޑަކަށް 900،000 އަކުރު / qwen3.6-flash 991K ޓޯކަންސް)، ކުރު ލިޔުމެއް ބޭނުން ކުރައްވާށެވެ.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'މި ފައިލުން ނެގޭ ޓެކްސްޓް މާ ދިގު ކަމުން މޮޑެލްއަށް ފޮނުވޭކަށް ނެތެވެ. ކުރު ލިޔުމެއް (ގާތްގަނޑަކަށް 900،000 އަކުރުގެ ތެރޭގައި ނެގިފައިވާ ލިޔުން) އަޕްލޯޑް ކުރައްވާ',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'ސޭވް ކުރެވުނު އެކްސްޓްރެކްޓް ގެއްލިފައި ނުވަތަ ސްޓޯރޭޖާ ސިންކް ނުވެފައި އޮތުމުން އޮޓޮމެޓިކުން ޕާޖްކޮށްފައިވެ އެވެ. ލިޔުން އަލުން އަޕްލޯޑް ނުވަތަ ޕޭސްޓް ކޮށްލައްވާށެވެ.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'ކޮންޓެންޓް ސެކިއުރިޓީ ރިވިއު ފެއިލްވުމުން، ޓެކްސްޓް ބަދަލުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'ޕޭސްޓް ކުރެވިފައިވާ ޓެކްސްޓް މޮޑެލް އިންޕުޓް ލިމިޓަށްވުރެ އިތުރުވެއްޖެ (ގާތްގަނޑަކަށް 900،000 އަކުރު)، ކުރުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'އެކްސްޓްރެކްޓް ކުރެވޭ ޓެކްސްޓް މޮޑެލް އިންޕުޓް ލިމިޓަށްވުރެ އިތުރުވެއްޖެ (ގާތްގަނޑަކަށް 900،000 އަކުރު)، ކުރު ލިޔުމެއް ބޭނުން ކުރައްވާށެވެ.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'މި ފައިލުން ނެގޭ ޓެކްސްޓް މާ ދިގު ކަމުން މޮޑެލްއަށް ފޮނުވޭކަށް ނެތެވެ. ކުރު ލިޔުމެއް (ގާތްގަނޑަކަށް 900،000 އަކުރުގެ ތެރޭގައި ނެގިފައިވާ ލިޔުން) އަޕްލޯޑް ކުރައްވާ',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'ސޭވް ކުރެވުނު އެކްސްޓްރެކްޓް ގެއްލިފައި ނުވަތަ ސްޓޯރޭޖާ ސިންކް ނުވެފައި އޮތުމުން އޮޓޮމެޓިކުން ޕާޖްކޮށްފައިވެ އެވެ. ލިޔުން އަލުން އަޕްލޯޑް ނުވަތަ ޕޭސްޓް ކޮށްލައްވާށެވެ.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'ކޮންޓެންޓް ސެކިއުރިޓީ ރިވިއު ފެއިލްވުމުން، ޓެކްސްޓް ބަދަލުކޮށް އަލުން މަސައްކަތް ކުރައްވާށެވެ.',
   'canvas.mindMapSideToolbar.learningSheet': 'ހޮޅި ޖަހާފައިވާ ބްރެކެޓް ޑައިގްރާމް',
   'canvas.mobile.learningSheet': 'ސްޓަޑީ ޝީޓް',
   'canvas.mobile.learningSheetCustomDesc': 'ނޯޑް ހޮލޯ އައުޓް ކުރުމަށް ކްލިކްކޮށް އަނެއްކާވެސް ކްލިކްކޮށް ރިސްޓޯރ ކޮށްލާށެވެ.',
@@ -1136,7 +1271,8 @@ export default {
   'canvas.mindClassroom.audienceLine': 'މިހާރު ބެލުންތެރިން: {level} (ތިރީން [ޕްރޮފެޝަނަލް ކޮންޓެންޓް])',
   'canvas.mindClassroom.start': 'ވިސްނައިދޭން ފަށާށެވެ',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'ހޮވާފައިވަނީ "{mastery}" · "{presentation}" · "{tone}" · އޯޑިއަންސް "{audience}" އެވެ. ލޮގިން ވުމަށްފަހު ލެކްޗަރ ނޯޓް/ޓީޗިންގ ޕްލޭން ޖެނެރޭޓް ކުރުމަށް ކިއު ހެދުން؛ ޒިޔާރަތްކުރާ މީހުން ބޭނުންކުރަނީ ލޯކަލް ޓެމްޕްލޭޓްތަކެވެ.',
+  'canvas.mindClassroom.startPreview':
+    'ހޮވާފައިވަނީ "{mastery}" · "{presentation}" · "{tone}" · އޯޑިއަންސް "{audience}" އެވެ. ލޮގިން ވުމަށްފަހު ލެކްޗަރ ނޯޓް/ޓީޗިންގ ޕްލޭން ޖެނެރޭޓް ކުރުމަށް ކިއު ހެދުން؛ ޒިޔާރަތްކުރާ މީހުން ބޭނުންކުރަނީ ލޯކަލް ޓެމްޕްލޭޓްތަކެވެ.',
   'canvas.mindClassroom.queue.queued': 'މިހާރުވެސް ޓިއުޓޯރިއަލް ކިއު އާއި ގުޅިއްޖެ...',
   'canvas.mindClassroom.queue.planning': 'ލެކްޗަރ ނޯޓް/ޓީޗިންގ ޕްލޭންތައް ޖެނެރޭޓްކުރުން...',
   'canvas.mindClassroom.queue.transcriptBranch': 'ބްރާންޗަށް ލެސަން ޕްލޭން ލިޔުން {name}',
@@ -1150,7 +1286,8 @@ export default {
   'canvas.mindClassroom.queue.cancel': 'ކެންސަލް ކިއު',
   'canvas.mindClassroom.queue.restart': 'ފިލާވަޅު ޕްލޭންތައް އަލުން ލިޔުން',
   'canvas.mindClassroom.queue.restartHint': 'މިހާރު ހޮވާފައިވާ ލެކްޗަރ ނޯޓް/ލެސަން ޕްލޭންތައް އަލުން އުފެއްދުން',
-  'canvas.mindClassroom.queue.guestHint': 'ޒިޔާރަތްކުރާ މީހުން ވިސްނައިދިނުމަށް ލޯކަލް ޓެމްޕްލޭޓްތައް ބޭނުންކުރެއެވެ؛ ލޮގިންވުމަށްފަހު އިންޖީނުން ލެކްޗަރ ނޯޓް/ޓީޗިންގ ޕްލޭންތައް އުފައްދައެވެ.',
+  'canvas.mindClassroom.queue.guestHint':
+    'ޒިޔާރަތްކުރާ މީހުން ވިސްނައިދިނުމަށް ލޯކަލް ޓެމްޕްލޭޓްތައް ބޭނުންކުރެއެވެ؛ ލޮގިންވުމަށްފަހު އިންޖީނުން ލެކްޗަރ ނޯޓް/ޓީޗިންގ ޕްލޭންތައް އުފައްދައެވެ.',
   'canvas.mindClassroom.queue.loginRequired': 'ވިސްނައިދިނުން ފެށުމުގެ ކުރިން ފުރަތަމަ ލޮގްއިން ކޮށްލައްވާށެވެ.',
   'canvas.mindClassroom.queue.preparing': 'ވިސްނައިދޭން ތައްޔާރުވަމުން...',
   'canvas.mindClassroom.settings.masteryTitle': 'މި ތަސްވީރަށް އަހަރެން ކިހާ އަހުލުވެރި ހެއްޔެވެ',
@@ -1159,15 +1296,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'ފިލާވަޅު ތައްޔާރުކުރުމާއި ކިޔަވައިދިނުން',
   'canvas.mindClassroom.settings.presentationTitle': 'އަޅުގަނޑު ބޭނުންވަނީ ކިހިނެއްތޯ ބަޔާން ހުށަހަޅަން',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'ކެންވަސް ވޮއިސް ޓުއާ',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'މެޕް ކެންވަސްގައިވާ އޯޑިއޯ އެކްސްޕްލެނޭޝަނަށް ފޯކަސްކޮށް، މައި ބްރާންޗް ނުވަތަ ނޯޑް ބައި ނޯޑް ހޮވާށެވެ.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'މެޕް ކެންވަސްގައިވާ އޯޑިއޯ އެކްސްޕްލެނޭޝަނަށް ފޯކަސްކޮށް، މައި ބްރާންޗް ނުވަތަ ނޯޑް ބައި ނޯޑް ހޮވާށެވެ.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'ސްލައިޑް ބަޔާންކުރުން',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'އެއައި އިން ސްލައިޑްތައް އުފައްދާއިރު، އަޅާކިޔުމަށް ކަނާތްފަރާތުގައި މެޕެއް އަދި ވާތްފަރާތުގައި ޞަފްޙާ އެނބުރޭ ބަޔާނެއް ހުރެއެވެ.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'ތަރައްޤީގެ ދަށުން، ވަރަށް އަވަހަށް އޮންލައިން ވާނެ',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'އެއައި އިން ސްލައިޑްތައް އުފައްދާއިރު، އަޅާކިޔުމަށް ކަނާތްފަރާތުގައި މެޕެއް އަދި ވާތްފަރާތުގައި ޞަފްޙާ އެނބުރޭ ބަޔާނެއް ހުރެއެވެ.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'ތަރައްޤީގެ ދަށުން، ވަރަށް އަވަހަށް އޮންލައިން ވާނެ',
   'canvas.mindClassroom.settings.tourScopeTitle': 'ޓުއާ ގްރެނިއުލަރިޓީ',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'މާސްޓަރ ބްރާންޗް އިންނެވެ',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'ފުރަތަމަ ލެވެލްގެ ގޮފިތަކަށް ފިޔަވަޅަކުން ފިޔަވަޅަކަށް ކިޔަވައިދޭއިރު ރިތްމް މާ ސްޓޭބަލް ވެއެވެ.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'ފުރަތަމަ ލެވެލްގެ ގޮފިތަކަށް ފިޔަވަޅަކުން ފިޔަވަޅަކަށް ކިޔަވައިދޭއިރު ރިތްމް މާ ސްޓޭބަލް ވެއެވެ.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'ނޯޑް ބައި ނޯޑެވެ',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'ކޮންމެ ނޯޑެއްގެ ތެރެއަށް ފުންކޮށް ވަދެ، އިންޓެންސިވް ރީޑިންގ އަށް އެކަށީގެންވާ އެއްޗެކެވެ.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'ކޮންމެ ނޯޑެއްގެ ތެރެއަށް ފުންކޮށް ވަދެ، އިންޓެންސިވް ރީޑިންގ އަށް އެކަށީގެންވާ އެއްޗެކެވެ.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'ސްލައިޑްޝޯ ސްޓައިލް',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'ޔުނިވާސަލް ސްލައިޑްސް',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'ބްލެކްބޯޑް ރިޕޯޓެވެ',
@@ -1198,28 +1340,52 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'އަޑުގަދަކޮށް ކިޔަން ފަށާށެވެ',
   'canvas.mindClassroom.lecture.script.noBranches': 'ބައެއް ނުކުތާތަކެވެ',
   'canvas.mindClassroom.lecture.script.leafNode': 'މި ބްރާންޗާ ބެހޭ އިތުރު ތަފްސީލެއް އަދި ނުލިބެއެވެ.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'ހެލޯ، ކްލާސް ކުދިން. މިއަދު އަޅުގަނޑުމެން މި ދަސްކުރަމުން މިދަނީ "{topic}" ވަށައިގެން، "{audience}" ބެލުންތެރިންނާ ކުރިމަތިލާފައި، އަދި "{mastery}" ގެ ސްޕީޑުގައި ފަޅާއަރަމުންނެވެ. މުޅި ތަސްވީރުގައި މައިގަނޑު ގޮތެއްގައި ހިމެނެނީ: {branches} އެވެ. ފުރަތަމަ ޖުމްލަ ތަސްވީރަށް ބަލާލުމަށްފަހު، އެއަށްފަހު އެތިކޮޅަކުން ތަރުތީބުކޮށްލާށެވެ.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'ފުރަތަމަ ވިސްނާލަންވީ ވާހަކައެއްގެ ސުރުޚީގެ ގޮތުގައި "{topic}" އެވެ. "{audience}" އާއި ކުރިމަތިލާއިރު، މުޅި ތަސްވީރުން ތަފްސީލުތަކަށް ދާނީ: ވާހަކައިގައި މި ބާބުތައް އެބަހުރި-{branches} އެވެ.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'ފުރަތަމަ "{topic}" އަށް އެއްކޮށް ބަލާލަމާ ހިނގާށެވެ. "{audience}" ނަމަ ފުރަތަމަ ފާހަގަ ކުރެވޭނީ ކޮން ބައިތަކެއް ހެއްޔެވެ؟ މުޅި ތަސްވީރުގައި ގާތްގަނޑަކަށް ހިމެނެނީ: {branches}. އަހަރެމެން ތިރިއަށް ދިޔައީ ސުވާލުކޮށް ޖަވާބުދީގެންނެވެ.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'އަދި ނިންމުން ހިތުދަސްކުރަން އަވަސް ނުކުރައްވާށެވެ. "{topic}" އާ ކުރިމަތިލާއިރު، އެއީ ތަސްވީރެއް ހެދުމުގެ އަގުހުރި ކަމެއް ކަމަށް ހީވަނީ ކީއްވެގެން ހެއްޔެވެ؟ އަޅުގަނޑުމެން "{mastery}" ގެ އަޑިއަށް ތަބާވެ، މި ގޮފިތަކުން އަހާލަމެވެ: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': '"{topic}" ({audience}) އަށް އަވަހަށް ބަލާލަމާ ހިނގާށެވެ. ޓްރަންކް: {branches}. ދެން އެއްބަޔަކު އަނެއްބަޔަކަށް އެހިސާބަށް ވާސިލްވާށެވެ.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'އިންޓެންސިވް ރީޑިންގ ހުޅުވުން: ތީމަކީ "{topic}" އެވެ. ފުރަތަމަ ޖުމްލަ އޮނިގަނޑު - {branches} - ގައި ހިފާލުމަށްފަހު ކޮންމެ ގޮފިއެއްގައި ވެސް ރަނގަޅަށް ކިޔައިލައްވާށެވެ. އޯޑިއަންސް ސެޓިންގ: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'މިސާލަކުން ފަށާށެވެ. "{topic}" މި ތީމަކީ ދިރިއުޅުމުގައި ނުވަތަ ކްލާސްރޫމްގައި ފެންނަ މަންޒަރެއްގެ ގޮތުގައި ވިސްނޭނެއެވެ؛ މުޅި ތަސްވީރުގެ ގޮފިތައް ހުންނަނީ ތަފާތު މަންޒަރުތަކެއް ފަދައިން: {branches}. އޯޑިއަންސް: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'ޓެސްޓް ޕޮއިންޓްތަކުގެ އޯވަރވިއު: "{topic}". މައިގަނޑު ނުކުތާތައް އައުޓްލައިން އާއި އެއްގޮތަށް ރެކޯޑްކުރުން——{branches}. ދަތިކަން އެލައިން ކުރެވިފައިވަނީ "{audience}" އަށް ކަމަށާއި ރިތްމަކީ "{mastery}" އަށް ކަމަށް ވެސް ވިދާޅުވި އެވެ.',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'ގޮފި {index}/{total}: "{title}" އަށް ބަލާށެވެ. އަދި އޭގެ ދަށުގައި: {children}. މި ބައިގެ ދައުރު މުޅިން ދެނެގަތުމަށްޓަކައި މެޕްގެ މަޤާމަށް ރިއާޔަތް ކުރައްވާށެވެ.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'މި ވާހަކަ {index} "{title}" ބާބަށް ވާސިލްވެއެވެ. މި ބާބުގައި ފެނިގެންދިޔައީ: {children}. އެމީހުން ތަސްވީރުގެ ޖުމްލަ ޕްލޮޓް ކުރިއަށް ގެންދާ ގޮތާ މެދު ވިސްނާށެވެ.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'އަޅުގަނޑު މިހެން އަހާލަން: "{title}" ގެ ވާހަކަ ދެއްކުމުން، ތިޔަބޭފުޅުންގެ ހިތަށް އަރަނީ ކޮން ކަމަކާ މެދު ހެއްޔެވެ؟ ޑައިގްރާމްގައި ލިބެނީ: {children} އެވެ. ({index}/{total}) އަޅާކިޔާލަމާ ހިނގާށެވެ.',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'ފޮލޯއަޕް ސުވާލު: "{title}" ވަކި ގޮފިއަކަށް ވާން ޖެހެނީ ކީއްވެގެން ހެއްޔެވެ؟ ސަބްޕޮއިންޓް "{children}" އާއި އޭގެ ގުޅުމަކީ ކޮބައިތޯއެވެ؟ ފުރަތަމަ އަމިއްލައަށް ޖަވާބު ދެއްވައި، ދެން މެޕަށް ރިއާޔަތް ކުރައްވާ ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'ހެލޯ، ކްލާސް ކުދިން. މިއަދު އަޅުގަނޑުމެން މި ދަސްކުރަމުން މިދަނީ "{topic}" ވަށައިގެން، "{audience}" ބެލުންތެރިންނާ ކުރިމަތިލާފައި، އަދި "{mastery}" ގެ ސްޕީޑުގައި ފަޅާއަރަމުންނެވެ. މުޅި ތަސްވީރުގައި މައިގަނޑު ގޮތެއްގައި ހިމެނެނީ: {branches} އެވެ. ފުރަތަމަ ޖުމްލަ ތަސްވީރަށް ބަލާލުމަށްފަހު، އެއަށްފަހު އެތިކޮޅަކުން ތަރުތީބުކޮށްލާށެވެ.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'ފުރަތަމަ ވިސްނާލަންވީ ވާހަކައެއްގެ ސުރުޚީގެ ގޮތުގައި "{topic}" އެވެ. "{audience}" އާއި ކުރިމަތިލާއިރު، މުޅި ތަސްވީރުން ތަފްސީލުތަކަށް ދާނީ: ވާހަކައިގައި މި ބާބުތައް އެބަހުރި-{branches} އެވެ.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'ފުރަތަމަ "{topic}" އަށް އެއްކޮށް ބަލާލަމާ ހިނގާށެވެ. "{audience}" ނަމަ ފުރަތަމަ ފާހަގަ ކުރެވޭނީ ކޮން ބައިތަކެއް ހެއްޔެވެ؟ މުޅި ތަސްވީރުގައި ގާތްގަނޑަކަށް ހިމެނެނީ: {branches}. އަހަރެމެން ތިރިއަށް ދިޔައީ ސުވާލުކޮށް ޖަވާބުދީގެންނެވެ.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'އަދި ނިންމުން ހިތުދަސްކުރަން އަވަސް ނުކުރައްވާށެވެ. "{topic}" އާ ކުރިމަތިލާއިރު، އެއީ ތަސްވީރެއް ހެދުމުގެ އަގުހުރި ކަމެއް ކަމަށް ހީވަނީ ކީއްވެގެން ހެއްޔެވެ؟ އަޅުގަނޑުމެން "{mastery}" ގެ އަޑިއަށް ތަބާވެ، މި ގޮފިތަކުން އަހާލަމެވެ: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    '"{topic}" ({audience}) އަށް އަވަހަށް ބަލާލަމާ ހިނގާށެވެ. ޓްރަންކް: {branches}. ދެން އެއްބަޔަކު އަނެއްބަޔަކަށް އެހިސާބަށް ވާސިލްވާށެވެ.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'އިންޓެންސިވް ރީޑިންގ ހުޅުވުން: ތީމަކީ "{topic}" އެވެ. ފުރަތަމަ ޖުމްލަ އޮނިގަނޑު - {branches} - ގައި ހިފާލުމަށްފަހު ކޮންމެ ގޮފިއެއްގައި ވެސް ރަނގަޅަށް ކިޔައިލައްވާށެވެ. އޯޑިއަންސް ސެޓިންގ: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'މިސާލަކުން ފަށާށެވެ. "{topic}" މި ތީމަކީ ދިރިއުޅުމުގައި ނުވަތަ ކްލާސްރޫމްގައި ފެންނަ މަންޒަރެއްގެ ގޮތުގައި ވިސްނޭނެއެވެ؛ މުޅި ތަސްވީރުގެ ގޮފިތައް ހުންނަނީ ތަފާތު މަންޒަރުތަކެއް ފަދައިން: {branches}. އޯޑިއަންސް: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'ޓެސްޓް ޕޮއިންޓްތަކުގެ އޯވަރވިއު: "{topic}". މައިގަނޑު ނުކުތާތައް އައުޓްލައިން އާއި އެއްގޮތަށް ރެކޯޑްކުރުން——{branches}. ދަތިކަން އެލައިން ކުރެވިފައިވަނީ "{audience}" އަށް ކަމަށާއި ރިތްމަކީ "{mastery}" އަށް ކަމަށް ވެސް ވިދާޅުވި އެވެ.',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'ގޮފި {index}/{total}: "{title}" އަށް ބަލާށެވެ. އަދި އޭގެ ދަށުގައި: {children}. މި ބައިގެ ދައުރު މުޅިން ދެނެގަތުމަށްޓަކައި މެޕްގެ މަޤާމަށް ރިއާޔަތް ކުރައްވާށެވެ.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'މި ވާހަކަ {index} "{title}" ބާބަށް ވާސިލްވެއެވެ. މި ބާބުގައި ފެނިގެންދިޔައީ: {children}. އެމީހުން ތަސްވީރުގެ ޖުމްލަ ޕްލޮޓް ކުރިއަށް ގެންދާ ގޮތާ މެދު ވިސްނާށެވެ.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'އަޅުގަނޑު މިހެން އަހާލަން: "{title}" ގެ ވާހަކަ ދެއްކުމުން، ތިޔަބޭފުޅުންގެ ހިތަށް އަރަނީ ކޮން ކަމަކާ މެދު ހެއްޔެވެ؟ ޑައިގްރާމްގައި ލިބެނީ: {children} އެވެ. ({index}/{total}) އަޅާކިޔާލަމާ ހިނގާށެވެ.',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'ފޮލޯއަޕް ސުވާލު: "{title}" ވަކި ގޮފިއަކަށް ވާން ޖެހެނީ ކީއްވެގެން ހެއްޔެވެ؟ ސަބްޕޮއިންޓް "{children}" އާއި އޭގެ ގުޅުމަކީ ކޮބައިތޯއެވެ؟ ފުރަތަމަ އަމިއްލައަށް ޖަވާބު ދެއްވައި، ދެން މެޕަށް ރިއާޔަތް ކުރައްވާ ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': '"{title}" އިންޓެންސިވްކޮށް ކިޔާށެވެ. ދަށުދަރަޖައިގެ މަޢުލޫމާތު އެއްބަޔަކު އަނެއްބަޔަކަށް ކިޔައިލައްވާ: {children}. މި ގޮފި އޮތީ {index}/{total} ޕެރެގްރާފްގައެވެ. ލަފުޒުތަކާއި ފެންވަރަށް ސަމާލުކަން ދޭށެވެ.',
-  'canvas.mindClassroom.lecture.script.branch.examples': '"{title}" ވިސްނުމަށް އެހީތެރިވުމަށް މިސާލެއް ދެއްވާ: އެއީ {children} ހިމެނޭ ވަކި މަންޒަރެއްގެ ގޮތުގައި ވިސްނެވޭނެއެވެ. އަޅުގަނޑުމެން މިތިބީ ބްރާންޗް {index}/{total} ގައެވެ.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'ޓެސްޓް ޕޮއިންޓް {index}/{total}: "{title}". ދަށުދަރަޖައިގެ ޕޮއިންޓްތައް: {children}. ރިވިއު ކުރާއިރު ފުރަތަމަ ސުރުޚީ ހިތުދަސްކޮށްފައި އޭގެ ފަހުން ތަފްސީލުތައް ފުރިހަމަ ކުރާށެވެ.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'ޖުމްލަ ރިވިއު: އަޅުގަނޑުމެންނަށް ދެންމެ އެނގުނީ "{topic}" ގެ ކަށިގަނޑެވެ. މުޅި ތަސްވީރު އަލުން ސްކޭންކޮށް، އަދިވެސް ތިބާއަށް ނޭނގޭ ދެތިން ނުކުތާ ފާހަގަކޮށް، ދެން އަންނަ ފަހަރު އެތަނުން ފެށުމަށް ލަފާދެއެވެ.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'ރިވިއު ނިންމުން: "{topic}" ފޮތް ބަންދުކޮށްގެން މައިގަނޑު ނުކުތާތައް އަލުން ކިޔައިދެވިދާނެ ހެއްޔެވެ؟ އެއް ބައި ތާށިވެއްޖެނަމަ ހަމައެކަނި މެޕްގައިވާ ބަޔަށް އެނބުރި ގޮސް އަނެއްކާވެސް އެ ބައި ވަދެލާށެވެ.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'ފިލާވަޅު ތައްޔާރުކުރުމާއި ނިންމާލުން: "{topic}" އިން "{audience}" އަށް ކިޔަވައިދޭއިރު، މެޕްގެ ތަރުތީބުން ތަބާވެވޭނެއެވެ: ހުޅުވުން - ފުޅާކުރުން - ބަންދުކުރުން. އަދި ވަކި ގޮފިއެއް ކްލާސް ސުވާލުތަކަށް ބަހާލެވިދާނެއެވެ.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'މައުޟޫޢު ނުވަތަ ބަދަލުކުރަންޖެހޭ ކަންކަން ބަޔާންކުރުމަށް އެއް ޖުމްލަ ބޭނުންކޮށް، ވިސްނުންތެރިކަމާއެކު މެޕް އުފައްދައި އެޖެސްޓްކުރުން',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    '"{title}" އިންޓެންސިވްކޮށް ކިޔާށެވެ. ދަށުދަރަޖައިގެ މަޢުލޫމާތު އެއްބަޔަކު އަނެއްބަޔަކަށް ކިޔައިލައްވާ: {children}. މި ގޮފި އޮތީ {index}/{total} ޕެރެގްރާފްގައެވެ. ލަފުޒުތަކާއި ފެންވަރަށް ސަމާލުކަން ދޭށެވެ.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    '"{title}" ވިސްނުމަށް އެހީތެރިވުމަށް މިސާލެއް ދެއްވާ: އެއީ {children} ހިމެނޭ ވަކި މަންޒަރެއްގެ ގޮތުގައި ވިސްނެވޭނެއެވެ. އަޅުގަނޑުމެން މިތިބީ ބްރާންޗް {index}/{total} ގައެވެ.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'ޓެސްޓް ޕޮއިންޓް {index}/{total}: "{title}". ދަށުދަރަޖައިގެ ޕޮއިންޓްތައް: {children}. ރިވިއު ކުރާއިރު ފުރަތަމަ ސުރުޚީ ހިތުދަސްކޮށްފައި އޭގެ ފަހުން ތަފްސީލުތައް ފުރިހަމަ ކުރާށެވެ.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'ޖުމްލަ ރިވިއު: އަޅުގަނޑުމެންނަށް ދެންމެ އެނގުނީ "{topic}" ގެ ކަށިގަނޑެވެ. މުޅި ތަސްވީރު އަލުން ސްކޭންކޮށް، އަދިވެސް ތިބާއަށް ނޭނގޭ ދެތިން ނުކުތާ ފާހަގަކޮށް، ދެން އަންނަ ފަހަރު އެތަނުން ފެށުމަށް ލަފާދެއެވެ.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'ރިވިއު ނިންމުން: "{topic}" ފޮތް ބަންދުކޮށްގެން މައިގަނޑު ނުކުތާތައް އަލުން ކިޔައިދެވިދާނެ ހެއްޔެވެ؟ އެއް ބައި ތާށިވެއްޖެނަމަ ހަމައެކަނި މެޕްގައިވާ ބަޔަށް އެނބުރި ގޮސް އަނެއްކާވެސް އެ ބައި ވަދެލާށެވެ.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'ފިލާވަޅު ތައްޔާރުކުރުމާއި ނިންމާލުން: "{topic}" އިން "{audience}" އަށް ކިޔަވައިދޭއިރު، މެޕްގެ ތަރުތީބުން ތަބާވެވޭނެއެވެ: ހުޅުވުން - ފުޅާކުރުން - ބަންދުކުރުން. އަދި ވަކި ގޮފިއެއް ކްލާސް ސުވާލުތަކަށް ބަހާލެވިދާނެއެވެ.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'މައުޟޫޢު ނުވަތަ ބަދަލުކުރަންޖެހޭ ކަންކަން ބަޔާންކުރުމަށް އެއް ޖުމްލަ ބޭނުންކޮށް، ވިސްނުންތެރިކަމާއެކު މެޕް އުފައްދައި އެޖެސްޓްކުރުން',
   'canvas.mindMapSideToolbar.documentSummary': 'ލިޔުމުގެ ޚުލާސާ',
-  'fileCenter.intro': 'ޕެކޭޖަކީ މިހާރު ހުރި ޗާޓަށް އިންތިޒާމުކޮށްފައިވާ މަސްދަރުތަކުގެ ޖަމާއަތެކެވެ. ފައިލް، ނޯޓް، ނުވަތަ ވެބް ޕޭޖްތައް އިތުރުކުރާއިރު، ޑައިގްރާމް އިން އޮޓޮމެޓިކުން އެ މަސްދަރުތަކަށް ބަލައިގެން ގޮފިތައް ފުރިހަމަ ކުރެއެވެ.',
+  'fileCenter.intro':
+    'ޕެކޭޖަކީ މިހާރު ހުރި ޗާޓަށް އިންތިޒާމުކޮށްފައިވާ މަސްދަރުތަކުގެ ޖަމާއަތެކެވެ. ފައިލް، ނޯޓް، ނުވަތަ ވެބް ޕޭޖްތައް އިތުރުކުރާއިރު، ޑައިގްރާމް އިން އޮޓޮމެޓިކުން އެ މަސްދަރުތަކަށް ބަލައިގެން ގޮފިތައް ފުރިހަމަ ކުރެއެވެ.',
   'fileCenter.defaultPackageName': 'ނަން ނުޖެހޭ ޑޭޓާ ޕެކޭޖެވެ',
   'fileCenter.packageNameLabel': 'ޕެކޭޖްގެ ނަން',
   'fileCenter.createPackage': 'ޕެކޭޖެއް އުފެއްދުން',
@@ -1254,9 +1420,12 @@ export default {
   'canvas.mindMapSideToolbar.outlineEmpty': 'އަދި ނޯޑް ކޮންޓެންޓެއް ނެތެވެ',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'އޭއައި އިންޓެލިޖެންޓް ޖެނެރޭޝަން',
   'canvas.mindMapSideToolbar.outlineEditHint': 'ނޯޑް ޓެކްސްޓަށް ޑަބަލް ކްލިކް ކުރުމުން ސީދާ ރިއަލް ޓައިމްގައި ބަދަލު ކުރެވޭނެއެވެ.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'މެޕް ސްޓްރަކްޗަރ އެޑިޓް ކުރުމަށް އައުޓްލައިން ބޭނުންކޮށް، ތަރުތީބު އެޖެސްޓް ކުރުމަށް ޑްރެގް އެންޑް ޑްރޮޕް ކޮށް، ބެޗްތަކެއްގެ ގޮތުގައި އިތުރު ކުރުމަށް އެތައް ލައިނެއް ޕޭސްޓް ކުރާށެވެ.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'ތަރުތީބު އެޖެސްޓް ކުރުމަށް ޑްރެގް އެންޑް ޑްރޮޕް؛ އެއްބަނޑު އެއްބަފާ ޓްރާންސްޕޮޒިޝަނަށް ނޯޑްގެ މަތީގައި/ތިރީގައި ބަހައްޓައި، ޗައިލްޑް ނޯޑަށް މެދުގައި ބަހައްޓާށެވެ',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'ނޯޑް ހޮވައި، ޓެކްސްޓްގެ އެތައް ސަފުހާއެއް ޕޭސްޓް ކުރުމަށްފަހު، އެއް ފެންވަރެއްގެ ނޯޑްތައް ބެޗްތަކަކަށް ބަހާލައިގެން އިތުރުކުރެވޭނެއެވެ',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'މެޕް ސްޓްރަކްޗަރ އެޑިޓް ކުރުމަށް އައުޓްލައިން ބޭނުންކޮށް، ތަރުތީބު އެޖެސްޓް ކުރުމަށް ޑްރެގް އެންޑް ޑްރޮޕް ކޮށް، ބެޗްތަކެއްގެ ގޮތުގައި އިތުރު ކުރުމަށް އެތައް ލައިނެއް ޕޭސްޓް ކުރާށެވެ.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'ތަރުތީބު އެޖެސްޓް ކުރުމަށް ޑްރެގް އެންޑް ޑްރޮޕް؛ އެއްބަނޑު އެއްބަފާ ޓްރާންސްޕޮޒިޝަނަށް ނޯޑްގެ މަތީގައި/ތިރީގައި ބަހައްޓައި، ޗައިލްޑް ނޯޑަށް މެދުގައި ބަހައްޓާށެވެ',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'ނޯޑް ހޮވައި، ޓެކްސްޓްގެ އެތައް ސަފުހާއެއް ޕޭސްޓް ކުރުމަށްފަހު، އެއް ފެންވަރެއްގެ ނޯޑްތައް ބެޗްތަކަކަށް ބަހާލައިގެން އިތުރުކުރެވޭނެއެވެ',
   'canvas.mindMapPaste.inserted': '{count} އެއްބަނޑު އެއްބަފާ ނޯޑްސް ޖަހާފައި',
   'canvas.mindMapPaste.truncated': 'ލިމިޓް ފަހަނައަޅައި ގޮސްފައިވަނީ އެންމެ ފުރަތަމަ 50 ރޯއެވެ',
   'canvas.mindMapSideToolbar.realtimeSync': 'ރިއަލް ޓައިމް ސިންކްރޮނައިޒޭޝަން',
@@ -1266,25 +1435,33 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'ޑިލީޓް ބްރާންޗް',
   'canvas.mindMapSideToolbar.expandBranch': 'ބްރާންޗް ފުޅާކުރުން',
   'canvas.mindMapSideToolbar.collapseBranch': 'ގޮފި ބަންދުކުރުން',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'މިހާރުގެ މައުޟޫއަށް ބިނާކޮށް، ވިސްނުންތެރިކަމާއެކު މައިންޑް މެޕް ސްޓްރަކްޗަރ އެއް ޖުމްލައަކުން ފުޅާކޮށްލާށެވެ.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'މިހާރުގެ މައުޟޫއަށް ބިނާކޮށް، ވިސްނުންތެރިކަމާއެކު މައިންޑް މެޕް ސްޓްރަކްޗަރ އެއް ޖުމްލައަކުން ފުޅާކޮށްލާށެވެ.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'ހޮލޯ ބްރެކެޓް ޑައިގްރާމް ހުޅުވާލާށެވެ',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'ހޮލޯޑް އައުޓް ބްރެކެޓް ޑައިގްރާމް އިން ނުކުމެވޭނެއެވެ',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'ފުރިހަމަ އިމޭޖަށް ރިސްޓޯރ ކޮށްލާށެވެ',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'ރިސްޓޯރ އައިކޮން',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'ރިސްޓޯރ އިން ހޮލޯވިންގ އަށް ވަނުމުގެ ކުރިން އިމޭޖް އާއި އެކު މިހާރު ހުރި އިމޭޖް އޯވަރރައިޓް ކުރާނެއެވެ. ހޮޅި ޖަހާފައިވާ ނޯޑްތައް ފުރިހަމަވެ، ބަދަލުކުރި ލިޔުން ނިވާވެގެންދާނެއެވެ. ކުރިއަށްގެންދިޔުން؟',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'ކްލާސްރޫމް ޕްރެކްޓިސް އާއި ރިވިއު ކުރުމަށް އެކަށީގެންވާ ހޮލޯޑް އައުޓް ސްކެފޯލްޑިންގ ޑައިގްރާމް އެއް އުފެއްދުމަށް ގޮތެއް ހޮވުން.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'ރިސްޓޯރ އިން ހޮލޯވިންގ އަށް ވަނުމުގެ ކުރިން އިމޭޖް އާއި އެކު މިހާރު ހުރި އިމޭޖް އޯވަރރައިޓް ކުރާނެއެވެ. ހޮޅި ޖަހާފައިވާ ނޯޑްތައް ފުރިހަމަވެ، ބަދަލުކުރި ލިޔުން ނިވާވެގެންދާނެއެވެ. ކުރިއަށްގެންދިޔުން؟',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'ކްލާސްރޫމް ޕްރެކްޓިސް އާއި ރިވިއު ކުރުމަށް އެކަށީގެންވާ ހޮލޯޑް އައުޓް ސްކެފޯލްޑިންގ ޑައިގްރާމް އެއް އުފެއްދުމަށް ގޮތެއް ހޮވުން.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'ހުރިހާ އެއްޗެއް ހުސްކޮށް ބާއްވާށެވެ',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'މަރުކަޒީ ތީމް ފިޔަވައި އެހެން ހުރިހާ ނޯޑްތަކެއް ހޮޅި ޖަހައި، ރެފަރެންސް ޖަވާބުތައް ޑައިގްރާމްގެ ތިރީގައި ދައްކާފައިވެއެވެ.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'މަރުކަޒީ ތީމް ފިޔަވައި އެހެން ހުރިހާ ނޯޑްތަކެއް ހޮޅި ޖަހައި، ރެފަރެންސް ޖަވާބުތައް ޑައިގްރާމްގެ ތިރީގައި ދައްކާފައިވެއެވެ.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'ހުރިހާ ނޯޑެއް ހޮޅިކޮށްލާށެވެ',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'ރެންޑަމްކޮށް ދޫކޮށްލީ ހުސްކޮށެވެ',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'މި ސިސްޓަމުން އޮޓޮމެޓިކުން ގާތްގަނޑަކަށް %20 ނޯޑްތައް ރެންޑަމްކޮށް ހޮޅިކޮށްލާއިރު، ރެފަރެންސް ޖަވާބު ޑައިގްރާމްގެ ތިރީގައި ދައްކާފައިވެއެވެ.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} ނޯޑްތައް ހޮޅި ޖަހާފައި ހުރެއެވެ · Esc to close',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'މި ސިސްޓަމުން އޮޓޮމެޓިކުން ގާތްގަނޑަކަށް %20 ނޯޑްތައް ރެންޑަމްކޮށް ހޮޅިކޮށްލާއިރު، ރެފަރެންސް ޖަވާބު ޑައިގްރާމްގެ ތިރީގައި ދައްކާފައިވެއެވެ.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} ނޯޑްތައް ހޮޅި ޖަހާފައި ހުރެއެވެ · Esc to close',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'ކަސްޓަމް ހޮލޯވިންގް އައުޓް',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'މައުސް ހޮޅިދަނޑިއަކަށް ބަދަލުވެ، ނޯޑް އަށް ކްލިކް ކުރުމުން އެ ނޯޑް ހޮޅި ވަޅުލާށެވެ؛ ރިސްޓޯރ ކުރުމަށް އަނެއްކާވެސް ކްލިކް ކުރާށެވެ.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'މައުސް ހޮޅިދަނޑިއަކަށް ބަދަލުވެ، ނޯޑް އަށް ކްލިކް ކުރުމުން އެ ނޯޑް ހޮޅި ވަޅުލާށެވެ؛ ރިސްޓޯރ ކުރުމަށް އަނެއްކާވެސް ކްލިކް ކުރާށެވެ.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'ހުޅުވާފައި · ހޯލްޑް އައުޓް {count} ނޯޑްސް',
   'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'ހޮލޯވިންގ މޯޑުގައި · ކެންވަސްގައިވާ ނޯޑަށް ކްލިކް ކުރައްވާށެވެ',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'ކަސްޓަމް ނޮކްއައުޓް މޯޑެވެ',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'ހޮލޯ އައުޓް ކުރުމަށް ނޯޑް އަށް ކްލިކްކޮށް، ރިސްޓޯރ ކުރުމަށް އަނެއްކާވެސް ކްލިކް ކުރާށެވެ · {count} ހޮލޯ އައުޓް ވެއްޖެ · Esc އަށް ނުކުމެވޭނެއެވެ',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'ހޮލޯ އައުޓް ކުރުމަށް ނޯޑް އަށް ކްލިކްކޮށް، ރިސްޓޯރ ކުރުމަށް އަނެއްކާވެސް ކްލިކް ކުރާށެވެ · {count} ހޮލޯ އައުޓް ވެއްޖެ · Esc އަށް ނުކުމެވޭނެއެވެ',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'ނިންމުން',
   'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'ސެންޓްރަލް ނޯޑާއި ސްޓްރަކްޗަރ ނޯޑް ހޮޅިއެއް ނުލެވޭނެއެވެ',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'ހޮލޯ އައުޓް ނޯޑްސް',
@@ -1292,14 +1469,16 @@ export default {
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'ނޯޑް ޓެކްސްޓް ރިސްޓޯރ ކުރުން',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'ރެފަރެންސް ޖަވާބުތައް ފޮރުވުން',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'ރެފަރެންސް ޖަވާބުތައް ބެހެއްޓުން',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'ބަންދުކުރާއިރު ނޮކްއައުޓް އޭރިއާގައި ހުންނަ ކެންވަސްގައި ޖަވާބު ނުފެނެއެވެ',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'ބަންދުކުރާއިރު ނޮކްއައުޓް އޭރިއާގައި ހުންނަ ކެންވަސްގައި ޖަވާބު ނުފެނެއެވެ',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'ކެންވަސް ރެފަރެންސް ޖަވާބުތަކެވެ',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'ދެއްކުން',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'ފޮރުވުން',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'ޝޯޓްކަޓް ކީ: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Open MindMate',
   'canvas.toolbar.learningSheetExportNudgeTitle': 'ރިވިއު މާ ރަނގަޅު ކުރުމަށްޓަކައި އެއް ކްލިކުން ސްޓަޑީ ޝީޓް އުފެއްދުން',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'ޕްރިންޓް ކުރުމަށް ތަސްވީރު ނުވަތަ ޕީޑީއެފް އެކްސްޕޯޓްކޮށް ދަރިވަރުންނާ ޕްރެކްޓިސް ކުރުމަށްޓަކައި ހިއްސާކުރުން.',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'ޕްރިންޓް ކުރުމަށް ތަސްވީރު ނުވަތަ ޕީޑީއެފް އެކްސްޕޯޓްކޮށް ދަރިވަރުންނާ ޕްރެކްޓިސް ކުރުމަށްޓަކައި ހިއްސާކުރުން.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'އެނގުން',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'ދެން ހަނދާންކޮށްނުދޭށެވެ',
   'diagram.flow.newCause': 'އާ ސަބަބުތަކެކެވެ',
@@ -1415,6 +1594,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'ބަބުލް ޗާޓެވެ',
   'landing.diagramGrid.circle_map.desc': 'ލެނޯވޯ އެވެ',
   'landing.diagramGrid.circle_map.title': 'ސަރކަލް ޑައިގްރާމް',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'ނޮލެޖް ސިސްޓަމް ކޮންސްޓްރަކްޝަން',
   'landing.diagramGrid.concept_map.title': 'ކޮންސެޕްޓް މެޕް',
   'landing.diagramGrid.double_bubble_map.desc': 'އަޅާކިޔައި ތަފާތުކުރުން',
@@ -1430,7 +1610,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'ގަސް ޑައިގްރާމް',
   'landing.diagramGrid.voice_notes.desc': 'ރެކޯޑިންގ ޖެނެރޭޓް ކޮށްފައިވާ މެޕް',
   'landing.diagramGrid.voice_notes.title': 'އަޑު ނޯޓުތަކެވެ',
-  'landing.template.freePlaceholder': 'މައުޟޫޢު ނުވަތަ ޢުމްރާނީ ޝަރުޠުތައް ބަޔާންކުރުން، ގޮފިތައް، ފިޔަވަޅުތައް، ކެޓަގަރީތައް...ނުވަތަ ތިރީގައިވާ ލިންކުން އިލްސްޓްރޭޝަން ޓެމްޕްލޭޓެއް ހޮވުން',
+  'landing.template.freePlaceholder':
+    'މައުޟޫޢު ނުވަތަ ޢުމްރާނީ ޝަރުޠުތައް ބަޔާންކުރުން، ގޮފިތައް، ފިޔަވަޅުތައް، ކެޓަގަރީތައް...ނުވަތަ ތިރީގައިވާ ލިންކުން އިލްސްޓްރޭޝަން ޓެމްޕްލޭޓެއް ހޮވުން',
   'landing.template.slot.criterion': 'ކްލަސިފިކޭޝަން ކްރައިޓީރިއާ',
   'landing.template.slot.event': 'ހަރަކާތް',
   'landing.template.slot.itemA': 'ކަންތައް އޭ',
@@ -1462,13 +1643,14 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'އޮން ކެމްޕަސް ސެޝަން ލޯޑް ނުކުރެވޭ',
   'mindgraphLanding.networkError': 'ނެޓްވޯކް އެރަރ އެއް',
   'mindgraphLanding.networkErrorJoin': 'ނެޓްވޯކް އެރަރ، ޖޮއިން ކުރުން ނާކާމިޔާބު',
-  'mindgraphLanding.orgSessionsEmpty': 'މިވަގުތު ޖޮއިން ކުރަން އޮން ކެމްޕަސް ކޮލަބަރޭޝަން ސެޝަންތަކެއް ނެތް (ކޮލީގްސް އަށް "އޮން ކެމްޕަސް ކޮލަބަރޭޝަން" އޮންކޮށްފައި ހުންނަން ޖެހެ އެވެ).',
+  'mindgraphLanding.orgSessionsEmpty':
+    'މިވަގުތު ޖޮއިން ކުރަން އޮން ކެމްޕަސް ކޮލަބަރޭޝަން ސެޝަންތަކެއް ނެތް (ކޮލީގްސް އަށް "އޮން ކެމްޕަސް ކޮލަބަރޭޝަން" އޮންކޮށްފައި ހުންނަން ޖެހެ އެވެ).',
   'mindgraphLanding.participantsOnline': '{n} މީހުން އޮންލައިންކޮށް',
   'mindgraphLanding.schoolCollab': 'އޮން ކެމްޕަސް ކޯލަބަރޭޝަން',
   'mindgraphLanding.sharedCodeHint': 'އަނެއް ފަރާތުގެ ކޯލަބަރޭޓިވް ސެޝަންގައި ބައިވެރިވުމަށް ދައުވަތު ކޯޑް (xxx-xxx) ލިޔެލާށެވެ.',
   'mindgraphLanding.sharedCollab': 'އެކުގައި އެއްބާރުލުން ދޭށެވެ',
   'mindgraphLanding.joinDiagramEdit': 'އައިކޮން އެޑިޓަރ އިތުރުކުރުން',
-  'mindgraphLanding.welcome': 'Hello {username}, I\'m your MindGraph AI visual thinking assistant',
+  'mindgraphLanding.welcome': "Hello {username}, I'm your MindGraph AI visual thinking assistant",
   'canvasPage.collabReconnecting': 'އެއްބާރުލުން އަލުން ގުޅުވައިލުން...',
   'canvasPage.collabConnectionFailed': 'ކޯލަބަރޭޝަން ކަނެކްޝަން ވަނީ ކަނޑާލާފައެވެ.',
   'canvasPage.collabRetryConnection': 'އަނެއްކާވެސް މަސައްކަތް ކުރާށެވެ',
@@ -1521,6 +1703,14 @@ export default {
   'canvas.ribbon.tabResearchHint': 'އިންޓްރާ ސްކޫލް އަދި ކްރޮސް ސްކޫލް ގުޅިގެން މަސައްކަތް ކުރުން',
   'canvas.ribbon.tip.structure': 'ބެލެންސްޑް ނުވަތަ ރަނގަޅަށް ބޮޑުވާ ލޭއައުޓް ޓޮގްލް ކުރާށެވެ',
   'canvas.ribbon.tip.save': 'މި މައިންޑް މެޕް ސޭވްކޮށް ތާރީޚީ ވަރޝަނެއް ރެކޯޑް ކުރާށެވެ',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'ކެންވަސް ސާފުކޮށް ހުސް މެޕަށް އެނބުރި ދާށެވެ',
   'canvas.ribbon.tip.formatPainter': 'ނޯޑް ސްޓައިލް ކޮޕީކޮށް އެހެން ނޯޑްތަކަށް ކްލިކް ކުރާށެވެ',
   'canvas.ribbon.tip.appearance': 'ކުލަތަކާއި މެޕް ސްޓައިލް ބަދަލުކުރުން',
@@ -1550,7 +1740,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1615,7 +1806,8 @@ export default {
   'canvas.ribbon.docGenerate': 'ޑޮކިއުމަންޓް ޖެނެރޭޓް ކުރުން',
   'canvas.ribbon.webGenerate': 'ވެބް ލިންކް ޖެނެރޭޝަން',
   'canvas.ribbon.voiceSummary': 'ރެކޯޑިންގ ޚުލާޞާ',
-  'canvas.ribbon.sourceLocked': 'މިހާރު ބޭނުންކުރާ މެޕްގައި ސޯސްގެ ގޮތުގައި ބޭނުންކޮށްފައިވަނީ {source} އެވެ. އެހެން ޖެނެރޭޝަން މެތޯޑަކަށް ބަދަލުވުމުގެ ކުރިން އާ މެޕެއް އުފައްދަވާށެވެ.',
+  'canvas.ribbon.sourceLocked':
+    'މިހާރު ބޭނުންކުރާ މެޕްގައި ސޯސްގެ ގޮތުގައި ބޭނުންކޮށްފައިވަނީ {source} އެވެ. އެހެން ޖެނެރޭޝަން މެތޯޑަކަށް ބަދަލުވުމުގެ ކުރިން އާ މެޕެއް އުފައްދަވާށެވެ.',
   'canvas.ribbon.sourceKind.doc': 'ލިޔެކިޔުން',
   'canvas.ribbon.sourceKind.web': 'ވެބް ލިންކް',
   'canvas.ribbon.sourceKind.voice': 'ރެކޯޑިންގ އެވެ',
@@ -1630,13 +1822,17 @@ export default {
   'canvas.ribbon.makeLearningSheet': 'ސްޓަޑީ ޝީޓެއް ހަދާށެވެ',
   'canvas.ribbon.makeLearningSheetHint': 'ރިވިއު މާ ރަނގަޅު ކުރުމަށްޓަކައި އެއް ކްލިކުން ސްޓަޑީ ޝީޓް އުފެއްދުން',
   'canvas.dragPractice.toolbar': 'ޑްރެގް އެންޑް ޑްރޮޕް ކަސްރަތު ކުރާށެވެ',
-  'canvas.dragPractice.toolbarTip': 'ކްލާސްރޫމް ޑްރެގް އެންޑް ޑްރޮޕް ކޮމްޕްލިޝަން: މިނިވަން ހޮލޯވް އައުޓް، ވޯޑް ޗަންކްސް އަނބުރާ ތަސްވީރަށް ދަމާލައިގެން އިންސްޕެކްޝަން ހެދުން',
+  'canvas.dragPractice.toolbarTip':
+    'ކްލާސްރޫމް ޑްރެގް އެންޑް ޑްރޮޕް ކޮމްޕްލިޝަން: މިނިވަން ހޮލޯވް އައުޓް، ވޯޑް ޗަންކްސް އަނބުރާ ތަސްވީރަށް ދަމާލައިގެން އިންސްޕެކްޝަން ހެދުން',
   'canvas.dragPractice.title': 'ޑްރެގް އެންޑް ޑްރޮޕް ކަސްރަތު ކުރާށެވެ',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'ނޯޑް ހުސްކޮށްލުމަށް ކްލިކް ކުރާށެވެ · {count} ސެލެކްޓް ކޮށްފައި · ނިމުމުން ފެށުމަށް ތިރީގައިވާ ކްލިކް ކުރާށެވެ',
-  'canvas.dragPractice.pickThenStart': 'ހުސް ޖާގައެއްގެ ގޮތުގައި ސެޓް ކުރުމަށް ނޯޑް އަށް ކްލިކް ކޮށްލުމަށްފަހު، ކަނާތްފަރާތުގައިވާ "ސްޓާޓް ޕްރެކްޓިސް" އަށް ކްލިކް ކުރާށެވެ',
+  'canvas.dragPractice.pickHint':
+    'ނޯޑް ހުސްކޮށްލުމަށް ކްލިކް ކުރާށެވެ · {count} ސެލެކްޓް ކޮށްފައި · ނިމުމުން ފެށުމަށް ތިރީގައިވާ ކްލިކް ކުރާށެވެ',
+  'canvas.dragPractice.pickThenStart':
+    'ހުސް ޖާގައެއްގެ ގޮތުގައި ސެޓް ކުރުމަށް ނޯޑް އަށް ކްލިކް ކޮށްލުމަށްފަހު، ކަނާތްފަރާތުގައިވާ "ސްޓާޓް ޕްރެކްޓިސް" އަށް ކްލިކް ކުރާށެވެ',
   'canvas.dragPractice.start': 'ޕްރެކްޓިސް ކުރަން ފަށާށެވެ',
   'canvas.dragPractice.restart': 'ރީސްޓާޓް ކުރާށެވެ',
   'canvas.dragPractice.restarted': 'ޕްރެކްޓިސް އަލުން ފަށައިފި އެވެ',
@@ -1689,7 +1885,8 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'ބްރެކެޓް ހޮޅިކޮށްލާށެވެ',
   'canvas.ribbon.aiHero.learningSheet.title': 'ހޮޅި ޖަހާފައިވާ ބްރެކެޓް ޑައިގްރާމް',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'ކްލާސްރޫމް ޕްރެކްޓިސް އަދި ރިވިއުއަށް އެކަށީގެންވާ ރެންޑަމް ނުވަތަ ކަސްޓަމައިޒްޑް ހޮލޯވިންގ އައުޓް ހޮވުން',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'ކްލާސްރޫމް ޕްރެކްޓިސް އަދި ރިވިއުއަށް އެކަށީގެންވާ ރެންޑަމް ނުވަތަ ކަސްޓަމައިޒްޑް ހޮލޯވިންގ އައުޓް ހޮވުން',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'ސިކުނޑި ތެޅިގަތުން',
   'canvas.ribbon.aiHero.brainstorm.title': 'އޭއައި ބްރޭންސްޓޯމިންގ',
@@ -1717,7 +1914,8 @@ export default {
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'ބައިވެރިވުން',
   'canvas.hero.collab.title': 'އޮންލައިންކޮށް އެއްބާރުލުން ދިނުމެވެ',
-  'canvas.hero.collab.line1': 'އެކުވެރިން އެކުގައި ތަސްވީރުތައް ބަދަލުކުރުމަށް ދައުވަތު ދިނުމަށްޓަކައި އިންޓްރާ ސްކޫލް ނުވަތަ ދައުވަތު ކޯޑް ކޯލަބްރޭޝަން އެނެބަލްކުރުން',
+  'canvas.hero.collab.line1':
+    'އެކުވެރިން އެކުގައި ތަސްވީރުތައް ބަދަލުކުރުމަށް ދައުވަތު ދިނުމަށްޓަކައި އިންޓްރާ ސްކޫލް ނުވަތަ ދައުވަތު ކޯޑް ކޯލަބްރޭޝަން އެނެބަލްކުރުން',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'އެކްސްޕޯޓް',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',

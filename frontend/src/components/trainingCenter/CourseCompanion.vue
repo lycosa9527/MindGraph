@@ -8,6 +8,8 @@ import { useLanguage } from '@/composables/core/useLanguage'
 import { videoTime } from '@/utils/trainingCenterProgress'
 import { askLesson } from '@/utils/trainingCenterStudy'
 
+import CourseCompanionAnswer from './CourseCompanionAnswer.vue'
+
 const props = defineProps<{ lessonId: string; currentMs: number }>()
 const { t, promptLanguage } = useLanguage()
 const input = ref<HTMLTextAreaElement>()
@@ -118,14 +120,12 @@ onBeforeUnmount(() => request?.abort())
         <p class="question">
           <time>{{ videoTime(turn.position) }}</time>{{ turn.question }}
         </p>
-        <p
+        <CourseCompanionAnswer
           v-if="turn.answer"
-          class="answer"
-        >
-          {{ turn.answer }}
-        </p>
+          :text="turn.answer"
+        />
         <p
-          v-else-if="busy"
+          v-else-if="busy && i === turns.length - 1"
           role="status"
         >
           <I18nText k="trainingCenter.study.thinking" />
@@ -224,7 +224,6 @@ p {
 .log {
   max-height: 340px;
   overflow: auto;
-  white-space: pre-wrap;
   padding-inline-end: 6px;
   line-height: 1.75;
   margin-bottom: 16px;
@@ -237,14 +236,12 @@ p {
   background: #eff4ff;
   border-radius: 14px 14px 3px 14px;
   margin-bottom: 12px;
+  white-space: pre-wrap;
 }
 time {
   color: var(--accent);
   font-size: 12px;
   margin-inline-end: 8px;
-}
-.answer {
-  margin-bottom: 16px;
 }
 .error {
   color: #ab401b;

@@ -28,12 +28,15 @@ import {
 import { mergeMindMapPresentationExtrasIntoSpec } from '@/utils/mindMapLiveSpecExtras'
 
 const HANDDRAWN_IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp'
+/** Shared so the confirm dialog and every import button see the same draft. */
+const handdrawnImportBusy = ref(false)
+const handdrawnManual = ref<HanddrawnManualDraft | null>(null)
 
 export type DiagramImportExtension =
   'mg' | 'cmap' | 'xmind' | 'mmap' | 'xmmap' | 'imx' | 'mm' | 'emmx'
 
-const MIND_MAP_FILE_IMPORT: readonly DiagramImportExtension[] = [
-  'mg',
+const MG_FILE_IMPORT: readonly DiagramImportExtension[] = ['mg']
+const OTHER_SOFTWARE_MIND_MAP_IMPORT: readonly DiagramImportExtension[] = [
   'xmind',
   'mmap',
   'xmmap',
@@ -41,8 +44,7 @@ const MIND_MAP_FILE_IMPORT: readonly DiagramImportExtension[] = [
   'mm',
   'emmx',
 ]
-const CONCEPT_MAP_IMPORT: readonly DiagramImportExtension[] = [
-  'mg',
+const OTHER_SOFTWARE_CONCEPT_MAP_IMPORT: readonly DiagramImportExtension[] = [
   'cmap',
   'xmind',
   'mmap',
@@ -51,9 +53,24 @@ const CONCEPT_MAP_IMPORT: readonly DiagramImportExtension[] = [
   'mm',
   'emmx',
 ]
+const MIND_MAP_FILE_IMPORT: readonly DiagramImportExtension[] = [
+  'mg',
+  ...OTHER_SOFTWARE_MIND_MAP_IMPORT,
+]
+const CONCEPT_MAP_IMPORT: readonly DiagramImportExtension[] = [
+  'mg',
+  ...OTHER_SOFTWARE_CONCEPT_MAP_IMPORT,
+]
 
 function extensionsToAcceptAttr(extensions: readonly DiagramImportExtension[]): string {
   return extensions.map((ext) => `.${ext}`).join(',')
+}
+
+function invalidImportFileKey(allowedExtensions: readonly DiagramImportExtension[]): string {
+  if (allowedExtensions.length === 1 && allowedExtensions[0] === 'mg') {
+    return 'canvas.import.invalidMgFile'
+  }
+  return 'canvas.import.invalidFile'
 }
 
 function importExtension(fileName: string): DiagramImportExtension | null {
@@ -147,16 +164,15 @@ export function useDiagramImport() {
   const router = useRouter()
   const notify = useNotifications()
   const { promptLanguage } = useLanguage()
-  const handdrawnImportBusy = ref(false)
-  const handdrawnManual = ref<HanddrawnManualDraft | null>(null)
 
   async function parseImportFile(
     file: File,
     allowedExtensions: readonly DiagramImportExtension[]
   ): Promise<Record<string, unknown> | null> {
+    const invalidKey = invalidImportFileKey(allowedExtensions)
     const extension = importExtension(file.name)
     if (!extension || !allowedExtensions.includes(extension)) {
-      notify.errorKey('canvas.import.invalidFile')
+      notify.errorKey(invalidKey)
       return null
     }
     try {
@@ -164,7 +180,7 @@ export function useDiagramImport() {
       if (extension === 'cmap') {
         const spec = decodeCmapToConceptMapSpec(buffer)
         if (!isValidImportedDiagramSpec(spec)) {
-          notify.errorKey('canvas.import.invalidFile')
+          notify.errorKey(invalidKey)
           return null
         }
         const cmapHintsRaw = spec._import_hints
@@ -180,7 +196,7 @@ export function useDiagramImport() {
       if (isMindMapInterchangeExtension(extension)) {
         const spec = decodeMindMapInterchangeToSpec(extension, buffer, file.name)
         if (!isValidImportedDiagramSpec(spec)) {
-          notify.errorKey('canvas.import.invalidFile')
+          notify.errorKey(invalidKey)
           return null
         }
         return spec
@@ -188,7 +204,7 @@ export function useDiagramImport() {
       const text = await decodeMgFileToJsonText(buffer)
       const parsed = JSON.parse(text) as unknown
       if (!isValidImportedDiagramSpec(parsed)) {
-        notify.errorKey('canvas.import.invalidFile')
+        notify.errorKey(invalidKey)
         return null
       }
       return parsed as Record<string, unknown>
@@ -200,7 +216,7 @@ export function useDiagramImport() {
           error.message === CMAP_PARSE_FAILED ||
           error.message === MINDMAP_FILE_PARSE_FAILED
         ) {
-          notify.errorKey('canvas.import.invalidFile')
+          notify.errorKey(invalidKey)
           return null
         }
       }
@@ -232,6 +248,16 @@ export function useDiagramImport() {
 
   function triggerConceptMapImportInPlace(): void {
     triggerImportInPlace(CONCEPT_MAP_IMPORT)
+  }
+
+  function triggerMgImportInPlace(): void {
+    triggerImportInPlace(MG_FILE_IMPORT)
+  }
+
+  function triggerOtherSoftwareImportInPlace(conceptMap = false): void {
+    triggerImportInPlace(
+      conceptMap ? OTHER_SOFTWARE_CONCEPT_MAP_IMPORT : OTHER_SOFTWARE_MIND_MAP_IMPORT
+    )
   }
 
   /**
@@ -366,6 +392,8 @@ export function useDiagramImport() {
     triggerImport,
     triggerImportInPlace,
     triggerConceptMapImportInPlace,
+    triggerMgImportInPlace,
+    triggerOtherSoftwareImportInPlace,
     triggerHanddrawnImportInPlace,
   }
 }

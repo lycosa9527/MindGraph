@@ -11,6 +11,7 @@ import {
   loadBlankCanvasForType,
   resolveDiagramTypeFromQuery,
 } from '@/composables/canvasPage/newCanvasBootstrap'
+import { shouldRejectComingSoonBlankCanvas } from '@/config/diagramAvailability'
 import type { DiagramType } from '@/types'
 
 export type NewCanvasTypeQueryBootstrapOptions = {
@@ -23,6 +24,8 @@ export type NewCanvasTypeQueryBootstrapOptions = {
   hasDiagramData: () => boolean
   /** Optional post-blank hook (desktop kitty seed strip, etc.). */
   afterBlankLoad?: (diagramType: DiagramType, query: LocationQuery) => void
+  currentDiagramType: () => string | null | undefined
+  onComingSoonBlocked?: () => void
 }
 
 export function useNewCanvasTypeQueryBootstrap(options: NewCanvasTypeQueryBootstrapOptions): void {
@@ -31,6 +34,10 @@ export function useNewCanvasTypeQueryBootstrap(options: NewCanvasTypeQueryBootst
     (type, prevType) => {
       if (!type || type === prevType) return
       if (!isNewCanvasTypeQuery(options.route.query)) return
+      if (shouldRejectComingSoonBlankCanvas(options.route.query, options.currentDiagramType())) {
+        options.onComingSoonBlocked?.()
+        return
+      }
 
       const loaded = loadBlankCanvasForType({
         diagramType: type,

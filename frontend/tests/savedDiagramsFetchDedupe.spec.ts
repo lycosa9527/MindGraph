@@ -213,6 +213,92 @@ describe('savedDiagrams fetchDiagrams dedupe', () => {
     const ok = await store.fetchDiagrams()
     expect(ok).toBe(false)
     expect(store.error).toBeTruthy()
-    expect(store.diagrams).toHaveLength(0)
+    expect(store.diagrams).toHaveLength(1)
+    expect(store.diagrams[0]?.id).toBe('d1')
+  })
+
+  it('shows the first diagram page before later pages finish', async () => {
+    let releasePage2!: () => void
+    const page2Gate = new Promise<void>((resolve) => {
+      releasePage2 = resolve
+    })
+    authFetchMock.mockImplementation(async (url: string) => {
+      if (String(url).includes('/api/diagram-folders')) {
+        return jsonResponse({ folders: [] })
+      }
+      if (String(url).includes('page=2')) {
+        await page2Gate
+        return jsonResponse({
+          diagrams: [{ id: 'd2', title: 'Two', diagram_type: 'mindmap' }],
+          total: 2,
+          page: 2,
+          page_size: 1,
+          has_more: false,
+          max_diagrams: 100,
+        })
+      }
+      return jsonResponse({
+        diagrams: [{ id: 'd1', title: 'One', diagram_type: 'mindmap' }],
+        total: 2,
+        page: 1,
+        page_size: 1,
+        has_more: true,
+        max_diagrams: 100,
+      })
+    })
+
+    const store = useSavedDiagramsStore()
+    const pending = store.fetchDiagrams(1, 1)
+    await vi.waitFor(() => {
+      expect(store.diagrams).toHaveLength(1)
+    })
+    expect(store.diagrams[0]?.id).toBe('d1')
+    releasePage2()
+    await pending
+    expect(store.diagrams.map((diagram) => diagram.id)).toEqual(['d1', 'd2'])
+  })
+
+  it('keeps the current list on refresh until later pages finish', async () => {
+    const store = useSavedDiagramsStore()
+    await store.fetchDiagrams()
+    expect(store.diagrams.map((diagram) => diagram.id)).toEqual(['d1'])
+
+    let releasePage2!: () => void
+    const page2Gate = new Promise<void>((resolve) => {
+      releasePage2 = resolve
+    })
+    authFetchMock.mockImplementation(async (url: string) => {
+      if (String(url).includes('/api/diagram-folders')) {
+        return jsonResponse({ folders: [] })
+      }
+      if (String(url).includes('page=2')) {
+        await page2Gate
+        return jsonResponse({
+          diagrams: [{ id: 'd2', title: 'Two', diagram_type: 'mindmap' }],
+          total: 2,
+          page: 2,
+          page_size: 1,
+          has_more: false,
+          max_diagrams: 100,
+        })
+      }
+      return jsonResponse({
+        diagrams: [{ id: 'd3', title: 'Three', diagram_type: 'mindmap' }],
+        total: 2,
+        page: 1,
+        page_size: 1,
+        has_more: true,
+        max_diagrams: 100,
+      })
+    })
+
+    const pending = store.fetchDiagrams(1, 1, { force: true })
+    await vi.waitFor(() => {
+      expect(diagramsListCallCount()).toBeGreaterThan(1)
+    })
+    expect(store.diagrams.map((diagram) => diagram.id)).toEqual(['d1'])
+    releasePage2()
+    await pending
+    expect(store.diagrams.map((diagram) => diagram.id)).toEqual(['d3', 'd2'])
   })
 })

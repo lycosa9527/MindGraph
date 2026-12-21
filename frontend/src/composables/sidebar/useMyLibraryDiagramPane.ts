@@ -16,11 +16,17 @@ import { type SavedDiagram, useSavedDiagramsStore } from '@/stores/savedDiagrams
 import type { DiagramType } from '@/types'
 import { formatDiagramCountLabel } from '@/utils/diagramLimit'
 import {
+  beginExportSavePrompt,
+  canvasExportSuggestedFilename,
+  clearPendingExportSave,
+} from '@/utils/exportSavePicker'
+import {
   downloadSavedDiagram,
   libraryExportErrorKey,
   libraryExportSuccessKey,
 } from '@/utils/exportSavedDiagram'
 import type { LibraryFolderStyle } from '@/utils/libraryFolderStyle'
+import { notifyCanvasExportDelivered } from '@/utils/notifyCanvasExportDelivered'
 
 export function useMyLibraryDiagramPane(
   searchQuery: () => string,
@@ -355,8 +361,15 @@ export function useMyLibraryDiagramPane(
   }
 
   async function exportDiagram(diagram: SavedDiagram, format: string): Promise<void> {
+    const prepared = await beginExportSavePrompt(
+      canvasExportSuggestedFilename(diagram.title || t('sidebar.history.untitled'), format)
+    )
+    if (prepared === 'cancelled') {
+      return
+    }
     const result = await savedDiagramsStore.getDiagram(diagram.id)
     if (!result.ok) {
+      clearPendingExportSave()
       notify.errorKey(libraryExportErrorKey(format))
       return
     }
@@ -371,11 +384,13 @@ export function useMyLibraryDiagramPane(
       )
       if (delivered !== 'cancelled') {
         notify.successKey(libraryExportSuccessKey(format))
+        notifyCanvasExportDelivered(delivered)
       }
     } catch (error) {
       console.error('Library diagram export failed:', error)
       notify.errorKey(libraryExportErrorKey(format))
     } finally {
+      clearPendingExportSave()
       loading.close()
     }
   }

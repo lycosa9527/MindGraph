@@ -1,4 +1,4 @@
-"""Document Summary size limits (upload + qwen3.6-flash input budget).
+"""Document Summary size limits (upload + generation input budget).
 
 Author: lycosa9527
 Made by: MindSpring Team
@@ -15,14 +15,14 @@ from typing import Optional
 # Upload gate (original file bytes).
 DOC_SUMMARY_MAX_FILE_BYTES = 20 * 1024 * 1024
 
-# qwen3.6-flash: max input 991K tokens, context 1M tokens.
+# Conservative model input ceiling used in API error payloads.
+# Document generate follows the Qwen Flash generation route.
 DOC_SUMMARY_MODEL_MAX_INPUT_TOKENS = 991_000
 
 # Hard ceiling on extracted markdown characters sent to / stored for generate.
 # Treats ~1 char ≈ 1 token (Chinese-heavy docs) and leaves headroom for the
-# system prompt + mind-map instructions under the 991K token input limit.
-# Web page extracts use the same ceiling. Express (deepseek-v4.1-flash) accepts
-# 1M input tokens; the old web-page cap was 32_000 characters.
+# system prompt + mind-map instructions. Web page extracts use the same ceiling.
+# The old web-page cap was 32_000 characters.
 DOC_SUMMARY_MAX_INPUT_CHARS = 900_000
 
 DOC_SUMMARY_CONTENT_TOO_LONG_CODE = "doc_summary_content_too_long"

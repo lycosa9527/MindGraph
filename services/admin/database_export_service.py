@@ -16,13 +16,15 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from sqlalchemy import inspect, text
 from sqlalchemy.engine import Engine
 
-from config.database import init_db, libpq_database_url
+from config.database import init_db
 from services.utils.error_types import DATABASE_ERRORS
 from services.utils.pg_backup_manifest import (
     build_pg_dump_manifest,
+    collect_db_stats,
+    collect_table_row_counts,
+    compare_manifest_row_counts,
     prepare_pg_dump_rls,
     resolve_stats_engine,
 )
@@ -32,14 +34,13 @@ from services.utils.pg_client_binaries import (
     log_pg_dump_failure,
     pg_tools_connection_username,
 )
-from services.utils.pg_restore_prep import wipe_public_schema_before_restore
+from services.utils.pg_full_restore import restore_dump_replacing_database
+from utils.migration.pg_sequence_reset import reset_postgresql_sequences
 
 logger = logging.getLogger(__name__)
 
 DUMP_PREFIX = "mindgraph.postgresql"
 DUMP_EXT = ".dump"
-
-_find_pg_binary = find_pg_client_binary
 
 
 # ── backup folder scanning ───────────────────────────────────────────
@@ -84,31 +85,17 @@ def scan_backup_folder(backup_dir: Path) -> Dict[str, List[Dict[str, Any]]]:
 # ── DB stats ─────────────────────────────────────────────────────────
 
 
-def get_pg_stats(pg_engine: Engine) -> Dict[str, Any]:
+def get_pg_stats() -> Dict[str, Any]:
     """Return table row counts and summary from the live PostgreSQL db."""
-    pg_inspector = inspect(pg_engine)
-    table_names = sorted(pg_inspector.get_table_names())
-    counts: Dict[str, int] = {}
-
-    with pg_engine.connect() as conn:
-        for table in table_names:
-            try:
-                result = conn.execute(text(f'SELECT COUNT(*) FROM "{table}"'))
-                counts[table] = result.scalar() or 0
-            except DATABASE_ERRORS:
-                counts[table] = -1
-
-    total_columns = 0
-    for table in table_names:
-        try:
-            total_columns += len(pg_inspector.get_columns(table))
-        except DATABASE_ERRORS:
-            pass
-
+    stats_engine = resolve_stats_engine()
+    try:
+        table_count, column_count, total_rows, counts = collect_db_stats(stats_engine)
+    finally:
+        stats_engine.dispose()
     return {
-        "table_count": len(table_names),
-        "column_count": total_columns,
-        "total_rows": sum(v for v in counts.values() if v >= 0),
+        "table_count": table_count,
+        "column_count": column_count,
+        "total_rows": total_rows,
         "tables": counts,
     }
 
@@ -126,7 +113,7 @@ def export_postgres_dump(
     Returns a dict with ``success``, ``filename``, ``size_bytes``,
     ``manifest`` on success, or ``error`` on failure.
     """
-    pg_dump = _find_pg_binary("pg_dump")
+    pg_dump = find_pg_client_binary("pg_dump")
     if not pg_dump:
         return {"success": False, "error": "pg_dump not found on server"}
 
@@ -206,10 +193,6 @@ def import_postgres_dump(
 
     WARNING: This replaces all existing data.
     """
-    pg_restore = _find_pg_binary("pg_restore")
-    if not pg_restore:
-        return {"success": False, "error": "pg_restore not found on server"}
-
     dump_path = backup_dir / filename
     if not dump_path.exists():
         return {"success": False, "error": f"File not found: {filename}"}
@@ -224,36 +207,17 @@ def import_postgres_dump(
         restore_engine = resolve_stats_engine(bootstrap_rls=False)
 
     try:
-        if not wipe_public_schema_before_restore(db_url, restore_engine):
-            return {
-                "success": False,
-                "error": "Failed to prepare database (drop public schema)",
-            }
-
-        cmd = [
-            pg_restore,
-            "--no-owner",
-            "--single-transaction",
-            "-d",
-            libpq_database_url(db_url),
-            str(dump_path),
-        ]
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            timeout=3600,
-            check=False,
-            text=True,
+        restored, restore_error = restore_dump_replacing_database(
+            db_url,
+            dump_path,
+            restore_engine,
         )
+        if not restored:
+            return {"success": False, "error": restore_error}
 
-        if result.returncode != 0:
-            stderr = (result.stderr or "")[:500]
-            logger.error(
-                "pg_restore failed (exit %d): %s",
-                result.returncode,
-                stderr,
-            )
-            return {"success": False, "error": stderr}
+        manifest_error = _verify_restore_against_manifest(dump_path, restore_engine)
+        if manifest_error:
+            return {"success": False, "error": manifest_error}
 
         try:
             logger.info("[DBImport] Applying Alembic migrations after restore (schema may predate current ORM)")
@@ -269,7 +233,7 @@ def import_postgres_dump(
             }
 
         try:
-            _reset_all_sequences(restore_engine)
+            reset_postgresql_sequences(restore_engine)
         except DATABASE_ERRORS as exc:
             logger.debug("[DBImport] Sequence reset failed: %s", exc)
 
@@ -280,37 +244,40 @@ def import_postgres_dump(
             restore_engine.dispose()
 
 
-# ── list dumps ────────────────────────────────────────────────────────
-
-
-def list_pg_dumps(backup_dir: Path) -> List[Dict[str, Any]]:
-    """Return metadata for every ``.dump`` file in the backup folder."""
-    if not backup_dir.exists():
-        return []
-
-    dumps: List[Dict[str, Any]] = []
-    for entry in backup_dir.glob(f"{DUMP_PREFIX}.*{DUMP_EXT}"):
-        if not entry.is_file():
-            continue
-        stat = entry.stat()
-        info: Dict[str, Any] = {
-            "name": entry.name,
-            "size_bytes": stat.st_size,
-            "modified_at": datetime.fromtimestamp(stat.st_mtime).isoformat(),
-        }
-        manifest_path = backup_dir / f"{entry.name}.manifest.json"
-        if manifest_path.exists():
-            try:
-                info["manifest"] = json.loads(manifest_path.read_text())
-            except (json.JSONDecodeError, OSError):
-                pass
-        dumps.append(info)
-
-    dumps.sort(key=lambda d: d["modified_at"], reverse=True)
-    return dumps
-
-
 # ── internal helpers ──────────────────────────────────────────────────
+
+
+def _verify_restore_against_manifest(dump_path: Path, restore_engine: Engine) -> str:
+    """Return an error string when restored counts diverge from the dump manifest."""
+    manifest_path = Path(f"{dump_path}.manifest.json")
+    if not manifest_path.exists():
+        return ""
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        return f"Manifest unreadable: {exc}"
+    expected_counts = manifest.get("tables", {})
+    if not expected_counts:
+        return ""
+    actual_counts = collect_table_row_counts(restore_engine)
+    missing_tables, count_mismatches, extra_tables = compare_manifest_row_counts(
+        expected_counts,
+        actual_counts,
+    )
+    if extra_tables:
+        logger.warning(
+            "[DBImport] Restored DB has %d extra table(s) not in manifest: %s",
+            len(extra_tables),
+            ", ".join(extra_tables[:10]),
+        )
+    if missing_tables:
+        return "Tables missing after restore: " + ", ".join(sorted(missing_tables))
+    if count_mismatches:
+        details = ", ".join(
+            f"{table}: expected {expected}, got {actual}" for table, expected, actual in count_mismatches
+        )
+        return f"Row count mismatch after restore: {details}"[:2000]
+    return ""
 
 
 def _run_alembic_after_pg_restore() -> None:
@@ -328,15 +295,3 @@ def _run_alembic_after_pg_restore() -> None:
     table happens to be empty.
     """
     init_db(seed_organizations=False)
-
-
-def _reset_all_sequences(pg_engine: Engine) -> None:
-    """Reset all serial sequences to max(id)+1."""
-    pg_inspector = inspect(pg_engine)
-    with pg_engine.begin() as conn:
-        for table in pg_inspector.get_table_names():
-            seq_name = f"{table}_id_seq"
-            try:
-                conn.execute(text(f"SELECT setval('{seq_name}', COALESCE((SELECT MAX(id) FROM \"{table}\"), 1))"))
-            except DATABASE_ERRORS:
-                pass

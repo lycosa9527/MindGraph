@@ -11,9 +11,11 @@ import { ElDrawer } from 'element-plus'
 
 import { ArrowRight, Home, Menu } from '@lucide/vue'
 
+import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import DiagramPreviewSvg from '@/components/mindgraph/DiagramPreviewSvg.vue'
 import DiagramHistory from '@/components/sidebar/DiagramHistory.vue'
 import { useLanguage } from '@/composables'
+import { isLandingDiagramComingSoon, quickAccessDiagramCards } from '@/config/landingQuickAccess'
 import { useUIStore } from '@/stores'
 import type { SavedDiagram } from '@/stores/savedDiagrams'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
@@ -44,60 +46,10 @@ function handleSelectDiagram(diagram: SavedDiagram) {
   })
 }
 
-const diagramTypes: Array<{ titleKey: string; descKey: string; type: DiagramType }> = [
-  {
-    titleKey: 'landing.diagramGrid.circle_map.title',
-    descKey: 'landing.diagramGrid.circle_map.desc',
-    type: 'circle_map',
-  },
-  {
-    titleKey: 'landing.diagramGrid.bubble_map.title',
-    descKey: 'landing.diagramGrid.bubble_map.desc',
-    type: 'bubble_map',
-  },
-  {
-    titleKey: 'landing.diagramGrid.double_bubble_map.title',
-    descKey: 'landing.diagramGrid.double_bubble_map.desc',
-    type: 'double_bubble_map',
-  },
-  {
-    titleKey: 'landing.diagramGrid.tree_map.title',
-    descKey: 'landing.diagramGrid.tree_map.desc',
-    type: 'tree_map',
-  },
-  {
-    titleKey: 'landing.diagramGrid.brace_map.title',
-    descKey: 'landing.diagramGrid.brace_map.desc',
-    type: 'brace_map',
-  },
-  {
-    titleKey: 'landing.diagramGrid.flow_map.title',
-    descKey: 'landing.diagramGrid.flow_map.desc',
-    type: 'flow_map',
-  },
-  {
-    titleKey: 'landing.diagramGrid.multi_flow_map.title',
-    descKey: 'landing.diagramGrid.multi_flow_map.desc',
-    type: 'multi_flow_map',
-  },
-  {
-    titleKey: 'landing.diagramGrid.bridge_map.title',
-    descKey: 'landing.diagramGrid.bridge_map.desc',
-    type: 'bridge_map',
-  },
-  {
-    titleKey: 'landing.diagramGrid.mindmap.title',
-    descKey: 'landing.diagramGrid.mindmap.desc',
-    type: 'mindmap',
-  },
-  {
-    titleKey: 'landing.diagramGrid.concept_map.title',
-    descKey: 'landing.diagramGrid.concept_map.desc',
-    type: 'concept_map',
-  },
-]
+const diagramTypes = quickAccessDiagramCards
 
 function handleSelectType(item: { type: DiagramType }) {
+  if (isLandingDiagramComingSoon(item.type)) return
   const key = diagramTypeKeyForType(item.type)
   if (key) {
     uiStore.setSelectedChartType(key)
@@ -193,22 +145,49 @@ function handleFreeInput() {
 
         <!-- Diagram type grid -->
         <div class="grid grid-cols-3 gap-3">
-          <button
+          <template
             v-for="item in diagramTypes"
             :key="item.type"
-            class="diagram-card flex flex-col items-center p-4 bg-white rounded-xl border border-gray-200 active:border-indigo-400 active:bg-indigo-50/30 transition-all text-center"
-            @click="handleSelectType(item)"
           >
-            <div class="w-full min-h-[48px] flex items-center justify-center mb-2">
-              <DiagramPreviewSvg :type="item.type" />
-            </div>
-            <div class="text-sm font-medium text-gray-800 leading-snug">
-              <I18nText :k="item.titleKey" />
-            </div>
-            <div class="text-xs text-gray-500 leading-snug mt-0.5">
-              <I18nText :k="item.descKey" />
-            </div>
-          </button>
+            <I18nTooltip
+              v-if="item.comingSoon"
+              k="landing.diagramGrid.comingSoon"
+              :trigger="['hover', 'click']"
+            >
+              <span class="block">
+                <button
+                  class="diagram-card diagram-card--coming-soon flex flex-col items-center p-4 bg-white rounded-xl border border-gray-200 text-center w-full"
+                  disabled
+                  aria-disabled="true"
+                >
+                  <div class="w-full min-h-[48px] flex items-center justify-center mb-2">
+                    <DiagramPreviewSvg :type="item.type" />
+                  </div>
+                  <div class="text-sm font-medium text-gray-800 leading-snug">
+                    <I18nText :k="item.titleKey" />
+                  </div>
+                  <div class="text-xs text-gray-500 leading-snug mt-0.5">
+                    <I18nText :k="item.descKey" />
+                  </div>
+                </button>
+              </span>
+            </I18nTooltip>
+            <button
+              v-else
+              class="diagram-card flex flex-col items-center p-4 bg-white rounded-xl border border-gray-200 active:border-indigo-400 active:bg-indigo-50/30 transition-all text-center"
+              @click="handleSelectType(item)"
+            >
+              <div class="w-full min-h-[48px] flex items-center justify-center mb-2">
+                <DiagramPreviewSvg :type="item.type" />
+              </div>
+              <div class="text-sm font-medium text-gray-800 leading-snug">
+                <I18nText :k="item.titleKey" />
+              </div>
+              <div class="text-xs text-gray-500 leading-snug mt-0.5">
+                <I18nText :k="item.descKey" />
+              </div>
+            </button>
+          </template>
         </div>
       </div>
     </div>
@@ -229,6 +208,14 @@ function handleFreeInput() {
 
 .diagram-card:active {
   transform: scale(0.97);
+}
+
+.diagram-card--coming-soon,
+.diagram-card--coming-soon:active {
+  opacity: 0.48;
+  filter: grayscale(0.85);
+  cursor: not-allowed;
+  transform: none;
 }
 </style>
 

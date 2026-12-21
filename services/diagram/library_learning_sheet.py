@@ -14,7 +14,7 @@ from models.domain.library_learning_sheets import (
 LearningSheetFormat = Literal["pdf", "docx"]
 
 MAX_LEARNING_SHEET_BYTES = 20 * 1024 * 1024
-MAX_LEARNING_SHEETS_PER_USER = 200
+MAX_LEARNING_SHEETS_PER_USER = 400
 MAX_LEARNING_SHEET_TITLE = 200
 
 _SAFE_NAME = re.compile(r"[^\w\-.\u4e00-\u9fff]+", re.UNICODE)

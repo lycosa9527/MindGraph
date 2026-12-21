@@ -10,7 +10,6 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from routers.auth.dependencies import (
-    require_organizations_read,
     require_settings_teaching_design,
     require_tab_settings_edit,
 )
@@ -18,7 +17,6 @@ from services.mindmate.teaching_design_template_preview import ensure_template_p
 from services.mindmate.teaching_design_template_store import (
     delete_named_template,
     describe_template_catalog,
-    list_template_options,
     resolve_download_path,
     restore_bundled_template,
     save_uploaded_template,
@@ -78,14 +76,6 @@ def _http_for_value_error(exc: ValueError) -> HTTPException:
     else:
         code = status.HTTP_400_BAD_REQUEST
     return HTTPException(status_code=code, detail=detail)
-
-
-@router.get("/options")
-async def list_teaching_design_template_options(
-    _scope: AdminScope = Depends(require_organizations_read),
-) -> dict:
-    """Template keys the 编辑学校 modal can assign."""
-    return {"options": list_template_options()}
 
 
 @router.get("")

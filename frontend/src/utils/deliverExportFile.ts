@@ -2,10 +2,12 @@
  * Hand an exported file to the user.
  * Phones open the system share sheet (WeChat and other apps).
  * Desktop, or a phone that cannot share that file type, downloads it.
+ * Canvas exports claim a pending save handle when the account toggle asked for one.
  */
+import { takePendingExportSaveHandle, writeBlobToFileHandle } from '@/utils/exportSavePicker'
 import { computeIsMobileClient } from '@/utils/isMobileClient'
 
-export type DeliverExportResult = 'shared' | 'downloaded' | 'cancelled'
+export type DeliverExportResult = 'shared' | 'downloaded' | 'saved' | 'cancelled'
 
 const MIME_BY_EXTENSION: Record<string, string> = {
   png: 'image/png',
@@ -92,9 +94,26 @@ export function dataUrlToBlob(dataUrl: string): Blob {
   return new Blob([decodeURIComponent(payload)], { type: mime })
 }
 
-export async function deliverExportDataUrl(
+/** Write a canvas export to the chosen save location, or hand it off as usual. */
+export async function deliverCanvasExportFile(
+  blob: Blob,
+  filename: string
+): Promise<DeliverExportResult> {
+  const saveHandle = takePendingExportSaveHandle()
+  if (saveHandle) {
+    try {
+      await writeBlobToFileHandle(saveHandle, blob)
+      return 'saved'
+    } catch {
+      /* Fall through to the browser download if the chosen file cannot be written. */
+    }
+  }
+  return deliverExportFile(blob, filename)
+}
+
+export async function deliverCanvasExportDataUrl(
   dataUrl: string,
   filename: string
 ): Promise<DeliverExportResult> {
-  return deliverExportFile(dataUrlToBlob(dataUrl), filename)
+  return deliverCanvasExportFile(dataUrlToBlob(dataUrl), filename)
 }

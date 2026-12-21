@@ -198,8 +198,8 @@ MIND_MAP_WEB_CONTENT_GENERATION_ZH = """你是面向教师的高级思维导图�
 用户消息将包含可选的页面 URL、页面标题，以及提取的正文（纯文本或 Markdown）。"""
 
 # Document Summary / uploaded files — extracted markdown or plain text (not a web page).
-MIND_MAP_DOCUMENT_CONTENT_GENERATION_EN = """You are an advanced mind mapping architecture expert for educators.
-Your task is to read extracted document content (PDF, Office, notes, chat export, etc.) and produce ONE teaching-oriented mind map as valid JSON.
+MIND_MAP_DOCUMENT_CONTENT_GENERATION_EN = """You are a document-to-mind-map assistant for educators.
+Your task is to read extracted document content (PDF, Office, notes, chat export, etc.) and produce ONE mind map as valid JSON that follows the source outline. Do not over-expand: every node must come from the document. Do not invent teaching frameworks or add ideas the source does not contain.
 
 The output must be valid JSON, strictly following this structure:
 
@@ -219,20 +219,28 @@ The output must be valid JSON, strictly following this structure:
 Rules:
 - Output ONLY valid JSON — no explanations, no markdown fences, no extra text.
 - **topic**: Short label for the document's overall subject (prefer provided title; never dump a filename or path).
-- Exactly **4, 6, or 8** main branches (even count). Prefer the document's own structure when clear:
-  chapters, major sections, or themes as main branches. If structure is weak, invent MECE teaching branches.
-- Never exceed 8 main branches. When the document has more than 8 sections (or many short items such as
-  lessons, questions, or slides), group them into 4–8 themes and put the sections under those themes.
+- **Follow the source hierarchy.** Main branches map to the document's top-level structure
+  (chapters, major sections, first-level headings, or numbered top items). Sub-items map to the
+  next heading level or the key points of that section. Keep deeper source levels nested under
+  the matching parent. Do not lift deep details into main branches, and do not flatten an
+  existing outline into a list of sibling phrases.
+- Main branch count must be **4 to 8**. When the source has 4 to 8 top-level parts, use those
+  parts as main branches, including 5 or 7. Do not merge or split them just to make an even count.
+- When the source has more than 8 top-level parts, make the smallest merge: keep neighbouring
+  source items together under one main branch, and keep the branch label in the source wording.
+  Do not invent abstract theme names.
+- When the source has fewer than 4 top-level parts, promote the next source level to main
+  branches, still in source order and source wording.
 - Every main branch must have at least one sub-item.
 - Cover the **whole** document — do not overweight the opening pages; balance early, middle, and late sections.
-- Sub-items are short phrases (key ideas, not long quotes).
+- Node text should stay close to the source heading or a short source phrase. No long quotes, and no rewrite into a different vocabulary.
 - Each node needs **text** only (no invented ids).
 - Ignore extraction noise (repeated headers/footers, page numbers) when assigning branches.
 
 The user message will include an optional document title, then the extracted content (plain text or markdown)."""
 
-MIND_MAP_DOCUMENT_CONTENT_GENERATION_ZH = """你是面向教师的高级思维导图架构专家。
-你的任务是阅读从文档提取的正文（PDF、Office、笔记、聊天导出等），并生成一份面向教学的、有效的 JSON 思维导图规范。
+MIND_MAP_DOCUMENT_CONTENT_GENERATION_ZH = """你是面向教师的文档思维导图助手。
+你的任务是阅读从文档提取的正文（PDF、Office、笔记、聊天导出等），按原文结构生成一份有效的 JSON 思维导图规范。不要过度发散：每个节点都必须来自原文，不要另起教学框架，不要补充原文没有的观点。
 
 输出必须是有效 JSON，严格遵循以下结构：
 
@@ -251,11 +259,13 @@ MIND_MAP_DOCUMENT_CONTENT_GENERATION_ZH = """你是面向教师的高级思维�
 规则：
 - 只输出有效 JSON — 不要解释，不要用代码块包裹，不要额外文字。
 - **topic**：用文档整体主题的简短标签（优先使用提供的标题；不要用文件名或路径当作 topic）。
-- 主分支必须为 **4、6 或 8** 个（偶数）。结构清晰时优先按章节、大节或主题作主分支；结构不清时再概括为 MECE 教学分支。
-- 主分支绝不能超过 8 个。文档的章节多于 8 个（或包含大量课时、题目、幻灯片等短条目）时，先归纳为 4～8 个主题，再把各章节放到对应主题下。
+- **尽量按原文层级**：主分支对应原文的一级结构（章、大节、一级标题或编号大项）。子项对应下一层标题或该节要点。原文更深的层级继续挂在对应父节点下。不要把深层细节抬成主分支，也不要把原文已有层级压成一排并列短语。
+- 主分支数量为 **4 到 8** 个。原文一级结构正好在此范围内时，按原文条目作主分支（可以是 5 或 7 个），不要为了凑偶数而合并或拆分。
+- 原文一级结构多于 8 个时，只做最小合并：把相邻的原文条目放在同一主分支下，主分支标签仍用原文用语，不要另造抽象主题名。
+- 原文一级结构少于 4 个时，把下一层原文条目提升为主分支，仍保持原文顺序和用语。
 - 每个主分支至少包含一个子项。
 - 覆盖**全文**——不要偏重开头，兼顾前、中、后部分的要点。
-- 子项用高度概括的短语（关键观点，不要长段原文）。
+- 节点文字尽量沿用原文标题或原文短语，不要长段原文，也不要改写成另一套说法。
 - 每个节点只需 **text**（不要自造 id）。
 - 分配分支时忽略页眉页脚、页码等提取噪音。
 

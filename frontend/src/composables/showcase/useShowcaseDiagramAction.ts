@@ -9,6 +9,7 @@ import {
 } from '@/components/showcase/showcaseShared'
 import { useLanguage, useNotifications } from '@/composables'
 import { diagramTypeToChineseMap } from '@/composables/canvasPage/diagramTypeMaps'
+import { DIAGRAM_COMING_SOON_HINT_KEY, isDiagramTypeComingSoon } from '@/config/diagramAvailability'
 import { useAuthStore, useUIStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import type { ShowcasePost } from '@/utils/apiClient'
@@ -94,6 +95,10 @@ export function useShowcaseDiagramAction() {
 
   function navigateToBlankCanvas(diagramType: string | null | undefined): void {
     const normalized = resolveShowcaseDiagramType(undefined, diagramType || 'mind_map')
+    if (isDiagramTypeComingSoon(normalized)) {
+      notify.warningKey(DIAGRAM_COMING_SOON_HINT_KEY)
+      return
+    }
     const zhName = diagramTypeToChineseMap[normalized]
     if (zhName) {
       useUIStore().setSelectedChartType(zhName)

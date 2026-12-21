@@ -39,11 +39,8 @@ from typing import Any
 from urllib.parse import urlparse
 
 import psycopg
-from sqlalchemy import text
 
 from config.database import DATABASE_URL, init_db, libpq_database_url
-from utils.db_rls.roles_sql import build_grants_sql
-from scripts.db.rls_roles_bootstrap import ensure_postgresql_extensions
 from services.utils.error_types import (
     BACKGROUND_INFRA_ERRORS,
     DATABASE_ERRORS,
@@ -53,6 +50,7 @@ from services.utils.pg_backup_manifest import (
     build_pg_dump_manifest,
     collect_db_stats,
     collect_table_row_counts,
+    compare_manifest_row_counts,
     prepare_pg_dump_rls,
     resolve_stats_engine,
 )
@@ -63,10 +61,7 @@ from services.utils.pg_client_binaries import (
     pg_tools_connection_username,
     pg_tools_libpq_url,
 )
-from services.utils.pg_restore_prep import (
-    build_pg_restore_toc_for_migrate_role,
-    wipe_public_schema_before_restore,
-)
+from services.utils.pg_full_restore import restore_dump_replacing_database
 
 try:
     from services.infrastructure.process.process_manager import start_postgresql_server
@@ -618,56 +613,15 @@ def run_restore(
     --single-transaction so a failed restore rolls back the load (the CASCADE
     drop is already committed).
     """
-    pg_restore = find_pg_binary("pg_restore")
-    if not pg_restore:
-        logger.error("pg_restore not found. Install PostgreSQL client tools.")
-        return False
-
-    if not wipe_public_schema_before_restore(db_url, db_engine):
-        return False
-
-    ext_ok, ext_msg = ensure_postgresql_extensions(db_url, allow_password_prompt=False)
-    if not ext_ok:
-        ext_ok, ext_msg = ensure_postgresql_extensions(db_url, allow_password_prompt=True)
-    if not ext_ok:
-        logger.warning(
-            "Could not pre-install PostgreSQL extensions before restore: %s. "
-            "If restore fails on CREATE EXTENSION, run: "
-            'sudo -u postgres psql -d mindgraph -c "CREATE EXTENSION IF NOT EXISTS pg_stat_statements; '
-            'CREATE EXTENSION IF NOT EXISTS pg_trgm;"',
-            ext_msg,
-        )
-
-    toc_path = build_pg_restore_toc_for_migrate_role(
+    restored, restore_error = restore_dump_replacing_database(
+        db_url,
         backup_path,
-        find_pg_restore=find_pg_binary,
+        db_engine,
+        allow_password_prompt=True,
     )
-
-    cmd = [
-        pg_restore,
-        "--no-owner",
-        "--single-transaction",
-        "-d",
-        libpq_database_url(db_url),
-    ]
-    if toc_path is not None:
-        cmd.extend(["-L", str(toc_path)])
-    cmd.append(str(backup_path))
-    result = subprocess.run(cmd, capture_output=True, timeout=3600, check=False, text=True)
-
-    if result.returncode != 0:
-        stderr = result.stderr or ""
-        logger.error("pg_restore failed (exit %d): %s", result.returncode, stderr[:1000])
+    if not restored:
+        logger.error("%s", restore_error)
         return False
-
-    if db_engine is not None:
-        try:
-            with db_engine.begin() as conn:
-                conn.execute(text(build_grants_sql()))
-            logger.info("Re-applied RLS role grants after pg_restore")
-        except DATABASE_ERRORS as exc:
-            logger.warning("Could not re-apply grants after restore: %s", exc)
-
     return True
 
 
@@ -964,9 +918,9 @@ def _import_command_body(
             0: "Checking manifest",
             1: "Checking schema",
             2: "Running pg_restore",
-            3: "Alembic upgrade",
-            4: "Resetting sequences",
-            5: "Verifying counts",
+            3: "Verifying counts",
+            4: "Alembic upgrade",
+            5: "Resetting sequences",
             6: "Complete",
         }
         with DumpImportProgress("Import", 6, import_stages) as prog:
@@ -975,6 +929,27 @@ def _import_command_body(
             if not run_restore(db_url, dump_path, stats_engine):
                 return 1
             prog.update(2, "pg_restore done")
+
+            actual_counts = collect_table_row_counts(stats_engine)
+            missing_tables, count_mismatches, extra_tables = compare_manifest_row_counts(
+                expected_counts,
+                actual_counts,
+            )
+            if extra_tables:
+                logger.warning(
+                    "DB has %d extra table(s) not in manifest: %s",
+                    len(extra_tables),
+                    ", ".join(extra_tables[:10]) + ("..." if len(extra_tables) > 10 else ""),
+                )
+            if missing_tables:
+                logger.error("Tables missing after restore: %s", ", ".join(sorted(missing_tables)))
+                return 1
+            if count_mismatches:
+                logger.error("Row count mismatch after restore:")
+                for table, exp, act in count_mismatches:
+                    logger.error("  %s: expected %d, got %d", table, exp, act)
+                return 1
+            prog.update(3, "Counts verified")
 
             try:
                 logger.info(
@@ -990,7 +965,7 @@ def _import_command_body(
                     exc_info=True,
                 )
                 return 1
-            prog.update(3, "Alembic upgrade done")
+            prog.update(4, "Alembic upgrade done")
 
             try:
                 if reset_postgresql_sequences:
@@ -1000,38 +975,8 @@ def _import_command_body(
                     logger.warning("Could not reset sequences (optional module not available)")
             except DATABASE_ERRORS as e:
                 logger.warning("Sequence reset had issues: %s", e)
-            prog.update(4, "Sequences reset")
-
-            actual_counts = collect_table_row_counts(stats_engine)
-            prog.update(5, "Verifying counts")
+            prog.update(5, "Sequences reset")
             prog.update(6, "Complete")
-
-        missing_tables: list[str] = []
-        count_mismatches: list[tuple[str, int, int]] = []
-        for table, expected in expected_counts.items():
-            actual = actual_counts.get(table, -1)
-            if actual == -1:
-                missing_tables.append(table)
-            elif actual != expected:
-                count_mismatches.append((table, expected, actual))
-
-        extra_tables = set(actual_counts.keys()) - set(expected_counts.keys())
-        if extra_tables:
-            logger.warning(
-                "DB has %d extra table(s) not in manifest: %s",
-                len(extra_tables),
-                ", ".join(sorted(extra_tables)[:10]) + ("..." if len(extra_tables) > 10 else ""),
-            )
-
-        if missing_tables:
-            logger.error("Tables missing after restore: %s", ", ".join(sorted(missing_tables)))
-            return 1
-
-        if count_mismatches:
-            logger.error("Row count mismatch after restore:")
-            for table, exp, act in count_mismatches:
-                logger.error("  %s: expected %d, got %d", table, exp, act)
-            return 1
 
         tables, columns, total_records, _ = collect_db_stats(stats_engine)
         log_db_summary(tables, columns, total_records)

@@ -260,6 +260,10 @@ export function useMindMapDocumentSummary() {
       const response = await apiUpload('/api/canvas/generate_mindmap_from_image', formData)
       const result = (await response.json().catch(() => ({}))) as WebContentResult
       if (!response.ok) {
+        if (isContentTooLongDetail(result.detail)) {
+          notify.errorKey('canvas.mindMapDocumentSummary.contentTooLongForModel')
+          return { applied: false, isMindmap: false }
+        }
         if (isContentFilterDetail(result.detail)) {
           notify.warningKey('canvas.mindMapDocumentSummary.contentFiltered')
           return { applied: false, isMindmap: false }

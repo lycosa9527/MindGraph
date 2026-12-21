@@ -8,13 +8,6 @@ import { adminKeys } from '@/composables/queries/adminKeys'
 import { apiRequest, apiUpload } from '@/utils/apiClient'
 import { httpErrorDetail } from '@/utils/httpErrorDetail'
 
-export interface TeachingDesignTemplateOption {
-  key: string
-  source: string
-  filename: string
-  name?: string
-}
-
 export interface TeachingDesignTemplateRow {
   id: string
   index: number
@@ -51,17 +44,6 @@ async function readError(response: Response, fallback: string): Promise<Error> {
 
 export async function fetchTeachingDesignTemplateCatalog(): Promise<TeachingDesignTemplateCatalog> {
   return adminFetchJson<TeachingDesignTemplateCatalog>(BASE, {}, 'Failed to load templates')
-}
-
-export async function fetchTeachingDesignTemplateOptions(): Promise<
-  TeachingDesignTemplateOption[]
-> {
-  const payload = await adminFetchJson<{ options: TeachingDesignTemplateOption[] }>(
-    `${BASE}/options`,
-    {},
-    'Failed to load template options'
-  )
-  return payload.options ?? []
 }
 
 export async function uploadTeachingDesignTemplate(

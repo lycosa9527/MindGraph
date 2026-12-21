@@ -11,6 +11,7 @@ import {
   isDiagramDeleteKey,
   resolveDiagramDeleteNodeIds,
 } from '@/composables/canvasPage/diagramDeleteKey'
+import { fileCanvasDiagramInFolder } from '@/composables/canvasPage/fileCanvasDiagramInFolder'
 import {
   bindCanvasCollabHistoryContext,
   tryCollabGuardedRedo,
@@ -51,6 +52,7 @@ import {
   useDiagramStore,
   useLLMResultsStore,
   usePanelsStore,
+  useSavedDiagramsStore,
 } from '@/stores'
 import { useMindMapSubgraphPreviewStore } from '@/stores/mindMapSubgraphPreview'
 
@@ -63,7 +65,7 @@ export function useCanvasPageEditorShortcuts(options: {
   relationshipActiveEntry: Ref<unknown>
   diagramAutoSave: DiagramAutoSaveApi
   isCollabGuest: Ref<boolean>
-}): { handleSaveKey: () => Promise<void> } {
+}): { handleSaveKey: (folderId?: string) => Promise<void> } {
   initInlineEditEnterGuard()
 
   const { workshopCode, activeEditors, relationshipActiveEntry, diagramAutoSave, isCollabGuest } =
@@ -73,6 +75,7 @@ export function useCanvasPageEditorShortcuts(options: {
   const authStore = useAuthStore()
   const llmResultsStore = useLLMResultsStore()
   const previewStore = useMindMapSubgraphPreviewStore()
+  const savedDiagramsStore = useSavedDiagramsStore()
   const notify = useNotifications()
   const { t } = useLanguage()
 
@@ -311,11 +314,13 @@ export function useCanvasPageEditorShortcuts(options: {
     diagramStore.recalculateDiagramLayout()
   }
 
-  async function handleSaveKey() {
+  async function handleSaveKey(folderId?: string) {
     if (!authStore.isAuthenticated) {
       notify.warningKey('editor.saveNeedsLogin')
       return
     }
+    const targetFolderId = typeof folderId === 'string' ? folderId.trim() : ''
+    const filing = targetFolderId !== ''
     const result = await flushDiagramSaveWithFeedback({
       flush: () => diagramAutoSave.flush({ bypassSuppressGuard: true, forcePersist: true }),
       guardState: buildDiagramSaveGuardState({
@@ -325,11 +330,29 @@ export function useCanvasPageEditorShortcuts(options: {
         isCollabGuest: isCollabGuest.value,
       }),
       t,
-      notifySuccess: (message) => notify.success(message),
+      notifySuccess: (message) => {
+        if (!filing) notify.success(message)
+      },
       notifyWarning: (message) => notify.warning(message),
       onSlotsFull: () => eventBus.emit('canvas:show_slot_full_modal', {} as never),
     })
     recordManualSaveSnapshot(result)
+    if (!filing) return
+    const diagramId = result.diagramId ?? savedDiagramsStore.activeDiagramId
+    const currentFolderId =
+      savedDiagramsStore.diagrams.find((diagram) => diagram.id === diagramId)?.folder_id ?? null
+    await fileCanvasDiagramInFolder({
+      saved: result.saved,
+      diagramId,
+      folderId: targetFolderId,
+      currentFolderId,
+      folders: savedDiagramsStore.folders,
+      moveDiagramToFolder: (id, nextFolderId) =>
+        savedDiagramsStore.moveDiagramToFolder(id, nextFolderId),
+      notifySuccessKey: (key, params) => notify.successKey(key, params),
+      notifyErrorKey: (key) => notify.errorKey(key),
+      notifySaved: () => notify.successKey('editor.savedSuccess'),
+    })
   }
 
   function handleCopyKey(): void {

@@ -15,6 +15,7 @@ import DiagramPreviewSvg from '@/components/mindgraph/DiagramPreviewSvg.vue'
 import MindMapNavIcon from '@/components/sidebar/MindMapNavIcon.vue'
 import { useLanguage } from '@/composables'
 import type { ResourceKind } from '@/composables/sidebar/myResourceLibrary'
+import { useMyLibraryListView } from '@/composables/sidebar/useMyLibraryViewMode'
 import type { DiagramType } from '@/types'
 
 const KNOWN_DIAGRAM_TYPES = new Set<DiagramType>([
@@ -66,6 +67,8 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useLanguage()
+const isListView = useMyLibraryListView()
+const markSize = computed(() => (isListView.value ? 20 : 26))
 
 const previewType = computed((): DiagramType => {
   const mapped = props.diagramType === 'mind_map' ? 'mindmap' : props.diagramType
@@ -76,6 +79,7 @@ const previewType = computed((): DiagramType => {
 <template>
   <article
     class="my-library-card"
+    :class="{ 'is-list': isListView }"
     :draggable="props.draggable"
     @click="emit('open')"
     @dragstart="emit('dragstart', $event)"
@@ -87,7 +91,7 @@ const previewType = computed((): DiagramType => {
     >
       <ConversationSparkleIcon
         v-if="props.kind === 'conversation'"
-        :size="26"
+        :size="markSize"
       />
       <span
         v-else-if="props.kind === 'seminar'"
@@ -96,7 +100,7 @@ const previewType = computed((): DiagramType => {
       >
       <FileText
         v-else-if="props.kind === 'learning_sheet'"
-        :size="26"
+        :size="markSize"
         trigger="none"
       />
       <DiagramPreviewSvg
@@ -328,6 +332,41 @@ const previewType = computed((): DiagramType => {
 .my-library-card-more:hover {
   background: #e5e7eb;
   color: #4b5563;
+}
+
+.my-library-card.is-list {
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.my-library-card.is-list .my-library-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.my-library-card.is-list .my-library-card-icon :deep(.diagram-preview) {
+  width: 32px;
+  height: 32px;
+}
+
+.my-library-card.is-list .my-library-card-copy {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.my-library-card.is-list .my-library-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.my-library-card.is-list .my-library-card-meta,
+.my-library-card.is-list .my-library-card-members {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 42%;
 }
 </style>
 

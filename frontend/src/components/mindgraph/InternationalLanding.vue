@@ -17,6 +17,7 @@ import { Check, Globe } from '@lucide/vue'
 
 import mindgraphLogo from '@/assets/mindgraph-logo-md.png'
 import I18nText from '@/components/common/I18nText.vue'
+import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { useBrowserPluginInstalled } from '@/composables/browserPluginPresence'
 import { VALID_DIAGRAM_TYPES } from '@/composables/canvasPage/diagramTypeMaps'
@@ -33,6 +34,7 @@ import {
   type LandingPromptExampleKey,
   advancedDiagramCards,
   eightThinkingMapCards,
+  isLandingDiagramComingSoon,
 } from '@/config/landingQuickAccess'
 import { useAuthStore, useUIStore } from '@/stores'
 import { useLiveTranslationStore } from '@/stores/liveTranslation'
@@ -233,6 +235,11 @@ onUnmounted(() => {
 // ── Card click ──
 
 function onCardClick(item: { type: DiagramType }, event: MouseEvent): void {
+  if (isLandingDiagramComingSoon(item.type)) {
+    event.preventDefault()
+    event.stopPropagation()
+    return
+  }
   if (swallowCardClick(event)) return
   handleCardClick(item, event)
 }
@@ -510,37 +517,69 @@ onMounted(() => {
           <I18nText k="landing.international.advancedDiagramsTitle" />
         </h2>
         <div class="intl-grid">
-          <div
+          <template
             v-for="item in advancedDiagramCards"
             :key="item.type"
-            class="intl-card"
-            :class="{
-              'is-anim-picked': galleryAnimSelected === item.type,
-              'is-holding': holdingType === item.type,
-            }"
-            :data-training-target="`diagram-${item.type}`"
-            @pointerdown="onCardPointerDown(item.type, $event)"
-            @pointerup="onCardPointerUp"
-            @pointercancel="onCardPointerUp"
-            @pointerleave="onCardPointerLeave"
-            @click="onCardClick(item, $event)"
           >
-            <div class="intl-card-preview">
-              <DiagramPreviewSvg :type="item.type" />
+            <I18nTooltip
+              v-if="item.comingSoon"
+              k="landing.diagramGrid.comingSoon"
+              :trigger="['hover', 'click']"
+            >
+              <div
+                class="intl-card is-coming-soon"
+                aria-disabled="true"
+                :data-training-target="`diagram-${item.type}`"
+                @click="onCardClick(item, $event)"
+              >
+                <div class="intl-card-preview">
+                  <DiagramPreviewSvg :type="item.type" />
+                </div>
+                <h3 class="intl-card-title">
+                  <I18nText
+                    :k="item.titleKey"
+                    layout="beside"
+                  />
+                </h3>
+                <p class="intl-card-desc">
+                  <I18nText
+                    :k="item.descKey"
+                    layout="beside"
+                  />
+                </p>
+              </div>
+            </I18nTooltip>
+            <div
+              v-else
+              class="intl-card"
+              :class="{
+                'is-anim-picked': galleryAnimSelected === item.type,
+                'is-holding': holdingType === item.type,
+              }"
+              :data-training-target="`diagram-${item.type}`"
+              @pointerdown="onCardPointerDown(item.type, $event)"
+              @pointerup="onCardPointerUp"
+              @pointercancel="onCardPointerUp"
+              @pointerleave="onCardPointerLeave"
+              @click="onCardClick(item, $event)"
+            >
+              <div class="intl-card-preview">
+                <DiagramPreviewSvg :type="item.type" />
+              </div>
+              <h3 class="intl-card-title">
+                <I18nText
+                  :k="item.titleKey"
+                  layout="beside"
+                />
+              </h3>
+              <p class="intl-card-desc">
+                <I18nText
+                  :k="item.descKey"
+                  layout="beside"
+                />
+              </p>
             </div>
-            <h3 class="intl-card-title">
-              <I18nText
-                :k="item.titleKey"
-                layout="beside"
-              />
-            </h3>
-            <p class="intl-card-desc">
-              <I18nText
-                :k="item.descKey"
-                layout="beside"
-              />
-            </p>
-          </div>
+          </template>
         </div>
       </div>
     </div>
@@ -1131,6 +1170,16 @@ onMounted(() => {
   }
 }
 
+.intl-grid :deep(.el-tooltip__trigger) {
+  min-width: 0;
+  display: flex;
+}
+
+.intl-grid :deep(.el-tooltip__trigger) .intl-card {
+  width: 100%;
+  height: 100%;
+}
+
 .intl-card {
   background: var(--el-bg-color, #fff);
   border-radius: 12px;
@@ -1154,6 +1203,21 @@ onMounted(() => {
 
 .intl-card:active {
   transform: translateY(-2px);
+}
+
+.intl-card.is-coming-soon,
+.intl-card.is-coming-soon:hover,
+.intl-card.is-coming-soon:active {
+  cursor: not-allowed;
+  opacity: 0.48;
+  filter: grayscale(0.85);
+  transform: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-color: transparent;
+}
+
+.intl-card.is-coming-soon:hover :deep(.diagram-svg .anim-node) {
+  animation: none;
 }
 
 .intl-card.is-anim-picked,
@@ -1325,6 +1389,12 @@ onMounted(() => {
 
 .dark .intl-card:hover {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.dark .intl-card.is-coming-soon,
+.dark .intl-card.is-coming-soon:hover,
+.dark .intl-card.is-coming-soon:active {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 </style>
 

@@ -9,11 +9,14 @@ describe('routeUsesRichMarkdown', () => {
     expect(routeUsesRichMarkdown('/workshop-chat')).toBe(true)
     expect(routeUsesRichMarkdown('/m/mindmate')).toBe(true)
     expect(routeUsesRichMarkdown('/canvas')).toBe(true)
+    expect(routeUsesRichMarkdown('/certification/courses/lesson')).toBe(true)
   })
 
-  it('skips admin and auth routes', () => {
+  it('skips admin, auth and certification pages without chat markdown', () => {
     expect(routeUsesRichMarkdown('/admin')).toBe(false)
     expect(routeUsesRichMarkdown('/auth')).toBe(false)
+    expect(routeUsesRichMarkdown('/certification')).toBe(false)
+    expect(routeUsesRichMarkdown('/certification/certificate')).toBe(false)
   })
 })
 

@@ -50,7 +50,7 @@ _SECTIONS_ZH: dict[str, tuple[str, tuple[str, ...]]] = {
         "讲故事",
         (
             "风格：叙事感强，像在讲一个地方的故事。",
-            "开场多用时间线或场景感句子，如“几百年前……”“如果你开车进昌平……”“这里曾经是……”。",
+            "分支步可用时间线或场景感句子，如“几百年前……”“如果你开车进昌平……”“这里曾经是……”。overview 仍一句点名中心。",
             "把信息点串成“画面”而不是“条目”，比如讲交通时不说"
             "“有高速和地铁”，而说“过去靠古道翻山，现在一脚油门走京藏就能到”。",
             "允许适当加入感官描写（山势、花海、城墙），但不要虚构历史事实。",
@@ -146,7 +146,8 @@ _SECTIONS_EN: dict[str, tuple[str, tuple[str, ...]]] = {
         "Storytelling",
         (
             "Style: narrative, like telling the story of a place.",
-            "Open with a timeline or a scene: “centuries ago…”, “if you drive in…”, “this used to be…”.",
+            "Branch steps may use a timeline or a scene: “centuries ago…”, “if you drive in…”, “this used to be…”. "
+            "The overview still names the center in one sentence.",
             "String facts into pictures, not lists. Traffic is not "
             "“there is a highway and a metro”, but “you used to cross the mountains "
             "on old roads; now one stretch of expressway gets you there.”",

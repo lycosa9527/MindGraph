@@ -2,7 +2,7 @@
 /**
  * Mind map one-sentence panel — Kitty chat (text-only).
  */
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, inject, onMounted, onUnmounted, ref } from 'vue'
 
 import { ElAvatar } from 'element-plus'
 
@@ -12,10 +12,12 @@ import AiGenerateGlassHero from '@/components/canvas/AiGenerateGlassHero.vue'
 import OneSentenceKittyAvatar from '@/components/canvas/OneSentenceKittyAvatar.vue'
 import OneSentenceNodeActionGuide from '@/components/canvas/OneSentenceNodeActionGuide.vue'
 import KittyBlackCatMascot from '@/components/kitty/KittyBlackCatMascot.vue'
+import KittyTtsToggleButton from '@/components/kitty/KittyTtsToggleButton.vue'
 import { useLanguage } from '@/composables'
 import { resolveMessageClarifyChoices } from '@/composables/canvasToolbar/oneSentenceClarifyChoices'
 import { useMindMapOneSentenceChat } from '@/composables/canvasToolbar/useMindMapOneSentenceChat'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
+import { KITTY_CANVAS_OWNER_KEY } from '@/composables/kitty/kittyCanvasOwnerKey'
 import {
   ONE_SENTENCE_SUGGESTION_ROTATE_MS,
   oneSentenceSuggestionKeysForDiagram,
@@ -31,6 +33,10 @@ const emit = defineEmits<{
 const { t } = useLanguage()
 const authStore = useAuthStore()
 const diagramStore = useDiagramSession()
+const canvasOwner = inject(KITTY_CANVAS_OWNER_KEY, null)
+if (canvasOwner === null) {
+  throw new Error('MindMapOneSentencePanel requires Kitty canvas owner from CanvasPage')
+}
 
 const {
   draft,
@@ -375,6 +381,7 @@ onUnmounted(() => {
                 :stroke-width="2"
               />
             </button>
+            <KittyTtsToggleButton :apply="canvasOwner.kitty.setTtsEnabled" />
             <button
               type="button"
               class="one-sentence-input-icon"
@@ -835,10 +842,6 @@ onUnmounted(() => {
 .one-sentence-input-icon--recording {
   color: #dc2626;
   background: #fef2f2;
-}
-
-.one-sentence-input-icon--active {
-  color: #94a3b8;
 }
 
 .one-sentence-input-icon:disabled {

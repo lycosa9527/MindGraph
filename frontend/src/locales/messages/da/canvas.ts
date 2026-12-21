@@ -23,6 +23,11 @@ export default {
   'canvas.export.svgError': 'SVG-eksport mislykkedes. Prøv venligst igen',
   'canvas.export.svgSuccess': 'SVG-eksport lykkedes',
   'canvas.export.unknownFormat': 'Ukendt eksportformat: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Intet svar inkluderet',
   'canvas.exportOptions.answerInclude': 'med svar',
   'canvas.exportOptions.answerLabel': 'Svar',
@@ -33,8 +38,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Vandret',
   'canvas.exportOptions.layoutPortrait': 'portræt',
   'canvas.worksheetText.cancel': 'Ophæve',
-  'canvas.worksheetText.defaultInstruction': 'Tilføj tilsvarende indhold i det tomme rum for at forbedre diagrammets overordnede struktur.',
-  'canvas.worksheetText.dragDiagramHint': 'Træk for at justere position · Træk hjørner for at zoome',
+  'canvas.worksheetText.defaultInstruction':
+    'Tilføj tilsvarende indhold i det tomme rum for at forbedre diagrammets overordnede struktur.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Træk for at justere position · Træk hjørner for at zoome',
   'canvas.worksheetText.alignGroup': 'Justering af ikoner',
   'canvas.worksheetText.alignLeft': 'venstrejusteret',
   'canvas.worksheetText.alignRight': 'Juster til højre',
@@ -42,8 +49,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Vis QR-koden i nederste højre hjørne af undersøgelsesarket',
   'canvas.worksheetText.sheetQrFailed': 'Generering af QR-kode mislykkedes. Prøv venligst igen',
   'canvas.worksheetText.classPersonal': 'Klasse personalisering',
-  'canvas.worksheetText.classPersonalHint': 'Eksport efter klassestørrelse, én side pr. person, QR-kode med serienummer',
-  'canvas.worksheetText.classPersonalFailed': 'Det var ikke muligt at generere klassens studieark. Prøv venligst igen',
+  'canvas.worksheetText.classPersonalHint':
+    'Eksport efter klassestørrelse, én side pr. person, QR-kode med serienummer',
+  'canvas.worksheetText.classPersonalFailed':
+    'Det var ikke muligt at generere klassens studieark. Prøv venligst igen',
   'canvas.worksheetText.classPersonalEmpty': 'Der er endnu ingen elever i denne klasse',
   'canvas.worksheetText.classPersonalNone': 'Der er endnu ingen klasser tilgængelige for eksport',
   'canvas.worksheetText.centerDiagram': 'centrum',
@@ -57,17 +66,21 @@ export default {
   'canvas.worksheetText.hide': 'skjule',
   'canvas.worksheetText.instructionLabel': 'Beskrivelsestekst',
   'canvas.worksheetText.instructionPrefix': 'Kræve:',
-  'canvas.worksheetText.modalHint': 'Eksport af PDF er let at udskrive; ved eksport af dokumentet kan felter som navn redigeres, og ikonet forbliver et billede.',
-  'canvas.worksheetText.headerCaptureFailed': 'Generering af undersøgelsesarkets header mislykkedes, og en PDF uden header er blevet eksporteret.',
+  'canvas.worksheetText.modalHint':
+    'Eksport af PDF er let at udskrive; ved eksport af dokumentet kan felter som navn redigeres, og ikonet forbliver et billede.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Generering af undersøgelsesarkets header mislykkedes, og en PDF uden header er blevet eksporteret.',
   'canvas.worksheetText.modalTitle': 'Eksporter til DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Studer single mode',
   'canvas.worksheetText.learningSheetModeOn': 'tænde',
   'canvas.worksheetText.learningSheetModeOff': 'lukning',
   'canvas.worksheetText.learningSheetPanelTitle': 'Undersøg enkelt overskrift',
-  'canvas.worksheetText.learningSheetPanelHint': 'Følgende muligheder er kun tilgængelige i regnearkstilstand og vises over ikonet.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Følgende muligheder er kun tilgængelige i regnearkstilstand og vises over ikonet.',
   'canvas.worksheetText.exportSettings': 'Eksportmuligheder',
   'canvas.worksheetText.previewDiagram': 'Illustration',
-  'canvas.worksheetText.previewEmpty': 'Når du har tændt for feltet, kan du forhåndsvise undersøgelsesarkets overskrift.',
+  'canvas.worksheetText.previewEmpty':
+    'Når du har tændt for feltet, kan du forhåndsvise undersøgelsesarkets overskrift.',
   'canvas.worksheetText.previewFailed': 'Kan ikke generere grafisk forhåndsvisning.',
   'canvas.worksheetText.previewLabel': 'Forhåndsvisning',
   'canvas.worksheetText.previewLoading': 'Optager ikon...',
@@ -99,17 +112,27 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Kontrast op og ned',
   'canvas.worksheetText.compareSourceCurrent': 'nuværende lærred',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'Du kan vælge det aktuelle lærred; hvis der er flere modelresultater eller historiske versioner, vises de også på listen.',
-  'canvas.worksheetText.compareCaptureFailed': 'Eksport af dobbeltbilledsammenligning mislykkedes. Prøv venligst igen senere.',
+  'canvas.worksheetText.compareSourcesHint':
+    'Du kan vælge det aktuelle lærred; hvis der er flere modelresultater eller historiske versioner, vises de også på listen.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Eksport af dobbeltbilledsammenligning mislykkedes. Prøv venligst igen senere.',
   'canvas.worksheetText.compareNeedTwo': 'Vælg venligst en ikonkilde for hver side.',
-  'canvas.import.invalidFile': 'Ugyldig diagramfil. Vælg MindGraph .mg, .cmap, .xmind, .mm eller .emmx.',
+  'canvas.import.invalidFile':
+    'Ugyldig diagramfil. Vælg MindGraph .mg, .cmap, .xmind, .mm eller .emmx.',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Billedfilen kunne ikke parses, prøv venligst igen',
-  'canvas.import.cmapHeuristicSemantics': 'Denne CmapTools-fil bruger tekstsekvensregression til at udlede forbindelsesrelationen. Bekræft det mod originalbilledet på lærredet.',
-  'canvas.import.cmapConnectionFallback': 'Semantiske relationer gendannes baseret på IHMC-grafforbindelser snarere end propositionelle objekter.',
-  'canvas.import.cmapEmptyLayout': 'Nodekoordinater er ikke blevet gendannet, og layoutet er automatisk blevet genereret igen.',
-  'canvas.import.cmapLayoutLabelCollision': 'Dublerede koncepttags deler layoutankre, og nogle importpositioner kan være unøjagtige.',
-  'canvas.import.cmapLayoutFailed': 'Der opstod en undtagelse i layout-parsing, og koordinaterne er blevet automatisk genereret i stedet for.',
-  'canvas.reset.confirmBody': 'Er du sikker på, at du vil nulstille? Den aktuelle repræsentation, nodepalet og alt andet vil gå tabt og kan ikke gendannes.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Denne CmapTools-fil bruger tekstsekvensregression til at udlede forbindelsesrelationen. Bekræft det mod originalbilledet på lærredet.',
+  'canvas.import.cmapConnectionFallback':
+    'Semantiske relationer gendannes baseret på IHMC-grafforbindelser snarere end propositionelle objekter.',
+  'canvas.import.cmapEmptyLayout':
+    'Nodekoordinater er ikke blevet gendannet, og layoutet er automatisk blevet genereret igen.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Dublerede koncepttags deler layoutankre, og nogle importpositioner kan være unøjagtige.',
+  'canvas.import.cmapLayoutFailed':
+    'Der opstod en undtagelse i layout-parsing, og koordinaterne er blevet automatisk genereret i stedet for.',
+  'canvas.reset.confirmBody':
+    'Er du sikker på, at du vil nulstille? Den aktuelle repræsentation, nodepalet og alt andet vil gå tabt og kan ikke gendannes.',
   'canvas.reset.confirmButton': 'nulstilles',
   'canvas.reset.confirmTitle': 'Nulstil til standardskabelon',
   'canvas.reset.warnSelectType': 'Kan ikke nulstille: Vælg venligst ikontypen først',
@@ -117,17 +140,22 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'genvejstast',
   'canvas.shortcutGuide.collapse': 'Skjul genvejsguide',
   'canvas.shortcutGuide.addChild': 'Tilføj underordnet node',
-  'canvas.shortcutGuide.addChildDesc': 'Føj hurtigt underordnede noder til den aktuelt valgte node.',
+  'canvas.shortcutGuide.addChildDesc':
+    'Føj hurtigt underordnede noder til den aktuelt valgte node.',
   'canvas.shortcutGuide.addSibling': 'Tilføj søskendenode',
-  'canvas.shortcutGuide.addSiblingDesc': 'Indsæt hurtigt søskendenoder for den aktuelt valgte knude.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Indsæt hurtigt søskendenoder for den aktuelt valgte knude.',
   'canvas.shortcutGuide.editText': 'Rediger tekst',
-  'canvas.shortcutGuide.editTextDesc': 'Kald indtastningsfeltet direkte frem for at ændre teksten, tryk på Enter eller slip fokus for automatisk at gemme og øjeblikkeligt beregne den nye størrelse.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Kald indtastningsfeltet direkte frem for at ændre teksten, tryk på Enter eller slip fokus for automatisk at gemme og øjeblikkeligt beregne den nye størrelse.',
   'canvas.shortcutGuide.doubleClick': 'Dobbeltklik for at ændre tekst',
   'canvas.shortcutGuide.deleteNode': 'Slet node',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Fjern hurtigt den valgte node og dens undergrene (rodnoden er beskyttet mod utilsigtet sletning).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Fjern hurtigt den valgte node og dens undergrene (rodnoden er beskyttet mod utilsigtet sletning).',
   'canvas.shortcutGuide.arrowNav': 'Navigation med piletast',
   'canvas.shortcutGuide.selectNav': 'Vælg navigation',
-  'canvas.shortcutGuide.arrowNavDesc': 'Branchens førende euklidiske geometriberegningsmotor. Uanset typesætningstilstanden vil piletasterne automatisk hoppe til og vælge den nærmeste bedste node baseret på de faktiske fysiske todimensionelle koordinater for noden på lærredet, hvilket giver en problemfri shuttle, der føles som at betjene indbygget software på skrivebordet.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Branchens førende euklidiske geometriberegningsmotor. Uanset typesætningstilstanden vil piletasterne automatisk hoppe til og vælge den nærmeste bedste node baseret på de faktiske fysiske todimensionelle koordinater for noden på lærredet, hvilket giver en problemfri shuttle, der føles som at betjene indbygget software på skrivebordet.',
   'canvas.shortcutGuide.cancel': 'Fjern markeringen/rediger',
   'canvas.shortcutGuide.cancelDesc': 'Fjern markeringen eller rediger med et enkelt klik.',
   'canvas.shortcutGuide.undo': 'Fortryd ændringer',
@@ -148,9 +176,14 @@ export default {
   'canvas.gestureGuide.tap': 'Klik for at vælge',
   'canvas.gestureGuide.tapHint': 'Tryk med én finger',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Træk og slip for at justere positionen',
   'canvas.gestureGuide.dragDropHintLaptop': 'Træk node, blå stiplet boks',
   'canvas.gestureGuide.dragDropHintTouch': 'Langt tryk og træk, blå stiplet boks',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'Træk en finger',
   'canvas.gestureGuide.panHintMouse': 'Hold rullehjulet nede, og træk',
   'canvas.gestureGuide.pinchHintMouse': 'rullehjul',
@@ -164,16 +197,21 @@ export default {
   'canvas.gestureGuide.pan': 'Panorer lærredet',
   'canvas.gestureGuide.panHint': 'Træk med to fingre',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'Rediger node',
   'canvas.gestureGuide.editNodeHint': 'Dobbeltklik på noden',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'Tilpas til skærmen',
   'canvas.gestureGuide.fitViewHint': 'Dobbeltklik på blank plads',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'Restitution 100 %',
   'canvas.gestureGuide.resetZoomHint': 'Tryk med to fingre',
   'canvas.gestureGuide.contextMenu': 'Åbn menuen',
   'canvas.gestureGuide.contextMenuHint': 'Langt tryk',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Skift dias',
   'canvas.gestureGuide.slideSwipeHint': 'Stryg til venstre eller højre med to fingre',
   'canvas.gestureGuide.slashDelete': 'Slet node',
@@ -232,15 +270,22 @@ export default {
   'canvas.toolbar.import': 'importere',
   'canvas.toolbar.importMg': 'Importer diagramfil',
   'canvas.toolbar.importHanddrawn': 'Billeder/håndtegninger',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Vælg venligst et JPG-, PNG- eller WebP-billede',
   'canvas.toolbar.importHanddrawnTooLarge': 'Billedet er for stort, maksimalt 10 MB',
   'canvas.toolbar.importHanddrawnProgress': 'Genkender håndtegninger...',
   'canvas.toolbar.importHanddrawnSuccess': 'Identificeret og rekonstrueret til redigerbart mindmap',
-  'canvas.toolbar.importHanddrawnNotDetected': 'Det håndtegnede mindmap blev ikke genkendt, skift det venligst til et billede med en klarere struktur.',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'Det håndtegnede mindmap blev ikke genkendt, skift det venligst til et billede med en klarere struktur.',
   'canvas.toolbar.importHanddrawnFailed': 'Håndtegningsgenkendelse mislykkedes. Prøv venligst igen',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Visionsmodelgodkendelse mislykkedes: Kontroller, om QWEN_API_KEY i .env er en gyldig DashScope-nøgle',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Visionsmodelgodkendelse mislykkedes: Kontroller, om QWEN_API_KEY i .env er en gyldig DashScope-nøgle',
   'canvas.toolbar.importHanddrawnManualTitle': 'Manuel bekræftelse',
-  'canvas.toolbar.importHanddrawnManualHint': 'Bekræft den genkendte ikontype og nodetekst, og importer den derefter til lærredet.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Bekræft den genkendte ikontype og nodetekst, og importer den derefter til lærredet.',
   'canvas.toolbar.importHanddrawnManualType': 'Illustrationstype',
   'canvas.toolbar.importHanddrawnManualImport': 'Importer lærred',
   'canvas.toolbar.importHanddrawnManualCancel': 'Ophæve',
@@ -260,7 +305,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'årsag',
   'canvas.toolbar.importHanddrawnFieldEffects': 'resultat',
   'canvas.toolbar.importHanddrawnFieldOutline': 'filial',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Der er én node pr. linje, og de to første mellemrum i linjen repræsenterer det næste niveau.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Der er én node pr. linje, og de to første mellemrum i linjen repræsenterer det næste niveau.',
   'canvas.toolbar.importHanddrawnFieldStep': 'trin',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'undertrin',
   'canvas.toolbar.importHanddrawnAddStep': 'Tilføj trin',
@@ -269,7 +315,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'analogi par',
   'canvas.toolbar.importHanddrawnPairsHint': 'Hver linje er skrevet "venstre | højre".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'forhold',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Hver linje skrives som "startpunkt | forhold | slutpunkt".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Hver linje skrives som "startpunkt | forhold | slutpunkt".',
   'canvas.toolbar.importSuccess': 'Ikonet blev importeret',
   'canvas.toolbar.flowStructureApplied': 'Strukturtilstand skiftet',
   'canvas.toolbar.flowStructureVertical': 'lodret layout',
@@ -305,15 +352,20 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Lilla',
   'canvas.toolbar.mindMapThemeRainbow': 'regnbuegren',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'klassisk',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Højre vinkel i midten · Afrundet hjørne niveau 1 · Understregning niveau 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Højre vinkel i midten · Afrundet hjørne niveau 1 · Understregning niveau 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'ret vinkel',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Højre vinkel center · højre vinkel niveau 1 · højre vinkel niveau 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Højre vinkel center · højre vinkel niveau 1 · højre vinkel niveau 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'boble',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Boblecenter · Boble niveau 1 · Understregning niveau 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
+    'Boblecenter · Boble niveau 1 · Understregning niveau 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Understrege',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Højre vinkel i midten · Understregningsniveau 1 · Understregningsniveau 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Højre vinkel i midten · Understregningsniveau 1 · Understregningsniveau 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Blødt afrundede hjørner',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Filetcenter · Ellipse niveau 1 · Understregning niveau 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
+    'Filetcenter · Ellipse niveau 1 · Understregning niveau 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegant Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klassisk nordisk blå',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Nørd mørk',
@@ -349,14 +401,18 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI genereret',
   'canvas.toolbar.aiGenerateTooltip': 'Generer baseret på centralt tema',
   'canvas.toolbar.personalKnowledge': 'personlig vidensbase',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Vælg en personlig vidensbase-mappe til dette diagram. Nye ikoner bruges ikke som standard.',
-  'canvas.knowledge.emptyIgnored': 'Tomme mapper eller filer, der endnu ikke er blevet behandlet, deltager ikke i genereringen.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Vælg en personlig vidensbase-mappe til dette diagram. Nye ikoner bruges ikke som standard.',
+  'canvas.knowledge.emptyIgnored':
+    'Tomme mapper eller filer, der endnu ikke er blevet behandlet, deltager ikke i genereringen.',
   'canvas.toolbar.aiGenerating': 'Genererer...',
   'canvas.toolbar.professionalContent.label': 'Professionelt indhold',
   'canvas.toolbar.professionalContent.tooltip': 'Vælg målgruppesvær for AI-genereret indhold',
-  'canvas.toolbar.professionalContent.panelTitle': 'Ønsket professionalisme af AI-genereret indhold',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'Ønsket professionalisme af AI-genereret indhold',
   'canvas.toolbar.professionalContent.guideTitle': 'Vælg målgruppens sværhedsgrad først',
-  'canvas.toolbar.professionalContent.guideBody': 'Klik her for at vælge en scene eller scene, og indholdet såsom AI-generering, dialogændringer osv. vil blive organiseret efter sværhedsgraden. Efter at have valgt, vil knappen modtage den akademiske fasemærke.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Klik her for at vælge en scene eller scene, og indholdet såsom AI-generering, dialogændringer osv. vil blive organiseret efter sværhedsgraden. Efter at have valgt, vil knappen modtage den akademiske fasemærke.',
   'canvas.toolbar.professionalContent.guideAction': 'at vælge',
   'canvas.toolbar.professionalContent.guideDismiss': 'vidste',
   'canvas.toolbar.professionalContent.level.general.title': 'Universel',
@@ -373,12 +429,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Praktiske scenarier',
   'canvas.toolbar.professionalContent.level.expert.title': 'ekspert',
   'canvas.toolbar.professionalContent.level.expert.description': 'Dybt raffineret',
-  'canvas.toolbar.professionalContent.notify.preference': 'Efterfølgende AI-genereret indhold vil være mere i overensstemmelse med "{level}" publikums bevidsthedsniveau',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Efterfølgende AI-genereret indhold vil være i en "universel" stil uden yderligere vanskelighedsbegrænsninger.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Det aktuelle indhold er "{current}" sværhedsgrad; i fremtiden vil jeg trykke på "{next}" for at hjælpe dig med at generere den.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Nuværende publikum: {level} (fra bunden [Professionelt indhold])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Efterfølgende AI-genereret indhold vil være mere i overensstemmelse med "{level}" publikums bevidsthedsniveau',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Efterfølgende AI-genereret indhold vil være i en "universel" stil uden yderligere vanskelighedsbegrænsninger.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Det aktuelle indhold er "{current}" sværhedsgrad; i fremtiden vil jeg trykke på "{next}" for at hjælpe dig med at generere den.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Nuværende publikum: {level} (fra bunden [Professionelt indhold])',
   'canvas.toolbar.educationStage': 'akademisk periode',
-  'canvas.toolbar.educationStageTooltip': 'Vælg den akademiske fase for at påvirke dybden af ​​AI-genereret indhold.',
+  'canvas.toolbar.educationStageTooltip':
+    'Vælg den akademiske fase for at påvirke dybden af ​​AI-genereret indhold.',
   'canvas.toolbar.educationStageClear': 'Universel',
   'canvas.toolbar.educationStagePrimary': 'grundskole',
   'canvas.toolbar.educationStageMiddle': 'ungdomsskolen',
@@ -408,8 +469,10 @@ export default {
   'canvas.toolbar.cannotGenerate': 'Kan ikke generere',
   'canvas.toolbar.causeAdded': 'Årsag node tilføjet',
   'canvas.toolbar.childAdded': 'Barn tilføjet',
-  'canvas.toolbar.collabAiBlocked': 'I samarbejdstilstand er det kun ikonejeren, der kan bruge AI-generering',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Denne funktion er ikke tilgængelig, når du deltager som en samarbejdsgæst.',
+  'canvas.toolbar.collabAiBlocked':
+    'I samarbejdstilstand er det kun ikonejeren, der kan bruge AI-generering',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Denne funktion er ikke tilgængelig, når du deltager som en samarbejdsgæst.',
   'canvas.toolbar.colorLabel': 'farve',
   'canvas.toolbar.conceptGeneration': 'generere koncepter',
   'canvas.toolbar.conceptMapModesDev': 'Funktionen til konceptkorttilstand er under udvikling',
@@ -430,11 +493,13 @@ export default {
   'canvas.toolbar.exit': 'forlade',
   'canvas.toolbar.exitFullscreen': 'Afslut fuld skærm',
   'canvas.toolbar.highlighter': 'highlighter pen',
-  'canvas.toolbar.highlighterTooltip': 'Anvend annoteringer på lærredet og ryd dem automatisk, når du afslutter demoen',
+  'canvas.toolbar.highlighterTooltip':
+    'Anvend annoteringer på lærredet og ryd dem automatisk, når du afslutter demoen',
   'canvas.toolbar.highlighterChooseColor': 'highlighter farve',
   'canvas.toolbar.highlighterPaletteAria': 'Vælg highlighter farve',
   'canvas.toolbar.insertEquation': 'Indsæt formel',
-  'canvas.toolbar.insertEquationTooltip': 'Indsæt en indlejret formel ($...$) ved markøren; hvis du ikke redigerer, skal du tilføje til den valgte node',
+  'canvas.toolbar.insertEquationTooltip':
+    'Indsæt en indlejret formel ($...$) ved markøren; hvis du ikke redigerer, skal du tilføje til den valgte node',
   'canvas.toolbar.insertEquationSelectNode': 'Vælg venligst en node først',
   'canvas.toolbar.insertEquationDialogTitle': 'Indsæt formel',
   'canvas.toolbar.insertEquationLoading': 'Indlæser ligningseditor...',
@@ -468,7 +533,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'midtpunkt',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -489,7 +554,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sinus-sætning',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Cosinus(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sinus(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Dobbelt vinkel',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Aritmetisk bestået sigt',
@@ -558,7 +623,8 @@ export default {
   'canvas.cachedResult.notice': 'Cache resultater og brug funktionen igen for at få nye resultater',
   'canvas.classroomRemote.ariaLabel': 'Flydende værktøj til klasseværelset',
   'canvas.classroomRemote.formatPainter': 'Formatmaler',
-  'canvas.classroomRemote.resetPosition': 'Dobbeltklik på titellinjen for at nulstille position og størrelse',
+  'canvas.classroomRemote.resetPosition':
+    'Dobbeltklik på titellinjen for at nulstille position og størrelse',
   'canvas.classroomRemote.resize': 'Træk for at ændre størrelsen',
   'canvas.classroomRemote.tabTopics': 'tema',
   'canvas.classroomRemote.tabView': 'udsigt',
@@ -573,7 +639,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Gendan standard',
   'canvas.classroomRemote.topicsTitle': 'Forudindstillede temaer',
   'canvas.presentation.learningSheetConfirmTitle': 'Ind i fremvisningen?',
-  'canvas.presentation.learningSheetConfirmBody': 'Du redigerer stadig knockout-parentesdiagrammet. Indtastning af showet afslutter udhulningsredigeringen, og det udhulede indhold bibeholdes. Fortsætte?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Du redigerer stadig knockout-parentesdiagrammet. Indtastning af showet afslutter udhulningsredigeringen, og det udhulede indhold bibeholdes. Fortsætte?',
   'canvas.presentation.learningSheetConfirmProceed': 'Gå til show',
   'canvas.presentationContextMenu.laserPointer': 'laserpointer',
   'canvas.presentationContextMenu.spotlight': 'spotlight',
@@ -622,16 +689,19 @@ export default {
   'canvas.subgraphPreview.hint': 'Forhåndsvisning af AI-undergraf',
   'canvas.subgraphPreview.accept': 'adoption',
   'canvas.subgraphPreview.discard': 'Forældet',
-  'canvas.subgraphPreview.previewReady': 'Subgraf er blevet genereret. Overtag eller kasser det venligst',
+  'canvas.subgraphPreview.previewReady':
+    'Subgraf er blevet genereret. Overtag eller kasser det venligst',
   'canvas.subgraphPreview.accepted': 'AI underafsnit vedtaget',
   'canvas.subgraphPreview.discarded': 'Forældet AI-undergraf',
   'canvas.subgraphPreview.generationFailed': 'Undergrafgenerering mislykkedes',
   'canvas.subgraphPreview.emptyResult': 'AI returnerede ikke tilgængelige underordnede noder',
   'canvas.subgraphPreview.mergeFailed': 'Kunne ikke flette subgraf til den aktuelle node',
   'canvas.subgraphPreview.enterNodeTextFirst': 'Indtast venligst gyldig emnetekst for noden først',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'Vælg venligst grenknuder for at generere undergrafer',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'Vælg venligst grenknuder for at generere undergrafer',
   'canvas.subgraphPreview.historyLabel': 'Intelligent generering af subgrafer',
-  'canvas.toolbar.formatBrushActivated': 'Stilen er blevet kopieret, klik én gang på målknuden for at anvende den. Dobbeltklik på Format Painter for at anvende den kontinuerligt (Esc eller klik på det tomme felt for at annullere)',
+  'canvas.toolbar.formatBrushActivated':
+    'Stilen er blevet kopieret, klik én gang på målknuden for at anvende den. Dobbeltklik på Format Painter for at anvende den kontinuerligt (Esc eller klik på det tomme felt for at annullere)',
   'canvas.toolbar.formatBrushApplied': 'Format anvendt på {count} noder',
   'canvas.toolbar.formatBrushApplyFailed': 'Kan ikke anvende formatering på valgte noder',
   'canvas.toolbar.formatBrushCancelled': 'Formateringspenslen blev annulleret',
@@ -642,15 +712,19 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Layoutretning ændret',
   'canvas.toolbar.learningSheetRestored': 'Studieark er blevet restaureret',
   'canvas.toolbar.moreAppConceptMapModes': 'koncept kort mønster',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'I øjeblikket er standardtilstanden, flere tilstande vil snart blive frigivet',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'I øjeblikket er standardtilstanden, flere tilstande vil snart blive frigivet',
   'canvas.toolbar.moreAppLearningSheet': 'Udhulet beslagdiagram',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'Lad det være tomt tilfældigt, det er en god måde at studere og gennemgå',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'Lad det være tomt tilfældigt, det er en god måde at studere og gennemgå',
   'canvas.toolbar.moreAppWaterfall': 'AI-brainstorming',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Vælg blandt batch noder for at gøre divergent og konvergent tænkning eksplicit',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Vælg blandt batch noder for at gøre divergent og konvergent tænkning eksplicit',
   'canvas.toolbar.moreAppSnapshot': 'Snapshot',
   'canvas.toolbar.moreAppSnapshotDesc': 'Gem en version af det aktuelle ikon (op til 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'oversætte',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Brug AI til at oversætte alle node- og forbindelsesetiketter i diagrammet i henhold til det aktuelle grænsefladesprog',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Brug AI til at oversætte alle node- og forbindelsesetiketter i diagrammet i henhold til det aktuelle grænsefladesprog',
   'canvas.toolbar.translateLabelTitle': 'Oversættelsesikon',
   'canvas.toolbar.translateLabelSource': 'Tags, der skal oversættes ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'målsprog',
@@ -658,27 +732,38 @@ export default {
   'canvas.toolbar.translateLabelConfirm': 'oversætte',
   'canvas.toolbar.translateLabelSelectOne': 'Vælg kun én node før oversættelse',
   'canvas.toolbar.translateLabelEmpty': 'Den valgte node har ingen tekst, der kan oversættes',
-  'canvas.toolbar.translateLabelDiagramEmpty': 'Det aktuelle ikon har ingen tekst, der kan oversættes',
+  'canvas.toolbar.translateLabelDiagramEmpty':
+    'Det aktuelle ikon har ingen tekst, der kan oversættes',
   'canvas.toolbar.translateLabelAndMore': 'Der er {n} elementer, der ikke vises...',
   'canvas.toolbar.translateLabelInProgress': 'Oversætter ikon...',
   'canvas.toolbar.translateLabelBannerTitle': 'Oversættelsesikon',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Det aktuelle grænsefladesprog understøttes ikke som oversættelsesmål, og engelsk output vil blive brugt.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Det aktuelle grænsefladesprog understøttes ikke som oversættelsesmål, og engelsk output vil blive brugt.',
   'canvas.toolbar.translateLabelFailed': 'Oversættelse mislykkedes. Prøv venligst igen senere',
   'canvas.toolbar.translateLabelDone': 'Oversættelse afsluttet',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtuelt tastatur',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'engelsk skærmtastatur; for kinesisk og andre sprog, brug venligst systemindtastningsmetoden',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'engelsk skærmtastatur; for kinesisk og andre sprog, brug venligst systemindtastningsmetoden',
   'canvas.toolbar.virtualKeyboardClose': 'Luk tastaturet',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Hvis du vælger en node og indtaster den direkte, ryddes det originale indhold; du kan også dobbeltklikke på etiketten for at gå ind i redigeringen.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Hvis du vælger en node og indtaster den direkte, ryddes det originale indhold; du kan også dobbeltklikke på etiketten for at gå ind i redigeringen.',
   'canvas.toolbar.virtualKeyboardIme': 'Systemindtastningsmetode',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Brug venligst det fysiske tastatur eller systemtastaturet til at indtaste. Kandidatvinduet leveres af systemindtastningsmetoden.',
-  'canvas.toolbar.snapshotSaveFirst': 'Gem venligst først ikonet og tag derefter et øjebliksbillede',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Brug venligst det fysiske tastatur eller systemtastaturet til at indtaste. Kandidatvinduet leveres af systemindtastningsmetoden.',
+  'canvas.toolbar.snapshotSaveFirst':
+    'Gem venligst først ikonet og tag derefter et øjebliksbillede',
   'canvas.toolbar.snapshotTaken': 'Snapshot {n} blev gemt',
   'canvas.toolbar.snapshotFailed': 'Snapshot-lagring mislykkedes. Prøv venligst igen',
-  'canvas.toolbar.snapshotTooLarge': 'Snapshot er for stort (maksimalt {max} KB). Forenkle billedindholdet og prøv igen.',
-  'canvas.toolbar.snapshotRateLimited': 'Snapshotoperationen er for hyppig, prøv venligst igen senere.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Intet ikon fundet. Opdater venligst siden eller åbn fra biblioteket.',
-  'canvas.library.diagramNotFound': 'Ikon ikke fundet, kan være blevet slettet. Åbn venligst andre kort fra galleriet.',
-  'canvas.library.saveBeforeSwitchFailed': 'Det aktuelle kort kan ikke gemmes før du skifter. Bliv venligst her og prøv igen.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Snapshot er for stort (maksimalt {max} KB). Forenkle billedindholdet og prøv igen.',
+  'canvas.toolbar.snapshotRateLimited':
+    'Snapshotoperationen er for hyppig, prøv venligst igen senere.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Intet ikon fundet. Opdater venligst siden eller åbn fra biblioteket.',
+  'canvas.library.diagramNotFound':
+    'Ikon ikke fundet, kan være blevet slettet. Åbn venligst andre kort fra galleriet.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Det aktuelle kort kan ikke gemmes før du skifter. Bliv venligst her og prøv igen.',
   'canvas.toolbar.snapshotConflict': 'Kan ikke gemme snapshot (konflikt). Prøv venligst igen.',
   'canvas.toolbar.newAssociation': 'Ny association',
   'canvas.toolbar.newAttribute': 'nye ejendomme',
@@ -705,18 +790,27 @@ export default {
   'canvas.toolbar.delete': 'slette',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Vælg venligst først en gren eller undernode',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Vælg venligst en kategori eller underpunktsknude (emneknuder kan ikke slettes)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Vælg venligst årsagen eller resultatknuden først (vælg ikke den mellemliggende hændelse), og tryk derefter på Enter for at tilføje i samme kolonne',
-  'canvas.toolbar.selectTreeBranchForChild': 'Vælg venligst en kategori eller en post under en kategori for at tilføje underpunkter, eller vælg et emne for at tilføje en ny kategori',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Vælg venligst en kategori eller underpunktsknude (emneknuder kan ikke slettes)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Vælg venligst årsagen eller resultatknuden først (vælg ikke den mellemliggende hændelse), og tryk derefter på Enter for at tilføje i samme kolonne',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Vælg venligst en kategori eller en post under en kategori for at tilføje underpunkter, eller vælg et emne for at tilføje en ny kategori',
   'canvas.toolbar.selectNodesFirst': 'Vælg venligst noden og betjen',
   'canvas.toolbar.nodeStyleFollow': 'følg node',
-  'canvas.toolbar.nodeStyleFollowHint': 'Når den er slået til, følger nodestilbjælken den valgte node; når den er slukket, er den skjult.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Når den er slået til, følger nodestilbjælken den valgte node; når den er slukket, er den skjult.',
   'canvas.toolbar.selectNodesToDelete': 'Vælg venligst den node, der skal slettes først',
-  'canvas.toolbar.selectPartForSubpart': 'Vælg først den node, som du vil tilføje et underafsnit til',
-  'canvas.toolbar.selectNodeForNextLevel': 'Vælg venligst noden for at tilføje det næste niveau først',
-  'canvas.toolbar.selectPartThenEnter': 'Vælg venligst nogle noder, og tryk på Enter for at tilføje underdele',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Vælg venligst en ligheds- eller forskelsknude (emneknudepunkter kan ikke slettes)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Vælg venligst ligheds- eller forskelsknuden først',
+  'canvas.toolbar.selectPartForSubpart':
+    'Vælg først den node, som du vil tilføje et underafsnit til',
+  'canvas.toolbar.selectNodeForNextLevel':
+    'Vælg venligst noden for at tilføje det næste niveau først',
+  'canvas.toolbar.selectPartThenEnter':
+    'Vælg venligst nogle noder, og tryk på Enter for at tilføje underdele',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Vælg venligst en ligheds- eller forskelsknude (emneknudepunkter kan ikke slettes)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Vælg venligst ligheds- eller forskelsknuden først',
   'canvas.toolbar.selectStepForSubstep': 'Vælg først den trinnode, hvor du vil tilføje undertrin',
   'canvas.toolbar.similarityWithIndex': 'Ligheder {n}',
   'canvas.toolbar.stepAdded': 'Trin tilføjet',
@@ -775,29 +869,34 @@ export default {
   'canvas.subtitles.listening': 'Lytter...',
   'canvas.subtitles.micFailed': 'Mikrofonen kan ikke bruges.',
   'canvas.subtitles.micUnavailable': 'Den aktuelle browser kan ikke bruge mikrofonen.',
-  'canvas.subtitles.wsError': 'Undertekstforbindelse mislykkedes. Kontroller netværket og login-status.',
+  'canvas.subtitles.wsError':
+    'Undertekstforbindelse mislykkedes. Kontroller netværket og login-status.',
   'canvas.subtitles.genericError': 'Undertekst fejl',
   'canvas.translation.tooltip': 'Live oversættelse (mikrofon)',
   'canvas.translation.aria': 'Skift oversættelse i realtid',
   'canvas.translation.listening': 'Lytter for at oversætte...',
   'canvas.translation.micFailed': 'Mikrofonen kan ikke bruges.',
   'canvas.translation.micUnavailable': 'Den aktuelle browser kan ikke bruge mikrofonen.',
-  'canvas.translation.wsError': 'Oversættelsesforbindelsen mislykkedes. Kontroller netværket og login-status.',
+  'canvas.translation.wsError':
+    'Oversættelsesforbindelsen mislykkedes. Kontroller netværket og login-status.',
   'canvas.translation.genericError': 'Oversættelsesfejl',
   'canvas.translation.start': 'Start oversættelse',
   'canvas.translation.stop': 'Stop oversættelse',
   'canvas.topBar.snapshotRecallTooltip': 'Gendan øjebliksbillede {n}',
   'canvas.topBar.snapshotRecallTitle': 'Gendan snapshot',
-  'canvas.topBar.snapshotRecallConfirm': 'Vil du gendanne snapshot {n}? Nuværende ændringer vil blive erstattet.',
+  'canvas.topBar.snapshotRecallConfirm':
+    'Vil du gendanne snapshot {n}? Nuværende ændringer vil blive erstattet.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'genvinde',
   'canvas.topBar.snapshotRecallCancelBtn': 'Ophæve',
   'canvas.topBar.snapshotRecallHistory': 'Snapshot {n} før gendannelse',
   'canvas.topBar.snapshotRecallFailed': 'Gendannelse af snapshot mislykkedes. Prøv venligst igen',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Gem venligst ikonet i galleriet først og gendan derefter øjebliksbilledet.',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Gem venligst ikonet i galleriet først og gendan derefter øjebliksbilledet.',
   'canvas.topBar.snapshotRecallNoType': 'Ikontypen er ikke klar endnu, prøv venligst igen senere.',
   'canvas.topBar.snapshotDeleted': 'Slettet øjebliksbillede {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Kunne ikke slette snapshot. Prøv venligst igen',
-  'canvas.topBar.snapshotBadgeTooltip': 'Klik for at gendanne snapshot {n} · Ctrl+klik for at slette',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'Klik for at gendanne snapshot {n} · Ctrl+klik for at slette',
   'canvas.topBar.snapshotRecallingTooltip': 'Gendanner snapshot {n}...',
   'canvas.zoomControls.exitFullscreen': 'Afslut fuld skærm',
   'canvas.zoomControls.fitCanvas': 'Tilpas til lærred',
@@ -851,7 +950,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'filial',
   'canvas.mindMapSlideOverlay.region': 'Diasshow kontrol',
   'canvas.mindMapSlideOverlay.progress': 'Slide fremskridt, klik for at hoppe',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Klik på lærredet eller tryk på mellemrumstasten/→ Næste side · ← Forrige side · Startside/Afslut startside/slutside · Esc for at afslutte diasshowet',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Klik på lærredet eller tryk på mellemrumstasten/→ Næste side · ← Forrige side · Startside/Afslut startside/slutside · Esc for at afslutte diasshowet',
   'canvas.mindMapSlideOverlay.exit': 'Afslut diasshow',
   'canvas.mindMapSlideOverlay.collapse': 'Skjul kontrollinjen',
   'canvas.mindMapSlideOverlay.expand': 'Udvid kontrolbjælken',
@@ -862,17 +962,22 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Tæt online samarbejde',
   'canvasPage.collaborationFooter': 'Online samarbejde',
   'canvasPage.collaborationFooterOwner': 'Online samarbejde for {username}',
-  'canvasPage.collaborationFooterOwnerDiagram': 'Diagrammet «{diagramTitle}» af {username} — samarbejde',
+  'canvasPage.collaborationFooterOwnerDiagram':
+    'Diagrammet «{diagramTitle}» af {username} — samarbejde',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Online samarbejde',
-  'canvasPage.collaborationFooterSchool': 'Samarbejde på campus er i gang – kolleger kan deltage fra samtalelisten.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'Campussamarbejdet "{diagramTitle}" er i gang - kollegaer kan være med fra samtalelisten.',
-  'canvasPage.collabRoomIdleEnding': 'Ikonsamarbejde afsluttes automatisk efter at have været inaktivt i omkring {seconds} sekunder - redigering af ikoner kan blive forsinket',
+  'canvasPage.collaborationFooterSchool':
+    'Samarbejde på campus er i gang – kolleger kan deltage fra samtalelisten.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'Campussamarbejdet "{diagramTitle}" er i gang - kollegaer kan være med fra samtalelisten.',
+  'canvasPage.collabRoomIdleEnding':
+    'Ikonsamarbejde afsluttes automatisk efter at have været inaktivt i omkring {seconds} sekunder - redigering af ikoner kan blive forsinket',
   'conceptMap.focus.noResult': 'Ingen resultater',
   'conceptMap.focus.validationRequestFailed': 'Bekræftelsesanmodning mislykkedes',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Andre mulige dimensioner af dette emne:',
   'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Andre mulige analogier til dette emne:',
-  'diagram.alternativeDimensions.treeMapTitle': 'Andre mulige klassifikationsdimensioner for dette emne:',
+  'diagram.alternativeDimensions.treeMapTitle':
+    'Andre mulige klassifikationsdimensioner for dette emne:',
   'diagram.bridgeMap.alternativesEmpty': '[Alternative relationer vil blive vist her]',
   'diagram.conceptMap.focusQuestionPrefix': 'Fokusspørgsmål: ',
   'diagram.conceptMap.focusQuestionSuffix': 'Indtast venligst',
@@ -897,7 +1002,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Tilføjelse af nodefunktion er under udvikling',
   'diagram.contextMenu.paste': 'Indsæt',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Opret et ikon først',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Vælg venligst ligheds- eller forskelsknuden først',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Vælg venligst ligheds- eller forskelsknuden først',
   'diagram.defaultNewConcept': 'nyt koncept',
   'diagram.dimension.classificationAz': 'Klassifikationsgrundlag',
   'diagram.dimension.classificationEn': 'Klassifikationsgrundlag',
@@ -922,31 +1028,46 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Skjul værktøjslinjen',
   'canvas.mindMapSideToolbar.outline': 'hierarkisk oversigt',
   'canvas.mindMapSideToolbar.waterfall': 'AI-brainstorming',
-  'canvas.mindMapWaterfall.panelHint': 'Vælg noden for at generere grenforslag, og træk dem til lærredet for at indsætte dem.',
-  'canvas.mindMapWaterfall.emptyHint': 'Ingen forslag endnu, vælg venligst noden på lærredet først, eller klik for at genskabe.',
-  'canvas.mindMapWaterfall.dragHint': 'Klik på multivælg, og træk det til kortknudepunktet for at indsætte; træk det til et tomt felt for at tilføje det som en gren på første niveau.',
+  'canvas.mindMapWaterfall.panelHint':
+    'Vælg noden for at generere grenforslag, og træk dem til lærredet for at indsætte dem.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Ingen forslag endnu, vælg venligst noden på lærredet først, eller klik for at genskabe.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Klik på multivælg, og træk det til kortknudepunktet for at indsætte; træk det til et tomt felt for at tilføje det som en gren på første niveau.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Træk noder ind fra AI-brainstorming',
-  'canvas.mindMapOneSentence.intro': 'Indtast emnet, eller beskriv de strukturelle krav, såsom antallet af grene, klassifikationsdimensioner, trin osv.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'For eksempel: Beijing tre-dages turplan, fire grene: tøj, mad, indkvartering og transport',
+  'canvas.mindMapOneSentence.intro':
+    'Indtast emnet, eller beskriv de strukturelle krav, såsom antallet af grene, klassifikationsdimensioner, trin osv.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'For eksempel: Beijing tre-dages turplan, fire grene: tøj, mad, indkvartering og transport',
   'canvas.mindMapOneSentence.examplesTitle': 'Anbefalet inspiration',
   'canvas.mindMapOneSentence.generateButton': 'Begynd at generere',
-  'canvas.mindMapOneSentence.example1': 'Beijing tre-dages rejseplan, fire grene: tøj, mad, indkvartering og transport',
-  'canvas.mindMapOneSentence.example2': 'Brug SWOT til at analysere "ny produktlancering": styrker, svagheder, muligheder, trusler',
-  'canvas.mindMapOneSentence.example3': 'Grundskole naturfagsklasse "Three State Changes of Water", simpelt sprog, ikke mere end 6 ord pr. niveau',
+  'canvas.mindMapOneSentence.example1':
+    'Beijing tre-dages rejseplan, fire grene: tøj, mad, indkvartering og transport',
+  'canvas.mindMapOneSentence.example2':
+    'Brug SWOT til at analysere "ny produktlancering": styrker, svagheder, muligheder, trusler',
+  'canvas.mindMapOneSentence.example3':
+    'Grundskole naturfagsklasse "Three State Changes of Water", simpelt sprog, ikke mere end 6 ord pr. niveau',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Tilføj en kinesisk filial',
-  'canvas.mindMapOneSentence.suggestion.update_node': 'Skift drikkevareanalyse til drikkevareanalyse',
+  'canvas.mindMapOneSentence.suggestion.update_node':
+    'Skift drikkevareanalyse til drikkevareanalyse',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Skift 2.1 til grøn te',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Efter aktivering af nummeret kan du sige "Skift 2.1 til..." "Skift 2. til..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Efter aktivering af nummeret kan du sige "Skift 2.1 til..." "Skift 2. til..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Temaet er ændret til te',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Slet drikkevareanalysegren',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Fuldfør grenen af ​​Kina',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Hjælp mig med at færdiggøre kortet',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Skift det faglige indhold til almen, folkeskole, ungdomsskole, gymnasie, college, voksen eller ekspert',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Professionelt indhold ændret til {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Det syvende niveau er i overensstemmelse med "Professionelt indhold" nederst',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Aktiver tal, kinesisk, cirkler, bogstaver eller kapitelnumre',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Skift det faglige indhold til almen, folkeskole, ungdomsskole, gymnasie, college, voksen eller ekspert',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Professionelt indhold ændret til {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Det syvende niveau er i overensstemmelse med "Professionelt indhold" nederst',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Aktiver tal, kinesisk, cirkler, bogstaver eller kapitelnumre',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Aktiver {style} nummer',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Du kan sige "aktiver digital nummerering" "aktiver kinesisk nummerering"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Du kan sige "aktiver digital nummerering" "aktiver kinesisk nummerering"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'antal',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'kinesisk',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'cirkel',
@@ -956,7 +1077,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Skjult nummer',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Forklar denne gren af ​​Kina',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Introducer denne node',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Du kan sige "Forklar Kina" og "Introducer denne node"; efter at have valgt en node, kan du også sige "Introducer dette".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Du kan sige "Forklar Kina" og "Introducer denne node"; efter at have valgt en node, kan du også sige "Introducer dette".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Node Operation Guide',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Skjul knudebetjeningsvejledning',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'ved navn',
@@ -967,54 +1089,89 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Stemmeinput',
   'canvas.mindMapOneSentence.photoButton': 'Upload billeder',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Billeder',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Gem venligst ikonet i galleriet, før du uploader billedet.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Gem venligst ikonet i galleriet, før du uploader billedet.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Vælg venligst et JPG-, PNG- eller WebP-billede.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Billedet er for stort, maksimalt 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'tankekort',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Håndtegnet tankekort "{topic}" blev fundet. Ombygget til lærred, strukturkontur gemt i dokumentresumé.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Håndtegnet tankekort "{topic}" blev fundet. Genopbygget i indbygget lærred, strukturkontur gemt i dokumentresumé. Gallerisynkronisering er ikke fuldført. Gem venligst eller prøv igen.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Genkendt billedtekst:\n{excerpt}\n\nDen fulde tekst er blevet gemt i dokumentoversigten.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Håndtegnet tankekort "{topic}" blev fundet. Ombygget til lærred, strukturkontur gemt i dokumentresumé.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Håndtegnet tankekort "{topic}" blev fundet. Genopbygget i indbygget lærred, strukturkontur gemt i dokumentresumé. Gallerisynkronisering er ikke fuldført. Gem venligst eller prøv igen.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Genkendt billedtekst:\n{excerpt}\n\nDen fulde tekst er blevet gemt i dokumentoversigten.',
   'canvas.mindMapOneSentence.photoFailed': 'Billedet kan ikke behandles.',
-  'canvas.mindMapOneSentence.micDenied': 'Mikrofon ikke tilgængelig. Tjek venligst browsertilladelser',
-  'canvas.mindMapOneSentence.ttsToggle': 'Læs højt kontakt',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Hej, fortæl mig hvilket tankediagram du vil tegne, eller lad mig hjælpe dig med at ændre det senere.',
+  'canvas.mindMapOneSentence.micDenied':
+    'Mikrofon ikke tilgængelig. Tjek venligst browsertilladelser',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Hej, fortæl mig hvilket tankediagram du vil tegne, eller lad mig hjælpe dig med at ændre det senere.',
   'canvas.mindMapOneSentence.switchDiagramType': 'OK, skifter til {type}...',
   'canvas.mindMapOneSentence.kittyGenerating': 'OK, genererer kort...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Kort er blevet genereret. Fortsæt med at skrive for at ændre grenen eller noden.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Kortgenerering mislykkedes. Prøv venligst igen eller juster beskrivelsen.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Kunne ikke fuldføre ændringen, prøv venligst igen med et andet ord.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Denne ændring trådte ikke i kraft på lærredet (den kan være udløbet, eller der er ingen ændring), prøv venligst igen.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas kunne ikke bekræfte denne ændring, og kortet er forblevet, som det er.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Den lokale fil er blevet ændret, men synkroniseringen mislykkedes. Prøv venligst igen senere.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Synkronisering af lærred mislykkedes. Prøv igen senere.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Lærredssynkronisering mislykkedes ({detail}), prøv venligst igen senere.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Kortet er ved at blive genereret. Vent venligst, indtil det er færdigt, før du foretager ændringer.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Resultaterne af {models} genereres stadig, og din anmodning vil automatisk blive udført efter afslutning.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Resultaterne af andre modeller genereres stadig, og din anmodning vil automatisk blive udført efter afslutning.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Andre modeller er blevet færdiggjort og udfører fortsat din anmodning...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Kort er blevet genereret. Fortsæt med at skrive for at ændre grenen eller noden.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Kortgenerering mislykkedes. Prøv venligst igen eller juster beskrivelsen.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Kunne ikke fuldføre ændringen, prøv venligst igen med et andet ord.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Denne ændring trådte ikke i kraft på lærredet (den kan være udløbet, eller der er ingen ændring), prøv venligst igen.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Canvas kunne ikke bekræfte denne ændring, og kortet er forblevet, som det er.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Den lokale fil er blevet ændret, men synkroniseringen mislykkedes. Prøv venligst igen senere.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Synkronisering af lærred mislykkedes. Prøv igen senere.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Lærredssynkronisering mislykkedes ({detail}), prøv venligst igen senere.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Kortet er ved at blive genereret. Vent venligst, indtil det er færdigt, før du foretager ændringer.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'Resultaterne af {models} genereres stadig, og din anmodning vil automatisk blive udført efter afslutning.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Resultaterne af andre modeller genereres stadig, og din anmodning vil automatisk blive udført efter afslutning.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Andre modeller er blevet færdiggjort og udfører fortsat din anmodning...',
   'canvas.mindMapOneSentence.requestQueued': 'I kø',
   'canvas.mindMapOneSentence.requestFailed': 'Ikke afsluttet',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Du har i øjeblikket ikke tilladelse til at ændre dette kort.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Kortet er lige blevet opdateret, og denne ændring er udløbet. Angiv venligst din ændring igen.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Denne ændring er udløbet, og kortet er muligvis ikke blevet opdateret. Prøv venligst igen.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Det redigerbare lærred kan ikke findes i øjeblikket. Bekræft venligst, at lærredet er åbent, og prøv igen.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Beklager, noden kunne ikke tilføjes. Bekræft venligst navnet og prøv igen.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Beklager, noden kan ikke ændres. Bekræft venligst navnet og prøv igen.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Beklager, emnet kunne ikke opdateres. Prøv venligst igen.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Beklager, noden kunne ikke slettes. Bekræft venligst navnet og prøv igen.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Beklager, der er ingen autofuldførelse for denne gren. Du kan sige "autofuldførelse" igen.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'Du har i øjeblikket ikke tilladelse til at ændre dette kort.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Kortet er lige blevet opdateret, og denne ændring er udløbet. Angiv venligst din ændring igen.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Denne ændring er udløbet, og kortet er muligvis ikke blevet opdateret. Prøv venligst igen.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'Det redigerbare lærred kan ikke findes i øjeblikket. Bekræft venligst, at lærredet er åbent, og prøv igen.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Beklager, noden kunne ikke tilføjes. Bekræft venligst navnet og prøv igen.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Beklager, noden kan ikke ændres. Bekræft venligst navnet og prøv igen.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Beklager, emnet kunne ikke opdateres. Prøv venligst igen.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Beklager, noden kunne ikke slettes. Bekræft venligst navnet og prøv igen.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Beklager, der er ingen autofuldførelse for denne gren. Du kan sige "autofuldførelse" igen.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Denne filial er afsluttet.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Disse filialer er afsluttet.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Nogle filialer er afsluttet, mens andre ikke er det. Du kan sige "autofuldførelse" igen.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Nogle filialer er afsluttet, mens andre ikke er det. Du kan sige "autofuldførelse" igen.',
   'canvas.mindMapOneSentence.kittyWorking': 'OK, behandler...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty er ikke tilgængelig i øjeblikket. Sørg for, at FEATURE_KITTY_AGENT er slået til.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Kan ikke oprette forbindelse til canvas Kitty i øjeblikket. Bekræft venligst, at kortet er åbent på computeren, og prøv igen.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty er ikke tilgængelig i øjeblikket. Sørg for, at FEATURE_KITTY_AGENT er slået til.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Kan ikke oprette forbindelse til canvas Kitty i øjeblikket. Bekræft venligst, at kortet er åbent på computeren, og prøv igen.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Vælg venligst én',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Mobiltelefonen Kitty er blevet fundet og opretter forbindelse til dette billede. Tryk og hold for at tale eller skrive på din mobiltelefon. Indtastning på computeren er sat på pause.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty åbnede et andet kort på sin mobiltelefon. Synkroniser det på din telefon, eller åbn kortet her.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Indtast venligst Kitty på din telefon...',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Mobiltelefonen Kitty er blevet fundet og opretter forbindelse til dette billede. Tryk og hold for at tale eller skrive på din mobiltelefon. Indtastning på computeren er sat på pause.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Kitty åbnede et andet kort på sin mobiltelefon. Synkroniser det på din telefon, eller åbn kortet her.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
+    'Indtast venligst Kitty på din telefon...',
   'canvas.mindMapNodeExplain.titleFallback': 'Node forklaring',
-  'canvas.mindMapNodeExplain.requestFailed': 'Kan ikke forklare i øjeblikket. Prøv venligst igen senere.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Kan ikke forklare i øjeblikket. Prøv venligst igen senere.',
   'canvas.mindMapNodeExplain.thinking': 'Tænker',
   'canvas.mindMapNodeExplain.thinkingDone': 'Færdig med at tænke',
   'canvas.mindMapNodeExplain.pageStats': 'Fandt {found} sider, læs {fetched} sider',
@@ -1031,17 +1188,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Chat historie',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Fil upload',
   'canvas.mindMapDocumentSummary.tabPaste': 'Tekstindsættelse',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Indsæt papirer, notater eller mødereferater, så finpudser vi strukturen og genererer et mindmap.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Indsæt papirer, notater eller mødereferater, så finpudser vi strukturen og genererer et mindmap.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Chat historie',
-  'canvas.mindMapDocumentSummary.intro': 'Forfining af kernepunkter og generering af mere præcise mindmaps',
+  'canvas.mindMapDocumentSummary.intro':
+    'Forfining af kernepunkter og generering af mere præcise mindmaps',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Klik for at uploade fil',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Understøtter PDF, Word, PPT, Excel, tekst, billeder, lyd; kun den udtrukne Markdown bibeholdes',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'Understøtter PDF, Word, PPT, Excel, tekst, billeder, lyd; kun den udtrukne Markdown bibeholdes',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Denne filtype understøttes ikke',
   'canvas.mindMapDocumentSummary.saveContent': 'Gem indhold',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Grib og gem',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Crawler webindhold...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Indsæt det offentlige websidelink, og vi vil gøre vores bedste for at gennemgå teksten og gemme den som Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Direkte indsættelse af linket vil blive crawlet af serveren, og din login-status kan ikke bruges. Nogle sider, der kræver login eller tilladelser, er muligvis ikke fuldt opfanget. Brug Chrome-udvidelsen for at få et komplet øjebliksbillede af websiden.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Indsæt det offentlige websidelink, og vi vil gøre vores bedste for at gennemgå teksten og gemme den som Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Direkte indsættelse af linket vil blive crawlet af serveren, og din login-status kan ikke bruges. Nogle sider, der kræver login eller tilladelser, er muligvis ikke fuldt opfanget. Brug Chrome-udvidelsen for at få et komplet øjebliksbillede af websiden.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Download Chrome-udvidelsen',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Uddrager...',
   'canvas.mindMapDocumentSummary.stageStarting': 'Under forberedelse…',
@@ -1050,17 +1212,22 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Genkender billedtekst...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Transskriberer lyd...',
   'canvas.mindMapDocumentSummary.stageStoring': 'Gemmer ekstraktionsresultater...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Upload igen vil erstatte den nuværende eneste kilde til dette billede',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Upload igen vil erstatte den nuværende eneste kilde til dette billede',
   'canvas.mindMapDocumentSummary.fromSource': 'Fra {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Fjern kilde',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Kilden er blevet slettet og kan uploades igen',
   'canvas.mindMapDocumentSummary.extractStarted': 'Udpakker indhold...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Kan ikke udtrække tekst fra denne fil',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown er klar. Mindmaps kan genereres, eller kilden kan slettes og uploades igen.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Slet venligst denne kilde, før du uploader, indsætter eller indsætter weblinket igen.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Download fillæsningsværktøjet, indtast parringskoden, og send WeChat- eller DingTalk-chathistorik til dette diagram.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown er klar. Mindmaps kan genereres, eller kilden kan slettes og uploades igen.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Slet venligst denne kilde, før du uploader, indsætter eller indsætter weblinket igen.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Download fillæsningsværktøjet, indtast parringskoden, og send WeChat- eller DingTalk-chathistorik til dette diagram.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Chathistorik modtaget',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Chathistorikken er blevet gemt og kan genereres ved at klikke',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Chathistorikken er blevet gemt og kan genereres ved at klikke',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indekserede {completed}/{total} kilder',
   'canvas.mindMapDocumentSummary.noSources': 'Ingen kilde endnu. Tilføj den i fanen nedenfor.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Der er ikke oprettet nogen database endnu',
@@ -1071,103 +1238,141 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indekserer...',
   'canvas.mindMapDocumentSummary.statusFailed': 'svigte',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Vidensrum er ikke aktiveret',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Dokumentoversigter er tilgængelige, når funktionen Knowledge Space er aktiveret.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Gem venligst skemaet først for at tilknytte pakken og aktivere RAG-hentning.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Download fillæsningsværktøjet, indtast parringskoden nedenfor, og send WeChat- eller DingTalk-chatposter til denne database.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Dokumentoversigter er tilgængelige, når funktionen Knowledge Space er aktiveret.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Gem venligst skemaet først for at tilknytte pakken og aktivere RAG-hentning.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Download fillæsningsværktøjet, indtast parringskoden nedenfor, og send WeChat- eller DingTalk-chatposter til denne database.',
   'canvas.mindMapDocumentSummary.pairingCode': 'parringskode',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Hent parringskode',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Gyldig inden for {minutes} minutter',
   'canvas.mindMapDocumentSummary.downloadReader': 'Download fillæseværktøj (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Venter på upload...',
-  'canvas.mindMapDocumentSummary.chatReceived': 'Chathistorikken er modtaget og tilføjet til databasen',
+  'canvas.mindMapDocumentSummary.chatReceived':
+    'Chathistorikken er modtaget og tilføjet til databasen',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Indekserer chathistorik...',
   'canvas.mindMapDocumentSummary.chatDone': 'Chathistorik er blevet tilføjet til databasen',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Upload eller indeksering mislykkedes. Opdater venligst parringskoden og prøv igen',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Upload eller indeksering mislykkedes. Opdater venligst parringskoden og prøv igen',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Kan ikke oprette parringskode',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Parringskoden er udløbet. Opdater venligst for at få en ny kode',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Parringskoden er udløbet. Opdater venligst for at få en ny kode',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Opdater parringskoden',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'Kan ikke starte dokumentoversigtssession',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'Billedet er for stort, upload venligst en fil inden for 10 MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Tilføj venligst mindst én kilde først, og klik derefter på Generer',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Upload, indsæt eller crawl først webindholdet, og klik derefter på Generer',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'Billedet er for stort, upload venligst en fil inden for 10 MB',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Tilføj venligst mindst én kilde først, og klik derefter på Generer',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Upload, indsæt eller crawl først webindholdet, og klik derefter på Generer',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Ikke tilgængelig under live samarbejde',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Kilden er blevet tilføjet til databasen',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Indholdet er blevet gemt, du kan klikke for at generere et mindmap',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Indholdet er blevet gemt, du kan klikke for at generere et mindmap',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Kunne ikke tilføje kilde',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Lokal dokumentation:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Klik for at uploade Word- eller PDF-dokumenter',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Vi vil automatisk analysere dokumentindholdet og forfine strukturen',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Vi vil automatisk analysere dokumentindholdet og forfine strukturen',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Eller indsæt en lang tekstnote direkte:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Her kan du frit indsætte essayfragmenter, læseresuméer, arbejdsdiskussionsreferater, kravdokumenter mv. Vi ordner det for dig lag for lag!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Her kan du frit indsætte essayfragmenter, læseresuméer, arbejdsdiskussionsreferater, kravdokumenter mv. Vi ordner det for dig lag for lag!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Upload billeder:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Klik for at uploade JPG, PNG-billeder',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Håndtegnede mindmaps vil automatisk blive rekonstrueret til lærredet; almindelige billeder vil udtrække tekst.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Håndtegnede mindmaps identificeret og rekonstrueret til lærred',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Håndtegnede mindmaps vil automatisk blive rekonstrueret til lærredet; almindelige billeder vil udtrække tekst.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Håndtegnede mindmaps identificeret og rekonstrueret til lærred',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Genkender håndtegnede mindmaps...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Understøtter tekstholdige billeder såsom noteskærmbilleder, tavlebilleder og scannede dokumenter.',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Understøtter tekstholdige billeder såsom noteskærmbilleder, tavlebilleder og scannede dokumenter.',
   'canvas.mindMapDocumentSummary.removeImage': 'Fjern billede',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Weblink:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Indsæt link til artikel, blog eller nyhedsside',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Vi vil gennemgå teksten på websiden og tilføje den til databasen til indeksering.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Indsæt link til artikel, blog eller nyhedsside',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Vi vil gennemgå teksten på websiden og tilføje den til databasen til indeksering.',
   'canvas.mindMapDocumentSummary.generateButton': 'Generer mindmaps',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Mindmap er blevet genereret',
-  'canvas.mindMapDocumentSummary.generateFailed': 'Generering mislykkedes. Prøv venligst igen senere',
+  'canvas.mindMapDocumentSummary.generateFailed':
+    'Generering mislykkedes. Prøv venligst igen senere',
   'canvas.mindMapDocumentSummary.loadFailed': 'Det genererede kort kunne ikke indlæses',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Upload et dokument eller indsæt tekst',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Indtast venligst weblink',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Understøtter kun Word (.docx) og PDF-filer',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Understøtter kun JPG- og PNG-billeder',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'Dokumentet er for stort, upload venligst en fil inden for 20 MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Den indsatte tekst overskrider modellens inputgrænse (ca. 900.000 tegn), forkort den og prøv igen.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Den udtrukne tekst overskrider modelinputgrænsen (ca. 900.000 tegn / qwen3.6-flash 991K tokens), brug venligst et kortere dokument.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Teksten udtrukket fra denne fil er for lang og kan ikke sendes til modellen. Upload venligst et kortere dokument (udtrukket tekst inden for ca. 900.000 tegn)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Det gemte udtræk manglede eller var ude af synkronisering med lageret og er automatisk blevet slettet. Genupload eller indsæt dokumentet.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Indholdet bestod ikke sikkerhedsgennemgang. Rediger teksten og prøv igen.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'Dokumentet er for stort, upload venligst en fil inden for 20 MB',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Den indsatte tekst overskrider modellens inputgrænse (ca. 900.000 tegn), forkort den og prøv igen.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Den udtrukne tekst overskrider modelinputgrænsen (ca. 900.000 tegn), brug venligst et kortere dokument.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Teksten udtrukket fra denne fil er for lang og kan ikke sendes til modellen. Upload venligst et kortere dokument (udtrukket tekst inden for ca. 900.000 tegn)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Det gemte udtræk manglede eller var ude af synkronisering med lageret og er automatisk blevet slettet. Genupload eller indsæt dokumentet.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Indholdet bestod ikke sikkerhedsgennemgang. Rediger teksten og prøv igen.',
   'canvas.mindMapSideToolbar.learningSheet': 'Udhulet beslagdiagram',
   'canvas.mobile.learningSheet': 'studieark',
-  'canvas.mobile.learningSheetCustomDesc': 'Klik på noden for at udhule den, og klik på den igen for at gendanne den.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'Klik på noden for at udhule den, og klik på den igen for at gendanne den.',
   'canvas.mindMapSideToolbar.oneSentence': 'Modifikation af samtale',
   'canvas.mindMapSideToolbar.mindClassroom': 'Tænkende foredragssal',
   'canvas.mindClassroom.title': 'Tænkende foredragssal',
-  'canvas.mindClassroom.intro': 'Forklar rundt på kortet: Du kan vælge lærredstemmerundvisning eller dobbeltspaltede diasforklaring.',
+  'canvas.mindClassroom.intro':
+    'Forklar rundt på kortet: Du kan vælge lærredstemmerundvisning eller dobbeltspaltede diasforklaring.',
   'canvas.mindClassroom.lead': 'Lad AI-læreren tale med dig omkring dette mindmap',
   'canvas.mindClassroom.mascotBubble': 'Tænkeforedragssalen er her!',
   'canvas.mindClassroom.mascotDismiss': 'Træk til bunden',
-  'canvas.mindClassroom.audienceLine': 'Nuværende publikum: {level} (fra bunden [Professionelt indhold])',
+  'canvas.mindClassroom.audienceLine':
+    'Nuværende publikum: {level} (fra bunden [Professionelt indhold])',
   'canvas.mindClassroom.start': 'Begynd at forklare',
   'canvas.mindClassroom.startComingSoon': 'Ikke åben endnu, følg venligst med',
-  'canvas.mindClassroom.startPreview': 'Valgte "{mastery}" · "{presentation}" · "{tone}" · Målgruppe "{audience}". Når du er logget ind, skal du stå i kø for at generere forelæsningsnotater/undervisningsplaner; besøgende bruger lokale skabeloner.',
+  'canvas.mindClassroom.startPreview':
+    'Valgte "{mastery}" · "{presentation}" · "{tone}" · Målgruppe "{audience}". Når du er logget ind, skal du stå i kø for at generere forelæsningsnotater/undervisningsplaner; besøgende bruger lokale skabeloner.',
   'canvas.mindClassroom.queue.queued': 'Allerede tilmeldt tutorial-køen...',
   'canvas.mindClassroom.queue.planning': 'Generering af forelæsningsnotater/undervisningsplaner...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Skrive lektionsplaner for afdeling {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining': 'Skrivning af andre lektionsplaner ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptRemaining':
+    'Skrivning af andre lektionsplaner ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'Skrive forelæsningsnotater/lektionsplaner...',
   'canvas.mindClassroom.queue.generating': 'Genererer diasshow...',
   'canvas.mindClassroom.queue.loadingVoice': 'Indlæser stemmer...',
   'canvas.mindClassroom.queue.ready': 'Kan starte et foredrag',
-  'canvas.mindClassroom.queue.readyHint': 'Forelæsningsnotaterne/lektionsplanerne er klar, og foredraget kan begynde.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Forelæsningsnotaterne/lektionsplanerne er klar, og foredraget kan begynde.',
   'canvas.mindClassroom.queue.failed': 'Forklar forberedelsesfejl',
   'canvas.mindClassroom.queue.cancel': 'Annuller kø',
   'canvas.mindClassroom.queue.restart': 'Omskriv lektionsplaner',
-  'canvas.mindClassroom.queue.restartHint': 'Gendan forelæsningsnotater/lektionsplaner med aktuelle valg',
-  'canvas.mindClassroom.queue.guestHint': 'Besøgende bruger lokale skabeloner til forklaringer; efter login genererer motoren forelæsningsnotater/undervisningsplaner.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Gendan forelæsningsnotater/lektionsplaner med aktuelle valg',
+  'canvas.mindClassroom.queue.guestHint':
+    'Besøgende bruger lokale skabeloner til forklaringer; efter login genererer motoren forelæsningsnotater/undervisningsplaner.',
   'canvas.mindClassroom.queue.loginRequired': 'Log ind først, før du starter forklaringen.',
   'canvas.mindClassroom.queue.preparing': 'Forbereder sig på at forklare...',
   'canvas.mindClassroom.settings.masteryTitle': 'Hvor er jeg bekendt med dette billede',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'Første bekendtskab',
   'canvas.mindClassroom.settings.mastery.review.title': 'Gennemgå og konsolider',
   'canvas.mindClassroom.settings.mastery.teach.title': 'Lektionsforberedelse og undervisning',
-  'canvas.mindClassroom.settings.presentationTitle': 'Hvordan jeg vil have forklaringen præsenteret',
+  'canvas.mindClassroom.settings.presentationTitle':
+    'Hvordan jeg vil have forklaringen præsenteret',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Fokuser på lydforklaringen på kortets lærred, vælg hovedgren eller node for node.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Fokuser på lydforklaringen på kortets lærred, vælg hovedgren eller node for node.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Slide forklaring',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI genererer dias med et kort til venstre til sammenligning og en sidevendende forklaring til højre.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Under udvikling, vil snart være online',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'AI genererer dias med et kort til venstre til sammenligning og en sidevendende forklaring til højre.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'Under udvikling, vil snart være online',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Turgranularitet',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Efter mestergren',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Grenene på første niveau undervises trin for trin, og rytmen er mere stabil.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Grenene på første niveau undervises trin for trin, og rytmen er mere stabil.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Node for node',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Gå dybt ind i hver knude, velegnet til intensiv læsning.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Gå dybt ind i hver knude, velegnet til intensiv læsning.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Slideshow stil',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Universal dias',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'tavlerapport',
@@ -1185,10 +1390,12 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intensiv læsning',
   'canvas.mindClassroom.settings.tone.examples': 'Rige eksempler',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Eksamensoversigt',
-  'canvas.mindClassroom.lecture.needDiagram': 'Lav venligst et mindmap på lærredet, før du starter forklaringen.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Lav venligst et mindmap på lærredet, før du starter forklaringen.',
   'canvas.mindClassroom.lecture.emptySteps': 'Der er ingen noder at forklare på det aktuelle kort.',
   'canvas.mindClassroom.lecture.cancelled': 'Selvstudiekøen er blevet annulleret.',
-  'canvas.mindClassroom.lecture.queueFailed': 'Selvstudieforberedelse mislykkedes. Prøv venligst igen senere.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Selvstudieforberedelse mislykkedes. Prøv venligst igen senere.',
   'canvas.mindClassroom.lecture.pause': 'pause',
   'canvas.mindClassroom.lecture.resume': 'fortsætte',
   'canvas.mindClassroom.lecture.prev': 'Forrige afsnit',
@@ -1197,34 +1404,60 @@ export default {
   'canvas.mindClassroom.lecture.mute': 'Slå højtlæsning fra',
   'canvas.mindClassroom.lecture.unmute': 'Begynd at læse højt',
   'canvas.mindClassroom.lecture.script.noBranches': 'Nogle punkter',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Der er endnu ingen yderligere detaljer om denne filial.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Hej klassekammerater. I dag lærer vi omkring "{topic}", står over for "{audience}"-publikummet og udfolder sig i rytmen af ​​"{mastery}". Hele billedet omfatter hovedsageligt: ​​{branches}. Se først det overordnede billede, og sorter det derefter stykke for stykke.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Tænk først på "{topic}" som titlen på en historie. Overfor "{audience}", vil vi gå fra hele billedet til detaljerne: der er disse kapitler i historien-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Lad os først se på "{topic}" sammen. Hvis du var "{audience}", hvilke dele ville du først bemærke? Hele billedet omfatter groft sagt: {branches}. Vi gik ned og stillede spørgsmål og besvarede spørgsmål.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Skynd dig ikke at huske konklusionen endnu. Stillet over for "{topic}", hvorfor synes du, det er værd at lave et billede? Vi følger dybden af ​​"{mastery}" og spørger fra disse grene: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'Tag et hurtigt kig på "{topic}" ({audience}). Trunk: {branches}. Dernæst nå punktet én efter én.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Intensiv læseåbning: Temaet er "{topic}". Tag først fat i den overordnede struktur - {branches} - og læs den derefter omhyggeligt i hver gren. Målgruppeindstilling: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Start med et eksempel. Temaet "{topic}" kan opfattes som en scene i livet eller klasseværelset; grenene af hele billedet er som forskellige scener: {branches}. Publikum: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Oversigt over testpunkter: "{topic}". Optag hovedpunkterne i henhold til skitsen——{branches}. Sværhedsgraden er tilpasset "{audience}", og rytmen er "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Afdeling {index}/{total}: Se på "{title}". Også under den: {children}. Se venligst placeringen af ​​kortet for at forstå denne sektions rolle i det hele.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Historien når kapitel {index} "{title}". Dukkede op i dette kapitel: {children}. Tænk på, hvordan de fremmer billedets overordnede plot.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Lad mig stille dig et spørgsmål: Når du nævner "{title}", hvad tænker du på? Diagrammet giver: {children}. Lad os sammenligne ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Opfølgningsspørgsmål: Hvorfor skal "{title}" være en separat gren? Hvad er dets forhold til underpunktet "{children}"? Svar venligst selv først, og se derefter på kortet ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode':
+    'Der er endnu ingen yderligere detaljer om denne filial.',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Hej klassekammerater. I dag lærer vi omkring "{topic}", står over for "{audience}"-publikummet og udfolder sig i rytmen af ​​"{mastery}". Hele billedet omfatter hovedsageligt: ​​{branches}. Se først det overordnede billede, og sorter det derefter stykke for stykke.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Tænk først på "{topic}" som titlen på en historie. Overfor "{audience}", vil vi gå fra hele billedet til detaljerne: der er disse kapitler i historien-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Lad os først se på "{topic}" sammen. Hvis du var "{audience}", hvilke dele ville du først bemærke? Hele billedet omfatter groft sagt: {branches}. Vi gik ned og stillede spørgsmål og besvarede spørgsmål.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Skynd dig ikke at huske konklusionen endnu. Stillet over for "{topic}", hvorfor synes du, det er værd at lave et billede? Vi følger dybden af ​​"{mastery}" og spørger fra disse grene: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'Tag et hurtigt kig på "{topic}" ({audience}). Trunk: {branches}. Dernæst nå punktet én efter én.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Intensiv læseåbning: Temaet er "{topic}". Tag først fat i den overordnede struktur - {branches} - og læs den derefter omhyggeligt i hver gren. Målgruppeindstilling: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Start med et eksempel. Temaet "{topic}" kan opfattes som en scene i livet eller klasseværelset; grenene af hele billedet er som forskellige scener: {branches}. Publikum: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Oversigt over testpunkter: "{topic}". Optag hovedpunkterne i henhold til skitsen——{branches}. Sværhedsgraden er tilpasset "{audience}", og rytmen er "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Afdeling {index}/{total}: Se på "{title}". Også under den: {children}. Se venligst placeringen af ​​kortet for at forstå denne sektions rolle i det hele.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Historien når kapitel {index} "{title}". Dukkede op i dette kapitel: {children}. Tænk på, hvordan de fremmer billedets overordnede plot.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Lad mig stille dig et spørgsmål: Når du nævner "{title}", hvad tænker du på? Diagrammet giver: {children}. Lad os sammenligne ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Opfølgningsspørgsmål: Hvorfor skal "{title}" være en separat gren? Hvad er dets forhold til underpunktet "{children}"? Svar venligst selv først, og se derefter på kortet ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'Læs "{title}" intensivt. Læs venligst de underordnede oplysninger én efter én: {children}. Denne gren er i afsnit {index}/{total}. Vær opmærksom på ordlyden og niveauet.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'Giv et eksempel for at hjælpe med at forstå "{title}": du kan tænke på det som en specifik scene med {children} i den. Vi er på afdeling {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Testpunkt {index}/{total}: "{title}". Underordnede punkter: {children}. Når du gennemgår, skal du huske titlen først og derefter udfylde detaljerne.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Samlet anmeldelse: Vi har lige lært skelettet af "{topic}" at kende. Det anbefales, at du scanner hele billedet igen, markerer to eller tre punkter, som du stadig ikke kender, og starter der næste gang.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Gennemgang af konklusion: Kan du genfortælle hovedpunkterne ved at lukke bogen "{topic}"? Hvis en sektion sidder fast, skal du bare gå tilbage til sektionen på kortet og gennemgå den igen.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Forberedelse og afslutning af lektionen: Når du lærer "{topic}" til "{audience}", kan du følge rækkefølgen på kortet: åbning - udvidelse - lukning. Du kan også opdele en bestemt gren i klassespørgsmål.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Brug én sætning til at beskrive emnet eller ændringskravene, og generer og juster kortet intelligent',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'Læs "{title}" intensivt. Læs venligst de underordnede oplysninger én efter én: {children}. Denne gren er i afsnit {index}/{total}. Vær opmærksom på ordlyden og niveauet.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'Giv et eksempel for at hjælpe med at forstå "{title}": du kan tænke på det som en specifik scene med {children} i den. Vi er på afdeling {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Testpunkt {index}/{total}: "{title}". Underordnede punkter: {children}. Når du gennemgår, skal du huske titlen først og derefter udfylde detaljerne.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Samlet anmeldelse: Vi har lige lært skelettet af "{topic}" at kende. Det anbefales, at du scanner hele billedet igen, markerer to eller tre punkter, som du stadig ikke kender, og starter der næste gang.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Gennemgang af konklusion: Kan du genfortælle hovedpunkterne ved at lukke bogen "{topic}"? Hvis en sektion sidder fast, skal du bare gå tilbage til sektionen på kortet og gennemgå den igen.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Forberedelse og afslutning af lektionen: Når du lærer "{topic}" til "{audience}", kan du følge rækkefølgen på kortet: åbning - udvidelse - lukning. Du kan også opdele en bestemt gren i klassespørgsmål.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Brug én sætning til at beskrive emnet eller ændringskravene, og generer og juster kortet intelligent',
   'canvas.mindMapSideToolbar.documentSummary': 'Dokumentoversigt',
-  'fileCenter.intro': 'En pakke er en samling af kilder organiseret for det aktuelle diagram. Når du tilføjer filer, noter eller websider, fuldender diagrammet automatisk grene baseret på disse kilder.',
+  'fileCenter.intro':
+    'En pakke er en samling af kilder organiseret for det aktuelle diagram. Når du tilføjer filer, noter eller websider, fuldender diagrammet automatisk grene baseret på disse kilder.',
   'fileCenter.defaultPackageName': 'Unavngiven datapakke',
   'fileCenter.packageNameLabel': 'Pakkenavn',
   'fileCenter.createPackage': 'Opret en pakke',
   'fileCenter.deletePackage': 'Slet pakke',
-  'fileCenter.confirmDeletePackage': 'Vil du slette denne pakke og alle dens kilder? Denne handling kan ikke fortrydes.',
+  'fileCenter.confirmDeletePackage':
+    'Vil du slette denne pakke og alle dens kilder? Denne handling kan ikke fortrydes.',
   'fileCenter.corpusStatus': 'Indekserede {completed}/{total} kilder',
   'fileCenter.noSources': 'Ingen kilde endnu, tilføj venligst nedenfor.',
   'fileCenter.addSource': 'tilføje kilde',
@@ -1236,7 +1469,8 @@ export default {
   'fileCenter.pastePlaceholder': 'Indsæt noter eller tekst som kilde...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Indsæt eller indtast teksten på websiden som kilde...',
-  'fileCenter.saveDiagramForRag': 'Gem venligst skemaet først for at tilknytte pakken og aktivere RAG-hentning.',
+  'fileCenter.saveDiagramForRag':
+    'Gem venligst skemaet først for at tilknytte pakken og aktivere RAG-hentning.',
   'fileCenter.statusReady': 'Klar · RAG aktiveret',
   'fileCenter.statusPending': 'Tilføjet',
   'fileCenter.statusIndexing': 'Indekserer...',
@@ -1244,7 +1478,8 @@ export default {
   'fileCenter.statusFailed': 'svigte',
   'fileCenter.chunkingTooltip': 'Chunking motorer og tilstande (H = Hierarki)',
   'fileCenter.featureDisabledTitle': 'Vidensrum er ikke aktiveret',
-  'fileCenter.featureDisabledHint': 'Dokumentoversigter er tilgængelige, når funktionen Knowledge Space er aktiveret.',
+  'fileCenter.featureDisabledHint':
+    'Dokumentoversigter er tilgængelige, når funktionen Knowledge Space er aktiveret.',
   'fileCenter.createFailed': 'Kunne ikke oprette pakke',
   'fileCenter.updateFailed': 'Kunne ikke opdatere pakken',
   'fileCenter.deleteFailed': 'Sletning mislykkedes',
@@ -1253,10 +1488,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Luk omrids',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Intet nodeindhold endnu',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI intelligent generation',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Dobbeltklik på nodeteksten for at ændre den direkte i realtid.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Brug omridset til at redigere kortstrukturen, træk og slip for at justere rækkefølgen, og indsæt flere linjer for at tilføje dem i batches.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Træk og slip for at justere rækkefølgen; læg det over/under knudepunktet for søskendetransposition, og sæt det i midten for børneknude',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Efter at have valgt noden og indsat flere tekstlinjer, kan noder på samme niveau tilføjes i batches',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Dobbeltklik på nodeteksten for at ændre den direkte i realtid.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Brug omridset til at redigere kortstrukturen, træk og slip for at justere rækkefølgen, og indsæt flere linjer for at tilføje dem i batches.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Træk og slip for at justere rækkefølgen; læg det over/under knudepunktet for søskendetransposition, og sæt det i midten for børneknude',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Efter at have valgt noden og indsat flere tekstlinjer, kan noder på samme niveau tilføjes i batches',
   'canvas.mindMapPaste.inserted': '{count} søskendenoder indsat',
   'canvas.mindMapPaste.truncated': 'Grænsen er overskredet, kun de første 50 rækker indsat',
   'canvas.mindMapSideToolbar.realtimeSync': 'Synkronisering i realtid',
@@ -1266,40 +1505,53 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'slette filial',
   'canvas.mindMapSideToolbar.expandBranch': 'Udvid gren',
   'canvas.mindMapSideToolbar.collapseBranch': 'tæt gren',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Baseret på det aktuelle emne kan du intelligent udvide mindmap-strukturen i én sætning.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Baseret på det aktuelle emne kan du intelligent udvide mindmap-strukturen i én sætning.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Åbn det hule beslagsdiagram',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Forlad det udhulede beslagdiagram',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Gendan til fuldt billede',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'gendan ikon',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Restore vil overskrive det aktuelle billede med billedet, før det går i hulning. De udhulede noder vil blive udfyldt, og den tekst, du har ændret, vil blive dækket til. Fortsætte?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Vælg en metode til at skabe et udhulet stilladsdiagram, egnet til øvelse og gennemgang i klasseværelset.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Restore vil overskrive det aktuelle billede med billedet, før det går i hulning. De udhulede noder vil blive udfyldt, og den tekst, du har ændret, vil blive dækket til. Fortsætte?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Vælg en metode til at skabe et udhulet stilladsdiagram, egnet til øvelse og gennemgang i klasseværelset.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Lad alt stå tomt',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Bortset fra det centrale tema er alle andre noder udhulet, og referencesvarene vises under diagrammet.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Bortset fra det centrale tema er alle andre noder udhulet, og referencesvarene vises under diagrammet.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Udhul alle noder',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Tilfældigt efterladt tomt',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Systemet udhuler automatisk omkring 20 % af knudepunkterne tilfældigt, og referencesvaret vises under diagrammet.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} noder er blevet udhulet · Esc for at lukke',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Systemet udhuler automatisk omkring 20 % af knudepunkterne tilfældigt, og referencesvaret vises under diagrammet.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} noder er blevet udhulet · Esc for at lukke',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Brugerdefineret udhulning',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Musen bliver til en hammer, klik på noden for at udhule den; klik igen for at gendanne.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Musen bliver til en hammer, klik på noden for at udhule den; klik igen for at gendanne.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Åbnet · Udhulede {count} noder',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'I hulningstilstand · Klik venligst på noden på lærredet',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'I hulningstilstand · Klik venligst på noden på lærredet',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Brugerdefineret knockout-tilstand',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Klik på noden for at udhule, klik igen for at gendanne · {count} er blevet udhulet · Esc for at afslutte',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Klik på noden for at udhule, klik igen for at gendanne · {count} er blevet udhulet · Esc for at afslutte',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Slutte',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Den centrale knude og strukturknude kan ikke udhules',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Den centrale knude og strukturknude kan ikke udhules',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Udhulede noder',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Tilfældigt udhule noder',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Gendan nodetekst',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Skjul referencesvar',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Gem referencesvar',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Når den er lukket, vises svaret ikke på lærredet i knockout-området',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Når den er lukket, vises svaret ikke på lærredet i knockout-området',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Lærredsreferencesvar',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'vise',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'skjule',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Genvejstast: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Åbn MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Opret undersøgelsesark med et enkelt klik for at gøre gennemgangen mere effektiv',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Eksporter til PNG eller PDF, udskriv og del med eleverne til praksis.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Opret undersøgelsesark med et enkelt klik for at gøre gennemgangen mere effektiv',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Eksporter til PNG eller PDF, udskriv og del med eleverne til praksis.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'vidste',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Husk det ikke igen',
   'diagram.flow.newCause': 'nye grunde',
@@ -1378,7 +1630,8 @@ export default {
   'editor.unsavedChanges': 'Der er ikke-gemte ændringer',
   'editor.savedSuccess': 'gemt',
   'editor.saveNeedsLogin': 'Log venligst ind og gem',
-  'editor.saveWaitForGeneration': 'Vent venligst, indtil AI-genereringen er fuldført, før du gemmer.',
+  'editor.saveWaitForGeneration':
+    'Vent venligst, indtil AI-genereringen er fuldført, før du gemmer.',
   'editor.saveBlockedSubgraphPreview': 'Overtag eller kasser AI-underbilledet, før du gemmer.',
   'editor.saveBlockedCollabActive': 'Gem ændringer efter samarbejdssession under live samarbejde',
   'editor.saveBlockedCollabGuest': 'Kun værten kan gemme under samarbejdet',
@@ -1390,7 +1643,8 @@ export default {
   'editor.redo': 'Gentag',
   'editor.saveDiagram': 'Gem diagram',
   'editor.selectDiagramType': 'Vælg diagramtype',
-  'editor.slotsFull': 'Pladsen er fuld, og automatisk lagring er ikke mulig. Slet venligst eksisterende ikoner for at frigøre plads.',
+  'editor.slotsFull':
+    'Pladsen er fuld, og automatisk lagring er ikke mulig. Slet venligst eksisterende ikoner for at frigøre plads.',
   'editor.undo': 'Ophæve',
   'editor.zoomIn': 'forstørre',
   'editor.zoomOut': 'zoome ud',
@@ -1415,6 +1669,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'boblediagram',
   'landing.diagramGrid.circle_map.desc': 'Associér',
   'landing.diagramGrid.circle_map.title': 'cirkeldiagram',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'Opbygning af vidensystem',
   'landing.diagramGrid.concept_map.title': 'koncept kort',
   'landing.diagramGrid.double_bubble_map.desc': 'sammenligne og kontrast',
@@ -1430,7 +1685,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'trædiagram',
   'landing.diagramGrid.voice_notes.desc': 'Optagelse genereret kort',
   'landing.diagramGrid.voice_notes.title': 'Stemmenoter',
-  'landing.template.freePlaceholder': 'Beskriv emnet eller de strukturelle krav, såsom grene, trin, kategorier...eller vælg en illustrationsskabelon nedefra',
+  'landing.template.freePlaceholder':
+    'Beskriv emnet eller de strukturelle krav, såsom grene, trin, kategorier...eller vælg en illustrationsskabelon nedefra',
   'landing.template.slot.criterion': 'Klassificeringskriterier',
   'landing.template.slot.event': 'tilfælde',
   'landing.template.slot.itemA': 'Ting A',
@@ -1453,7 +1709,8 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Samarbejd sammen',
   'mindgraphLanding.import': 'importere',
   'mindgraphLanding.languageMenuTitle': 'Sprog (grænseflade synkroniseret med AI-output)',
-  'mindgraphLanding.inputPlaceholder': 'Beskriv dit ikon, eller vælg en specifik ikonskabelon nedenfor...',
+  'mindgraphLanding.inputPlaceholder':
+    'Beskriv dit ikon, eller vælg en specifik ikonskabelon nedenfor...',
   'mindgraphLanding.join': 'være med',
   'mindgraphLanding.joinFailed': 'Kunne ikke deltage',
   'mindgraphLanding.joinPresentationFailed': 'Kunne ikke deltage i demoen',
@@ -1462,10 +1719,12 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Kan ikke indlæse session på campus',
   'mindgraphLanding.networkError': 'netværksfejl',
   'mindgraphLanding.networkErrorJoin': 'Netværksfejl, tilslutning mislykkedes',
-  'mindgraphLanding.orgSessionsEmpty': 'Der er i øjeblikket ingen samarbejdssessioner på campus at deltage i (kolleger skal have "samarbejde på campus" slået til).',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Der er i øjeblikket ingen samarbejdssessioner på campus at deltage i (kolleger skal have "samarbejde på campus" slået til).',
   'mindgraphLanding.participantsOnline': '{n} personer online',
   'mindgraphLanding.schoolCollab': 'Samarbejde på campus',
-  'mindgraphLanding.sharedCodeHint': 'Indtast invitationskoden (xxx-xxx) for at deltage i den anden parts samarbejdssession.',
+  'mindgraphLanding.sharedCodeHint':
+    'Indtast invitationskoden (xxx-xxx) for at deltage i den anden parts samarbejdssession.',
   'mindgraphLanding.sharedCollab': 'Samarbejd sammen',
   'mindgraphLanding.joinDiagramEdit': 'Tilføj ikoneditor',
   'mindgraphLanding.welcome': '{username}Hej, jeg er MindGraph AI-tænkediagramassistent',
@@ -1475,7 +1734,8 @@ export default {
   'canvasPage.collabParticipantsAria': 'Samarbejdsdeltagere',
   'canvasPage.collabConnected': 'Forbundet',
   'canvas.topBar.viewOnly': 'Kun visning',
-  'canvas.share.readOnlyBar': '{name} er ved at blive redigeret og er i øjeblikket skrivebeskyttet.',
+  'canvas.share.readOnlyBar':
+    '{name} er ved at blive redigeret og er i øjeblikket skrivebeskyttet.',
   'canvasPage.collabParticipantsMore': 'Mere',
   'canvas.ribbon.file': 'dokument',
   'canvas.ribbon.nodes': 'node',
@@ -1521,6 +1781,14 @@ export default {
   'canvas.ribbon.tabResearchHint': 'Intra-skole og tværgående samarbejde',
   'canvas.ribbon.tip.structure': 'Skift afbalanceret eller højrevoksende layout',
   'canvas.ribbon.tip.save': 'Gem dette mindmap og optag en historisk version',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Ryd lærredet og vend tilbage til det tomme kort',
   'canvas.ribbon.tip.formatPainter': 'Kopier nodestilen og klik på andre noder',
   'canvas.ribbon.tip.appearance': 'Skift farver og kortstil',
@@ -1550,13 +1818,15 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Del til undervisnings- og forskningsforeningen',
   'canvas.ribbon.shareToSeminarTip': 'Send det aktuelt gemte kort til et igangværende seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'Der er endnu ingen igangværende undervisningsseminarer',
-  'canvas.ribbon.shareToSeminarHint': 'Start eller deltag i et undervisningsseminar om MindMate først, og kom derefter tilbage for at dele dette kort.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start eller deltag i et undervisningsseminar om MindMate først, og kom derefter tilbage for at dele dette kort.',
   'canvas.ribbon.shareToSeminarConfirm': 'dele',
   'canvas.ribbon.shareToSeminarNote': 'PS (valgfrit)',
   'canvas.ribbon.shareToSeminarDone': 'Delt med "{title}"',
   'canvas.ribbon.shareToSeminarFailed': 'Deling mislykkedes. Prøv venligst igen',
   'canvas.ribbon.shareToSeminarNeedSave': 'Gem venligst dette kort først',
-  'canvas.ribbon.shareToSeminarLogin': 'Du skal logge ind for at dele til undervisnings- og forskningsforum',
+  'canvas.ribbon.shareToSeminarLogin':
+    'Du skal logge ind for at dele til undervisnings- og forskningsforum',
   'canvas.ribbon.tip.bold': 'Gør den valgte nodetekst fed',
   'canvas.ribbon.tip.italic': 'Sæt valgt nodetekst til kursiv',
   'canvas.ribbon.tip.alignLeft': 'Nodetekst venstrejusteret',
@@ -1582,7 +1852,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Snapshot er blevet omdøbt',
   'canvas.ribbon.historyRenameFailed': 'Omdøbning mislykkedes. Prøv venligst igen',
   'canvas.ribbon.historyDelete': 'Slet snapshot',
-  'canvas.ribbon.historyDeleteConfirm': 'Er du sikker på, at du vil slette "{name}"? Denne handling kan ikke fortrydes.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'Er du sikker på, at du vil slette "{name}"? Denne handling kan ikke fortrydes.',
   'canvas.ribbon.historyEmpty': 'Efter lagring vil den historiske version blive vist her',
   'canvas.ribbon.historyRestoreUndo': 'Før du gendanner den aktuelle version',
   'canvas.ribbon.groupDanger': 'nulstilles',
@@ -1615,12 +1886,14 @@ export default {
   'canvas.ribbon.docGenerate': 'Dokumentgenerering',
   'canvas.ribbon.webGenerate': 'Generering af weblinks',
   'canvas.ribbon.voiceSummary': 'Optagelsesoversigt',
-  'canvas.ribbon.sourceLocked': 'Det aktuelle kort har brugt {source} som kilde. Opret et nyt kort, før du skifter til en anden generationsmetode.',
+  'canvas.ribbon.sourceLocked':
+    'Det aktuelle kort har brugt {source} som kilde. Opret et nyt kort, før du skifter til en anden generationsmetode.',
   'canvas.ribbon.sourceKind.doc': 'dokument',
   'canvas.ribbon.sourceKind.web': 'Weblink',
   'canvas.ribbon.sourceKind.voice': 'indspilning',
   'canvas.ribbon.assocLine': 'tilhørende linje',
-  'canvas.ribbon.assocLineHint': 'Klik på en anden node for at oprette forbindelse. Esc eller tomt lærred for at annullere.',
+  'canvas.ribbon.assocLineHint':
+    'Klik på en anden node for at oprette forbindelse. Esc eller tomt lærred for at annullere.',
   'canvas.ribbon.assocLineSameSide': 'Associeringslinjer kan kun forbinde noder på samme side',
   'canvas.ribbon.assocLineDelete': 'Slet tilknyttede linjer',
   'canvas.ribbon.summary': 'oversigt',
@@ -1628,15 +1901,20 @@ export default {
   'canvas.ribbon.insertIcon': 'ikon',
   'canvas.ribbon.insertLink': 'Forbindelse',
   'canvas.ribbon.makeLearningSheet': 'Lav et studieark',
-  'canvas.ribbon.makeLearningSheetHint': 'Opret undersøgelsesark med et enkelt klik for at gøre gennemgangen mere effektiv',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Opret undersøgelsesark med et enkelt klik for at gøre gennemgangen mere effektiv',
   'canvas.dragPractice.toolbar': 'Træk og slip øvelse',
-  'canvas.dragPractice.toolbarTip': 'Træk-og-slip færdiggørelse i klasseværelset: uafhængig udhuling, træk ordstykker tilbage i billedet til inspektion',
+  'canvas.dragPractice.toolbarTip':
+    'Træk-og-slip færdiggørelse i klasseværelset: uafhængig udhuling, træk ordstykker tilbage i billedet til inspektion',
   'canvas.dragPractice.title': 'Træk og slip øvelse',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Klik på noden for at gøre den tom · {count} valgt · Klik nedenfor for at starte, når du er færdig',
-  'canvas.dragPractice.pickThenStart': 'Klik venligst på noden for at indstille den som et tomt rum, og klik derefter på "Start Practice" i højre side',
+  'canvas.dragPractice.pickHint':
+    'Klik på noden for at gøre den tom · {count} valgt · Klik nedenfor for at starte, når du er færdig',
+  'canvas.dragPractice.pickThenStart':
+    'Klik venligst på noden for at indstille den som et tomt rum, og klik derefter på "Start Practice" i højre side',
   'canvas.dragPractice.start': 'Begynd at øve dig',
   'canvas.dragPractice.restart': 'genstart',
   'canvas.dragPractice.restarted': 'Øvelsen er blevet genstartet',
@@ -1644,16 +1922,19 @@ export default {
   'canvas.dragPractice.allDone': 'Alt færdigt, fantastisk!',
   'canvas.dragPractice.needBlanks': 'Vælg venligst mindst én øvelsesplads først',
   'canvas.dragPractice.fullBlankTitle': 'udhule det hele',
-  'canvas.dragPractice.fullBlankDesc': 'Behold den centrale knude, og indstil resten til tom før start',
+  'canvas.dragPractice.fullBlankDesc':
+    'Behold den centrale knude, og indstil resten til tom før start',
   'canvas.dragPractice.randomTitle': 'tilfældig udhulning',
-  'canvas.dragPractice.randomDesc': 'Start med at vælge nogle noder tilfældigt som ledige stillinger.',
+  'canvas.dragPractice.randomDesc':
+    'Start med at vælge nogle noder tilfældigt som ledige stillinger.',
   'canvas.dragPractice.customTitle': 'Manuelt klik',
   'canvas.dragPractice.customDesc': 'Klik på en tom plads på lærredet for at begynde at øve',
   'canvas.dragPractice.protectedNode': 'Centerknudepunkter kan ikke bruges som øvelsesrum',
   'canvas.dragPractice.emptyNode': 'Tomme noder kan ikke bruges som øvelsespladser',
   'canvas.ribbon.selectTwoNodes': 'Vælg venligst to noder først',
   'canvas.ribbon.insertComingSoon': 'Indsættelsesmuligheden vil snart være tilgængelig',
-  'canvas.ribbon.summaryNeedSiblings': 'Vælg venligst på hinanden følgende noder under den samme overordnede node',
+  'canvas.ribbon.summaryNeedSiblings':
+    'Vælg venligst på hinanden følgende noder under den samme overordnede node',
   'canvas.ribbon.summaryDelete': 'Slet oversigt',
   'canvas.ribbon.linkName': 'navn',
   'canvas.ribbon.linkUrl': 'Link adresse',
@@ -1662,23 +1943,27 @@ export default {
   'canvas.ribbon.imageUrl': 'Billedadresse',
   'canvas.ribbon.imagePick': 'Vælg billede',
   'canvas.ribbon.imageInvalid': 'Indtast venligst en gyldig billedadresse, eller vælg en fil',
-  'canvas.ribbon.imageTooLarge': 'Billedet er for stort. Skift venligst til en mindre fil eller brug URL\'en',
+  'canvas.ribbon.imageTooLarge':
+    "Billedet er for stort. Skift venligst til en mindre fil eller brug URL'en",
   'canvas.ribbon.imageConfirm': 'tilføje billede',
   'canvas.ribbon.clearIcon': 'fjern ikon',
   'canvas.ribbon.openLink': 'åbent link',
   'canvas.ribbon.enlargeImage': 'Klik for at forstørre billedet',
   'canvas.ribbon.aiHero.doc.ribbon': 'Forfining af dokument',
   'canvas.ribbon.aiHero.doc.title': 'Upload dokumenter',
-  'canvas.ribbon.aiHero.doc.line1': 'Konverter dokumenter til mindmaps for intelligent at forfine nøglepunkter',
+  'canvas.ribbon.aiHero.doc.line1':
+    'Konverter dokumenter til mindmaps for intelligent at forfine nøglepunkter',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Webside for kortlæsning',
   'canvas.ribbon.aiHero.web.title': 'Weblink translitteration',
-  'canvas.ribbon.aiHero.web.line1': 'Indtast netværksforbindelsen og finjuster oversigten intelligent',
+  'canvas.ribbon.aiHero.web.line1':
+    'Indtast netværksforbindelsen og finjuster oversigten intelligent',
   'canvas.ribbon.aiHero.web.line2': '',
   'canvas.ribbon.aiHero.voice.ribbon': 'Møde artefakt',
   'canvas.ribbon.aiHero.voice.title': 'Slå realtidsoptagelse til',
   'canvas.ribbon.aiHero.voice.line1': 'Tale til tekst i realtid',
-  'canvas.ribbon.aiHero.voice.line2': 'Samtidig oversættelse og intelligent opsummering af nøglepunkter',
+  'canvas.ribbon.aiHero.voice.line2':
+    'Samtidig oversættelse og intelligent opsummering af nøglepunkter',
   'canvas.ribbon.aiHero.chat.ribbon': 'Chat import',
   'canvas.ribbon.aiHero.chat.title': 'Importer chathistorik',
   'canvas.ribbon.aiHero.chat.line1': 'Tilslut læseren ved hjælp af parringskoden',
@@ -1689,12 +1974,14 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Udhul beslaget',
   'canvas.ribbon.aiHero.learningSheet.title': 'Udhulet beslagdiagram',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Vælg tilfældig eller skræddersyet udhuling, velegnet til øvelse og gennemgang i klasseværelset',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Vælg tilfældig eller skræddersyet udhuling, velegnet til øvelse og gennemgang i klasseværelset',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'brainstorming',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI-brainstorming',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Vælg noden for at generere grenforslag',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'Tjek det og anvend det på kortet, eller træk det til lærredet.',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'Tjek det og anvend det på kortet, eller træk det til lærredet.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Skift dialog',
   'canvas.ribbon.aiHero.oneSentence.title': 'Modifikation af samtale',
   'canvas.ribbon.aiHero.oneSentence.line1': 'Beskriv emnet eller ændringsanmodningen i én sætning',
@@ -1713,15 +2000,18 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'indsætte',
   'canvas.hero.math.title': 'Indsæt formel',
-  'canvas.hero.math.line1': 'Brug formeltastaturet til at indtaste LaTeX, og skriv derefter noden efter bekræftelse.',
+  'canvas.hero.math.line1':
+    'Brug formeltastaturet til at indtaste LaTeX, og skriv derefter noden efter bekræftelse.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'samarbejde',
   'canvas.hero.collab.title': 'Online samarbejde',
-  'canvas.hero.collab.line1': 'Aktiver samarbejde inden for skole eller invitationskode for at invitere kolleger til at ændre billeder sammen',
+  'canvas.hero.collab.line1':
+    'Aktiver samarbejde inden for skole eller invitationskode for at invitere kolleger til at ændre billeder sammen',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Eksportere',
   'canvas.hero.worksheet.title': 'Eksporter til DOC/PDF',
-  'canvas.hero.worksheet.line1': 'Indstil studiearks overskrift og papirindstillinger, forhåndsvisning og eksport',
+  'canvas.hero.worksheet.line1':
+    'Indstil studiearks overskrift og papirindstillinger, forhåndsvisning og eksport',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galleri',
   'canvas.hero.slotFull.title': 'Galleriet er fyldt',
@@ -1736,11 +2026,13 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '"Skift tema til erhvervsuddannelser"',
   'canvas.voiceCommandGuide.example.delete_node': '"Slet den kinesiske filial"',
   'canvas.voiceCommandGuide.example.explain_node': '"Forklar Kina"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations': '"Foretag en foreningsanbefaling for denne node."',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations':
+    '"Foretag en foreningsanbefaling for denne node."',
   'canvas.gestureGuide.dragNode': 'mobil node',
   'canvas.gestureGuide.dragNodeHint': 'Træk en finger',
   'canvas.gestureGuide.slashDeleteHint': 'Stryg fra top til bund med én finger eller venstreklik',
-  'canvas.gestureGuide.slashSiblingHint': 'Stryg til venstre eller højre med én finger eller venstreklik',
+  'canvas.gestureGuide.slashSiblingHint':
+    'Stryg til venstre eller højre med én finger eller venstreklik',
   'canvas.gestureGuide.slashChild': 'Tilføj underordnet node',
   'canvas.gestureGuide.slashChildHint': 'Stryg fra bund til top med én finger eller venstreklik',
   'canvas.inlineRecPicker.prevPage': 'Forrige side',
@@ -1749,7 +2041,8 @@ export default {
   'canvas.topBar.shareCommunity': 'Del til fællesskabet',
   'canvas.hero.communityExport.ribbon': 'dele',
   'canvas.hero.communityExport.title': 'Del til fællesskabet',
-  'canvas.hero.communityExport.line1': 'Udfyld titlen og kategorien, generer et miniaturebillede og udgiv det',
+  'canvas.hero.communityExport.line1':
+    'Udfyld titlen og kategorien, generer et miniaturebillede og udgiv det',
   'canvas.hero.communityExport.line2': '',
   'canvas.hero.communityExport.editTitle': 'Rediger fællesskabsindlæg',
 } as const

@@ -130,8 +130,7 @@ export default {
   'admin.teachingDesignTemplate.replaceFile': '更換 Word 文件',
   'admin.teachingDesignTemplate.replaceOk': 'Word 文件已更新',
   'admin.teachingDesignTemplate.delete': '刪除模板',
-  'admin.teachingDesignTemplate.deleteConfirm':
-    '刪除後，已選擇該模板的學校將改用系統默認。確定刪除？',
+  'admin.teachingDesignTemplate.deleteConfirm': '刪除後無法恢復。確定刪除？',
   'admin.teachingDesignTemplate.deleteOk': '模板已刪除',
   'admin.teachingDesignTemplate.deleteFail': '刪除失敗',
   'admin.teachingDesignTemplate.saveOk': '模板已保存',
@@ -140,8 +139,7 @@ export default {
   'admin.teachingDesignTemplate.previewTitle': '預覽模板',
   'admin.teachingDesignTemplate.previewHint': '查看 Word 模板內容',
   'admin.teachingDesignTemplate.previewFail': '無法預覽該模板',
-  'admin.teachingDesignTemplate.schoolLabel': '教學設計模板',
-  'admin.teachingDesignTemplate.schoolHint': '該校老師導出 Word 時使用所選模板',
+  'admin.teachingDesignTemplate.optionBundled': '內置北師大模板',
   'admin.customLlm.sectionTitle': 'MindGraph 自定義 AI 服務器',
   'admin.customLlm.hint':
     '填寫學校自己的地址、密鑰和模型名即可；模型名會顯示在畫布上。默認繼續使用平臺 DashScope/Volcengine。',
@@ -161,9 +159,6 @@ export default {
   'admin.customLlm.probeFail': '連接失敗，請檢查協議、地址、密鑰和模型名稱。',
   'admin.customLlm.memberOverride':
     '成員若在外掛裡設定了自訂大模型，則該成員的文字類 AI 優先使用成員通道。',
-  'admin.teachingDesignTemplate.optionSystem': '跟隨系統（當前模板）',
-  'admin.teachingDesignTemplate.optionBundled': '內置北師大模板',
-  'admin.teachingDesignTemplate.optionUploaded': '{filename}（已上傳）',
   'admin.featureDevTab': '新功能開發',
   'admin.newFeaturesTab': '新功能',
   'admin.kittyLlmopsTab': 'Kitty 編排',
@@ -1499,6 +1494,7 @@ export default {
   'admin.database.pgAnalyzeError': '分析 PG 轉儲失敗',
   'admin.database.pgAnalysisResult': 'PG 轉儲分析',
   'admin.database.pgSkippedTables': '跳過的表',
+  'admin.database.pgUncoveredTables': '未納入合併的表',
   'admin.database.pgStagingRows': '轉儲行數',
   'admin.database.pgLiveRows': '線上行數',
   'admin.database.pgClearOrphans': '先清理孤立數據',

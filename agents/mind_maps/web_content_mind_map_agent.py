@@ -2,7 +2,8 @@
 Content mind map agent — generates mind map specs from extracted text.
 
 Used by Document Summary (document prompt) and Chrome/web flows (web prompt).
-Uses Express (DashScope DeepSeek V4.1 Flash).
+Document sources use the Qwen generation route, which follows the current
+Qwen Flash id. Web sources stay on Express.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -30,24 +31,48 @@ _PROMPT_TYPE_BY_SOURCE: dict[str, str] = {
     "document": "document_content_generation",
 }
 
+# ``qwen`` resolves through QWEN_MODEL_GENERATION (currently qwen3.8-flash).
+_MODEL_BY_SOURCE: dict[str, str] = {
+    "web": "express",
+    "document": "qwen",
+}
+
+_RETRY_RULE_ZH_DOCUMENT = (
+    "请重新生成：主分支必须为 4～8 个，并尽量按原文层级组织；"
+    "只有原文一级结构超出该范围时才做最小合并或下沉；每个主分支至少包含一个子项。"
+)
+_RETRY_RULE_ZH_WEB = "请重新生成：主分支必须为 4～8 个，内容较多时先归纳为主题再分组；每个主分支至少包含一个子项。"
+_RETRY_RULE_EN_DOCUMENT = (
+    "Regenerate with 4 to 8 main branches and follow the source hierarchy. "
+    "Merge or promote levels only when the source top level is outside that range, "
+    "and give every main branch at least one sub-item."
+)
+_RETRY_RULE_EN_WEB = (
+    "Regenerate with 4 to 8 main branches, grouping detailed sections under broader themes, "
+    "and give every main branch at least one sub-item."
+)
+
 
 def _with_validation_feedback(
     generation_instructions: Optional[str],
     validation_msg: str,
     language: str,
+    source_kind: ContentSourceKind = "web",
 ) -> str:
     """Append the failed validation rule so the retry can correct its structure."""
-    if is_chinese_prompt_shell_language(language):
-        feedback = (
-            f"重要：上一次生成未通过校验：{validation_msg}。"
-            "请重新生成：主分支必须为 4～8 个，内容较多时先归纳为主题再分组；每个主分支至少包含一个子项。"
-        )
+    chinese_shell = is_chinese_prompt_shell_language(language)
+    if chinese_shell and source_kind == "document":
+        retry_rule = _RETRY_RULE_ZH_DOCUMENT
+    elif chinese_shell:
+        retry_rule = _RETRY_RULE_ZH_WEB
+    elif source_kind == "document":
+        retry_rule = _RETRY_RULE_EN_DOCUMENT
     else:
-        feedback = (
-            f"IMPORTANT: The previous answer failed validation: {validation_msg}. "
-            "Regenerate with 4 to 8 main branches, grouping detailed sections under broader themes, "
-            "and give every main branch at least one sub-item."
-        )
+        retry_rule = _RETRY_RULE_EN_WEB
+    if chinese_shell:
+        feedback = f"重要：上一次生成未通过校验：{validation_msg}。{retry_rule}"
+    else:
+        feedback = f"IMPORTANT: The previous answer failed validation: {validation_msg}. {retry_rule}"
     return append_audience_instructions(generation_instructions or "", feedback)
 
 
@@ -100,13 +125,14 @@ class WebContentMindMapAgent(MindMapAgent):
             spec = canonicalize_mind_map_spec(spec)
             is_valid, validation_msg = self.validate_output(spec)
             if not is_valid:
-                logger.warning("ContentMindMapAgent: validation failed, retrying once: %s", validation_msg)
+                logger.warning("WebContentMindMapAgent: validation failed, retrying once: %s", validation_msg)
                 retry_spec, retry_warnings = await self._spec_from_extracted_content(
                     **llm_kwargs,
                     generation_instructions=_with_validation_feedback(
                         generation_instructions,
                         validation_msg,
                         language,
+                        source_kind,
                     ),
                 )
                 if retry_spec:
@@ -158,7 +184,7 @@ class WebContentMindMapAgent(MindMapAgent):
         generation_instructions: Optional[str] = None,
     ) -> Tuple[Optional[Dict[str, Any]], Optional[List[str]]]:
         """Call LLM to build mind map spec from extracted text."""
-        prompt_type = _PROMPT_TYPE_BY_SOURCE.get(source_kind, "web_content_generation")
+        prompt_type = _PROMPT_TYPE_BY_SOURCE[source_kind]
         system_prompt = get_prompt("mind_map", language, prompt_type)
         if not system_prompt:
             return None, None
@@ -177,7 +203,7 @@ class WebContentMindMapAgent(MindMapAgent):
 
         response = await llm_service.chat(
             prompt=user_block,
-            model="express",
+            model=_MODEL_BY_SOURCE[source_kind],
             system_message=system_prompt,
             max_tokens=4000,
             temperature=0.9,
@@ -215,7 +241,3 @@ class WebContentMindMapAgent(MindMapAgent):
                 spec.pop("_recovery_warnings", None)
                 spec.pop("_recovered_count", None)
         return spec, recovery_warnings
-
-
-# Prefer this name in new code; WebContentMindMapAgent kept for import stability.
-ContentMindMapAgent = WebContentMindMapAgent

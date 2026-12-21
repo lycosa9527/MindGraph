@@ -17,6 +17,11 @@ import type { DiagramExportFlowNode } from '@/utils/diagramExportContentBounds'
 import { withDiagramExportContentFrame } from '@/utils/diagramExportContentFrame'
 import { prepareLearningSheetAnswersForFit } from '@/utils/diagramExportLearningSheet'
 import { prepareDiagramCanvasForRasterCapture } from '@/utils/diagramExportPrep'
+import {
+  beginExportSavePrompt,
+  canvasExportSuggestedFilename,
+  clearPendingExportSave,
+} from '@/utils/exportSavePicker'
 import { mergeCanvasExportOptions } from '@/utils/mergeCanvasExportOptions'
 
 type FitApi = {
@@ -58,6 +63,7 @@ export interface DiagramCanvasEventBusContext {
   capturePngBlob: () => Promise<Blob>
   copyPngToClipboard: (blobSource: Promise<Blob>) => Promise<void>
   getExportContainer: () => HTMLElement | null
+  getExportTitle: () => string
   regenerateForNodeIfNeeded: (nodeId: string) => void
 }
 
@@ -124,6 +130,7 @@ export function useDiagramCanvasEventBus(): {
       capturePngBlob,
       copyPngToClipboard,
       getExportContainer,
+      getExportTitle,
       regenerateForNodeIfNeeded,
     } = ctx
 
@@ -269,91 +276,104 @@ export function useDiagramCanvasEventBus(): {
         // Worksheet headers only when the payload opts in (打印学习单 commit).
         const mergedOptions = mergeCanvasExportOptions(options ?? canvasExportStore.exportOptions)
 
-        if (format === 'mg') {
-          await canvasExportStore.runExportSession(async () => {
-            await exportByFormat(format, mergedOptions)
-          })
-          return
-        }
-
-        // Compare worksheets already hold left/right rasters — do not re-fit the live
-        // canvas (that path is single-diagram and can race with the pair payload).
-        const isCompareExport = Boolean(
-          mergedOptions.comparePair?.left &&
-          mergedOptions.comparePair?.right &&
-          mergedOptions.worksheetText?.worksheetMode === 'compare'
-        )
-        if (isCompareExport) {
-          await canvasExportStore.runExportSession(async () => {
-            await exportByFormat(format, mergedOptions)
-          })
-          return
-        }
-
-        async function runFittedVisualExport<T>(
-          run: () => Promise<T>,
-          asShown = false,
-          contentFrame = true
-        ): Promise<T> {
-          const savedViewport = getViewport()
-          const restoreAnswers = await prepareLearningSheetAnswersForFit(
-            diagramStore,
-            mergedOptions,
-            asShown
+        if (format !== 'clipboard' && mergedOptions.librarySave !== 'only') {
+          const prepared = await beginExportSavePrompt(
+            canvasExportSuggestedFilename(getExportTitle(), format)
           )
-          let restoreViewportHere = false
-          try {
-            // Fit-to-window paints a large diagram at a tiny zoom, then the PNG
-            // upscales that bitmap. Frame the capture at the diagram's own size
-            // so the output pixels grow with the map. The frame puts the camera back.
-            // A4 documents keep the fitted window: the page caps the raster anyway.
-            await prepareDiagramCanvasForRasterCapture(undefined, {
-              promptLanguage: uiStore.promptLanguage,
-            })
-            const container = getExportContainer()
-            if (!container || !contentFrame) {
-              restoreViewportHere = true
-              await fitApi.fitForExport()
-              return await runWithExportVisualMode(uiStore, container, mergedOptions, run)
-            }
-            return await withDiagramExportContentFrame(
-              {
-                container,
-                nodes: getNodes() as unknown as DiagramExportFlowNode[],
-                setViewport,
-                setMinZoom,
-                savedViewport,
-                whenUnmeasured: () => fitApi.fitForExport(),
-              },
-              () => runWithExportVisualMode(uiStore, container, mergedOptions, run)
-            )
-          } finally {
-            restoreAnswers()
-            if (restoreViewportHere) {
-              setViewport(savedViewport, { duration: ANIMATION.DURATION_FAST })
-            }
+          if (prepared === 'cancelled') {
+            return
           }
         }
 
-        if (format === 'clipboard') {
-          // Start clipboard.write in this turn (user gesture) with a Promise
-          // that resolves after fit + color/B&W visual mode + PNG capture.
-          const blobPromise = canvasExportStore.runExportSession(() =>
-            runFittedVisualExport(() => capturePngBlob(), true)
-          )
-          await copyPngToClipboard(blobPromise)
-          return
-        }
-
-        await canvasExportStore.runExportSession(() =>
-          runFittedVisualExport(
-            async () => {
+        try {
+          if (format === 'mg') {
+            await canvasExportStore.runExportSession(async () => {
               await exportByFormat(format, mergedOptions)
-            },
-            isCanvasShownImageExport(format),
-            !isA4DocumentExport(format)
+            })
+            return
+          }
+
+          // Compare worksheets already hold left/right rasters — do not re-fit the live
+          // canvas (that path is single-diagram and can race with the pair payload).
+          const isCompareExport = Boolean(
+            mergedOptions.comparePair?.left &&
+            mergedOptions.comparePair?.right &&
+            mergedOptions.worksheetText?.worksheetMode === 'compare'
           )
-        )
+          if (isCompareExport) {
+            await canvasExportStore.runExportSession(async () => {
+              await exportByFormat(format, mergedOptions)
+            })
+            return
+          }
+
+          async function runFittedVisualExport<T>(
+            run: () => Promise<T>,
+            asShown = false,
+            contentFrame = true
+          ): Promise<T> {
+            const savedViewport = getViewport()
+            const restoreAnswers = await prepareLearningSheetAnswersForFit(
+              diagramStore,
+              mergedOptions,
+              asShown
+            )
+            let restoreViewportHere = false
+            try {
+              // Fit-to-window paints a large diagram at a tiny zoom, then the PNG
+              // upscales that bitmap. Frame the capture at the diagram's own size
+              // so the output pixels grow with the map. The frame puts the camera back.
+              // A4 documents keep the fitted window: the page caps the raster anyway.
+              await prepareDiagramCanvasForRasterCapture(undefined, {
+                promptLanguage: uiStore.promptLanguage,
+              })
+              const container = getExportContainer()
+              if (!container || !contentFrame) {
+                restoreViewportHere = true
+                await fitApi.fitForExport()
+                return await runWithExportVisualMode(uiStore, container, mergedOptions, run)
+              }
+              return await withDiagramExportContentFrame(
+                {
+                  container,
+                  nodes: getNodes() as unknown as DiagramExportFlowNode[],
+                  setViewport,
+                  setMinZoom,
+                  savedViewport,
+                  whenUnmeasured: () => fitApi.fitForExport(),
+                },
+                () => runWithExportVisualMode(uiStore, container, mergedOptions, run)
+              )
+            } finally {
+              restoreAnswers()
+              if (restoreViewportHere) {
+                setViewport(savedViewport, { duration: ANIMATION.DURATION_FAST })
+              }
+            }
+          }
+
+          if (format === 'clipboard') {
+            // Start clipboard.write in this turn (user gesture) with a Promise
+            // that resolves after fit + color/B&W visual mode + PNG capture.
+            const blobPromise = canvasExportStore.runExportSession(() =>
+              runFittedVisualExport(() => capturePngBlob(), true)
+            )
+            await copyPngToClipboard(blobPromise)
+            return
+          }
+
+          await canvasExportStore.runExportSession(() =>
+            runFittedVisualExport(
+              async () => {
+                await exportByFormat(format, mergedOptions)
+              },
+              isCanvasShownImageExport(format),
+              !isA4DocumentExport(format)
+            )
+          )
+        } finally {
+          clearPendingExportSave()
+        }
       })
     )
 

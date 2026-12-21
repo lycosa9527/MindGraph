@@ -9,7 +9,7 @@ import asyncio
 import logging
 import tempfile
 from pathlib import Path
-from typing import Optional, Tuple
+from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import Response
@@ -20,7 +20,6 @@ from agents.mind_maps.web_content_mind_map_agent import WebContentMindMapAgent
 from config.database import get_async_db
 from config.settings import config
 from models import (
-    CanvasDocumentMindmapRequest,
     GenerateMindmapFromPackageRequest,
     Messages,
     WebContentGenerateRequest,
@@ -44,7 +43,6 @@ from services.features.voice_notes_markdown import strip_voice_notes_markdown_me
 from services.knowledge.document_processor import DocumentProcessor
 from services.knowledge.doc_summary_ingest import DocSummaryIngestService
 from services.knowledge.doc_summary_limits import (
-    DOC_SUMMARY_MAX_INPUT_CHARS,
     DocSummaryContentTooLongError,
     DocSummaryStorageConflictError,
     content_exceeds_model_input,
@@ -65,7 +63,6 @@ from services.knowledge.package_rag_scope import (
     resolve_diagram_rag_scope,
     resolve_package_rag_scope_by_id,
 )
-from services.knowledge.url_page_fetch import fetch_url_page_text as _fetch_url_page_text
 from services.learning_space.ai_gate import assert_student_ai_capability
 from services.admin.user_usage_activity import schedule_user_usage_activity
 from services.monitoring.module_activity import schedule_module_activity, track_module_activity
@@ -102,12 +99,7 @@ router = APIRouter(tags=["api"])
 
 _SAVE_LIMIT_REACHED = "__limit_reached__"
 _MAX_IMAGE_BYTES = 10 * 1024 * 1024
-_MAX_DOC_BYTES = 20 * 1024 * 1024
 _ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
-_ALLOWED_DOC_TYPES = {
-    "application/pdf",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-}
 
 
 def _image_content_type(upload: UploadFile) -> str:
@@ -127,20 +119,15 @@ def _image_content_type(upload: UploadFile) -> str:
     return by_suffix.get(suffix, "")
 
 
-async def _resolve_canvas_page_content(req: CanvasDocumentMindmapRequest) -> Tuple[str, Optional[str], Optional[str]]:
-    """Resolve text content from paste/upload or by fetching a URL."""
-    content = (req.page_content or "").strip()
-    title = req.page_title
-    page_url = (req.page_url or "").strip() or None
-
-    if content:
-        return content, title, page_url
-
-    if page_url:
-        fetched_content, fetched_title = await _fetch_url_page_text(page_url)
-        return fetched_content, fetched_title or title, page_url
-
-    raise HTTPException(status_code=400, detail="Either page_content or page_url is required")
+def _checked_extract_text(extracted: str) -> str:
+    """Return stripped extract text, or raise when it exceeds the model input cap."""
+    text = extracted.strip()
+    if content_exceeds_model_input(len(text)):
+        raise HTTPException(
+            status_code=413,
+            detail=content_too_long_detail(char_count=len(text)),
+        )
+    return text
 
 
 async def _generate_mindmap_from_resolved_content(
@@ -197,7 +184,7 @@ async def _generate_mindmap_from_resolved_content(
     cleaned = strip_voice_notes_markdown_meta(page_content).strip()
     try:
         if content_slug == "mindmap":
-            agent = WebContentMindMapAgent(model="express")
+            agent = WebContentMindMapAgent()
             result = await agent.generate_from_page_content(
                 page_content=cleaned,
                 language=language,
@@ -430,87 +417,6 @@ async def generate_from_web_content(
     )
 
 
-@router.post("/canvas/generate_mindmap_from_document")
-async def canvas_generate_mindmap_from_document(
-    req: CanvasDocumentMindmapRequest,
-    request: Request,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
-):
-    """Canvas document summary panel — text paste, uploaded doc, or web URL."""
-    await assert_student_ai_capability(db, current_user, request, "file_generate")
-    page_content, page_title, page_url = await _resolve_canvas_page_content(req)
-    return await _generate_mindmap_from_resolved_content(
-        page_content=page_content,
-        language=req.language,
-        content_format=req.content_format,
-        page_title=page_title,
-        page_url=page_url,
-        request=request,
-        current_user=current_user,
-        endpoint_path="/api/canvas/generate_mindmap_from_document",
-        rate_limit_key="canvas_generate_mindmap_from_document",
-        require_chrome_tier=False,
-        diagram_type=req.diagram_type,
-    )
-
-
-@router.post("/canvas/generate_mindmap_from_document_file")
-async def canvas_generate_mindmap_from_document_file(
-    request: Request,
-    file: UploadFile = File(...),
-    language: str = Form("zh"),
-    diagram_type: Optional[str] = Form(None),
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
-):
-    """Canvas document summary panel — extract PDF/DOCX text then generate the open diagram type."""
-    await assert_student_ai_capability(db, current_user, request, "file_generate")
-    raw = await file.read()
-    if not raw:
-        raise HTTPException(status_code=400, detail="Empty file")
-    if len(raw) > _MAX_DOC_BYTES:
-        raise HTTPException(status_code=413, detail="Document too large")
-
-    suffix = Path(file.filename or "upload.pdf").suffix.lower()
-    if suffix not in {".pdf", ".docx"}:
-        raise HTTPException(status_code=400, detail="Unsupported document type")
-
-    temp_path: Optional[Path] = None
-    try:
-        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-            tmp.write(raw)
-            temp_path = Path(tmp.name)
-
-        processor = DocumentProcessor()
-        file_type = processor.get_file_type(str(temp_path))
-        if file_type not in _ALLOWED_DOC_TYPES or not processor.is_supported(file_type):
-            raise HTTPException(status_code=400, detail="Unsupported document type")
-
-        extracted = processor.extract_text(str(temp_path), file_type)
-        if not extracted or not extracted.strip():
-            raise HTTPException(status_code=422, detail="No text extracted from document")
-
-        page_title = (file.filename or "Document").strip()[:500]
-        return await _generate_mindmap_from_resolved_content(
-            page_content=extracted.strip()[:DOC_SUMMARY_MAX_INPUT_CHARS],
-            language=language,
-            content_format="text/plain",
-            page_title=page_title,
-            page_url=None,
-            request=request,
-            current_user=current_user,
-            endpoint_path="/api/canvas/generate_mindmap_from_document_file",
-            rate_limit_key="canvas_generate_mindmap_from_document_file",
-            require_chrome_tier=False,
-            source_kind="document",
-            diagram_type=diagram_type,
-        )
-    finally:
-        if temp_path and temp_path.exists():
-            temp_path.unlink(missing_ok=True)
-
-
 @router.post("/canvas/generate_mindmap_from_image")
 async def canvas_generate_mindmap_from_image(
     request: Request,
@@ -624,7 +530,7 @@ async def canvas_generate_mindmap_from_image(
             raise HTTPException(status_code=422, detail="No text extracted from image")
 
         generated = await _generate_mindmap_from_resolved_content(
-            page_content=extracted.strip()[:DOC_SUMMARY_MAX_INPUT_CHARS],
+            page_content=_checked_extract_text(extracted),
             language=language,
             content_format="text/plain",
             page_title=page_title,
@@ -877,7 +783,7 @@ async def web_content_mindmap_png(
         req.page_content,
     )
     language = coerce_generation_language(req.language, page_content, req.page_title or "")
-    agent = WebContentMindMapAgent(model="express")
+    agent = WebContentMindMapAgent()
     result = await agent.generate_from_page_content(
         page_content=page_content,
         language=language,

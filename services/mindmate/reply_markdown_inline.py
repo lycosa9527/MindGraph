@@ -5,151 +5,14 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-_LINK_RE = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)\)")
-_ILLEGAL_XML_RE = re.compile(r"[\x00-\x08\x0B\x0C\x0E-\x1F]")
+from services.mindmate.reply_markdown_latex import LatexReader, linearize_latex
 
-_SUPER_MAP = {
-    "0": "⁰",
-    "1": "¹",
-    "2": "²",
-    "3": "³",
-    "4": "⁴",
-    "5": "⁵",
-    "6": "⁶",
-    "7": "⁷",
-    "8": "⁸",
-    "9": "⁹",
-    "+": "⁺",
-    "-": "⁻",
-    "=": "⁼",
-    "(": "⁽",
-    ")": "⁾",
-    "n": "ⁿ",
-    "i": "ⁱ",
-}
-_SUB_MAP = {
-    "0": "₀",
-    "1": "₁",
-    "2": "₂",
-    "3": "₃",
-    "4": "₄",
-    "5": "₅",
-    "6": "₆",
-    "7": "₇",
-    "8": "₈",
-    "9": "₉",
-    "+": "₊",
-    "-": "₋",
-    "=": "₌",
-    "(": "₍",
-    ")": "₎",
-    "a": "ₐ",
-    "e": "ₑ",
-    "i": "ᵢ",
-    "o": "ₒ",
-    "r": "ᵣ",
-    "u": "ᵤ",
-    "x": "ₓ",
-}
-_COMMANDS = {
-    "times": "×",
-    "cdot": "·",
-    "div": "÷",
-    "pm": "±",
-    "mp": "∓",
-    "leq": "≤",
-    "le": "≤",
-    "geq": "≥",
-    "ge": "≥",
-    "neq": "≠",
-    "ne": "≠",
-    "approx": "≈",
-    "equiv": "≡",
-    "sim": "∼",
-    "propto": "∝",
-    "infty": "∞",
-    "partial": "∂",
-    "nabla": "∇",
-    "forall": "∀",
-    "exists": "∃",
-    "in": "∈",
-    "notin": "∉",
-    "subset": "⊂",
-    "subseteq": "⊆",
-    "cup": "∪",
-    "cap": "∩",
-    "to": "→",
-    "rightarrow": "→",
-    "leftarrow": "←",
-    "Rightarrow": "⇒",
-    "Leftarrow": "⇐",
-    "leftrightarrow": "↔",
-    "ldots": "…",
-    "cdots": "⋯",
-    "dots": "…",
-    "degree": "°",
-    "circ": "∘",
-    "angle": "∠",
-    "triangle": "△",
-    "perp": "⊥",
-    "parallel": "∥",
-    "int": "∫",
-    "sum": "∑",
-    "prod": "∏",
-    "langle": "⟨",
-    "rangle": "⟩",
-    "pi": "π",
-    "alpha": "α",
-    "beta": "β",
-    "gamma": "γ",
-    "delta": "δ",
-    "theta": "θ",
-    "lambda": "λ",
-    "mu": "μ",
-    "sigma": "σ",
-    "omega": "ω",
-    "Delta": "Δ",
-    "Omega": "Ω",
-    "Sigma": "Σ",
-    "Pi": "Π",
-    "vert": "|",
-    "lvert": "|",
-    "rvert": "|",
-    "mid": "|",
-    "quad": " ",
-    "qquad": "  ",
-    "left": "",
-    "right": "",
-    "bigl": "",
-    "bigr": "",
-    "Bigl": "",
-    "Bigr": "",
-    "biggl": "",
-    "biggr": "",
-    "Biggl": "",
-    "Biggr": "",
-    "big": "",
-    "Big": "",
-    "bigg": "",
-    "Bigg": "",
-}
-_TEXT_COMMANDS = frozenset({"text", "mathrm", "mathbf", "mathit", "textbf", "textit", "operatorname", "mbox"})
-_FRAC_COMMANDS = frozenset({"frac", "dfrac", "tfrac", "cfrac"})
-_ESCAPED_SYMBOLS = {
-    "\\": "\\",
-    "%": "%",
-    "&": "&",
-    "#": "#",
-    "_": "_",
-    "{": "{",
-    "}": "}",
-    "$": "$",
-    ",": " ",
-    ";": " ",
-    ":": " ",
-    "!": "",
-    " ": " ",
-}
+_LINK_RE = re.compile(r"\[([^\]\n]+)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+_IMAGE_RE = re.compile(r"!\[([^\]\n]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+_AUTOLINK_RE = re.compile(r"<((?:https?://|mailto:)[^>\s]+)>", re.IGNORECASE)
+_BARE_URL_RE = re.compile(r"(?:https?://|www\.)[^\s<>]+", re.IGNORECASE)
+_ILLEGAL_XML_RE = re.compile(r"[\x00-\x08\x0B\x0C\x0E-\x1F]")
+_URL_TRAIL = ".,;:!?)]}\"'"
 
 
 @dataclass(frozen=True)
@@ -163,138 +26,13 @@ class InlineSpan:
     math: bool = False
     strike: bool = False
     link: str = ""
+    image: str = ""
 
 
 @dataclass(frozen=True)
 class _Token:
     spans: tuple[InlineSpan, ...]
     next_index: int
-
-
-class _LatexReader:
-    """Walk a LaTeX math snippet and emit readable text."""
-
-    def __init__(self, source: str) -> None:
-        self.source = source
-        self.index = 0
-
-    def _eof(self) -> bool:
-        return self.index >= len(self.source)
-
-    def _peek(self) -> str:
-        if self._eof():
-            return ""
-        return self.source[self.index]
-
-    def _advance(self) -> str:
-        char = self._peek()
-        if char:
-            self.index += 1
-        return char
-
-    def _skip_spaces(self) -> None:
-        while not self._eof() and self._peek().isspace():
-            self._advance()
-
-    def read_sequence(self, *, stop: str = "") -> str:
-        """Read atoms until `stop` or the end of the snippet."""
-        parts: list[str] = []
-        while not self._eof():
-            if stop and self._peek() == stop:
-                break
-            parts.append(self.read_atom())
-        return "".join(parts)
-
-    def read_atom(self) -> str:
-        """Read one math atom: group, script, command, or character."""
-        if self._eof():
-            return ""
-        char = self._peek()
-        if char.isspace():
-            self._advance()
-            while not self._eof() and self._peek().isspace():
-                self._advance()
-            return " "
-        if char == "{":
-            self._advance()
-            body = self.read_sequence(stop="}")
-            if self._peek() == "}":
-                self._advance()
-            return body
-        if char == "}":
-            self._advance()
-            return ""
-        if char in "^_":
-            superscript = char == "^"
-            self._advance()
-            return _to_script(self._read_script_body(), superscript=superscript)
-        if char == "\\":
-            return self._read_command()
-        self._advance()
-        return char
-
-    def _read_script_body(self) -> str:
-        self._skip_spaces()
-        if self._eof():
-            return ""
-        if self._peek() in "{\\":
-            return self.read_atom()
-        return self._advance()
-
-    def _read_required_group(self) -> str:
-        self._skip_spaces()
-        return self.read_atom()
-
-    def _read_command(self) -> str:
-        self._advance()
-        if self._eof():
-            return ""
-        char = self._peek()
-        if not char.isalpha():
-            self._advance()
-            return _ESCAPED_SYMBOLS.get(char, char)
-        start = self.index
-        while not self._eof() and self._peek().isalpha():
-            self._advance()
-        name = self.source[start : self.index]
-        if name in _FRAC_COMMANDS:
-            return _format_frac(self._read_required_group(), self._read_required_group())
-        if name == "sqrt":
-            return self._read_sqrt()
-        if name == "binom":
-            upper = self._read_required_group().strip()
-            lower = self._read_required_group().strip()
-            return f"C({upper}, {lower})"
-        if name == "placeholder":
-            return self._read_placeholder()
-        if name in _TEXT_COMMANDS:
-            return self._read_required_group()
-        mapped = _COMMANDS.get(name)
-        if mapped is None:
-            return name
-        return mapped
-
-    def _read_sqrt(self) -> str:
-        degree = ""
-        self._skip_spaces()
-        if self._peek() == "[":
-            self._advance()
-            degree = self.read_sequence(stop="]").strip()
-            if self._peek() == "]":
-                self._advance()
-        return _format_sqrt(self._read_required_group(), degree)
-
-    def _read_placeholder(self) -> str:
-        self._skip_spaces()
-        if self._peek() != "{":
-            return "□"
-        inner = self.read_atom().strip()
-        return inner or "□"
-
-
-def linearize_latex(source: str) -> str:
-    """Turn a LaTeX math snippet into readable plain text."""
-    return _LatexReader(source.strip()).read_sequence().strip()
 
 
 def clean_docx_text(text: str) -> str:
@@ -335,9 +73,9 @@ def _flush(spans: list[InlineSpan], buffer: list[str], *, bold: bool, italic: bo
 def _merge(spans: list[InlineSpan]) -> list[InlineSpan]:
     merged: list[InlineSpan] = []
     for span in spans:
-        if not span.text:
+        if not span.text and not span.image:
             continue
-        if merged and _same_style(merged[-1], span):
+        if merged and _same_style(merged[-1], span) and not span.image:
             previous = merged[-1]
             merged[-1] = InlineSpan(
                 previous.text + span.text,
@@ -347,6 +85,7 @@ def _merge(spans: list[InlineSpan]) -> list[InlineSpan]:
                 math=previous.math,
                 strike=previous.strike,
                 link=previous.link,
+                image=previous.image,
             )
             continue
         merged.append(span)
@@ -361,6 +100,7 @@ def _same_style(left: InlineSpan, right: InlineSpan) -> bool:
         and left.math == right.math
         and left.strike == right.strike
         and left.link == right.link
+        and left.image == right.image
     )
 
 
@@ -368,6 +108,9 @@ def _try_token(text: str, index: int, *, bold: bool, italic: bool) -> _Token | N
     math = _try_math(text, index, bold=bold, italic=italic)
     if math is not None:
         return math
+    image = _try_image(text, index, bold=bold, italic=italic)
+    if image is not None:
+        return image
     emphasis = _try_emphasis(text, index, bold=bold, italic=italic)
     if emphasis is not None:
         return emphasis
@@ -380,6 +123,9 @@ def _try_token(text: str, index: int, *, bold: bool, italic: bool) -> _Token | N
     link = _try_link(text, index, bold=bold, italic=italic)
     if link is not None:
         return link
+    autolink = _try_autolink(text, index, bold=bold, italic=italic)
+    if autolink is not None:
+        return autolink
     return _try_backslash(text, index, bold=bold, italic=italic)
 
 
@@ -495,6 +241,10 @@ def _underscore_closes(text: str, close_index: int) -> bool:
 
 
 def _try_code(text: str, index: int, *, bold: bool, italic: bool) -> _Token | None:
+    if text.startswith("``", index):
+        found = _delimited(text, index, "``", "``")
+        if found is not None:
+            return _Token((_span(found[0], bold=bold, italic=italic, code=True),), found[1])
     found = _delimited(text, index, "`", "`")
     if found is None:
         return None
@@ -515,6 +265,7 @@ def _try_strike(text: str, index: int, *, bold: bool, italic: bool) -> _Token | 
             math=span.math,
             strike=True,
             link=span.link,
+            image=span.image,
         )
         for span in inner
     )
@@ -538,10 +289,43 @@ def _try_link(text: str, index: int, *, bold: bool, italic: bool) -> _Token | No
             math=span.math,
             strike=span.strike,
             link=href,
+            image=span.image,
         )
         for span in label
     )
     return _Token(linked, match.end())
+
+
+def _try_image(text: str, index: int, *, bold: bool, italic: bool) -> _Token | None:
+    if text[index] != "!":
+        return None
+    match = _IMAGE_RE.match(text, index)
+    if match is None:
+        return None
+    alt = match.group(1).strip()
+    href = match.group(2).strip()
+    label = alt if alt and not alt.lower().startswith("mg:") else ""
+    span = InlineSpan(label, bold=bold, italic=italic, image=href)
+    return _Token((span,), match.end())
+
+
+def _try_autolink(text: str, index: int, *, bold: bool, italic: bool) -> _Token | None:
+    angled = _AUTOLINK_RE.match(text, index)
+    if angled is not None:
+        href = angled.group(1)
+        return _Token((InlineSpan(href, bold=bold, italic=italic, link=href),), angled.end())
+    bare = _BARE_URL_RE.match(text, index)
+    if bare is None:
+        return None
+    raw = bare.group(0)
+    trimmed = raw.rstrip(_URL_TRAIL)
+    if not trimmed:
+        return None
+    href = trimmed if "://" in trimmed else f"https://{trimmed}"
+    return _Token(
+        (InlineSpan(trimmed, bold=bold, italic=italic, link=href),),
+        index + len(trimmed),
+    )
 
 
 def _try_backslash(text: str, index: int, *, bold: bool, italic: bool) -> _Token | None:
@@ -552,41 +336,17 @@ def _try_backslash(text: str, index: int, *, bold: bool, italic: bool) -> _Token
         return _Token((_span(nxt, bold=bold, italic=italic),), index + 2)
     if not nxt.isalpha():
         return None
-    reader = _LatexReader(text[index:])
+    reader = LatexReader(text[index:])
     atom = reader.read_atom()
     if reader.index <= 1 or not atom.strip():
         return None
     return _Token((_span(atom, bold=bold, italic=italic, math=True),), index + reader.index)
 
 
-def _to_script(text: str, *, superscript: bool) -> str:
-    mapping = _SUPER_MAP if superscript else _SUB_MAP
-    if text and all(char in mapping for char in text):
-        return "".join(mapping[char] for char in text)
-    marker = "^" if superscript else "_"
-    if len(text) == 1:
-        return f"{marker}{text}"
-    return f"{marker}({text})"
-
-
-def _is_simple_term(text: str) -> bool:
-    body = text.strip()
-    if not body or len(body) > 8:
-        return False
-    return all(char.isalnum() or char in "+-." for char in body)
-
-
-def _format_frac(numerator: str, denominator: str) -> str:
-    num = numerator.strip()
-    den = denominator.strip()
-    if _is_simple_term(num) and _is_simple_term(den):
-        return f"{num}/{den}"
-    return f"({num})/({den})"
-
-
-def _format_sqrt(body: str, degree: str) -> str:
-    inner = body.strip()
-    prefix = _to_script(degree, superscript=True) if degree else ""
-    if _is_simple_term(inner):
-        return f"{prefix}√{inner}"
-    return f"{prefix}√({inner})"
+__all__ = [
+    "InlineSpan",
+    "clean_docx_text",
+    "inline_plain_text",
+    "linearize_latex",
+    "parse_inline",
+]

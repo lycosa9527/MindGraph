@@ -25,7 +25,6 @@ from services.admin.database_export_service import (
     export_postgres_dump,
     get_pg_stats,
     import_postgres_dump,
-    list_pg_dumps,
     scan_backup_folder,
 )
 from services.admin.pg_merge_service import (
@@ -69,7 +68,7 @@ async def database_stats(
 ) -> Dict[str, Any]:
     """Current PostgreSQL table row counts and summary."""
     try:
-        return await asyncio.to_thread(get_pg_stats, engine)
+        return await asyncio.to_thread(get_pg_stats)
     except BACKGROUND_INFRA_ERRORS as exc:
         logger.error("[AdminDB] stats failed: %s", exc)
         raise HTTPException(
@@ -84,14 +83,6 @@ async def scan_files(
 ) -> Dict[str, Any]:
     """Scan backup/ folder for PG dump files."""
     return await asyncio.to_thread(scan_backup_folder, BACKUP_DIR)
-
-
-@router.get("/dumps")
-async def list_dumps(
-    _scope: AdminScope = Depends(require_settings_database),
-):
-    """List available PostgreSQL dump files in backup/."""
-    return await asyncio.to_thread(list_pg_dumps, BACKUP_DIR)
 
 
 @router.get("/orphans")

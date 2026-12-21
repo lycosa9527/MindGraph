@@ -103,6 +103,7 @@ import {
 import { registerCanvasPageDiagramEventBus } from '@/composables/canvasPage/registerCanvasPageDiagramEventBus'
 import { registerCanvasPageResetHandler } from '@/composables/canvasPage/registerCanvasPageResetHandler'
 import { registerMindMapRibbonPageBridge } from '@/composables/canvasPage/registerMindMapRibbonPageBridge'
+import { redirectComingSoonBlankCanvas } from '@/composables/canvasPage/rejectComingSoonBlankCanvas'
 import { shouldSkipLibraryReloadForActiveDiagram } from '@/composables/canvasPage/skipLibraryReloadDuringGeneration'
 import { useCanvasPageEditorShortcuts } from '@/composables/canvasPage/useCanvasPageEditorShortcuts'
 import { useCanvasPageLibrarySnapshots } from '@/composables/canvasPage/useCanvasPageLibrarySnapshots'
@@ -168,6 +169,10 @@ import { useTrainingCanvasGenerate } from '@/composables/training/useTrainingCan
 import { useTrainingCourseCanvas } from '@/composables/training/useTrainingCourseCanvas'
 import { IMPORT_SPEC_KEY, SAVE } from '@/config'
 import { effectiveCanvasInputMode } from '@/config/canvasInputMode'
+import {
+  isDiagramTypeComingSoon,
+  shouldRejectComingSoonBlankCanvas,
+} from '@/config/diagramAvailability'
 import { DOC_SUMMARY_LITE_UI } from '@/config/docSummaryLite'
 import { PRESENTATION_HIGHLIGHTER_PALETTE_TOOLBAR } from '@/config/presentationHighlighter'
 import {
@@ -1284,6 +1289,14 @@ useNewCanvasTypeQueryBootstrap({
   loadDefaultTemplate: (type) => diagramStore.loadDefaultTemplate(type),
   setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
   hasDiagramData: () => Boolean(diagramStore.data),
+  currentDiagramType: () => diagramStore.type,
+  onComingSoonBlocked: () => {
+    void redirectComingSoonBlankCanvas({
+      router,
+      routePath: route.path,
+      notifyWarningKey: (key) => notify.warningKey(key),
+    })
+  },
   afterBlankLoad: (type) => {
     paintInteractEditSpec((spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType), type)
     afterNewCanvasTypeBlank(type)
@@ -1452,6 +1465,14 @@ onMounted(async () => {
   // Priority 2: blank typed canvas (?type= without diagramId).
   const typeFromUrl = resolveDiagramTypeFromQuery(route.query)
   if (typeFromUrl && isNewCanvasTypeQuery(route.query)) {
+    if (shouldRejectComingSoonBlankCanvas(route.query, diagramStore.type)) {
+      await redirectComingSoonBlankCanvas({
+        router,
+        routePath: route.path,
+        notifyWarningKey: (key) => notify.warningKey(key),
+      })
+      return
+    }
     loadBlankCanvasForType({
       diagramType: typeFromUrl,
       setDiagramType: (type) => diagramStore.setDiagramType(type),
@@ -1471,6 +1492,14 @@ onMounted(async () => {
 
   // Priority 3: UI store only (no ?type=). Keeps landing-generated Pinia specs
   // when data.type matches; blanks empty / wrong-type leftovers.
+  if (diagramType.value && isDiagramTypeComingSoon(diagramType.value)) {
+    await redirectComingSoonBlankCanvas({
+      router,
+      routePath: route.path,
+      notifyWarningKey: (key) => notify.warningKey(key),
+    })
+    return
+  }
   if (diagramType.value) {
     diagramStore.setDiagramType(diagramType.value)
     if (!savedDiagramsStore.activeDiagramId) {
@@ -1890,6 +1919,7 @@ onUnmounted(() => {
     <MindMapStatusBar
       v-if="isMindMapRibbonFamily && showBottomBar"
       :zoom="canvasZoom"
+      :hand-tool-active="handToolActive"
     />
   </div>
 </template>

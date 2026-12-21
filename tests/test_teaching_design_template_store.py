@@ -14,7 +14,6 @@ from services.mindmate.teaching_design_template_store import (
     BUNDLED_TEMPLATE_PATH,
     describe_active_template,
     describe_template_catalog,
-    list_template_options,
     normalize_template_key,
     resolve_template_path,
     restore_bundled_template,
@@ -93,14 +92,12 @@ def test_validate_rejects_non_docx() -> None:
 
 
 def test_school_template_key_follows_system_or_pin() -> None:
-    """Schools can follow the live system file or pin bundled / uploaded."""
+    """Organization payloads can still store a system, bundled, or uploaded pin."""
     assert normalize_template_key("system") is None
     assert normalize_template_key("") is None
     assert normalize_template_key("bundled") == "bundled"
     with pytest.raises(ValueError, match="teaching_design_template_invalid_key"):
         normalize_template_key("uploaded")
-    keys = {item["key"] for item in list_template_options()}
-    assert keys == {"system", "bundled"}
     payload = BUNDLED_TEMPLATE_PATH.read_bytes()
     saved = save_uploaded_template(
         payload,
@@ -110,10 +107,6 @@ def test_school_template_key_follows_system_or_pin() -> None:
     )
     uploaded_id = next(row["id"] for row in saved["templates"] if row["source"] == "uploaded")
     assert normalize_template_key(uploaded_id) == uploaded_id
-    option_keys = {item["key"] for item in list_template_options()}
-    assert uploaded_id in option_keys
-    named = next(item for item in list_template_options() if item["key"] == uploaded_id)
-    assert named["name"] == "校级模板"
 
 
 def test_preview_pdf_is_cached_until_file_changes(monkeypatch: pytest.MonkeyPatch) -> None:

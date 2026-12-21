@@ -423,6 +423,12 @@ export default {
   'auth.clientShellHint': '點選後記在這臺設備上，旋轉屏幕不再自動切換。',
   'auth.clientShellSaveError': '無法保存界面版本，請重試',
   'auth.clientShellSaved': '已記在這臺設備上',
+  'auth.askDownloadLocation': '導出文件',
+  'auth.askDownloadLocationToggle': '始終詢問下載文件的保存位置',
+  'auth.askDownloadLocationHint':
+    '關閉時，導出文件會保存到瀏覽器的下載文件夾。開啟後，每次導出都會詢問保存位置。此設置記在這臺設備上。',
+  'auth.askDownloadLocationUnsupported':
+    '當前無法選擇保存位置。導出文件會通過系統分享或瀏覽器下載交給你。',
   'auth.bayiNamePrompt.toast': '首次從小致平臺跳轉，建議填寫姓名並保存。保存後，此視窗不再出現。',
   'auth.dingtalkBindSection': '釘釘 MindBot',
   'auth.glassesBindSection': '智能設備綁定',

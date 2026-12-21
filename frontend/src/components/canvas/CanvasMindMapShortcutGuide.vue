@@ -19,6 +19,7 @@ import {
   resolveDiagramShortcutGuideRows,
   shortcutGuideHintKey,
   shortcutGuideRowsForBilingual,
+  shortcutGuideRowsForMode,
 } from '@/config/mindMapShortcutGuide'
 import type { MindMapShortcutGuideRow } from '@/config/mindMapShortcutGuide'
 import { useDiagramStore, useUIStore } from '@/stores'
@@ -55,7 +56,10 @@ const expanded = computed(() => activeCanvasGuideId.value === 'shortcut')
 const rows = computed(() => {
   const resolved = resolveDiagramShortcutGuideRows(diagramStore.type, diagramStore.isLearningSheet)
   const bilingual = uiStore.bilingualUiEnabled || Boolean(diagramStore.data?.languages?.secondary)
-  const visible = shortcutGuideRowsForBilingual(resolved, bilingual)
+  const visible = shortcutGuideRowsForMode(
+    shortcutGuideRowsForBilingual(resolved, bilingual),
+    inputMode.value
+  )
   if (lsCanvas.showLearningSheet) return visible
   return visible.filter((row) => row.id !== 'learningSheetAnswers')
 })

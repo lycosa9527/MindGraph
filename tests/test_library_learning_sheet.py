@@ -1,6 +1,7 @@
 """Learning-sheet file validation for My library."""
 
 from services.diagram.library_learning_sheet import (
+    MAX_LEARNING_SHEETS_PER_USER,
     detect_learning_sheet_format,
     learning_sheet_content_disposition,
     sanitize_learning_sheet_filename,
@@ -15,6 +16,11 @@ def test_detect_learning_sheet_format_reads_magic_bytes() -> None:
     assert detect_learning_sheet_format(b"%PDF-1.4", "sheet") == "pdf"
     assert detect_learning_sheet_format(b"not-a-file", "sheet.pdf") is None
     assert detect_learning_sheet_format(b"%PDF-1.4", "sheet.docx") is None
+
+
+def test_learning_sheet_library_holds_pdf_and_docx_pairs() -> None:
+    """Each export stores a PDF and a DOCX, so the cap covers 200 pairs."""
+    assert MAX_LEARNING_SHEETS_PER_USER == 400
 
 
 def test_sanitize_learning_sheet_names() -> None:

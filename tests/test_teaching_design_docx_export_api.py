@@ -1,23 +1,24 @@
-"""HTTP tests for teaching-design Word export."""
+"""HTTP tests for teaching-instruction Word export."""
 
 from __future__ import annotations
 
+import io
 from collections.abc import Generator
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from docx import Document
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from routers.api.teaching_design_docx_export import router
-from services.mindmate.teaching_design_models import TeachingDesignSpec
 from utils.auth import get_current_user
 
 app = FastAPI()
 app.include_router(router, prefix="/api")
 
-_MARKED = "课例正文\n<!-- mg-reply-kind:teaching_instruction -->"
+_MARKED = "## 基本信息\n《呼吸作用》教学设计\n本节围绕细胞呼吸展开。\n<!-- mg-reply-kind:teaching_instruction -->"
 
 
 def _make_user() -> SimpleNamespace:
@@ -44,7 +45,7 @@ def clear_dependency_overrides() -> Generator[None, None, None]:
 
 
 def test_export_requires_auth(client: TestClient) -> None:
-    """Unauthenticated callers cannot mint the official form."""
+    """Unauthenticated callers cannot export the teaching-instruction Word file."""
     response = client.post(
         "/api/export_teaching_design_docx",
         json={"assistant_markdown": _MARKED},
@@ -53,7 +54,7 @@ def test_export_requires_auth(client: TestClient) -> None:
 
 
 def test_export_rejects_unmarked_markdown(client: TestClient) -> None:
-    """Plain chat replies cannot use the BNU template."""
+    """Plain chat replies cannot use the teaching-instruction Word export."""
     app.dependency_overrides[get_current_user] = _make_user
     response = client.post(
         "/api/export_teaching_design_docx",
@@ -64,7 +65,7 @@ def test_export_rejects_unmarked_markdown(client: TestClient) -> None:
 
 
 def test_export_rejects_oversized_markdown(client: TestClient) -> None:
-    """Huge bodies are rejected before parse or LLM work."""
+    """Huge bodies are rejected before Word conversion."""
     app.dependency_overrides[get_current_user] = _make_user
     response = client.post(
         "/api/export_teaching_design_docx",
@@ -78,16 +79,9 @@ def test_export_rejects_oversized_markdown(client: TestClient) -> None:
 
 
 def test_export_accepts_flagged_markdown(client: TestClient) -> None:
-    """Marked replies return a DOCX attachment."""
+    """Marked replies return a Word file that keeps the markdown body."""
     app.dependency_overrides[get_current_user] = _make_user
-    with patch(
-        "routers.api.teaching_design_docx_export.complete_teaching_design_spec",
-        new_callable=AsyncMock,
-    ) as complete_mock:
-        complete_mock.return_value = TeachingDesignSpec(
-            title="《呼吸作用》教学设计",
-            summary="摘要正文",
-        )
+    with patch("services.mindmate.reply_docx.llm_service.chat", new_callable=AsyncMock) as chat:
         response = client.post(
             "/api/export_teaching_design_docx",
             json={"assistant_markdown": _MARKED, "reply_kind": "teaching_instruction"},
@@ -95,3 +89,8 @@ def test_export_accepts_flagged_markdown(client: TestClient) -> None:
     assert response.status_code == 200
     assert "wordprocessingml" in response.headers.get("content-type", "")
     assert response.content[:2] == b"PK"
+    document = Document(io.BytesIO(response.content))
+    text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+    assert "细胞呼吸" in text
+    assert "mg-reply-kind" not in text
+    chat.assert_not_called()

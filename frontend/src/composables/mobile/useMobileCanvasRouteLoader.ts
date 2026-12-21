@@ -17,6 +17,7 @@ import {
   resolveDiagramTypeFromQuery,
   shouldPriority3LoadDefaultTemplate,
 } from '@/composables/canvasPage/newCanvasBootstrap'
+import { redirectComingSoonBlankCanvas } from '@/composables/canvasPage/rejectComingSoonBlankCanvas'
 import { flushCanvasBeforeLibrarySwitch } from '@/composables/canvasPage/shouldFlushBeforeLibrarySwitch'
 import { shouldSkipLibraryReloadDuringGeneration } from '@/composables/canvasPage/skipLibraryReloadDuringGeneration'
 import { unloadCanvasForLibrarySwitch } from '@/composables/canvasPage/unloadCanvasForLibrarySwitch'
@@ -30,6 +31,10 @@ import { replayKittyPendingCanvasAction } from '@/composables/kitty/useKittyMobi
 import { studentHomeworkDiagramTitle } from '@/composables/learningSpace/lsHelpers'
 import { paintInteractEditSpec } from '@/composables/training/trainingInteractCanvas'
 import { IMPORT_SPEC_KEY } from '@/config'
+import {
+  isDiagramTypeComingSoon,
+  shouldRejectComingSoonBlankCanvas,
+} from '@/config/diagramAvailability'
 import { loadDiagramFontsForSpec } from '@/fonts/diagramSpecFonts'
 import { ensureFontsForLanguageCode } from '@/fonts/promptLanguageFonts'
 import type { LocaleCode } from '@/i18n/locales'
@@ -337,6 +342,14 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
 
     const typeFromUrl = resolveDiagramTypeFromQuery(route.query)
     if (typeFromUrl && isNewCanvasTypeQuery(route.query)) {
+      if (shouldRejectComingSoonBlankCanvas(route.query, diagramStore.type)) {
+        await redirectComingSoonBlankCanvas({
+          router,
+          routePath: route.path,
+          notifyWarningKey: (key) => notifyWarning(translate(key)),
+        })
+        return
+      }
       loadBlankCanvasForType({
         diagramType: typeFromUrl,
         setDiagramType: (type) => diagramStore.setDiagramType(type),
@@ -353,6 +366,14 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
     }
 
     // No ?type=: keep landing-generated Pinia when data.type matches; else blank.
+    if (diagramType.value && isDiagramTypeComingSoon(diagramType.value)) {
+      await redirectComingSoonBlankCanvas({
+        router,
+        routePath: route.path,
+        notifyWarningKey: (key) => notifyWarning(translate(key)),
+      })
+      return
+    }
     if (diagramType.value) {
       diagramStore.setDiagramType(diagramType.value)
       if (!savedDiagramsStore.activeDiagramId) {

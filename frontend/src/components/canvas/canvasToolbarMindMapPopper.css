@@ -15,6 +15,13 @@
   padding: 10px !important;
 }
 
+.mm-toolbar-popper--save.el-popper {
+  width: min(240px, calc(100vw - 24px)) !important;
+  max-width: min(240px, calc(100vw - 24px)) !important;
+  box-sizing: border-box !important;
+  padding: 4px !important;
+}
+
 /* History versions — Swiss stone panel (matches language / school-select poppers). */
 .mm-toolbar-popper--history.el-popper {
   width: min(280px, calc(100vw - 24px)) !important;

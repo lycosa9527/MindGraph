@@ -17,12 +17,18 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'Извоз ПДФ-а није успео, покушајте поново',
   'canvas.export.pdfSuccess': 'Извоз у ПДФ је успео',
-  'canvas.export.clipboardFallback': 'Није могуће писати у међуспремник, уместо тога је преузет ПНГ',
+  'canvas.export.clipboardFallback':
+    'Није могуће писати у међуспремник, уместо тога је преузет ПНГ',
   'canvas.export.pngError': 'ПНГ извоз није успео, покушајте поново',
   'canvas.export.pngSuccess': 'ПНГ слика је успешно извезена',
   'canvas.export.svgError': 'СВГ извоз није успео, покушајте поново',
   'canvas.export.svgSuccess': 'СВГ извоз је успео',
   'canvas.export.unknownFormat': 'Непознати формат извоза: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Није укључен одговор',
   'canvas.exportOptions.answerInclude': 'са одговорима',
   'canvas.exportOptions.answerLabel': 'Одговори',
@@ -33,8 +39,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Хоризонтално',
   'canvas.exportOptions.layoutPortrait': 'портрет',
   'canvas.worksheetText.cancel': 'Откажи',
-  'canvas.worksheetText.defaultInstruction': 'Додајте одговарајући садржај у празан простор да бисте побољшали укупну структуру дијаграма.',
-  'canvas.worksheetText.dragDiagramHint': 'Превуците да бисте подесили положај · Превуците углове да бисте зумирали',
+  'canvas.worksheetText.defaultInstruction':
+    'Додајте одговарајући садржај у празан простор да бисте побољшали укупну структуру дијаграма.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Превуците да бисте подесили положај · Превуците углове да бисте зумирали',
   'canvas.worksheetText.alignGroup': 'Поравнање икона',
   'canvas.worksheetText.alignLeft': 'лево поравнато',
   'canvas.worksheetText.alignRight': 'Поравнајте десно',
@@ -42,8 +50,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Прикажите КР код у доњем десном углу листа за учење',
   'canvas.worksheetText.sheetQrFailed': 'Генерисање КР кода није успело, покушајте поново',
   'canvas.worksheetText.classPersonal': 'Персонализација класе',
-  'canvas.worksheetText.classPersonalHint': 'Извоз по величини разреда, једна страница по особи, КР код са серијским бројем',
-  'canvas.worksheetText.classPersonalFailed': 'Није могуће генерисати студијски лист за разред, покушајте поново',
+  'canvas.worksheetText.classPersonalHint':
+    'Извоз по величини разреда, једна страница по особи, КР код са серијским бројем',
+  'canvas.worksheetText.classPersonalFailed':
+    'Није могуће генерисати студијски лист за разред, покушајте поново',
   'canvas.worksheetText.classPersonalEmpty': 'У овом разреду још нема ученика',
   'canvas.worksheetText.classPersonalNone': 'Још увек нема доступних часова за извоз',
   'canvas.worksheetText.centerDiagram': 'центар',
@@ -57,17 +67,21 @@ export default {
   'canvas.worksheetText.hide': 'сакрити',
   'canvas.worksheetText.instructionLabel': 'Текст описа',
   'canvas.worksheetText.instructionPrefix': 'захтевају:',
-  'canvas.worksheetText.modalHint': 'Извоз ПДФ-а је једноставан за штампање; приликом извоза документа, поља као што је име могу да се уређују, а икона остаје слика.',
-  'canvas.worksheetText.headerCaptureFailed': 'Генерисање заглавља студијског листа није успело и ПДФ без заглавља је извезен.',
+  'canvas.worksheetText.modalHint':
+    'Извоз ПДФ-а је једноставан за штампање; приликом извоза документа, поља као што је име могу да се уређују, а икона остаје слика.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Генерисање заглавља студијског листа није успело и ПДФ без заглавља је извезен.',
   'canvas.worksheetText.modalTitle': 'Извези у ДОЦ/ПДФ',
   'canvas.worksheetText.learningSheetMode': 'Проучите појединачни режим',
   'canvas.worksheetText.learningSheetModeOn': 'укључити',
   'canvas.worksheetText.learningSheetModeOff': 'затварање',
   'canvas.worksheetText.learningSheetPanelTitle': 'Проучите једно заглавље',
-  'canvas.worksheetText.learningSheetPanelHint': 'Следеће опције су доступне само у режиму студијског листа и појавиће се изнад иконе.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Следеће опције су доступне само у режиму студијског листа и појавиће се изнад иконе.',
   'canvas.worksheetText.exportSettings': 'Опције извоза',
   'canvas.worksheetText.previewDiagram': 'Илустрација',
-  'canvas.worksheetText.previewEmpty': 'Након што укључите поље, можете прегледати заглавље студијског листа.',
+  'canvas.worksheetText.previewEmpty':
+    'Након што укључите поље, можете прегледати заглавље студијског листа.',
   'canvas.worksheetText.previewFailed': 'Није могуће генерисати графички преглед.',
   'canvas.worksheetText.previewLabel': 'Преглед',
   'canvas.worksheetText.previewLoading': 'Снимање иконе…',
@@ -99,17 +113,27 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Контраст горе и доле',
   'canvas.worksheetText.compareSourceCurrent': 'актуелно платно',
   'canvas.worksheetText.compareSnapshotOption': 'Верзија {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'Можете одабрати тренутно платно; ако постоји више резултата модела или историјских верзија, они ће се такође појавити на листи.',
-  'canvas.worksheetText.compareCaptureFailed': 'Извоз двоструког поређења слика није успео, покушајте поново касније.',
+  'canvas.worksheetText.compareSourcesHint':
+    'Можете одабрати тренутно платно; ако постоји више резултата модела или историјских верзија, они ће се такође појавити на листи.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Извоз двоструког поређења слика није успео, покушајте поново касније.',
   'canvas.worksheetText.compareNeedTwo': 'Изаберите извор икона за сваку страну.',
-  'canvas.import.invalidFile': 'Неважећа датотека дијаграма. Изаберите MindGraph .mg, .cmap, .xmind, .mm или .emmx.',
+  'canvas.import.invalidFile':
+    'Неважећа датотека дијаграма. Изаберите MindGraph .mg, .cmap, .xmind, .mm или .emmx.',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Није могуће рашчланити датотеку слике, покушајте поново',
-  'canvas.import.cmapHeuristicSemantics': 'Ова датотека CmapTools користи регресију текстуалног низа да би закључила однос везе. Проверите то у односу на оригиналну слику на платну.',
-  'canvas.import.cmapConnectionFallback': 'Семантичке релације се обнављају на основу ИХМЦ веза графова пре него на пропозиционим објектима.',
-  'canvas.import.cmapEmptyLayout': 'Координате чвора нису враћене и распоред је аутоматски поново генерисан.',
-  'canvas.import.cmapLayoutLabelCollision': 'Дуплициране ознаке концепта деле сидра распореда, а неке позиције увоза могу бити нетачне.',
-  'canvas.import.cmapLayoutFailed': 'Дошло је до изузетка у рашчлањивању распореда, а координате су аутоматски генерисане уместо тога.',
-  'canvas.reset.confirmBody': 'Да ли сте сигурни да желите да ресетујете? Тренутни приказ, палета чворова и све остало ће бити изгубљени и не могу се вратити.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Ова датотека CmapTools користи регресију текстуалног низа да би закључила однос везе. Проверите то у односу на оригиналну слику на платну.',
+  'canvas.import.cmapConnectionFallback':
+    'Семантичке релације се обнављају на основу ИХМЦ веза графова пре него на пропозиционим објектима.',
+  'canvas.import.cmapEmptyLayout':
+    'Координате чвора нису враћене и распоред је аутоматски поново генерисан.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Дуплициране ознаке концепта деле сидра распореда, а неке позиције увоза могу бити нетачне.',
+  'canvas.import.cmapLayoutFailed':
+    'Дошло је до изузетка у рашчлањивању распореда, а координате су аутоматски генерисане уместо тога.',
+  'canvas.reset.confirmBody':
+    'Да ли сте сигурни да желите да ресетујете? Тренутни приказ, палета чворова и све остало ће бити изгубљени и не могу се вратити.',
   'canvas.reset.confirmButton': 'ресетовати',
   'canvas.reset.confirmTitle': 'Вратите на подразумевани шаблон',
   'canvas.reset.warnSelectType': 'Није могуће ресетовати: Прво изаберите тип иконе',
@@ -119,15 +143,19 @@ export default {
   'canvas.shortcutGuide.addChild': 'Додајте подређени чвор',
   'canvas.shortcutGuide.addChildDesc': 'Брзо додајте подређене чворове тренутно изабраном чвору.',
   'canvas.shortcutGuide.addSibling': 'Додајте братски чвор',
-  'canvas.shortcutGuide.addSiblingDesc': 'Брзо уметните братске и сестре чворове за тренутно изабрани чвор.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Брзо уметните братске и сестре чворове за тренутно изабрани чвор.',
   'canvas.shortcutGuide.editText': 'Уредите текст',
-  'canvas.shortcutGuide.editTextDesc': 'Директно позовите оквир за унос да бисте изменили текст, притисните Ентер или изгубите фокус да бисте аутоматски сачували и одмах израчунали нову величину.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Директно позовите оквир за унос да бисте изменили текст, притисните Ентер или изгубите фокус да бисте аутоматски сачували и одмах израчунали нову величину.',
   'canvas.shortcutGuide.doubleClick': 'Двапут кликните да бисте изменили текст',
   'canvas.shortcutGuide.deleteNode': 'Избриши чвор',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Брзо уклоните изабрани чвор и његове подгране (основни чвор је заштићен од случајног брисања).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Брзо уклоните изабрани чвор и његове подгране (основни чвор је заштићен од случајног брисања).',
   'canvas.shortcutGuide.arrowNav': 'Навигација тастером са стрелицом',
   'canvas.shortcutGuide.selectNav': 'Изаберите навигацију',
-  'canvas.shortcutGuide.arrowNavDesc': 'Водећи механизам за прорачун еуклидске геометрије у индустрији. Без обзира на режим куцања, тастери са стрелицама ће аутоматски скочити на и изабрати најближи најбољи чвор на основу стварних физичких дводимензионалних координата чвора на платну, доносећи беспрекоран осећај као да користите изворни софтвер на радној површини.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Водећи механизам за прорачун еуклидске геометрије у индустрији. Без обзира на режим куцања, тастери са стрелицама ће аутоматски скочити на и изабрати најближи најбољи чвор на основу стварних физичких дводимензионалних координата чвора на платну, доносећи беспрекоран осећај као да користите изворни софтвер на радној површини.',
   'canvas.shortcutGuide.cancel': 'Опозовите избор/Уреди',
   'canvas.shortcutGuide.cancelDesc': 'Поништите избор или уредите једним кликом.',
   'canvas.shortcutGuide.undo': 'Поништи промене',
@@ -137,7 +165,8 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Прикажи/сакриј референтне одговоре',
   'canvas.shortcutGuide.recalcLayout': 'Поново израчунајте изглед',
   'canvas.shortcutGuide.multiSelect': 'Вишеструки избор чворова',
-  'canvas.shortcutGuide.multiSelectDesc': 'Превуците и отпустите да бисте изабрали више чворова у режиму показивача.',
+  'canvas.shortcutGuide.multiSelectDesc':
+    'Превуците и отпустите да бисте изабрали више чворова у режиму показивача.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl + превлачење',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Превлачење платна',
@@ -148,9 +177,14 @@ export default {
   'canvas.gestureGuide.tap': 'Кликните да бисте изабрали',
   'canvas.gestureGuide.tapHint': 'Додирните једним прстом',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Превуците и испустите да бисте подесили позицију',
   'canvas.gestureGuide.dragDropHintLaptop': 'Превуците чвор, плава тачкаста кутија',
   'canvas.gestureGuide.dragDropHintTouch': 'Дуго притисните и превуците, плави тачкасти оквир',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'Повуците једним прстом',
   'canvas.gestureGuide.panHintMouse': 'Држите точкић за померање и превуците',
   'canvas.gestureGuide.pinchHintMouse': 'точкић за померање',
@@ -164,16 +198,21 @@ export default {
   'canvas.gestureGuide.pan': 'Померите платно',
   'canvas.gestureGuide.panHint': 'Повлачење са два прста',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'Уреди чвор',
   'canvas.gestureGuide.editNodeHint': 'Двапут кликните на чвор',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'Прилагодите се екрану',
   'canvas.gestureGuide.fitViewHint': 'Двапут кликните на празан простор',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'Опоравак 100%',
   'canvas.gestureGuide.resetZoomHint': 'Тапните са два прста',
   'canvas.gestureGuide.contextMenu': 'Отворите мени',
   'canvas.gestureGuide.contextMenuHint': 'Дуги притисак',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Пребаците слајдове',
   'canvas.gestureGuide.slideSwipeHint': 'Превуците лево или десно са два прста',
   'canvas.gestureGuide.slashDelete': 'Избриши чвор',
@@ -232,15 +271,23 @@ export default {
   'canvas.toolbar.import': 'увоз',
   'canvas.toolbar.importMg': 'Увезите датотеку дијаграма',
   'canvas.toolbar.importHanddrawn': 'Слике/ручни цртежи',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Изаберите ЈПГ, ПНГ или ВебП слику',
   'canvas.toolbar.importHanddrawnTooLarge': 'Слика је превелика, максимално 10 МБ',
   'canvas.toolbar.importHanddrawnProgress': 'Препознавање ручних цртежа...',
-  'canvas.toolbar.importHanddrawnSuccess': 'Идентификован и реконструисан у мапу ума која се може уређивати',
-  'canvas.toolbar.importHanddrawnNotDetected': 'Ручно нацртана мапа ума није препозната, промените је у слику јасније структуре.',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Идентификован и реконструисан у мапу ума која се може уређивати',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'Ручно нацртана мапа ума није препозната, промените је у слику јасније структуре.',
   'canvas.toolbar.importHanddrawnFailed': 'Препознавање цртежа руке није успело, покушајте поново',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Провера аутентичности модела визије није успела: Проверите да ли је КВЕН_АПИ_КЕИ у .енв важећи кључ ДасхСцопе',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Провера аутентичности модела визије није успела: Проверите да ли је КВЕН_АПИ_КЕИ у .енв важећи кључ ДасхСцопе',
   'canvas.toolbar.importHanddrawnManualTitle': 'Ручна потврда',
-  'canvas.toolbar.importHanddrawnManualHint': 'Потврдите препознати тип иконе и текст чвора, а затим га увезите у платно.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Потврдите препознати тип иконе и текст чвора, а затим га увезите у платно.',
   'canvas.toolbar.importHanddrawnManualType': 'Тип илустрације',
   'canvas.toolbar.importHanddrawnManualImport': 'Увезите платно',
   'canvas.toolbar.importHanddrawnManualCancel': 'Откажи',
@@ -260,7 +307,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'разлог',
   'canvas.toolbar.importHanddrawnFieldEffects': 'резултат',
   'canvas.toolbar.importHanddrawnFieldOutline': 'грана',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Постоји један чвор по линији, а прва два размака у линији представљају следећи ниво.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Постоји један чвор по линији, а прва два размака у линији представљају следећи ниво.',
   'canvas.toolbar.importHanddrawnFieldStep': 'корак',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'подкорак',
   'canvas.toolbar.importHanddrawnAddStep': 'Додајте кораке',
@@ -269,7 +317,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'аналогни пар',
   'canvas.toolbar.importHanddrawnPairsHint': 'Сваки ред је написан "лево | десно".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'однос',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Сваки ред је написан као "почетна тачка | однос | крајња тачка".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Сваки ред је написан као "почетна тачка | однос | крајња тачка".',
   'canvas.toolbar.importSuccess': 'Икона је успешно увезена',
   'canvas.toolbar.flowStructureApplied': 'Промењен је режим структуре',
   'canvas.toolbar.flowStructureVertical': 'вертикални распоред',
@@ -305,13 +354,17 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Љубичаста',
   'canvas.toolbar.mindMapThemeRainbow': 'дугина грана',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'класична',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Центар правог угла · Заобљени угао ниво 1 · Подвучени ниво 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Центар правог угла · Заобљени угао ниво 1 · Подвучени ниво 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'прави угао',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Центар десног угла · Прави угао ниво 1 · Прави угао ниво 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Центар десног угла · Прави угао ниво 1 · Прави угао ниво 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'балон',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Центар мехурића · Ниво мехурића 1 · Подвучен ниво 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
+    'Центар мехурића · Ниво мехурића 1 · Подвучен ниво 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Подвуци',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Центар правог угла · Подвучени ниво 1 · Подвучен ниво 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Центар правог угла · Подвучени ниво 1 · Подвучен ниво 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Меко заобљени углови',
   'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Центар филета · Ниво елипсе 1 · Подвучен ниво 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Елегант Моранди',
@@ -349,14 +402,19 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'АИ генерисан',
   'canvas.toolbar.aiGenerateTooltip': 'Генеришите на основу централне теме',
   'canvas.toolbar.personalKnowledge': 'база личних знања',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Изаберите фасциклу личне базе знања за овај дијаграм. Нове иконе се не користе подразумевано.',
-  'canvas.knowledge.emptyIgnored': 'Празне фасцикле или датотеке које још нису обрађене неће учествовати у генерисању.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Изаберите фасциклу личне базе знања за овај дијаграм. Нове иконе се не користе подразумевано.',
+  'canvas.knowledge.emptyIgnored':
+    'Празне фасцикле или датотеке које још нису обрађене неће учествовати у генерисању.',
   'canvas.toolbar.aiGenerating': 'Генерисање…',
   'canvas.toolbar.professionalContent.label': 'Стручни садржај',
-  'canvas.toolbar.professionalContent.tooltip': 'Одаберите потешкоћу публике за садржај који генерише вештачка интелигенција',
-  'canvas.toolbar.professionalContent.panelTitle': 'Жељени професионализам садржаја генерисаног вештачком интелигенцијом',
+  'canvas.toolbar.professionalContent.tooltip':
+    'Одаберите потешкоћу публике за садржај који генерише вештачка интелигенција',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'Жељени професионализам садржаја генерисаног вештачком интелигенцијом',
   'canvas.toolbar.professionalContent.guideTitle': 'Прво изаберите тежину публике',
-  'canvas.toolbar.professionalContent.guideBody': 'Кликните овде да бисте изабрали позорницу или сцену, а садржај као што је АИ генерисање, промене дијалога итд. биће организован према тежини. Након одабира, дугме ће добити ознаку академске фазе.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Кликните овде да бисте изабрали позорницу или сцену, а садржај као што је АИ генерисање, промене дијалога итд. биће организован према тежини. Након одабира, дугме ће добити ознаку академске фазе.',
   'canvas.toolbar.professionalContent.guideAction': 'бирати',
   'canvas.toolbar.professionalContent.guideDismiss': 'знао',
   'canvas.toolbar.professionalContent.level.general.title': 'Универсал',
@@ -373,12 +431,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Практични сценарији',
   'canvas.toolbar.professionalContent.level.expert.title': 'стручни',
   'canvas.toolbar.professionalContent.level.expert.description': 'Дубоко префињен',
-  'canvas.toolbar.professionalContent.notify.preference': 'Накнадни садржај генерисан од вештачке интелигенције биће више у складу са нивоом свести публике „{level}“',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Накнадни садржај генерисан од вештачке интелигенције биће у "универзалном" стилу, без додатних ограничења у погледу потешкоћа.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Тренутни садржај је "{current}" тежине; у будућности ћу притиснути "{next}" да вам помогнем да га генеришете.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Тренутна публика: {level} (од дна [Професионални садржај])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Накнадни садржај генерисан од вештачке интелигенције биће више у складу са нивоом свести публике „{level}“',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Накнадни садржај генерисан од вештачке интелигенције биће у "универзалном" стилу, без додатних ограничења у погледу потешкоћа.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Тренутни садржај је "{current}" тежине; у будућности ћу притиснути "{next}" да вам помогнем да га генеришете.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Тренутна публика: {level} (од дна [Професионални садржај])',
   'canvas.toolbar.educationStage': 'академски период',
-  'canvas.toolbar.educationStageTooltip': 'Изаберите академску фазу да бисте утицали на дубину садржаја генерисаног вештачком интелигенцијом.',
+  'canvas.toolbar.educationStageTooltip':
+    'Изаберите академску фазу да бисте утицали на дубину садржаја генерисаног вештачком интелигенцијом.',
   'canvas.toolbar.educationStageClear': 'Универсал',
   'canvas.toolbar.educationStagePrimary': 'основна школа',
   'canvas.toolbar.educationStageMiddle': 'ниже гимназије',
@@ -408,8 +471,10 @@ export default {
   'canvas.toolbar.cannotGenerate': 'Није могуће генерисати',
   'canvas.toolbar.causeAdded': 'Чвор разлога је додат',
   'canvas.toolbar.childAdded': 'Дете је додало',
-  'canvas.toolbar.collabAiBlocked': 'У режиму сарадње, само власник иконе може да користи АИ генерисање',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Ова функција није доступна када се придружите као заједнички гост.',
+  'canvas.toolbar.collabAiBlocked':
+    'У режиму сарадње, само власник иконе може да користи АИ генерисање',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Ова функција није доступна када се придружите као заједнички гост.',
   'canvas.toolbar.colorLabel': 'боја',
   'canvas.toolbar.conceptGeneration': 'генеришу концепте',
   'canvas.toolbar.conceptMapModesDev': 'Функција режима концептуалне мапе је у развоју',
@@ -430,11 +495,13 @@ export default {
   'canvas.toolbar.exit': 'престати',
   'canvas.toolbar.exitFullscreen': 'Изађите преко целог екрана',
   'canvas.toolbar.highlighter': 'оловка за означавање',
-  'canvas.toolbar.highlighterTooltip': 'Примените напомене на платно и аутоматски их обришите када изађете из демонстрације',
+  'canvas.toolbar.highlighterTooltip':
+    'Примените напомене на платно и аутоматски их обришите када изађете из демонстрације',
   'canvas.toolbar.highlighterChooseColor': 'хигхлигхтер боја',
   'canvas.toolbar.highlighterPaletteAria': 'Изаберите боју хајлајтера',
   'canvas.toolbar.insertEquation': 'Убаци формулу',
-  'canvas.toolbar.insertEquationTooltip': 'Уметните инлине формулу ($...$) у курсор; ако не уређујете, додајте изабраном чвору',
+  'canvas.toolbar.insertEquationTooltip':
+    'Уметните инлине формулу ($...$) у курсор; ако не уређујете, додајте изабраном чвору',
   'canvas.toolbar.insertEquationSelectNode': 'Прво изаберите чвор',
   'canvas.toolbar.insertEquationDialogTitle': 'Убаци формулу',
   'canvas.toolbar.insertEquationLoading': 'Учитавање уређивача једначина...',
@@ -468,7 +535,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'мидпоинт',
   'canvas.toolbar.mathKeyboardEqYmxb': 'и=мк+б',
   'canvas.toolbar.mathKeyboardEqYQuad': 'и=ак²+бк+ц',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'А=πр²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'Ц=2πр',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'А=1/2бх',
@@ -489,7 +556,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Теорема синуса',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'косинус (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'синус (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Двоструки угао',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+н',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Аритметички пролазни термин',
@@ -555,10 +622,12 @@ export default {
   'canvas.presentationTimer.exitTimer': 'престати',
   'canvas.presentationTimer.startPresenting': 'започети говор',
   'canvas.presentationTimer.closeHud': 'Затвори тајмер',
-  'canvas.cachedResult.notice': 'Кеширајте резултате и поново користите функцију да бисте добили нове резултате',
+  'canvas.cachedResult.notice':
+    'Кеширајте резултате и поново користите функцију да бисте добили нове резултате',
   'canvas.classroomRemote.ariaLabel': 'Плутајући алат за учионицу',
   'canvas.classroomRemote.formatPainter': 'Формат Паинтер',
-  'canvas.classroomRemote.resetPosition': 'Двапут кликните на насловну траку да бисте ресетовали позицију и величину',
+  'canvas.classroomRemote.resetPosition':
+    'Двапут кликните на насловну траку да бисте ресетовали позицију и величину',
   'canvas.classroomRemote.resize': 'Превуците да бисте променили величину',
   'canvas.classroomRemote.tabTopics': 'тема',
   'canvas.classroomRemote.tabView': 'поглед',
@@ -573,7 +642,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Врати подразумевано',
   'canvas.classroomRemote.topicsTitle': 'Унапред подешене теме',
   'canvas.presentation.learningSheetConfirmTitle': 'Улазак у пројекцију?',
-  'canvas.presentation.learningSheetConfirmBody': 'Још увек уређујете дијаграм нокаут заграда. Уласком у емисију ће се завршити издубљено уређивање, а издубљени садржај ће бити задржан. Наставити?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Још увек уређујете дијаграм нокаут заграда. Уласком у емисију ће се завршити издубљено уређивање, а издубљени садржај ће бити задржан. Наставити?',
   'canvas.presentation.learningSheetConfirmProceed': 'Иди да покажеш',
   'canvas.presentationContextMenu.laserPointer': 'ласерски показивач',
   'canvas.presentationContextMenu.spotlight': 'рефлектора',
@@ -629,9 +699,11 @@ export default {
   'canvas.subgraphPreview.emptyResult': 'АИ није вратио доступне подређене чворове',
   'canvas.subgraphPreview.mergeFailed': 'Није могуће спојити подграф у тренутни чвор',
   'canvas.subgraphPreview.enterNodeTextFirst': 'Прво унесите важећи текст теме за чвор',
-  'canvas.subgraphPreview.topicNodeNotSupported': 'Молимо изаберите чворове гране да бисте генерисали подграфе',
+  'canvas.subgraphPreview.topicNodeNotSupported':
+    'Молимо изаберите чворове гране да бисте генерисали подграфе',
   'canvas.subgraphPreview.historyLabel': 'Интелигентно генерисање подграфова',
-  'canvas.toolbar.formatBrushActivated': 'Стил је копиран, кликните једном на циљни чвор да бисте га применили. Двапут кликните на Формат Паинтер да бисте га континуирано применили (Есц или кликните на празан простор да бисте отказали)',
+  'canvas.toolbar.formatBrushActivated':
+    'Стил је копиран, кликните једном на циљни чвор да бисте га применили. Двапут кликните на Формат Паинтер да бисте га континуирано применили (Есц или кликните на празан простор да бисте отказали)',
   'canvas.toolbar.formatBrushApplied': 'Формат је примењен на {count} чворове',
   'canvas.toolbar.formatBrushApplyFailed': 'Није могуће применити форматирање на изабране чворове',
   'canvas.toolbar.formatBrushCancelled': 'Четкица за формат је отказана',
@@ -642,15 +714,19 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Промењен смер распореда',
   'canvas.toolbar.learningSheetRestored': 'Студијски лист је обновљен',
   'canvas.toolbar.moreAppConceptMapModes': 'концепт мапе образац',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'Тренутно стандардни режим, ускоро ће бити објављено више режима',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'Тренутно стандардни режим, ускоро ће бити објављено више режима',
   'canvas.toolbar.moreAppLearningSheet': 'Дијаграм удубљених заграда',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'Оставите га насумично празним, то је добар начин за проучавање и преглед',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'Оставите га насумично празним, то је добар начин за проучавање и преглед',
   'canvas.toolbar.moreAppWaterfall': 'АИ браинсторминг',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Изаберите међу чворовима серије да бисте експлицитно учинили дивергентно и конвергентно размишљање',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Изаберите међу чворовима серије да бисте експлицитно учинили дивергентно и конвергентно размишљање',
   'canvas.toolbar.moreAppSnapshot': 'Снапсхот',
   'canvas.toolbar.moreAppSnapshotDesc': 'Сачувајте верзију тренутне иконе (до 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'преводити',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Користите АИ да преведете све ознаке чворова и везе на дијаграму према тренутном језику интерфејса',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Користите АИ да преведете све ознаке чворова и везе на дијаграму према тренутном језику интерфејса',
   'canvas.toolbar.translateLabelTitle': 'Икона превода',
   'canvas.toolbar.translateLabelSource': 'Ознаке за превод ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'циљни језик',
@@ -662,23 +738,31 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Има {n} ставки које нису приказане...',
   'canvas.toolbar.translateLabelInProgress': 'Икона за превођење…',
   'canvas.toolbar.translateLabelBannerTitle': 'Икона за превођење',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Тренутни језик интерфејса није подржан као циљ превођења, а користиће се енглески излаз.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Тренутни језик интерфејса није подржан као циљ превођења, а користиће се енглески излаз.',
   'canvas.toolbar.translateLabelFailed': 'Превод није успео, покушајте поново касније',
   'canvas.toolbar.translateLabelDone': 'Превод је завршен',
   'canvas.toolbar.moreAppVirtualKeyboard': 'виртуелна тастатура',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Енглеска тастатура на екрану; за кинески и друге језике, користите системски метод уноса',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'Енглеска тастатура на екрану; за кинески и друге језике, користите системски метод уноса',
   'canvas.toolbar.virtualKeyboardClose': 'Затворите тастатуру',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Одабир чвора и његово директно уношење ће избрисати оригинални садржај; такође можете двапут да кликнете на ознаку да бисте ушли у уређивање.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Одабир чвора и његово директно уношење ће избрисати оригинални садржај; такође можете двапут да кликнете на ознаку да бисте ушли у уређивање.',
   'canvas.toolbar.virtualKeyboardIme': 'Системски метод уноса',
-  'canvas.toolbar.virtualKeyboardImeHint': 'За унос користите физичку или системску тастатуру. Прозор кандидата је обезбеђен методом системског уноса.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'За унос користите физичку или системску тастатуру. Прозор кандидата је обезбеђен методом системског уноса.',
   'canvas.toolbar.snapshotSaveFirst': 'Прво сачувајте икону, а затим снимите снимак',
   'canvas.toolbar.snapshotTaken': 'Снимак {n} је сачуван',
   'canvas.toolbar.snapshotFailed': 'Чување снимка није успело, покушајте поново',
-  'canvas.toolbar.snapshotTooLarge': 'Снимак је превелик (максимално {max} КБ). Поједноставите садржај слике и покушајте поново.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Снимак је превелик (максимално {max} КБ). Поједноставите садржај слике и покушајте поново.',
   'canvas.toolbar.snapshotRateLimited': 'Операција снимања је пречеста, покушајте поново касније.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Није пронађена икона. Освежите страницу или отворите из библиотеке.',
-  'canvas.library.diagramNotFound': 'Икона није пронађена, можда је избрисана. Молимо отворите друге мапе из галерије.',
-  'canvas.library.saveBeforeSwitchFailed': 'Тренутна мапа се не може сачувати пре пребацивања, останите овде и покушајте поново.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Није пронађена икона. Освежите страницу или отворите из библиотеке.',
+  'canvas.library.diagramNotFound':
+    'Икона није пронађена, можда је избрисана. Молимо отворите друге мапе из галерије.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Тренутна мапа се не може сачувати пре пребацивања, останите овде и покушајте поново.',
   'canvas.toolbar.snapshotConflict': 'Није могуће сачувати снимак (конфликт). Покушајте поново.',
   'canvas.toolbar.newAssociation': 'Нова асоцијација',
   'canvas.toolbar.newAttribute': 'нова својства',
@@ -705,19 +789,26 @@ export default {
   'canvas.toolbar.delete': 'избрисати',
   'canvas.toolbar.saveShortcut': 'Цтрл + С',
   'canvas.toolbar.selectBranchOrChild': 'Прво изаберите грану или подчвор',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Молимо изаберите чвор категорије или подставке (чворови теме се не могу избрисати)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Прво изаберите чвор узрока или резултата (немојте да изаберете прелазни догађај), а затим притисните Ентер да додате у исту колону',
-  'canvas.toolbar.selectTreeBranchForChild': 'Изаберите категорију или унос испод категорије да бисте додали подставке или изаберите тему да бисте додали нову категорију',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Молимо изаберите чвор категорије или подставке (чворови теме се не могу избрисати)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Прво изаберите чвор узрока или резултата (немојте да изаберете прелазни догађај), а затим притисните Ентер да додате у исту колону',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Изаберите категорију или унос испод категорије да бисте додали подставке или изаберите тему да бисте додали нову категорију',
   'canvas.toolbar.selectNodesFirst': 'Изаберите чвор и радите',
   'canvas.toolbar.nodeStyleFollow': 'прати чвор',
-  'canvas.toolbar.nodeStyleFollowHint': 'Када је укључена, стилска трака чвора прати изабрани чвор; када је искључен, сакривен је.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Када је укључена, стилска трака чвора прати изабрани чвор; када је искључен, сакривен је.',
   'canvas.toolbar.selectNodesToDelete': 'Прво изаберите чвор који желите да избришете',
   'canvas.toolbar.selectPartForSubpart': 'Прво изаберите чвор коме желите да додате пододељак',
   'canvas.toolbar.selectNodeForNextLevel': 'Изаберите чвор да бисте прво додали следећи ниво',
-  'canvas.toolbar.selectPartThenEnter': 'Изаберите неке чворове и притисните Ентер да додате подделове',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Изаберите чвор сличности или разлике (чворови теме се не могу избрисати)',
+  'canvas.toolbar.selectPartThenEnter':
+    'Изаберите неке чворове и притисните Ентер да додате подделове',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Изаберите чвор сличности или разлике (чворови теме се не могу избрисати)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Прво изаберите чвор сличности или разлике',
-  'canvas.toolbar.selectStepForSubstep': 'Прво изаберите чвор корака у који желите да додате подкораке',
+  'canvas.toolbar.selectStepForSubstep':
+    'Прво изаберите чвор корака у који желите да додате подкораке',
   'canvas.toolbar.similarityWithIndex': 'Сличности {n}',
   'canvas.toolbar.stepAdded': 'Корак је додат',
   'canvas.toolbar.styleApplied': 'Примењен стил',
@@ -767,7 +858,8 @@ export default {
   'canvas.topBar.schoolCollab': 'Сарадња на кампусу',
   'canvas.topBar.zhihuiUnavailable': 'Паметне карте за цртање тренутно нису доступне',
   'canvas.topBar.zhihuiNeedMindmap': 'Илустрација подржава само мапирање ума',
-  'canvas.topBar.zhihuiSaveFailed': 'Чување мапе није успело и не може се отворити генерисана мапа.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'Чување мапе није успело и не може се отворити генерисана мапа.',
   'canvas.topBar.sharedCollab': 'Сарађујте заједно',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Живи титлови (микрофон)',
@@ -793,11 +885,13 @@ export default {
   'canvas.topBar.snapshotRecallCancelBtn': 'Откажи',
   'canvas.topBar.snapshotRecallHistory': 'Снимак {n} пре враћања',
   'canvas.topBar.snapshotRecallFailed': 'Опоравак снимка није успео, покушајте поново',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Прво сачувајте икону у галерији, а затим вратите снимак.',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Прво сачувајте икону у галерији, а затим вратите снимак.',
   'canvas.topBar.snapshotRecallNoType': 'Тип иконе још није спреман, покушајте поново касније.',
   'canvas.topBar.snapshotDeleted': 'Избрисан снимак {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Брисање снимка није успело, покушајте поново',
-  'canvas.topBar.snapshotBadgeTooltip': 'Кликните да бисте вратили снимак {n} · Цтрл+клик за брисање',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'Кликните да бисте вратили снимак {n} · Цтрл+клик за брисање',
   'canvas.topBar.snapshotRecallingTooltip': 'Враћање снимка {n}…',
   'canvas.zoomControls.exitFullscreen': 'Изађите преко целог екрана',
   'canvas.zoomControls.fitCanvas': 'Прилагодите се платну',
@@ -851,7 +945,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'грана',
   'canvas.mindMapSlideOverlay.region': 'Контрола пројекције слајдова',
   'canvas.mindMapSlideOverlay.progress': 'Превуците напред, кликните да бисте скочили',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Кликните на платно или притисните размак/→ Следећа страница · ← Претходна страница · Почетна/Крај почетне/Крајње странице · Есц да бисте изашли из пројекције слајдова',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Кликните на платно или притисните размак/→ Следећа страница · ← Претходна страница · Почетна/Крај почетне/Крајње странице · Есц да бисте изашли из пројекције слајдова',
   'canvas.mindMapSlideOverlay.exit': 'Изађи из пројекције слајдова',
   'canvas.mindMapSlideOverlay.collapse': 'Скупи контролну траку',
   'canvas.mindMapSlideOverlay.expand': 'Проширите контролну траку',
@@ -862,11 +957,15 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Блиска сарадња на мрежи',
   'canvasPage.collaborationFooter': 'Онлине сарадња',
   'canvasPage.collaborationFooterOwner': 'Онлајн сарадња са {username}',
-  'canvasPage.collaborationFooterOwnerDiagram': 'Дијаграм «{diagramTitle}» корисника {username} — сарадња',
+  'canvasPage.collaborationFooterOwnerDiagram':
+    'Дијаграм «{diagramTitle}» корисника {username} — сарадња',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Онлајн сарадња',
-  'canvasPage.collaborationFooterSchool': 'Сарадња на кампусу је у току — колеге се могу придружити са листе разговора.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'Сарадња у кампусу „{diagramTitle}“ је у току – колеге се могу придружити са листе разговора.',
-  'canvasPage.collabRoomIdleEnding': 'Сарадња са иконама ће се аутоматски прекинути након неактивности око {seconds} секунди - уређивање икона може бити одложено',
+  'canvasPage.collaborationFooterSchool':
+    'Сарадња на кампусу је у току — колеге се могу придружити са листе разговора.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'Сарадња у кампусу „{diagramTitle}“ је у току – колеге се могу придружити са листе разговора.',
+  'canvasPage.collabRoomIdleEnding':
+    'Сарадња са иконама ће се аутоматски прекинути након неактивности око {seconds} секунди - уређивање икона може бити одложено',
   'conceptMap.focus.noResult': 'Нема резултата',
   'conceptMap.focus.validationRequestFailed': 'Захтев за верификацију није успео',
   'diagram.aiGenerating': 'АИ...',
@@ -922,31 +1021,45 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Скупи траку са алаткама',
   'canvas.mindMapSideToolbar.outline': 'хијерархијски нацрт',
   'canvas.mindMapSideToolbar.waterfall': 'АИ браинсторминг',
-  'canvas.mindMapWaterfall.panelHint': 'Изаберите чвор да бисте генерисали предлоге грана и превуците их на платно да бисте их уметнули.',
-  'canvas.mindMapWaterfall.emptyHint': 'Још увек нема предлога, прво изаберите чвор на платну или кликните да бисте га поново генерисали.',
-  'canvas.mindMapWaterfall.dragHint': 'Кликните на вишеструки избор и превуците га на чвор мапе да бисте га уметнули; превуците га на празан простор да бисте га додали као грану првог нивоа.',
+  'canvas.mindMapWaterfall.panelHint':
+    'Изаберите чвор да бисте генерисали предлоге грана и превуците их на платно да бисте их уметнули.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Још увек нема предлога, прво изаберите чвор на платну или кликните да бисте га поново генерисали.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Кликните на вишеструки избор и превуците га на чвор мапе да бисте га уметнули; превуците га на празан простор да бисте га додали као грану првог нивоа.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Превуците чворове из АИ браинсторминга',
-  'canvas.mindMapOneSentence.intro': 'Унесите тему или опишите структурне захтеве као што су број грана, класификацијске димензије, кораци итд.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'На пример: тродневни план обиласка Пекинга, четири гране: одећа, храна, смештај и превоз',
+  'canvas.mindMapOneSentence.intro':
+    'Унесите тему или опишите структурне захтеве као што су број грана, класификацијске димензије, кораци итд.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'На пример: тродневни план обиласка Пекинга, четири гране: одећа, храна, смештај и превоз',
   'canvas.mindMapOneSentence.examplesTitle': 'Препоручена инспирација',
   'canvas.mindMapOneSentence.generateButton': 'Почните да генеришете',
-  'canvas.mindMapOneSentence.example1': 'Тродневни план путовања у Пекинг, четири гране: одећа, храна, смештај и превоз',
-  'canvas.mindMapOneSentence.example2': 'Користите СВОТ да анализирате „лансирање новог производа“: предности, слабости, прилике, претње',
-  'canvas.mindMapOneSentence.example3': 'Час природних наука у основној школи „Три промене воде“, једноставан језик, не више од 6 речи по нивоу',
+  'canvas.mindMapOneSentence.example1':
+    'Тродневни план путовања у Пекинг, четири гране: одећа, храна, смештај и превоз',
+  'canvas.mindMapOneSentence.example2':
+    'Користите СВОТ да анализирате „лансирање новог производа“: предности, слабости, прилике, претње',
+  'canvas.mindMapOneSentence.example3':
+    'Час природних наука у основној школи „Три промене воде“, једноставан језик, не више од 6 речи по нивоу',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Додајте кинеску грану',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Промените анализу пића у анализу пића',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Промените 2.1 у зелени чај',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Након што активирате број, можете рећи „Промени 2.1 у...“ „Промени 2. у...“',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Након што активирате број, можете рећи „Промени 2.1 у...“ „Промени 2. у...“',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Тема је промењена у чај',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Избришите грану анализе пића',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Завршите грану Кине',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Помозите ми да завршим мапу',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Промените стручни садржај у општи, основну школу, нижу гимназију, средњу школу, факултет, одрасли или стручни',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Професионални садржај је промењен у {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Седми ниво је у складу са "Професионалним садржајем" на дну',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Омогућите бројеве, кинески, кругове, слова или бројеве поглавља',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Промените стручни садржај у општи, основну школу, нижу гимназију, средњу школу, факултет, одрасли или стручни',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Професионални садржај је промењен у {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Седми ниво је у складу са "Професионалним садржајем" на дну',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Омогућите бројеве, кинески, кругове, слова или бројеве поглавља',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Омогући {style} број',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Можете рећи „омогући дигитално нумерисање“ „омогући кинеско нумерисање“',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Можете рећи „омогући дигитално нумерисање“ „омогући кинеско нумерисање“',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'број',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'кинески',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'круг',
@@ -956,7 +1069,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Скривени број',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Објасните ову грану Кине',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Представите овај чвор',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Можете рећи "Објасните Кину" и "Уведите овај чвор"; након одабира чвора, можете рећи и „Представи ово“.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Можете рећи "Објасните Кину" и "Уведите овај чвор"; након одабира чвора, можете рећи и „Представи ово“.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Водич за рад чвора',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Скупи водич за рад чвора',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'по имену',
@@ -967,54 +1081,86 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Гласовни унос',
   'canvas.mindMapOneSentence.photoButton': 'Отпремите слике',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Фотографије',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Сачувајте икону у галерији пре него што отпремите слику.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Сачувајте икону у галерији пре него што отпремите слику.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Изаберите ЈПГ, ПНГ или ВебП слику.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Слика је превелика, максимално 10 МБ.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'мапа ума',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Откривена је ручно нацртана мапа ума „{topic}“. Поново изграђен на платну, обрис структуре је сачуван у резимеу документа.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Откривена је ручно нацртана мапа ума „{topic}“. Поново изграђен у изворном платну, нацрт структуре је сачуван у резимеу документа. Синхронизација галерије није завршена, сачувајте или покушајте поново.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Препознати текст слике:\n{excerpt}\n\nЦео текст је сачуван у резимеу документа.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Откривена је ручно нацртана мапа ума „{topic}“. Поново изграђен на платну, обрис структуре је сачуван у резимеу документа.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Откривена је ручно нацртана мапа ума „{topic}“. Поново изграђен у изворном платну, нацрт структуре је сачуван у резимеу документа. Синхронизација галерије није завршена, сачувајте или покушајте поново.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Препознати текст слике:\n{excerpt}\n\nЦео текст је сачуван у резимеу документа.',
   'canvas.mindMapOneSentence.photoFailed': 'Слика се не може обрадити.',
   'canvas.mindMapOneSentence.micDenied': 'Микрофон није доступан, проверите дозволе прегледача',
-  'canvas.mindMapOneSentence.ttsToggle': 'Прекидач за читање наглас',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Здраво, реците ми који дијаграм ума желите да нацртате или ми дозволите да вам помогнем да га измените касније.',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Здраво, реците ми који дијаграм ума желите да нацртате или ми дозволите да вам помогнем да га измените касније.',
   'canvas.mindMapOneSentence.switchDiagramType': 'ОК, прелазим на {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'ОК, генерише се мапа...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Мапа је генерисана. Наставите да куцате да бисте изменили грану или чвор.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Генерисање мапе није успело, покушајте поново или прилагодите опис.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Није могуће довршити измену, покушајте поново са другом речју.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Ова измена није ступила на снагу на платну (можда је истекла или нема промене), покушајте поново.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Цанвас није успео да потврди ову промену и мапа је остала таква каква јесте.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Локална датотека је измењена, али синхронизација није успела. Покушајте поново касније.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Синхронизација платна није успела, покушајте поново касније.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Синхронизација платна није успела ({detail}), покушајте поново касније.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Мапа се генерише, сачекајте док се не заврши пре него што извршите измене.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Резултати {models} се још увек генеришу, а ваш захтев ће бити аутоматски извршен након завршетка.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Резултати других модела се још увек генеришу, а ваш захтев ће бити аутоматски извршен након завршетка.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Остали модели су завршени и настављају да извршавају ваш захтев...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Мапа је генерисана. Наставите да куцате да бисте изменили грану или чвор.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Генерисање мапе није успело, покушајте поново или прилагодите опис.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Није могуће довршити измену, покушајте поново са другом речју.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Ова измена није ступила на снагу на платну (можда је истекла или нема промене), покушајте поново.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Цанвас није успео да потврди ову промену и мапа је остала таква каква јесте.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Локална датотека је измењена, али синхронизација није успела. Покушајте поново касније.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Синхронизација платна није успела, покушајте поново касније.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Синхронизација платна није успела ({detail}), покушајте поново касније.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Мапа се генерише, сачекајте док се не заврши пре него што извршите измене.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'Резултати {models} се још увек генеришу, а ваш захтев ће бити аутоматски извршен након завршетка.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Резултати других модела се још увек генеришу, а ваш захтев ће бити аутоматски извршен након завршетка.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Остали модели су завршени и настављају да извршавају ваш захтев...',
   'canvas.mindMapOneSentence.requestQueued': 'У реду чекања',
   'canvas.mindMapOneSentence.requestFailed': 'Није завршено',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Тренутно немате дозволу да мењате ову мапу.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Мапа је управо ажурирана и ова измена је истекла. Поново наведите своју измену.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Ова измена је истекла и мапа можда није ажурирана. Покушајте поново.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Платно за уређивање тренутно није могуће пронаћи. Потврдите да је платно отворено и покушајте поново.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Жао нам је, није могуће додати чвор. Потврдите име и покушајте поново.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Жао нам је, чвор се не може изменити. Потврдите име и покушајте поново.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Нажалост, тема није могла да се ажурира. Покушајте поново.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Жао нам је, брисање чвора није успело. Потврдите име и покушајте поново.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Жао нам је, не постоји аутоматско довршавање за ову грану. Можете поново да кажете „аутоцомплете“.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Мапа је управо ажурирана и ова измена је истекла. Поново наведите своју измену.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Ова измена је истекла и мапа можда није ажурирана. Покушајте поново.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'Платно за уређивање тренутно није могуће пронаћи. Потврдите да је платно отворено и покушајте поново.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Жао нам је, није могуће додати чвор. Потврдите име и покушајте поново.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Жао нам је, чвор се не може изменити. Потврдите име и покушајте поново.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Нажалост, тема није могла да се ажурира. Покушајте поново.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Жао нам је, брисање чвора није успело. Потврдите име и покушајте поново.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Жао нам је, не постоји аутоматско довршавање за ову грану. Можете поново да кажете „аутоцомплете“.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Ова грана је завршена.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Ове гране су завршене.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Неки огранци су завршени, док други нису. Можете поново да кажете „аутоцомплете“.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Неки огранци су завршени, док други нису. Можете поново да кажете „аутоцомплете“.',
   'canvas.mindMapOneSentence.kittyWorking': 'ОК, обрада...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Китти тренутно није доступна, уверите се да је ФЕАТУРЕ_КИТТИ_АГЕНТ укључен.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Тренутно није могуће повезати се са платном Китти. Потврдите да је мапа отворена на рачунару и покушајте поново.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Китти тренутно није доступна, уверите се да је ФЕАТУРЕ_КИТТИ_АГЕНТ укључен.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Тренутно није могуће повезати се са платном Китти. Потврдите да је мапа отворена на рачунару и покушајте поново.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Молимо изаберите једну',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Мобилни телефон Китти је откривен и повезује се са овом сликом. Притисните и држите да бисте говорили или куцали на свом мобилном телефону. Куцање на рачунару је паузирано.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Кити је отворила другу мапу на свом мобилном телефону. Синхронизујте га на телефону или отворите мапу овде.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Мобилни телефон Китти је откривен и повезује се са овом сликом. Притисните и држите да бисте говорили или куцали на свом мобилном телефону. Куцање на рачунару је паузирано.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Кити је отворила другу мапу на свом мобилном телефону. Синхронизујте га на телефону или отворите мапу овде.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Унесите Китти на свом телефону…',
   'canvas.mindMapNodeExplain.titleFallback': 'Објашњење чвора',
-  'canvas.mindMapNodeExplain.requestFailed': 'Тренутно не могу да објасним, покушајте поново касније.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Тренутно не могу да објасним, покушајте поново касније.',
   'canvas.mindMapNodeExplain.thinking': 'Размишљање',
   'canvas.mindMapNodeExplain.thinkingDone': 'Завршено размишљање',
   'canvas.mindMapNodeExplain.pageStats': 'Пронађено {found} страница, прочитано {fetched} страница',
@@ -1031,17 +1177,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Историја ћаскања',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Отпремање датотеке',
   'canvas.mindMapDocumentSummary.tabPaste': 'Лепљење текста',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Налепите папире, белешке или записнике са састанка и ми ћемо прецизирати структуру и генерисати мапу ума.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Налепите папире, белешке или записнике са састанка и ми ћемо прецизирати структуру и генерисати мапу ума.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Историја ћаскања',
-  'canvas.mindMapDocumentSummary.intro': 'Рафинисање кључних тачака и генерисање прецизнијих мапа ума',
+  'canvas.mindMapDocumentSummary.intro':
+    'Рафинисање кључних тачака и генерисање прецизнијих мапа ума',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Кликните да бисте отпремили датотеку',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Подржава ПДФ, Ворд, ППТ, Екцел, текст, слике, аудио; задржава се само извучени Маркдовн',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'Подржава ПДФ, Ворд, ППТ, Екцел, текст, слике, аудио; задржава се само извучени Маркдовн',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Овај тип датотеке није подржан',
   'canvas.mindMapDocumentSummary.saveContent': 'Сачувајте садржај',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Зграби и сачувај',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Пописивање веб садржаја...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Налепите везу јавне веб странице и ми ћемо дати све од себе да попишемо текст и сачувамо га као Маркдовн.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Директно лепљење везе сервер ће пописати и ваш статус пријаве се не може користити. Неке странице које захтевају пријаву или дозволе можда неће бити у потпуности снимљене. За комплетан снимак веб странице користите додатак за Цхроме.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Налепите везу јавне веб странице и ми ћемо дати све од себе да попишемо текст и сачувамо га као Маркдовн.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Директно лепљење везе сервер ће пописати и ваш статус пријаве се не може користити. Неке странице које захтевају пријаву или дозволе можда неће бити у потпуности снимљене. За комплетан снимак веб странице користите додатак за Цхроме.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Преузмите додатак за Цхроме',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Издвајање…',
   'canvas.mindMapDocumentSummary.stageStarting': 'У припреми…',
@@ -1050,17 +1201,22 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Препознавање текста слике...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Транскрипција звука…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Чување резултата екстракције…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Поново отпремање ће заменити тренутни једини извор ове слике',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Поново отпремање ће заменити тренутни једини извор ове слике',
   'canvas.mindMapDocumentSummary.fromSource': 'Од {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Уклони извор',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Извор је обрисан и може се поново учитати',
   'canvas.mindMapDocumentSummary.extractStarted': 'Екстраховање садржаја...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Није могуће издвојити текст из ове датотеке',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Маркдовн је спреман. Мапе ума се могу генерисати, или извор може бити обрисан и поново постављен.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Избришите овај извор пре него што поново отпремите, налепите или налепите веб везу.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Преузмите алатку за читање датотека, унесите код за упаривање и пошаљите ВеЦхат или ДингТалк историју ћаскања на овај графикон.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Маркдовн је спреман. Мапе ума се могу генерисати, или извор може бити обрисан и поново постављен.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Избришите овај извор пре него што поново отпремите, налепите или налепите веб везу.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Преузмите алатку за читање датотека, унесите код за упаривање и пошаљите ВеЦхат или ДингТалк историју ћаскања на овај графикон.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Историја ћаскања је примљена',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Историја ћаскања је сачувана и може се генерисати кликом',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Историја ћаскања је сачувана и може се генерисати кликом',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Индексирани {completed}/{total} извори',
   'canvas.mindMapDocumentSummary.noSources': 'Још увек нема извора, додајте га на картицу испод.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Још увек није креирана ниједна база података',
@@ -1071,72 +1227,103 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Индексирање…',
   'canvas.mindMapDocumentSummary.statusFailed': 'пропасти',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Простор знања није омогућен',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Сажеци докумената су доступни када је омогућена функција Простор знања.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Прво сачувајте графикон да бисте повезали пакет и омогућили РАГ преузимање.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Преузмите алатку за читање датотека, унесите код за упаривање испод и пошаљите ВеЦхат или ДингТалк записе ћаскања у ову базу података.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Сажеци докумената су доступни када је омогућена функција Простор знања.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Прво сачувајте графикон да бисте повезали пакет и омогућили РАГ преузимање.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Преузмите алатку за читање датотека, унесите код за упаривање испод и пошаљите ВеЦхат или ДингТалк записе ћаскања у ову базу података.',
   'canvas.mindMapDocumentSummary.pairingCode': 'код за упаривање',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Набавите код за упаривање',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Важи у року од {minutes} минута',
   'canvas.mindMapDocumentSummary.downloadReader': 'Преузмите алатку за читање датотека (Виндовс)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Чека се отпремање…',
-  'canvas.mindMapDocumentSummary.chatReceived': 'Историја ћаскања је примљена и додата у базу података',
+  'canvas.mindMapDocumentSummary.chatReceived':
+    'Историја ћаскања је примљена и додата у базу података',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Индексирање историје ћаскања...',
   'canvas.mindMapDocumentSummary.chatDone': 'Историја ћаскања је додата у базу података',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Отпремање или индексирање није успело, освежите код за упаривање и покушајте поново',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Отпремање или индексирање није успело, освежите код за упаривање и покушајте поново',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Није могуће направити код за упаривање',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Код за упаривање је истекао, освежите га да бисте добили нови код',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Код за упаривање је истекао, освежите га да бисте добили нови код',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Освежите код за упаривање',
-  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Није могуће покренути сесију резимеа документа',
-  'canvas.mindMapDocumentSummary.imageTooLarge': 'Слика је превелика, отпремите датотеку унутар 10 МБ',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Прво додајте бар један извор, а затим кликните на Генериши',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Прво отпремите, налепите или претражите веб садржај, а затим кликните на Генериши',
+  'canvas.mindMapDocumentSummary.sessionStartFailed':
+    'Није могуће покренути сесију резимеа документа',
+  'canvas.mindMapDocumentSummary.imageTooLarge':
+    'Слика је превелика, отпремите датотеку унутар 10 МБ',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Прво додајте бар један извор, а затим кликните на Генериши',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Прво отпремите, налепите или претражите веб садржај, а затим кликните на Генериши',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Није доступно током сарадње уживо',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Извор је додат у базу података',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Садржај је сачуван, можете кликнути да бисте генерисали мапу ума',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Садржај је сачуван, можете кликнути да бисте генерисали мапу ума',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Додавање извора није успело',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Локална документација:',
-  'canvas.mindMapDocumentSummary.uploadDocHint': 'Кликните да бисте отпремили Ворд или ПДФ документе',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Аутоматски ћемо анализирати садржај документа и прецизирати структуру',
+  'canvas.mindMapDocumentSummary.uploadDocHint':
+    'Кликните да бисте отпремили Ворд или ПДФ документе',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Аутоматски ћемо анализирати садржај документа и прецизирати структуру',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Или директно налепите дугу текстуалну белешку:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Овде можете слободно налепити фрагменте есеја, сажетке читања, записнике о раду, документе са захтевима итд. Ми ћемо то решити за вас слој по слој!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Овде можете слободно налепити фрагменте есеја, сажетке читања, записнике о раду, документе са захтевима итд. Ми ћемо то решити за вас слој по слој!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Отпреми слике:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Кликните да бисте отпремили ЈПГ, ПНГ слике',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Ручно нацртане мапе ума ће се аутоматски реконструисати на платну; обичне слике ће издвојити текст.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Ручно нацртане мапе ума идентификоване и реконструисане на платну',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Препознавање руком нацртаних мапа ума...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Подржава слике које садрже текст као што су снимци екрана белешки, фотографије на белој табли и скенирани документи.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Ручно нацртане мапе ума ће се аутоматски реконструисати на платну; обичне слике ће издвојити текст.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Ручно нацртане мапе ума идентификоване и реконструисане на платну',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting':
+    'Препознавање руком нацртаних мапа ума...',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Подржава слике које садрже текст као што су снимци екрана белешки, фотографије на белој табли и скенирани документи.',
   'canvas.mindMapDocumentSummary.removeImage': 'Уклони слику',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Веб линк:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Налепите везу на чланак, блог или страницу са вестима',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Ми ћемо преписати текст веб странице и додати га у базу података ради индексирања.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Налепите везу на чланак, блог или страницу са вестима',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Ми ћемо преписати текст веб странице и додати га у базу података ради индексирања.',
   'canvas.mindMapDocumentSummary.generateButton': 'Генеришите мапе ума',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Мапа ума је генерисана',
-  'canvas.mindMapDocumentSummary.generateFailed': 'Генерисање није успело, покушајте поново касније',
+  'canvas.mindMapDocumentSummary.generateFailed':
+    'Генерисање није успело, покушајте поново касније',
   'canvas.mindMapDocumentSummary.loadFailed': 'Није могуће учитати генерисану мапу',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Отпремите документ или налепите текст',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Унесите веб везу',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Подржава само Ворд (.доцк) и ПДФ датотеке',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Подржава само ЈПГ и ПНГ слике',
-  'canvas.mindMapDocumentSummary.docTooLarge': 'Документ је превелик, отпремите датотеку унутар 20 МБ',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Налепљени текст премашује ограничење уноса модела (приближно 900.000 знакова), скратите га и покушајте поново',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Издвојени текст премашује ограничење уноса модела (око 900.000 знакова / квен3.6-фласх 991К токена), молимо користите краћи документ.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Текст екстрахован из ове датотеке је предугачак и не може се послати моделу. Отпремите краћи документ (извучени текст унутар приближно 900.000 знакова)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Сачувани екстракт је недостајао или није синхронизован са складиштем и аутоматски је очишћен. Поново отпремите или налепите документ.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Садржај није прошао безбедносни преглед. Измените текст и покушајте поново.',
+  'canvas.mindMapDocumentSummary.docTooLarge':
+    'Документ је превелик, отпремите датотеку унутар 20 МБ',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Налепљени текст премашује ограничење уноса модела (приближно 900.000 знакова), скратите га и покушајте поново',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Издвојени текст премашује ограничење уноса модела (око 900.000 знакова), молимо користите краћи документ.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Текст екстрахован из ове датотеке је предугачак и не може се послати моделу. Отпремите краћи документ (извучени текст унутар приближно 900.000 знакова)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Сачувани екстракт је недостајао или није синхронизован са складиштем и аутоматски је очишћен. Поново отпремите или налепите документ.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Садржај није прошао безбедносни преглед. Измените текст и покушајте поново.',
   'canvas.mindMapSideToolbar.learningSheet': 'Дијаграм удубљених заграда',
   'canvas.mobile.learningSheet': 'студијски лист',
-  'canvas.mobile.learningSheetCustomDesc': 'Кликните на чвор да га издубите и кликните поново да бисте га вратили.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'Кликните на чвор да га издубите и кликните поново да бисте га вратили.',
   'canvas.mindMapSideToolbar.oneSentence': 'Модификација разговора',
   'canvas.mindMapSideToolbar.mindClassroom': 'Сала за размишљање',
   'canvas.mindClassroom.title': 'Сала за размишљање',
-  'canvas.mindClassroom.intro': 'Објасните око мапе: Можете да изаберете гласовни обилазак на платну или објашњење слајда у две колоне.',
-  'canvas.mindClassroom.lead': 'Пустите наставника вештачке интелигенције да разговара са вама око ове мапе ума',
+  'canvas.mindClassroom.intro':
+    'Објасните око мапе: Можете да изаберете гласовни обилазак на платну или објашњење слајда у две колоне.',
+  'canvas.mindClassroom.lead':
+    'Пустите наставника вештачке интелигенције да разговара са вама око ове мапе ума',
   'canvas.mindClassroom.mascotBubble': 'Сала за размишљање је ту!',
   'canvas.mindClassroom.mascotDismiss': 'Завијте до дна',
   'canvas.mindClassroom.audienceLine': 'Тренутна публика: {level} (од дна [Професионални садржај])',
   'canvas.mindClassroom.start': 'Почни да објашњаваш',
   'canvas.mindClassroom.startComingSoon': 'Још увек није отворено, останите са нама',
-  'canvas.mindClassroom.startPreview': 'Изабрано "{mastery}" · "{presentation}" · "{tone}" · Публика "{audience}". Након пријављивања, станите у ред за генерисање белешки са предавања/наставних планова; посетиоци користе локалне шаблоне.',
+  'canvas.mindClassroom.startPreview':
+    'Изабрано "{mastery}" · "{presentation}" · "{tone}" · Публика "{audience}". Након пријављивања, станите у ред за генерисање белешки са предавања/наставних планова; посетиоци користе локалне шаблоне.',
   'canvas.mindClassroom.queue.queued': 'Већ сам се придружио реду за упутства…',
   'canvas.mindClassroom.queue.planning': 'Израда белешки са предавања/наставних планова...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Писање планова часова за огранак {name}',
@@ -1145,13 +1332,17 @@ export default {
   'canvas.mindClassroom.queue.generating': 'Генерисање пројекције слајдова…',
   'canvas.mindClassroom.queue.loadingVoice': 'Учитавање гласова…',
   'canvas.mindClassroom.queue.ready': 'Може започети предавање',
-  'canvas.mindClassroom.queue.readyHint': 'Белешке са предавања/планови лекција су спремни и предавање може да почне.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Белешке са предавања/планови лекција су спремни и предавање може да почне.',
   'canvas.mindClassroom.queue.failed': 'Објасните неуспех припреме',
   'canvas.mindClassroom.queue.cancel': 'Откажи ред',
   'canvas.mindClassroom.queue.restart': 'Препишите планове часова',
-  'canvas.mindClassroom.queue.restartHint': 'Регенеришите белешке са предавања/планове лекција са тренутним избором',
-  'canvas.mindClassroom.queue.guestHint': 'Посетиоци користе локалне шаблоне за објашњења; након пријављивања, мотор генерише белешке са предавања/наставне планове.',
-  'canvas.mindClassroom.queue.loginRequired': 'Молимо вас да се прво пријавите пре него што започнете објашњење.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Регенеришите белешке са предавања/планове лекција са тренутним избором',
+  'canvas.mindClassroom.queue.guestHint':
+    'Посетиоци користе локалне шаблоне за објашњења; након пријављивања, мотор генерише белешке са предавања/наставне планове.',
+  'canvas.mindClassroom.queue.loginRequired':
+    'Молимо вас да се прво пријавите пре него што започнете објашњење.',
   'canvas.mindClassroom.queue.preparing': 'Спремам се да објасним...',
   'canvas.mindClassroom.settings.masteryTitle': 'Колико сам упознат са овом сликом',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'Прво познанство',
@@ -1159,15 +1350,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Припрема часа и настава',
   'canvas.mindClassroom.settings.presentationTitle': 'Како желим да се изнесе објашњење',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Гласовни обилазак платна',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Фокусирајте се на аудио објашњење на платну карте, изаберите главну грану или чвор по чвор.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Фокусирајте се на аудио објашњење на платну карте, изаберите главну грану или чвор по чвор.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Објашњење слајда',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'АИ генерише слајдове, са мапом на левој страни за поређење и објашњењем за окретање страница на десној страни.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'У развоју, ускоро ће бити на мрежи',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'АИ генерише слајдове, са мапом на левој страни за поређење и објашњењем за окретање страница на десној страни.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'У развоју, ускоро ће бити на мрежи',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Грануларност обиласка',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'По главној грани',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Огранци првог нивоа се уче корак по корак и ритам је стабилнији.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Огранци првог нивоа се уче корак по корак и ритам је стабилнији.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Чвор по чвор',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Уђите дубоко у сваки чвор, погодан за интензивно читање.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Уђите дубоко у сваки чвор, погодан за интензивно читање.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Стил слајдова',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Универзални слајдови',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'извештај са табле',
@@ -1185,10 +1381,12 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'интензивно читање',
   'canvas.mindClassroom.settings.tone.examples': 'Богати примери',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Преглед прегледа',
-  'canvas.mindClassroom.lecture.needDiagram': 'Направите мапу ума на платну пре него што започнете објашњење.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Направите мапу ума на платну пре него што започнете објашњење.',
   'canvas.mindClassroom.lecture.emptySteps': 'У тренутној мапи нема чворова за објашњење.',
   'canvas.mindClassroom.lecture.cancelled': 'Ред за туторијал је отказан.',
-  'canvas.mindClassroom.lecture.queueFailed': 'Припрема туторијала није успела, покушајте поново касније.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Припрема туторијала није успела, покушајте поново касније.',
   'canvas.mindClassroom.lecture.pause': 'пауза',
   'canvas.mindClassroom.lecture.resume': 'наставити',
   'canvas.mindClassroom.lecture.prev': 'Претходни одељак',
@@ -1198,33 +1396,58 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'Почните да читате наглас',
   'canvas.mindClassroom.lecture.script.noBranches': 'Неке тачке',
   'canvas.mindClassroom.lecture.script.leafNode': 'Још нема детаља о овој грани.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Здраво другарице. Данас учимо око "{topic}", суочавајући се са "{audience}" публиком и одвијајући се у ритму "{mastery}". Цела слика углавном укључује: {branches}. Прво погледајте укупну слику, а затим је разврстајте део по део.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Прво размислите о "{topic}" као наслову приче. Суочени са „{audience}“, прећи ћемо од целе слике до детаља: постоје ова поглавља у причи-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Хајде да прво заједно погледамо "{topic}". Да сте "{audience}", које бисте делове прво приметили? Цела слика отприлике укључује: {branches}. Сишли смо постављајући питања и одговарали на питања.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Немојте још журити да запамтите закључак. Суочени са "{topic}", зашто мислите да вреди направити слику? Пратимо дубину "{mastery}" и питамо из ових грана: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'Брзо погледајте "{topic}" ({audience}). Пртљажник: {branches}. Затим дођите до тачке један по један.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Отварање интензивног читања: Тема је "{topic}". Молимо вас да прво схватите општу структуру - {branches} - а затим је пажљиво прочитајте у свакој грани. Подешавање публике: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Почните са примером. Тема "{topic}" се може замислити као сцена из живота или учионице; гране целе слике су као различите сцене: {branches}. Публика: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Преглед тачака испитивања: "{topic}". Забележите главне тачке према скици——{branches}. Тежина је усклађена са "{audience}", а ритам је "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Огранак {index}/{total}: Погледајте "{title}". Такође испод: {children}. Молимо погледајте позицију карте да бисте разумели улогу овог одељка у целини.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Прича стиже до поглавља {index} "{title}". Појавио се у овом поглављу: {children}. Размислите о томе како они унапређују укупну радњу слике.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Дозволите ми да вам поставим питање: Када помињете "{title}", на шта мислите? Дијаграм даје: {children}. Хајде да упоредимо ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Накнадно питање: Зашто "{title}" треба да буде посебна грана? Какав је његов однос са подтачком "{children}"? Молимо прво сами одговорите, а затим погледајте мапу ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Здраво другарице. Данас учимо око "{topic}", суочавајући се са "{audience}" публиком и одвијајући се у ритму "{mastery}". Цела слика углавном укључује: {branches}. Прво погледајте укупну слику, а затим је разврстајте део по део.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Прво размислите о "{topic}" као наслову приче. Суочени са „{audience}“, прећи ћемо од целе слике до детаља: постоје ова поглавља у причи-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Хајде да прво заједно погледамо "{topic}". Да сте "{audience}", које бисте делове прво приметили? Цела слика отприлике укључује: {branches}. Сишли смо постављајући питања и одговарали на питања.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Немојте још журити да запамтите закључак. Суочени са "{topic}", зашто мислите да вреди направити слику? Пратимо дубину "{mastery}" и питамо из ових грана: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'Брзо погледајте "{topic}" ({audience}). Пртљажник: {branches}. Затим дођите до тачке један по један.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Отварање интензивног читања: Тема је "{topic}". Молимо вас да прво схватите општу структуру - {branches} - а затим је пажљиво прочитајте у свакој грани. Подешавање публике: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Почните са примером. Тема "{topic}" се може замислити као сцена из живота или учионице; гране целе слике су као различите сцене: {branches}. Публика: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Преглед тачака испитивања: "{topic}". Забележите главне тачке према скици——{branches}. Тежина је усклађена са "{audience}", а ритам је "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Огранак {index}/{total}: Погледајте "{title}". Такође испод: {children}. Молимо погледајте позицију карте да бисте разумели улогу овог одељка у целини.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Прича стиже до поглавља {index} "{title}". Појавио се у овом поглављу: {children}. Размислите о томе како они унапређују укупну радњу слике.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Дозволите ми да вам поставим питање: Када помињете "{title}", на шта мислите? Дијаграм даје: {children}. Хајде да упоредимо ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Накнадно питање: Зашто "{title}" треба да буде посебна грана? Какав је његов однос са подтачком "{children}"? Молимо прво сами одговорите, а затим погледајте мапу ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'Читајте "{title}" интензивно. Прочитајте подређене информације једну по једну: {children}. Ова грана је у параграфу {index}/{total}. Обратите пажњу на текст и ниво.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'Наведите пример који ће вам помоћи да разумете „{title}“: можете га замислити као специфичну сцену са {children} у њој. Налазимо се на грани {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Тест тачка {index}/{total}: "{title}". Подређене тачке: {children}. Приликом прегледа, прво запамтите наслов, а затим унесите детаље.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Укупна рецензија: Управо смо упознали костур "{topic}". Препоручује се да поново скенирате целу слику, означите две или три тачке које су вам још увек непознате и следећи пут почнете одатле.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Закључак прегледа: Можете ли да препричате главне тачке затварањем књиге „{topic}“? Ако се један одељак заглави, само се вратите на део на мапи и прођите кроз њега поново.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Припрема и затварање часа: Приликом предавања од „{topic}“ до „{audience}“, можете пратити редослед мапе: отварање – проширење – затварање. Такође можете да поделите одређену грану на питања одељења.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Користите једну реченицу да опишете тему или захтеве за модификацију и интелигентно генеришите и прилагодите мапу',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'Читајте "{title}" интензивно. Прочитајте подређене информације једну по једну: {children}. Ова грана је у параграфу {index}/{total}. Обратите пажњу на текст и ниво.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'Наведите пример који ће вам помоћи да разумете „{title}“: можете га замислити као специфичну сцену са {children} у њој. Налазимо се на грани {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Тест тачка {index}/{total}: "{title}". Подређене тачке: {children}. Приликом прегледа, прво запамтите наслов, а затим унесите детаље.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Укупна рецензија: Управо смо упознали костур "{topic}". Препоручује се да поново скенирате целу слику, означите две или три тачке које су вам још увек непознате и следећи пут почнете одатле.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Закључак прегледа: Можете ли да препричате главне тачке затварањем књиге „{topic}“? Ако се један одељак заглави, само се вратите на део на мапи и прођите кроз њега поново.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Припрема и затварање часа: Приликом предавања од „{topic}“ до „{audience}“, можете пратити редослед мапе: отварање – проширење – затварање. Такође можете да поделите одређену грану на питања одељења.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Користите једну реченицу да опишете тему или захтеве за модификацију и интелигентно генеришите и прилагодите мапу',
   'canvas.mindMapSideToolbar.documentSummary': 'Резиме документа',
-  'fileCenter.intro': 'Пакет је скуп извора организованих за тренутни графикон. Када додате датотеке, белешке или веб странице, дијаграм аутоматски довршава гране на основу тих извора.',
+  'fileCenter.intro':
+    'Пакет је скуп извора организованих за тренутни графикон. Када додате датотеке, белешке или веб странице, дијаграм аутоматски довршава гране на основу тих извора.',
   'fileCenter.defaultPackageName': 'Неименовани пакет података',
   'fileCenter.packageNameLabel': 'Назив пакета',
   'fileCenter.createPackage': 'Креирајте пакет',
   'fileCenter.deletePackage': 'Избриши пакет',
-  'fileCenter.confirmDeletePackage': 'Избрисати овај пакет и све његове изворе? Ова радња се не може опозвати.',
+  'fileCenter.confirmDeletePackage':
+    'Избрисати овај пакет и све његове изворе? Ова радња се не може опозвати.',
   'fileCenter.corpusStatus': 'Индексирани {completed}/{total} извори',
   'fileCenter.noSources': 'Још увек нема извора, додајте испод.',
   'fileCenter.addSource': 'додати извор',
@@ -1236,7 +1459,8 @@ export default {
   'fileCenter.pastePlaceholder': 'Налепите белешке или текст као извор…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Налепите или унесите текст веб странице као извор...',
-  'fileCenter.saveDiagramForRag': 'Прво сачувајте графикон да бисте повезали пакет и омогућили РАГ преузимање.',
+  'fileCenter.saveDiagramForRag':
+    'Прво сачувајте графикон да бисте повезали пакет и омогућили РАГ преузимање.',
   'fileCenter.statusReady': 'Спреман · РАГ омогућен',
   'fileCenter.statusPending': 'Додато',
   'fileCenter.statusIndexing': 'Индексирање…',
@@ -1244,7 +1468,8 @@ export default {
   'fileCenter.statusFailed': 'пропасти',
   'fileCenter.chunkingTooltip': 'Машине и режими за сецкање (Х = Хијерархија)',
   'fileCenter.featureDisabledTitle': 'Простор знања није омогућен',
-  'fileCenter.featureDisabledHint': 'Сажеци докумената су доступни када је омогућена функција Простор знања.',
+  'fileCenter.featureDisabledHint':
+    'Сажеци докумената су доступни када је омогућена функција Простор знања.',
   'fileCenter.createFailed': 'Прављење пакета није успело',
   'fileCenter.updateFailed': 'Ажурирање пакета није успело',
   'fileCenter.deleteFailed': 'Брисање није успело',
@@ -1253,10 +1478,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Цлосе оутлине',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Још нема садржаја чвора',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'АИ интелигентна генерација',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Двапут кликните на текст чвора да бисте га директно изменили у реалном времену.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Користите контуру да бисте уредили структуру мапе, превуците и отпустите да бисте прилагодили редослед и налепите више линија да бисте их додали у групама.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Превуците и испустите да бисте прилагодили редослед; ставите га изнад/испод чвора за транспозицију брата и сестре и ставите га у средину за дете чвор',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Након одабира чвора и лепљења више редова текста, чворови истог нивоа се могу додати у групама',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Двапут кликните на текст чвора да бисте га директно изменили у реалном времену.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Користите контуру да бисте уредили структуру мапе, превуците и отпустите да бисте прилагодили редослед и налепите више линија да бисте их додали у групама.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Превуците и испустите да бисте прилагодили редослед; ставите га изнад/испод чвора за транспозицију брата и сестре и ставите га у средину за дете чвор',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Након одабира чвора и лепљења више редова текста, чворови истог нивоа се могу додати у групама',
   'canvas.mindMapPaste.inserted': '{count} сродни чворови уметнути',
   'canvas.mindMapPaste.truncated': 'Ограничење је премашено, уметнуто је само првих 50 редова',
   'canvas.mindMapSideToolbar.realtimeSync': 'Синхронизација у реалном времену',
@@ -1266,40 +1495,53 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'избрисати грану',
   'canvas.mindMapSideToolbar.expandBranch': 'Прошири грану',
   'canvas.mindMapSideToolbar.collapseBranch': 'затворити грану',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'На основу актуелне теме, интелигентно проширите структуру мапе ума у ​​једној реченици.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'На основу актуелне теме, интелигентно проширите структуру мапе ума у ​​једној реченици.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Отворите дијаграм шупљих носача',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Изађите из издубљеног дијаграма заграда',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Врати на пуну слику',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'икона враћања',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Ресторе ће преписати тренутну слику са сликом пре него што уђе у шупљину. Издубљени чворови ће бити попуњени, а текст који сте променили биће прекривен. Наставити?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Изаберите метод за креирање издубљеног дијаграма скеле, погодног за вежбање и преглед у учионици.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Ресторе ће преписати тренутну слику са сликом пре него што уђе у шупљину. Издубљени чворови ће бити попуњени, а текст који сте променили биће прекривен. Наставити?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Изаберите метод за креирање издубљеног дијаграма скеле, погодног за вежбање и преглед у учионици.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Оставите све празно',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Осим централне теме, сви остали чворови су издубљени, а референтни одговори су приказани испод дијаграма.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Осим централне теме, сви остали чворови су издубљени, а референтни одговори су приказани испод дијаграма.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Издубите све чворове',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Насумично остављено празно',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Систем аутоматски издубљује око 20% чворова насумично, а референтни одговор је приказан испод дијаграма.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} чворови су издубљени · Есц за затварање',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Систем аутоматски издубљује око 20% чворова насумично, а референтни одговор је приказан испод дијаграма.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} чворови су издубљени · Есц за затварање',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Прилагођено издубљивање',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Миш се претвара у чекић, кликните на чвор да га издубите; кликните поново да бисте вратили.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Миш се претвара у чекић, кликните на чвор да га издубите; кликните поново да бисте вратили.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Отворено · Отворено {count} чворова',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'У режиму удубљења · Кликните на чвор на платну',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'У режиму удубљења · Кликните на чвор на платну',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Прилагођени нокаут режим',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Кликните на чвор да бисте издубили, кликните поново да бисте вратили · {count} је издубљен · Есц за излаз',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Кликните на чвор да бисте издубили, кликните поново да бисте вратили · {count} је издубљен · Есц за излаз',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Заврши',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Централни чвор и чвор структуре не могу бити издубљени',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Централни чвор и чвор структуре не могу бити издубљени',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Издубљени чворови',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Насумично издубљени чворови',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Вратите текст чвора',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Сакриј референтне одговоре',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Задржите референтне одговоре',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Када је затворен, одговор се не приказује на платну у нокаут области',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Када је затворен, одговор се не приказује на платну у нокаут области',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Референтни одговори на платну',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'схов',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'сакрити',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Тастер за пречицу: Цтрл + Схифт + Х',
   'canvas.mindMapSideToolbar.openMindmate': 'Отворите MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Креирајте студијске листове једним кликом да преглед буде ефикаснији',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Извезите у ПНГ или ПДФ, одштампајте и поделите са ученицима ради вежбања.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Креирајте студијске листове једним кликом да преглед буде ефикаснији',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Извезите у ПНГ или ПДФ, одштампајте и поделите са ученицима ради вежбања.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'знао',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Не подсећај поново',
   'diagram.flow.newCause': 'нови разлози',
@@ -1379,7 +1621,8 @@ export default {
   'editor.savedSuccess': 'сачувана',
   'editor.saveNeedsLogin': 'Молимо пријавите се и сачувајте',
   'editor.saveWaitForGeneration': 'Сачекајте да се АИ генерација заврши пре него што сачувате.',
-  'editor.saveBlockedSubgraphPreview': 'Усвојите или одбаците преглед АИ подслике пре него што сачувате.',
+  'editor.saveBlockedSubgraphPreview':
+    'Усвојите или одбаците преглед АИ подслике пре него што сачувате.',
   'editor.saveBlockedCollabActive': 'Сачувајте промене по сесији сарадње током сарадње уживо',
   'editor.saveBlockedCollabGuest': 'Само домаћин може да сачува током сарадње',
   'editor.saveNothingToSave': 'Nothing to save yet',
@@ -1390,7 +1633,8 @@ export default {
   'editor.redo': 'Понови',
   'editor.saveDiagram': 'Сачувај графикон',
   'editor.selectDiagramType': 'Изаберите тип графикона',
-  'editor.slotsFull': 'Простор је пун и аутоматска уштеда није могућа. Избришите постојеће иконе да бисте ослободили простор.',
+  'editor.slotsFull':
+    'Простор је пун и аутоматска уштеда није могућа. Избришите постојеће иконе да бисте ослободили простор.',
   'editor.undo': 'Откажи',
   'editor.zoomIn': 'увећати',
   'editor.zoomOut': 'умањити',
@@ -1415,6 +1659,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'балон графикон',
   'landing.diagramGrid.circle_map.desc': 'Асоцијација',
   'landing.diagramGrid.circle_map.title': 'кружни дијаграм',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'Изградња система знања',
   'landing.diagramGrid.concept_map.title': 'концепт мапа',
   'landing.diagramGrid.double_bubble_map.desc': 'упореди и упореди',
@@ -1430,7 +1675,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'дијаграм стабла',
   'landing.diagramGrid.voice_notes.desc': 'Снимање генерисане мапе',
   'landing.diagramGrid.voice_notes.title': 'Гласовне белешке',
-  'landing.template.freePlaceholder': 'Опишите тему или структурне захтеве, као што су гране, кораци, категорије...или изаберите шаблон за илустрацију испод',
+  'landing.template.freePlaceholder':
+    'Опишите тему или структурне захтеве, као што су гране, кораци, категорије...или изаберите шаблон за илустрацију испод',
   'landing.template.slot.criterion': 'Критеријуми класификације',
   'landing.template.slot.event': 'догађај',
   'landing.template.slot.itemA': 'Ствар А',
@@ -1453,7 +1699,8 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Сарађујте заједно',
   'mindgraphLanding.import': 'увоз',
   'mindgraphLanding.languageMenuTitle': 'Језик (интерфејс синхронизован са АИ излазом)',
-  'mindgraphLanding.inputPlaceholder': 'Опишите своју икону или изаберите одређени шаблон иконе испод...',
+  'mindgraphLanding.inputPlaceholder':
+    'Опишите своју икону или изаберите одређени шаблон иконе испод...',
   'mindgraphLanding.join': 'придружити се',
   'mindgraphLanding.joinFailed': 'Придруживање није успело',
   'mindgraphLanding.joinPresentationFailed': 'Придруживање демонстрацији није успело',
@@ -1462,10 +1709,12 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Није могуће учитати сесију на кампусу',
   'mindgraphLanding.networkError': 'мрежна грешка',
   'mindgraphLanding.networkErrorJoin': 'Мрежна грешка, придруживање није успело',
-  'mindgraphLanding.orgSessionsEmpty': 'Тренутно не постоје сесије сарадње на кампусу за придруживање (колеге морају да имају укључену „сарадњу на кампусу“).',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Тренутно не постоје сесије сарадње на кампусу за придруживање (колеге морају да имају укључену „сарадњу на кампусу“).',
   'mindgraphLanding.participantsOnline': '{n} људи на мрежи',
   'mindgraphLanding.schoolCollab': 'Сарадња на кампусу',
-  'mindgraphLanding.sharedCodeHint': 'Унесите позивни код (ккк-ккк) да бисте се придружили заједничкој сесији друге стране.',
+  'mindgraphLanding.sharedCodeHint':
+    'Унесите позивни код (ккк-ккк) да бисте се придружили заједничкој сесији друге стране.',
   'mindgraphLanding.sharedCollab': 'Сарађујте заједно',
   'mindgraphLanding.joinDiagramEdit': 'Додајте уређивач икона',
   'mindgraphLanding.welcome': '{username}Здраво, ја сам MindGraph АИ помоћник дијаграма размишљања',
@@ -1521,6 +1770,14 @@ export default {
   'canvas.ribbon.tabResearchHint': 'Унутар-школска и међушколска сарадња',
   'canvas.ribbon.tip.structure': 'Пребаците на балансирани распоред или распоред који расте удесно',
   'canvas.ribbon.tip.save': 'Сачувајте ову мапу ума и снимите историјску верзију',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Обришите платно и вратите се на празну мапу',
   'canvas.ribbon.tip.formatPainter': 'Копирајте стил чвора и кликните на друге чворове',
   'canvas.ribbon.tip.appearance': 'Промените боје и стил карте',
@@ -1550,13 +1807,15 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Поделите наставном и истраживачком удружењу',
   'canvas.ribbon.shareToSeminarTip': 'Пошаљите тренутно сачувану мапу на семинар који је у току',
   'canvas.ribbon.shareToSeminarEmpty': 'Још увек нема наставних семинара',
-  'canvas.ribbon.shareToSeminarHint': 'MindMate Прво започните или се придружите наставном семинару о МиндМате-у, а затим се вратите да поделите ову мапу.',
+  'canvas.ribbon.shareToSeminarHint':
+    'MindMate Прво започните или се придружите наставном семинару о МиндМате-у, а затим се вратите да поделите ову мапу.',
   'canvas.ribbon.shareToSeminarConfirm': 'делити',
   'canvas.ribbon.shareToSeminarNote': 'ПС (опционо)',
   'canvas.ribbon.shareToSeminarDone': 'Дељено са „{title}“',
   'canvas.ribbon.shareToSeminarFailed': 'Дељење није успело, покушајте поново',
   'canvas.ribbon.shareToSeminarNeedSave': 'Прво сачувајте ову мапу',
-  'canvas.ribbon.shareToSeminarLogin': 'Морате се пријавити да бисте делили на наставном и истраживачком форуму',
+  'canvas.ribbon.shareToSeminarLogin':
+    'Морате се пријавити да бисте делили на наставном и истраживачком форуму',
   'canvas.ribbon.tip.bold': 'Подебљајте текст изабраног чвора',
   'canvas.ribbon.tip.italic': 'Поставите текст изабраног чвора на курзив',
   'canvas.ribbon.tip.alignLeft': 'Текст чвора поравнат лево',
@@ -1582,7 +1841,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Снимак је преименован',
   'canvas.ribbon.historyRenameFailed': 'Преименовање није успело, покушајте поново',
   'canvas.ribbon.historyDelete': 'Избриши снимак',
-  'canvas.ribbon.historyDeleteConfirm': 'Да ли сте сигурни да желите да избришете „{name}“? Ова радња се не може опозвати.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'Да ли сте сигурни да желите да избришете „{name}“? Ова радња се не може опозвати.',
   'canvas.ribbon.historyEmpty': 'Након чувања, историјска верзија ће бити приказана овде',
   'canvas.ribbon.historyRestoreUndo': 'Пре враћања тренутне верзије',
   'canvas.ribbon.groupDanger': 'ресетовати',
@@ -1615,12 +1875,14 @@ export default {
   'canvas.ribbon.docGenerate': 'Генерисање докумената',
   'canvas.ribbon.webGenerate': 'Генерисање веб линкова',
   'canvas.ribbon.voiceSummary': 'Резиме снимања',
-  'canvas.ribbon.sourceLocked': 'Тренутна мапа користи {source} као извор. Направите нову мапу пре него што пређете на другу методу генерисања.',
+  'canvas.ribbon.sourceLocked':
+    'Тренутна мапа користи {source} као извор. Направите нову мапу пре него што пређете на другу методу генерисања.',
   'canvas.ribbon.sourceKind.doc': 'документ',
   'canvas.ribbon.sourceKind.web': 'Веб линк',
   'canvas.ribbon.sourceKind.voice': 'снимање',
   'canvas.ribbon.assocLine': 'придружена линија',
-  'canvas.ribbon.assocLineHint': 'Кликните на други чвор да бисте се повезали. Есц или празно платно за отказивање.',
+  'canvas.ribbon.assocLineHint':
+    'Кликните на други чвор да бисте се повезали. Есц или празно платно за отказивање.',
   'canvas.ribbon.assocLineSameSide': 'Линије повезивања могу повезати само чворове на истој страни',
   'canvas.ribbon.assocLineDelete': 'Избришите повезане линије',
   'canvas.ribbon.summary': 'резиме',
@@ -1628,15 +1890,20 @@ export default {
   'canvas.ribbon.insertIcon': 'икона',
   'canvas.ribbon.insertLink': 'Линк',
   'canvas.ribbon.makeLearningSheet': 'Направите студијски лист',
-  'canvas.ribbon.makeLearningSheetHint': 'Креирајте студијске листове једним кликом да преглед буде ефикаснији',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Креирајте студијске листове једним кликом да преглед буде ефикаснији',
   'canvas.dragPractice.toolbar': 'Вежба повуци и испусти',
-  'canvas.dragPractice.toolbarTip': 'Завршетак превлачења и испуштања у учионици: независно издубљивање, превлачење делова речи назад у слику ради прегледа',
+  'canvas.dragPractice.toolbarTip':
+    'Завршетак превлачења и испуштања у учионици: независно издубљивање, превлачење делова речи назад у слику ради прегледа',
   'canvas.dragPractice.title': 'Вежба повуци и испусти',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Кликните на чвор да бисте га учинили празним · {count} изабрано · Кликните испод да бисте започели када завршите',
-  'canvas.dragPractice.pickThenStart': 'Кликните на чвор да бисте га поставили као празан простор, а затим кликните на „Започни вежбање“ на десној страни',
+  'canvas.dragPractice.pickHint':
+    'Кликните на чвор да бисте га учинили празним · {count} изабрано · Кликните испод да бисте започели када завршите',
+  'canvas.dragPractice.pickThenStart':
+    'Кликните на чвор да бисте га поставили као празан простор, а затим кликните на „Започни вежбање“ на десној страни',
   'canvas.dragPractice.start': 'Почните да вежбате',
   'canvas.dragPractice.restart': 'рестарт',
   'canvas.dragPractice.restarted': 'Вежба је поново покренута',
@@ -1644,12 +1911,16 @@ export default {
   'canvas.dragPractice.allDone': 'Све урађено, одлично!',
   'canvas.dragPractice.needBlanks': 'Прво изаберите најмање једно место за вежбање',
   'canvas.dragPractice.fullBlankTitle': 'издубити све',
-  'canvas.dragPractice.fullBlankDesc': 'Задржите централни чвор и поставите све остало на празно пре почетка',
+  'canvas.dragPractice.fullBlankDesc':
+    'Задржите централни чвор и поставите све остало на празно пре почетка',
   'canvas.dragPractice.randomTitle': 'насумично удубљење',
-  'canvas.dragPractice.randomDesc': 'Почните тако што ћете насумично изабрати неке чворове као слободна места.',
+  'canvas.dragPractice.randomDesc':
+    'Почните тако што ћете насумично изабрати неке чворове као слободна места.',
   'canvas.dragPractice.customTitle': 'Ручни клик',
-  'canvas.dragPractice.customDesc': 'Кликните на празан простор на платну да бисте почели да вежбате',
-  'canvas.dragPractice.protectedNode': 'Централни чворови се не могу користити као простори за вежбање',
+  'canvas.dragPractice.customDesc':
+    'Кликните на празан простор на платну да бисте почели да вежбате',
+  'canvas.dragPractice.protectedNode':
+    'Централни чворови се не могу користити као простори за вежбање',
   'canvas.dragPractice.emptyNode': 'Празни чворови се не могу користити као слотови за вежбање',
   'canvas.ribbon.selectTwoNodes': 'Прво изаберите два чвора',
   'canvas.ribbon.insertComingSoon': 'Могућност уметања ће ускоро бити доступна',
@@ -1662,14 +1933,16 @@ export default {
   'canvas.ribbon.imageUrl': 'Адреса слике',
   'canvas.ribbon.imagePick': 'Изаберите слику',
   'canvas.ribbon.imageInvalid': 'Унесите исправну адресу слике или изаберите датотеку',
-  'canvas.ribbon.imageTooLarge': 'Слика је превелика, промените је у мању датотеку или користите УРЛ',
+  'canvas.ribbon.imageTooLarge':
+    'Слика је превелика, промените је у мању датотеку или користите УРЛ',
   'canvas.ribbon.imageConfirm': 'додај слику',
   'canvas.ribbon.clearIcon': 'уклоните икону',
   'canvas.ribbon.openLink': 'отвори везу',
   'canvas.ribbon.enlargeImage': 'Кликните да увећате слику',
   'canvas.ribbon.aiHero.doc.ribbon': 'Рафинирање докумената',
   'canvas.ribbon.aiHero.doc.title': 'Отпремите документе',
-  'canvas.ribbon.aiHero.doc.line1': 'Претворите документе у мапе ума да бисте интелигентно прецизирали кључне тачке',
+  'canvas.ribbon.aiHero.doc.line1':
+    'Претворите документе у мапе ума да бисте интелигентно прецизирали кључне тачке',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Веб страница за читање мапе',
   'canvas.ribbon.aiHero.web.title': 'Транслитерација веб линкова',
@@ -1685,16 +1958,19 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'Увезите разговоре и генеришете мапе једним кликом',
   'canvas.ribbon.aiHero.classroom.ribbon': 'артефакт учења',
   'canvas.ribbon.aiHero.classroom.title': 'Отворите салу за предавања о размишљању',
-  'canvas.ribbon.aiHero.classroom.line1': 'Пустите наставника вештачке интелигенције да разговара са вама око ове мапе ума',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'Пустите наставника вештачке интелигенције да разговара са вама око ове мапе ума',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Издубите држач',
   'canvas.ribbon.aiHero.learningSheet.title': 'Дијаграм удубљених заграда',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Изаберите насумично или прилагођено издубљивање, погодно за вежбање и преглед у учионици',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Изаберите насумично или прилагођено издубљивање, погодно за вежбање и преглед у учионици',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'браинсторминг',
   'canvas.ribbon.aiHero.brainstorm.title': 'АИ браинсторминг',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Изаберите чвор за генерисање предлога грана',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'Означите га и примените на мапу или превуците на платно.',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'Означите га и примените на мапу или превуците на платно.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Промените дијалог',
   'canvas.ribbon.aiHero.oneSentence.title': 'Модификација разговора',
   'canvas.ribbon.aiHero.oneSentence.line1': 'Опишите тему или захтев за измену у једној реченици',
@@ -1705,7 +1981,8 @@ export default {
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'уметнути',
   'canvas.hero.image.title': 'додај слику',
-  'canvas.hero.image.line1': 'Налепите адресу слике или изаберите датотеку са свог локалног рачунара',
+  'canvas.hero.image.line1':
+    'Налепите адресу слике или изаберите датотеку са свог локалног рачунара',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'уметнути',
   'canvas.hero.icon.title': 'додај икону',
@@ -1713,11 +1990,13 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'уметнути',
   'canvas.hero.math.title': 'Убаци формулу',
-  'canvas.hero.math.line1': 'Користите тастатуру формуле да унесете ЛаТеКс, а затим упишите чвор након потврде.',
+  'canvas.hero.math.line1':
+    'Користите тастатуру формуле да унесете ЛаТеКс, а затим упишите чвор након потврде.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'сарадњу',
   'canvas.hero.collab.title': 'Онлине сарадња',
-  'canvas.hero.collab.line1': 'Омогућите сарадњу унутар школе или код позива да бисте позвали колеге да заједно мењају слике',
+  'canvas.hero.collab.line1':
+    'Омогућите сарадњу унутар школе или код позива да бисте позвали колеге да заједно мењају слике',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Извоз',
   'canvas.hero.worksheet.title': 'Извези у ДОЦ/ПДФ',
@@ -1736,20 +2015,24 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '„Промени тему на стручно образовање“',
   'canvas.voiceCommandGuide.example.delete_node': '„Избриши грану у Кини“',
   'canvas.voiceCommandGuide.example.explain_node': '"Објасни Кину"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations': '„Направи препоруке за повезивање за овај чвор“',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations':
+    '„Направи препоруке за повезивање за овај чвор“',
   'canvas.gestureGuide.dragNode': 'мобилни чвор',
   'canvas.gestureGuide.dragNodeHint': 'Повуците једним прстом',
-  'canvas.gestureGuide.slashDeleteHint': 'Превуците одозго према доле једним прстом или левим кликом',
+  'canvas.gestureGuide.slashDeleteHint':
+    'Превуците одозго према доле једним прстом или левим кликом',
   'canvas.gestureGuide.slashSiblingHint': 'Превуците лево или десно једним прстом или левим кликом',
   'canvas.gestureGuide.slashChild': 'Додајте подређени чвор',
-  'canvas.gestureGuide.slashChildHint': 'Превуците одоздо према горе једним прстом или левим кликом',
+  'canvas.gestureGuide.slashChildHint':
+    'Превуците одоздо према горе једним прстом или левим кликом',
   'canvas.inlineRecPicker.prevPage': 'Претходна страница',
   'canvas.inlineRecPicker.nextPage': 'Следећа страница',
   'canvas.toolbar.moreApps': 'Више апликација',
   'canvas.topBar.shareCommunity': 'Делите са заједницом',
   'canvas.hero.communityExport.ribbon': 'делити',
   'canvas.hero.communityExport.title': 'Делите са заједницом',
-  'canvas.hero.communityExport.line1': 'Попуните наслов и категорију, генеришете сличицу и објавите је',
+  'canvas.hero.communityExport.line1':
+    'Попуните наслов и категорију, генеришете сличицу и објавите је',
   'canvas.hero.communityExport.line2': '',
   'canvas.hero.communityExport.editTitle': 'Измените пост заједнице',
 } as const

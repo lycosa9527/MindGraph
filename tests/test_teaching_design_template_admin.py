@@ -12,7 +12,6 @@ from fastapi.testclient import TestClient
 
 from routers.auth.admin.teaching_design_template import router
 from routers.auth.dependencies import (
-    require_organizations_read,
     require_settings_teaching_design,
     require_tab_settings_edit,
 )
@@ -55,15 +54,6 @@ def clear_overrides_and_storage(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     app.dependency_overrides.clear()
     yield
     app.dependency_overrides.clear()
-
-
-def test_template_options_for_school_modal(client: TestClient) -> None:
-    """School editors can list selectable template keys."""
-    app.dependency_overrides[require_organizations_read] = _super_scope
-    response = client.get("/api/auth/admin/teaching-design-template/options")
-    assert response.status_code == 200
-    keys = {item["key"] for item in response.json()["options"]}
-    assert keys == {"system", "bundled"}
 
 
 def test_template_catalog_lists_bundled_row(client: TestClient) -> None:

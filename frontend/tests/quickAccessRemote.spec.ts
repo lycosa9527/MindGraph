@@ -27,6 +27,7 @@ import {
   LANDING_PROMPT_EXAMPLE_KEYS,
   advancedDiagramCards,
   eightThinkingMapCards,
+  isLandingDiagramComingSoon,
   quickAccessDiagramCards,
 } from '@/config/landingQuickAccess'
 
@@ -57,6 +58,16 @@ describe('quick access remote', () => {
     )
     expect(readSrc('src/components/mindgraph/InternationalLanding.vue')).toContain(
       'advancedDiagramCards'
+    )
+    expect(isLandingDiagramComingSoon('concept_map')).toBe(true)
+    expect(isLandingDiagramComingSoon('mindmap')).toBe(false)
+    expect(readSrc('src/components/mindgraph/InternationalLanding.vue')).toContain(
+      'landing.diagramGrid.comingSoon'
+    )
+    expect(readSrc('src/components/mindgraph/InternationalLanding.vue')).toContain('is-coming-soon')
+    expect(readSrc('src/pages/CanvasPage.vue')).toContain('shouldRejectComingSoonBlankCanvas')
+    expect(readSrc('src/composables/mindgraph/useLandingGenerateGraph.ts')).toContain(
+      'rejectComingSoonGeneration'
     )
   })
 

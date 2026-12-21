@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 
+import { MIND_CLASSROOM_SCRIPT_REV } from '@/config/mindClassroom'
 import {
   classroomJobLlmModelMatches,
+  classroomJobScriptRevMatches,
   classroomPrepFitsLiveView,
   classroomPrepSettingsMatch,
   classroomPrepSettingsOf,
@@ -76,6 +78,13 @@ describe('mindClassroomPrepSlot', () => {
     expect(classroomJobLlmModelMatches({ llm_model: '' }, null)).toBe(true)
     expect(classroomJobLlmModelMatches({}, null)).toBe(true)
     expect(classroomJobLlmModelMatches(undefined, null)).toBe(false)
+  })
+
+  it('does not replay a stored script from an older lecture prompt revision', () => {
+    expect(classroomJobScriptRevMatches({ script_rev: MIND_CLASSROOM_SCRIPT_REV })).toBe(true)
+    expect(classroomJobScriptRevMatches({ script_rev: 'old' })).toBe(false)
+    expect(classroomJobScriptRevMatches({})).toBe(false)
+    expect(classroomJobScriptRevMatches(undefined)).toBe(false)
   })
 
   it('keeps a parked script only when the live canvas still has those nodes', () => {

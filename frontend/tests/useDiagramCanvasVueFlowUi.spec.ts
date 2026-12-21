@@ -58,6 +58,18 @@ describe('useDiagramCanvasVueFlowUi', () => {
     expect(ui.elementsSelectable.value).toBe(true)
   })
 
+  it('mobile mode keeps box select off so one finger can pan', () => {
+    learningSheetPickActive.value = false
+    const ui = useDiagramCanvasVueFlowUi(
+      buildUiOptions({
+        enableTouchPanPinch: ref(true),
+        inputMode: ref('mobile'),
+      })
+    )
+    expect(ui.selectionKeyCode.value).toBe(null)
+    expect(ui.selectNodesOnDrag.value).toBe(false)
+  })
+
   it('tablet / board keeps middle-button pan and Ctrl box-select, not drag-select', () => {
     learningSheetPickActive.value = false
     const ui = useDiagramCanvasVueFlowUi(

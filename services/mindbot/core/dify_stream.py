@@ -14,6 +14,7 @@ import time
 from typing import Any, Awaitable, Callable, Optional
 
 from clients.dify import AsyncDifyClient, DifyFile
+from services.mindmate.dify_moderation_reply import rewrite_dify_moderation_answer
 from services.mindbot.core.dify_sse_parse import (
     is_image_file_type,
     parse_message_file_event,
@@ -414,7 +415,7 @@ async def mindbot_consume_dify_stream_batched(
             continue
 
         if evt == "message_replace":
-            repl = ev.get("answer") or ""
+            repl = rewrite_dify_moderation_answer(str(ev.get("answer") or ""), "zh")
             if outbound_count > 0:
                 logger.warning(
                     "[MindBot] dify_sse_message_replace %s prior_outbound_batches=%s",
@@ -455,7 +456,7 @@ async def mindbot_consume_dify_stream_batched(
             continue
 
         if evt in ("message", "agent_message"):
-            delta = ev.get("answer") or ""
+            delta = rewrite_dify_moderation_answer(str(ev.get("answer") or ""), "zh")
             if not delta:
                 continue
             saw_answer = True
@@ -588,6 +589,7 @@ async def mindbot_consume_dify_stream_batched(
     if not full.strip() and wf_fallback_text:
         full = wf_fallback_text
         saw_answer = bool(full.strip())
+    full = rewrite_dify_moderation_answer(full, "zh")
 
     saw_content = (
         saw_answer

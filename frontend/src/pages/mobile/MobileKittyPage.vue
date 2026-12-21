@@ -15,6 +15,7 @@ import KittyIpodClickWheel from '@/components/kitty/KittyIpodClickWheel.vue'
 import KittyMobileChatTranscript from '@/components/kitty/KittyMobileChatTranscript.vue'
 import KittyMobileDiagramPickerDropdown from '@/components/kitty/KittyMobileDiagramPickerDropdown.vue'
 import KittyMobileLlmModelRow from '@/components/kitty/KittyMobileLlmModelRow.vue'
+import KittyTtsToggleButton from '@/components/kitty/KittyTtsToggleButton.vue'
 import { useKittyAgent, useLanguage, useNotifications } from '@/composables'
 import { applyKittyRemoteLlmModel } from '@/composables/kitty/applyKittyRemoteLlmModel'
 import {
@@ -865,6 +866,10 @@ function handleChipNodeTap(node: { id: string; text: string }): void {
             k="mobile.kittyListenManual"
           />
         </button>
+        <KittyTtsToggleButton
+          variant="mobile"
+          :apply="kitty.setTtsEnabled"
+        />
         <button
           type="button"
           class="flex items-center justify-center w-9 h-9 rounded-full bg-gray-100 text-gray-700 active:bg-gray-200 border border-gray-200/80"
@@ -883,9 +888,10 @@ function handleChipNodeTap(node: { id: string; text: string }): void {
           <I18nText k="mobile.kittyEnd" />
         </button>
       </div>
-      <div
+      <KittyTtsToggleButton
         v-else
-        class="w-10 shrink-0"
+        variant="mobile"
+        :apply="kitty.setTtsEnabled"
       />
     </header>
 

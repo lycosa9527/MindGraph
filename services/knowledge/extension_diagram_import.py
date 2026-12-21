@@ -20,7 +20,7 @@ from typing import Any, Optional
 
 from agents.mind_maps.web_content_mind_map_agent import WebContentMindMapAgent
 from services.diagram.generation_library_save import SAVE_LIMIT_REACHED, try_save_diagram_to_library
-from services.knowledge.doc_summary_limits import DOC_SUMMARY_MAX_INPUT_CHARS
+from services.knowledge.doc_summary_limits import content_exceeds_model_input
 from services.knowledge.document_ocr import OCR_PROMPT, ocr_image_file
 from services.knowledge.vision_diagram import detect_and_rebuild_diagram_from_image
 from services.knowledge.vision_mindmap import VISION_MINDMAP_CALL_ERRORS
@@ -178,14 +178,15 @@ async def import_captured_diagram(request: CapturedDiagramRequest) -> dict[str, 
 
 async def _import_clip_as_text(request: CapturedDiagramRequest, language: str) -> dict[str, object]:
     """OCR a picture that is not a diagram, then build a mind map from the words."""
-    text = await asyncio.to_thread(_read_clip_text, request.image_bytes, request.mime_type)
-    clipped = text[:DOC_SUMMARY_MAX_INPUT_CHARS].strip()
-    if not clipped:
+    text = (await asyncio.to_thread(_read_clip_text, request.image_bytes, request.mime_type)).strip()
+    if not text:
         raise CapturedDiagramImportError("not_a_diagram")
+    if content_exceeds_model_input(len(text)):
+        raise CapturedDiagramImportError("content_too_long")
 
-    agent = WebContentMindMapAgent(model="express")
+    agent = WebContentMindMapAgent()
     result = await agent.generate_from_page_content(
-        page_content=clipped,
+        page_content=text,
         language=language,
         content_format="text/plain",
         page_title=request.page_title or None,
@@ -208,7 +209,7 @@ async def _import_clip_as_text(request: CapturedDiagramRequest, language: str) -
     spec: dict[str, Any] = raw_spec
     raw_topic = spec.get("topic")
     topic = raw_topic if isinstance(raw_topic, str) else ""
-    heading = " ".join(clipped.split())[:40]
+    heading = " ".join(text.split())[:40]
     title = (topic or request.page_title or heading or "Picture").strip()[:200] or "Picture"
     return await _save_captured_diagram(
         request,

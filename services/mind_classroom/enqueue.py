@@ -8,7 +8,7 @@ from typing import Any, Optional
 from repositories.mind_classroom_repo import MindClassroomJobRepository
 from services.mind_classroom.celery_log import log_classroom_celery
 from services.mind_classroom.job_manifest import hash_spec_snapshot, mark_job_failed, mark_job_queued
-from services.mind_classroom.job_match import spec_snapshot_node_ids
+from services.mind_classroom.job_match import CLASSROOM_SCRIPT_REV, spec_snapshot_node_ids
 from services.mind_classroom.outline import is_mindmap_type
 from services.mind_classroom.queue_dispatch import (
     WORKER_MISSING_MSG,
@@ -82,6 +82,7 @@ async def create_and_enqueue_job(
     Returns a public job payload including ``reused``.
     """
     spec_hash = hash_spec_snapshot(spec_snapshot)
+    settings = {**settings, "script_rev": CLASSROOM_SCRIPT_REV}
     async with system_rls_session() as db:
         repo = MindClassroomJobRepository(db)
         if reuse:

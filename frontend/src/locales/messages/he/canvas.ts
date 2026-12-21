@@ -23,6 +23,11 @@ export default {
   'canvas.export.svgError': 'ייצוא SVG נכשל, אנא נסה שוב',
   'canvas.export.svgSuccess': 'ייצוא SVG הצליח',
   'canvas.export.unknownFormat': 'פורמט ייצוא לא ידוע: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'לא כלולה תשובה',
   'canvas.exportOptions.answerInclude': 'עם תשובות',
   'canvas.exportOptions.answerLabel': 'תְשׁוּבָה',
@@ -33,7 +38,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'אופקי',
   'canvas.exportOptions.layoutPortrait': 'דְיוֹקָן',
   'canvas.worksheetText.cancel': 'לְבַטֵל',
-  'canvas.worksheetText.defaultInstruction': 'הוסף תוכן מתאים בשטח הריק כדי לשפר את המבנה הכללי של הדיאגרמה.',
+  'canvas.worksheetText.defaultInstruction':
+    'הוסף תוכן מתאים בשטח הריק כדי לשפר את המבנה הכללי של הדיאגרמה.',
   'canvas.worksheetText.dragDiagramHint': 'גרור כדי לכוונן את המיקום · גרור פינות כדי להתקרב',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
@@ -42,8 +48,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -57,17 +65,21 @@ export default {
   'canvas.worksheetText.hide': 'לְהַסתִיר',
   'canvas.worksheetText.instructionLabel': 'טקסט תיאור',
   'canvas.worksheetText.instructionPrefix': 'לִדרוֹשׁ:',
-  'canvas.worksheetText.modalHint': 'ייצוא PDF נוח להדפסה; בעת ייצוא המסמך, ניתן לערוך שדות כגון שם, והסמל נשאר כתמונה.',
-  'canvas.worksheetText.headerCaptureFailed': 'יצירת הכותרות של גיליון המחקר נכשלה ו-PDF ללא כותרת יצאה.',
+  'canvas.worksheetText.modalHint':
+    'ייצוא PDF נוח להדפסה; בעת ייצוא המסמך, ניתן לערוך שדות כגון שם, והסמל נשאר כתמונה.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'יצירת הכותרות של גיליון המחקר נכשלה ו-PDF ללא כותרת יצאה.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'למד מצב יחיד',
   'canvas.worksheetText.learningSheetModeOn': 'לְהַפְעִיל',
   'canvas.worksheetText.learningSheetModeOff': 'סֶגֶר',
   'canvas.worksheetText.learningSheetPanelTitle': 'למד כותרת אחת',
-  'canvas.worksheetText.learningSheetPanelHint': 'האפשרויות הבאות זמינות רק במצב גיליון לימוד ויופיעו מעל הסמל.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'האפשרויות הבאות זמינות רק במצב גיליון לימוד ויופיעו מעל הסמל.',
   'canvas.worksheetText.exportSettings': 'אפשרויות ייצוא',
   'canvas.worksheetText.previewDiagram': 'אִיוּר',
-  'canvas.worksheetText.previewEmpty': 'לאחר הפעלת השדה, תוכל לצפות בתצוגה מקדימה של כותרת גיליון המחקר.',
+  'canvas.worksheetText.previewEmpty':
+    'לאחר הפעלת השדה, תוכל לצפות בתצוגה מקדימה של כותרת גיליון המחקר.',
   'canvas.worksheetText.previewFailed': 'לא ניתן ליצור תצוגה מקדימה גרפית.',
   'canvas.worksheetText.previewLabel': 'תצוגה מקדימה',
   'canvas.worksheetText.previewLoading': 'מצלם סמל...',
@@ -99,17 +111,26 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'קובץ גרף לא חוקי, אנא בחר את קובץ ה-MG המיוצא על ידי MindGraph או את קובץ ה-CMAP של CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile':
+    'קובץ גרף לא חוקי, אנא בחר את קובץ ה-MG המיוצא על ידי MindGraph או את קובץ ה-CMAP של CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'לא ניתן לנתח את קובץ התמונה, אנא נסה שוב',
-  'canvas.import.cmapHeuristicSemantics': 'קובץ CmapTools זה משתמש ברגרסיה של רצף טקסט כדי להסיק את קשר החיבור. נא לאמת זאת מול התמונה המקורית על הבד.',
-  'canvas.import.cmapConnectionFallback': 'קשרים סמנטיים משוחזרים על סמך חיבורי גרף IHMC ולא אובייקטים פרופוזיציוניים.',
+  'canvas.import.cmapHeuristicSemantics':
+    'קובץ CmapTools זה משתמש ברגרסיה של רצף טקסט כדי להסיק את קשר החיבור. נא לאמת זאת מול התמונה המקורית על הבד.',
+  'canvas.import.cmapConnectionFallback':
+    'קשרים סמנטיים משוחזרים על סמך חיבורי גרף IHMC ולא אובייקטים פרופוזיציוניים.',
   'canvas.import.cmapEmptyLayout': 'קואורדינטות הצומת לא שוחזרו והפריסה נוצרה שוב באופן אוטומטי.',
-  'canvas.import.cmapLayoutLabelCollision': 'תגי קונספט כפולים חולקים עוגני פריסה, וייתכן שחלק ממיקומי הייבוא ​​יהיו לא מדויקים.',
-  'canvas.import.cmapLayoutFailed': 'אירעה חריגה בניתוח הפריסה, והקואורדינטות נוצרו אוטומטית במקום זאת.',
-  'canvas.reset.confirmBody': 'האם אתה בטוח שברצונך לאפס? הייצוג הנוכחי, לוח הצמתים וכל השאר יאבדו ולא ניתן לשחזר.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'תגי קונספט כפולים חולקים עוגני פריסה, וייתכן שחלק ממיקומי הייבוא ​​יהיו לא מדויקים.',
+  'canvas.import.cmapLayoutFailed':
+    'אירעה חריגה בניתוח הפריסה, והקואורדינטות נוצרו אוטומטית במקום זאת.',
+  'canvas.reset.confirmBody':
+    'האם אתה בטוח שברצונך לאפס? הייצוג הנוכחי, לוח הצמתים וכל השאר יאבדו ולא ניתן לשחזר.',
   'canvas.reset.confirmButton': 'אִתחוּל',
   'canvas.reset.confirmTitle': 'אפס לתבנית ברירת המחדל',
   'canvas.reset.warnSelectType': 'לא ניתן לאפס: אנא בחר תחילה את סוג הסמל',
@@ -121,13 +142,16 @@ export default {
   'canvas.shortcutGuide.addSibling': 'הוסף צומת אח',
   'canvas.shortcutGuide.addSiblingDesc': 'הוסף במהירות צמתים אחים עבור הצומת שנבחר כעת.',
   'canvas.shortcutGuide.editText': 'ערוך טקסט',
-  'canvas.shortcutGuide.editTextDesc': 'התקשר ישירות לתיבת הקלט במקום כדי לשנות את הטקסט, הקש Enter או איבוד מיקוד כדי לשמור באופן אוטומטי ולחשב את הגודל החדש באופן מיידי.',
+  'canvas.shortcutGuide.editTextDesc':
+    'התקשר ישירות לתיבת הקלט במקום כדי לשנות את הטקסט, הקש Enter או איבוד מיקוד כדי לשמור באופן אוטומטי ולחשב את הגודל החדש באופן מיידי.',
   'canvas.shortcutGuide.doubleClick': 'לחץ פעמיים כדי לשנות טקסט',
   'canvas.shortcutGuide.deleteNode': 'מחק צומת',
-  'canvas.shortcutGuide.deleteNodeDesc': 'הסר במהירות את הצומת שנבחר ואת ענפי המשנה שלו (צומת השורש מוגן מפני מחיקה בשוגג).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'הסר במהירות את הצומת שנבחר ואת ענפי המשנה שלו (צומת השורש מוגן מפני מחיקה בשוגג).',
   'canvas.shortcutGuide.arrowNav': 'ניווט מקש חץ',
   'canvas.shortcutGuide.selectNav': 'בחר ניווט',
-  'canvas.shortcutGuide.arrowNavDesc': 'מנוע חישוב הגיאומטריה האוקלידית המוביל בתעשייה. ללא קשר למצב הכתיבה, מקשי החצים יקפצו אוטומטית אל הצומת הטוב ביותר הקרוב ביותר ויבחרו בו על סמך הקואורדינטות הדו-ממדיות הפיזיות בפועל של הצומת על הבד, ויביאו לתחושת מעבורת חלקה כמו הפעלת תוכנה מקורית על שולחן העבודה.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'מנוע חישוב הגיאומטריה האוקלידית המוביל בתעשייה. ללא קשר למצב הכתיבה, מקשי החצים יקפצו אוטומטית אל הצומת הטוב ביותר הקרוב ביותר ויבחרו בו על סמך הקואורדינטות הדו-ממדיות הפיזיות בפועל של הצומת על הבד, ויביאו לתחושת מעבורת חלקה כמו הפעלת תוכנה מקורית על שולחן העבודה.',
   'canvas.shortcutGuide.cancel': 'בטל את הסימון/ערוך',
   'canvas.shortcutGuide.cancelDesc': 'בטל את הסימון או ערוך בלחיצה אחת.',
   'canvas.shortcutGuide.undo': 'בטל שינויים',
@@ -148,9 +172,14 @@ export default {
   'canvas.gestureGuide.tap': 'לחץ כדי לבחור',
   'canvas.gestureGuide.tapHint': 'הקש באצבע אחת',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
@@ -164,16 +193,21 @@ export default {
   'canvas.gestureGuide.pan': 'פנו את הקנבס',
   'canvas.gestureGuide.panHint': 'גרירה בשתי אצבעות',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'ערוך צומת',
   'canvas.gestureGuide.editNodeHint': 'לחץ פעמיים על הצומת',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'התאימו למסך',
   'canvas.gestureGuide.fitViewHint': 'לחץ פעמיים על שטח ריק',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'התאוששות 100%',
   'canvas.gestureGuide.resetZoomHint': 'הקש בשתי אצבעות',
   'canvas.gestureGuide.contextMenu': 'פתח את התפריט',
   'canvas.gestureGuide.contextMenuHint': 'לחיצה ארוכה',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'החלף שקופיות',
   'canvas.gestureGuide.slideSwipeHint': 'החלק שמאלה או ימינה בשתי אצבעות',
   'canvas.gestureGuide.slashDelete': 'מחק צומת',
@@ -232,15 +266,24 @@ export default {
   'canvas.toolbar.import': 'יְבוּא',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'אישור ידני',
-  'canvas.toolbar.importHanddrawnManualHint': 'אשר את סוג הסמל המזוהה ואת טקסט הצומת, ולאחר מכן ייבא אותו אל הקנבס.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'אשר את סוג הסמל המזוהה ואת טקסט הצומת, ולאחר מכן ייבא אותו אל הקנבס.',
   'canvas.toolbar.importHanddrawnManualType': 'סוג איור',
   'canvas.toolbar.importHanddrawnManualImport': 'ייבוא ​​קנבס',
   'canvas.toolbar.importHanddrawnManualCancel': 'לְבַטֵל',
@@ -260,7 +303,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'לְנַמֵק',
   'canvas.toolbar.importHanddrawnFieldEffects': 'תוֹצָאָה',
   'canvas.toolbar.importHanddrawnFieldOutline': 'עָנָף',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'יש צומת אחד בכל שורה, ושני הרווחים הראשונים בשורה מייצגים את הרמה הבאה.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'יש צומת אחד בכל שורה, ושני הרווחים הראשונים בשורה מייצגים את הרמה הבאה.',
   'canvas.toolbar.importHanddrawnFieldStep': 'שָׁלָב',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'תת-שלב',
   'canvas.toolbar.importHanddrawnAddStep': 'הוסף שלבים',
@@ -269,7 +313,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'צמד אנלוגיות',
   'canvas.toolbar.importHanddrawnPairsHint': 'כל שורה כתובה "שמאל | ימין".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'יַחַס',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'כל שורה כתובה כ"נקודת התחלה | קשר | נקודת סיום".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'כל שורה כתובה כ"נקודת התחלה | קשר | נקודת סיום".',
   'canvas.toolbar.importSuccess': 'הסמל יובא בהצלחה',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -305,13 +350,16 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'סָגוֹל',
   'canvas.toolbar.mindMapThemeRainbow': 'ענף קשת בענן',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'קלַאסִי',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'מרכז זווית ישרה · פינה מעוגלת ברמה 1 · קו תחתון ברמה 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'מרכז זווית ישרה · פינה מעוגלת ברמה 1 · קו תחתון ברמה 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'זווית ישרה',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'מרכז זווית ישרה · זווית ישרה רמה 1 · זווית ישרה רמה 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'מרכז זווית ישרה · זווית ישרה רמה 1 · זווית ישרה רמה 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'בּוּעָה',
   'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'מרכז הבועה · בועות רמה 1 · קו תחתון רמה 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'לָשִׂים דָגֵשׁ',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'מרכז זווית ישרה · קו תחתון רמה 1 · קו תחתון רמה 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'מרכז זווית ישרה · קו תחתון רמה 1 · קו תחתון רמה 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'פינות מעוגלות בעדינות',
   'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'מרכז פילה · אליפסה רמה 1 · קו תחתון רמה 3',
   'canvas.toolbar.mindMapThemeMorandi': 'מורנדי אלגנטי',
@@ -349,14 +397,17 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'הפק על בסיס נושא מרכזי',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'יוצר...',
   'canvas.toolbar.professionalContent.label': 'תוכן מקצועי',
   'canvas.toolbar.professionalContent.tooltip': 'בחר קושי בקהל עבור תוכן שנוצר בינה מלאכותית',
   'canvas.toolbar.professionalContent.panelTitle': 'מקצועיות רצויה של תוכן שנוצר בינה מלאכותית',
   'canvas.toolbar.professionalContent.guideTitle': 'תחילה בחר קושי בקהל',
-  'canvas.toolbar.professionalContent.guideBody': 'לחצו כאן לבחירת שלב או סצנה, והתכנים כמו יצירת בינה מלאכותית, שינויי דיאלוג וכו\' יאורגן לפי הקושי. After selecting, the button will receive the academic stage label.',
+  'canvas.toolbar.professionalContent.guideBody':
+    "לחצו כאן לבחירת שלב או סצנה, והתכנים כמו יצירת בינה מלאכותית, שינויי דיאלוג וכו' יאורגן לפי הקושי. After selecting, the button will receive the academic stage label.",
   'canvas.toolbar.professionalContent.guideAction': 'לבחור',
   'canvas.toolbar.professionalContent.guideDismiss': 'ידע',
   'canvas.toolbar.professionalContent.level.general.title': 'אוּנִיבֶרְסָלִי',
@@ -373,12 +424,16 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'תרחישים מעשיים',
   'canvas.toolbar.professionalContent.level.expert.title': 'מוּמחֶה',
   'canvas.toolbar.professionalContent.level.expert.description': 'מעודן עמוק',
-  'canvas.toolbar.professionalContent.notify.preference': 'תוכן שנוצר לאחר מכן בינה מלאכותית יהיה תואם יותר לרמת המודעות לקהל "{level}"',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'תוכן שנוצר לאחר מכן בינה מלאכותית יהיה בסגנון "אוניברסלי", ללא מגבלות קושי נוספות.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'התוכן הנוכחי הוא "{current}" קושי; בעתיד, אלחץ על "{next}" כדי לסייע לך ביצירתו.',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'תוכן שנוצר לאחר מכן בינה מלאכותית יהיה תואם יותר לרמת המודעות לקהל "{level}"',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'תוכן שנוצר לאחר מכן בינה מלאכותית יהיה בסגנון "אוניברסלי", ללא מגבלות קושי נוספות.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'התוכן הנוכחי הוא "{current}" קושי; בעתיד, אלחץ על "{next}" כדי לסייע לך ביצירתו.',
   'canvas.toolbar.professionalContent.audienceLine': 'קהל נוכחי: {level} (מלמטה [תוכן מקצועי])',
   'canvas.toolbar.educationStage': 'תקופה אקדמית',
-  'canvas.toolbar.educationStageTooltip': 'בחר את השלב האקדמי כדי להשפיע על עומק התוכן שנוצר בינה מלאכותית.',
+  'canvas.toolbar.educationStageTooltip':
+    'בחר את השלב האקדמי כדי להשפיע על עומק התוכן שנוצר בינה מלאכותית.',
   'canvas.toolbar.educationStageClear': 'אוּנִיבֶרְסָלִי',
   'canvas.toolbar.educationStagePrimary': 'בֵּית סֵפֶר יְסוֹדִי',
   'canvas.toolbar.educationStageMiddle': 'חטיבת ביניים',
@@ -434,7 +489,8 @@ export default {
   'canvas.toolbar.highlighterChooseColor': 'צבע הדגשה',
   'canvas.toolbar.highlighterPaletteAria': 'בחר צבע סימון',
   'canvas.toolbar.insertEquation': 'הכנס נוסחה',
-  'canvas.toolbar.insertEquationTooltip': 'הוסף נוסחה מוטבעת ($...$) בסמן; אם לא ערוך, הוסף לצומת שנבחר',
+  'canvas.toolbar.insertEquationTooltip':
+    'הוסף נוסחה מוטבעת ($...$) בסמן; אם לא ערוך, הוסף לצומת שנבחר',
   'canvas.toolbar.insertEquationSelectNode': 'אנא בחר תחילה צומת',
   'canvas.toolbar.insertEquationDialogTitle': 'הכנס נוסחה',
   'canvas.toolbar.insertEquationLoading': 'טוען את עורך המשוואות...',
@@ -468,7 +524,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'נקודת אמצע',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -489,7 +545,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'משפט סינוס',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'קוסינוס (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'סינוס (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'זווית כפולה',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'מונח מעבר אריתמטי',
@@ -573,7 +629,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'שחזר ברירת מחדל',
   'canvas.classroomRemote.topicsTitle': 'ערכות נושא מוגדרות מראש',
   'canvas.presentation.learningSheetConfirmTitle': 'נכנסים להקרנה?',
-  'canvas.presentation.learningSheetConfirmBody': 'אתה עדיין עורך את תרשים סוגריים של נוק-אאוט. כניסה להצגה תסיים את העריכה המוחלטת, והתוכן המוחלל יישמר. לְהַמשִׁיך?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'אתה עדיין עורך את תרשים סוגריים של נוק-אאוט. כניסה להצגה תסיים את העריכה המוחלטת, והתוכן המוחלל יישמר. לְהַמשִׁיך?',
   'canvas.presentation.learningSheetConfirmProceed': 'לך להצגה',
   'canvas.presentationContextMenu.laserPointer': 'מצביע לייזר',
   'canvas.presentationContextMenu.spotlight': 'זַרקוֹר',
@@ -631,7 +688,8 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'אנא הזן תחילה טקסט נושא חוקי עבור הצומת',
   'canvas.subgraphPreview.topicNodeNotSupported': 'אנא בחר צמתים סניפים כדי ליצור תת-גרפים',
   'canvas.subgraphPreview.historyLabel': 'יצירה חכמה של תת-גרפים',
-  'canvas.toolbar.formatBrushActivated': 'הסגנון הועתק, לחץ פעם אחת על צומת היעד כדי להחיל אותו. לחץ פעמיים על ה-Format Painter כדי להחיל אותו ברציפות (Esc או לחץ על הרווח הריק כדי לבטל)',
+  'canvas.toolbar.formatBrushActivated':
+    'הסגנון הועתק, לחץ פעם אחת על צומת היעד כדי להחיל אותו. לחץ פעמיים על ה-Format Painter כדי להחיל אותו ברציפות (Esc או לחץ על הרווח הריק כדי לבטל)',
   'canvas.toolbar.formatBrushApplied': 'פורמט הוחל על צמתים {count}',
   'canvas.toolbar.formatBrushApplyFailed': 'לא ניתן להחיל עיצוב על הצמתים שנבחרו',
   'canvas.toolbar.formatBrushCancelled': 'פורמט מברשת בוטלה',
@@ -646,11 +704,13 @@ export default {
   'canvas.toolbar.moreAppLearningSheet': 'תרשים סוגר חלול',
   'canvas.toolbar.moreAppLearningSheetDesc': 'השאר אותו ריק באופן אקראי, זו דרך טובה ללמוד ולסקור',
   'canvas.toolbar.moreAppWaterfall': 'סיעור מוחות של AI',
-  'canvas.toolbar.moreAppWaterfallDesc': 'בחר בין צמתים אצווה כדי להפוך את החשיבה המגוונת ומתכנסת למפורשת',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'בחר בין צמתים אצווה כדי להפוך את החשיבה המגוונת ומתכנסת למפורשת',
   'canvas.toolbar.moreAppSnapshot': 'תמונת מצב',
   'canvas.toolbar.moreAppSnapshotDesc': 'שמור גרסה של הסמל הנוכחי (עד 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'לְתַרְגֵם',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'השתמש ב-AI כדי לתרגם את כל תוויות הצומת והחיבור בתרשים בהתאם לשפת הממשק הנוכחית',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'השתמש ב-AI כדי לתרגם את כל תוויות הצומת והחיבור בתרשים בהתאם לשפת הממשק הנוכחית',
   'canvas.toolbar.translateLabelTitle': 'סמל תרגום',
   'canvas.toolbar.translateLabelSource': 'תגים לתרגום ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'שפת היעד',
@@ -662,23 +722,29 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'ישנם {n} פריטים שלא מוצגים...',
   'canvas.toolbar.translateLabelInProgress': 'סמל מתרגם...',
   'canvas.toolbar.translateLabelBannerTitle': 'סמל תרגום',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'שפת הממשק הנוכחית אינה נתמכת כיעד תרגום, ויעשה שימוש בפלט באנגלית.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'שפת הממשק הנוכחית אינה נתמכת כיעד תרגום, ויעשה שימוש בפלט באנגלית.',
   'canvas.toolbar.translateLabelFailed': 'התרגום נכשל, אנא נסה שוב מאוחר יותר',
   'canvas.toolbar.translateLabelDone': 'התרגום הושלם',
   'canvas.toolbar.moreAppVirtualKeyboard': 'מקלדת וירטואלית',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'מקלדת אנגלית על המסך; עבור סינית ושפות אחרות, אנא השתמש בשיטת הקלט של המערכת',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'מקלדת אנגלית על המסך; עבור סינית ושפות אחרות, אנא השתמש בשיטת הקלט של המערכת',
   'canvas.toolbar.virtualKeyboardClose': 'סגור את המקלדת',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'בחירת צומת והזנתו ישירות תנקה את התוכן המקורי; אתה יכול גם ללחוץ פעמיים על התווית כדי להיכנס לעריכה.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'בחירת צומת והזנתו ישירות תנקה את התוכן המקורי; אתה יכול גם ללחוץ פעמיים על התווית כדי להיכנס לעריכה.',
   'canvas.toolbar.virtualKeyboardIme': 'שיטת קלט מערכת',
-  'canvas.toolbar.virtualKeyboardImeHint': 'אנא השתמש במקלדת הפיזית או במקלדת המערכת לקלט. חלון המועמד מסופק על ידי שיטת הקלט של המערכת.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'אנא השתמש במקלדת הפיזית או במקלדת המערכת לקלט. חלון המועמד מסופק על ידי שיטת הקלט של המערכת.',
   'canvas.toolbar.snapshotSaveFirst': 'אנא שמור את הסמל תחילה ולאחר מכן צלם תמונת מצב',
   'canvas.toolbar.snapshotTaken': 'תמונת מצב {n} נשמרה',
   'canvas.toolbar.snapshotFailed': 'שמירת תמונת המצב נכשלה, אנא נסה שוב',
-  'canvas.toolbar.snapshotTooLarge': 'תמונת מצב גדולה מדי (מקסימום {max} KB). אנא פשט את תוכן התמונה ונסה שוב.',
+  'canvas.toolbar.snapshotTooLarge':
+    'תמונת מצב גדולה מדי (מקסימום {max} KB). אנא פשט את תוכן התמונה ונסה שוב.',
   'canvas.toolbar.snapshotRateLimited': 'פעולת תמונת המצב תכופה מדי, אנא נסה שוב מאוחר יותר.',
   'canvas.toolbar.snapshotDiagramNotFound': 'לא נמצא סמל. נא לרענן את הדף או לפתוח מהספרייה.',
   'canvas.library.diagramNotFound': 'הסמל לא נמצא, ייתכן שנמחק. נא לפתוח מפות אחרות מהגלריה.',
-  'canvas.library.saveBeforeSwitchFailed': 'לא ניתן לשמור את המפה הנוכחית לפני המעבר, אנא הישאר כאן ונסה שוב.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'לא ניתן לשמור את המפה הנוכחית לפני המעבר, אנא הישאר כאן ונסה שוב.',
   'canvas.toolbar.snapshotConflict': 'לא ניתן לשמור תמונת מצב (קונפליקט). אנא נסה שוב.',
   'canvas.toolbar.newAssociation': 'לנובו חדשה',
   'canvas.toolbar.newAttribute': 'נכסים חדשים',
@@ -705,17 +771,22 @@ export default {
   'canvas.toolbar.delete': 'לִמְחוֹק',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'אנא בחר סניף או תת-צומת תחילה',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'אנא בחר צומת קטגוריה או פריט משנה (לא ניתן למחוק צמתי נושא)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'אנא בחר תחילה את הגורם או את צומת התוצאה (אל תבחר את אירוע הביניים), ולאחר מכן הקש Enter כדי להוסיף באותה עמודה',
-  'canvas.toolbar.selectTreeBranchForChild': 'אנא בחר קטגוריה או ערך תחת קטגוריה כדי להוסיף פריטי משנה, או בחר נושא כדי להוסיף קטגוריה חדשה',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'אנא בחר צומת קטגוריה או פריט משנה (לא ניתן למחוק צמתי נושא)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'אנא בחר תחילה את הגורם או את צומת התוצאה (אל תבחר את אירוע הביניים), ולאחר מכן הקש Enter כדי להוסיף באותה עמודה',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'אנא בחר קטגוריה או ערך תחת קטגוריה כדי להוסיף פריטי משנה, או בחר נושא כדי להוסיף קטגוריה חדשה',
   'canvas.toolbar.selectNodesFirst': 'אנא בחר את הצומת והפעל',
   'canvas.toolbar.nodeStyleFollow': 'בצע צומת',
-  'canvas.toolbar.nodeStyleFollowHint': 'כאשר מופעלת, סרגל סגנון הצומת עוקב אחר הצומת שנבחר; כאשר הוא כבוי, הוא מוסתר.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'כאשר מופעלת, סרגל סגנון הצומת עוקב אחר הצומת שנבחר; כאשר הוא כבוי, הוא מוסתר.',
   'canvas.toolbar.selectNodesToDelete': 'אנא בחר תחילה את הצומת למחיקה',
   'canvas.toolbar.selectPartForSubpart': 'אנא בחר תחילה את הצומת שאליו ברצונך להוסיף תת-סעיף',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
   'canvas.toolbar.selectPartThenEnter': 'אנא בחר כמה צמתים והקש Enter כדי להוסיף חלקי משנה',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'אנא בחר צומת דמיון או הבדל (לא ניתן למחוק צמתי נושא)',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'אנא בחר צומת דמיון או הבדל (לא ניתן למחוק צמתי נושא)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'אנא בחר תחילה את צומת הדמיון או ההבדל',
   'canvas.toolbar.selectStepForSubstep': 'אנא בחר תחילה את צומת השלב שבו ברצונך להוסיף שלבי משנה',
   'canvas.toolbar.similarityWithIndex': 'קווי דמיון {n}',
@@ -793,7 +864,8 @@ export default {
   'canvas.topBar.snapshotRecallCancelBtn': 'לְבַטֵל',
   'canvas.topBar.snapshotRecallHistory': 'תמונת מצב {n} לפני השחזור',
   'canvas.topBar.snapshotRecallFailed': 'שחזור תמונת מצב נכשל, אנא נסה שוב',
-  'canvas.topBar.snapshotRecallNoDiagram': 'אנא שמור את הסמל בגלריה תחילה ולאחר מכן שחזר את תמונת המצב.',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'אנא שמור את הסמל בגלריה תחילה ולאחר מכן שחזר את תמונת המצב.',
   'canvas.topBar.snapshotRecallNoType': 'סוג הסמל אינו מוכן עדיין, אנא נסה שוב מאוחר יותר.',
   'canvas.topBar.snapshotDeleted': 'תמונת מצב {n} נמחקה',
   'canvas.topBar.snapshotDeleteFailed': 'מחיקת תמונת המצב נכשלה, אנא נסה שוב',
@@ -851,7 +923,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'עָנָף',
   'canvas.mindMapSlideOverlay.region': 'בקרת הצגת שקופיות',
   'canvas.mindMapSlideOverlay.progress': 'התקדמות שקף, לחץ כדי לקפוץ',
-  'canvas.mindMapSlideOverlay.shortcuts': 'לחץ על הקנבס או הקש רווח/→ עמוד הבא · ← הדף הקודם · בית/סוף בית/דף סיום · Esc כדי לצאת ממצגת השקופיות',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'לחץ על הקנבס או הקש רווח/→ עמוד הבא · ← הדף הקודם · בית/סוף בית/דף סיום · Esc כדי לצאת ממצגת השקופיות',
   'canvas.mindMapSlideOverlay.exit': 'צא ממצגת השקופיות',
   'canvas.mindMapSlideOverlay.collapse': 'כיווץ סרגל הבקרה',
   'canvas.mindMapSlideOverlay.expand': 'הרחב את סרגל הבקרה',
@@ -864,9 +937,12 @@ export default {
   'canvasPage.collaborationFooterOwner': 'שיתוף פעולה מקוון עם {username}',
   'canvasPage.collaborationFooterOwnerDiagram': 'סמל סינרגיה "{diagramTitle}" עבור {username}',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」שיתוף פעולה מקוון',
-  'canvasPage.collaborationFooterSchool': 'שיתוף הפעולה בקמפוס מתבצע - עמיתים יכולים להצטרף מרשימת השיחות.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'שיתוף הפעולה בקמפוס "{diagramTitle}" בעיצומו - עמיתים יכולים להצטרף מרשימת השיחות.',
-  'canvasPage.collabRoomIdleEnding': 'שיתוף הפעולה בסמלים יסתיים אוטומטית לאחר חוסר פעילות במשך כ-{seconds} שניות - ניתן לעכב עריכת אייקונים',
+  'canvasPage.collaborationFooterSchool':
+    'שיתוף הפעולה בקמפוס מתבצע - עמיתים יכולים להצטרף מרשימת השיחות.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'שיתוף הפעולה בקמפוס "{diagramTitle}" בעיצומו - עמיתים יכולים להצטרף מרשימת השיחות.',
+  'canvasPage.collabRoomIdleEnding':
+    'שיתוף הפעולה בסמלים יסתיים אוטומטית לאחר חוסר פעילות במשך כ-{seconds} שניות - ניתן לעכב עריכת אייקונים',
   'conceptMap.focus.noResult': 'אין תוצאות',
   'conceptMap.focus.validationRequestFailed': 'בקשת האימות נכשלה',
   'diagram.aiGenerating': 'AI...',
@@ -922,31 +998,44 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'כיווץ סרגל הכלים',
   'canvas.mindMapSideToolbar.outline': 'מתאר היררכי',
   'canvas.mindMapSideToolbar.waterfall': 'סיעור מוחות של AI',
-  'canvas.mindMapWaterfall.panelHint': 'בחר את הצומת כדי ליצור הצעות ענף וגרור אותן אל הבד כדי להכניס אותן.',
-  'canvas.mindMapWaterfall.emptyHint': 'אין עדיין הצעות, אנא בחר תחילה את הצומת על הבד או לחץ כדי ליצור מחדש.',
-  'canvas.mindMapWaterfall.dragHint': 'לחץ על בחירה מרובה וגרור אותו לצומת המפה להוספה; גרור אותו לרווח ריק כדי להוסיף אותו כענף ברמה הראשונה.',
+  'canvas.mindMapWaterfall.panelHint':
+    'בחר את הצומת כדי ליצור הצעות ענף וגרור אותן אל הבד כדי להכניס אותן.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'אין עדיין הצעות, אנא בחר תחילה את הצומת על הבד או לחץ כדי ליצור מחדש.',
+  'canvas.mindMapWaterfall.dragHint':
+    'לחץ על בחירה מרובה וגרור אותו לצומת המפה להוספה; גרור אותו לרווח ריק כדי להוסיף אותו כענף ברמה הראשונה.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'גרור צמתים מסיעור מוחות של AI',
-  'canvas.mindMapOneSentence.intro': 'היכנסו לנושא, או תארו את הדרישות המבניות כמו מספר הענפים, מידות הסיווג, השלבים וכו\'.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'לדוגמא: תוכנית טיולים לשלושה ימים בבייג\'ין, ארבעה סניפים: ביגוד, אוכל, לינה ותחבורה',
+  'canvas.mindMapOneSentence.intro':
+    "היכנסו לנושא, או תארו את הדרישות המבניות כמו מספר הענפים, מידות הסיווג, השלבים וכו'.",
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    "לדוגמא: תוכנית טיולים לשלושה ימים בבייג'ין, ארבעה סניפים: ביגוד, אוכל, לינה ותחבורה",
   'canvas.mindMapOneSentence.examplesTitle': 'השראה מומלצת',
   'canvas.mindMapOneSentence.generateButton': 'התחל לייצר',
-  'canvas.mindMapOneSentence.example1': 'תוכנית טיול לשלושה ימים בבייג\'ין, ארבעה סניפים: ביגוד, אוכל, לינה ותחבורה',
-  'canvas.mindMapOneSentence.example2': 'השתמש ב-SWOT כדי לנתח "השקת מוצר חדש": חוזקות, חולשות, הזדמנויות, איומים',
-  'canvas.mindMapOneSentence.example3': 'כיתת מדעים בבית ספר יסודי "שלושה חילופי מים", שפה פשוטה, לא יותר מ-6 מילים לרמה',
+  'canvas.mindMapOneSentence.example1':
+    "תוכנית טיול לשלושה ימים בבייג'ין, ארבעה סניפים: ביגוד, אוכל, לינה ותחבורה",
+  'canvas.mindMapOneSentence.example2':
+    'השתמש ב-SWOT כדי לנתח "השקת מוצר חדש": חוזקות, חולשות, הזדמנויות, איומים',
+  'canvas.mindMapOneSentence.example3':
+    'כיתת מדעים בבית ספר יסודי "שלושה חילופי מים", שפה פשוטה, לא יותר מ-6 מילים לרמה',
   'canvas.mindMapOneSentence.suggestion.add_node': 'הוסף סניף סיני',
   'canvas.mindMapOneSentence.suggestion.update_node': 'שנה ניתוח משקאות לניתוח משקאות',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'שנה את 2.1 לתה ירוק',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'לאחר הפעלת המספר, תוכל לומר "שנה 2.1 ל..." "שנה את ה-2 ל..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'לאחר הפעלת המספר, תוכל לומר "שנה 2.1 ל..." "שנה את ה-2 ל..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'הנושא משתנה לתה',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'מחק סניף ניתוח משקאות',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'השלם את הסניף של סין',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'עזרו לי להשלים את המפה',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'שנה את התוכן המקצועי לכללי, בית ספר יסודי, חטיבת ביניים, תיכון, מכללה, מבוגר או מומחה',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'שנה את התוכן המקצועי לכללי, בית ספר יסודי, חטיבת ביניים, תיכון, מכללה, מבוגר או מומחה',
   'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'תוכן מקצועי השתנה ל-{level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'הרמה השביעית תואמת את "תוכן מקצועי" בתחתית',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'אפשר מספרים, סינית, עיגולים, אותיות או מספרי פרקים',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'הרמה השביעית תואמת את "תוכן מקצועי" בתחתית',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'אפשר מספרים, סינית, עיגולים, אותיות או מספרי פרקים',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'אפשר מספר {style}',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'אתה יכול לומר "אפשר מספור דיגיטלי" "אפשר מספור סיני"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'אתה יכול לומר "אפשר מספור דיגיטלי" "אפשר מספור סיני"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'מִספָּר',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'סִינִית',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'מַעְגָל',
@@ -956,7 +1045,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'מספר נסתר',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'הסבירו את הענף הזה של סין',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'הצג את הצומת הזה',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'אתה יכול לומר "הסבר סין" ו"הצג את הצומת הזה"; לאחר בחירת צומת, אתה יכול גם לומר "הצג את זה".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'אתה יכול לומר "הסבר סין" ו"הצג את הצומת הזה"; לאחר בחירת צומת, אתה יכול גם לומר "הצג את זה".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'מדריך תפעול הצומת',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'מדריך תפעול הצומת כיווץ',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'לפי השם',
@@ -971,47 +1061,75 @@ export default {
   'canvas.mindMapOneSentence.photoInvalidType': 'אנא בחר תמונת JPG, PNG או WebP.',
   'canvas.mindMapOneSentence.photoTooLarge': 'התמונה גדולה מדי, מקסימום 10MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'מפת חשיבה',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'זוהתה מפת חשיבה מצוירת ביד "{topic}". נבנה מחדש לקנבס, מתאר מבנה נשמר לסיכום המסמך.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'זוהתה מפת חשיבה מצוירת ביד "{topic}". נבנה מחדש בקנבס מקורי, מתאר מבנה נשמר לסיכום המסמך. סנכרון הגלריה לא הושלם, אנא שמור או נסה שוב.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'טקסט תמונה מזוהה:\n{excerpt}\n\nהטקסט המלא נשמר בסיכום המסמך.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'זוהתה מפת חשיבה מצוירת ביד "{topic}". נבנה מחדש לקנבס, מתאר מבנה נשמר לסיכום המסמך.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'זוהתה מפת חשיבה מצוירת ביד "{topic}". נבנה מחדש בקנבס מקורי, מתאר מבנה נשמר לסיכום המסמך. סנכרון הגלריה לא הושלם, אנא שמור או נסה שוב.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'טקסט תמונה מזוהה:\n{excerpt}\n\nהטקסט המלא נשמר בסיכום המסמך.',
   'canvas.mindMapOneSentence.photoFailed': 'לא ניתן לעבד את התמונה.',
   'canvas.mindMapOneSentence.micDenied': 'המיקרופון אינו זמין, אנא בדוק את הרשאות הדפדפן',
-  'canvas.mindMapOneSentence.ttsToggle': 'מתג קריאה בקול רם',
-  'canvas.mindMapOneSentence.kittyWelcome': 'שלום, ספר לי איזה דיאגרמת מחשבות אתה רוצה לצייר, או תן לי לעזור לך לשנות אותה מאוחר יותר.',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'שלום, ספר לי איזה דיאגרמת מחשבות אתה רוצה לצייר, או תן לי לעזור לך לשנות אותה מאוחר יותר.',
   'canvas.mindMapOneSentence.switchDiagramType': 'בסדר, עובר ל-{type}...',
   'canvas.mindMapOneSentence.kittyGenerating': 'בסדר, יוצר מפה...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'מפה נוצרה. המשך להקליד כדי לשנות את הענף או הצומת.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'יצירת המפה נכשלה, אנא נסה שוב או שנה את התיאור.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'לא ניתן להשלים את השינוי, אנא נסה שוב עם מילה אחרת.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'שינוי זה לא נכנס לתוקף על הקנבס (ייתכן שפג תוקפו או שאין שינוי), נסה שוב.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas לא הצליח לאשר את השינוי הזה והמפה נשארה כפי שהיא.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'הקובץ המקומי שונה, אך הסנכרון נכשל. אנא נסה שוב מאוחר יותר.',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'מפה נוצרה. המשך להקליד כדי לשנות את הענף או הצומת.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'יצירת המפה נכשלה, אנא נסה שוב או שנה את התיאור.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'לא ניתן להשלים את השינוי, אנא נסה שוב עם מילה אחרת.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'שינוי זה לא נכנס לתוקף על הקנבס (ייתכן שפג תוקפו או שאין שינוי), נסה שוב.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Canvas לא הצליח לאשר את השינוי הזה והמפה נשארה כפי שהיא.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'הקובץ המקומי שונה, אך הסנכרון נכשל. אנא נסה שוב מאוחר יותר.',
   'canvas.mindMapOneSentence.kittyContextSyncFailed': 'סנכרון הקנבס נכשל, נסה שוב מאוחר יותר.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'סנכרון בד נכשל ({detail}), נסה שוב מאוחר יותר.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'סנכרון בד נכשל ({detail}), נסה שוב מאוחר יותר.',
   'canvas.mindMapOneSentence.kittyEditBusy': 'המפה מופקת, אנא המתן עד להשלמתה לפני ביצוע שינויים.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'התוצאות של {models} עדיין נוצרות, והבקשה שלך תבוצע אוטומטית לאחר השלמתה.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'התוצאות של מודלים אחרים עדיין נוצרות, והבקשה שלך תבוצע אוטומטית לאחר השלמתה.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'דגמים אחרים הושלמו והם ממשיכים לבצע את בקשתך...',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'התוצאות של {models} עדיין נוצרות, והבקשה שלך תבוצע אוטומטית לאחר השלמתה.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'התוצאות של מודלים אחרים עדיין נוצרות, והבקשה שלך תבוצע אוטומטית לאחר השלמתה.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'דגמים אחרים הושלמו והם ממשיכים לבצע את בקשתך...',
   'canvas.mindMapOneSentence.requestQueued': 'הִזדַנְבוּת',
   'canvas.mindMapOneSentence.requestFailed': 'לא הושלם',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'אין לך כרגע הרשאה לשנות את המפה הזו.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'המפה עודכנה זה עתה ותוקף השינוי הזה פג. נא לציין שוב את השינוי.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'תם הזמן הקצוב לשינוי זה וייתכן שהמפה לא עודכנה. אנא נסה שוב.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'לא ניתן למצוא את הבד הניתן לעריכה כרגע. אנא אשר שהקנבס פתוח ונסה שוב.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'מצטערים, לא ניתן היה להוסיף את הצומת. נא לאשר את השם ולנסות שוב.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'מצטערים, לא ניתן לשנות את הצומת. נא לאשר את השם ולנסות שוב.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'מצטערים, לא ניתן היה לעדכן את הנושא. אנא נסה שוב.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'מצטערים, לא ניתן היה למחוק את הצומת. נא לאשר את השם ולנסות שוב.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'מצטערים, אין השלמה אוטומטית עבור סניף זה. אתה יכול לומר "השלמה אוטומטית" שוב.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'המפה עודכנה זה עתה ותוקף השינוי הזה פג. נא לציין שוב את השינוי.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'תם הזמן הקצוב לשינוי זה וייתכן שהמפה לא עודכנה. אנא נסה שוב.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'לא ניתן למצוא את הבד הניתן לעריכה כרגע. אנא אשר שהקנבס פתוח ונסה שוב.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'מצטערים, לא ניתן היה להוסיף את הצומת. נא לאשר את השם ולנסות שוב.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'מצטערים, לא ניתן לשנות את הצומת. נא לאשר את השם ולנסות שוב.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'מצטערים, לא ניתן היה לעדכן את הנושא. אנא נסה שוב.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'מצטערים, לא ניתן היה למחוק את הצומת. נא לאשר את השם ולנסות שוב.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'מצטערים, אין השלמה אוטומטית עבור סניף זה. אתה יכול לומר "השלמה אוטומטית" שוב.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'הסניף הזה הושלם.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'הסניפים הללו הושלמו.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'חלק מהסניפים הושלמו, בעוד שאחרים לא. אתה יכול לומר "השלמה אוטומטית" שוב.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'חלק מהסניפים הושלמו, בעוד שאחרים לא. אתה יכול לומר "השלמה אוטומטית" שוב.',
   'canvas.mindMapOneSentence.kittyWorking': 'בסדר, מעבד...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'לא ניתן להתחבר לקנבס קיטי כרגע. אנא אשר שהמפה פתוחה במחשב ונסה שוב.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'לא ניתן להתחבר לקנבס קיטי כרגע. אנא אשר שהמפה פתוחה במחשב ונסה שוב.',
   'canvas.mindMapOneSentence.clarifyChoices': 'אנא בחר אחד',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'הטלפון הנייד קיטי זוהה ומתחבר לתמונה זו. אנא לחץ והחזק כדי לדבר או להקליד בטלפון הנייד שלך. ההקלדה במחשב מושהית.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'קיטי פתחה מפה נוספת בטלפון הנייד שלה. אנא סנכרן אותו בטלפון שלך, או פתח את המפה כאן.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'הטלפון הנייד קיטי זוהה ומתחבר לתמונה זו. אנא לחץ והחזק כדי לדבר או להקליד בטלפון הנייד שלך. ההקלדה במחשב מושהית.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'קיטי פתחה מפה נוספת בטלפון הנייד שלה. אנא סנכרן אותו בטלפון שלך, או פתח את המפה כאן.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'אנא הכנס לקיטי בטלפון שלך...',
   'canvas.mindMapNodeExplain.titleFallback': 'הסבר צומת',
   'canvas.mindMapNodeExplain.requestFailed': 'לא ניתן להסביר כרגע, אנא נסה שוב מאוחר יותר.',
@@ -1028,20 +1146,24 @@ export default {
   'canvas.mindMapDocumentSummary.tabDocument': 'זיקוק מסמכים',
   'canvas.mindMapDocumentSummary.tabImage': 'העלאת תמונה',
   'canvas.mindMapDocumentSummary.tabWeb': 'קישור אינטרנט',
-  'canvas.mindMapDocumentSummary.tabChat': 'היסטוריית צ\'אט',
+  'canvas.mindMapDocumentSummary.tabChat': "היסטוריית צ'אט",
   'canvas.mindMapDocumentSummary.tabFileUpload': 'העלאת קובץ',
   'canvas.mindMapDocumentSummary.tabPaste': 'הדבקת טקסט',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'הדבק במסמכים, פתקים או פרוטוקולים של פגישה ונחדד את המבנה וניצור מפת חשיבה.',
-  'canvas.mindMapDocumentSummary.tabChatHistory': 'היסטוריית צ\'אט',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'הדבק במסמכים, פתקים או פרוטוקולים של פגישה ונחדד את המבנה וניצור מפת חשיבה.',
+  'canvas.mindMapDocumentSummary.tabChatHistory': "היסטוריית צ'אט",
   'canvas.mindMapDocumentSummary.intro': 'חידוד נקודות ליבה ויצירת מפות חשיבה מדויקות יותר',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'לחץ כדי להעלות קובץ',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'תומך ב-PDF, Word, PPT, Excel, טקסט, תמונות, אודיו; רק ה-Markdown שחולץ נשמר',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'תומך ב-PDF, Word, PPT, Excel, טקסט, תמונות, אודיו; רק ה-Markdown שחולץ נשמר',
   'canvas.mindMapDocumentSummary.invalidFileType': 'סוג קובץ זה אינו נתמך',
   'canvas.mindMapDocumentSummary.saveContent': 'שמור תוכן',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'תפוס ושמור',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'סורק תוכן אינטרנט...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'הדבק את הקישור לדף האינטרנט הציבורי וננסה כמיטב יכולתנו לסרוק את הטקסט ולשמור אותו כ-Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'הדבקה ישירה של הקישור תיסרק על ידי השרת, ולא ניתן להשתמש בסטטוס ההתחברות שלך. ייתכן שחלק מהדפים הדורשים התחברות או הרשאות לא ייקלטו במלואם. לקבלת תמונת מצב מלאה של דף האינטרנט, השתמש בתוסף Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'הדבק את הקישור לדף האינטרנט הציבורי וננסה כמיטב יכולתנו לסרוק את הטקסט ולשמור אותו כ-Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'הדבקה ישירה של הקישור תיסרק על ידי השרת, ולא ניתן להשתמש בסטטוס ההתחברות שלך. ייתכן שחלק מהדפים הדורשים התחברות או הרשאות לא ייקלטו במלואם. לקבלת תמונת מצב מלאה של דף האינטרנט, השתמש בתוסף Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'הורד את התוסף לכרום',
   'canvas.mindMapDocumentSummary.statusExtracting': 'מחלץ...',
   'canvas.mindMapDocumentSummary.stageStarting': 'בהכנה…',
@@ -1050,17 +1172,22 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'מזהה טקסט תמונה...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'מתמלל אודיו...',
   'canvas.mindMapDocumentSummary.stageStoring': 'שומר תוצאות חילוץ...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'העלאה חוזרת תחליף את המקור היחיד הנוכחי של תמונה זו',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'העלאה חוזרת תחליף את המקור היחיד הנוכחי של תמונה זו',
   'canvas.mindMapDocumentSummary.fromSource': 'מ{name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'הסר מקור',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'המקור נמחק וניתן להעלותו שוב',
   'canvas.mindMapDocumentSummary.extractStarted': 'מחלץ תוכן...',
   'canvas.mindMapDocumentSummary.extractFailed': 'לא ניתן לחלץ טקסט מקובץ זה',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown מוכן. ניתן ליצור מפות חשיבה, או למחוק את המקור ולהעלות אותו מחדש.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'אנא מחק מקור זה לפני העלאה, הדבקה או הדבקה נוספת של קישור האינטרנט.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'הורד את כלי קריאת הקבצים, הזן את קוד ההתאמה ושלח היסטוריית צ\'אט של WeChat או DingTalk לתרשים זה.',
-  'canvas.mindMapDocumentSummary.chatReceivedLite': 'היסטוריית הצ\'אט התקבלה',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'היסטוריית הצ\'אט נשמרה וניתן ליצור אותה על ידי לחיצה',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown מוכן. ניתן ליצור מפות חשיבה, או למחוק את המקור ולהעלות אותו מחדש.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'אנא מחק מקור זה לפני העלאה, הדבקה או הדבקה נוספת של קישור האינטרנט.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    "הורד את כלי קריאת הקבצים, הזן את קוד ההתאמה ושלח היסטוריית צ'אט של WeChat או DingTalk לתרשים זה.",
+  'canvas.mindMapDocumentSummary.chatReceivedLite': "היסטוריית הצ'אט התקבלה",
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    "היסטוריית הצ'אט נשמרה וניתן ליצור אותה על ידי לחיצה",
   'canvas.mindMapDocumentSummary.corpusStatus': 'מקורות {completed}/{total} נוספו לאינדקס',
   'canvas.mindMapDocumentSummary.noSources': 'עדיין אין מקור, אנא הוסף אותו בכרטיסייה למטה.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'עדיין לא נוצר מסד נתונים',
@@ -1071,25 +1198,31 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'עושה אינדקס...',
   'canvas.mindMapDocumentSummary.statusFailed': 'לְהִכָּשֵׁל',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'מרחב הידע אינו מופעל',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'סיכומי מסמכים זמינים כאשר תכונת מרחב הידע מופעלת.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'אנא שמור את התרשים תחילה כדי לשייך את החבילה ולאפשר אחזור RAG.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'הורד את כלי קריאת הקבצים, הזן את קוד ההתאמה למטה ושלח רשומות צ\'אט של WeChat או DingTalk למסד הנתונים הזה.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'סיכומי מסמכים זמינים כאשר תכונת מרחב הידע מופעלת.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'אנא שמור את התרשים תחילה כדי לשייך את החבילה ולאפשר אחזור RAG.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    "הורד את כלי קריאת הקבצים, הזן את קוד ההתאמה למטה ושלח רשומות צ'אט של WeChat או DingTalk למסד הנתונים הזה.",
   'canvas.mindMapDocumentSummary.pairingCode': 'קוד זיווג',
   'canvas.mindMapDocumentSummary.startPairingCode': 'קבל קוד התאמה',
   'canvas.mindMapDocumentSummary.pairingExpires': 'תקף תוך {minutes} דקות',
   'canvas.mindMapDocumentSummary.downloadReader': 'הורד את כלי קריאת הקבצים (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'ממתין להעלאה...',
-  'canvas.mindMapDocumentSummary.chatReceived': 'היסטוריית הצ\'אט התקבלה ונוספה למסד הנתונים',
-  'canvas.mindMapDocumentSummary.chatIndexing': 'מוסיף לאינדקס היסטוריית צ\'אט...',
-  'canvas.mindMapDocumentSummary.chatDone': 'היסטוריית הצ\'אט נוספה למסד הנתונים',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'ההעלאה או ההוספה לאינדקס נכשלו, אנא רענן את קוד ההתאמה ונסה שוב',
+  'canvas.mindMapDocumentSummary.chatReceived': "היסטוריית הצ'אט התקבלה ונוספה למסד הנתונים",
+  'canvas.mindMapDocumentSummary.chatIndexing': "מוסיף לאינדקס היסטוריית צ'אט...",
+  'canvas.mindMapDocumentSummary.chatDone': "היסטוריית הצ'אט נוספה למסד הנתונים",
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'ההעלאה או ההוספה לאינדקס נכשלו, אנא רענן את קוד ההתאמה ונסה שוב',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'לא ניתן ליצור קוד התאמה',
   'canvas.mindMapDocumentSummary.chatExpired': 'תוקף קוד ההתאמה פג, אנא רענן כדי לקבל קוד חדש',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'רענן את קוד ההתאמה',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'לא ניתן להתחיל את סשן סיכום המסמך',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'התמונה גדולה מדי, נא להעלות קובץ בטווח של 10MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'הוסף תחילה לפחות מקור אחד ולאחר מכן לחץ על צור',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'אנא העלה, הדבק או סרוק תחילה את תוכן האינטרנט ולאחר מכן לחץ על צור',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'הוסף תחילה לפחות מקור אחד ולאחר מכן לחץ על צור',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'אנא העלה, הדבק או סרוק תחילה את תוכן האינטרנט ולאחר מכן לחץ על צור',
   'canvas.mindMapDocumentSummary.collabDisabled': 'לא זמין במהלך שיתוף פעולה חי',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'המקור נוסף למסד הנתונים',
   'canvas.mindMapDocumentSummary.ingestSuccessLite': 'התוכן נשמר, ניתן ללחוץ כדי ליצור מפת חשיבה',
@@ -1098,17 +1231,22 @@ export default {
   'canvas.mindMapDocumentSummary.uploadDocHint': 'לחץ כדי להעלות מסמכי Word או PDF',
   'canvas.mindMapDocumentSummary.uploadDocSubhint': 'ננתח אוטומטית את תוכן המסמך ונחדד את המבנה',
   'canvas.mindMapDocumentSummary.pasteLabel': 'או הדבק כל הערת טקסט ארוכה ישירות:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'ניתן להדביק כאן בחופשיות קטעי חיבור, סיכומי קריאה, דקות דיון בעבודה, מסמכי דרישות וכו\'. אנחנו נעשה לך סדר בשכבה אחר שכבה!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    "ניתן להדביק כאן בחופשיות קטעי חיבור, סיכומי קריאה, דקות דיון בעבודה, מסמכי דרישות וכו'. אנחנו נעשה לך סדר בשכבה אחר שכבה!",
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'העלה תמונות:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'לחץ כדי להעלות תמונות JPG, PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'מפות חשיבה שצוירו ביד ישוחזרו אוטומטית על הבד; תמונות רגילות יחלצו טקסט.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'מפות חשיבה מצוירות ביד שזוהו ושוחזרו לקנבס',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'מפות חשיבה שצוירו ביד ישוחזרו אוטומטית על הבד; תמונות רגילות יחלצו טקסט.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'מפות חשיבה מצוירות ביד שזוהו ושוחזרו לקנבס',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'זיהוי מפות חשיבה שצוירו ביד...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'תומך בתמונות המכילות טקסט כגון צילומי מסך של הערות, תמונות לוח ומסמכים סרוקים.',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'תומך בתמונות המכילות טקסט כגון צילומי מסך של הערות, תמונות לוח ומסמכים סרוקים.',
   'canvas.mindMapDocumentSummary.removeImage': 'הסר תמונה',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'קישור אינטרנט:',
   'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'הדבק קישור למאמר, בלוג או דף חדשות',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'נסרוק את הטקסט של דף האינטרנט ונוסיף אותו למסד הנתונים לצורך הוספה לאינדקס.',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'נסרוק את הטקסט של דף האינטרנט ונוסיף אותו למסד הנתונים לצורך הוספה לאינדקס.',
   'canvas.mindMapDocumentSummary.generateButton': 'צור מפות חשיבה',
   'canvas.mindMapDocumentSummary.generateSuccess': 'נוצרה מפת חשיבה',
   'canvas.mindMapDocumentSummary.generateFailed': 'הדור נכשל, אנא נסה שוב מאוחר יותר',
@@ -1118,25 +1256,33 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'תומך רק בקובצי Word (.docx) ו-PDF',
   'canvas.mindMapDocumentSummary.invalidImageType': 'תומך רק בתמונות JPG ו-PNG',
   'canvas.mindMapDocumentSummary.docTooLarge': 'המסמך גדול מדי, אנא העלה קובץ בתוך 20MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'הטקסט המודבק חורג ממגבלת הקלט של הדגם (כ-900,000 תווים), אנא קצר אותו ונסה שוב.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'הטקסט שחולץ חורג ממגבלת הקלט של הדגם (כ-900,000 תווים / אסימוני qwen3.6-flash 991K), אנא השתמש במסמך קצר יותר.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'הטקסט שחולץ מקובץ זה ארוך מדי ולא ניתן לשלוח אותו לדגם. נא להעלות מסמך קצר יותר (טקסט שחולץ תוך כ-900,000 תווים)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'החילוץ שנשמר היה חסר או לא מסונכרן עם האחסון והוא נמחק באופן אוטומטי. אנא העלה מחדש או הדבק את המסמך.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'התוכן נכשל בבדיקת האבטחה, אנא שנה את הטקסט ונסה שוב.',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'הטקסט המודבק חורג ממגבלת הקלט של הדגם (כ-900,000 תווים), אנא קצר אותו ונסה שוב.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'הטקסט שחולץ חורג ממגבלת הקלט של הדגם (כ-900,000 תווים), אנא השתמש במסמך קצר יותר.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'הטקסט שחולץ מקובץ זה ארוך מדי ולא ניתן לשלוח אותו לדגם. נא להעלות מסמך קצר יותר (טקסט שחולץ תוך כ-900,000 תווים)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'החילוץ שנשמר היה חסר או לא מסונכרן עם האחסון והוא נמחק באופן אוטומטי. אנא העלה מחדש או הדבק את המסמך.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'התוכן נכשל בבדיקת האבטחה, אנא שנה את הטקסט ונסה שוב.',
   'canvas.mindMapSideToolbar.learningSheet': 'תרשים סוגר חלול',
   'canvas.mobile.learningSheet': 'גיליון לימוד',
-  'canvas.mobile.learningSheetCustomDesc': 'לחץ על הצומת כדי לחלול אותו ולחץ עליו שוב כדי לשחזר אותו.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'לחץ על הצומת כדי לחלול אותו ולחץ עליו שוב כדי לשחזר אותו.',
   'canvas.mindMapSideToolbar.oneSentence': 'שינוי שיחה',
   'canvas.mindMapSideToolbar.mindClassroom': 'אולם הרצאות חשיבה',
   'canvas.mindClassroom.title': 'אולם הרצאות חשיבה',
-  'canvas.mindClassroom.intro': 'הסבר מסביב למפה: אתה יכול לבחור סיור קולי על בד או הסבר שקופיות דו-עמודות.',
+  'canvas.mindClassroom.intro':
+    'הסבר מסביב למפה: אתה יכול לבחור סיור קולי על בד או הסבר שקופיות דו-עמודות.',
   'canvas.mindClassroom.lead': 'תן למורה הבינה המלאכותית לדבר איתך סביב מפת החשיבה הזו',
   'canvas.mindClassroom.mascotBubble': 'אולם הרצאות החשיבה כאן!',
   'canvas.mindClassroom.mascotDismiss': 'תקע לתחתית',
   'canvas.mindClassroom.audienceLine': 'קהל נוכחי: {level} (מלמטה [תוכן מקצועי])',
   'canvas.mindClassroom.start': 'תתחיל להסביר',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'נבחר "{mastery}" · "{presentation}" · "{tone}" · קהל "{audience}". לאחר הכניסה, עמדו בתור להפקת הערות הרצאה/תכניות הוראה; מבקרים משתמשים בתבניות מקומיות.',
+  'canvas.mindClassroom.startPreview':
+    'נבחר "{mastery}" · "{presentation}" · "{tone}" · קהל "{audience}". לאחר הכניסה, עמדו בתור להפקת הערות הרצאה/תכניות הוראה; מבקרים משתמשים בתבניות מקומיות.',
   'canvas.mindClassroom.queue.queued': 'כבר הצטרף לתור ההדרכות...',
   'canvas.mindClassroom.queue.planning': 'הפקת הערות הרצאה/תכניות הוראה...',
   'canvas.mindClassroom.queue.transcriptBranch': 'כתיבת מערכי שיעור לסניף {name}',
@@ -1145,12 +1291,14 @@ export default {
   'canvas.mindClassroom.queue.generating': 'יוצר מצגת...',
   'canvas.mindClassroom.queue.loadingVoice': 'טוען קולות...',
   'canvas.mindClassroom.queue.ready': 'יכול להתחיל הרצאה',
-  'canvas.mindClassroom.queue.readyHint': 'רשימות ההרצאה/מערכי השיעור מוכנים וניתן להתחיל את ההרצאה.',
+  'canvas.mindClassroom.queue.readyHint':
+    'רשימות ההרצאה/מערכי השיעור מוכנים וניתן להתחיל את ההרצאה.',
   'canvas.mindClassroom.queue.failed': 'הסבר כשל בהכנה',
   'canvas.mindClassroom.queue.cancel': 'בטל תור',
   'canvas.mindClassroom.queue.restart': 'שכתוב מערכי שיעור',
   'canvas.mindClassroom.queue.restartHint': 'צור מחדש הערות הרצאה/מערכי שיעור עם הבחירות הנוכחיות',
-  'canvas.mindClassroom.queue.guestHint': 'מבקרים משתמשים בתבניות מקומיות להסברים; לאחר הכניסה, המנוע מייצר הערות הרצאה/תוכניות הוראה.',
+  'canvas.mindClassroom.queue.guestHint':
+    'מבקרים משתמשים בתבניות מקומיות להסברים; לאחר הכניסה, המנוע מייצר הערות הרצאה/תוכניות הוראה.',
   'canvas.mindClassroom.queue.loginRequired': 'אנא היכנס תחילה לפני תחילת ההסבר.',
   'canvas.mindClassroom.queue.preparing': 'מתכונן להסביר...',
   'canvas.mindClassroom.settings.masteryTitle': 'כמה שאני מכיר את התמונה הזו',
@@ -1159,15 +1307,19 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'הכנת שיעור והוראה',
   'canvas.mindClassroom.settings.presentationTitle': 'איך אני רוצה שההסבר יוצג',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'סיור קולי בד',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'התמקד בהסבר האודיו על בד המפה, בחר סניף ראשי או צומת אחר צומת.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'התמקד בהסבר האודיו על בד המפה, בחר סניף ראשי או צומת אחר צומת.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'הסבר שקף',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'בינה מלאכותית מייצרת שקופיות, עם מפה משמאל להשוואה והסבר מפנה עמוד מימין.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'בינה מלאכותית מייצרת שקופיות, עם מפה משמאל להשוואה והסבר מפנה עמוד מימין.',
   'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'בפיתוח, יהיה מקוון בקרוב',
   'canvas.mindClassroom.settings.tourScopeTitle': 'פירוט הסיור',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'לפי סניף מאסטר',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'ענפי הרמה הראשונה נלמדים צעד אחר צעד והקצב יציב יותר.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'ענפי הרמה הראשונה נלמדים צעד אחר צעד והקצב יציב יותר.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'צומת אחר צומת',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'היכנס עמוק לתוך כל צומת, מתאים לקריאה אינטנסיבית.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'היכנס עמוק לתוך כל צומת, מתאים לקריאה אינטנסיבית.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'סגנון מצגת',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'שקופיות אוניברסליות',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'דוח לוח',
@@ -1198,33 +1350,58 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'התחל לקרוא בקול רם',
   'canvas.mindClassroom.lecture.script.noBranches': 'כמה נקודות',
   'canvas.mindClassroom.lecture.script.leafNode': 'אין עדיין פרטים נוספים על הסניף הזה.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'שלום, חברים לכיתה. היום אנחנו לומדים סביב "{topic}", מול קהל "{audience}" ומתגלגלים בקצב של "{mastery}". התמונה כולה כוללת בעיקר: {branches}. תראה את התמונה הכוללת תחילה, ולאחר מכן מיין אותה חלק אחר חלק.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'תחילה חשוב על "{topic}" ככותרת של סיפור. מול "{audience}", נעבור מהתמונה השלמה לפרטים: יש את הפרקים האלה בסיפור-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'בואו נסתכל תחילה על "{topic}" ביחד. אם היית "{audience}", באילו חלקים היית מבחין קודם? התמונה כולה כוללת בערך: {branches}. ירדנו לשאול שאלות ולענות על שאלות.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'אל תמהרו עדיין לשנן את המסקנה. מול "{topic}", למה לדעתך כדאי לצלם תמונה? אנו עוקבים אחר העומק של "{mastery}" ומבקשים מהענפים הבאים: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'תסתכל במהירות על "{topic}" ({audience}). תא המטען: {branches}. לאחר מכן, הגיעו לנקודה אחד אחד.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'פתיחת קריאה אינטנסיבית: הנושא הוא "{topic}". נא לתפוס תחילה את המבנה הכולל - {branches} - ולאחר מכן קרא אותו בעיון בכל ענף. הגדרת קהל: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'התחל עם דוגמה. ניתן לחשוב על הנושא "{topic}" כסצנה בחיים או בכיתה; הענפים של כל התמונה הם כמו סצנות שונות: {branches}. קהל: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'סקירה כללית של נקודות הבדיקה: "{topic}". רשמו את הנקודות העיקריות לפי המתווה——{branches}. הקושי מיושר ל"{audience}" והקצב הוא "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'סניף {index}/{total}: תסתכל על "{title}". גם מתחתיו: {children}. אנא עיין במיקום המפה כדי להבין את תפקידו של סעיף זה במכלול.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'הסיפור מגיע לפרק {index} "{title}". הופיע בפרק זה: {children}. חשבו כיצד הם מקדמים את העלילה הכוללת של התמונה.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'תן לי לשאול אותך את זה: כשאתה מזכיר את "{title}", על מה אתה חושב? התרשים נותן: {children}. בואו נשווה ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'שאלת המשך: מדוע "{title}" צריך להיות סניף נפרד? מה הקשר שלו עם נקודת המשנה "{children}"? אנא ענו על זה בעצמכם תחילה, ולאחר מכן עיין במפה ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'שלום, חברים לכיתה. היום אנחנו לומדים סביב "{topic}", מול קהל "{audience}" ומתגלגלים בקצב של "{mastery}". התמונה כולה כוללת בעיקר: {branches}. תראה את התמונה הכוללת תחילה, ולאחר מכן מיין אותה חלק אחר חלק.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'תחילה חשוב על "{topic}" ככותרת של סיפור. מול "{audience}", נעבור מהתמונה השלמה לפרטים: יש את הפרקים האלה בסיפור-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'בואו נסתכל תחילה על "{topic}" ביחד. אם היית "{audience}", באילו חלקים היית מבחין קודם? התמונה כולה כוללת בערך: {branches}. ירדנו לשאול שאלות ולענות על שאלות.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'אל תמהרו עדיין לשנן את המסקנה. מול "{topic}", למה לדעתך כדאי לצלם תמונה? אנו עוקבים אחר העומק של "{mastery}" ומבקשים מהענפים הבאים: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'תסתכל במהירות על "{topic}" ({audience}). תא המטען: {branches}. לאחר מכן, הגיעו לנקודה אחד אחד.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'פתיחת קריאה אינטנסיבית: הנושא הוא "{topic}". נא לתפוס תחילה את המבנה הכולל - {branches} - ולאחר מכן קרא אותו בעיון בכל ענף. הגדרת קהל: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'התחל עם דוגמה. ניתן לחשוב על הנושא "{topic}" כסצנה בחיים או בכיתה; הענפים של כל התמונה הם כמו סצנות שונות: {branches}. קהל: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'סקירה כללית של נקודות הבדיקה: "{topic}". רשמו את הנקודות העיקריות לפי המתווה——{branches}. הקושי מיושר ל"{audience}" והקצב הוא "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'סניף {index}/{total}: תסתכל על "{title}". גם מתחתיו: {children}. אנא עיין במיקום המפה כדי להבין את תפקידו של סעיף זה במכלול.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'הסיפור מגיע לפרק {index} "{title}". הופיע בפרק זה: {children}. חשבו כיצד הם מקדמים את העלילה הכוללת של התמונה.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'תן לי לשאול אותך את זה: כשאתה מזכיר את "{title}", על מה אתה חושב? התרשים נותן: {children}. בואו נשווה ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'שאלת המשך: מדוע "{title}" צריך להיות סניף נפרד? מה הקשר שלו עם נקודת המשנה "{children}"? אנא ענו על זה בעצמכם תחילה, ולאחר מכן עיין במפה ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'קרא את "{title}" באינטנסיביות. אנא קרא את המידע הכפוף אחד לאחד: {children}. סניף זה נמצא בפסקה {index}/{total}. שימו לב לניסוח ולרמה.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'תן דוגמה שתעזור להבין את "{title}": אתה יכול לחשוב על זה כסצנה ספציפית עם {children} בתוכה. אנחנו בסניף {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'נקודת בדיקה {index}/{total}: "{title}". נקודות כפופות: {children}. בעת סקירה, שנן תחילה את הכותרת ולאחר מכן מלא את הפרטים.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'סקירה כללית: זה עתה הכרנו את השלד של "{topic}". מומלץ לסרוק שוב את כל התמונה, לסמן שתיים-שלוש נקודות שעדיין לא מוכרות לך ולהתחיל משם בפעם הבאה.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'מסקנת סקירה: האם תוכל לספר מחדש את עיקרי הדברים על ידי סגירת הספר "{topic}"? אם קטע אחד נתקע, פשוט חזור לקטע במפה ועבור דרכו שוב.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'הכנה וסגירת השיעור: כאשר מלמדים "{topic}" עד "{audience}", ניתן לעקוב אחר רצף המפה: פתיחה - הרחבה - סגירה. ניתן גם לפצל ענף מסוים לשאלות בכיתה.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'השתמש במשפט אחד כדי לתאר את הנושא או את דרישות השינוי, וצור והתאם בצורה חכמה את המפה',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'קרא את "{title}" באינטנסיביות. אנא קרא את המידע הכפוף אחד לאחד: {children}. סניף זה נמצא בפסקה {index}/{total}. שימו לב לניסוח ולרמה.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'תן דוגמה שתעזור להבין את "{title}": אתה יכול לחשוב על זה כסצנה ספציפית עם {children} בתוכה. אנחנו בסניף {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'נקודת בדיקה {index}/{total}: "{title}". נקודות כפופות: {children}. בעת סקירה, שנן תחילה את הכותרת ולאחר מכן מלא את הפרטים.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'סקירה כללית: זה עתה הכרנו את השלד של "{topic}". מומלץ לסרוק שוב את כל התמונה, לסמן שתיים-שלוש נקודות שעדיין לא מוכרות לך ולהתחיל משם בפעם הבאה.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'מסקנת סקירה: האם תוכל לספר מחדש את עיקרי הדברים על ידי סגירת הספר "{topic}"? אם קטע אחד נתקע, פשוט חזור לקטע במפה ועבור דרכו שוב.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'הכנה וסגירת השיעור: כאשר מלמדים "{topic}" עד "{audience}", ניתן לעקוב אחר רצף המפה: פתיחה - הרחבה - סגירה. ניתן גם לפצל ענף מסוים לשאלות בכיתה.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'השתמש במשפט אחד כדי לתאר את הנושא או את דרישות השינוי, וצור והתאם בצורה חכמה את המפה',
   'canvas.mindMapSideToolbar.documentSummary': 'תקציר המסמך',
-  'fileCenter.intro': 'חבילה היא אוסף של מקורות המאורגנים עבור התרשים הנוכחי. כאשר אתה מוסיף קבצים, הערות או דפי אינטרנט, הדיאגרמה משלימה באופן אוטומטי ענפים על סמך מקורות אלה.',
+  'fileCenter.intro':
+    'חבילה היא אוסף של מקורות המאורגנים עבור התרשים הנוכחי. כאשר אתה מוסיף קבצים, הערות או דפי אינטרנט, הדיאגרמה משלימה באופן אוטומטי ענפים על סמך מקורות אלה.',
   'fileCenter.defaultPackageName': 'חבילת נתונים ללא שם',
   'fileCenter.packageNameLabel': 'שם החבילה',
   'fileCenter.createPackage': 'צור חבילה',
   'fileCenter.deletePackage': 'מחק חבילה',
-  'fileCenter.confirmDeletePackage': 'למחוק את החבילה הזו ואת כל המקורות שלה? לא ניתן לבטל פעולה זו.',
+  'fileCenter.confirmDeletePackage':
+    'למחוק את החבילה הזו ואת כל המקורות שלה? לא ניתן לבטל פעולה זו.',
   'fileCenter.corpusStatus': 'מקורות {completed}/{total} נוספו לאינדקס',
   'fileCenter.noSources': 'עדיין אין מקור, אנא הוסף למטה.',
   'fileCenter.addSource': 'להוסיף מקור',
@@ -1253,10 +1430,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'סגור מתאר',
   'canvas.mindMapSideToolbar.outlineEmpty': 'עדיין אין תוכן של צומת',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'דור אינטליגנטי בינה מלאכותית',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'לחץ פעמיים על טקסט הצומת כדי לשנות אותו ישירות בזמן אמת.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'השתמש בקו המתאר כדי לערוך את מבנה המפה, גרור ושחרר כדי להתאים את הסדר, והדבק מספר שורות כדי להוסיף אותן בקבוצות.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'גרור ושחרר כדי להתאים את הסדר; שים אותו מעל/מתחת לצומת עבור טרנספוזיציה של אח, ושם אותו באמצע עבור צומת ילד',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'לאחר בחירת הצומת והדבקת שורות טקסט מרובות, ניתן להוסיף צמתים באותה רמה בקבוצות',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'לחץ פעמיים על טקסט הצומת כדי לשנות אותו ישירות בזמן אמת.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'השתמש בקו המתאר כדי לערוך את מבנה המפה, גרור ושחרר כדי להתאים את הסדר, והדבק מספר שורות כדי להוסיף אותן בקבוצות.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'גרור ושחרר כדי להתאים את הסדר; שים אותו מעל/מתחת לצומת עבור טרנספוזיציה של אח, ושם אותו באמצע עבור צומת ילד',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'לאחר בחירת הצומת והדבקת שורות טקסט מרובות, ניתן להוסיף צמתים באותה רמה בקבוצות',
   'canvas.mindMapPaste.inserted': '{count} צמתים אחים הוכנסו',
   'canvas.mindMapPaste.truncated': 'חרגת מהמגבלה, רק 50 השורות הראשונות הוכנסו',
   'canvas.mindMapSideToolbar.realtimeSync': 'סנכרון בזמן אמת',
@@ -1266,40 +1447,52 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'למחוק סניף',
   'canvas.mindMapSideToolbar.expandBranch': 'הרחב סניף',
   'canvas.mindMapSideToolbar.collapseBranch': 'לסגור סניף',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'בהתבסס על הנושא הנוכחי, הרחב בצורה חכמה את מבנה מפת החשיבה במשפט אחד.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'בהתבסס על הנושא הנוכחי, הרחב בצורה חכמה את מבנה מפת החשיבה במשפט אחד.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'פתח את דיאגרמת הסוגר החלול',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'צא מתרשים הסוגר החלול',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'שחזר לתמונה מלאה',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'סמל שחזור',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'שחזור ידרוס את התמונה הנוכחית בתמונה לפני הכניסה לחלל. הצמתים החלולים ימולאו, והטקסט ששינית יכוסה. לְהַמשִׁיך?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'בחר שיטה ליצירת דיאגרמת פיגומים חלולה, המתאימה לתרגול וסקירה בכיתה.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'שחזור ידרוס את התמונה הנוכחית בתמונה לפני הכניסה לחלל. הצמתים החלולים ימולאו, והטקסט ששינית יכוסה. לְהַמשִׁיך?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'בחר שיטה ליצירת דיאגרמת פיגומים חלולה, המתאימה לתרגול וסקירה בכיתה.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'השאר הכל ריק',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'מלבד הנושא המרכזי, כל שאר הצמתים חלולים, ותשובות ההתייחסות מוצגות מתחת לתרשים.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'מלבד הנושא המרכזי, כל שאר הצמתים חלולים, ותשובות ההתייחסות מוצגות מתחת לתרשים.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'חלול החוצה את כל הצמתים',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'נותר ריק באופן אקראי',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'המערכת מחללת אוטומטית כ-20% מהצמתים באופן אקראי, ותשובת ההתייחסות מוצגת מתחת לתרשים.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} צמתים חללו החוצה · Esc כדי לסגור',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'המערכת מחללת אוטומטית כ-20% מהצמתים באופן אקראי, ותשובת ההתייחסות מוצגת מתחת לתרשים.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} צמתים חללו החוצה · Esc כדי לסגור',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'חלול מותאם אישית',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'העכבר הופך לפטיש, לחץ על הצומת כדי לחלול אותו החוצה; לחץ שוב כדי לשחזר.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'העכבר הופך לפטיש, לחץ על הצומת כדי לחלול אותו החוצה; לחץ שוב כדי לשחזר.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'נפתח · צמתים {count} חוררו החוצה',
   'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'במצב חלול · אנא לחץ על הצומת על הבד',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'מצב נוקאאוט מותאם אישית',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'לחץ על הצומת כדי לחלול, לחץ שוב כדי לשחזר · {count} נחלל · Esc כדי לצאת',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'לחץ על הצומת כדי לחלול, לחץ שוב כדי לשחזר · {count} נחלל · Esc כדי לצאת',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'סִיוּם',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'הצומת המרכזי והצומת המבנה אינם יכולים להיות חלולים',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'הצומת המרכזי והצומת המבנה אינם יכולים להיות חלולים',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'צמתים חלולים',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'צמתים חלולים באופן אקראי',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'שחזר את טקסט הצומת',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'הסתר תשובות הפניה',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'שמור על תשובות הפניה',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'כשהוא סגור, התשובה לא מוצגת על הבד באזור הנוקאאוט',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'כשהוא סגור, התשובה לא מוצגת על הבד באזור הנוקאאוט',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'תשובות לעזרה על קנבס',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'לְהַצִיג',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'לְהַסתִיר',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'מקש קיצור: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'פתח את MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'צור דפי לימוד בלחיצה אחת כדי להפוך את הסקירה ליעילה יותר',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'ייצא תמונות או קובצי PDF כדי להדפיס ולשתף עם התלמידים לצורך תרגול.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'צור דפי לימוד בלחיצה אחת כדי להפוך את הסקירה ליעילה יותר',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'ייצא תמונות או קובצי PDF כדי להדפיס ולשתף עם התלמידים לצורך תרגול.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'ידע',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'אל תזכיר שוב',
   'diagram.flow.newCause': 'סיבות חדשות',
@@ -1365,7 +1558,7 @@ export default {
   'diagram.defaults.substepNM': 'שלב משנה{n}.{m}',
   'diagram.defaults.topic': 'נוֹשֵׂא',
   'diagram.defaults.topicA': 'נושא א',
-  'diagram.defaults.topicB': 'נושא ב\'',
+  'diagram.defaults.topicB': "נושא ב'",
   'diagram.pressNumberToSelect': 'לחץ על 1-5 כדי לבחור',
   'diagram.relationship': 'יַחַס',
   'diagram.relationshipPlaceholder': 'היכנסו למערכת היחסים...',
@@ -1379,7 +1572,8 @@ export default {
   'editor.savedSuccess': 'נשמר',
   'editor.saveNeedsLogin': 'נא להיכנס ולשמור',
   'editor.saveWaitForGeneration': 'אנא המתן עד להשלמת דור הבינה המלאכותית לפני השמירה.',
-  'editor.saveBlockedSubgraphPreview': 'נא לאמץ או להשליך את התצוגה המקדימה של תת תמונת הבינה המלאכותית לפני השמירה.',
+  'editor.saveBlockedSubgraphPreview':
+    'נא לאמץ או להשליך את התצוגה המקדימה של תת תמונת הבינה המלאכותית לפני השמירה.',
   'editor.saveBlockedCollabActive': 'שמור שינויים לפי מפגש שיתוף פעולה במהלך שיתוף פעולה חי',
   'editor.saveBlockedCollabGuest': 'רק המארח יכול לשמור במהלך שיתוף הפעולה',
   'editor.saveNothingToSave': 'Nothing to save yet',
@@ -1415,6 +1609,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'תרשים בועות',
   'landing.diagramGrid.circle_map.desc': 'לנובו',
   'landing.diagramGrid.circle_map.title': 'דיאגרמת מעגל',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'בניית מערכת ידע',
   'landing.diagramGrid.concept_map.title': 'מפת מושגים',
   'landing.diagramGrid.double_bubble_map.desc': 'להשוות ולהבדיל',
@@ -1430,7 +1625,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'דיאגרמת עץ',
   'landing.diagramGrid.voice_notes.desc': 'מפה שנוצרה בהקלטה',
   'landing.diagramGrid.voice_notes.title': 'הערות קוליות',
-  'landing.template.freePlaceholder': 'תאר את הנושא או הדרישות המבניות, כגון ענפים, שלבים, קטגוריות... או בחר תבנית איור מלמטה',
+  'landing.template.freePlaceholder':
+    'תאר את הנושא או הדרישות המבניות, כגון ענפים, שלבים, קטגוריות... או בחר תבנית איור מלמטה',
   'landing.template.slot.criterion': 'קריטריונים לסיווג',
   'landing.template.slot.event': 'מִקרֶה',
   'landing.template.slot.itemA': 'דבר א',
@@ -1462,10 +1658,12 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'לא ניתן לטעון את ההפעלה בקמפוס',
   'mindgraphLanding.networkError': 'שגיאת רשת',
   'mindgraphLanding.networkErrorJoin': 'שגיאת רשת, ההצטרפות נכשלה',
-  'mindgraphLanding.orgSessionsEmpty': 'כרגע אין מפגשי שיתוף פעולה בקמפוס להצטרף (עמיתים צריכים להפעיל את "שיתוף פעולה בקמפוס").',
+  'mindgraphLanding.orgSessionsEmpty':
+    'כרגע אין מפגשי שיתוף פעולה בקמפוס להצטרף (עמיתים צריכים להפעיל את "שיתוף פעולה בקמפוס").',
   'mindgraphLanding.participantsOnline': '{n} אנשים מקוונים',
   'mindgraphLanding.schoolCollab': 'שיתוף פעולה בקמפוס',
-  'mindgraphLanding.sharedCodeHint': 'הזן את קוד ההזמנה (xxx-xxx) כדי להצטרף למפגש שיתופי של הצד השני.',
+  'mindgraphLanding.sharedCodeHint':
+    'הזן את קוד ההזמנה (xxx-xxx) כדי להצטרף למפגש שיתופי של הצד השני.',
   'mindgraphLanding.sharedCollab': 'שתפו פעולה ביחד',
   'mindgraphLanding.joinDiagramEdit': 'הוסף עורך אייקונים',
   'mindgraphLanding.welcome': '{username}שלום, אני עוזר דיאגרמת חשיבה בינה מלאכותית של MindGraph',
@@ -1521,6 +1719,14 @@ export default {
   'canvas.ribbon.tabResearchHint': 'שיתוף פעולה תוך בית ספרי וחוצה בית ספר',
   'canvas.ribbon.tip.structure': 'החלף בין פריסה מאוזנת או צומחת ימינה',
   'canvas.ribbon.tip.save': 'שמור את מפת החשיבה הזו והקלט גרסה היסטורית',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'נקה את הקנבס וחזור למפה הריקה',
   'canvas.ribbon.tip.formatPainter': 'העתק את סגנון הצומת ולחץ על צמתים אחרים',
   'canvas.ribbon.tip.appearance': 'שנה צבעים וסגנון מפה',
@@ -1550,7 +1756,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1582,7 +1789,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'השם של תמונת מצב שונה',
   'canvas.ribbon.historyRenameFailed': 'שינוי השם נכשל, אנא נסה שוב',
   'canvas.ribbon.historyDelete': 'מחק תמונת מצב',
-  'canvas.ribbon.historyDeleteConfirm': 'האם אתה בטוח שברצונך למחוק את "{name}"? לא ניתן לבטל פעולה זו.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'האם אתה בטוח שברצונך למחוק את "{name}"? לא ניתן לבטל פעולה זו.',
   'canvas.ribbon.historyEmpty': 'לאחר השמירה, הגרסה ההיסטורית תוצג כאן',
   'canvas.ribbon.historyRestoreUndo': 'לפני שחזור הגרסה הנוכחית',
   'canvas.ribbon.groupDanger': 'אִתחוּל',
@@ -1615,7 +1823,8 @@ export default {
   'canvas.ribbon.docGenerate': 'הפקת מסמכים',
   'canvas.ribbon.webGenerate': 'יצירת קישורי אינטרנט',
   'canvas.ribbon.voiceSummary': 'סיכום הקלטה',
-  'canvas.ribbon.sourceLocked': 'המפה הנוכחית השתמשה ב-{source} כמקור. אנא צור מפה חדשה לפני שתחליף לשיטת דור אחר.',
+  'canvas.ribbon.sourceLocked':
+    'המפה הנוכחית השתמשה ב-{source} כמקור. אנא צור מפה חדשה לפני שתחליף לשיטת דור אחר.',
   'canvas.ribbon.sourceKind.doc': 'מִסְמָך',
   'canvas.ribbon.sourceKind.web': 'קישור אינטרנט',
   'canvas.ribbon.sourceKind.voice': 'הַקלָטָה',
@@ -1630,13 +1839,17 @@ export default {
   'canvas.ribbon.makeLearningSheet': 'הכינו דף לימוד',
   'canvas.ribbon.makeLearningSheetHint': 'צור דפי לימוד בלחיצה אחת כדי להפוך את הסקירה ליעילה יותר',
   'canvas.dragPractice.toolbar': 'תרגיל גרור ושחרר',
-  'canvas.dragPractice.toolbarTip': 'השלמת גרירה ושחרור בכיתה: חלולה עצמאית, גרירת נתחי מילים חזרה לתמונה לצורך בדיקה',
+  'canvas.dragPractice.toolbarTip':
+    'השלמת גרירה ושחרור בכיתה: חלולה עצמאית, גרירת נתחי מילים חזרה לתמונה לצורך בדיקה',
   'canvas.dragPractice.title': 'תרגיל גרור ושחרר',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'לחץ על הצומת כדי להפוך אותו לריק · {count} נבחר · לחץ למטה כדי להתחיל בסיום',
-  'canvas.dragPractice.pickThenStart': 'אנא לחץ על הצומת כדי להגדיר אותו כמקום ריק, ולאחר מכן לחץ על "התחל תרגול" בצד ימין',
+  'canvas.dragPractice.pickHint':
+    'לחץ על הצומת כדי להפוך אותו לריק · {count} נבחר · לחץ למטה כדי להתחיל בסיום',
+  'canvas.dragPractice.pickThenStart':
+    'אנא לחץ על הצומת כדי להגדיר אותו כמקום ריק, ולאחר מכן לחץ על "התחל תרגול" בצד ימין',
   'canvas.dragPractice.start': 'תתחיל להתאמן',
   'canvas.dragPractice.restart': 'להפעיל מחדש',
   'canvas.dragPractice.restarted': 'התרגול הופעל מחדש',
@@ -1679,8 +1892,8 @@ export default {
   'canvas.ribbon.aiHero.voice.title': 'הפעל הקלטה בזמן אמת',
   'canvas.ribbon.aiHero.voice.line1': 'דיבור לטקסט בזמן אמת',
   'canvas.ribbon.aiHero.voice.line2': 'תרגום סימולטני וסיכום מושכל של נקודות מפתח',
-  'canvas.ribbon.aiHero.chat.ribbon': 'ייבוא ​​צ\'אט',
-  'canvas.ribbon.aiHero.chat.title': 'ייבא היסטוריית צ\'אט',
+  'canvas.ribbon.aiHero.chat.ribbon': "ייבוא ​​צ'אט",
+  'canvas.ribbon.aiHero.chat.title': "ייבא היסטוריית צ'אט",
   'canvas.ribbon.aiHero.chat.line1': 'חבר את הקורא באמצעות קוד ההתאמה',
   'canvas.ribbon.aiHero.chat.line2': 'ייבא שיחות והפק מפות בלחיצה אחת',
   'canvas.ribbon.aiHero.classroom.ribbon': 'חפץ למידה',
@@ -1689,7 +1902,8 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'חלל את התושבת',
   'canvas.ribbon.aiHero.learningSheet.title': 'תרשים סוגר חלול',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'בחרו בהחללה אקראית או מותאמת אישית, המתאימה לתרגול וסקירה בכיתה',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'בחרו בהחללה אקראית או מותאמת אישית, המתאימה לתרגול וסקירה בכיתה',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'סיעור מוחות',
   'canvas.ribbon.aiHero.brainstorm.title': 'סיעור מוחות של AI',
@@ -1713,15 +1927,18 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'לְהַכנִיס',
   'canvas.hero.math.title': 'הכנס נוסחה',
-  'canvas.hero.math.line1': 'השתמש במקלדת הנוסחה כדי להזין LaTeX, ולאחר מכן כתוב את הצומת לאחר האישור.',
+  'canvas.hero.math.line1':
+    'השתמש במקלדת הנוסחה כדי להזין LaTeX, ולאחר מכן כתוב את הצומת לאחר האישור.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'שיתוף פעולה',
   'canvas.hero.collab.title': 'שיתוף פעולה מקוון',
-  'canvas.hero.collab.line1': 'אפשר שיתוף פעולה תוך-בית ספרי או קוד הזמנה כדי להזמין עמיתים לשנות תמונות יחד',
+  'canvas.hero.collab.line1':
+    'אפשר שיתוף פעולה תוך-בית ספרי או קוד הזמנה כדי להזמין עמיתים לשנות תמונות יחד',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'יְצוּא',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1': 'הגדר את אפשרויות הכותרת והנייר של גיליון המחקר, תצוגה מקדימה וייצוא',
+  'canvas.hero.worksheet.line1':
+    'הגדר את אפשרויות הכותרת והנייר של גיליון המחקר, תצוגה מקדימה וייצוא',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'גָלֶרֵיָה',
   'canvas.hero.slotFull.title': 'הגלריה מלאה',

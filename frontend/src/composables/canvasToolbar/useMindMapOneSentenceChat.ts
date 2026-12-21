@@ -64,6 +64,7 @@ import {
 } from '@/composables/kitty/useKittySessionManager'
 import { useKittyUserMobileActive } from '@/composables/kitty/useKittyUserMobileActive'
 import { useMindMapAudienceGenerate } from '@/composables/mindMap/audience/useMindMapAudienceGenerate'
+import { isDiagramTypeComingSoon } from '@/config/diagramAvailability'
 import {
   type OneSentenceClarifyChoice,
   useAuthStore,
@@ -386,6 +387,10 @@ export function useMindMapOneSentenceChat() {
   function maybeSwitchDiagramTypeForCreate(text: string): void {
     const requestedType = resolveDiagramTypeFromPrompt(text)
     if (!requestedType) return
+    if (isDiagramTypeComingSoon(requestedType)) {
+      pushKittyMessage(t('landing.diagramGrid.comingSoon'))
+      return
+    }
     if (canvasDiagramSlugsEquivalent(diagramStore.type, requestedType)) return
     if (!isCanvasPristineForTypeSwitch(diagramStore, savedDiagramsStore, llmResultsStore)) {
       return

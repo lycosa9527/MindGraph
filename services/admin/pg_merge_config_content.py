@@ -1,9 +1,9 @@
 """
 PG merge entries for product data added after the 2026-09-18 allowlist.
 
-Server-local tables stay out: alembic_version, gewe_*, canvas_input_devices,
-client_shell_devices, admin_activity_log, case_square_cover_jobs, and
-thinking_coin_settings.
+Server-local tables stay in ``SKIP_TABLES``: alembic_version, gewe_*,
+canvas_input_devices, client_shell_devices, admin_activity_log,
+case_square_cover_jobs, and thinking_coin_settings.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -399,6 +399,98 @@ CONTENT_MERGE_TABLES: Dict[str, Dict[str, Any]] = {
         "fk_remaps": {
             "session_id": "maite_inquiry_sessions",
             "diagnosis_result_id": "maite_diagnosis_results",
+        },
+    },
+    "school_sso_identities": {
+        "order": 8,
+        "pk_type": "serial",
+        "dedup_columns": ("school", "subject"),
+        "fk_remaps": {"user_id": "users", "organization_id": "organizations"},
+    },
+    "thinking_coin_coupons": {
+        "order": 8,
+        "pk_type": "serial",
+        "dedup_key": "code",
+        "fk_remaps": {
+            "redeemed_by_user_id": "users",
+            "created_by_user_id": "users",
+        },
+    },
+    "cert_questions": {
+        "order": 8,
+        "pk_type": "uuid",
+        "fk_remaps": {},
+    },
+    "cert_exams": {
+        "order": 8,
+        "pk_type": "uuid",
+        "fk_remaps": {},
+    },
+    "training_center_settings": {
+        "order": 8,
+        "pk_type": "string_pk",
+        "pk_column": "id",
+        "fk_remaps": {},
+    },
+    "training_center_courses": {
+        "order": 8,
+        "pk_type": "uuid",
+        "fk_remaps": {},
+    },
+    "cert_attempts": {
+        "order": 9,
+        "pk_type": "uuid",
+        "fk_remaps": {"exam_id": "cert_exams", "user_id": "users"},
+    },
+    "training_center_lessons": {
+        "order": 9,
+        "pk_type": "uuid",
+        "fk_remaps": {
+            "course_id": "training_center_courses",
+            "vod_media_id": "vod_media",
+        },
+    },
+    "cert_certificates": {
+        "order": 10,
+        "pk_type": "uuid",
+        "dedup_key": "public_number",
+        "fk_remaps": {
+            "user_id": "users",
+            "exam_id": "cert_exams",
+            "attempt_id": "cert_attempts",
+        },
+    },
+    "training_center_chapters": {
+        "order": 10,
+        "pk_type": "uuid",
+        "fk_remaps": {"lesson_id": "training_center_lessons"},
+    },
+    "training_center_watches": {
+        "order": 10,
+        "pk_type": "natural",
+        "pk_column": "user_id",
+        "dedup_columns": ("user_id", "lesson_id"),
+        "fk_remaps": {
+            "user_id": "users",
+            "lesson_id": "training_center_lessons",
+        },
+    },
+    "training_center_activities": {
+        "order": 10,
+        "pk_type": "serial",
+        "dedup_columns": ("user_id", "lesson_id", "kind", "occurred_at"),
+        "fk_remaps": {
+            "user_id": "users",
+            "lesson_id": "training_center_lessons",
+        },
+    },
+    "clip_lesson_analyses": {
+        "order": 11,
+        "pk_type": "string_pk",
+        "pk_column": "recording",
+        "fk_remaps": {
+            "lesson_id": "clip_lessons",
+            "claim_lesson_id": "clip_lessons",
         },
     },
 }

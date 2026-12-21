@@ -34,7 +34,7 @@ _LABELS = {
 _BRIEFS_ZH = {
     "first_look": (
         "熟悉程度：初识（第一次看这张图）。"
-        "假设听者还不认识这张图：先按 diagram_brief 点名中心和主节点，再按 tour_scope_brief 带路。"
+        "假设听者还不认识这张图：开场只点名中心，再按 tour_scope_brief 带路。主节点留到各自那一步再讲。"
         "每步只引入一个新概念；术语先用一句话解释。"
         "禁止「你已经知道」「如前所述」。"
         "不要写成给别人上课的教案；句数、问句和提纲形式听 tone_brief。"
@@ -49,7 +49,7 @@ _BRIEFS_ZH = {
     ),
     "teach": (
         "熟悉程度：备课讲授（听者要拿这份讲稿去教别人）。"
-        "讲稿是教师可照读的课堂旁白，并点出怎么教：开场钩子、可提问处、板书强调点。"
+        "讲稿是教师可照读的课堂旁白。开场一句点名中心；可提问处和板书强调点放在各主节点那一步。"
         "面向 audience 控制难度；可用「你可以问学生…」「这一处适合板书…」。节点叫法听 diagram_brief。"
         "不要写成自学笔记；不要假设学生已经会。"
         "句数与口吻听 tone_brief。"
@@ -60,8 +60,8 @@ _BRIEFS_ZH = {
 _BRIEFS_EN = {
     "first_look": (
         "Familiarity: first look (first time with this map). "
-        "Assume the listener does not know this diagram: name the center and main nodes "
-        "as diagram_brief calls them, then walk per tour_scope_brief. One new idea per step; gloss terms "
+        "Assume the listener does not know this diagram: name only the center in the opening, "
+        "then walk per tour_scope_brief. Main nodes wait for their own steps. One new idea per step; gloss terms "
         "in one clause. Do not say “as you already know”. "
         "Do not write a lesson plan for teaching others. "
         "Sentence count, questions, and outline form follow tone_brief. "
@@ -78,7 +78,9 @@ _BRIEFS_EN = {
     ),
     "teach": (
         "Familiarity: prep to teach (the listener will teach this map to others). "
-        "Write classroom-ready narration they can read aloud, plus how to teach: hook, questions, board emphasis. "
+        "Write classroom-ready narration they can read aloud. "
+        "The opening is one sentence that names the center; "
+        "questions and board emphasis belong on each main-node step. "
         "Match difficulty to audience. Phrases like “you can ask students…” are welcome. "
         "Do not write a self-study note; do not assume students already know it. "
         "Length and voice follow tone_brief. "

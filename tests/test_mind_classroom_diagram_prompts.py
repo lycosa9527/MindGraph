@@ -321,7 +321,8 @@ def test_circle_writer_is_what_the_canvas_and_planner_use() -> None:
     closed = build_close_planner_message(outline, style_seed="flat", settings=settings)
     assert "一条联想" in develop
     assert "按 children 顺序" not in develop
-    assert "联想到什么" in opened
+    assert "只点名中心词" in opened
+    assert "联想到什么" not in opened
     assert "所处的情境" in closed
     mind = build_branch_planner_message(
         outline,
@@ -333,3 +334,43 @@ def test_circle_writer_is_what_the_canvas_and_planner_use() -> None:
     )
     assert "branch_intro" in mind
     assert develop != mind
+
+
+def test_canvas_tour_opening_caption_names_the_center_only() -> None:
+    """The first spoken step names the center. Later steps introduce each branch."""
+    settings = {"diagram_type": "mind_map", "language": "zh", "tour_scope": "main_branch"}
+    system = build_canvas_tour_system_message(settings)
+    user = build_canvas_tour_user_message(
+        [{"id": "topic", "text": "中心主题", "role": "topic"}],
+        settings=settings,
+        max_steps=8,
+    )
+    assert "overview 的 caption 只写一句" in system
+    assert "不要在开场逐个介绍" in system
+    assert "overview 的 caption 一句，只点名中心" in user
+    assert "开场一句：只点名中心主题" in user
+    assert "报出一级分支" not in user
+    assert "overview 一句，只点名主题" in diagram_brief("mind_map", "zh")
+    assert "只点名主题" in tour_scope_brief("main_branch", "zh")
+    assert "开场不要靠方位去点名后面成步的节点" in user
+    opened = build_open_planner_message(
+        {"topic": "中心主题", "branches": [{"id": "b1", "text": "分支", "children": []}]},
+        settings=settings,
+    )
+    assert "开场一句：只点名主题" in opened
+    assert "点名一级分支" not in opened
+    for diagram_type in (
+        "mind_map",
+        "circle_map",
+        "bubble_map",
+        "double_bubble_map",
+        "tree_map",
+        "brace_map",
+        "flow_map",
+        "multi_flow_map",
+        "bridge_map",
+        "concept_map",
+    ):
+        parts = lesson_writer(diagram_type, "zh")
+        assert "开场一句" in parts.overview
+        assert "开场一句" in parts.planner_open

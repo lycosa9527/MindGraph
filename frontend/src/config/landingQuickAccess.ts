@@ -8,6 +8,8 @@ export type LandingDiagramCard = {
   titleKey: string
   descKey: string
   type: DiagramType
+  /** Visible on the gallery, but new canvases stay closed. */
+  comingSoon?: boolean
 }
 
 /** Thinking Maps®–style eight (circle through bridge); not mind map / concept map. */
@@ -64,6 +66,7 @@ export const advancedDiagramCards: readonly LandingDiagramCard[] = [
     titleKey: 'landing.diagramGrid.concept_map.title',
     descKey: 'landing.diagramGrid.concept_map.desc',
     type: 'concept_map',
+    comingSoon: true,
   },
 ]
 
@@ -72,6 +75,10 @@ export const quickAccessDiagramCards: readonly LandingDiagramCard[] = [
   ...eightThinkingMapCards,
   ...advancedDiagramCards,
 ]
+
+export function isLandingDiagramComingSoon(type: string): boolean {
+  return quickAccessDiagramCards.some((card) => card.type === type && card.comingSoon === true)
+}
 
 export const LANDING_PROMPT_EXAMPLE_KEYS = [
   'landing.international.example1',

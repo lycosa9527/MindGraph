@@ -2,11 +2,17 @@
 
 from __future__ import annotations
 
+import io
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from docx import Document
 
-from services.mindmate.reply_docx import _fallback_title, resolve_reply_docx_stem
+from services.mindmate.reply_docx import (
+    _fallback_title,
+    build_archived_reply_docx,
+    resolve_reply_docx_stem,
+)
 from services.mindmate.reply_markdown_docx import reply_docx_filename
 
 
@@ -108,3 +114,46 @@ def test_fallback_title_follows_output_language() -> None:
     assert _fallback_title("plain", "zh") == "研讨文档"
     assert _fallback_title("teaching", "zh-hant") == "教學設計"
     assert _fallback_title("plain", "en") == "Seminar document"
+
+
+@pytest.mark.asyncio
+async def test_teaching_reply_archives_markdown_body() -> None:
+    """A teaching-instruction reply becomes Word from the markdown, not a form."""
+    source = "## 基本信息\n《呼吸作用》教学设计\n本节围绕细胞呼吸展开。\n<!-- mg-reply-kind:teaching_instruction -->"
+    with patch("services.mindmate.reply_docx.llm_service.chat", AsyncMock()) as chat:
+        payload, filename = await build_archived_reply_docx(
+            source,
+            user_prompt="帮我写这份教学设计",
+            user_id=4,
+            organization_id=1,
+        )
+    document = Document(io.BytesIO(payload))
+    text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+    assert filename == "呼吸作用教学设计.docx"
+    assert "细胞呼吸" in text
+    assert "mg-reply-kind" not in text
+    chat.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_archived_reply_drops_thinking_and_html_comments() -> None:
+    """Archived Word files keep the visible reply, not hidden model markup."""
+    source = (
+        "<think>内部推理</think>\n"
+        "<!-- leftover comment -->\n"
+        "## 基本信息\n《呼吸作用》教学设计\n本节围绕细胞呼吸展开。\n"
+        "<!-- mg-reply-kind:teaching_instruction -->"
+    )
+    with patch("services.mindmate.reply_docx.llm_service.chat", AsyncMock()):
+        payload, filename = await build_archived_reply_docx(
+            source,
+            user_prompt="帮我写这份教学设计",
+            user_id=4,
+            organization_id=1,
+        )
+    document = Document(io.BytesIO(payload))
+    text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+    assert filename == "呼吸作用教学设计.docx"
+    assert "细胞呼吸" in text
+    assert "内部推理" not in text
+    assert "leftover comment" not in text

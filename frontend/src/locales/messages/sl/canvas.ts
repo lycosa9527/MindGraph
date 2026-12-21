@@ -23,6 +23,11 @@ export default {
   'canvas.export.svgError': 'Izvoz SVG ni uspel, poskusite znova',
   'canvas.export.svgSuccess': 'Izvoz SVG uspel',
   'canvas.export.unknownFormat': 'Neznana oblika izvoza: {format}',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Odgovor ni vključen',
   'canvas.exportOptions.answerInclude': 'z odgovori',
   'canvas.exportOptions.answerLabel': 'Odgovori',
@@ -33,8 +38,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Vodoravno',
   'canvas.exportOptions.layoutPortrait': 'portret',
   'canvas.worksheetText.cancel': 'Prekliči',
-  'canvas.worksheetText.defaultInstruction': 'Dodajte ustrezno vsebino v prazen prostor, da izboljšate celotno strukturo diagrama.',
-  'canvas.worksheetText.dragDiagramHint': 'Povlecite za prilagoditev položaja · Povlecite vogale za povečavo',
+  'canvas.worksheetText.defaultInstruction':
+    'Dodajte ustrezno vsebino v prazen prostor, da izboljšate celotno strukturo diagrama.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Povlecite za prilagoditev položaja · Povlecite vogale za povečavo',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -42,8 +49,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -57,17 +66,21 @@ export default {
   'canvas.worksheetText.hide': 'skriti',
   'canvas.worksheetText.instructionLabel': 'Besedilo opisa',
   'canvas.worksheetText.instructionPrefix': 'Zahtevaj:',
-  'canvas.worksheetText.modalHint': 'Izvoz PDF je primeren za tiskanje; pri izvozu dokumenta je mogoče urejati polja, kot je ime, ikona pa ostane slika.',
-  'canvas.worksheetText.headerCaptureFailed': 'Generiranje glave študijskega lista ni uspelo in PDF brez glave je bil izvožen.',
+  'canvas.worksheetText.modalHint':
+    'Izvoz PDF je primeren za tiskanje; pri izvozu dokumenta je mogoče urejati polja, kot je ime, ikona pa ostane slika.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Generiranje glave študijskega lista ni uspelo in PDF brez glave je bil izvožen.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Študirajte enojni način',
   'canvas.worksheetText.learningSheetModeOn': 'vklopi',
   'canvas.worksheetText.learningSheetModeOff': 'zaprtje',
   'canvas.worksheetText.learningSheetPanelTitle': 'Študija posamezne glave',
-  'canvas.worksheetText.learningSheetPanelHint': 'Naslednje možnosti so na voljo samo v načinu učnega lista in bodo prikazane nad ikono.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'Naslednje možnosti so na voljo samo v načinu učnega lista in bodo prikazane nad ikono.',
   'canvas.worksheetText.exportSettings': 'Možnosti izvoza',
   'canvas.worksheetText.previewDiagram': 'Ilustracija',
-  'canvas.worksheetText.previewEmpty': 'Ko vklopite polje, si lahko predogledate glavo učnega lista.',
+  'canvas.worksheetText.previewEmpty':
+    'Ko vklopite polje, si lahko predogledate glavo učnega lista.',
   'canvas.worksheetText.previewFailed': 'Ni mogoče ustvariti grafičnega predogleda.',
   'canvas.worksheetText.previewLabel': 'Predogled',
   'canvas.worksheetText.previewLoading': 'Zajem ikone …',
@@ -99,17 +112,27 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Neveljavna datoteka z grafom, izberite datoteko MG, ki jo je izvozil MindGraph, ali datoteko CMAP orodja CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile':
+    'Neveljavna datoteka z grafom, izberite datoteko MG, ki jo je izvozil MindGraph, ali datoteko CMAP orodja CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Slikovne datoteke ni mogoče razčleniti, poskusite znova',
-  'canvas.import.cmapHeuristicSemantics': 'Ta datoteka CmapTools uporablja regresijo zaporedja besedila za izpeljavo razmerja povezave. Preverite glede na izvirno sliko na platnu.',
-  'canvas.import.cmapConnectionFallback': 'Semantične relacije so obnovljene na podlagi povezav grafov IHMC in ne propozicijskih objektov.',
-  'canvas.import.cmapEmptyLayout': 'Koordinate vozlišča niso bile obnovljene in postavitev je bila znova samodejno ustvarjena.',
-  'canvas.import.cmapLayoutLabelCollision': 'Podvojene konceptne oznake imajo skupna sidra postavitve in nekateri uvozni položaji so lahko netočni.',
-  'canvas.import.cmapLayoutFailed': 'Pri razčlenjevanju postavitve je prišlo do izjeme, namesto tega so bile samodejno ustvarjene koordinate.',
-  'canvas.reset.confirmBody': 'Ali ste prepričani, da želite ponastaviti? Trenutna predstavitev, paleta vozlišč in vse ostalo bo izgubljeno in ga ni mogoče obnoviti.',
+  'canvas.import.cmapHeuristicSemantics':
+    'Ta datoteka CmapTools uporablja regresijo zaporedja besedila za izpeljavo razmerja povezave. Preverite glede na izvirno sliko na platnu.',
+  'canvas.import.cmapConnectionFallback':
+    'Semantične relacije so obnovljene na podlagi povezav grafov IHMC in ne propozicijskih objektov.',
+  'canvas.import.cmapEmptyLayout':
+    'Koordinate vozlišča niso bile obnovljene in postavitev je bila znova samodejno ustvarjena.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Podvojene konceptne oznake imajo skupna sidra postavitve in nekateri uvozni položaji so lahko netočni.',
+  'canvas.import.cmapLayoutFailed':
+    'Pri razčlenjevanju postavitve je prišlo do izjeme, namesto tega so bile samodejno ustvarjene koordinate.',
+  'canvas.reset.confirmBody':
+    'Ali ste prepričani, da želite ponastaviti? Trenutna predstavitev, paleta vozlišč in vse ostalo bo izgubljeno in ga ni mogoče obnoviti.',
   'canvas.reset.confirmButton': 'ponastaviti',
   'canvas.reset.confirmTitle': 'Ponastavi na privzeto predlogo',
   'canvas.reset.warnSelectType': 'Ni mogoče ponastaviti: najprej izberite vrsto ikone',
@@ -117,17 +140,22 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'tipko za bližnjico',
   'canvas.shortcutGuide.collapse': 'Strni vodnik po bližnjicah',
   'canvas.shortcutGuide.addChild': 'Dodaj podrejeno vozlišče',
-  'canvas.shortcutGuide.addChildDesc': 'Hitro dodajte podrejena vozlišča trenutno izbranemu vozlišču.',
+  'canvas.shortcutGuide.addChildDesc':
+    'Hitro dodajte podrejena vozlišča trenutno izbranemu vozlišču.',
   'canvas.shortcutGuide.addSibling': 'Dodaj sorodno vozlišče',
-  'canvas.shortcutGuide.addSiblingDesc': 'Hitro vstavite sorodna vozlišča za trenutno izbrano vozlišče.',
+  'canvas.shortcutGuide.addSiblingDesc':
+    'Hitro vstavite sorodna vozlišča za trenutno izbrano vozlišče.',
   'canvas.shortcutGuide.editText': 'Uredi besedilo',
-  'canvas.shortcutGuide.editTextDesc': 'Neposredno prikličite polje za vnos na mestu, da spremenite besedilo, pritisnite Enter ali izgubite fokus, da samodejno shranite in takoj izračunate novo velikost.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Neposredno prikličite polje za vnos na mestu, da spremenite besedilo, pritisnite Enter ali izgubite fokus, da samodejno shranite in takoj izračunate novo velikost.',
   'canvas.shortcutGuide.doubleClick': 'Dvokliknite, da spremenite besedilo',
   'canvas.shortcutGuide.deleteNode': 'Izbriši vozlišče',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Hitro odstranite izbrano vozlišče in njegove podveje (korensko vozlišče je zaščiteno pred nenamernim izbrisom).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Hitro odstranite izbrano vozlišče in njegove podveje (korensko vozlišče je zaščiteno pred nenamernim izbrisom).',
   'canvas.shortcutGuide.arrowNav': 'Navigacija s puščičnimi tipkami',
   'canvas.shortcutGuide.selectNav': 'Izberite navigacijo',
-  'canvas.shortcutGuide.arrowNavDesc': 'Vodilni stroj za izračun evklidske geometrije v industriji. Ne glede na način stavljenja bodo puščične tipke samodejno skočile na najbližje najboljše vozlišče in ga izbrale na podlagi dejanskih fizičnih dvodimenzionalnih koordinat vozlišča na platnu, kar bo prineslo občutek brezhibnega premikanja, kot bi uporabljali domačo programsko opremo na namizju.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Vodilni stroj za izračun evklidske geometrije v industriji. Ne glede na način stavljenja bodo puščične tipke samodejno skočile na najbližje najboljše vozlišče in ga izbrale na podlagi dejanskih fizičnih dvodimenzionalnih koordinat vozlišča na platnu, kar bo prineslo občutek brezhibnega premikanja, kot bi uporabljali domačo programsko opremo na namizju.',
   'canvas.shortcutGuide.cancel': 'Počisti/Uredi',
   'canvas.shortcutGuide.cancelDesc': 'Počistite ali uredite z enim klikom.',
   'canvas.shortcutGuide.undo': 'Razveljavi spremembe',
@@ -137,7 +165,8 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Prikaži/skrij referenčne odgovore',
   'canvas.shortcutGuide.recalcLayout': 'Ponovno izračunaj postavitev',
   'canvas.shortcutGuide.multiSelect': 'Večkratna izbira vozlišča',
-  'canvas.shortcutGuide.multiSelectDesc': 'Držite tipko Ctrl in povlecite, da izberete več vozlišč.',
+  'canvas.shortcutGuide.multiSelectDesc':
+    'Držite tipko Ctrl in povlecite, da izberete več vozlišč.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl povlecite',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Vlečenje platna',
@@ -148,9 +177,14 @@ export default {
   'canvas.gestureGuide.tap': 'Kliknite za izbiro',
   'canvas.gestureGuide.tapHint': 'Tapnite z enim prstom',
   'canvas.gestureGuide.tapHintMouse': 'Click',
+  'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Drag and drop',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag the node. Blue dashed outline.',
   'canvas.gestureGuide.dragDropHintTouch': 'Long-press, then drag. Blue dashed outline.',
+  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
+  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
+  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
   'canvas.gestureGuide.panHintMobile': 'One-finger drag',
   'canvas.gestureGuide.panHintMouse': 'Hold the mouse wheel',
   'canvas.gestureGuide.pinchHintMouse': 'Mouse wheel',
@@ -164,16 +198,21 @@ export default {
   'canvas.gestureGuide.pan': 'Pomaknite platno',
   'canvas.gestureGuide.panHint': 'Vlečenje z dvema prstoma',
   'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
+  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
+  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
   'canvas.gestureGuide.editNode': 'Uredi vozlišče',
   'canvas.gestureGuide.editNodeHint': 'Dvakrat kliknite na vozlišče',
   'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
   'canvas.gestureGuide.fitView': 'Prilagodi se zaslonu',
   'canvas.gestureGuide.fitViewHint': 'Dvakrat kliknite na prazen prostor',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
   'canvas.gestureGuide.resetZoom': 'Izterjava 100%',
   'canvas.gestureGuide.resetZoomHint': 'Tapnite z dvema prstoma',
   'canvas.gestureGuide.contextMenu': 'Odpri meni',
   'canvas.gestureGuide.contextMenuHint': 'Dolg pritisk',
   'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
   'canvas.gestureGuide.slideSwipe': 'Preklop diapozitivov',
   'canvas.gestureGuide.slideSwipeHint': 'Z dvema prstoma povlecite levo ali desno',
   'canvas.gestureGuide.slashDelete': 'Izbriši vozlišče',
@@ -232,15 +271,24 @@ export default {
   'canvas.toolbar.import': 'uvoz',
   'canvas.toolbar.importMg': 'Import diagram file',
   'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
+  'canvas.toolbar.importExisting': 'Import existing diagram',
+  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
+  'canvas.toolbar.importExistingMg': 'Import .mg',
+  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess':
+    'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Ročna potrditev',
-  'canvas.toolbar.importHanddrawnManualHint': 'Potrdite prepoznano vrsto ikone in besedilo vozlišča ter ga nato uvozite na platno.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Potrdite prepoznano vrsto ikone in besedilo vozlišča ter ga nato uvozite na platno.',
   'canvas.toolbar.importHanddrawnManualType': 'Vrsta ilustracije',
   'canvas.toolbar.importHanddrawnManualImport': 'Uvozi platno',
   'canvas.toolbar.importHanddrawnManualCancel': 'Prekliči',
@@ -260,7 +308,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'razlog',
   'canvas.toolbar.importHanddrawnFieldEffects': 'rezultat',
   'canvas.toolbar.importHanddrawnFieldOutline': 'podružnica',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'Na vrstico je eno vozlišče, prva dva presledka v vrstici pa predstavljata naslednjo raven.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'Na vrstico je eno vozlišče, prva dva presledka v vrstici pa predstavljata naslednjo raven.',
   'canvas.toolbar.importHanddrawnFieldStep': 'korak',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'podkorak',
   'canvas.toolbar.importHanddrawnAddStep': 'Dodajte korake',
@@ -269,7 +318,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'analogni par',
   'canvas.toolbar.importHanddrawnPairsHint': 'Vsaka vrstica je napisana "levo | desno".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'odnos',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Vsaka vrstica je zapisana kot "začetna točka | razmerje | končna točka".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'Vsaka vrstica je zapisana kot "začetna točka | razmerje | končna točka".',
   'canvas.toolbar.importSuccess': 'Ikona je bila uspešno uvožena',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -305,15 +355,20 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Vijolična',
   'canvas.toolbar.mindMapThemeRainbow': 'mavrična veja',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'klasična',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Središče pod pravim kotom · Zaobljeni koti raven 1 · Podčrtano raven 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
+    'Središče pod pravim kotom · Zaobljeni koti raven 1 · Podčrtano raven 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'pravi kot',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Središče pod pravim kotom · 1. stopnja pod pravim kotom · 2. stopnja pod pravim kotom',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
+    'Središče pod pravim kotom · 1. stopnja pod pravim kotom · 2. stopnja pod pravim kotom',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'mehurček',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Sredina oblačka · 1. stopnja oblačka · 2. stopnja podčrtaja',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
+    'Sredina oblačka · 1. stopnja oblačka · 2. stopnja podčrtaja',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Podčrtaj',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Pravokotno središče · Podčrtana stopnja 1 · Podčrtana stopnja 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
+    'Pravokotno središče · Podčrtana stopnja 1 · Podčrtana stopnja 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Mehko zaobljeni vogali',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Središče zaokrožitve · Stopnja elipse 1 · Stopnja podčrtaja 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
+    'Središče zaokrožitve · Stopnja elipse 1 · Stopnja podčrtaja 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Eleganten Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klasična nordijska modra',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -349,14 +404,19 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Ustvari na podlagi osrednje teme',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Ustvarjanje ...',
   'canvas.toolbar.professionalContent.label': 'Strokovne vsebine',
-  'canvas.toolbar.professionalContent.tooltip': 'Izberite težavnost občinstva za vsebino, ki jo ustvari umetna inteligenca',
-  'canvas.toolbar.professionalContent.panelTitle': 'Zaželena profesionalnost vsebine, ustvarjene z AI',
+  'canvas.toolbar.professionalContent.tooltip':
+    'Izberite težavnost občinstva za vsebino, ki jo ustvari umetna inteligenca',
+  'canvas.toolbar.professionalContent.panelTitle':
+    'Zaželena profesionalnost vsebine, ustvarjene z AI',
   'canvas.toolbar.professionalContent.guideTitle': 'Najprej izberite težavnost občinstva',
-  'canvas.toolbar.professionalContent.guideBody': 'Kliknite tukaj, da izberete stopnjo ali sceno, in vsebina, kot je ustvarjanje AI, spremembe dialoga itd., bo organizirana glede na težavnost. Po izbiri bo gumb prejel oznako akademskega odra.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Kliknite tukaj, da izberete stopnjo ali sceno, in vsebina, kot je ustvarjanje AI, spremembe dialoga itd., bo organizirana glede na težavnost. Po izbiri bo gumb prejel oznako akademskega odra.',
   'canvas.toolbar.professionalContent.guideAction': 'izbrati',
   'canvas.toolbar.professionalContent.guideDismiss': 'vedel',
   'canvas.toolbar.professionalContent.level.general.title': 'Univerzalni',
@@ -373,12 +433,17 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Praktični scenariji',
   'canvas.toolbar.professionalContent.level.expert.title': 'strokovnjak',
   'canvas.toolbar.professionalContent.level.expert.description': 'Globoko prečiščeno',
-  'canvas.toolbar.professionalContent.notify.preference': 'Naslednja vsebina, ustvarjena z umetno inteligenco, bo bolj v skladu s stopnjo ozaveščenosti občinstva »{level}«.',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Naslednja vsebina, ustvarjena z umetno inteligenco, bo v "univerzalnem" slogu brez dodatnih težavnostnih omejitev.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Trenutna vsebina je težavnost "{current}"; v prihodnosti bom pritisnil "{next}", da vam pomagam pri ustvarjanju.',
-  'canvas.toolbar.professionalContent.audienceLine': 'Trenutno občinstvo: {level} (od spodaj [Strokovna vsebina])',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Naslednja vsebina, ustvarjena z umetno inteligenco, bo bolj v skladu s stopnjo ozaveščenosti občinstva »{level}«.',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Naslednja vsebina, ustvarjena z umetno inteligenco, bo v "univerzalnem" slogu brez dodatnih težavnostnih omejitev.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Trenutna vsebina je težavnost "{current}"; v prihodnosti bom pritisnil "{next}", da vam pomagam pri ustvarjanju.',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Trenutno občinstvo: {level} (od spodaj [Strokovna vsebina])',
   'canvas.toolbar.educationStage': 'akademsko obdobje',
-  'canvas.toolbar.educationStageTooltip': 'Izberite akademsko stopnjo, da vplivate na globino vsebine, ustvarjene z umetno inteligenco.',
+  'canvas.toolbar.educationStageTooltip':
+    'Izberite akademsko stopnjo, da vplivate na globino vsebine, ustvarjene z umetno inteligenco.',
   'canvas.toolbar.educationStageClear': 'Univerzalni',
   'canvas.toolbar.educationStagePrimary': 'osnovna šola',
   'canvas.toolbar.educationStageMiddle': 'nižjo srednjo šolo',
@@ -408,8 +473,10 @@ export default {
   'canvas.toolbar.cannotGenerate': 'Ni mogoče ustvariti',
   'canvas.toolbar.causeAdded': 'Dodano vozlišče razloga',
   'canvas.toolbar.childAdded': 'Otrok dodan',
-  'canvas.toolbar.collabAiBlocked': 'V načinu sodelovanja lahko samo lastnik ikone uporablja ustvarjanje AI',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'Ta funkcija ni na voljo, ko se pridružite kot sodelujoči gost.',
+  'canvas.toolbar.collabAiBlocked':
+    'V načinu sodelovanja lahko samo lastnik ikone uporablja ustvarjanje AI',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'Ta funkcija ni na voljo, ko se pridružite kot sodelujoči gost.',
   'canvas.toolbar.colorLabel': 'barva',
   'canvas.toolbar.conceptGeneration': 'ustvarjati koncepte',
   'canvas.toolbar.conceptMapModesDev': 'Funkcija načina konceptnega zemljevida je v razvoju',
@@ -430,11 +497,13 @@ export default {
   'canvas.toolbar.exit': 'nehati',
   'canvas.toolbar.exitFullscreen': 'Izhod iz celotnega zaslona',
   'canvas.toolbar.highlighter': 'pero za osvetljevanje',
-  'canvas.toolbar.highlighterTooltip': 'Narišite opombe na platnu in jih samodejno počistite ob izhodu iz predstavitve',
+  'canvas.toolbar.highlighterTooltip':
+    'Narišite opombe na platnu in jih samodejno počistite ob izhodu iz predstavitve',
   'canvas.toolbar.highlighterChooseColor': 'barva osvetljevalca',
   'canvas.toolbar.highlighterPaletteAria': 'Izberite barvo osvetljevalca',
   'canvas.toolbar.insertEquation': 'Vstavite formulo',
-  'canvas.toolbar.insertEquationTooltip': 'Vstavite vstavljeno formulo ($...$) na kazalec; če ne urejate, pripnite izbranemu vozlišču',
+  'canvas.toolbar.insertEquationTooltip':
+    'Vstavite vstavljeno formulo ($...$) na kazalec; če ne urejate, pripnite izbranemu vozlišču',
   'canvas.toolbar.insertEquationSelectNode': 'Najprej izberite vozlišče',
   'canvas.toolbar.insertEquationDialogTitle': 'Vstavite formulo',
   'canvas.toolbar.insertEquationLoading': 'Nalaganje urejevalnika enačb ...',
@@ -468,7 +537,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'srednja točka',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -489,7 +558,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sinusni izrek',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Kosinus (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sinus (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Dvojni kot',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Aritmetični prehodni izraz',
@@ -555,10 +624,12 @@ export default {
   'canvas.presentationTimer.exitTimer': 'nehati',
   'canvas.presentationTimer.startPresenting': 'začeti govor',
   'canvas.presentationTimer.closeHud': 'Zapri časovnik',
-  'canvas.cachedResult.notice': 'Predpomnite rezultate in ponovno uporabite funkcijo, da dobite nove rezultate',
+  'canvas.cachedResult.notice':
+    'Predpomnite rezultate in ponovno uporabite funkcijo, da dobite nove rezultate',
   'canvas.classroomRemote.ariaLabel': 'Lebdeče orodje za učilnico',
   'canvas.classroomRemote.formatPainter': 'Format Painter',
-  'canvas.classroomRemote.resetPosition': 'Dvokliknite naslovno vrstico, da ponastavite položaj in velikost',
+  'canvas.classroomRemote.resetPosition':
+    'Dvokliknite naslovno vrstico, da ponastavite položaj in velikost',
   'canvas.classroomRemote.resize': 'Povlecite za spremembo velikosti',
   'canvas.classroomRemote.tabTopics': 'tema',
   'canvas.classroomRemote.tabView': 'pogled',
@@ -573,7 +644,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Obnovi privzeto',
   'canvas.classroomRemote.topicsTitle': 'Prednastavljene teme',
   'canvas.presentation.learningSheetConfirmTitle': 'Se prijavljate na predvajanje?',
-  'canvas.presentation.learningSheetConfirmBody': 'Še vedno urejate diagram izločilnih nosilcev. Z vstopom v oddajo se izdolbena montaža konča, izdolbena vsebina pa se ohrani. Nadaljevati?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'Še vedno urejate diagram izločilnih nosilcev. Z vstopom v oddajo se izdolbena montaža konča, izdolbena vsebina pa se ohrani. Nadaljevati?',
   'canvas.presentation.learningSheetConfirmProceed': 'Pojdi na ogled',
   'canvas.presentationContextMenu.laserPointer': 'laserski kazalec',
   'canvas.presentationContextMenu.spotlight': 'žaromet',
@@ -622,7 +694,8 @@ export default {
   'canvas.subgraphPreview.hint': 'Predogled podgrafa AI',
   'canvas.subgraphPreview.accept': 'posvojitev',
   'canvas.subgraphPreview.discard': 'Zastarelo',
-  'canvas.subgraphPreview.previewReady': 'Podgraf je bil ustvarjen, prosimo, da ga sprejmete ali zavržete',
+  'canvas.subgraphPreview.previewReady':
+    'Podgraf je bil ustvarjen, prosimo, da ga sprejmete ali zavržete',
   'canvas.subgraphPreview.accepted': 'Podgraf AI sprejet',
   'canvas.subgraphPreview.discarded': 'Zastarel podgraf AI',
   'canvas.subgraphPreview.generationFailed': 'Generiranje podgrafa ni uspelo',
@@ -631,7 +704,8 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'Najprej vnesite veljavno besedilo teme za vozlišče',
   'canvas.subgraphPreview.topicNodeNotSupported': 'Izberite vozlišča vej, da ustvarite podgrafe',
   'canvas.subgraphPreview.historyLabel': 'Inteligentna generacija podgrafov',
-  'canvas.toolbar.formatBrushActivated': 'Slog je bil kopiran, enkrat kliknite ciljno vozlišče, da ga uporabite. Dvokliknite Format Painter, da ga neprekinjeno uporabite (Esc ali kliknite na prazen prostor za preklic)',
+  'canvas.toolbar.formatBrushActivated':
+    'Slog je bil kopiran, enkrat kliknite ciljno vozlišče, da ga uporabite. Dvokliknite Format Painter, da ga neprekinjeno uporabite (Esc ali kliknite na prazen prostor za preklic)',
   'canvas.toolbar.formatBrushApplied': 'Oblika, uporabljena za {count} vozlišča',
   'canvas.toolbar.formatBrushApplyFailed': 'Oblikovanja ni mogoče uporabiti za izbrana vozlišča',
   'canvas.toolbar.formatBrushCancelled': 'Čopič za oblikovanje je preklican',
@@ -642,15 +716,19 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Smer postavitve je spremenjena',
   'canvas.toolbar.learningSheetRestored': 'Učni list je obnovljen',
   'canvas.toolbar.moreAppConceptMapModes': 'koncept zemljevid vzorec',
-  'canvas.toolbar.moreAppConceptMapModesDesc': 'Trenutno standardni način, kmalu bo na voljo več načinov',
+  'canvas.toolbar.moreAppConceptMapModesDesc':
+    'Trenutno standardni način, kmalu bo na voljo več načinov',
   'canvas.toolbar.moreAppLearningSheet': 'Diagram izdolbenega nosilca',
-  'canvas.toolbar.moreAppLearningSheetDesc': 'Naključno pustite prazno, to je dober način za študij in pregled',
+  'canvas.toolbar.moreAppLearningSheetDesc':
+    'Naključno pustite prazno, to je dober način za študij in pregled',
   'canvas.toolbar.moreAppWaterfall': 'AI možganska nevihta',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Izberite med paketnimi vozlišči, da naredite divergentno in konvergentno razmišljanje eksplicitno',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Izberite med paketnimi vozlišči, da naredite divergentno in konvergentno razmišljanje eksplicitno',
   'canvas.toolbar.moreAppSnapshot': 'Posnetek',
   'canvas.toolbar.moreAppSnapshotDesc': 'Shrani različico trenutne ikone (do 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'prevajati',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Uporabite AI za prevajanje vseh oznak vozlišč in povezav v diagramu glede na trenutni jezik vmesnika',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Uporabite AI za prevajanje vseh oznak vozlišč in povezav v diagramu glede na trenutni jezik vmesnika',
   'canvas.toolbar.translateLabelTitle': 'Ikona prevoda',
   'canvas.toolbar.translateLabelSource': 'Oznake za prevod ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'ciljni jezik',
@@ -662,24 +740,33 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Obstaja {n} elementov, ki niso prikazani ...',
   'canvas.toolbar.translateLabelInProgress': 'Ikona za prevajanje ...',
   'canvas.toolbar.translateLabelBannerTitle': 'Ikona za prevajanje',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Trenutni jezik vmesnika ni podprt kot cilj prevajanja, uporabljen bo angleški izpis.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Trenutni jezik vmesnika ni podprt kot cilj prevajanja, uporabljen bo angleški izpis.',
   'canvas.toolbar.translateLabelFailed': 'Prevod ni uspel, poskusite znova pozneje',
   'canvas.toolbar.translateLabelDone': 'Prevod končan',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtualna tipkovnica',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'angleška zaslonska tipkovnica; za kitajščino in druge jezike uporabite sistemski način vnosa',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'angleška zaslonska tipkovnica; za kitajščino in druge jezike uporabite sistemski način vnosa',
   'canvas.toolbar.virtualKeyboardClose': 'Zapri tipkovnico',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Če izberete vozlišče in ga neposredno vnesete, boste počistili izvirno vsebino; lahko tudi dvokliknete oznako za vstop v urejanje.',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Če izberete vozlišče in ga neposredno vnesete, boste počistili izvirno vsebino; lahko tudi dvokliknete oznako za vstop v urejanje.',
   'canvas.toolbar.virtualKeyboardIme': 'Sistemski način vnosa',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Za vnos uporabite fizično ali sistemsko tipkovnico. Kandidatno okno zagotavlja sistemski način vnosa.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Za vnos uporabite fizično ali sistemsko tipkovnico. Kandidatno okno zagotavlja sistemski način vnosa.',
   'canvas.toolbar.snapshotSaveFirst': 'Najprej shranite ikono in nato naredite posnetek',
   'canvas.toolbar.snapshotTaken': 'Posnetek {n} shranjen',
   'canvas.toolbar.snapshotFailed': 'Shranjevanje posnetka ni uspelo, poskusite znova',
-  'canvas.toolbar.snapshotTooLarge': 'Posnetek je prevelik (največ {max} KB). Poenostavite vsebino slike in poskusite znova.',
-  'canvas.toolbar.snapshotRateLimited': 'Operacija posnetka je prepogosta, poskusite znova pozneje.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Posnetek je prevelik (največ {max} KB). Poenostavite vsebino slike in poskusite znova.',
+  'canvas.toolbar.snapshotRateLimited':
+    'Operacija posnetka je prepogosta, poskusite znova pozneje.',
   'canvas.toolbar.snapshotDiagramNotFound': 'Ni ikone. Osvežite stran ali odprite iz knjižnice.',
-  'canvas.library.diagramNotFound': 'Ikone ni bilo mogoče najti, morda je bila izbrisana. Odprite druge zemljevide iz galerije.',
-  'canvas.library.saveBeforeSwitchFailed': 'Trenutnega zemljevida ni mogoče shraniti pred preklopom, ostanite tukaj in poskusite znova.',
-  'canvas.toolbar.snapshotConflict': 'Ni mogoče shraniti posnetka (konflikt). prosim poskusite ponovno',
+  'canvas.library.diagramNotFound':
+    'Ikone ni bilo mogoče najti, morda je bila izbrisana. Odprite druge zemljevide iz galerije.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Trenutnega zemljevida ni mogoče shraniti pred preklopom, ostanite tukaj in poskusite znova.',
+  'canvas.toolbar.snapshotConflict':
+    'Ni mogoče shraniti posnetka (konflikt). prosim poskusite ponovno',
   'canvas.toolbar.newAssociation': 'Novo združenje',
   'canvas.toolbar.newAttribute': 'nove lastnosti',
   'canvas.toolbar.newBranch': 'nova podružnica',
@@ -705,19 +792,28 @@ export default {
   'canvas.toolbar.delete': 'izbrisati',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Najprej izberite vejo ali podvozlišče',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Prosimo, izberite vozlišče kategorije ali podpostavke (vozlišč tem ni mogoče izbrisati)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Najprej izberite vozlišče vzroka ali rezultata (ne izberite vmesnega dogodka), nato pritisnite Enter, da dodate v isti stolpec',
-  'canvas.toolbar.selectTreeBranchForChild': 'Izberite kategorijo ali vnos pod kategorijo, da dodate podpostavke, ali izberite temo, da dodate novo kategorijo',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Prosimo, izberite vozlišče kategorije ali podpostavke (vozlišč tem ni mogoče izbrisati)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Najprej izberite vozlišče vzroka ali rezultata (ne izberite vmesnega dogodka), nato pritisnite Enter, da dodate v isti stolpec',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Izberite kategorijo ali vnos pod kategorijo, da dodate podpostavke, ali izberite temo, da dodate novo kategorijo',
   'canvas.toolbar.selectNodesFirst': 'Izberite vozlišče in upravljajte',
   'canvas.toolbar.nodeStyleFollow': 'sledite vozlišču',
-  'canvas.toolbar.nodeStyleFollowHint': 'Ko je vklopljena, vrstica sloga vozlišča sledi izbranemu vozlišču; ko je izklopljen, je skrit.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'Ko je vklopljena, vrstica sloga vozlišča sledi izbranemu vozlišču; ko je izklopljen, je skrit.',
   'canvas.toolbar.selectNodesToDelete': 'Najprej izberite vozlišče, ki ga želite izbrisati',
-  'canvas.toolbar.selectPartForSubpart': 'Najprej izberite vozlišče, ki mu želite dodati podrazdelek',
+  'canvas.toolbar.selectPartForSubpart':
+    'Najprej izberite vozlišče, ki mu želite dodati podrazdelek',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter': 'Izberite nekaj vozlišč in pritisnite Enter, da dodate poddele',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Prosimo izberite vozlišče podobnosti ali razlike (vozlišč teme ni mogoče izbrisati)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Najprej izberite vozlišče podobnosti ali razlike',
-  'canvas.toolbar.selectStepForSubstep': 'Najprej izberite vozlišče koraka, kamor želite dodati podkorake',
+  'canvas.toolbar.selectPartThenEnter':
+    'Izberite nekaj vozlišč in pritisnite Enter, da dodate poddele',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Prosimo izberite vozlišče podobnosti ali razlike (vozlišč teme ni mogoče izbrisati)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Najprej izberite vozlišče podobnosti ali razlike',
+  'canvas.toolbar.selectStepForSubstep':
+    'Najprej izberite vozlišče koraka, kamor želite dodati podkorake',
   'canvas.toolbar.similarityWithIndex': 'Podobnosti {n}',
   'canvas.toolbar.stepAdded': 'Dodan korak',
   'canvas.toolbar.styleApplied': 'Uporabljen slog',
@@ -767,7 +863,8 @@ export default {
   'canvas.topBar.schoolCollab': 'Sodelovanje v kampusu',
   'canvas.topBar.zhihuiUnavailable': 'Pametni grafikoni za risanje trenutno niso na voljo',
   'canvas.topBar.zhihuiNeedMindmap': 'Ilustracija podpira le miselni zemljevid',
-  'canvas.topBar.zhihuiSaveFailed': 'Zemljevida ni bilo mogoče shraniti in ustvarjenega zemljevida ni mogoče odpreti.',
+  'canvas.topBar.zhihuiSaveFailed':
+    'Zemljevida ni bilo mogoče shraniti in ustvarjenega zemljevida ni mogoče odpreti.',
   'canvas.topBar.sharedCollab': 'Sodelujte skupaj',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Podnapisi v živo (mikrofon)',
@@ -775,29 +872,34 @@ export default {
   'canvas.subtitles.listening': 'Poslušanje ...',
   'canvas.subtitles.micFailed': 'Mikrofona ni mogoče uporabiti.',
   'canvas.subtitles.micUnavailable': 'Trenutni brskalnik ne more uporabljati mikrofona.',
-  'canvas.subtitles.wsError': 'Povezava s podnapisi ni uspela, preverite stanje omrežja in prijave.',
+  'canvas.subtitles.wsError':
+    'Povezava s podnapisi ni uspela, preverite stanje omrežja in prijave.',
   'canvas.subtitles.genericError': 'Napaka podnapisa',
   'canvas.translation.tooltip': 'Prevajanje v živo (mikrofon)',
   'canvas.translation.aria': 'Preklop prevoda v realnem času',
   'canvas.translation.listening': 'Poslušanje prevoda ...',
   'canvas.translation.micFailed': 'Mikrofona ni mogoče uporabiti.',
   'canvas.translation.micUnavailable': 'Trenutni brskalnik ne more uporabljati mikrofona.',
-  'canvas.translation.wsError': 'Prevajalska povezava ni uspela, preverite stanje omrežja in prijave.',
+  'canvas.translation.wsError':
+    'Prevajalska povezava ni uspela, preverite stanje omrežja in prijave.',
   'canvas.translation.genericError': 'Napaka pri prevodu',
   'canvas.translation.start': 'Začni prevod',
   'canvas.translation.stop': 'Ustavi prevod',
   'canvas.topBar.snapshotRecallTooltip': 'Obnovi posnetek {n}',
   'canvas.topBar.snapshotRecallTitle': 'Obnovi posnetek',
-  'canvas.topBar.snapshotRecallConfirm': 'Obnoviti posnetek {n}? Trenutne spremembe bodo zamenjane.',
+  'canvas.topBar.snapshotRecallConfirm':
+    'Obnoviti posnetek {n}? Trenutne spremembe bodo zamenjane.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'okrevati',
   'canvas.topBar.snapshotRecallCancelBtn': 'Prekliči',
   'canvas.topBar.snapshotRecallHistory': 'Posnetek {n} pred obnovitvijo',
   'canvas.topBar.snapshotRecallFailed': 'Obnovitev posnetka ni uspela, poskusite znova',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Najprej shranite ikono v galerijo in nato obnovite posnetek.',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Najprej shranite ikono v galerijo in nato obnovite posnetek.',
   'canvas.topBar.snapshotRecallNoType': 'Vrsta ikone še ni pripravljena, poskusite znova pozneje.',
   'canvas.topBar.snapshotDeleted': 'Izbrisan posnetek {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Brisanje posnetka ni uspelo, poskusite znova',
-  'canvas.topBar.snapshotBadgeTooltip': 'Kliknite za obnovitev posnetka {n} · Ctrl+klik za brisanje',
+  'canvas.topBar.snapshotBadgeTooltip':
+    'Kliknite za obnovitev posnetka {n} · Ctrl+klik za brisanje',
   'canvas.topBar.snapshotRecallingTooltip': 'Obnavljanje posnetka {n} …',
   'canvas.zoomControls.exitFullscreen': 'Izhod iz celotnega zaslona',
   'canvas.zoomControls.fitCanvas': 'Prilagodi se platnu',
@@ -851,7 +953,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'podružnica',
   'canvas.mindMapSlideOverlay.region': 'Nadzor diaprojekcije',
   'canvas.mindMapSlideOverlay.progress': 'Napredek diapozitiva, kliknite za skok',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Kliknite na platno ali pritisnite preslednico/→ Naslednja stran · ← Prejšnja stran · Domov/Konec Domov/Končna stran · Esc za izhod iz diaprojekcije',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Kliknite na platno ali pritisnite preslednico/→ Naslednja stran · ← Prejšnja stran · Domov/Konec Domov/Končna stran · Esc za izhod iz diaprojekcije',
   'canvas.mindMapSlideOverlay.exit': 'Izhod iz diaprojekcije',
   'canvas.mindMapSlideOverlay.collapse': 'Strni nadzorno vrstico',
   'canvas.mindMapSlideOverlay.expand': 'Razširite nadzorno vrstico',
@@ -864,9 +967,12 @@ export default {
   'canvasPage.collaborationFooterOwner': 'Spletno sodelovanje z {username}',
   'canvasPage.collaborationFooterOwnerDiagram': 'Ikona sinergije »{diagramTitle}« za {username}',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Spletno sodelovanje',
-  'canvasPage.collaborationFooterSchool': 'Sodelovanje v kampusu poteka – kolegi se lahko pridružijo s seznama pogovorov.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'Sodelovanje v kampusu »{diagramTitle}« je v teku – kolegi se lahko pridružijo s seznama pogovorov.',
-  'canvasPage.collabRoomIdleEnding': 'Sodelovanje z ikonami se bo samodejno končalo po nedejavnosti približno {seconds} sekund – urejanje ikon se lahko odloži',
+  'canvasPage.collaborationFooterSchool':
+    'Sodelovanje v kampusu poteka – kolegi se lahko pridružijo s seznama pogovorov.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'Sodelovanje v kampusu »{diagramTitle}« je v teku – kolegi se lahko pridružijo s seznama pogovorov.',
+  'canvasPage.collabRoomIdleEnding':
+    'Sodelovanje z ikonami se bo samodejno končalo po nedejavnosti približno {seconds} sekund – urejanje ikon se lahko odloži',
   'conceptMap.focus.noResult': 'Brez rezultatov',
   'conceptMap.focus.validationRequestFailed': 'Zahteva za preverjanje ni uspela',
   'diagram.aiGenerating': 'AI...',
@@ -897,7 +1003,8 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Dodajanje funkcije vozlišča je v razvoju',
   'diagram.contextMenu.paste': 'Prilepi',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Najprej ustvarite ikono',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Najprej izberite vozlišče podobnosti ali razlike',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Najprej izberite vozlišče podobnosti ali razlike',
   'diagram.defaultNewConcept': 'nov koncept',
   'diagram.dimension.classificationAz': 'Osnova za razvrstitev',
   'diagram.dimension.classificationEn': 'Osnova za razvrstitev',
@@ -922,31 +1029,46 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Strni orodno vrstico',
   'canvas.mindMapSideToolbar.outline': 'hierarhični oris',
   'canvas.mindMapSideToolbar.waterfall': 'AI možganska nevihta',
-  'canvas.mindMapWaterfall.panelHint': 'Izberite vozlišče za ustvarjanje predlogov vej in jih povlecite na platno, da jih vstavite.',
-  'canvas.mindMapWaterfall.emptyHint': 'Ni še predlogov, najprej izberite vozlišče na platnu ali kliknite za ponovno generiranje.',
-  'canvas.mindMapWaterfall.dragHint': 'Kliknite večizberi in ga povlecite na vozlišče zemljevida, da ga vstavite; povlecite ga na prazen prostor, da ga dodate kot vejo prve stopnje.',
-  'canvas.mindMapWaterfall.historyAddFromPalette': 'Povlecite vozlišča iz možganske nevihte z umetno inteligenco',
-  'canvas.mindMapOneSentence.intro': 'Vnesite temo ali opišite strukturne zahteve, kot so število vej, razvrstitvene dimenzije, koraki itd.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Na primer: tridnevni načrt turneje po Pekingu, štiri veje: oblačila, hrana, nastanitev in prevoz',
+  'canvas.mindMapWaterfall.panelHint':
+    'Izberite vozlišče za ustvarjanje predlogov vej in jih povlecite na platno, da jih vstavite.',
+  'canvas.mindMapWaterfall.emptyHint':
+    'Ni še predlogov, najprej izberite vozlišče na platnu ali kliknite za ponovno generiranje.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Kliknite večizberi in ga povlecite na vozlišče zemljevida, da ga vstavite; povlecite ga na prazen prostor, da ga dodate kot vejo prve stopnje.',
+  'canvas.mindMapWaterfall.historyAddFromPalette':
+    'Povlecite vozlišča iz možganske nevihte z umetno inteligenco',
+  'canvas.mindMapOneSentence.intro':
+    'Vnesite temo ali opišite strukturne zahteve, kot so število vej, razvrstitvene dimenzije, koraki itd.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'Na primer: tridnevni načrt turneje po Pekingu, štiri veje: oblačila, hrana, nastanitev in prevoz',
   'canvas.mindMapOneSentence.examplesTitle': 'Priporočen navdih',
   'canvas.mindMapOneSentence.generateButton': 'Začni ustvarjati',
-  'canvas.mindMapOneSentence.example1': 'Pekinški tridnevni načrt potovanja, štiri veje: oblačila, hrana, nastanitev in prevoz',
-  'canvas.mindMapOneSentence.example2': 'Uporabite SWOT za analizo "uvedbe novega izdelka": prednosti, slabosti, priložnosti, nevarnosti',
-  'canvas.mindMapOneSentence.example3': 'Razred naravoslovja v osnovni šoli "Tri spremembe stanja vode", preprost jezik, največ 6 besed na stopnjo',
+  'canvas.mindMapOneSentence.example1':
+    'Pekinški tridnevni načrt potovanja, štiri veje: oblačila, hrana, nastanitev in prevoz',
+  'canvas.mindMapOneSentence.example2':
+    'Uporabite SWOT za analizo "uvedbe novega izdelka": prednosti, slabosti, priložnosti, nevarnosti',
+  'canvas.mindMapOneSentence.example3':
+    'Razred naravoslovja v osnovni šoli "Tri spremembe stanja vode", preprost jezik, največ 6 besed na stopnjo',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Dodajte kitajsko vejo',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Spremenite analizo pijače v analizo pijače',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Spremenite 2.1 na zeleni čaj',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Po aktiviranju številke lahko rečete "Spremeni 2.1 v ..." "Spremeni 2. v ..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'Po aktiviranju številke lahko rečete "Spremeni 2.1 v ..." "Spremeni 2. v ..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Tema se spremeni v čaj',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Izbriši vejo analize pijač',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Dokončajte vejo Kitajske',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Pomagaj mi dokončati zemljevid',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Strokovne vsebine spremenite v splošne, osnovnošolske, nižješolske, srednješolske, višješolske, odrasle ali strokovne',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Profesionalna vsebina spremenjena v {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Sedma raven je skladna s "Profesionalno vsebino" na dnu',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Omogoči številke, kitajščino, kroge, črke ali številke poglavij',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Strokovne vsebine spremenite v splošne, osnovnošolske, nižješolske, srednješolske, višješolske, odrasle ali strokovne',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
+    'Profesionalna vsebina spremenjena v {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Sedma raven je skladna s "Profesionalno vsebino" na dnu',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Omogoči številke, kitajščino, kroge, črke ali številke poglavij',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Omogoči številko {style}',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Lahko rečete "omogoči digitalno oštevilčenje" "omogoči kitajsko oštevilčenje"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Lahko rečete "omogoči digitalno oštevilčenje" "omogoči kitajsko oštevilčenje"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'število',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'kitajski',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'krog',
@@ -956,7 +1078,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Skrita številka',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Razloži to vejo Kitajske',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Predstavite to vozlišče',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Lahko rečete "Razloži Kitajsko" in "Predstavi to vozlišče"; po izbiri vozlišča lahko izgovorite tudi "Uvedi to".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Lahko rečete "Razloži Kitajsko" in "Predstavi to vozlišče"; po izbiri vozlišča lahko izgovorite tudi "Uvedi to".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Navodila za uporabo vozlišča',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Strni vodnik za uporabo vozlišča',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'po imenu',
@@ -967,54 +1090,87 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Glasovni vnos',
   'canvas.mindMapOneSentence.photoButton': 'Naloži slike',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Fotografije',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Preden naložite sliko, shranite ikono v galerijo.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Preden naložite sliko, shranite ikono v galerijo.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Izberite sliko JPG, PNG ali WebP.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Slika je prevelika, največ 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'miselni zemljevid',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Zaznan ročno narisan miselni zemljevid »{topic}«. Preoblikovan v platno, oris strukture shranjen v povzetek dokumenta.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Zaznan ročno narisan miselni zemljevid »{topic}«. Obnovljeno v izvornem platnu, oris strukture shranjen v povzetek dokumenta. Sinhronizacija galerije ni dokončana, shranite ali poskusite znova.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Prepoznano slikovno besedilo:\n{excerpt}\n\nCelotno besedilo je shranjeno v povzetku dokumenta.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Zaznan ročno narisan miselni zemljevid »{topic}«. Preoblikovan v platno, oris strukture shranjen v povzetek dokumenta.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Zaznan ročno narisan miselni zemljevid »{topic}«. Obnovljeno v izvornem platnu, oris strukture shranjen v povzetek dokumenta. Sinhronizacija galerije ni dokončana, shranite ali poskusite znova.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Prepoznano slikovno besedilo:\n{excerpt}\n\nCelotno besedilo je shranjeno v povzetku dokumenta.',
   'canvas.mindMapOneSentence.photoFailed': 'Slike ni mogoče obdelati.',
   'canvas.mindMapOneSentence.micDenied': 'Mikrofon ni na voljo, preverite dovoljenja brskalnika',
-  'canvas.mindMapOneSentence.ttsToggle': 'Stikalo za branje na glas',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Pozdravljeni, povejte mi, kakšen miselni diagram želite narisati, ali pa mi dovolite, da ga pozneje spremenim.',
+  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Pozdravljeni, povejte mi, kakšen miselni diagram želite narisati, ali pa mi dovolite, da ga pozneje spremenim.',
   'canvas.mindMapOneSentence.switchDiagramType': 'V redu, preklop na {type} …',
   'canvas.mindMapOneSentence.kittyGenerating': 'V redu, ustvarjanje zemljevida ...',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Zemljevid je ustvarjen. Nadaljujte s tipkanjem, da spremenite vejo ali vozlišče.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Generiranje zemljevida ni uspelo, poskusite znova ali prilagodite opis.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Ni mogoče dokončati spremembe, poskusite znova z drugo besedo.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'Ta sprememba ni imela učinka na platnu (morda je potekel ali pa ni spremembe), poskusite znova.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas ni uspel potrditi te spremembe in zemljevid je ostal tak, kot je.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Lokalna datoteka je bila spremenjena, vendar sinhronizacija ni uspela. Poskusite znova pozneje.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Sinhronizacija platna ni uspela, poskusite znova pozneje.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Sinhronizacija platna ni uspela ({detail}), poskusite znova pozneje.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'Zemljevid se ustvarja, počakajte, da se konča, preden začnete spreminjati.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Rezultati {models} se še vedno ustvarjajo in vaša zahteva bo samodejno izvedena po zaključku.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Rezultati drugih modelov se še ustvarjajo in vaša zahteva bo samodejno izvedena po zaključku.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Drugi modeli so bili dokončani in nadaljujejo z izvajanjem vaše zahteve ...',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Zemljevid je ustvarjen. Nadaljujte s tipkanjem, da spremenite vejo ali vozlišče.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Generiranje zemljevida ni uspelo, poskusite znova ali prilagodite opis.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Ni mogoče dokončati spremembe, poskusite znova z drugo besedo.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'Ta sprememba ni imela učinka na platnu (morda je potekel ali pa ni spremembe), poskusite znova.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'Canvas ni uspel potrditi te spremembe in zemljevid je ostal tak, kot je.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'Lokalna datoteka je bila spremenjena, vendar sinhronizacija ni uspela. Poskusite znova pozneje.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Sinhronizacija platna ni uspela, poskusite znova pozneje.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Sinhronizacija platna ni uspela ({detail}), poskusite znova pozneje.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'Zemljevid se ustvarja, počakajte, da se konča, preden začnete spreminjati.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    'Rezultati {models} se še vedno ustvarjajo in vaša zahteva bo samodejno izvedena po zaključku.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Rezultati drugih modelov se še ustvarjajo in vaša zahteva bo samodejno izvedena po zaključku.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Drugi modeli so bili dokončani in nadaljujejo z izvajanjem vaše zahteve ...',
   'canvas.mindMapOneSentence.requestQueued': 'Čakalna vrsta',
   'canvas.mindMapOneSentence.requestFailed': 'Ni dokončano',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Trenutno nimate dovoljenja za spreminjanje tega zemljevida.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Zemljevid je bil pravkar posodobljen in ta sprememba je potekla. Ponovno navedite svojo spremembo.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'Ta sprememba je potekla in zemljevid morda ni bil posodobljen. prosim poskusite ponovno',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Platna, ki ga je mogoče urejati, trenutno ni mogoče najti. Potrdite, da je platno odprto, in poskusite znova.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Vozlišča žal ni bilo mogoče dodati. Potrdite ime in poskusite znova.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Vozlišča žal ni mogoče spremeniti. Potrdite ime in poskusite znova.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Teme žal ni bilo mogoče posodobiti. prosim poskusite ponovno',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Vozlišča žal ni bilo mogoče izbrisati. Potrdite ime in poskusite znova.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Žal za to vejo ni samodokončanja. Ponovno lahko rečete "samodokončanje".',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    'Trenutno nimate dovoljenja za spreminjanje tega zemljevida.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'Zemljevid je bil pravkar posodobljen in ta sprememba je potekla. Ponovno navedite svojo spremembo.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'Ta sprememba je potekla in zemljevid morda ni bil posodobljen. prosim poskusite ponovno',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    'Platna, ki ga je mogoče urejati, trenutno ni mogoče najti. Potrdite, da je platno odprto, in poskusite znova.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    'Vozlišča žal ni bilo mogoče dodati. Potrdite ime in poskusite znova.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    'Vozlišča žal ni mogoče spremeniti. Potrdite ime in poskusite znova.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    'Teme žal ni bilo mogoče posodobiti. prosim poskusite ponovno',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    'Vozlišča žal ni bilo mogoče izbrisati. Potrdite ime in poskusite znova.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    'Žal za to vejo ni samodokončanja. Ponovno lahko rečete "samodokončanje".',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Ta veja je dokončana.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Te veje so dokončane.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Some branches have been completed, while others have not. Ponovno lahko rečete "samodokončanje".',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Some branches have been completed, while others have not. Ponovno lahko rečete "samodokončanje".',
   'canvas.mindMapOneSentence.kittyWorking': 'OK, obdelava ...',
-  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Trenutno ni mogoče vzpostaviti povezave s Canvas Kitty. Please confirm that the map is open on the computer and try again.',
+  'canvas.mindMapOneSentence.kittyUnavailable':
+    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Trenutno ni mogoče vzpostaviti povezave s Canvas Kitty. Please confirm that the map is open on the computer and try again.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Prosimo izberite enega',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Mobilni telefon Kitty je bil zaznan in se povezuje s to sliko. Pritisnite in držite, če želite govoriti ali tipkati na svojem mobilnem telefonu. Tipkanje na računalniku je začasno ustavljeno.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty je na svojem mobilnem telefonu odprla še en zemljevid. Please sync it on your phone, or open the map here.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Mobilni telefon Kitty je bil zaznan in se povezuje s to sliko. Pritisnite in držite, če želite govoriti ali tipkati na svojem mobilnem telefonu. Tipkanje na računalniku je začasno ustavljeno.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Kitty je na svojem mobilnem telefonu odprla še en zemljevid. Please sync it on your phone, or open the map here.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'V telefonu vnesite Kitty ...',
   'canvas.mindMapNodeExplain.titleFallback': 'Razlaga vozlišča',
-  'canvas.mindMapNodeExplain.requestFailed': 'Trenutno ni mogoče pojasniti, poskusite znova pozneje.',
+  'canvas.mindMapNodeExplain.requestFailed':
+    'Trenutno ni mogoče pojasniti, poskusite znova pozneje.',
   'canvas.mindMapNodeExplain.thinking': 'Razmišljanje',
   'canvas.mindMapNodeExplain.thinkingDone': 'Končano razmišljanje',
   'canvas.mindMapNodeExplain.pageStats': 'Najdenih {found} strani, prebranih {fetched} strani',
@@ -1031,17 +1187,22 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Zgodovina klepeta',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Nalaganje datoteke',
   'canvas.mindMapDocumentSummary.tabPaste': 'Lepljenje besedila',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Prilepite dokumente, zapiske ali zapisnike sestankov in izboljšali bomo strukturo ter ustvarili miselni zemljevid.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Prilepite dokumente, zapiske ali zapisnike sestankov in izboljšali bomo strukturo ter ustvarili miselni zemljevid.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Zgodovina klepeta',
-  'canvas.mindMapDocumentSummary.intro': 'Izboljšanje ključnih točk in ustvarjanje natančnejših miselnih zemljevidov',
+  'canvas.mindMapDocumentSummary.intro':
+    'Izboljšanje ključnih točk in ustvarjanje natančnejših miselnih zemljevidov',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Kliknite za nalaganje datoteke',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Podpira PDF, Word, PPT, Excel, besedilo, slike, zvok; obdrži se samo ekstrahirana Markdown',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'Podpira PDF, Word, PPT, Excel, besedilo, slike, zvok; obdrži se samo ekstrahirana Markdown',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Ta vrsta datoteke ni podprta',
   'canvas.mindMapDocumentSummary.saveContent': 'Shranite vsebino',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Zgrabi in shrani',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Iskanje spletne vsebine ...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Prilepite povezavo javne spletne strani in poskušali bomo po najboljših močeh preiskati besedilo in ga shraniti kot Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Neposredno lepljenje povezave bo preiskal strežnik, vašega statusa prijave pa ni mogoče uporabiti. Nekatere strani, ki zahtevajo prijavo ali dovoljenja, morda ne bodo v celoti zajete. Za popoln posnetek spletne strani uporabite razširitev za Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Prilepite povezavo javne spletne strani in poskušali bomo po najboljših močeh preiskati besedilo in ga shraniti kot Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Neposredno lepljenje povezave bo preiskal strežnik, vašega statusa prijave pa ni mogoče uporabiti. Nekatere strani, ki zahtevajo prijavo ali dovoljenja, morda ne bodo v celoti zajete. Za popoln posnetek spletne strani uporabite razširitev za Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Prenesite razširitev za Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Ekstrahiranje ...',
   'canvas.mindMapDocumentSummary.stageStarting': 'V pripravi…',
@@ -1050,17 +1211,23 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Prepoznavanje slikovnega besedila ...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Transkripcija zvoka …',
   'canvas.mindMapDocumentSummary.stageStoring': 'Shranjevanje rezultatov ekstrakcije …',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Ponovno nalaganje bo zamenjalo trenutni edini vir te slike',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Ponovno nalaganje bo zamenjalo trenutni edini vir te slike',
   'canvas.mindMapDocumentSummary.fromSource': 'Od {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Odstrani vir',
-  'canvas.mindMapDocumentSummary.sourceDeleted': 'Vir je bil izbrisan in ga je mogoče znova naložiti',
+  'canvas.mindMapDocumentSummary.sourceDeleted':
+    'Vir je bil izbrisan in ga je mogoče znova naložiti',
   'canvas.mindMapDocumentSummary.extractStarted': 'Pridobivanje vsebine ...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Besedila ni mogoče ekstrahirati iz te datoteke',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown je pripravljen. Miselne zemljevide je mogoče ustvariti ali pa vir izbrisati in znova naložiti.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Izbrišite ta vir, preden ponovno naložite, prilepite ali prilepite spletno povezavo.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Prenesite orodje za branje datotek, vnesite kodo za seznanjanje in pošljite zgodovino klepetov WeChat ali DingTalk na ta grafikon.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown je pripravljen. Miselne zemljevide je mogoče ustvariti ali pa vir izbrisati in znova naložiti.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Izbrišite ta vir, preden ponovno naložite, prilepite ali prilepite spletno povezavo.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Prenesite orodje za branje datotek, vnesite kodo za seznanjanje in pošljite zgodovino klepetov WeChat ali DingTalk na ta grafikon.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Prejeta zgodovina klepeta',
-  'canvas.mindMapDocumentSummary.chatDoneLite': 'Zgodovina klepeta je shranjena in jo lahko ustvarite s klikom',
+  'canvas.mindMapDocumentSummary.chatDoneLite':
+    'Zgodovina klepeta je shranjena in jo lahko ustvarite s klikom',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indeksiranih {completed}/{total} virov',
   'canvas.mindMapDocumentSummary.noSources': 'Vira še ni, dodajte ga v spodnji zavihek.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Ustvarjena še ni nobena baza podatkov',
@@ -1071,44 +1238,62 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indeksiranje ...',
   'canvas.mindMapDocumentSummary.statusFailed': 'spodleteti',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Prostor znanja ni omogočen',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Povzetki dokumentov so na voljo, ko je omogočena funkcija prostora znanja.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Najprej shranite grafikon, da povežete paket in omogočite pridobivanje RAG.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Prenesite orodje za branje datotek, vnesite spodnjo kodo za seznanjanje in pošljite zapise klepeta WeChat ali DingTalk v to bazo podatkov.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Povzetki dokumentov so na voljo, ko je omogočena funkcija prostora znanja.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Najprej shranite grafikon, da povežete paket in omogočite pridobivanje RAG.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Prenesite orodje za branje datotek, vnesite spodnjo kodo za seznanjanje in pošljite zapise klepeta WeChat ali DingTalk v to bazo podatkov.',
   'canvas.mindMapDocumentSummary.pairingCode': 'kodo za seznanjanje',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Pridobite kodo za seznanjanje',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Veljavno v {minutes} minutah',
   'canvas.mindMapDocumentSummary.downloadReader': 'Prenesite orodje za branje datotek (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Čakanje na nalaganje …',
-  'canvas.mindMapDocumentSummary.chatReceived': 'Zgodovina klepeta je bila prejeta in dodana v bazo podatkov',
+  'canvas.mindMapDocumentSummary.chatReceived':
+    'Zgodovina klepeta je bila prejeta in dodana v bazo podatkov',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Indeksiranje zgodovine klepetov ...',
   'canvas.mindMapDocumentSummary.chatDone': 'Zgodovina klepetov je bila dodana v bazo podatkov',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Nalaganje ali indeksiranje ni uspelo, osvežite kodo za seznanjanje in poskusite znova',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Nalaganje ali indeksiranje ni uspelo, osvežite kodo za seznanjanje in poskusite znova',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Ni mogoče ustvariti kode za seznanjanje',
-  'canvas.mindMapDocumentSummary.chatExpired': 'Koda za seznanjanje je potekla, osvežite, da dobite novo kodo',
+  'canvas.mindMapDocumentSummary.chatExpired':
+    'Koda za seznanjanje je potekla, osvežite, da dobite novo kodo',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Osveži kodo za seznanjanje',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'Ni mogoče začeti seje povzetka dokumenta',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'Slika je prevelika, naložite datoteko do 10 MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Najprej dodajte vsaj en vir, nato kliknite Ustvari',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Najprej naložite, prilepite ali preiščite spletno vsebino, nato kliknite Ustvari',
+  'canvas.mindMapDocumentSummary.generateNoCorpus':
+    'Najprej dodajte vsaj en vir, nato kliknite Ustvari',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Najprej naložite, prilepite ali preiščite spletno vsebino, nato kliknite Ustvari',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Ni na voljo med sodelovanjem v živo',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Vir je dodan v bazo podatkov',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Vsebina je shranjena, lahko kliknete za ustvarjanje miselnega zemljevida',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite':
+    'Vsebina je shranjena, lahko kliknete za ustvarjanje miselnega zemljevida',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Vira ni bilo mogoče dodati',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Lokalna dokumentacija:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Kliknite za nalaganje dokumentov Word ali PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Samodejno bomo razčlenili vsebino dokumenta in izboljšali strukturo',
-  'canvas.mindMapDocumentSummary.pasteLabel': 'Ali neposredno prilepite katero koli dolgo besedilno opombo:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Tukaj lahko poljubno prilepite fragmente esejev, povzetke branja, zapisnike delovnih razprav, dokumente o zahtevah itd. Za vas bomo uredili plast za plastjo!',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint':
+    'Samodejno bomo razčlenili vsebino dokumenta in izboljšali strukturo',
+  'canvas.mindMapDocumentSummary.pasteLabel':
+    'Ali neposredno prilepite katero koli dolgo besedilno opombo:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Tukaj lahko poljubno prilepite fragmente esejev, povzetke branja, zapisnike delovnih razprav, dokumente o zahtevah itd. Za vas bomo uredili plast za plastjo!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Naloži slike:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Kliknite za nalaganje slik JPG, PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Ročno narisane miselne karte bodo samodejno rekonstruirane na platno; običajne slike bodo izvlekle besedilo.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Ročno narisane miselne karte, identificirane in rekonstruirane na platno',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Prepoznavanje ročno narisanih miselnih zemljevidov ...',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Podpira slike, ki vsebujejo besedilo, kot so posnetki zaslona zapiskov, fotografije na tabli in skenirani dokumenti.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'Ročno narisane miselne karte bodo samodejno rekonstruirane na platno; običajne slike bodo izvlekle besedilo.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Ročno narisane miselne karte, identificirane in rekonstruirane na platno',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting':
+    'Prepoznavanje ročno narisanih miselnih zemljevidov ...',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Podpira slike, ki vsebujejo besedilo, kot so posnetki zaslona zapiskov, fotografije na tabli in skenirani dokumenti.',
   'canvas.mindMapDocumentSummary.removeImage': 'Odstrani sliko',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Spletna povezava:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Prilepite povezavo do članka, bloga ali strani z novicami',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'Pregledali bomo besedilo spletne strani in ga dodali v bazo podatkov za indeksiranje.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
+    'Prilepite povezavo do članka, bloga ali strani z novicami',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'Pregledali bomo besedilo spletne strani in ga dodali v bazo podatkov za indeksiranje.',
   'canvas.mindMapDocumentSummary.generateButton': 'Ustvari miselne zemljevide',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Miselni zemljevid je bil ustvarjen',
   'canvas.mindMapDocumentSummary.generateFailed': 'Generiranje ni uspelo, poskusite znova pozneje',
@@ -1118,25 +1303,34 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'Podpira samo datoteke Word (.docx) in PDF',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Podpira samo slike JPG in PNG',
   'canvas.mindMapDocumentSummary.docTooLarge': 'Dokument je prevelik, naložite datoteko do 20 MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Prilepljeno besedilo presega omejitev vnosa modela (približno 900.000 znakov), skrajšajte ga in poskusite znova.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Ekstrahirano besedilo presega omejitev vnosa modela (približno 900.000 znakov / qwen3.6-flash 991K žetonov), prosimo, uporabite krajši dokument.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Besedilo, ekstrahirano iz te datoteke, je predolgo in ga ni mogoče poslati modelu. Naložite krajši dokument (izvlečeno besedilo znotraj približno 900.000 znakov)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Shranjeni izvleček manjka ali ni sinhroniziran s shrambo in je bil samodejno očiščen. Znova naložite ali prilepite dokument.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'Vsebina ni opravila varnostnega pregleda, prosimo, spremenite besedilo in poskusite znova.',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Prilepljeno besedilo presega omejitev vnosa modela (približno 900.000 znakov), skrajšajte ga in poskusite znova.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Ekstrahirano besedilo presega omejitev vnosa modela (približno 900.000 znakov), prosimo, uporabite krajši dokument.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'Besedilo, ekstrahirano iz te datoteke, je predolgo in ga ni mogoče poslati modelu. Naložite krajši dokument (izvlečeno besedilo znotraj približno 900.000 znakov)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'Shranjeni izvleček manjka ali ni sinhroniziran s shrambo in je bil samodejno očiščen. Znova naložite ali prilepite dokument.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'Vsebina ni opravila varnostnega pregleda, prosimo, spremenite besedilo in poskusite znova.',
   'canvas.mindMapSideToolbar.learningSheet': 'Diagram izdolbenega nosilca',
   'canvas.mobile.learningSheet': 'učni list',
-  'canvas.mobile.learningSheetCustomDesc': 'Kliknite vozlišče, da ga izdolbete, in znova kliknite, da ga obnovite.',
+  'canvas.mobile.learningSheetCustomDesc':
+    'Kliknite vozlišče, da ga izdolbete, in znova kliknite, da ga obnovite.',
   'canvas.mindMapSideToolbar.oneSentence': 'Pogovorna modifikacija',
   'canvas.mindMapSideToolbar.mindClassroom': 'Razmišljajoča predavalnica',
   'canvas.mindClassroom.title': 'Razmišljajoča predavalnica',
-  'canvas.mindClassroom.intro': 'Razlaga po zemljevidu: izberete lahko glasovno predstavitev po platnu ali razlago diapozitiva v dveh stolpcih.',
+  'canvas.mindClassroom.intro':
+    'Razlaga po zemljevidu: izberete lahko glasovno predstavitev po platnu ali razlago diapozitiva v dveh stolpcih.',
   'canvas.mindClassroom.lead': 'Naj se učitelj AI pogovarja z vami o tem miselnem zemljevidu',
   'canvas.mindClassroom.mascotBubble': 'Razmišljajoča predavalnica je tu!',
   'canvas.mindClassroom.mascotDismiss': 'Zavijte do dna',
-  'canvas.mindClassroom.audienceLine': 'Trenutno občinstvo: {level} (od spodaj [Strokovna vsebina])',
+  'canvas.mindClassroom.audienceLine':
+    'Trenutno občinstvo: {level} (od spodaj [Strokovna vsebina])',
   'canvas.mindClassroom.start': 'Začni razlagati',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'Izbrano »{mastery}« · »{presentation}« · »{tone}« · Občinstvo »{audience}«. Po prijavi se postavite v čakalno vrsto za ustvarjanje zapiskov predavanj/načrtov poučevanja; obiskovalci uporabljajo lokalne predloge.',
+  'canvas.mindClassroom.startPreview':
+    'Izbrano »{mastery}« · »{presentation}« · »{tone}« · Občinstvo »{audience}«. Po prijavi se postavite v čakalno vrsto za ustvarjanje zapiskov predavanj/načrtov poučevanja; obiskovalci uporabljajo lokalne predloge.',
   'canvas.mindClassroom.queue.queued': 'Se je že pridružil čakalni vrsti za vadnice ...',
   'canvas.mindClassroom.queue.planning': 'Ustvarjanje zapiskov predavanj/učnih načrtov ...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Pisanje učnih načrtov za vejo {name}',
@@ -1145,12 +1339,15 @@ export default {
   'canvas.mindClassroom.queue.generating': 'Ustvarjanje diaprojekcije ...',
   'canvas.mindClassroom.queue.loadingVoice': 'Nalaganje glasov …',
   'canvas.mindClassroom.queue.ready': 'Lahko začne predavanje',
-  'canvas.mindClassroom.queue.readyHint': 'Zapiski/učni načrti so pripravljeni in predavanje se lahko prične.',
+  'canvas.mindClassroom.queue.readyHint':
+    'Zapiski/učni načrti so pripravljeni in predavanje se lahko prične.',
   'canvas.mindClassroom.queue.failed': 'Pojasnite neuspeh priprave',
   'canvas.mindClassroom.queue.cancel': 'Prekliči čakalno vrsto',
   'canvas.mindClassroom.queue.restart': 'Ponovno napišite učne načrte',
-  'canvas.mindClassroom.queue.restartHint': 'Ponovno ustvarite zapiske predavanj/načrte lekcij s trenutnimi izbori',
-  'canvas.mindClassroom.queue.guestHint': 'Obiskovalci uporabljajo lokalne predloge za pojasnila; po prijavi motor generira zapiske predavanj/učne načrte.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Ponovno ustvarite zapiske predavanj/načrte lekcij s trenutnimi izbori',
+  'canvas.mindClassroom.queue.guestHint':
+    'Obiskovalci uporabljajo lokalne predloge za pojasnila; po prijavi motor generira zapiske predavanj/učne načrte.',
   'canvas.mindClassroom.queue.loginRequired': 'Pred začetkom razlage se najprej prijavite.',
   'canvas.mindClassroom.queue.preparing': 'Priprava na razlago ...',
   'canvas.mindClassroom.settings.masteryTitle': 'Kako dobro poznam to sliko',
@@ -1159,15 +1356,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Priprava lekcije in poučevanje',
   'canvas.mindClassroom.settings.presentationTitle': 'Kako želim, da je razlaga predstavljena',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Osredotočite se na zvočno razlago na platnu zemljevida, izberite glavno vejo ali vozlišče po vozlišče.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Osredotočite se na zvočno razlago na platnu zemljevida, izberite glavno vejo ali vozlišče po vozlišče.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Razlaga diapozitiva',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'Umetna inteligenca ustvarja diapozitive z zemljevidom na levi za primerjavo in razlago, ki obrača stran na desni.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'V razvoju, kmalu bo na spletu',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'Umetna inteligenca ustvarja diapozitive z zemljevidom na levi za primerjavo in razlago, ki obrača stran na desni.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'V razvoju, kmalu bo na spletu',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Razdrobljenost turneje',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Po glavni veji',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Veje prve stopnje se poučujejo korak za korakom in ritem je bolj stabilen.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Veje prve stopnje se poučujejo korak za korakom in ritem je bolj stabilen.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Vozlišče za vozliščem',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Poglobite se v vsako vozlišče, primerno za intenzivno branje.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Poglobite se v vsako vozlišče, primerno za intenzivno branje.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Slog diaprojekcije',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Univerzalni diapozitivi',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'poročilo na tabli',
@@ -1185,10 +1387,12 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intenzivno branje',
   'canvas.mindClassroom.settings.tone.examples': 'Bogati primeri',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Oris izpita',
-  'canvas.mindClassroom.lecture.needDiagram': 'Prosimo, ustvarite miselni zemljevid na platnu, preden začnete z razlago.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Prosimo, ustvarite miselni zemljevid na platnu, preden začnete z razlago.',
   'canvas.mindClassroom.lecture.emptySteps': 'Na trenutnem zemljevidu ni vozlišč za razlago.',
   'canvas.mindClassroom.lecture.cancelled': 'Čakalna vrsta za vadnico je bila preklicana.',
-  'canvas.mindClassroom.lecture.queueFailed': 'Priprava vadnice ni uspela, poskusite znova pozneje.',
+  'canvas.mindClassroom.lecture.queueFailed':
+    'Priprava vadnice ni uspela, poskusite znova pozneje.',
   'canvas.mindClassroom.lecture.pause': 'premor',
   'canvas.mindClassroom.lecture.resume': 'nadaljevati',
   'canvas.mindClassroom.lecture.prev': 'Prejšnji razdelek',
@@ -1198,33 +1402,58 @@ export default {
   'canvas.mindClassroom.lecture.unmute': 'Začni brati na glas',
   'canvas.mindClassroom.lecture.script.noBranches': 'Nekaj ​​točk',
   'canvas.mindClassroom.lecture.script.leafNode': 'Nadaljnjih podrobnosti o tej veji še ni.',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Pozdravljeni, sošolci. Danes se učimo o "{topic}", se soočamo z občinstvom "{audience}" in se razvijamo v tempu "{mastery}". Celotna slika vključuje predvsem: {branches}. Najprej si oglejte celotno sliko, nato pa jo razvrstite po delih.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Najprej pomislite na "{topic}" kot naslov zgodbe. Če se soočimo z "{audience}", bomo šli od celotne slike k podrobnostim: v zgodbi so ta poglavja - {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Najprej skupaj poglejmo "{topic}". Če bi bili "{audience}", katere dele bi najprej opazili? Celotna slika približno vključuje: {branches}. Spuščali smo se spraševati in odgovarjati na vprašanja.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Ne hitite, da bi si še zapomnili zaključek. Soočeni z "{topic}", zakaj menite, da je vredno narediti sliko? Sledimo globini "{mastery}" in sprašujemo iz teh vej: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'Na hitro si oglejte "{topic}" ({audience}). Prtljažnik: {branches}. Nato dosežete točko enega za drugim.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Začetek intenzivnega branja: Tema je "{topic}". Prosimo, da najprej razumete celotno strukturo - {branches} - in jo nato natančno preberete v vsaki veji. Nastavitev občinstva: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Začnite s primerom. Temo "{topic}" si lahko predstavljamo kot prizor v življenju ali učilnici; veje celotne slike so kot različni prizori: {branches}. Občinstvo: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Pregled testnih točk: "{topic}". Zapišite glavne točke v skladu z orisom——{branches}. Težavnost je usklajena z "{audience}", ritem pa je "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Podružnica {index}/{total}: Poglejte "{title}". Tudi pod njim: {children}. Oglejte si položaj zemljevida, da boste razumeli vlogo tega razdelka v celoti.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Zgodba doseže poglavje {index} "{title}". Pojavilo se je v tem poglavju: {children}. Pomislite, kako napredujejo v splošnem zapletu slike.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Naj vas vprašam naslednje: Ko omenite "{title}", na kaj pomislite? Diagram prikazuje: {children}. Primerjajmo ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Nadaljnje vprašanje: Zakaj mora biti »{title}« ločena veja? Kakšna je njegova povezava s podtočko "{children}"? Najprej odgovorite sami, nato pa si oglejte zemljevid ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Pozdravljeni, sošolci. Danes se učimo o "{topic}", se soočamo z občinstvom "{audience}" in se razvijamo v tempu "{mastery}". Celotna slika vključuje predvsem: {branches}. Najprej si oglejte celotno sliko, nato pa jo razvrstite po delih.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Najprej pomislite na "{topic}" kot naslov zgodbe. Če se soočimo z "{audience}", bomo šli od celotne slike k podrobnostim: v zgodbi so ta poglavja - {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Najprej skupaj poglejmo "{topic}". Če bi bili "{audience}", katere dele bi najprej opazili? Celotna slika približno vključuje: {branches}. Spuščali smo se spraševati in odgovarjati na vprašanja.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Ne hitite, da bi si še zapomnili zaključek. Soočeni z "{topic}", zakaj menite, da je vredno narediti sliko? Sledimo globini "{mastery}" in sprašujemo iz teh vej: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'Na hitro si oglejte "{topic}" ({audience}). Prtljažnik: {branches}. Nato dosežete točko enega za drugim.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Začetek intenzivnega branja: Tema je "{topic}". Prosimo, da najprej razumete celotno strukturo - {branches} - in jo nato natančno preberete v vsaki veji. Nastavitev občinstva: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Začnite s primerom. Temo "{topic}" si lahko predstavljamo kot prizor v življenju ali učilnici; veje celotne slike so kot različni prizori: {branches}. Občinstvo: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Pregled testnih točk: "{topic}". Zapišite glavne točke v skladu z orisom——{branches}. Težavnost je usklajena z "{audience}", ritem pa je "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Podružnica {index}/{total}: Poglejte "{title}". Tudi pod njim: {children}. Oglejte si položaj zemljevida, da boste razumeli vlogo tega razdelka v celoti.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Zgodba doseže poglavje {index} "{title}". Pojavilo se je v tem poglavju: {children}. Pomislite, kako napredujejo v splošnem zapletu slike.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Naj vas vprašam naslednje: Ko omenite "{title}", na kaj pomislite? Diagram prikazuje: {children}. Primerjajmo ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Nadaljnje vprašanje: Zakaj mora biti »{title}« ločena veja? Kakšna je njegova povezava s podtočko "{children}"? Najprej odgovorite sami, nato pa si oglejte zemljevid ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'Intenzivno berite "{title}". Preberite podrejene informacije eno za drugo: {children}. Ta veja je v odstavku {index}/{total}. Bodite pozorni na besedilo in raven.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'Navedite primer za lažje razumevanje "{title}": lahko si ga predstavljate kot določen prizor z {children} v njem. Smo na poslovalnici {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Testna točka {index}/{total}: "{title}". Podrejene točke: {children}. Pri pregledovanju si najprej zapomnite naslov in šele nato vnesite podrobnosti.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Splošni pregled: Pravkar smo spoznali okostje "{topic}". Priporočljivo je, da ponovno pregledate celotno sliko, označite dve ali tri točke, ki vam še niso znane, in naslednjič začnete od tam.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Zaključek pregleda: Ali lahko obnovite glavne točke, tako da zaprete knjigo "{topic}"? Če se en odsek zatakne, se preprosto vrnite na odsek na zemljevidu in pojdite skozi njega znova.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Priprava in zaključek lekcije: Ko poučujete od "{topic}" do "{audience}", lahko sledite zaporedju zemljevida: odpiranje - razširitev - zapiranje. Določeno vejo lahko tudi razdelite na vprašanja razreda.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Z enim stavkom opišite temo ali zahteve za spremembo ter inteligentno ustvarite in prilagodite zemljevid',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'Intenzivno berite "{title}". Preberite podrejene informacije eno za drugo: {children}. Ta veja je v odstavku {index}/{total}. Bodite pozorni na besedilo in raven.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'Navedite primer za lažje razumevanje "{title}": lahko si ga predstavljate kot določen prizor z {children} v njem. Smo na poslovalnici {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Testna točka {index}/{total}: "{title}". Podrejene točke: {children}. Pri pregledovanju si najprej zapomnite naslov in šele nato vnesite podrobnosti.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Splošni pregled: Pravkar smo spoznali okostje "{topic}". Priporočljivo je, da ponovno pregledate celotno sliko, označite dve ali tri točke, ki vam še niso znane, in naslednjič začnete od tam.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Zaključek pregleda: Ali lahko obnovite glavne točke, tako da zaprete knjigo "{topic}"? Če se en odsek zatakne, se preprosto vrnite na odsek na zemljevidu in pojdite skozi njega znova.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Priprava in zaključek lekcije: Ko poučujete od "{topic}" do "{audience}", lahko sledite zaporedju zemljevida: odpiranje - razširitev - zapiranje. Določeno vejo lahko tudi razdelite na vprašanja razreda.',
+  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
+  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
+  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
+  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Z enim stavkom opišite temo ali zahteve za spremembo ter inteligentno ustvarite in prilagodite zemljevid',
   'canvas.mindMapSideToolbar.documentSummary': 'Povzetek dokumenta',
-  'fileCenter.intro': 'Paket je zbirka virov, organiziranih za trenutni grafikon. Ko dodate datoteke, opombe ali spletne strani, diagram samodejno dokonča veje na podlagi teh virov.',
+  'fileCenter.intro':
+    'Paket je zbirka virov, organiziranih za trenutni grafikon. Ko dodate datoteke, opombe ali spletne strani, diagram samodejno dokonča veje na podlagi teh virov.',
   'fileCenter.defaultPackageName': 'Neimenovani podatkovni paket',
   'fileCenter.packageNameLabel': 'Ime paketa',
   'fileCenter.createPackage': 'Ustvarite paket',
   'fileCenter.deletePackage': 'Izbriši paket',
-  'fileCenter.confirmDeletePackage': 'Želite izbrisati ta paket in vse njegove vire? Tega dejanja ni mogoče razveljaviti.',
+  'fileCenter.confirmDeletePackage':
+    'Želite izbrisati ta paket in vse njegove vire? Tega dejanja ni mogoče razveljaviti.',
   'fileCenter.corpusStatus': 'Indeksiranih {completed}/{total} virov',
   'fileCenter.noSources': 'Vira še ni, dodajte ga spodaj.',
   'fileCenter.addSource': 'dodaj vir',
@@ -1236,7 +1465,8 @@ export default {
   'fileCenter.pastePlaceholder': 'Prilepite opombe ali besedilo kot vir ...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Prilepite ali vnesite besedilo spletne strani kot vir ...',
-  'fileCenter.saveDiagramForRag': 'Najprej shranite grafikon, da povežete paket in omogočite pridobivanje RAG.',
+  'fileCenter.saveDiagramForRag':
+    'Najprej shranite grafikon, da povežete paket in omogočite pridobivanje RAG.',
   'fileCenter.statusReady': 'Pripravljen · RAG omogočen',
   'fileCenter.statusPending': 'Dodano',
   'fileCenter.statusIndexing': 'Indeksiranje ...',
@@ -1244,7 +1474,8 @@ export default {
   'fileCenter.statusFailed': 'spodleteti',
   'fileCenter.chunkingTooltip': 'Motorji in načini razčlenjevanja (H = hierarhija)',
   'fileCenter.featureDisabledTitle': 'Prostor znanja ni omogočen',
-  'fileCenter.featureDisabledHint': 'Povzetki dokumentov so na voljo, ko je omogočena funkcija prostora znanja.',
+  'fileCenter.featureDisabledHint':
+    'Povzetki dokumentov so na voljo, ko je omogočena funkcija prostora znanja.',
   'fileCenter.createFailed': 'Paketa ni bilo mogoče ustvariti',
   'fileCenter.updateFailed': 'Posodobitev paketa ni uspela',
   'fileCenter.deleteFailed': 'Brisanje ni uspelo',
@@ -1253,10 +1484,14 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Zapri oris',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Vsebine vozlišča še ni',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'Inteligentna generacija AI',
-  'canvas.mindMapSideToolbar.outlineEditHint': 'Dvokliknite besedilo vozlišča, da ga neposredno spremenite v realnem času.',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Uporabite oris za urejanje strukture zemljevida, povlecite in spustite, da prilagodite vrstni red, in prilepite več vrstic, da jih dodate v serijah.',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Povlecite in spustite, da prilagodite vrstni red; postavite ga nad/pod vozlišče za transpozicijo sorodnika in ga postavite na sredino za podrejeno vozlišče',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Ko izberete vozlišče in prilepite več vrstic besedila, lahko vozlišča iste ravni dodajate v paketih',
+  'canvas.mindMapSideToolbar.outlineEditHint':
+    'Dvokliknite besedilo vozlišča, da ga neposredno spremenite v realnem času.',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Uporabite oris za urejanje strukture zemljevida, povlecite in spustite, da prilagodite vrstni red, in prilepite več vrstic, da jih dodate v serijah.',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Povlecite in spustite, da prilagodite vrstni red; postavite ga nad/pod vozlišče za transpozicijo sorodnika in ga postavite na sredino za podrejeno vozlišče',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Ko izberete vozlišče in prilepite več vrstic besedila, lahko vozlišča iste ravni dodajate v paketih',
   'canvas.mindMapPaste.inserted': 'Vstavljenih sorodnih vozlišč {count}',
   'canvas.mindMapPaste.truncated': 'Omejitev je presežena, vstavljenih je samo prvih 50 vrstic',
   'canvas.mindMapSideToolbar.realtimeSync': 'Sinhronizacija v realnem času',
@@ -1266,40 +1501,53 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'izbriši vejo',
   'canvas.mindMapSideToolbar.expandBranch': 'Razširi vejo',
   'canvas.mindMapSideToolbar.collapseBranch': 'zapri podružnico',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Na podlagi trenutne teme inteligentno razširite strukturo miselnega zemljevida v enem stavku.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Na podlagi trenutne teme inteligentno razširite strukturo miselnega zemljevida v enem stavku.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Odprite diagram votlega oklepaja',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Izstopite iz diagrama izdolbenega oklepaja',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Obnovi na celotno sliko',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'ikona obnovitve',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Obnovitev bo prepisala trenutno sliko s sliko pred vstopom v praznjenje. Izdolbena vozlišča bodo zapolnjena, besedilo, ki ste ga spremenili, pa bo prekrito. Nadaljevati?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Izberite metodo za ustvarjanje izdolbenega diagrama gradbenega odra, primernega za prakso in pregled v razredu.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Obnovitev bo prepisala trenutno sliko s sliko pred vstopom v praznjenje. Izdolbena vozlišča bodo zapolnjena, besedilo, ki ste ga spremenili, pa bo prekrito. Nadaljevati?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Izberite metodo za ustvarjanje izdolbenega diagrama gradbenega odra, primernega za prakso in pregled v razredu.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Pustite vse prazno',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Razen osrednje teme so vsa ostala vozlišča izdolbena, referenčni odgovori pa so prikazani pod diagramom.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Razen osrednje teme so vsa ostala vozlišča izdolbena, referenčni odgovori pa so prikazani pod diagramom.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Izdolbite vse vozle',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Naključno prazno',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Sistem samodejno naključno izdolbe približno 20 % vozlišč, referenčni odgovor pa je prikazan pod diagramom.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} vozlišča so bila izdolbena · Esc za zapiranje',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Sistem samodejno naključno izdolbe približno 20 % vozlišč, referenčni odgovor pa je prikazan pod diagramom.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} vozlišča so bila izdolbena · Esc za zapiranje',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Izdolbenje po meri',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Miška se spremeni v kladivo, kliknite na vozlišče, da ga izdolbete; znova kliknite za obnovitev.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Miška se spremeni v kladivo, kliknite na vozlišče, da ga izdolbete; znova kliknite za obnovitev.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Odprto · Izluščenih {count} vozlišč',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'V načinu izdolbenja · Kliknite vozlišče na platnu',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'V načinu izdolbenja · Kliknite vozlišče na platnu',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Način izločitve po meri',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Kliknite vozlišče, da ga izdolbete, kliknite znova, da obnovite · {count} je bil izdolben · Esc za izhod',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Kliknite vozlišče, da ga izdolbete, kliknite znova, da obnovite · {count} je bil izdolben · Esc za izhod',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Končaj',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Centralnega vozla in strukturnega vozla ni mogoče izdolbiti',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Centralnega vozla in strukturnega vozla ni mogoče izdolbiti',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Izdolbite vozlišča',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Naključno izdolbite vozlišča',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Obnovi besedilo vozlišča',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Skrij referenčne odgovore',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Ohranite referenčne odgovore',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Ko je zaprt, odgovor ni prikazan na platnu v območju za izločitev',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'Ko je zaprt, odgovor ni prikazan na platnu v območju za izločitev',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Canvas reference odgovori',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'pokazati',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'skriti',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Tipka za bližnjico: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Odprite MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Ustvarite učne liste z enim klikom, da bo pregled učinkovitejši',
-  'canvas.toolbar.learningSheetExportNudgeDesc': 'Izvozite slike ali datoteke PDF za tiskanje in skupno rabo s študenti za prakso.',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Ustvarite učne liste z enim klikom, da bo pregled učinkovitejši',
+  'canvas.toolbar.learningSheetExportNudgeDesc':
+    'Izvozite slike ali datoteke PDF za tiskanje in skupno rabo s študenti za prakso.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'vedel',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Ne opominjaj znova',
   'diagram.flow.newCause': 'novi razlogi',
@@ -1379,8 +1627,10 @@ export default {
   'editor.savedSuccess': 'shranjeno',
   'editor.saveNeedsLogin': 'Prijavite se in shranite',
   'editor.saveWaitForGeneration': 'Pred shranjevanjem počakajte, da se generiranje AI zaključi.',
-  'editor.saveBlockedSubgraphPreview': 'Sprejmite ali zavrzite predogled podslike AI pred shranjevanjem.',
-  'editor.saveBlockedCollabActive': 'Shranite spremembe po seji sodelovanja med sodelovanjem v živo',
+  'editor.saveBlockedSubgraphPreview':
+    'Sprejmite ali zavrzite predogled podslike AI pred shranjevanjem.',
+  'editor.saveBlockedCollabActive':
+    'Shranite spremembe po seji sodelovanja med sodelovanjem v živo',
   'editor.saveBlockedCollabGuest': 'Med sodelovanjem lahko shranjuje samo gostitelj',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Shranjevanje ni uspelo, poskusite znova',
@@ -1390,7 +1640,8 @@ export default {
   'editor.redo': 'Ponovi',
   'editor.saveDiagram': 'Shrani grafikon',
   'editor.selectDiagramType': 'Izberite vrsto grafikona',
-  'editor.slotsFull': 'Prostor je poln in samodejno shranjevanje ni možno. Izbrišite obstoječe ikone, da sprostite prostor.',
+  'editor.slotsFull':
+    'Prostor je poln in samodejno shranjevanje ni možno. Izbrišite obstoječe ikone, da sprostite prostor.',
   'editor.undo': 'Prekliči',
   'editor.zoomIn': 'povečati',
   'editor.zoomOut': 'pomanjšaj',
@@ -1415,6 +1666,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'mehurčasti grafikon',
   'landing.diagramGrid.circle_map.desc': 'Sodelavec',
   'landing.diagramGrid.circle_map.title': 'krožni diagram',
+  'landing.diagramGrid.comingSoon': 'Not available yet',
   'landing.diagramGrid.concept_map.desc': 'Gradnja sistema znanja',
   'landing.diagramGrid.concept_map.title': 'konceptualni zemljevid',
   'landing.diagramGrid.double_bubble_map.desc': 'primerjati in kontrastirati',
@@ -1430,7 +1682,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'drevesni diagram',
   'landing.diagramGrid.voice_notes.desc': 'Snemanje ustvarjenega zemljevida',
   'landing.diagramGrid.voice_notes.title': 'Glasovne beležke',
-  'landing.template.freePlaceholder': 'Opišite temo ali strukturne zahteve, kot so veje, koraki, kategorije ... ali izberite predlogo ilustracije spodaj',
+  'landing.template.freePlaceholder':
+    'Opišite temo ali strukturne zahteve, kot so veje, koraki, kategorije ... ali izberite predlogo ilustracije spodaj',
   'landing.template.slot.criterion': 'Kriteriji za razvrščanje',
   'landing.template.slot.event': 'dogodek',
   'landing.template.slot.itemA': 'Stvar A',
@@ -1453,7 +1706,8 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Sodelujte skupaj',
   'mindgraphLanding.import': 'uvoz',
   'mindgraphLanding.languageMenuTitle': 'Jezik (vmesnik, sinhroniziran z izhodom AI)',
-  'mindgraphLanding.inputPlaceholder': 'Opišite svojo ikono ali spodaj izberite določeno predlogo ikone ...',
+  'mindgraphLanding.inputPlaceholder':
+    'Opišite svojo ikono ali spodaj izberite določeno predlogo ikone ...',
   'mindgraphLanding.join': 'pridruži se',
   'mindgraphLanding.joinFailed': 'Pridružitev ni uspela',
   'mindgraphLanding.joinPresentationFailed': 'Pridružitev predstavitvi ni uspela',
@@ -1462,13 +1716,16 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Ni mogoče naložiti seje v kampusu',
   'mindgraphLanding.networkError': 'omrežna napaka',
   'mindgraphLanding.networkErrorJoin': 'Omrežna napaka, pridružitev ni uspela',
-  'mindgraphLanding.orgSessionsEmpty': 'Trenutno ni sej sodelovanja v kampusu, ki bi se jim lahko pridružili (sodelavci morajo imeti vklopljeno "sodelovanje v kampusu").',
+  'mindgraphLanding.orgSessionsEmpty':
+    'Trenutno ni sej sodelovanja v kampusu, ki bi se jim lahko pridružili (sodelavci morajo imeti vklopljeno "sodelovanje v kampusu").',
   'mindgraphLanding.participantsOnline': '{n} ljudi na spletu',
   'mindgraphLanding.schoolCollab': 'Sodelovanje v kampusu',
-  'mindgraphLanding.sharedCodeHint': 'Vnesite kodo povabila (xxx-xxx), da se pridružite seji sodelovanja druge strani.',
+  'mindgraphLanding.sharedCodeHint':
+    'Vnesite kodo povabila (xxx-xxx), da se pridružite seji sodelovanja druge strani.',
   'mindgraphLanding.sharedCollab': 'Sodelujte skupaj',
   'mindgraphLanding.joinDiagramEdit': 'Dodajte urejevalnik ikon',
-  'mindgraphLanding.welcome': '{username}Pozdravljeni, jaz sem pomočnik za diagram razmišljanja MindGraph AI',
+  'mindgraphLanding.welcome':
+    '{username}Pozdravljeni, jaz sem pomočnik za diagram razmišljanja MindGraph AI',
   'canvasPage.collabReconnecting': 'Ponovno povezovanje sodelovanja ...',
   'canvasPage.collabConnectionFailed': 'Povezava za sodelovanje je bila prekinjena.',
   'canvasPage.collabRetryConnection': 'poskusi ponovno',
@@ -1521,16 +1778,26 @@ export default {
   'canvas.ribbon.tabResearchHint': 'Sodelovanje znotraj šole in med šolami',
   'canvas.ribbon.tip.structure': 'Preklopi na uravnoteženo ali desno rastočo postavitev',
   'canvas.ribbon.tip.save': 'Shranite ta miselni zemljevid in posnemite zgodovinsko različico',
+  'canvas.ribbon.saveMenu': 'Save options',
+  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
+  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
+  'canvas.ribbon.saveToFolderNew': 'New folder and save',
+  'canvas.ribbon.savedToFolder': 'Saved to {name}',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Počistite platno in se vrnite na prazen zemljevid',
   'canvas.ribbon.tip.formatPainter': 'Kopirajte slog vozlišča in kliknite druga vozlišča',
   'canvas.ribbon.tip.appearance': 'Spremenite barve in slog zemljevida',
   'canvas.ribbon.tip.numbering': 'Pokaži ali skrij glavno številko podružnice',
   'canvas.ribbon.tip.insert': 'Dodajte vrstice odnosov, povzetke ali formule',
   'canvas.ribbon.tip.topicGenerate': 'Ustvarite celoten zemljevid iz osrednje teme',
-  'canvas.ribbon.tip.docGenerate': 'Naložite datoteko ali prilepite besedilo, da ustvarite zemljevid',
+  'canvas.ribbon.tip.docGenerate':
+    'Naložite datoteko ali prilepite besedilo, da ustvarite zemljevid',
   'canvas.ribbon.tip.webGenerate': 'Iskanje po spletnih straneh in ustvarjanje zemljevidov',
   'canvas.ribbon.tip.voiceSummary': 'Ustvari zemljevid po snemanju',
-  'canvas.ribbon.tip.waterfall': 'Priporočite veje za izbrano vozlišče - lahko jih povlečete na platno',
+  'canvas.ribbon.tip.waterfall':
+    'Priporočite veje za izbrano vozlišče - lahko jih povlečete na platno',
   'canvas.ribbon.tip.oneSentence': 'Opišite temo ali spremembo v enem stavku',
   'canvas.ribbon.tip.aiSubgraph': 'Razširite podvejo iz izbranega vozlišča',
   'canvas.ribbon.tip.addChild': 'Dodajte podtemo pod izbrano vozlišče',
@@ -1550,7 +1817,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1582,7 +1850,8 @@ export default {
   'canvas.ribbon.historyRenamed': 'Posnetek je bil preimenovan',
   'canvas.ribbon.historyRenameFailed': 'Preimenovanje ni uspelo, poskusite znova',
   'canvas.ribbon.historyDelete': 'Izbriši posnetek',
-  'canvas.ribbon.historyDeleteConfirm': 'Ali ste prepričani, da želite izbrisati »{name}«? Tega dejanja ni mogoče razveljaviti.',
+  'canvas.ribbon.historyDeleteConfirm':
+    'Ali ste prepričani, da želite izbrisati »{name}«? Tega dejanja ni mogoče razveljaviti.',
   'canvas.ribbon.historyEmpty': 'Po shranjevanju bo tukaj prikazana zgodovinska različica',
   'canvas.ribbon.historyRestoreUndo': 'Preden obnovite trenutno različico',
   'canvas.ribbon.groupDanger': 'ponastaviti',
@@ -1615,28 +1884,36 @@ export default {
   'canvas.ribbon.docGenerate': 'Generiranje dokumentov',
   'canvas.ribbon.webGenerate': 'Generiranje spletnih povezav',
   'canvas.ribbon.voiceSummary': 'Povzetek snemanja',
-  'canvas.ribbon.sourceLocked': 'Trenutni zemljevid je kot vir uporabil {source}. Preden spremenite način generiranja, ustvarite nov zemljevid.',
+  'canvas.ribbon.sourceLocked':
+    'Trenutni zemljevid je kot vir uporabil {source}. Preden spremenite način generiranja, ustvarite nov zemljevid.',
   'canvas.ribbon.sourceKind.doc': 'dokument',
   'canvas.ribbon.sourceKind.web': 'Spletna povezava',
   'canvas.ribbon.sourceKind.voice': 'snemanje',
   'canvas.ribbon.assocLine': 'povezana linija',
-  'canvas.ribbon.assocLineHint': 'Za povezavo kliknite drugo vozlišče. Esc ali prazno platno za preklic.',
-  'canvas.ribbon.assocLineSameSide': 'Asociacijske črte lahko povezujejo samo vozlišča na isti strani',
+  'canvas.ribbon.assocLineHint':
+    'Za povezavo kliknite drugo vozlišče. Esc ali prazno platno za preklic.',
+  'canvas.ribbon.assocLineSameSide':
+    'Asociacijske črte lahko povezujejo samo vozlišča na isti strani',
   'canvas.ribbon.assocLineDelete': 'Izbrišite povezane vrstice',
   'canvas.ribbon.summary': 'povzetek',
   'canvas.ribbon.insertImage': 'sliko',
   'canvas.ribbon.insertIcon': 'ikona',
   'canvas.ribbon.insertLink': 'Povezava',
   'canvas.ribbon.makeLearningSheet': 'Naredite učni list',
-  'canvas.ribbon.makeLearningSheetHint': 'Ustvarite učne liste z enim klikom, da bo pregled učinkovitejši',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Ustvarite učne liste z enim klikom, da bo pregled učinkovitejši',
   'canvas.dragPractice.toolbar': 'Vaja povleci in spusti',
-  'canvas.dragPractice.toolbarTip': 'Dokončanje povleci in spusti v razredu: neodvisno izdolbenje, vlečenje kosov besed nazaj v sliko za pregled',
+  'canvas.dragPractice.toolbarTip':
+    'Dokončanje povleci in spusti v razredu: neodvisno izdolbenje, vlečenje kosov besed nazaj v sliko za pregled',
   'canvas.dragPractice.title': 'Vaja povleci in spusti',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint':
+    'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint': 'Kliknite vozlišče, da bo prazno · {count} izbrano · Kliknite spodaj, da začnete, ko končate',
-  'canvas.dragPractice.pickThenStart': 'Kliknite na vozlišče, da ga nastavite kot prazen prostor, in nato na desni strani kliknite »Začni vajo«.',
+  'canvas.dragPractice.pickHint':
+    'Kliknite vozlišče, da bo prazno · {count} izbrano · Kliknite spodaj, da začnete, ko končate',
+  'canvas.dragPractice.pickThenStart':
+    'Kliknite na vozlišče, da ga nastavite kot prazen prostor, in nato na desni strani kliknite »Začni vajo«.',
   'canvas.dragPractice.start': 'Začni vaditi',
   'canvas.dragPractice.restart': 'ponovni zagon',
   'canvas.dragPractice.restarted': 'Vadba se je ponovno začela',
@@ -1644,12 +1921,15 @@ export default {
   'canvas.dragPractice.allDone': 'Vse opravljeno, super!',
   'canvas.dragPractice.needBlanks': 'Najprej izberite vsaj eno vadbeno mesto',
   'canvas.dragPractice.fullBlankTitle': 'izdolbi vse',
-  'canvas.dragPractice.fullBlankDesc': 'Pred začetkom obdržite osrednje vozlišče in nastavite vse ostalo na prazno.',
+  'canvas.dragPractice.fullBlankDesc':
+    'Pred začetkom obdržite osrednje vozlišče in nastavite vse ostalo na prazno.',
   'canvas.dragPractice.randomTitle': 'naključno votlo',
-  'canvas.dragPractice.randomDesc': 'Začnite tako, da naključno izberete nekaj vozlišč kot prosta mesta.',
+  'canvas.dragPractice.randomDesc':
+    'Začnite tako, da naključno izberete nekaj vozlišč kot prosta mesta.',
   'canvas.dragPractice.customTitle': 'Ročni klik',
   'canvas.dragPractice.customDesc': 'Za začetek vaje kliknite na prazen prostor na platnu',
-  'canvas.dragPractice.protectedNode': 'Osrednjih vozlišč ni mogoče uporabiti kot prostore za vadbo',
+  'canvas.dragPractice.protectedNode':
+    'Osrednjih vozlišč ni mogoče uporabiti kot prostore za vadbo',
   'canvas.dragPractice.emptyNode': 'Praznih vozlišč ni mogoče uporabiti kot reže za vadbo',
   'canvas.ribbon.selectTwoNodes': 'Najprej izberite dve vozlišči',
   'canvas.ribbon.insertComingSoon': 'Možnost vstavljanja bo kmalu na voljo',
@@ -1662,14 +1942,16 @@ export default {
   'canvas.ribbon.imageUrl': 'Naslov slike',
   'canvas.ribbon.imagePick': 'Izberite sliko',
   'canvas.ribbon.imageInvalid': 'Vnesite veljaven naslov slike ali izberite datoteko',
-  'canvas.ribbon.imageTooLarge': 'Slika je prevelika, spremenite v manjšo datoteko ali uporabite URL',
+  'canvas.ribbon.imageTooLarge':
+    'Slika je prevelika, spremenite v manjšo datoteko ali uporabite URL',
   'canvas.ribbon.imageConfirm': 'dodaj sliko',
   'canvas.ribbon.clearIcon': 'odstrani ikono',
   'canvas.ribbon.openLink': 'odpri povezavo',
   'canvas.ribbon.enlargeImage': 'Kliknite za povečavo slike',
   'canvas.ribbon.aiHero.doc.ribbon': 'Izpopolnjevanje dokumenta',
   'canvas.ribbon.aiHero.doc.title': 'Nalaganje dokumentov',
-  'canvas.ribbon.aiHero.doc.line1': 'Pretvorite dokumente v miselne zemljevide, da inteligentno izboljšate ključne točke',
+  'canvas.ribbon.aiHero.doc.line1':
+    'Pretvorite dokumente v miselne zemljevide, da inteligentno izboljšate ključne točke',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Spletna stran za branje zemljevida',
   'canvas.ribbon.aiHero.web.title': 'Transkripcija spletnih povezav',
@@ -1685,23 +1967,27 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'Uvozite pogovore in ustvarite zemljevide z enim klikom',
   'canvas.ribbon.aiHero.classroom.ribbon': 'artefakt učenja',
   'canvas.ribbon.aiHero.classroom.title': 'Odprite predavalnico za razmišljanje',
-  'canvas.ribbon.aiHero.classroom.line1': 'Naj se učitelj AI pogovarja z vami o tem miselnem zemljevidu',
+  'canvas.ribbon.aiHero.classroom.line1':
+    'Naj se učitelj AI pogovarja z vami o tem miselnem zemljevidu',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Izdolbite nosilec',
   'canvas.ribbon.aiHero.learningSheet.title': 'Diagram izdolbenega nosilca',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Izberite naključno ali prilagojeno izdolbljanje, primerno za vadbo in pregled v razredu',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Izberite naključno ali prilagojeno izdolbljanje, primerno za vadbo in pregled v razredu',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'nevihta možganov',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI možganska nevihta',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Izberite vozlišče za ustvarjanje predlogov za veje',
-  'canvas.ribbon.aiHero.brainstorm.line2': 'Označite ga in ga uporabite na zemljevidu ali povlecite na platno.',
+  'canvas.ribbon.aiHero.brainstorm.line2':
+    'Označite ga in ga uporabite na zemljevidu ali povlecite na platno.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Spremeni dialog',
   'canvas.ribbon.aiHero.oneSentence.title': 'Pogovorna modifikacija',
   'canvas.ribbon.aiHero.oneSentence.line1': 'Opišite temo ali zahtevo za spremembo v enem stavku',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Inteligentno ustvarjanje in prilagajanje zemljevidov',
   'canvas.ribbon.aiHero.link.ribbon': 'vstavite',
   'canvas.ribbon.aiHero.link.title': 'Dodaj povezavo',
-  'canvas.ribbon.aiHero.link.line1': 'Prikazno ime vozlišča, polni naslov je skrit v ikoni povezave',
+  'canvas.ribbon.aiHero.link.line1':
+    'Prikazno ime vozlišča, polni naslov je skrit v ikoni povezave',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'vstavite',
   'canvas.hero.image.title': 'dodaj sliko',
@@ -1713,15 +1999,18 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'vstavite',
   'canvas.hero.math.title': 'Vstavite formulo',
-  'canvas.hero.math.line1': 'Za vnos LaTeX uporabite tipkovnico s formulo in nato po potrditvi napišite vozlišče.',
+  'canvas.hero.math.line1':
+    'Za vnos LaTeX uporabite tipkovnico s formulo in nato po potrditvi napišite vozlišče.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'sodelovanje',
   'canvas.hero.collab.title': 'Spletno sodelovanje',
-  'canvas.hero.collab.line1': 'Omogočite sodelovanje znotraj šole ali sodelovanje s kodo povabila, da povabite kolege, da skupaj spreminjajo slike',
+  'canvas.hero.collab.line1':
+    'Omogočite sodelovanje znotraj šole ali sodelovanje s kodo povabila, da povabite kolege, da skupaj spreminjajo slike',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Izvozi',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1': 'Nastavite glavo učnega lista in možnosti papirja, predogled in izvoz',
+  'canvas.hero.worksheet.line1':
+    'Nastavite glavo učnega lista in možnosti papirja, predogled in izvoz',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galerija',
   'canvas.hero.slotFull.title': 'Galerija je polna',

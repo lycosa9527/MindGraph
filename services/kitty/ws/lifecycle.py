@@ -36,6 +36,7 @@ from services.kitty.infra.redis.kitty_session_redis import persist_kitty_live_fo
 from services.kitty.infra.scope.kitty_scope_access import user_may_access_kitty_scope
 from services.kitty.infra.scope.kitty_ws_scope import normalize_kitty_diagram_session_id
 from services.kitty.session.agent_state import kitty_agent_manager
+from services.kitty.session.device_hello import load_user_kitty_defaults
 from services.kitty.session.ops import (
     cleanup_voice_sessions_for_diagram_lane,
     create_voice_session,
@@ -353,6 +354,8 @@ async def start_kitty_session(
     voice_sessions[voice_session_id]["_kitty_client_mode"] = start_client_mode
     voice_sessions[voice_session_id]["_hub_session_id"] = hub_session_id
     voice_sessions[voice_session_id]["_hub_scope_revision"] = 0
+    kitty_defaults = await load_user_kitty_defaults(int(auth.current_user.id))
+    voice_sessions[voice_session_id]["_kitty_tts_enabled"] = bool(kitty_defaults.get("tts_enabled", True))
     await hub.set_kitty_runtime(
         hub_session_id,
         voice_session_id=voice_session_id,
@@ -410,9 +413,15 @@ async def start_kitty_session(
         connected=True,
     )
 
-    await safe_websocket_send(websocket, {"type": "connected", "session_id": voice_session_id})
-
     sess_row = voice_sessions.get(voice_session_id) or {}
+    await safe_websocket_send(
+        websocket,
+        {
+            "type": "connected",
+            "session_id": voice_session_id,
+            "tts_enabled": sess_row.get("_kitty_tts_enabled") is not False,
+        },
+    )
     is_canvas_owner = sess_row.get("_kitty_canvas_owner") is True
     lane = "mobile" if start_client_lane == "mobile" else "desktop"
     await get_kitty_session_manager().attach(

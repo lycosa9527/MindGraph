@@ -6,7 +6,19 @@ import { computed } from 'vue'
 
 import { storeToRefs } from 'pinia'
 
-import { ChevronLeft, ChevronRight, Pause, Play, Square, Volume2, VolumeX } from '@lucide/vue'
+import {
+  ChevronLeft,
+  ChevronRight,
+  FoldVertical,
+  Maximize2,
+  Minimize2,
+  Pause,
+  Play,
+  Square,
+  UnfoldVertical,
+  Volume2,
+  VolumeX,
+} from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import KittyBlackCatMascot from '@/components/kitty/KittyBlackCatMascot.vue'
@@ -19,6 +31,7 @@ import {
   requestClassroomStop,
   requestClassroomTogglePause,
 } from '@/composables/mindMap/classroomCommands'
+import { useMindClassroomCaptionLayout } from '@/composables/mindMap/useMindClassroomCaptionLayout'
 import { PRESENTATION_Z } from '@/config/uiConfig'
 import { useMindClassroomStore } from '@/stores'
 
@@ -45,6 +58,20 @@ const progressPercent = computed(() => Math.round(progress.value * 100))
 
 const isPaused = computed(() => status.value === 'paused')
 
+const { isShort, isHidden, toggleShort, toggleMinimize } = useMindClassroomCaptionLayout()
+
+const shortLabel = computed(() =>
+  isShort.value
+    ? t('canvas.mindClassroom.lecture.captionExpand')
+    : t('canvas.mindClassroom.lecture.captionShort')
+)
+
+const minimizeLabel = computed(() =>
+  isHidden.value
+    ? t('canvas.mindClassroom.lecture.captionShow')
+    : t('canvas.mindClassroom.lecture.captionHide')
+)
+
 const kittyState = computed<KittyAgentState>(() => {
   if (isPaused.value) return 'idle'
   if (narrating.value && voiceEnabled.value) return 'speaking'
@@ -56,18 +83,33 @@ const kittyState = computed<KittyAgentState>(() => {
 <template>
   <div
     class="mc-lecture-overlay"
+    :class="{ 'mc-lecture-overlay--short': isShort }"
     :style="{ zIndex: PRESENTATION_Z.TIMER_OVERLAY - 1 }"
     role="region"
     :aria-label="regionLabel"
   >
-    <div class="mc-lecture-overlay__caption">
+    <p
+      v-if="isHidden"
+      class="sr-only"
+      aria-live="polite"
+    >
+      {{ currentStep?.caption }}
+    </p>
+    <div
+      v-else
+      class="mc-lecture-overlay__caption"
+      data-testid="mind-classroom-caption"
+    >
       <div
         class="mc-lecture-overlay__kitty"
         aria-hidden="true"
       >
         <KittyBlackCatMascot :agent-state="kittyState" />
       </div>
-      <div class="mc-lecture-overlay__meta">
+      <div
+        v-if="!isShort"
+        class="mc-lecture-overlay__meta"
+      >
         <span class="mc-lecture-overlay__badge">
           <I18nText k="canvas.mindClassroom.title" />
         </span>
@@ -78,6 +120,7 @@ const kittyState = computed<KittyAgentState>(() => {
       </p>
       <p
         class="mc-lecture-overlay__text"
+        :class="{ 'mc-lecture-overlay__text--short': isShort }"
         aria-live="polite"
       >
         {{ currentStep?.caption }}
@@ -165,6 +208,46 @@ const kittyState = computed<KittyAgentState>(() => {
 
       <button
         type="button"
+        class="mc-ctrl"
+        :class="{ 'mc-ctrl--active': isShort }"
+        data-testid="mind-classroom-caption-short"
+        :aria-pressed="isShort"
+        :aria-label="shortLabel"
+        :title="shortLabel"
+        @click="toggleShort()"
+      >
+        <UnfoldVertical
+          v-if="isShort"
+          class="h-4 w-4"
+        />
+        <FoldVertical
+          v-else
+          class="h-4 w-4"
+        />
+      </button>
+
+      <button
+        type="button"
+        class="mc-ctrl"
+        :class="{ 'mc-ctrl--active': isHidden }"
+        data-testid="mind-classroom-caption-minimize"
+        :aria-pressed="isHidden"
+        :aria-label="minimizeLabel"
+        :title="minimizeLabel"
+        @click="toggleMinimize()"
+      >
+        <Maximize2
+          v-if="isHidden"
+          class="h-4 w-4"
+        />
+        <Minimize2
+          v-else
+          class="h-4 w-4"
+        />
+      </button>
+
+      <button
+        type="button"
         class="mc-ctrl mc-ctrl--stop"
         :aria-label="t('canvas.mindClassroom.lecture.stop')"
         :title="t('canvas.mindClassroom.lecture.stop')"
@@ -202,6 +285,10 @@ const kittyState = computed<KittyAgentState>(() => {
     0 2px 8px rgb(15 23 42 / 0.06);
   backdrop-filter: blur(12px);
   overflow: visible;
+}
+
+.mc-lecture-overlay--short .mc-lecture-overlay__caption {
+  padding: 10px 14px 8px;
 }
 
 .mc-lecture-overlay__kitty {
@@ -270,6 +357,13 @@ const kittyState = computed<KittyAgentState>(() => {
   color: #0f172a;
 }
 
+.mc-lecture-overlay--short .mc-lecture-overlay__title {
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .mc-lecture-overlay__text {
   margin: 0;
   font-size: 13px;
@@ -279,12 +373,25 @@ const kittyState = computed<KittyAgentState>(() => {
   overflow: auto;
 }
 
+.mc-lecture-overlay__text--short {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+  max-height: none;
+}
+
 .mc-lecture-overlay__progress {
   margin-top: 10px;
   height: 3px;
   border-radius: 999px;
   background: #e2e8f0;
   overflow: hidden;
+}
+
+.mc-lecture-overlay--short .mc-lecture-overlay__progress {
+  margin-top: 6px;
 }
 
 .mc-lecture-overlay__progress-fill {
@@ -326,6 +433,12 @@ const kittyState = computed<KittyAgentState>(() => {
 .mc-ctrl:hover:not(:disabled) {
   background: #f1f5f9;
   color: #0f172a;
+}
+
+.mc-ctrl--active,
+.mc-ctrl--active:hover:not(:disabled) {
+  background: #ecfeff;
+  color: #0e7490;
 }
 
 .mc-ctrl:disabled {

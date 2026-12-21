@@ -9,6 +9,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { Home, LayoutGrid, Lightbulb, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
+import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import DiagramPreviewSvg from '@/components/mindgraph/DiagramPreviewSvg.vue'
 import LlmPhaseRing from '@/components/shared/LlmPhaseRing.vue'
 import {
@@ -44,6 +45,7 @@ import {
   LANDING_PROMPT_EXAMPLE_KEYS,
   LANDING_PROMPT_MAX_LENGTH,
   type LandingPromptExampleKey,
+  isLandingDiagramComingSoon,
   quickAccessDiagramCards,
 } from '@/config/landingQuickAccess'
 import {
@@ -122,6 +124,7 @@ async function goGallery(event: MouseEvent): Promise<void> {
 }
 
 async function openDiagram(diagramType: DiagramType): Promise<void> {
+  if (isLandingDiagramComingSoon(diagramType)) return
   if (deliverTrainingDeckNavigation({ pageKey: 'canvas', diagramType })) return
   const onCanvas = route.path === '/canvas'
   if (quickAccessReplaceNeedsConfirm(onCanvas, canvasDirty.value)) {
@@ -429,27 +432,59 @@ onUnmounted(() => {
         class="qa-remote__grid"
         role="group"
       >
-        <button
+        <template
           v-for="card in quickAccessDiagramCards"
           :key="card.type"
-          type="button"
-          class="qa-remote__tool"
-          :data-testid="`quick-access-diagram-${card.type}`"
-          @click="openDiagram(card.type)"
         >
-          <span
-            class="qa-remote__icon"
-            aria-hidden="true"
+          <I18nTooltip
+            v-if="card.comingSoon"
+            k="landing.diagramGrid.comingSoon"
+            :trigger="['hover', 'click']"
           >
-            <DiagramPreviewSvg :type="card.type" />
-          </span>
-          <span class="qa-remote__label">
-            <I18nText
-              :k="card.titleKey"
-              dense
-            />
-          </span>
-        </button>
+            <span class="qa-remote__tool-wrap">
+              <button
+                type="button"
+                class="qa-remote__tool"
+                disabled
+                aria-disabled="true"
+                :data-testid="`quick-access-diagram-${card.type}`"
+              >
+                <span
+                  class="qa-remote__icon"
+                  aria-hidden="true"
+                >
+                  <DiagramPreviewSvg :type="card.type" />
+                </span>
+                <span class="qa-remote__label">
+                  <I18nText
+                    :k="card.titleKey"
+                    dense
+                  />
+                </span>
+              </button>
+            </span>
+          </I18nTooltip>
+          <button
+            v-else
+            type="button"
+            class="qa-remote__tool"
+            :data-testid="`quick-access-diagram-${card.type}`"
+            @click="openDiagram(card.type)"
+          >
+            <span
+              class="qa-remote__icon"
+              aria-hidden="true"
+            >
+              <DiagramPreviewSvg :type="card.type" />
+            </span>
+            <span class="qa-remote__label">
+              <I18nText
+                :k="card.titleKey"
+                dense
+              />
+            </span>
+          </button>
+        </template>
       </div>
       <div
         v-else

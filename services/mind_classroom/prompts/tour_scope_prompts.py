@@ -17,7 +17,7 @@ _BRIEFS_ZH = {
     "main_branch": (
         "巡讲粒度：按主分支。"
         "一步对应清单里一个一级分支；子点不拆步，都留在父支 caption 里。"
-        "overview：点名主题，按 nodes[].place 报一级分支方位，不展开子点。"
+        "overview：一句，只点名主题。一级分支留到各自那一步，不在开场报名单。"
         "branch：点名+方位+定调；子点覆盖面听 tone_brief（精读可只挑关系近的两三点）。"
         "支末不要预告下一支。"
         "closing：把已走分支收成轮廓，不要新知识点。"
@@ -26,7 +26,7 @@ _BRIEFS_ZH = {
     "each_node": (
         "巡讲粒度：逐个节点。"
         "清单里每个节点一步，不要跳过叶子。"
-        "overview：点名主题，按 place 报一级分支方位，不展开子点。"
+        "overview：一句，只点名主题。一级分支留到各自那一步，不在开场报名单。"
         "stop=trunk：只做点名+方位+定调，并说清子点怎么挂在这一支上；不要展开子点细节。"
         "stop=leaf：只讲本节点。用 parent_text / sibling_texts 讲关系；细节深度听 tone_brief。"
         "不要预告下一站。"
@@ -38,7 +38,7 @@ _BRIEFS_EN = {
     "main_branch": (
         "Tour scope: main branches. "
         "One step per first-level branch; children stay in the parent caption. "
-        "Overview names the topic and first-level places — no child dump. "
+        "Overview is one sentence: name the topic only. First-level branches wait for their own steps. "
         "A branch names place and frames the question; how many children you cover "
         "follows tone_brief (close reading may pick two or three related ones). "
         "Do not preview the next branch. "
@@ -48,7 +48,7 @@ _BRIEFS_EN = {
     "each_node": (
         "Tour scope: node by node. "
         "One step per listed node; do not skip leaves. "
-        "Overview names the topic and first-level places. "
+        "Overview is one sentence: name the topic only. First-level nodes wait for their own steps. "
         "stop=trunk: name, place, frame, and how children hang off this branch — "
         "no child detail. "
         "stop=leaf: this node only; use parent_text / sibling_texts for relations; "

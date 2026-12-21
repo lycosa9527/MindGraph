@@ -334,5 +334,8 @@ export default {
   'sidebar.resource.empty': '暫無資源',
   'sidebar.resource.searchEmpty': '沒有匹配的資源',
   'sidebar.resource.searchPlaceholder': '搜索資源名稱、關鍵詞',
+  'sidebar.resource.viewMode': '顯示方式',
+  'sidebar.resource.viewThumbnail': '縮略圖',
+  'sidebar.resource.viewList': '列表',
   'sidebar.resource.sectionEmpty': '這一類還沒有',
 } as const

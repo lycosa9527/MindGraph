@@ -123,7 +123,7 @@ async def test_grounding_is_private_and_usage_is_recorded(chat: ChatDoubles, cap
     assert sent["user_id"] == sent["inputs"]["mg_dify_user"]
     assert sent["auto_generate_name"] is False
     context = sent["inputs"]["mg_diagram"]
-    assert all(value in context for value in ("课程标题", "63500 ms", "第一句话", "[01:02]", _PRIVATE))
+    assert all(value in context for value in ("课程标题", "63500 ms", "第一句话", "[01:02]", _PRIVATE, "Markdown"))
     assert _QUESTION not in context
     assert _PRIVATE not in str(events) + caplog.text + str(chat.activity.call_args)
     assert {"event": "message", "answer": "初稿"} in events

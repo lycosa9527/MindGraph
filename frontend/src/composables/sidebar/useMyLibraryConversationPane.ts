@@ -22,6 +22,7 @@ import {
 } from '@/composables/queries/useMindmateFolderQueries'
 import { matchesSearchQuery } from '@/composables/sidebar/myResourceLibrary'
 import { promptLibraryName } from '@/composables/sidebar/promptLibraryName'
+import { useLibraryConversationPreview } from '@/composables/sidebar/useLibraryConversationPreview'
 import { useLibraryFolderDrag } from '@/composables/sidebar/useLibraryFolderDrag'
 import { conversationsInFolder } from '@/composables/sidebar/useMindmateArchiveHistory'
 import { useMindMateStore } from '@/stores'
@@ -44,10 +45,15 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
   const notify = useNotifications()
   const mindMateStore = useMindMateStore()
   const {
-    data: conversationsData,
+    data: fullConversations,
     isLoading: conversationsLoading,
     isError: conversationsLoadFailed,
   } = useConversations()
+  const { preview: previewConversations, ensurePreview } = useLibraryConversationPreview()
+  const conversationsData = computed(() => fullConversations.value ?? previewConversations.value)
+  if (!fullConversations.value) {
+    void ensurePreview()
+  }
   const { data: pinnedData } = usePinnedConversations()
   const {
     data: folderData,
@@ -108,7 +114,12 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
   const styleFolder = computed(
     () => folders.value.find((folder) => folder.id === styleFolderId.value) ?? null
   )
-  const isLoading = computed(() => conversationsLoading.value || foldersLoading.value)
+  const isLoading = computed(
+    () =>
+      (conversationsLoading.value && (conversationsData.value?.length ?? 0) === 0) ||
+      foldersLoading.value
+  )
+  const catalogComplete = computed(() => !conversationsLoading.value && !foldersLoading.value)
   const hasContent = computed(() => conversations.value.length > 0 || folders.value.length > 0)
 
   watch(enteredFolder, (folder) => {
@@ -441,6 +452,7 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
     styleFolder,
     unfiled,
     isLoading,
+    catalogComplete,
     hasContent,
     conversationsLoadFailed,
     foldersLoadFailed,

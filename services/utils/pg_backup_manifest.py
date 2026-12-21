@@ -137,3 +137,23 @@ def build_pg_dump_manifest(
         logger.warning("Could not collect manifest table stats: %s", exc)
 
     return manifest
+
+
+def compare_manifest_row_counts(
+    expected_counts: dict[str, int],
+    actual_counts: dict[str, int],
+) -> tuple[list[str], list[tuple[str, int, int]], list[str]]:
+    """Compare restored counts with a dump manifest.
+
+    Returns (missing_tables, mismatches, extra_tables).
+    """
+    missing_tables: list[str] = []
+    count_mismatches: list[tuple[str, int, int]] = []
+    for table, expected in expected_counts.items():
+        actual = actual_counts.get(table, -1)
+        if actual == -1:
+            missing_tables.append(table)
+        elif actual != expected:
+            count_mismatches.append((table, expected, actual))
+    extra_tables = sorted(set(actual_counts) - set(expected_counts))
+    return missing_tables, count_mismatches, extra_tables

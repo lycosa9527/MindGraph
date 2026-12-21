@@ -8,7 +8,7 @@ import {
 } from '@/config/canvasExportMenu'
 import { specHasSecondaryText } from '@/diagramBilingual/mirror'
 import { authFetch } from '@/utils/api'
-import { type DeliverExportResult, deliverExportFile } from '@/utils/deliverExportFile'
+import { type DeliverExportResult, deliverCanvasExportFile } from '@/utils/deliverExportFile'
 import {
   compressRasterDataUrlForA4Pdf,
   fitImageRectOnA4Page,
@@ -112,7 +112,7 @@ async function downloadSavedDiagramMg(
   const json = JSON.stringify(spec)
   const bytes = await encodeMgFileContents(json, specHasSecondaryText(spec) ? '2.0' : '1.1')
   const blob = new Blob([new Uint8Array(bytes)], { type: 'application/octet-stream' })
-  return deliverExportFile(blob, savedDiagramMgFilename(title, fallbackTitle))
+  return deliverCanvasExportFile(blob, savedDiagramMgFilename(title, fallbackTitle))
 }
 
 export function libraryExportSuccessKey(format: string): string {
@@ -141,15 +141,15 @@ export async function downloadSavedDiagram(
   }
   const png = await fetchSavedDiagramPng(spec, diagramType)
   if (format === 'png') {
-    return deliverExportFile(png, savedDiagramExportFilename(title, fallbackTitle, 'png'))
+    return deliverCanvasExportFile(png, savedDiagramExportFilename(title, fallbackTitle, 'png'))
   }
   if (format === 'svg') {
     const svg = await pngBlobToSvgBlob(png)
-    return deliverExportFile(svg, savedDiagramExportFilename(title, fallbackTitle, 'svg'))
+    return deliverCanvasExportFile(svg, savedDiagramExportFilename(title, fallbackTitle, 'svg'))
   }
   if (format === 'pdf_landscape' || format === 'pdf_portrait') {
     const pdf = await pngBlobToPdfBlob(png, format)
-    return deliverExportFile(pdf, savedDiagramExportFilename(title, fallbackTitle, 'pdf'))
+    return deliverCanvasExportFile(pdf, savedDiagramExportFilename(title, fallbackTitle, 'pdf'))
   }
   throw new Error(`Unknown export format: ${format}`)
 }

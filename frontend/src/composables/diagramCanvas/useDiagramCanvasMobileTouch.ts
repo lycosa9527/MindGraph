@@ -8,6 +8,7 @@ import {
 } from '@/composables/diagramCanvas/conceptMapLinkChaseState'
 import type { useBranchMoveDrag } from '@/composables/editor/useBranchMoveDrag'
 import { ZOOM } from '@/config/uiConfig'
+import { type BoardMarqueeSession, createBoardMarqueeSession } from '@/utils/canvasBoardMarquee'
 import {
   type NodeScreenRect,
   type NodeSlashHit,
@@ -144,6 +145,10 @@ export function useDiagramCanvasMobileTouch(options: {
   allowMouseSlash?: () => boolean
   /** Snapshot in progress: ignore pan, pinch, and slash until the capture ends. */
   canvasFrozen?: () => boolean
+  /** Tablet / board: one finger on empty canvas box-selects. */
+  canFingerBoxSelect?: () => boolean
+  selectNodes?: (ids: string[]) => void
+  clearSelection?: () => void
 }): {
   setupMobileTouchZoom: () => void
   mobileTouchCleanup: Ref<(() => void) | null>
@@ -161,6 +166,9 @@ export function useDiagramCanvasMobileTouch(options: {
     boardGestures,
     slashGestures,
     canvasFrozen,
+    canFingerBoxSelect,
+    selectNodes,
+    clearSelection,
   } = options
   const mobileTouchCleanup = ref<(() => void) | null>(null)
 
@@ -194,6 +202,7 @@ export function useDiagramCanvasMobileTouch(options: {
 
     let multiStart = false
     let slashStroke: SlashStroke | null = null
+    const boardMarquee: BoardMarqueeSession = createBoardMarqueeSession(el)
 
     function slashGesturesEnabled(): boolean {
       if (slashGestures) return slashGestures()
@@ -270,6 +279,7 @@ export function useDiagramCanvasMobileTouch(options: {
     function beginTwoFinger(t0: Touch, t1: Touch): void {
       singleFingerPaneSession = null
       slashStroke = null
+      boardMarquee.cancel()
       isPanning = false
       clearLongPress()
       isPinching = true
@@ -329,6 +339,7 @@ export function useDiagramCanvasMobileTouch(options: {
       singleFingerPaneSession = null
       multiStart = false
       slashStroke = null
+      boardMarquee.cancel()
     }
 
     /** Commit a node cut. Down deletes, up adds a child, sideways adds a sibling. */
@@ -532,6 +543,15 @@ export function useDiagramCanvasMobileTouch(options: {
         if (Math.hypot(dx, dy) > PANE_TAP_MAX_MOVE_PX) {
           singleFingerPaneSession.hasMoved = true
           clearLongPress()
+          if (canFingerBoxSelect?.() && !boardMarquee.active()) {
+            clearSelection?.()
+            boardMarquee.begin(panStartX, panStartY)
+          }
+          if (boardMarquee.active()) {
+            e.preventDefault()
+            e.stopPropagation()
+            boardMarquee.move(e.touches[0].clientX, e.touches[0].clientY)
+          }
         }
       }
 
@@ -554,6 +574,7 @@ export function useDiagramCanvasMobileTouch(options: {
             singleFingerPaneSession.hasMoved = true
             clearLongPress()
           }
+          boardMarquee.cancel()
         }
       }
     }
@@ -607,6 +628,14 @@ export function useDiagramCanvasMobileTouch(options: {
           resetAllGestureState()
           return
         }
+      }
+
+      if (e.touches.length === 0 && boardMarquee.active()) {
+        const ids = boardMarquee.finish(collectNodeScreenRects(el)) ?? []
+        if (ids.length > 0) selectNodes?.(ids)
+        else clearSelection?.()
+        resetAllGestureState()
+        return
       }
 
       const lifted = e.changedTouches[0]

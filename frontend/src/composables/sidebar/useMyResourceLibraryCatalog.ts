@@ -29,8 +29,10 @@ import {
   matchesSearchQuery,
   sortResourcesByTime,
 } from '@/composables/sidebar/myResourceLibrary'
+import { useLibraryConversationPreview } from '@/composables/sidebar/useLibraryConversationPreview'
 import { useAuthStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
+import { learningSheetLibraryMeta } from '@/utils/learningSheetLibraryMeta'
 import { type LibraryLearningSheet, listLibraryLearningSheets } from '@/utils/libraryLearningSheets'
 import { MINDMATE_COLLAB_LIBRARY_CHANGED_EVENT } from '@/utils/mindmateSeminarLibrarySave'
 
@@ -54,10 +56,16 @@ export function useMyResourceLibraryCatalog() {
   const queryClient = useQueryClient()
   const savedDiagramsStore = useSavedDiagramsStore()
   const {
-    data: conversationsData,
+    data: fullConversations,
     isLoading: conversationsLoading,
     isError: conversationsLoadFailed,
   } = useConversations()
+  const {
+    preview: previewConversations,
+    ensurePreview,
+    clearPreview,
+  } = useLibraryConversationPreview()
+  const conversationsData = computed(() => fullConversations.value ?? previewConversations.value)
   const { data: pinnedData } = usePinnedConversations()
   const { data: conversationFolders, isError: conversationFoldersLoadFailed } = useMindmateFolders()
 
@@ -229,6 +237,13 @@ export function useMyResourceLibraryCatalog() {
     ].join(' ')
   }
 
+  const catalogComplete = computed(
+    () =>
+      !savedDiagramsStore.isLoading &&
+      !conversationsLoading.value &&
+      !seminarsLoading.value &&
+      !sheetsLoading.value
+  )
   const visibleResources = computed(() =>
     resources.value.filter((item) => {
       if (filter.value === 'seminar' && item.kind === 'seminar') {
@@ -244,8 +259,8 @@ export function useMyResourceLibraryCatalog() {
   const mixedResources = computed(() => sortResourcesByTime(visibleResources.value))
   const isLoading = computed(
     () =>
-      savedDiagramsStore.isLoading ||
-      conversationsLoading.value ||
+      (savedDiagramsStore.isLoading && savedDiagramsStore.diagrams.length === 0) ||
+      (conversationsLoading.value && (conversationsData.value?.length ?? 0) === 0) ||
       seminarsLoading.value ||
       sheetsLoading.value
   )
@@ -274,10 +289,14 @@ export function useMyResourceLibraryCatalog() {
 
   function itemMeta(item: LibraryResource): string {
     const seminar = seminarOf(item)
+    const time = formatStamp(item.updatedAt)
+    if (item.kind === 'learning_sheet') {
+      const sheet = sheetOf(item)
+      return learningSheetLibraryMeta(kindLabel(item.kind), sheet?.file_format ?? 'pdf', time)
+    }
     const source = seminar
       ? seminarTypeLabel(seminar)
       : diagramTypeLabel(item) || kindLabel(item.kind)
-    const time = formatStamp(item.updatedAt)
     return time ? `${source} | ${time}` : source
   }
 
@@ -398,7 +417,11 @@ export function useMyResourceLibraryCatalog() {
       sheets.value = []
       seminarsLoadFailed.value = false
       sheetsLoadFailed.value = false
+      clearPreview()
       return
+    }
+    if (!fullConversations.value) {
+      void ensurePreview()
     }
     void savedDiagramsStore.fetchDiagrams()
     void loadSeminars()
@@ -440,6 +463,7 @@ export function useMyResourceLibraryCatalog() {
     conversationFolders,
     conversationFoldersLoadFailed,
     seminars,
+    seminarsLoading,
     seminarsLoadFailed,
     diagramsLoadFailed: computed(() => Boolean(savedDiagramsStore.error)),
     diagramFoldersLoadFailed: computed(() => savedDiagramsStore.foldersLoadFailed),
@@ -454,6 +478,7 @@ export function useMyResourceLibraryCatalog() {
     mixedResources,
     visibleGroups,
     isLoading,
+    catalogComplete,
     hasAny,
     isSearching,
     hasVisible,

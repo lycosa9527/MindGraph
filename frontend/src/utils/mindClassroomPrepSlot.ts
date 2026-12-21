@@ -1,6 +1,7 @@
 /**
  * Per-diagram (and per-LLM) launch-prep snapshots for 思维讲堂.
  */
+import { MIND_CLASSROOM_SCRIPT_REV } from '@/config/mindClassroom'
 import type { DiagramNode } from '@/types'
 import type { MindClassroomLectureStep } from '@/utils/mindClassroomScript'
 import { resolveMindMapIdentityId } from '@/utils/mindMapIdentityMigrate'
@@ -137,6 +138,14 @@ export function classroomPrepFitsLiveView(
     return resolveMindMapIdentityId(id, live as DiagramNode[]) != null
   }).length
   return hits * 2 >= specNodeIds.length
+}
+
+export function classroomJobScriptRevMatches(
+  settings: Record<string, unknown> | undefined
+): boolean {
+  if (!settings) return false
+  const stored = typeof settings.script_rev === 'string' ? settings.script_rev.trim() : ''
+  return stored === MIND_CLASSROOM_SCRIPT_REV
 }
 
 export function classroomJobLlmModelMatches(

@@ -38,7 +38,7 @@ import os
 import subprocess
 import threading
 import uuid
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -915,7 +915,7 @@ def create_backup() -> bool:
         logger.warning("[Backup] Not using PostgreSQL database, skipping backup")
         return False
 
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    timestamp = datetime.now(tz=UTC).strftime("%Y%m%d_%H%M%S_%f")
     backup_path = BACKUP_DIR / f"mindgraph.postgresql.{timestamp}.dump"
 
     logger.info("[Backup] Starting PostgreSQL backup...")
