@@ -6,11 +6,13 @@ import type { FaceChatTemplateId } from '@/utils/seminarFaceChatReview'
 
 export async function requestFaceChatTemplateDraft(input: {
   sessionId: string
-  template: FaceChatTemplateId | 'timeline' | 'verbatim'
+  template: FaceChatTemplateId | 'timeline' | 'verbatim' | 'live'
   language: string
   zh: boolean
   speakers: string
   transcript: string
+  topic?: string
+  goals?: string[]
   signal?: AbortSignal
 }): Promise<string> {
   const payload = await apiRequestJson<{ text?: string }>(
@@ -23,6 +25,8 @@ export async function requestFaceChatTemplateDraft(input: {
         speakers: input.speakers,
         transcript: input.transcript,
         template: input.template,
+        topic: input.topic ?? '',
+        goals: input.goals ?? [],
       }),
       signal: input.signal,
     }

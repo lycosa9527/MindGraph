@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+> **Face-to-face seminar recording keeps a live transcript, writes three-minute notes, and lets each speaker correct only their own lines.**
+
+### Added
+
+- **记录面聊** — During recording, the left column shows the live transcript and the right column stays on 正在倾听记录中，每三分钟输出小结. 立即小结 writes the current slice at once. After stop, 编辑逐字稿 lets a speaker change only the lines named as themselves. The generated summary stays read-only, and the minutes pane can scroll.
+- **三分钟小结** — Each live note asks for a short summary of the current slice. If that draft is unavailable, the same request falls back to the teaching-research summary.
+
+### Fixed
+
+- **面聊逐字稿** — Speaker callbacks that resend the full sentence list replace the transcript instead of appending the same paragraph again. The same speaker saying the same line twice is kept once.
+- **说话人面板** — After a teacher is chosen, the speaker panel can be closed.
+
+### Tests
+
+- [`frontend/tests/seminarFaceChatReview.spec.ts`](frontend/tests/seminarFaceChatReview.spec.ts) and [`frontend/tests/voiceNotesTranscript.spec.ts`](frontend/tests/voiceNotesTranscript.spec.ts) cover live-note text, a revised transcript prefix, and a repeated speaker line.
+- [`tests/test_tencent_asr_v2.py`](tests/test_tencent_asr_v2.py) and [`tests/test_face_chat_template_prompts.py`](tests/test_face_chat_template_prompts.py) cover a resent sentence list and the live summary prompt.
+
 ## [5.180.287] - 2026-12-22
 
 > **Canvas gestures, library browsing, and lecture captions are easier to control. Concept maps stay on the gallery and stay closed for new blank canvases.**

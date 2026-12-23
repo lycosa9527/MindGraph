@@ -5,6 +5,7 @@
 import type { VoiceNotesTurn } from '@/utils/voiceNotesTranscript'
 
 export const FACE_CHAT_TEMPLATE_IDS = [
+  'jiaoyan',
   'graphic',
   'study',
   'report',
@@ -61,10 +62,20 @@ export type FaceChatVerbatimLine = {
   speaker: string
   stamp: string
   text: string
+  turnIndex: number
 }
 
-const DECISION = /确认|确定|敲定|决定|约定|明确/
+const DECISION = /确认|确定|敲定|决定|约定|明确|必达/
+const OPEN_POINT = /还没|未决|存疑|要不要|悬着/
+const FOLLOW_UP = /下周|会后|试讲|试上|补到|待办|我来/
 const TEMPLATE_TITLE_KEYS: Record<Exclude<FaceChatTemplateId, 'graphic'>, string[]> = {
+  jiaoyan: [
+    'mindmate.faceChat.section.goals',
+    'mindmate.faceChat.section.consensus',
+    'mindmate.faceChat.section.open',
+    'mindmate.faceChat.section.voices',
+    'mindmate.faceChat.section.tasks',
+  ],
   study: [
     'mindmate.faceChat.section.notes',
     'mindmate.faceChat.section.examples',
@@ -144,19 +155,79 @@ export function faceChatVerbatimLines(
 ): FaceChatVerbatimLine[] {
   const needle = query.trim().toLowerCase()
   const lines: FaceChatVerbatimLine[] = []
-  for (const turn of committedTurns(turns)) {
+  turns.forEach((turn, turnIndex) => {
+    if (!turn.text.trim() || turn.live) return
     const text = turn.text.trim()
     const speaker = speakerLine(turn, labelForSpeakerId)
     if (needle && !text.toLowerCase().includes(needle) && !speaker.toLowerCase().includes(needle)) {
-      continue
+      return
     }
     lines.push({
       speaker,
       stamp: formatFaceChatStamp(turn.startTime),
       text,
+      turnIndex,
     })
-  }
+  })
   return lines
+}
+
+const LIVE_SUMMARY_MS = 180_000
+
+export type FaceChatLiveSummary = {
+  stamp: string
+  text: string
+}
+
+export { LIVE_SUMMARY_MS }
+
+/** Spoken lines inside one recording window, for the live summary request. */
+export function faceChatSliceTranscript(
+  turns: VoiceNotesTurn[],
+  labelForSpeakerId: (speakerId: number) => string,
+  fromMs: number,
+  toMs: number
+): string {
+  const lines: string[] = []
+  for (const turn of turns) {
+    const text = turn.text.trim()
+    if (!text || turn.startTime < fromMs || turn.startTime >= toMs) continue
+    const speaker = speakerLine(turn, labelForSpeakerId)
+    const stamp = formatFaceChatStamp(turn.startTime)
+    lines.push(speaker ? `${speaker} ${stamp}\n${text}` : `${stamp}\n${text}`)
+  }
+  return lines.join('\n')
+}
+
+/** Speech not yet covered by a live note. A revised prefix does not replay the whole talk. */
+export function faceChatPendingLiveTranscript(full: string, covered: string): string {
+  const spoken = full.trim()
+  const done = covered.trim()
+  if (!done) return spoken
+  if (spoken.startsWith(done)) return spoken.slice(done.length).trim()
+  if (spoken.length <= done.length) return ''
+  return spoken.slice(done.length).trim()
+}
+
+/** Model JSON for one live slice. Empty text means the draft cannot be shown. */
+export function faceChatLiveSummaryFromDraft(raw: string): string {
+  const data = parseDraftObject(raw)
+  if (!data) {
+    const text = raw.trim()
+    if (!text || text.startsWith('{') || text.startsWith('[')) return ''
+    return text.length > 400 ? text.slice(0, 400) : text
+  }
+  const summary = data.summary
+  if (typeof summary === 'string') return asText(summary, 400)
+  if (Array.isArray(summary)) {
+    const joined = summary
+      .filter((item): item is string => typeof item === 'string')
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .join('')
+    return asText(joined, 400)
+  }
+  return asText(data.text, 400)
 }
 
 export function faceChatTimeline(turns: VoiceNotesTurn[]): FaceChatTimelineCard[] {
@@ -233,8 +304,71 @@ function graphicMinutes(
   }
 }
 
+function plainSpeaker(
+  turn: VoiceNotesTurn,
+  labelForSpeakerId: (speakerId: number) => string
+): string {
+  return speakerLine(turn, labelForSpeakerId)
+    .replace(/[：:]\s*$/, '')
+    .trim()
+}
+
+function attributed(name: string, text: string): string {
+  return name ? `${name}：${text}` : text
+}
+
+function jiaoyanMinutes(
+  turns: VoiceNotesTurn[],
+  labelForSpeakerId: (speakerId: number) => string
+): FaceChatMinutesModel {
+  const spoken = committedTurns(turns)
+  const bySpeaker = new Map<string, string[]>()
+  const consensus: string[] = []
+  const open: string[] = []
+  const tasks: string[] = []
+  for (const turn of spoken) {
+    const text = turn.text.trim()
+    const name = plainSpeaker(turn, labelForSpeakerId)
+    const line = attributed(name, text)
+    if (DECISION.test(text)) consensus.push(line)
+    if (OPEN_POINT.test(text)) open.push(line)
+    if (FOLLOW_UP.test(text)) tasks.push(line)
+    const bucket = bySpeaker.get(name || '发言') ?? []
+    bucket.push(text)
+    bySpeaker.set(name || '发言', bucket)
+  }
+  const voices = [...bySpeaker.entries()].map(([name, lines]) =>
+    attributed(name, lines.slice(0, 2).join(' ')).slice(0, 240)
+  )
+  const slots: Array<[string, string[]]> = [
+    ['mindmate.faceChat.section.consensus', consensus.slice(0, 6)],
+    ['mindmate.faceChat.section.open', open.slice(0, 6)],
+    ['mindmate.faceChat.section.voices', voices.slice(0, 8)],
+    ['mindmate.faceChat.section.tasks', tasks.slice(0, 6)],
+  ]
+  const tones = ['blue', 'orange', 'green', 'plain'] as const
+  const sections: FaceChatMinutesSection[] = []
+  slots.forEach(([titleKey, bullets], index) => {
+    if (!bullets.length) return
+    sections.push({
+      titleKey,
+      titleText: '',
+      tone: tones[index % tones.length],
+      badge: String(index + 1).padStart(2, '0'),
+      bullets,
+    })
+  })
+  const lines = spoken.map((turn) => turn.text.trim())
+  return {
+    title: lines[0] || '',
+    speakers: faceChatSpeakerList(turns, labelForSpeakerId),
+    summary: lines.slice(0, 2).join(''),
+    sections,
+  }
+}
+
 function slottedMinutes(
-  template: Exclude<FaceChatTemplateId, 'graphic'>,
+  template: Exclude<FaceChatTemplateId, 'graphic' | 'jiaoyan'>,
   turns: VoiceNotesTurn[],
   labelForSpeakerId: (speakerId: number) => string
 ): FaceChatMinutesModel {
@@ -262,6 +396,7 @@ export function faceChatMinutes(
   labelForSpeakerId: (speakerId: number) => string
 ): FaceChatMinutesModel {
   if (template === 'graphic') return graphicMinutes(turns, labelForSpeakerId)
+  if (template === 'jiaoyan') return jiaoyanMinutes(turns, labelForSpeakerId)
   return slottedMinutes(template, turns, labelForSpeakerId)
 }
 
@@ -475,7 +610,12 @@ export function faceChatVerbatimFromDraft(
     if (!record || !source) return null
     const text = asText(record.text, 400)
     if (!text) return null
-    translated.push({ speaker: source.speaker, stamp: source.stamp, text })
+    translated.push({
+      speaker: source.speaker,
+      stamp: source.stamp,
+      text,
+      turnIndex: source.turnIndex,
+    })
   }
   return translated
 }

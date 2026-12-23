@@ -18,8 +18,8 @@ from utils.prompt_locale import is_chinese_prompt_shell_language, output_languag
 
 logger = logging.getLogger(__name__)
 
-FACE_CHAT_TEMPLATE_IDS = ("graphic", "study", "report", "kickoff", "meddicc", "bant")
-FACE_CHAT_DRAFT_IDS = (*FACE_CHAT_TEMPLATE_IDS, "timeline", "verbatim")
+FACE_CHAT_TEMPLATE_IDS = ("jiaoyan", "graphic", "study", "report", "kickoff", "meddicc", "bant")
+FACE_CHAT_DRAFT_IDS = (*FACE_CHAT_TEMPLATE_IDS, "timeline", "verbatim", "live")
 FACE_CHAT_TEMPLATE_ENDPOINT = "/api/mindmate/seminar/{session_id}/face-chat-template"
 FACE_CHAT_TEMPLATE_REQUEST_TYPE = "mindmate"
 _TRANSCRIPT_LIMIT = 48_000
@@ -41,6 +41,50 @@ _JSON_TAIL_EN = (
     "Do not put line breaks inside JSON strings. Use an empty array when the transcript never supports a list. "
     "Do not fill gaps with general knowledge."
 )
+
+
+def _jiaoyan(chinese: bool) -> str:
+    """教研纪要: goals, agreed teaching judgments, open disputes, and named follow-ups."""
+    if chinese:
+        return "\n".join(
+            [
+                "你在整理一场线下教研面聊，写成「教研纪要」。只依据逐字稿和给出的教研目标，只输出 JSON，不要 Markdown。",
+                "这是给没在场、但要接着上课或听课的老师看的。不要写成销售纪要，也不要写成发言流水账。",
+                "title：这场教研在解决的教学问题，不超过 18 个字。不要写成「会议纪要」或「教研纪要」。",
+                "summary：两到三句。先写课堂上的真实问题，再写已经说定的教法。还有没定的事，用一句点明。没有未决就不要硬写。",
+                "sections 五个键都要在，没有依据就给空数组：",
+                "goals：对照教研目标，每条写这条目标被回应到哪一步。没给出目标时，只写谈话里出现的教学问题，不要另编目标。",
+                "consensus：已经说定的教学判断。一句写清判断和它的条件。能对应到人时写成「姓名：判断」。",
+                "open：还没定的分歧。把两边的顾虑写出来，不要替组里选边。",
+                "voices：按发言人归纳。每人一条，格式「姓名：他在这场面聊里坚持的教学判断」。只写真正发过言的人。",
+                "tasks：点了名的会后动作，写成「姓名：要做的事」。没人认领就不要写负责人，没说时间就不要写时间。",
+                'JSON：{"title":"","summary":"","sections":{"goals":[],"consensus":[],'
+                '"open":[],"voices":[],"tasks":[]}}',
+                _JSON_TAIL_ZH,
+            ]
+        )
+    return "\n".join(
+        [
+            "Write teaching-research minutes for a face-to-face seminar. Use only the transcript and the goals "
+            "given below. Output JSON only, no Markdown.",
+            "The reader is a teacher who was not in the room and needs to teach or observe next. "
+            "Do not write a sales note, and do not retell the conversation in order.",
+            'title: the teaching problem this seminar was solving, at most 12 words. Do not title it "Meeting notes".',
+            "summary: two or three sentences. The classroom problem first, then the teaching decision they settled. "
+            "If something is still open, name that one thing. Do not invent an open point.",
+            "sections must include all five keys. Use an empty array when the transcript has no evidence:",
+            "goals: how far each given goal was answered. With no goals given, write only a teaching question "
+            "the conversation itself raised. Do not invent a goal.",
+            "consensus: teaching judgments they settled. One sentence keeps the judgment and its condition. "
+            'When a person owns it, write "Name: judgment".',
+            "open: disagreements still unresolved. Record both concerns. Do not pick a side for the group.",
+            'voices: one line per person who actually spoke, as "Name: the teaching judgment they held".',
+            'tasks: a follow-up someone was named to do, as "Name: the task". '
+            "Do not add an owner or a time that was not said.",
+            'JSON: {"title":"","summary":"","sections":{"goals":[],"consensus":[],"open":[],"voices":[],"tasks":[]}}',
+            _JSON_TAIL_EN,
+        ]
+    )
 
 
 def _graphic(chinese: bool) -> str:
@@ -301,6 +345,31 @@ def _verbatim(chinese: bool) -> str:
     )
 
 
+def _live(chinese: bool) -> str:
+    """Three-minute slice: a short spoken summary, not a transcript dump."""
+    if chinese:
+        return "\n".join(
+            [
+                "你在给正在进行的面聊写这一小段的小结。只依据下面这段逐字稿，只输出 JSON，不要 Markdown。",
+                "summary：两到四句。写清这段里在讨论什么、已经说到哪一步、还有什么没定。",
+                "不要照抄原话，不要写成发言流水账，不要补充逐字稿里没有的结论。",
+                'JSON：{"summary":""}',
+                _JSON_TAIL_ZH,
+            ]
+        )
+    return "\n".join(
+        [
+            "Write a short note for this slice of a face-to-face talk that is still going. "
+            "Use only the transcript below. Output JSON only, no Markdown.",
+            "summary: two to four sentences. Say what this slice discussed, what it reached, and what is still open.",
+            "Do not copy the spoken lines, do not retell every turn, and do not add a conclusion "
+            "the transcript never made.",
+            'JSON: {"summary":""}',
+            _JSON_TAIL_EN,
+        ]
+    )
+
+
 def _bant(chinese: bool) -> str:
     """客户分析: BANT only, with no score and no guessed budget."""
     if chinese:
@@ -339,6 +408,7 @@ def _bant(chinese: bool) -> str:
 
 
 _PROMPTS = {
+    "jiaoyan": _jiaoyan,
     "graphic": _graphic,
     "study": _study,
     "report": _report,
@@ -347,6 +417,7 @@ _PROMPTS = {
     "bant": _bant,
     "timeline": _timeline,
     "verbatim": _verbatim,
+    "live": _live,
 }
 
 
@@ -356,6 +427,8 @@ def build_face_chat_template_prompt(
     language: str,
     speakers: str,
     transcript: str,
+    topic: str = "",
+    goals: list[str] | None = None,
 ) -> str:
     """User prompt for one 纪要 template. Unknown templates are rejected."""
     writer = _PROMPTS.get(template)
@@ -366,6 +439,13 @@ def build_face_chat_template_prompt(
     spoken = speakers.strip()[:_SPEAKER_LIMIT]
     kept = transcript.strip()[-_TRANSCRIPT_LIMIT:]
     facts: list[str] = []
+    theme = topic.strip()[:200]
+    if theme:
+        facts.append(f"教研主题：{theme}" if chinese else f"Seminar topic: {theme}")
+    named_goals = [item.strip()[:200] for item in (goals or []) if item.strip()][:12]
+    if named_goals:
+        heading = "教研目标：" if chinese else "Seminar goals:"
+        facts.append(heading + "\n" + "\n".join(f"- {goal}" for goal in named_goals))
     if spoken:
         facts.append(f"发言人：{spoken}" if chinese else f"Speakers: {spoken}")
     label = "逐字稿：" if chinese else "Transcript:"
@@ -403,6 +483,8 @@ async def draft_face_chat_template(
     transcript: str,
     user_id: int,
     organization_id: int | None,
+    topic: str = "",
+    goals: list[str] | None = None,
 ) -> str:
     """Ask qwen3.8-flash for one template's JSON. Empty output is a failure."""
     body = transcript.strip()
@@ -414,6 +496,8 @@ async def draft_face_chat_template(
         language=language,
         speakers=speakers,
         transcript=body,
+        topic=topic,
+        goals=goals,
     )
     raw = await llm_service.chat(
         prompt=prompt,

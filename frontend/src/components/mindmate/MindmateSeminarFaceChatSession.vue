@@ -19,7 +19,9 @@ import {
 } from '@/composables/mindmate/seminarFaceChatDock'
 import { draftFaceChatSummary } from '@/composables/mindmate/seminarFaceChatSummary'
 import { confirmHideVoiceNotesWhileRecording } from '@/composables/voiceNotes/confirmVoiceNotesModalClose'
+import { useSavedDiagramsStore } from '@/stores'
 import { useVoiceNotesStore } from '@/stores/voiceNotes'
+import { authFetch } from '@/utils/api'
 import { beginFaceChatAudioCapture, takeFaceChatAudioWav } from '@/utils/faceChatAudioCapture'
 import {
   type SeminarSummaryCardModel,
@@ -34,6 +36,11 @@ import {
   saveSeminarFaceChatAudio,
 } from '@/utils/mindmateSeminarFolder'
 import { composeFaceChatDocument, faceChatFilename } from '@/utils/seminarFaceChatDocument'
+import {
+  downloadMindMapMg,
+  faceChatDiagramFilename,
+  mindMapSpecFromSeminarCard,
+} from '@/utils/seminarFaceChatMindMap'
 
 const props = withDefaults(
   defineProps<{
@@ -41,11 +48,15 @@ const props = withDefaults(
     sessionId?: string
     topic?: string
     goals?: string[]
+    memberNames?: string[]
+    editorName?: string
   }>(),
   {
     sessionId: '',
     topic: '',
     goals: () => [],
+    memberNames: () => [],
+    editorName: '',
   }
 )
 
@@ -57,6 +68,7 @@ const emit = defineEmits<{
 const { t, isZh, promptLanguage } = useLanguage()
 const notify = useNotifications()
 const voiceNotes = useVoiceNotesStore()
+const savedDiagrams = useSavedDiagramsStore()
 
 const step = ref<'record' | 'preview'>('record')
 const armed = ref(false)
@@ -355,11 +367,72 @@ async function generateSummary(): Promise<void> {
     draft.value = model
     setSeminarFaceChatDocked(false)
     step.value = 'preview'
+    await publishDiagram(model)
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') return
     notify.warningKey('mindmate.summary.failed')
   } finally {
     generating.value = false
+  }
+}
+
+async function publishDiagram(model: SeminarSummaryCardModel): Promise<void> {
+  const spec = mindMapSpecFromSeminarCard({
+    topic: model.topic || props.topic || t('mindmate.faceChat.summaryTitle'),
+    goals: model.goals,
+    consensus: model.consensus,
+    open: model.open,
+    tasks: model.tasks,
+    quotes: model.quotes,
+    labels: {
+      goals: t('mindmate.summary.section.goals'),
+      consensus: t('mindmate.summary.section.consensus'),
+      open: t('mindmate.summary.section.open'),
+      tasks: t('mindmate.summary.section.tasks'),
+      quotes: t('mindmate.summary.section.quotes'),
+      met: t('mindmate.summary.status.met'),
+      partial: t('mindmate.summary.status.partial'),
+      untouched: t('mindmate.summary.status.open'),
+    },
+  })
+  if (!spec) return
+  const filename = faceChatDiagramFilename(model.topic || props.topic)
+  try {
+    await downloadMindMapMg(spec, filename)
+  } catch {
+    notify.warningKey('mindmate.faceChat.diagramFailed')
+    return
+  }
+  const sessionId = props.sessionId.trim()
+  if (!sessionId) return
+  try {
+    const saved = await savedDiagrams.saveDiagram(
+      filename.replace(/\.mg$/i, ''),
+      'mindmap',
+      spec,
+      promptLanguage.value,
+      null,
+      'mindmate'
+    )
+    if (!saved) {
+      notify.warningKey('mindmate.faceChat.diagramFailed')
+      return
+    }
+    const response = await authFetch(
+      `/api/mindmate/seminar/${encodeURIComponent(sessionId)}/share-diagram`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ diagram_id: saved.id, as_mindgraph: true }),
+      }
+    )
+    if (!response.ok) {
+      notify.warningKey('mindmate.faceChat.diagramFailed')
+      return
+    }
+    notify.successKey('mindmate.faceChat.diagramShared')
+  } catch {
+    notify.warningKey('mindmate.faceChat.diagramFailed')
   }
 }
 
@@ -448,10 +521,6 @@ function onBeforeClose(done: () => void): void {
   })()
 }
 
-function onEdit(model: SeminarSummaryCardModel): void {
-  draft.value = model
-}
-
 watch(holdBusy, (busy, wasBusy) => {
   if (!wasBusy || busy || !recorderToken) return
   void endHold()
@@ -487,6 +556,10 @@ onBeforeUnmount(() => {
     v-if="open && step === 'record'"
     :visible="!seminarFaceChatDocked"
     :session-id="sessionId"
+    :topic="topic"
+    :goals="goals"
+    :member-names="memberNames"
+    :editor-name="editorName"
     :ready="armed"
     :generating="generating"
     :persisting="voiceNotes.ingesting"
@@ -509,11 +582,15 @@ onBeforeUnmount(() => {
         <I18nText k="mindmate.faceChat.title" />
       </h2>
     </template>
-    <MindmateSeminarSummaryPreview
+    <div
       v-if="draft"
-      :model="draft"
-      @update="onEdit"
-    />
+      class="mm-face-preview-scroll"
+    >
+      <MindmateSeminarSummaryPreview
+        :model="draft"
+        readonly
+      />
+    </div>
     <template
       v-if="step === 'preview'"
       #footer
@@ -568,9 +645,18 @@ onBeforeUnmount(() => {
 }
 
 .mm-face-session-dialog.is-preview .el-dialog__body {
-  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
   padding: 4px 16px 8px;
   background: #fafaf9;
+}
+
+.mm-face-preview-scroll {
+  max-height: min(72vh, 680px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .mm-face-session-dialog .el-dialog__footer {

@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
+import { mindMapSpecFromSeminarCard } from '@/utils/seminarFaceChatMindMap'
 import {
   faceChatMinutes,
   faceChatMinutesFromTemplateDraft,
   faceChatPromptTranscript,
   faceChatTimeline,
   faceChatTimelineFromDraft,
+  faceChatLiveSummaryFromDraft,
+  faceChatPendingLiveTranscript,
+  faceChatSliceTranscript,
   faceChatVerbatimFromDraft,
   faceChatVerbatimLines,
   formatFaceChatStamp,
@@ -39,6 +43,62 @@ describe('seminar face-chat review', () => {
     expect(minutes.sections[0]?.bullets).toEqual(['确认明天用手机流量', '敲定先由申老师讲'])
     expect(minutes.sections[1]?.badge).toBe('01')
     expect(minutes.sections[1]?.titleText).toBe('画面正常')
+  })
+
+  it('groups a teaching-research note by speaker, decision, and open point', () => {
+    const minutes = faceChatMinutes(
+      'jiaoyan',
+      [
+        turn('确认用四步问法', 0, 0),
+        turn('科学解释还没定要不要进作业', 1000, 1),
+        turn('下周三我来试讲', 2000, 0),
+      ],
+      label
+    )
+    const byTitle = Object.fromEntries(
+      minutes.sections.map((section) => [section.titleKey, section.bullets])
+    )
+    expect(byTitle['mindmate.faceChat.section.consensus']).toEqual(['段艳艳：确认用四步问法'])
+    expect(byTitle['mindmate.faceChat.section.open']).toEqual([
+      '戴亚洁：科学解释还没定要不要进作业',
+    ])
+    expect(byTitle['mindmate.faceChat.section.tasks']).toEqual(['段艳艳：下周三我来试讲'])
+    expect(byTitle['mindmate.faceChat.section.voices']?.join('\n')).toContain(
+      '段艳艳：确认用四步问法'
+    )
+    expect(byTitle['mindmate.faceChat.section.voices']?.join('\n')).toContain(
+      '戴亚洁：科学解释还没定要不要进作业'
+    )
+  })
+
+  it('builds a mind map from the seminar minutes', () => {
+    const spec = mindMapSpecFromSeminarCard({
+      topic: '两小儿辩日',
+      goals: [{ goal: '指出两把尺子', status: 'met' }],
+      consensus: ['李俐俐：先问在比大小还是在比冷热'],
+      open: ['科学解释进不进作业'],
+      tasks: ['李俐俐：下周三试讲'],
+      quotes: ['王寸尺：两套判断标尺'],
+      labels: {
+        goals: '对照目标',
+        consensus: '共识',
+        open: '分歧与未决',
+        tasks: '待办',
+        quotes: '精华摘录',
+        met: '已回应',
+        partial: '部分回应',
+        untouched: '尚未讨论',
+      },
+    })
+    expect(spec).toMatchObject({ type: 'mindmap', topic: '两小儿辩日' })
+    const children = spec?.children as Array<{ text: string }>
+    expect(children.map((item) => item.text)).toEqual([
+      '对照目标',
+      '共识',
+      '分歧与未决',
+      '精华摘录',
+      '待办',
+    ])
   })
 
   it('splits other templates across their fixed headings', () => {
@@ -176,8 +236,8 @@ describe('seminar face-chat review', () => {
       original
     )
     expect(lines).toEqual([
-      { speaker: '段艳艳', stamp: '00:00:00', text: 'The network is a bit stuck' },
-      { speaker: '戴亚洁', stamp: '00:00:05', text: 'I am at home' },
+      { speaker: '段艳艳', stamp: '00:00:00', text: 'The network is a bit stuck', turnIndex: 0 },
+      { speaker: '戴亚洁', stamp: '00:00:05', text: 'I am at home', turnIndex: 1 },
     ])
     expect(faceChatVerbatimFromDraft('{"lines":[]}', original)).toBeNull()
   })
@@ -188,6 +248,30 @@ describe('seminar face-chat review', () => {
       label,
       '在家'
     )
-    expect(lines).toEqual([{ speaker: '戴亚洁', stamp: '00:00:05', text: '我在家' }])
+    expect(lines).toEqual([{ speaker: '戴亚洁', stamp: '00:00:05', text: '我在家', turnIndex: 1 }])
+  })
+
+  it('keeps only the spoken lines inside one live window', () => {
+    const slice = faceChatSliceTranscript(
+      [turn('先看目标', 0, 0), turn('再看例子', 60_000, 1), turn('第三分钟之后', 180_000, 0)],
+      label,
+      0,
+      180_000
+    )
+    expect(slice).toContain('段艳艳 00:00:00')
+    expect(slice).toContain('戴亚洁 00:01:00')
+    expect(slice).not.toContain('第三分钟之后')
+    expect(faceChatLiveSummaryFromDraft('{"summary":"先对齐目标，例子还没展开。"}')).toBe(
+      '先对齐目标，例子还没展开。'
+    )
+    expect(faceChatLiveSummaryFromDraft('{"summary":""}')).toBe('')
+    expect(faceChatLiveSummaryFromDraft('{"summary":["先对齐目标。","例子还没展开。"]}')).toBe(
+      '先对齐目标。例子还没展开。'
+    )
+    expect(faceChatPendingLiveTranscript('先看目标。再看例子。', '先看目标。')).toBe('再看例子。')
+    expect(faceChatPendingLiveTranscript('先看目标被改过。再看例子。', '先看目标。')).toBe(
+      '改过。再看例子。'
+    )
+    expect(faceChatPendingLiveTranscript('先看目标。', '先看目标。再看例子。')).toBe('')
   })
 })

@@ -2,8 +2,9 @@
 
 Contract: https://cloud.tencent.com/document/api/1093/131127
 
-Each recognition frame is the *current* sentence (or a short ``sentence_list``),
-not the full transcript. ``sentence_type`` 0 is unstable (live); 1 is committed.
+Speaker diarization callbacks resend the full ``sentence_list``. A one-sentence
+frame is still folded in as the current line. ``sentence_type`` 0 is unstable
+(live); 1 is committed.
 ``sentence_id`` starts at 0 and increments when a sentence becomes stable.
 ``speaker_id`` starts at -1 until diarization assigns 0–9.
 
@@ -171,10 +172,36 @@ class TencentAsrTranscriptStore:
         self._live: Optional[TencentAsrSentence] = None
 
     def apply(self, incoming: list[TencentAsrSentence]) -> list[TencentAsrSentence]:
-        """Fold streamed frames into the store and return the display snapshot."""
+        """Fold streamed frames into the store and return the display snapshot.
+
+        A multi-sentence ``sentence_list`` is the whole transcript so far.
+        Replaying it must replace the store. Folding it again appends the same
+        paragraph on every callback.
+        """
+        if self._is_full_snapshot(incoming):
+            self._replace(incoming)
+            return self.snapshot()
         for item in incoming:
             self._apply_one(item)
         return self.snapshot()
+
+    def _is_full_snapshot(self, incoming: list[TencentAsrSentence]) -> bool:
+        """True when this frame is the whole transcript so far, not one new line."""
+        if len(incoming) > 1:
+            return True
+        if len(incoming) != 1 or incoming[0].sentence_id != 0:
+            return False
+        return not self._committed and self._live is None
+
+    def _replace(self, incoming: list[TencentAsrSentence]) -> None:
+        """Rebuild committed rows and the live tail from one full sentence list."""
+        self._committed = {}
+        self._live = None
+        for item in incoming:
+            if item.is_final:
+                self._commit(item)
+            else:
+                self._live = item
 
     def commit_live(self) -> list[TencentAsrSentence]:
         """Promote the live tail (stream ``final=1`` or client stop)."""

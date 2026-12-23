@@ -51,13 +51,17 @@ def test_face_chat_template_route_is_registered() -> None:
 
 
 def test_each_template_has_its_own_chinese_prompt() -> None:
-    """The six templates ask for different sections and all see the transcript."""
+    """Each template asks for different sections and all see the transcript."""
+    jiaoyan = _prompt("jiaoyan")
     graphic = _prompt("graphic")
     study = _prompt("study")
     report = _prompt("report")
     kickoff = _prompt("kickoff")
     meddicc = _prompt("meddicc")
     bant = _prompt("bant")
+    assert "教研纪要" in jiaoyan
+    assert '"voices"' in jiaoyan
+    assert "不要替组里选边" in jiaoyan
     assert "图文总结" in graphic
     assert "conclusions" in graphic
     assert "不要再抄一遍" in graphic
@@ -80,7 +84,7 @@ def test_each_template_has_its_own_chinese_prompt() -> None:
     assert "BANT" in bant
     assert '"budget"' in bant
     assert "不要打分" in bant
-    for prompt in (graphic, study, report, kickoff, meddicc, bant):
+    for prompt in (jiaoyan, graphic, study, report, kickoff, meddicc, bant):
         assert "确认明天用手机流量" in prompt
         assert "段艳艳、戴亚洁" in prompt
         assert "不要开场白" in prompt
@@ -94,8 +98,22 @@ def test_english_shell_names_the_output_language() -> None:
     assert "只输出 JSON" not in prompt
 
 
+def test_jiaoyan_prompt_keeps_the_seminar_goal() -> None:
+    """The teaching-research minutes can see the goal written before the meeting."""
+    prompt = build_face_chat_template_prompt(
+        template="jiaoyan",
+        language="zh",
+        speakers="李俐俐",
+        transcript=_TRANSCRIPT,
+        topic="两小儿辩日",
+        goals=["看学生能不能指出两把尺子"],
+    )
+    assert "两小儿辩日" in prompt
+    assert "看学生能不能指出两把尺子" in prompt
+
+
 def test_unknown_template_is_rejected() -> None:
-    """A template id outside the six is not sent to the model."""
+    """A template id outside the menu is not sent to the model."""
     with pytest.raises(ValueError, match="template"):
         _prompt("minutes")
 
@@ -119,6 +137,17 @@ def test_timeline_prompt_writes_a_lead_and_a_paragraph() -> None:
     assert "Do not retell line by line" in english
 
 
+def test_live_prompt_asks_for_a_short_slice_summary() -> None:
+    """The recording column asks for a summary of this slice, not the spoken lines."""
+    prompt = _prompt("live")
+    english = _prompt("live", language="en")
+    assert "这一小段的小结" in prompt
+    assert '"summary"' in prompt
+    assert "不要照抄原话" in prompt
+    assert "short note for this slice" in english
+    assert "Do not copy the spoken lines" in english
+
+
 def test_verbatim_prompt_keeps_every_line_in_the_output_language() -> None:
     """逐字稿 is translated line by line. Names and stamps stay as spoken."""
     prompt = _prompt("verbatim")
@@ -137,7 +166,15 @@ def test_face_chat_audio_route_is_registered() -> None:
 
 def test_template_ids_match_the_review_dropdown() -> None:
     """The server accepts the same six ids the 纪要 menu shows."""
-    assert FACE_CHAT_TEMPLATE_IDS == ("graphic", "study", "report", "kickoff", "meddicc", "bant")
+    assert FACE_CHAT_TEMPLATE_IDS == (
+        "jiaoyan",
+        "graphic",
+        "study",
+        "report",
+        "kickoff",
+        "meddicc",
+        "bant",
+    )
 
 
 @pytest.mark.asyncio

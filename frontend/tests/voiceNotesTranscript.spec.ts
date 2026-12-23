@@ -142,6 +142,16 @@ describe('chat turns from snapshot', () => {
       { speakerId: 1, text: '换人了', live: true, sentenceId: 2, startTime: 1600 },
     ])
   })
+
+  it('does not append the same speaker sentence twice', () => {
+    const coalesced = coalesceConsecutiveSpeakerTurns([
+      { speakerId: 0, text: '同一段话。', live: false, sentenceId: 0, startTime: 0 },
+      { speakerId: 0, text: '同一段话。', live: false, sentenceId: 1, startTime: 800 },
+    ])
+    expect(coalesced).toEqual([
+      { speakerId: 0, text: '同一段话。', live: false, sentenceId: 1, startTime: 0 },
+    ])
+  })
 })
 
 describe('splitVoiceNotesSnapshot', () => {

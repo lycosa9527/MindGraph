@@ -318,6 +318,26 @@ def test_transcript_store_keeps_streamed_history() -> None:
     assert updated[1].speaker_id == 1
 
 
+def test_transcript_store_replaces_a_resent_sentence_list() -> None:
+    """Speaker callbacks resend the full list; replaying it must not duplicate text."""
+    store = TencentAsrTranscriptStore()
+    snapshot = [
+        TencentAsrSentence("第一段讲完了。", 0, 0, True, 0, 4000),
+        TencentAsrSentence("第二段还在说", 1, 0, False, 4200, 5000),
+    ]
+    store.apply(snapshot)
+    again = store.apply(snapshot)
+    assert [item.text for item in again] == ["第一段讲完了。", "第二段还在说"]
+    grown = store.apply(
+        [
+            TencentAsrSentence("第一段讲完了。", 0, 0, True, 0, 4000),
+            TencentAsrSentence("第二段还在说。", 1, 0, True, 4200, 5600),
+            TencentAsrSentence("第三段", 2, 1, False, 5800, 6200),
+        ]
+    )
+    assert [item.text for item in grown] == ["第一段讲完了。", "第二段还在说。", "第三段"]
+
+
 def test_transcript_store_promotes_live_when_next_sentence_starts() -> None:
     """A new live line commits the previous tail if Tencent skipped type=1."""
     store = TencentAsrTranscriptStore()

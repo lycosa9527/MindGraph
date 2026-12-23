@@ -89,6 +89,7 @@ def build_minutes_prompt(draft: MinutesDraftInput) -> str:
             "其余键是字符串数组。consensus 写已经说定的判断。open 写尚未决定的分歧，不要替组里选边。",
             "materials 只写记录里真正用到的材料，以及它用来说明什么。tasks 写谁来做什么；没有说时间就不要写时间。",
             "quotes 最多 12 条，优先使用已标精华，格式「姓名：原话」，有话题时写成「姓名 · 话题：原话」。",
+            "记录里已经标了发言人。consensus、open、tasks 里能对应到人的，写成「姓名：判断」。quotes 必须带姓名。",
             "没有依据的决定不要写。空的数组用 []。",
         ]
         if is_chinese_prompt_shell_language(draft.language)
@@ -102,6 +103,8 @@ def build_minutes_prompt(draft: MinutesDraftInput) -> str:
             "tasks name who does what, and include a time only if one was stated.",
             'quotes has at most 12 lines, preferring the marked highlights, formatted as "Name: quote" '
             'or "Name · topic: quote" when a topic is stored.',
+            "The transcript names each speaker. When a point in consensus, open, or tasks belongs to someone, "
+            'write "Name: judgment". Every quote must include the speaker\'s name.',
             "Do not invent decisions. Use [] for an empty array.",
         ]
     )

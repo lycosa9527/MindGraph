@@ -87,6 +87,8 @@ class FaceChatTemplateBody(BaseModel):
     language: str = ""
     zh: bool = True
     speakers: str = ""
+    topic: str = Field(default="", max_length=200)
+    goals: list[str] = Field(default_factory=list, max_length=12)
     transcript: str = Field(min_length=1, max_length=80_000)
     template: str = Field(min_length=1, max_length=32)
 
@@ -208,6 +210,8 @@ async def create_face_chat_template_draft(
             transcript=body.transcript,
             user_id=int(current_user.id),
             organization_id=_organization_id(current_user),
+            topic=body.topic,
+            goals=body.goals,
         )
     except ValueError as exc:
         code = str(exc)

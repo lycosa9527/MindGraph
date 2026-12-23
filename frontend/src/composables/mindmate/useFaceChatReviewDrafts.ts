@@ -27,10 +27,19 @@ function transcriptFingerprint(text: string): string {
   return `${text.length}:${hash}`
 }
 
+function speakerSignature(
+  turns: VoiceNotesTurn[],
+  labelForSpeakerId: (speakerId: number) => string
+): string {
+  return turns.map((turn) => `${turn.speakerId}:${labelForSpeakerId(turn.speakerId)}`).join('|')
+}
+
 export function useFaceChatReviewDrafts(input: {
   turns: Ref<VoiceNotesTurn[]>
   sessionId: Ref<string>
   template: Ref<FaceChatTemplateId>
+  topic: Ref<string>
+  goals: Ref<string[]>
   labelForSpeakerId: (speakerId: number) => string
 }): {
   drafted: Ref<FaceChatMinutesModel | null>
@@ -73,6 +82,9 @@ export function useFaceChatReviewDrafts(input: {
       input.sessionId.value,
       promptLanguage.value,
       input.template.value,
+      input.topic.value,
+      input.goals.value.join('|'),
+      speakerSignature(input.turns.value, input.labelForSpeakerId),
       transcriptFingerprint(transcript),
     ].join(':')
     const mine = ++draftTicket
@@ -101,6 +113,8 @@ export function useFaceChatReviewDrafts(input: {
         zh: isZh.value,
         speakers,
         transcript,
+        topic: input.topic.value,
+        goals: input.goals.value,
         signal: controller.signal,
       })
       if (mine !== draftTicket) return
@@ -219,6 +233,9 @@ export function useFaceChatReviewDrafts(input: {
         promptLanguage.value,
         input.template.value,
         input.sessionId.value,
+        input.topic.value,
+        input.goals.value.join('|'),
+        speakerSignature(input.turns.value, input.labelForSpeakerId),
         input.turns.value,
       ] as const,
     () => {
@@ -228,7 +245,13 @@ export function useFaceChatReviewDrafts(input: {
   )
 
   watch(
-    () => [promptLanguage.value, input.sessionId.value, input.turns.value] as const,
+    () =>
+      [
+        promptLanguage.value,
+        input.sessionId.value,
+        speakerSignature(input.turns.value, input.labelForSpeakerId),
+        input.turns.value,
+      ] as const,
     () => {
       void loadTimelineDraft()
       void loadVerbatimDraft()

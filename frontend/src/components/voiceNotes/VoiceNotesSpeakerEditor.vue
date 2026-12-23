@@ -26,8 +26,10 @@ import {
 const props = withDefaults(
   defineProps<{
     variant?: 'dock' | 'pill'
+    /** Seminar roster. A tap writes that teacher onto this speaker. */
+    nameChoices?: string[]
   }>(),
-  { variant: 'dock' }
+  { variant: 'dock', nameChoices: () => [] }
 )
 
 const { t } = useLanguage()
@@ -129,6 +131,19 @@ function mergeTargets(speakerId: number): number[] {
   return voiceNotes.speakerIds.filter((id) => id !== speakerId)
 }
 
+function choicesFor(speakerId: number): string[] {
+  const used = new Set<string>()
+  for (const id of voiceNotes.speakerIds) {
+    if (id === speakerId) continue
+    const name = (voiceNotes.speakerNames[id] ?? '').trim()
+    if (name) used.add(name)
+  }
+  return props.nameChoices.filter((name) => {
+    const text = name.trim()
+    return text.length > 0 && !used.has(text)
+  })
+}
+
 function onRename(speakerId: number, event: Event): void {
   const target = event.target
   if (!(target instanceof HTMLInputElement)) return
@@ -198,49 +213,82 @@ function canReset(speakerId: number): boolean {
         class="vn-speaker-edit__panel"
         role="group"
         :aria-label="t('auth.voiceNotes.separateTalkers')"
+        :class="{ 'is-named': nameChoices.length }"
         :style="panelStyle"
       >
+        <div class="vn-speaker-edit__head">
+          <p
+            v-if="nameChoices.length"
+            class="vn-speaker-edit__hint"
+          >
+            <I18nText k="mindmate.faceChat.assignSpeaker" />
+          </p>
+          <button
+            type="button"
+            class="vn-speaker-edit__close"
+            :aria-label="t('common.close')"
+            @click="closeFloating"
+          >
+            <I18nText k="common.close" />
+          </button>
+        </div>
         <div
           v-for="speakerId in voiceNotes.speakerIds"
           :key="speakerId"
-          class="vn-speaker-edit__row"
+          class="vn-speaker-edit__person"
         >
-          <span class="vn-speaker-edit__index">{{
-            speakerAvatarGlyph(voiceNotes.speakerNames[speakerId] ?? '', speakerId + 1)
-          }}</span>
-          <input
-            class="vn-speaker-edit__input"
-            type="text"
-            maxlength="32"
-            :value="voiceNotes.speakerNames[speakerId] ?? ''"
-            :placeholder="placeholderFor(speakerId)"
-            @input="onRename(speakerId, $event)"
-          />
-          <div class="vn-speaker-edit__actions">
+          <div class="vn-speaker-edit__row">
+            <span class="vn-speaker-edit__index">{{
+              speakerAvatarGlyph(voiceNotes.speakerNames[speakerId] ?? '', speakerId + 1)
+            }}</span>
+            <input
+              class="vn-speaker-edit__input"
+              type="text"
+              maxlength="32"
+              :value="voiceNotes.speakerNames[speakerId] ?? ''"
+              :placeholder="placeholderFor(speakerId)"
+              @input="onRename(speakerId, $event)"
+            />
+            <div class="vn-speaker-edit__actions">
+              <button
+                type="button"
+                class="vn-speaker-edit__icon"
+                :aria-label="t('auth.voiceNotes.mergeTalker')"
+                :aria-expanded="mergeForId === speakerId"
+                :disabled="mergeTargets(speakerId).length === 0"
+                @click="toggleMergeMenu(speakerId, $event)"
+              >
+                <EllipsisVertical
+                  :size="14"
+                  :stroke-width="2.2"
+                />
+              </button>
+              <button
+                type="button"
+                class="vn-speaker-edit__icon vn-speaker-edit__icon--danger"
+                :aria-label="t('auth.voiceNotes.resetTalker')"
+                :disabled="!canReset(speakerId)"
+                @click="onReset(speakerId)"
+              >
+                <Trash2
+                  :size="14"
+                  :stroke-width="2.2"
+                />
+              </button>
+            </div>
+          </div>
+          <div
+            v-if="choicesFor(speakerId).length"
+            class="vn-speaker-edit__choices"
+          >
             <button
+              v-for="name in choicesFor(speakerId)"
+              :key="name"
               type="button"
-              class="vn-speaker-edit__icon"
-              :aria-label="t('auth.voiceNotes.mergeTalker')"
-              :aria-expanded="mergeForId === speakerId"
-              :disabled="mergeTargets(speakerId).length === 0"
-              @click="toggleMergeMenu(speakerId, $event)"
+              class="vn-speaker-edit__choice"
+              @click="voiceNotes.renameSpeaker(speakerId, name)"
             >
-              <EllipsisVertical
-                :size="14"
-                :stroke-width="2.2"
-              />
-            </button>
-            <button
-              type="button"
-              class="vn-speaker-edit__icon vn-speaker-edit__icon--danger"
-              :aria-label="t('auth.voiceNotes.resetTalker')"
-              :disabled="!canReset(speakerId)"
-              @click="onReset(speakerId)"
-            >
-              <Trash2
-                :size="14"
-                :stroke-width="2.2"
-              />
+              {{ name }}
             </button>
           </div>
         </div>
@@ -290,6 +338,60 @@ function canReset(speakerId: number): boolean {
   border-radius: 0.75rem;
   background: #ffffff;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+.vn-speaker-edit__panel.is-named {
+  width: 18.5rem;
+}
+
+.vn-speaker-edit__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.vn-speaker-edit__close {
+  flex-shrink: 0;
+  border: 1px solid #d6d3d1;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c1917;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  padding: 0.2rem 0.55rem;
+  cursor: pointer;
+}
+
+.vn-speaker-edit__hint {
+  margin: 0;
+  color: #78716c;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.vn-speaker-edit__person {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.vn-speaker-edit__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding-left: 1.9rem;
+}
+
+.vn-speaker-edit__choice {
+  border: 1px solid #e7e5e4;
+  border-radius: 999px;
+  background: #fafaf9;
+  color: #44403c;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  padding: 0.05rem 0.45rem;
+  cursor: pointer;
 }
 
 .vn-speaker-edit__row {

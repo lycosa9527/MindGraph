@@ -160,6 +160,24 @@ const rosterMembers = computed(() =>
   sharedGroupMembers.value.length > 0 ? sharedGroupMembers.value : props.members
 )
 
+const faceChatMemberNames = computed(() => {
+  const seen = new Set<string>()
+  const names: string[] = []
+  for (const member of rosterMembers.value) {
+    const name = member.name.trim()
+    if (member.pending || !name || seen.has(name)) continue
+    seen.add(name)
+    names.push(name)
+  }
+  return names
+})
+
+const faceChatEditorName = computed(() => {
+  const selfId = Number(authStore.user?.id || 0)
+  const self = rosterMembers.value.find((member) => member.userId === selfId)
+  return self?.name.trim() || authStore.user?.username?.trim() || ''
+})
+
 const isSpectator = computed(() => {
   const selfId = Number(authStore.user?.id || 0)
   if (!selfId) {
@@ -1602,6 +1620,8 @@ watch(seminarHighlightNotices, () => {
       :session-id="room?.sessionId || ''"
       :topic="briefTopic"
       :goals="briefGoals"
+      :member-names="faceChatMemberNames"
+      :editor-name="faceChatEditorName"
       @close="faceChatLive = false"
       @send="postSummary"
     />

@@ -2,7 +2,7 @@
 /**
  * 纪要 / 时间轴 / 逐字稿 for one saved face-to-face session.
  */
-import { computed, onBeforeUnmount, ref, toRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, toRef, watch } from 'vue'
 
 import { Sparkles } from '@lucide/vue'
 
@@ -10,6 +10,11 @@ import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
 import { useFaceChatReviewDrafts } from '@/composables/mindmate/useFaceChatReviewDrafts'
+import {
+  downloadMindMapMg,
+  faceChatDiagramFilename,
+  mindMapSpecFromFaceMinutes,
+} from '@/utils/seminarFaceChatMindMap'
 import {
   FACE_CHAT_TEMPLATE_IDS,
   type FaceChatReviewTab,
@@ -19,18 +24,35 @@ import {
   faceChatTimeline,
   faceChatVerbatimLines,
 } from '@/utils/seminarFaceChatReview'
-import type { VoiceNotesTurn } from '@/utils/voiceNotesTranscript'
+import { type VoiceNotesTurn, fitVoiceNotesTextarea } from '@/utils/voiceNotesTranscript'
 
-const props = defineProps<{
-  turns: VoiceNotesTurn[]
-  sessionId: string
-  labelForSpeakerId: (speakerId: number) => string
+const props = withDefaults(
+  defineProps<{
+    turns: VoiceNotesTurn[]
+    sessionId: string
+    topic?: string
+    goals?: string[]
+    labelForSpeakerId: (speakerId: number) => string
+    editing?: boolean
+    editorName?: string
+  }>(),
+  {
+    topic: '',
+    goals: () => [],
+    editing: false,
+    editorName: '',
+  }
+)
+
+const emit = defineEmits<{
+  editTurn: [index: number, text: string]
 }>()
 
 const { t } = useLanguage()
 const notify = useNotifications()
+const reviewRoot = ref<HTMLElement | null>(null)
 const tab = ref<FaceChatReviewTab>('minutes')
-const template = ref<FaceChatTemplateId>('graphic')
+const template = ref<FaceChatTemplateId>('jiaoyan')
 const templateOpen = ref(false)
 const query = ref('')
 const { drafted, drafting, timelineDrafting, verbatimDrafting, timelineDraft, verbatimDraft } =
@@ -38,6 +60,8 @@ const { drafted, drafting, timelineDrafting, verbatimDrafting, timelineDraft, ve
     turns: toRef(props, 'turns'),
     sessionId: toRef(props, 'sessionId'),
     template,
+    topic: toRef(props, 'topic'),
+    goals: toRef(props, 'goals'),
     labelForSpeakerId: (speakerId) => props.labelForSpeakerId(speakerId),
   })
 
@@ -50,7 +74,7 @@ const localTimeline = computed(() => faceChatTimeline(props.turns))
 const timeline = computed(() => timelineDraft.value ?? localTimeline.value)
 const spokenLines = computed(() => faceChatVerbatimLines(props.turns, props.labelForSpeakerId))
 const verbatim = computed(() => {
-  const lines = verbatimDraft.value ?? spokenLines.value
+  const lines = props.editing ? spokenLines.value : (verbatimDraft.value ?? spokenLines.value)
   const needle = query.value.trim().toLowerCase()
   if (!needle) return lines
   return lines.filter(
@@ -70,6 +94,61 @@ function pickTemplate(next: FaceChatTemplateId): void {
 
 function sectionTitle(titleKey: string, titleText: string): string {
   return titleText || (titleKey ? t(titleKey) : '')
+}
+
+function canEditLine(speaker: string): boolean {
+  const mine = props.editorName.trim()
+  return props.editing && mine.length > 0 && speaker.trim() === mine
+}
+
+function onEditLine(turnIndex: number, event: Event): void {
+  const target = event.target
+  if (!(target instanceof HTMLTextAreaElement)) return
+  fitVoiceNotesTextarea(target)
+  emit('editTurn', turnIndex, target.value)
+}
+
+function fitEditBox(event: Event): void {
+  const target = event.target
+  if (target instanceof HTMLTextAreaElement) fitVoiceNotesTextarea(target)
+}
+
+function fitEditBoxes(): void {
+  const root = reviewRoot.value
+  if (!root) return
+  for (const box of root.querySelectorAll('.mm-face-review__edit')) {
+    if (box instanceof HTMLTextAreaElement) fitVoiceNotesTextarea(box)
+  }
+}
+
+watch(
+  () => props.editing,
+  (editing) => {
+    if (editing) tab.value = 'verbatim'
+  }
+)
+
+watch(
+  () => [props.editing, verbatim.value] as const,
+  async () => {
+    await nextTick()
+    fitEditBoxes()
+  }
+)
+
+async function exportDiagram(): Promise<void> {
+  const spec = mindMapSpecFromFaceMinutes(minutes.value, (section) =>
+    sectionTitle(section.titleKey, section.titleText)
+  )
+  if (!spec) {
+    notify.warningKey('mindmate.faceChat.empty')
+    return
+  }
+  try {
+    await downloadMindMapMg(spec, faceChatDiagramFilename(minutes.value.title || props.topic))
+  } catch {
+    notify.warningKey('mindmate.faceChat.diagramFailed')
+  }
 }
 
 const draftJobs = computed(() => [drafting.value, timelineDrafting.value, verbatimDrafting.value])
@@ -97,7 +176,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="mm-face-review">
+  <div
+    ref="reviewRoot"
+    class="mm-face-review"
+  >
     <div
       class="mm-face-review__tabs"
       role="tablist"
@@ -131,6 +213,13 @@ onBeforeUnmount(() => {
       class="mm-face-review__scroll"
     >
       <div class="mm-face-review__template">
+        <button
+          type="button"
+          class="mm-face-review__template-btn"
+          @click="exportDiagram"
+        >
+          <I18nText k="mindmate.faceChat.exportDiagram" />
+        </button>
         <button
           type="button"
           class="mm-face-review__template-btn"
@@ -281,7 +370,15 @@ onBeforeUnmount(() => {
           <span>{{ line.speaker }}</span>
           <time>{{ line.stamp }}</time>
         </p>
-        <p>{{ line.text }}</p>
+        <textarea
+          v-if="canEditLine(line.speaker)"
+          class="mm-face-review__edit"
+          rows="1"
+          :value="line.text"
+          @input="fitEditBox"
+          @change="onEditLine(line.turnIndex, $event)"
+        />
+        <p v-else>{{ line.text }}</p>
       </article>
     </div>
   </div>
@@ -292,7 +389,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  height: min(52vh, 32rem);
+  height: 100%;
 }
 
 .mm-face-review__tabs {
@@ -326,6 +423,9 @@ onBeforeUnmount(() => {
 
 .mm-face-review__template {
   position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 0.75rem;
 }
 
@@ -339,11 +439,27 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border: 0;
-  background: transparent;
+  border: 1px solid #d6d3d1;
+  border-radius: 999px;
+  background: #f5f5f4;
   color: #44403c;
   font-size: 0.8125rem;
+  padding: 0.28rem 0.7rem;
   cursor: pointer;
+}
+
+.mm-face-review__edit {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(1.5em + 0.8rem);
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+  font: inherit;
+  line-height: 1.5;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
 }
 
 .mm-face-review__menu {

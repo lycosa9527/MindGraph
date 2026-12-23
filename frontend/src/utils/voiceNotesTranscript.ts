@@ -213,9 +213,10 @@ export function coalesceConsecutiveSpeakerTurns(turns: VoiceNotesTurn[]): VoiceN
   for (const turn of turns) {
     const last = merged[merged.length - 1]
     if (last && last.speakerId === turn.speakerId && last.speakerId >= 0) {
+      const sameText = last.text.trim() === turn.text.trim()
       merged[merged.length - 1] = {
         speakerId: last.speakerId,
-        text: joinVoiceNotesSentences(last.text, turn.text),
+        text: sameText ? last.text : joinVoiceNotesSentences(last.text, turn.text),
         live: last.live || turn.live,
         sentenceId: turn.sentenceId,
         startTime: last.startTime,
