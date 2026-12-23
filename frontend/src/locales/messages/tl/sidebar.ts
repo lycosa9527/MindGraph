@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'sobrang member',
   'sidebar.logoSiteQrTitle': 'QR code ng site',
   'sidebar.logoSiteQrHint': 'I-scan gamit ang camera ng telepono o WeChat',
-  'sidebar.mindmateSeminarHistory.title': 'Online na kolaborasyon',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Tapusin ang seminar',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Matatapos nito ang session para sa lahat. Aalis ang mga kalahok sa room.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Umalis sa seminar',

@@ -40,7 +40,7 @@ Canvas workshop fan-out (Redis pub/sub, live spec, writer tasks): [ARCHITECTURE.
 | [Diagram share links](architecture/diagram_share_links.md) | Canvas 文件 → 分享 dedicated `/l/{token}` links |
 | [School SSO portal](architecture/school_sso_portal.md) | 校外登录 adapters for Bayi and 雁南小学 |
 | [School SSO partner template](architecture/school_sso_partner_template.md) | Copy-paste 对接说明 for the next school |
-| [School SSO adapter template](architecture/school_sso_adapter_template.md) | Copy-paste adapter for a token + user-info school |
+| [School SSO adapter template](architecture/school_sso_adapter_template.md) | Copy-paste adapter for an OAuth 2.0 school |
 | [DingTalk account binding](architecture/dingtalk_account_binding.md) | MindBot pair codes |
 | [MindBot tool ingress](architecture/mindbot_tool_ingress.md) | Pre-Dify tools |
 | [Identity unification](architecture/identity_unification.md) | MindGraph, Dify, DingTalk |

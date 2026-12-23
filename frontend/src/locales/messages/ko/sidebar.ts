@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': '슈퍼 멤버',
   'sidebar.logoSiteQrTitle': '사이트 QR 코드',
   'sidebar.logoSiteQrHint': '휴대폰 카메라 또는 WeChat으로 스캔하세요',
-  'sidebar.mindmateSeminarHistory.title': '온라인 협업',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': '세미나 종료',
   'sidebar.mindmateSeminarHistory.stopConfirm': '모든 참가자의 세션이 종료됩니다. 참가자는 방에서 나가게 됩니다.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': '세미나에서 나가기',

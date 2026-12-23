@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Superčlen',
   'sidebar.logoSiteQrTitle': 'QR kód webu',
   'sidebar.logoSiteQrHint': 'K naskenování QR kódu použijte fotoaparát/WeChat na svém telefonu',
-  'sidebar.mindmateSeminarHistory.title': 'Online spolupráce',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'zakončení semináře',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Tato dílenská místnost bude pro všechny účastníky uzavřena a všichni ji opustí.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Odejděte ze semináře',

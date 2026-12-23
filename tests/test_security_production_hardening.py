@@ -220,6 +220,22 @@ async def test_production_csp_falls_back_to_unsafe_inline_without_nonce() -> Non
     assert "nonce-" not in csp
 
 
+def test_production_guard_rejects_partial_yannan_oauth(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A half-filled 雁南 OAuth registration must not start in production."""
+    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_ID", "mg-yannan")
+    monkeypatch.delenv("YANNAN_OAUTH_CLIENT_SECRET", raising=False)
+    monkeypatch.delenv("YANNAN_OAUTH_AUTHORIZE_URL", raising=False)
+    monkeypatch.delenv("YANNAN_OAUTH_TOKEN_URL", raising=False)
+    monkeypatch.delenv("YANNAN_OAUTH_USERINFO_URL", raising=False)
+    guard = production_secrets_guard_module
+    with patch.object(guard, "_require_non_debug", return_value=True):
+        with patch.object(guard, "_guard_database_url", return_value=None):
+            with patch.object(guard, "_guard_redis_url", return_value=None):
+                with patch.dict("os.environ", {"CAPTCHA_PROVIDER": "legacy"}, clear=False):
+                    with pytest.raises(RuntimeError, match="YANNAN_OAUTH_CLIENT_ID"):
+                        guard.enforce_production_security_guards()
+
+
 def test_production_guard_accepts_vendor_bayi_decryption_key() -> None:
     """Startup must accept the decryption key issued by 小致."""
     guard = production_secrets_guard_module

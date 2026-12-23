@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.288] - 2026-12-23
+
+> **校外登录 uses OAuth 2.0, and live seminars stay in recent history instead of a separate sidebar list.**
+
+### Added
+
+- **校外登录** — 雁南小学 and later schools sign in with OAuth 2.0 authorization code and PKCE. The login tab shows the login entry and callback URL. When the school client is configured, **前往该校授权页** opens that school's authorize page. **加入我们** copies both URLs for a school that is not connected yet.
+- **学校对接** — Register `https://www.mindspringedu.com/sso/{slug}` and `https://www.mindspringedu.com/sso/{slug}/callback`. The school issues `client_id` and `client_secret`. 雁南小学 uses `YANNAN_OAUTH_CLIENT_ID`, `YANNAN_OAUTH_CLIENT_SECRET`, `YANNAN_OAUTH_AUTHORIZE_URL`, `YANNAN_OAUTH_TOKEN_URL`, and `YANNAN_OAUTH_USERINFO_URL`. Until those values are set, the school stays listed as not ready.
+
+### Changed
+
+- **雁南小学** — Login no longer jumps with `?token=` and a user-info API. Production startup requires a complete HTTPS OAuth registration when any of those env values is set. Leftover `YANNAN_USERINFO_*` is ignored and logged.
+- **教研会** — The MindMate toolbar joins by invite code or starts a room from the library. Live and saved seminars appear in recent history and 我的成果库. 文件 → 分享 to a seminar still lists same-school rooms.
+- **语音转写** — DashScope fetches hosted audio from the same public origin as temp-image links: `KNOWLEDGE_AUDIO_PUBLIC_BASE`, then `EXTERNAL_BASE_URL`, then `EXTERNAL_HOST`. A public host uses https and omits `:9527`. The fetch route stays reachable when File Center is off, so lesson transcription still works.
+- **Blocklist** — The committed CrowdSec baseline is refreshed.
+
+### Fixed
+
+- **转写失败** — A failed DashScope ASR task now includes the provider reason when one is sent.
+- **音频地址** — Hosted audio fails at once when no public fetch origin is configured, instead of handing DashScope an unreachable URL.
+
+### Removed
+
+- **教研会侧栏** — The separate live-room and saved-seminar lists above chat history are gone. Recent history already lists those rooms.
+- **校内房间列表** — The MindMate seminar panel no longer browses same-school live rooms. Join with the invite code.
+- **教研会状态接口** — Removed the unused `/api/mindmate/seminar/status` lookup.
+- **雁南用户信息接口** — `YANNAN_USERINFO_URL`, `YANNAN_USERINFO_TOKEN_MODE`, `YANNAN_USERINFO_TOKEN_PARAM`, `YANNAN_USERINFO_METHOD`, and `YANNAN_USERINFO_TIMEOUT_SECONDS` are unused. Delete them from `.env`.
+
+### Tests
+
+- [`tests/auth/test_school_sso.py`](tests/auth/test_school_sso.py), [`tests/auth/test_school_sso_oauth.py`](tests/auth/test_school_sso_oauth.py), [`tests/auth/test_school_sso_http.py`](tests/auth/test_school_sso_http.py), [`tests/auth/test_school_sso_roundtrip.py`](tests/auth/test_school_sso_roundtrip.py), [`frontend/tests/schoolSsoPortal.spec.ts`](frontend/tests/schoolSsoPortal.spec.ts), and [`tests/test_security_production_hardening.py`](tests/test_security_production_hardening.py) cover OAuth school login and production client checks.
+- [`frontend/tests/useMindmateSeminar.spec.ts`](frontend/tests/useMindmateSeminar.spec.ts) and [`frontend/tests/mindmateContinueSession.spec.ts`](frontend/tests/mindmateContinueSession.spec.ts) cover seminar join and continue after the sidebar lists were removed.
+- [`tests/test_file_center_audio_ocr.py`](tests/test_file_center_audio_ocr.py), [`tests/test_public_https_url.py`](tests/test_public_https_url.py), and [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py) cover hosted-audio origins and the ungated fetch route.
+
 ## [5.180.287] - 2026-12-22
 
 > **Canvas gestures, library browsing, and lecture captions are easier to control. Concept maps stay on the gallery and stay closed for new blank canvases.**

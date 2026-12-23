@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'عضو فوق العاده',
   'sidebar.logoSiteQrTitle': 'کد QR وب سایت',
   'sidebar.logoSiteQrHint': 'لطفاً از دوربین/WeChat روی تلفن خود برای اسکن کد QR استفاده کنید',
-  'sidebar.mindmateSeminarHistory.title': 'همکاری آنلاین',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'پایان سمینار',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'این اتاق کارگاه برای همه شرکت کنندگان بسته خواهد بود و همه از اتاق خارج می شوند.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'سمینار را ترک کنید',

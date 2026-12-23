@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Süper üye',
   'sidebar.logoSiteQrTitle': 'Site QR kodu',
   'sidebar.logoSiteQrHint': 'Telefon kameranız veya WeChat ile tarayın',
-  'sidebar.mindmateSeminarHistory.title': 'Çevrimiçi işbirliği',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Semineri bitir',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Bu, oturumu herkes için sonlandırır. Katılımcılar odadan ayrılır.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Seminerden ayrıl',

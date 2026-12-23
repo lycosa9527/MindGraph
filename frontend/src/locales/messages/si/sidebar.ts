@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'සුපිරි සාමාජික',
   'sidebar.logoSiteQrTitle': 'අඩවි QR කේතය',
   'sidebar.logoSiteQrHint': 'හුබෙ දුරකතන කැමයාවෙන් හෝ WeChat මගින් විදියාව කරවා හෝ',
-  'sidebar.mindmateSeminarHistory.title': 'අන්තර්ජාල සහයෝගීතාව',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'සැමියාය අවෂන් කරන්න',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'මෙය සියලු දෙයා සටසාහා සකසිය අවෂන් කරන්නදා. සහරාදිවන්නන් කාමරයේන් පිටවයේ ඇතත.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'සම්මන්ත්‍රණයෙන් ඉවත් වන්න',

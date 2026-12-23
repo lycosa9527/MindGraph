@@ -138,7 +138,9 @@ def transcription_results(client: httpx2.Client, task_id: str) -> list[str] | No
     if status not in _TERMINAL_STATES:
         return None
     if status != _TERMINAL_OK:
-        raise TranscriptionFailed(f"DashScope ASR task {task_id} ended with status {status}")
+        detail = _transcription_failure_detail(output)
+        suffix = f": {detail}" if detail else ""
+        raise TranscriptionFailed(f"DashScope ASR task {task_id} ended with status {status}{suffix}")
     urls = _collect_transcription_urls(output)
     if not urls:
         raise TranscriptionFailed(f"DashScope ASR task {task_id} produced no transcription URL")
@@ -155,6 +157,22 @@ def _poll_task(client: httpx2.Client, task_id: str) -> list[str]:
         if time.time() > deadline:
             raise TimeoutError(f"DashScope ASR task {task_id} timed out after {_MAX_POLL_SEC:.0f}s")
         time.sleep(_POLL_INTERVAL_SEC)
+
+
+def _transcription_failure_detail(output: Dict[str, Any]) -> str:
+    """Short provider reason for a terminal ASR failure, if DashScope sent one."""
+    for key in ("message", "code"):
+        value = output.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()[:300]
+    for item in output.get("results", []) or []:
+        if not isinstance(item, dict):
+            continue
+        for key in ("message", "code"):
+            value = item.get(key)
+            if isinstance(value, str) and value.strip():
+                return value.strip()[:300]
+    return ""
 
 
 def _collect_transcription_urls(output: Dict[str, Any]) -> List[str]:

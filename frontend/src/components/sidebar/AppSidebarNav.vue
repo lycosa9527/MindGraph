@@ -77,7 +77,7 @@ function openMyLibrary(): void {
     }"
   >
     <div class="sidebar-nav-main">
-      <!-- MindGraph then MindMate (collab sessions pinned at top of chat history) -->
+      <!-- MindGraph then MindMate -->
       <div
         class="sidebar-nav-mind-section"
         :class="{

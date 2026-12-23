@@ -18,10 +18,24 @@ from services.auth.school_sso.cookie import (
 )
 from services.auth.school_sso.display_name import user_needs_display_name
 from services.auth.school_sso.identity import is_school_sso_phone, school_sso_phone
+from services.auth.school_sso.oauth_config import SchoolOAuthSettings
+from services.auth.school_sso.oauth_profile import profile_from_userinfo
 from services.auth.school_sso.portal import school_sso_portal_payload
 from services.auth.school_sso.registry import get_school_sso_adapter, list_school_sso_schools
-from services.auth.school_sso.yannan_adapter import parse_yannan_userinfo, yannan_adapter_ready
+from services.auth.school_sso.yannan_adapter import yannan_adapter_ready
 from utils.auth.bayi_mode import decrypt_bayi_token, validate_bayi_token_body
+
+_YANNAN_SETTINGS = SchoolOAuthSettings(
+    slug="yannan",
+    client_id="mg-yannan",
+    client_secret="school-secret",
+    authorize_url="https://school.example/oauth/authorize",
+    token_url="https://school.example/oauth/token",
+    userinfo_url="https://school.example/oauth/userinfo",
+    scope="openid profile",
+    org_code="YANNAN-001",
+    org_name="雁南小学",
+)
 
 _XIAOZHI_KEY = "v8IT7XujLPsM7FYuDPRhPtZk"
 
@@ -46,18 +60,21 @@ def test_school_sso_phone_stays_within_column_limit() -> None:
     assert hashed != school_sso_phone("bayi", long_subject)
 
 
-def test_parse_yannan_userinfo_reads_nested_payload() -> None:
+def test_yannan_userinfo_reads_nested_payload() -> None:
     """雁南小学 may wrap the profile in a data object."""
-    profile = parse_yannan_userinfo({"code": 0, "data": {"userId": "yn-42", "realName": "李老师"}})
+    profile = profile_from_userinfo(
+        _YANNAN_SETTINGS,
+        {"code": 0, "data": {"userId": "yn-42", "realName": "李老师"}},
+    )
     assert profile is not None
     assert profile.school == "yannan"
     assert profile.subject == "yn-42"
     assert profile.display_name == "李老师"
 
 
-def test_parse_yannan_userinfo_requires_stable_id() -> None:
+def test_yannan_userinfo_requires_stable_id() -> None:
     """A payload without a user id cannot open an account."""
-    assert parse_yannan_userinfo({"data": {"realName": "李老师"}}) is None
+    assert profile_from_userinfo(_YANNAN_SETTINGS, {"data": {"realName": "李老师"}}) is None
 
 
 def test_school_sso_cookie_round_trip(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -90,7 +107,9 @@ def test_portal_lists_bayi_and_yannan() -> None:
     assert rows["bayi"].pick_toast_key == "auth.schoolSso.bayiDingTalkHint"
     assert rows["bayi"].pick_hint_key == "auth.schoolSso.bayiDingTalkHint"
     assert rows["yannan"].pick_toast_key is None
-    assert rows["yannan"].pick_hint_key == "auth.schoolSso.jumpHint"
+    assert rows["yannan"].pick_hint_key == "auth.schoolSso.oauthHint"
+    assert rows["yannan"].oauth_start is True
+    assert rows["bayi"].oauth_start is False
 
 
 def test_login_by_xz_alias_resolves_to_bayi() -> None:
@@ -121,21 +140,33 @@ def test_portal_payload_loads_jump_urls_and_join_option(monkeypatch: pytest.Monk
     payload = school_sso_portal_payload("http://localhost:9527/")
     assert payload["origin"] == "https://www.mindspringedu.com"
     jumps = {row["slug"]: row["jump_url"] for row in payload["schools"]}
+    callbacks = {row["slug"]: row["callback_url"] for row in payload["schools"]}
     assert jumps["bayi"] == "https://www.mindspringedu.com/sso/bayi?token="
-    assert jumps["yannan"] == "https://www.mindspringedu.com/sso/yannan?token="
+    assert jumps["yannan"] == "https://www.mindspringedu.com/sso/yannan"
+    assert callbacks["bayi"] == ""
+    assert callbacks["yannan"] == "https://www.mindspringedu.com/sso/yannan/callback"
     assert payload["join"]["name_key"] == "auth.schoolSso.joinUs"
-    assert payload["join"]["jump_url_template"] == "https://www.mindspringedu.com/sso/{slug}?token="
+    assert payload["join"]["jump_url_template"] == "https://www.mindspringedu.com/sso/{slug}"
+    assert payload["join"]["callback_url_template"] == "https://www.mindspringedu.com/sso/{slug}/callback"
     assert payload["join"]["wecom_qr_url"] == "https://cdn.example/wecom.png"
 
 
-def test_yannan_ready_requires_an_http_userinfo_url(monkeypatch: pytest.MonkeyPatch) -> None:
-    """雁南小学 stays unconfigured until the user-info URL is a real endpoint."""
-    monkeypatch.setattr("services.auth.school_sso.yannan_adapter.YANNAN_USERINFO_URL", "")
+def test_yannan_ready_requires_an_oauth_client(monkeypatch: pytest.MonkeyPatch) -> None:
+    """雁南小学 stays unconfigured until the OAuth client registration is complete."""
+    for name in (
+        "YANNAN_OAUTH_CLIENT_ID",
+        "YANNAN_OAUTH_CLIENT_SECRET",
+        "YANNAN_OAUTH_AUTHORIZE_URL",
+        "YANNAN_OAUTH_TOKEN_URL",
+        "YANNAN_OAUTH_USERINFO_URL",
+    ):
+        monkeypatch.delenv(name, raising=False)
     assert yannan_adapter_ready() is False
-    monkeypatch.setattr(
-        "services.auth.school_sso.yannan_adapter.YANNAN_USERINFO_URL",
-        "https://school.example/userinfo",
-    )
+    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_ID", "mg-yannan")
+    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_SECRET", "school-secret")
+    monkeypatch.setenv("YANNAN_OAUTH_AUTHORIZE_URL", "https://school.example/oauth/authorize")
+    monkeypatch.setenv("YANNAN_OAUTH_TOKEN_URL", "https://school.example/oauth/token")
+    monkeypatch.setenv("YANNAN_OAUTH_USERINFO_URL", "https://school.example/oauth/userinfo")
     assert yannan_adapter_ready() is True
 
 

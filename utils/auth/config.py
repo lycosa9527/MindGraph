@@ -182,16 +182,19 @@ def _parse_positive_float_env(env_name: str, default: float) -> float:
 
 
 SCHOOL_SSO_COOKIE_DAYS = _parse_positive_int_env("SCHOOL_SSO_COOKIE_DAYS", 30)
-YANNAN_USERINFO_URL = os.getenv("YANNAN_USERINFO_URL", "").strip()
-YANNAN_DEFAULT_ORG_CODE = os.getenv("YANNAN_DEFAULT_ORG_CODE", "YANNAN-001").strip() or "YANNAN-001"
-_yannan_org_name_raw = os.getenv("YANNAN_ORG_DISPLAY_NAME", "雁南小学")
-YANNAN_ORG_DISPLAY_NAME = (
-    _yannan_org_name_raw.strip() if _yannan_org_name_raw and str(_yannan_org_name_raw).strip() else "雁南小学"
+_UNUSED_YANNAN_USERINFO_ENV = (
+    "YANNAN_USERINFO_URL",
+    "YANNAN_USERINFO_TOKEN_MODE",
+    "YANNAN_USERINFO_TOKEN_PARAM",
+    "YANNAN_USERINFO_METHOD",
+    "YANNAN_USERINFO_TIMEOUT_SECONDS",
 )
-YANNAN_USERINFO_TOKEN_MODE = os.getenv("YANNAN_USERINFO_TOKEN_MODE", "bearer").strip() or "bearer"
-YANNAN_USERINFO_TOKEN_PARAM = os.getenv("YANNAN_USERINFO_TOKEN_PARAM", "token").strip() or "token"
-YANNAN_USERINFO_METHOD = os.getenv("YANNAN_USERINFO_METHOD", "GET").strip().upper() or "GET"
-YANNAN_USERINFO_TIMEOUT_SECONDS = _parse_positive_float_env("YANNAN_USERINFO_TIMEOUT_SECONDS", 8.0)
+_unused_yannan_userinfo = [name for name in _UNUSED_YANNAN_USERINFO_ENV if os.getenv(name, "").strip()]
+if _unused_yannan_userinfo:
+    logger.warning(
+        "Unused 雁南 user-info env %s; school login now uses OAuth 2.0. Delete them from .env.",
+        ", ".join(_unused_yannan_userinfo),
+    )
 SCHOOL_SSO_JOIN_WECOM_QR_URL = os.getenv("SCHOOL_SSO_JOIN_WECOM_QR_URL", "").strip()
 SCHOOL_SSO_JOIN_MP_QR_URL = os.getenv("SCHOOL_SSO_JOIN_MP_QR_URL", "").strip()
 

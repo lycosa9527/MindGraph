@@ -8,14 +8,17 @@ export type SchoolSsoSchool = {
   ready: boolean
   jump_path: string
   jump_url?: string
+  callback_url?: string
   pick_toast_key?: string | null
   pick_hint_key?: string | null
+  login_mode?: 'oauth' | 'token' | string
 }
 
 export type SchoolSsoJoin = {
   name_key: string
   hint_key: string
   jump_url_template: string
+  callback_url_template?: string
   wecom_qr_url?: string
   mp_qr_url?: string
 }
@@ -30,6 +33,7 @@ const EMPTY_JOIN: SchoolSsoJoin = {
   name_key: 'auth.schoolSso.joinUs',
   hint_key: 'auth.schoolSso.joinHint',
   jump_url_template: '',
+  callback_url_template: '',
 }
 
 /** Toast key declared by the school's adapter, if that school wants one. */
@@ -44,6 +48,11 @@ export function schoolSsoPickHintKey(school: SchoolSsoSchool): string {
   return key || 'auth.schoolSso.jumpHint'
 }
 
+/** True when this school starts OAuth 2.0 authorization-code login. */
+export function schoolSsoStartsOAuth(school: SchoolSsoSchool): boolean {
+  return (school.login_mode || '').trim() === 'oauth'
+}
+
 /** Jump URL from the portal API, or built from origin + jump path. */
 export function schoolSsoJumpUrl(school: SchoolSsoSchool, origin: string): string {
   const loaded = (school.jump_url || '').trim()
@@ -55,7 +64,8 @@ export function schoolSsoJumpUrl(school: SchoolSsoSchool, origin: string): strin
   if (!base || !path) {
     return ''
   }
-  return `${base}${path.startsWith('/') ? path : `/${path}`}?token=`
+  const start = `${base}${path.startsWith('/') ? path : `/${path}`}`
+  return schoolSsoStartsOAuth(school) ? start : `${start}?token=`
 }
 
 export function schoolSsoJoinJumpUrl(join: SchoolSsoJoin, origin: string): string {
@@ -64,7 +74,29 @@ export function schoolSsoJoinJumpUrl(join: SchoolSsoJoin, origin: string): strin
     return loaded
   }
   const base = (origin || '').replace(/\/$/, '')
-  return base ? `${base}/sso/{slug}?token=` : ''
+  return base ? `${base}/sso/{slug}` : ''
+}
+
+/** OAuth callback URL from the portal API, or built from the start URL. */
+export function schoolSsoCallbackUrl(school: SchoolSsoSchool, origin: string): string {
+  const loaded = (school.callback_url || '').trim()
+  if (loaded) {
+    return loaded
+  }
+  if (!schoolSsoStartsOAuth(school)) {
+    return ''
+  }
+  const start = schoolSsoJumpUrl(school, origin)
+  return start ? `${start.replace(/\/$/, '')}/callback` : ''
+}
+
+export function schoolSsoJoinCallbackUrl(join: SchoolSsoJoin, origin: string): string {
+  const loaded = (join.callback_url_template || '').trim()
+  if (loaded) {
+    return loaded
+  }
+  const start = schoolSsoJoinJumpUrl(join, origin)
+  return start ? `${start.replace(/\/$/, '')}/callback` : ''
 }
 
 function fallbackOrigin(): string {
@@ -94,6 +126,7 @@ export async function fetchSchoolSsoPortal(): Promise<SchoolSsoPortal> {
         name_key: (join.name_key || EMPTY_JOIN.name_key).trim() || EMPTY_JOIN.name_key,
         hint_key: (join.hint_key || EMPTY_JOIN.hint_key).trim() || EMPTY_JOIN.hint_key,
         jump_url_template: schoolSsoJoinJumpUrl(join, origin),
+        callback_url_template: schoolSsoJoinCallbackUrl(join, origin),
         wecom_qr_url: (join.wecom_qr_url || '').trim(),
         mp_qr_url: (join.mp_qr_url || '').trim(),
       },
@@ -101,11 +134,6 @@ export async function fetchSchoolSsoPortal(): Promise<SchoolSsoPortal> {
   } catch {
     return empty
   }
-}
-
-export async function fetchSchoolSsoSchools(): Promise<SchoolSsoSchool[]> {
-  const portal = await fetchSchoolSsoPortal()
-  return portal.schools
 }
 
 export async function resumeSchoolSsoSession(): Promise<boolean> {

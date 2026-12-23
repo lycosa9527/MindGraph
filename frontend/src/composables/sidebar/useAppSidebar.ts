@@ -812,7 +812,6 @@ export function useAppSidebar() {
     }
   )
 
-  const showMindmateSeminarSessions = computed(() => isAuthenticated.value)
   const showTrainingNav = computed(
     () => featureTraining.value && authStore.isPlatformLevel && isAuthenticated.value
   )
@@ -905,7 +904,6 @@ export function useAppSidebar() {
     featureSmartResponse,
     featureTeacherUsage,
     featureWorkshopChat,
-    showMindmateSeminarSessions,
     featureTraining,
     showTrainingNav,
     showCertificationNav,

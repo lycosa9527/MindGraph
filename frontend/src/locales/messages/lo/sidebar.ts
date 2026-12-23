@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'ສະມາຊິກ super',
   'sidebar.logoSiteQrTitle': 'ລະຫັດ QR ເວັບໄຊທ໌',
   'sidebar.logoSiteQrHint': 'ກະລຸນາໃຊ້ກ້ອງຖ່າຍຮູບ/WeChat ໃນໂທລະສັບຂອງທ່ານເພື່ອສະແກນລະຫັດ QR',
-  'sidebar.mindmateSeminarHistory.title': 'ການຮ່ວມມືອອນໄລນ໌',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'ສິ້ນສຸດການສໍາມະນາ',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'ຫ້ອງປະຊຸມນີ້ຈະຖືກປິດສຳລັບຜູ້ເຂົ້າຮ່ວມທັງໝົດ ແລະທຸກຄົນຈະອອກຈາກຫ້ອງ.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'ອອກຈາກການສໍາມະນາ',

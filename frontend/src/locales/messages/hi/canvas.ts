@@ -23,10 +23,8 @@ export default {
   'canvas.export.svgError': 'SVG निर्यात विफल, पुनः',
   'canvas.export.svgSuccess': 'SVG सफलतापूर्वक निर्यात',
   'canvas.export.unknownFormat': 'अज्ञात निर्यात प्रारूप: {format}',
-  'canvas.export.checkBrowserDownloads':
-    'The file download has started. Open the browser downloads list to find it.',
-  'canvas.export.checkMobileDownloads':
-    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkBrowserDownloads': 'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads': 'The file download has started. Check the browser downloads or the Files app.',
   'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'उत्तर रहित',
   'canvas.exportOptions.answerInclude': 'उत्तर सहित',
@@ -47,8 +45,7 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'अध्ययन पत्रक के निचले दाएं कोने में क्यूआर कोड प्रदर्शित करें',
   'canvas.worksheetText.sheetQrFailed': 'क्यूआर कोड जेनरेशन विफल, कृपया पुनः प्रयास करें',
   'canvas.worksheetText.classPersonal': 'कक्षा वैयक्तिकरण',
-  'canvas.worksheetText.classPersonalHint':
-    'वर्ग आकार के अनुसार निर्यात करें, प्रति व्यक्ति एक पृष्ठ, क्रमांक के साथ क्यूआर कोड',
+  'canvas.worksheetText.classPersonalHint': 'वर्ग आकार के अनुसार निर्यात करें, प्रति व्यक्ति एक पृष्ठ, क्रमांक के साथ क्यूआर कोड',
   'canvas.worksheetText.classPersonalFailed': 'कक्षा अध्ययन पत्रक तैयार करने में असमर्थ, कृपया पुनः प्रयास करें',
   'canvas.worksheetText.classPersonalEmpty': 'इस कक्षा में अभी तक कोई छात्र नहीं है',
   'canvas.worksheetText.classPersonalNone': 'निर्यात के लिए अभी तक कोई कक्षाएं उपलब्ध नहीं हैं',
@@ -70,8 +67,7 @@ export default {
   'canvas.worksheetText.learningSheetModeOn': 'चालू करो',
   'canvas.worksheetText.learningSheetModeOff': 'बंद',
   'canvas.worksheetText.learningSheetPanelTitle': 'एकल शीर्षलेख का अध्ययन करें',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'निम्नलिखित विकल्प केवल अध्ययन पत्रक मोड में उपलब्ध हैं और आइकन के ऊपर दिखाई देंगे।',
+  'canvas.worksheetText.learningSheetPanelHint': 'निम्नलिखित विकल्प केवल अध्ययन पत्रक मोड में उपलब्ध हैं और आइकन के ऊपर दिखाई देंगे।',
   'canvas.worksheetText.exportSettings': 'निर्यात विकल्प',
   'canvas.worksheetText.previewDiagram': 'आरेख',
   'canvas.worksheetText.previewEmpty': 'अध्ययन पत्र हेडर पूर्वावलोकन फ़ील्ड चालू।',
@@ -106,24 +102,18 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'ऊपर और नीचे तुलना करें',
   'canvas.worksheetText.compareSourceCurrent': 'वर्तमान कैनवास',
   'canvas.worksheetText.compareSnapshotOption': 'संस्करण {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'आप वर्तमान कैनवास का चयन कर सकते हैं; यदि एकाधिक मॉडल परिणाम या ऐतिहासिक संस्करण हैं, तो वे भी सूची में दिखाई देंगे।',
-  'canvas.worksheetText.compareCaptureFailed':
-    'दोहरी छवि तुलना निर्यात विफल, कृपया बाद में पुनः प्रयास करें।',
+  'canvas.worksheetText.compareSourcesHint': 'आप वर्तमान कैनवास का चयन कर सकते हैं; यदि एकाधिक मॉडल परिणाम या ऐतिहासिक संस्करण हैं, तो वे भी सूची में दिखाई देंगे।',
+  'canvas.worksheetText.compareCaptureFailed': 'दोहरी छवि तुलना निर्यात विफल, कृपया बाद में पुनः प्रयास करें।',
   'canvas.worksheetText.compareNeedTwo': 'कृपया प्रत्येक पक्ष के लिए एक आइकन स्रोत चुनें।',
   'canvas.import.invalidFile': 'अमान्य आरेख फ़ाइल. MindGraph .mg, .cmap, .xmind, .mm, या .emmx चुनें.',
   'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'विफल: parse diagram file, please try again',
-  'canvas.import.cmapHeuristicSemantics':
-    'यह CmapTools file used text-order fallback for links—verify relationships against your original map.',
-  'canvas.import.cmapConnectionFallback':
-    'संबंध IHMC ग्राफ़िकल कनेक्शन से पुनर्निर्मित; proposition ऑब्जेक्ट नहीं।',
+  'canvas.import.cmapHeuristicSemantics': 'यह CmapTools file used text-order fallback for links—verify relationships against your original map.',
+  'canvas.import.cmapConnectionFallback': 'संबंध IHMC ग्राफ़िकल कनेक्शन से पुनर्निर्मित; proposition ऑब्जेक्ट नहीं।',
   'canvas.import.cmapEmptyLayout': 'आयातित मानचित्र में नोड निर्देशांक नहीं; लेआउट पुनः बनाया।',
-  'canvas.import.cmapLayoutLabelCollision':
-    'डुप्लिकेट concept labels overlap in layout anchors; some imported positions may be wrong.',
+  'canvas.import.cmapLayoutLabelCollision': 'डुप्लिकेट concept labels overlap in layout anchors; some imported positions may be wrong.',
   'canvas.import.cmapLayoutFailed': 'लेआउट पार्स त्रुटि — स्थिति पुनः बनाई।',
-  'canvas.reset.confirmBody':
-    'क्या आप सुनिश्चित? सारी सामग्री खो जाएगी — आरेख और नोड पैलेट सहित। यह पूर्ववत नहीं हो सकता।',
+  'canvas.reset.confirmBody': 'क्या आप सुनिश्चित? सारी सामग्री खो जाएगी — आरेख और नोड पैलेट सहित। यह पूर्ववत नहीं हो सकता।',
   'canvas.reset.confirmButton': 'रीसेट',
   'canvas.reset.confirmTitle': 'रीसेट to Default',
   'canvas.reset.warnSelectType': 'रीसेट नहीं हो सका: पहले आरेख प्रकार चुनें',
@@ -135,16 +125,13 @@ export default {
   'canvas.shortcutGuide.addSibling': 'जोड़ें sibling',
   'canvas.shortcutGuide.addSiblingDesc': 'चयनित नोड के बगल में शीघ्र sibling जोड़ें।',
   'canvas.shortcutGuide.editText': 'संपादित text',
-  'canvas.shortcutGuide.editTextDesc':
-    'खोलें inline editing in place; Enter or blur saves and recalculates size instantly.',
+  'canvas.shortcutGuide.editTextDesc': 'खोलें inline editing in place; Enter or blur saves and recalculates size instantly.',
   'canvas.shortcutGuide.doubleClick': 'संपादन हेतु डबल-क्लिक',
   'canvas.shortcutGuide.deleteNode': 'हटाएँ node',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'हटाएँ the selected node and its branches (root node is protected).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'हटाएँ the selected node and its branches (root node is protected).',
   'canvas.shortcutGuide.arrowNav': 'तीर कुंजियाँ',
   'canvas.shortcutGuide.selectNav': 'नेविगेट',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'यूक्लिडीय नेविगेशन: तीर कुंजियाँ कैनवास पर 2D स्थिति के अनुसार निकटतम नोड पर — किसी भी लेआउट में सहज गति।',
+  'canvas.shortcutGuide.arrowNavDesc': 'यूक्लिडीय नेविगेशन: तीर कुंजियाँ कैनवास पर 2D स्थिति के अनुसार निकटतम नोड पर — किसी भी लेआउट में सहज गति।',
   'canvas.shortcutGuide.cancel': 'साफ़ selection / edit',
   'canvas.shortcutGuide.cancelDesc': 'रद्द selection or editing.',
   'canvas.shortcutGuide.undo': 'पूर्ववत',
@@ -257,24 +244,21 @@ export default {
   'canvas.share.sendFileDocx': '(.docx)',
   'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'आयात',
-  'canvas.toolbar.importMg': 'आरेख फ़ाइल आयात करें',
-  'canvas.toolbar.importHanddrawn': 'चित्र/हाथ से बनाए गए चित्र',
   'canvas.toolbar.importExisting': 'Import existing diagram',
   'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
   'canvas.toolbar.importExistingMg': 'Import .mg',
   'canvas.toolbar.importExistingOther': 'Import from other software',
+  'canvas.toolbar.importMg': 'आरेख फ़ाइल आयात करें',
+  'canvas.toolbar.importHanddrawn': 'चित्र/हाथ से बनाए गए चित्र',
   'canvas.toolbar.importHanddrawnInvalidType': 'कृपया एक JPG, PNG या WebP छवि चुनें',
   'canvas.toolbar.importHanddrawnTooLarge': 'छवि बहुत बड़ी है, अधिकतम 10MB',
   'canvas.toolbar.importHanddrawnProgress': 'हाथ के चित्र पहचानना...',
   'canvas.toolbar.importHanddrawnSuccess': 'संपादन योग्य माइंड मैप में पहचाना और पुनर्निर्मित किया गया',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'हाथ से बनाया गया माइंड मैप पहचाना नहीं गया, कृपया इसे स्पष्ट संरचना वाले चित्र में बदलें।',
+  'canvas.toolbar.importHanddrawnNotDetected': 'हाथ से बनाया गया माइंड मैप पहचाना नहीं गया, कृपया इसे स्पष्ट संरचना वाले चित्र में बदलें।',
   'canvas.toolbar.importHanddrawnFailed': 'हाथ की ड्राइंग पहचान विफल, कृपया पुनः प्रयास करें',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'विज़न मॉडल प्रमाणीकरण विफल: कृपया जांचें कि क्या .env में QWEN_API_KEY एक वैध DashScope कुंजी है',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'विज़न मॉडल प्रमाणीकरण विफल: कृपया जांचें कि क्या .env में QWEN_API_KEY एक वैध DashScope कुंजी है',
   'canvas.toolbar.importHanddrawnManualTitle': 'मैन्युअल पुष्टि',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'मान्यता प्राप्त आइकन प्रकार और नोड टेक्स्ट की पुष्टि करें, और फिर इसे कैनवास में आयात करें।',
+  'canvas.toolbar.importHanddrawnManualHint': 'मान्यता प्राप्त आइकन प्रकार और नोड टेक्स्ट की पुष्टि करें, और फिर इसे कैनवास में आयात करें।',
   'canvas.toolbar.importHanddrawnManualType': 'चित्रण प्रकार',
   'canvas.toolbar.importHanddrawnManualImport': 'कैनवास आयात करें',
   'canvas.toolbar.importHanddrawnManualCancel': 'रद्द करना',
@@ -294,8 +278,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'कारण',
   'canvas.toolbar.importHanddrawnFieldEffects': 'परिणाम',
   'canvas.toolbar.importHanddrawnFieldOutline': 'शाखा',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'प्रति पंक्ति एक नोड है, और पंक्ति में पहले दो स्थान अगले स्तर का प्रतिनिधित्व करते हैं।',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'प्रति पंक्ति एक नोड है, और पंक्ति में पहले दो स्थान अगले स्तर का प्रतिनिधित्व करते हैं।',
   'canvas.toolbar.importHanddrawnFieldStep': 'कदम',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'उपचरण',
   'canvas.toolbar.importHanddrawnAddStep': 'चरण जोड़ें',
@@ -304,8 +287,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'सादृश्य युग्म',
   'canvas.toolbar.importHanddrawnPairsHint': 'प्रत्येक पंक्ति "बाएँ | दाएँ" लिखी हुई है।',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'रिश्ता',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'प्रत्येक पंक्ति को "प्रारंभिक बिंदु | संबंध | समाप्ति बिंदु" के रूप में लिखा गया है।',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'प्रत्येक पंक्ति को "प्रारंभिक बिंदु | संबंध | समाप्ति बिंदु" के रूप में लिखा गया है।',
   'canvas.toolbar.importSuccess': 'आरेख सफलतापूर्वक आयात',
   'canvas.toolbar.flowStructureApplied': 'संरचना मोड स्विच किया गया',
   'canvas.toolbar.flowStructureVertical': 'ऊर्ध्वाधर लेआउट',
@@ -385,17 +367,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'एआई उत्पन्न हुआ',
   'canvas.toolbar.aiGenerateTooltip': 'जनरेट from central topic',
   'canvas.toolbar.personalKnowledge': 'व्यक्तिगत ज्ञान का आधार',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'इस आरेख के लिए एक व्यक्तिगत ज्ञान आधार फ़ोल्डर का चयन करें। नए आइकन डिफ़ॉल्ट रूप से उपयोग नहीं किए जाते हैं.',
-  'canvas.knowledge.emptyIgnored':
-    'खाली फ़ोल्डर या फ़ाइलें जो अभी तक संसाधित नहीं हुई हैं, पीढ़ी में भाग नहीं लेंगी।',
+  'canvas.toolbar.personalKnowledgeTooltip': 'इस आरेख के लिए एक व्यक्तिगत ज्ञान आधार फ़ोल्डर का चयन करें। नए आइकन डिफ़ॉल्ट रूप से उपयोग नहीं किए जाते हैं.',
+  'canvas.knowledge.emptyIgnored': 'खाली फ़ोल्डर या फ़ाइलें जो अभी तक संसाधित नहीं हुई हैं, पीढ़ी में भाग नहीं लेंगी।',
   'canvas.toolbar.aiGenerating': 'जनरेट हो रहा है…',
   'canvas.toolbar.professionalContent.label': 'Content level',
   'canvas.toolbar.professionalContent.tooltip': 'एआई-जनित सामग्री के लिए दर्शकों की कठिनाई चुनें',
   'canvas.toolbar.professionalContent.panelTitle': 'Content level',
   'canvas.toolbar.professionalContent.guideTitle': 'पहले दर्शकों की कठिनाई चुनें',
-  'canvas.toolbar.professionalContent.guideBody':
-    'किसी मंच या दृश्य का चयन करने के लिए यहां क्लिक करें। एआई जेनरेशन, संवाद परिवर्तन आदि कठिनाई के अनुसार सामग्री को व्यवस्थित करेंगे। चयन करने के बाद बटन पर एकेडमिक स्टेज लेबल प्राप्त होगा।',
+  'canvas.toolbar.professionalContent.guideBody': 'किसी मंच या दृश्य का चयन करने के लिए यहां क्लिक करें। एआई जेनरेशन, संवाद परिवर्तन आदि कठिनाई के अनुसार सामग्री को व्यवस्थित करेंगे। चयन करने के बाद बटन पर एकेडमिक स्टेज लेबल प्राप्त होगा।',
   'canvas.toolbar.professionalContent.guideAction': 'चुन लेना',
   'canvas.toolbar.professionalContent.guideDismiss': 'जानता था',
   'canvas.toolbar.professionalContent.level.general.title': 'सार्वभौमिक',
@@ -412,16 +391,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'व्यावहारिक परिदृश्य',
   'canvas.toolbar.professionalContent.level.expert.title': 'विशेषज्ञ',
   'canvas.toolbar.professionalContent.level.expert.description': 'गहराई से परिष्कृत',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'इसके बाद AI-जनित सामग्री "{level}" दर्शकों के जागरूकता स्तर के अनुरूप होगी',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'इसके बाद एआई-जनरेटेड सामग्री "सार्वभौमिक" शैली में होगी, जिसमें कोई अतिरिक्त कठिनाई बाधा नहीं होगी।',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'वर्तमान सामग्री "{current}" कठिनाई है; भविष्य में, इसे उत्पन्न करने में आपकी सहायता के लिए मैं "{next}" दबाऊंगा।',
+  'canvas.toolbar.professionalContent.notify.preference': 'इसके बाद AI-जनित सामग्री "{level}" दर्शकों के जागरूकता स्तर के अनुरूप होगी',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'इसके बाद एआई-जनरेटेड सामग्री "सार्वभौमिक" शैली में होगी, जिसमें कोई अतिरिक्त कठिनाई बाधा नहीं होगी।',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'वर्तमान सामग्री "{current}" कठिनाई है; भविष्य में, इसे उत्पन्न करने में आपकी सहायता के लिए मैं "{next}" दबाऊंगा।',
   'canvas.toolbar.professionalContent.audienceLine': 'वर्तमान दर्शक: {level} (नीचे से [पेशेवर सामग्री])',
   'canvas.toolbar.educationStage': 'शैक्षणिक चरण',
-  'canvas.toolbar.educationStageTooltip':
-    'एआई-जनित सामग्री की गहराई को प्रभावित करने के लिए शैक्षणिक चरण का चयन करें।',
+  'canvas.toolbar.educationStageTooltip': 'एआई-जनित सामग्री की गहराई को प्रभावित करने के लिए शैक्षणिक चरण का चयन करें।',
   'canvas.toolbar.educationStageClear': 'सार्वभौमिक',
   'canvas.toolbar.educationStagePrimary': 'प्राथमिक स्कूल',
   'canvas.toolbar.educationStageMiddle': 'जूनियर हाई स्कूल',
@@ -452,8 +427,7 @@ export default {
   'canvas.toolbar.causeAdded': 'कारण नोड जोड़ा',
   'canvas.toolbar.childAdded': 'बच्चा जोड़ा',
   'canvas.toolbar.collabAiBlocked': 'सहयोग में केवल आरेख स्वामी AI जनरेशन उपयोग कर सकता है',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'यह feature is not available while you join as a collaboration guest.',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'यह feature is not available while you join as a collaboration guest.',
   'canvas.toolbar.colorLabel': 'रंग',
   'canvas.toolbar.conceptGeneration': 'संकल्पना जनरेशन',
   'canvas.toolbar.conceptMapModesDev': 'संकल्पना मानचित्र मोड विकास में',
@@ -478,8 +452,7 @@ export default {
   'canvas.toolbar.highlighterChooseColor': 'हाइलाइटर रंग',
   'canvas.toolbar.highlighterPaletteAria': 'चुनें highlighter color',
   'canvas.toolbar.insertEquation': 'डालें equation',
-  'canvas.toolbar.insertEquationTooltip':
-    'डालें inline math ($...$) at the caret, or append to the selected node if not editing',
+  'canvas.toolbar.insertEquationTooltip': 'डालें inline math ($...$) at the caret, or append to the selected node if not editing',
   'canvas.toolbar.insertEquationSelectNode': 'चुनें a node first',
   'canvas.toolbar.insertEquationDialogTitle': 'डालें equation',
   'canvas.toolbar.insertEquationLoading': 'लोड math editor…',
@@ -513,7 +486,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'मध्य',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'ए=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'ए=1/2बीएच',
@@ -534,7 +507,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'साइन प्रमेय',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'कोसाइन(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'साइन(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'दोहरा कोण',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+एन',
   'canvas.toolbar.mathKeyboardEqArithAn': 'अंकगणित पास अवधि',
@@ -600,8 +573,7 @@ export default {
   'canvas.presentationTimer.exitTimer': 'बाहर',
   'canvas.presentationTimer.startPresenting': 'शुरू presenting',
   'canvas.presentationTimer.closeHud': 'बंद timer',
-  'canvas.cachedResult.notice':
-    'परिणामों को कैश करें और नए परिणाम प्राप्त करने के लिए फ़ंक्शन का दोबारा उपयोग करें',
+  'canvas.cachedResult.notice': 'परिणामों को कैश करें और नए परिणाम प्राप्त करने के लिए फ़ंक्शन का दोबारा उपयोग करें',
   'canvas.classroomRemote.ariaLabel': 'क्लासरूम फ़्लोटिंग टूल',
   'canvas.classroomRemote.formatPainter': 'प्रारूप चित्रकार',
   'canvas.classroomRemote.resetPosition': 'स्थिति और आकार रीसेट करने के लिए शीर्षक पट्टी पर डबल-क्लिक करें',
@@ -619,8 +591,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'डिफ़ॉल्ट बहाल',
   'canvas.classroomRemote.topicsTitle': 'पूर्व निर्धारित थीम',
   'canvas.presentation.learningSheetConfirmTitle': 'शुरू presentation?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'आप अभी अध्ययन पत्र संपादित कर रहे हैं। प्रस्तुति शुरू करने पर रिक्त संपादन समाप्त; मौजूदा रिक्त रहेंगे। जारी?',
+  'canvas.presentation.learningSheetConfirmBody': 'आप अभी अध्ययन पत्र संपादित कर रहे हैं। प्रस्तुति शुरू करने पर रिक्त संपादन समाप्त; मौजूदा रिक्त रहेंगे। जारी?',
   'canvas.presentation.learningSheetConfirmProceed': 'शुरू presentation',
   'canvas.presentationContextMenu.laserPointer': 'लेज़र पॉइंटर',
   'canvas.presentationContextMenu.spotlight': 'स्पॉटलाइट',
@@ -693,8 +664,7 @@ export default {
   'canvas.toolbar.moreAppLearningSheet': 'अध्ययन पत्र',
   'canvas.toolbar.moreAppLearningSheetDesc': 'अध्ययन/पुनरावलोकन हेतु यादृच्छिक रिक्त',
   'canvas.toolbar.moreAppWaterfall': 'एआई विचार-मंथन',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'चुनें across batch nodes; make divergent and convergent thinking visible',
+  'canvas.toolbar.moreAppWaterfallDesc': 'चुनें across batch nodes; make divergent and convergent thinking visible',
   'canvas.toolbar.moreAppSnapshot': 'स्नैपशॉट',
   'canvas.toolbar.moreAppSnapshotDesc': 'सहेजें a version of this diagram (max 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'अनुवाद',
@@ -710,19 +680,15 @@ export default {
   'canvas.toolbar.translateLabelAndMore': '{n} और नहीं दिखे…',
   'canvas.toolbar.translateLabelInProgress': 'आरेख अनुवाद…',
   'canvas.toolbar.translateLabelBannerTitle': 'आरेख अनुवाद',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'आपका interface language is not available as a translation target yet. Labels will be translated to English.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'आपका interface language is not available as a translation target yet. Labels will be translated to English.',
   'canvas.toolbar.translateLabelFailed': 'अनुवाद विफल। कृपया पुनः प्रयास करें।',
   'canvas.toolbar.translateLabelDone': 'आरेख अनुवादित',
   'canvas.toolbar.moreAppVirtualKeyboard': 'वर्चुअल कीबोर्ड',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'अंग्रेजी ऑन-स्क्रीन कीबोर्ड; चीनी और अन्य भाषाओं के लिए, कृपया सिस्टम इनपुट पद्धति का उपयोग करें',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'अंग्रेजी ऑन-स्क्रीन कीबोर्ड; चीनी और अन्य भाषाओं के लिए, कृपया सिस्टम इनपुट पद्धति का उपयोग करें',
   'canvas.toolbar.virtualKeyboardClose': 'बंद keyboard',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'एक नोड का चयन करना और इसे सीधे इनपुट करना मूल सामग्री को साफ़ कर देगा; आप संपादन दर्ज करने के लिए लेबल पर डबल-क्लिक भी कर सकते हैं।',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'एक नोड का चयन करना और इसे सीधे इनपुट करना मूल सामग्री को साफ़ कर देगा; आप संपादन दर्ज करने के लिए लेबल पर डबल-क्लिक भी कर सकते हैं।',
   'canvas.toolbar.virtualKeyboardIme': 'सिस्टम इनपुट विधि',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'कृपया इनपुट के लिए भौतिक कीबोर्ड या सिस्टम कीबोर्ड का उपयोग करें। उम्मीदवार विंडो सिस्टम इनपुट विधि द्वारा प्रदान की जाती है।',
+  'canvas.toolbar.virtualKeyboardImeHint': 'कृपया इनपुट के लिए भौतिक कीबोर्ड या सिस्टम कीबोर्ड का उपयोग करें। उम्मीदवार विंडो सिस्टम इनपुट विधि द्वारा प्रदान की जाती है।',
   'canvas.toolbar.snapshotSaveFirst': 'कृपया save the diagram first before taking a snapshot',
   'canvas.toolbar.snapshotTaken': 'स्नैपशॉट {n} सहेजा',
   'canvas.toolbar.snapshotFailed': 'विफल: save snapshot, please try again',
@@ -730,8 +696,7 @@ export default {
   'canvas.toolbar.snapshotRateLimited': 'बहुत सारे स्नैपशॉट। थोड़ा प्रतीक्षा करें और पुनः।',
   'canvas.toolbar.snapshotDiagramNotFound': 'आरेख नहीं मिला। पृष्ठ रीलोड या पुस्तकालय से खोलें।',
   'canvas.library.diagramNotFound': 'आरेख नहीं मिला। हटाया गया हो सकता है। पुस्तकालय से दूसरा खोलें।',
-  'canvas.library.saveBeforeSwitchFailed':
-    'वर्तमान मानचित्र को स्विच करने से पहले सहेजा नहीं जा सकता, कृपया यहीं रहें और पुनः प्रयास करें।',
+  'canvas.library.saveBeforeSwitchFailed': 'वर्तमान मानचित्र को स्विच करने से पहले सहेजा नहीं जा सकता, कृपया यहीं रहें और पुनः प्रयास करें।',
   'canvas.toolbar.snapshotConflict': 'नहीं हो सका: save snapshot (conflict). Please try again.',
   'canvas.toolbar.newAssociation': 'नया association',
   'canvas.toolbar.newAttribute': 'नया Attribute',
@@ -758,24 +723,18 @@ export default {
   'canvas.toolbar.delete': 'मिटाना',
   'canvas.toolbar.saveShortcut': 'Ctrl+एस',
   'canvas.toolbar.selectBranchOrChild': 'कृपया चुनें: a branch or child node',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'कृपया चुनें: category or leaf nodes (topic node cannot be deleted)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'चुनें a cause or effect node (not the event), then press Enter to add another in that column',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'चुनें a category or an item under a category to add a child, or select the topic to add a category',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'कृपया चुनें: category or leaf nodes (topic node cannot be deleted)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'चुनें a cause or effect node (not the event), then press Enter to add another in that column',
+  'canvas.toolbar.selectTreeBranchForChild': 'चुनें a category or an item under a category to add a child, or select the topic to add a category',
   'canvas.toolbar.selectNodesFirst': 'कृपया चुनें: node(s) first',
   'canvas.toolbar.nodeStyleFollow': 'नोड का पालन करें',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'चालू होने पर, नोड स्टाइल बार चयनित नोड का अनुसरण करता है; बंद होने पर यह छिप जाता है।',
+  'canvas.toolbar.nodeStyleFollowHint': 'चालू होने पर, नोड स्टाइल बार चयनित नोड का अनुसरण करता है; बंद होने पर यह छिप जाता है।',
   'canvas.toolbar.selectNodesToDelete': 'कृपया चुनें: node(s) to delete',
   'canvas.toolbar.selectPartForSubpart': 'कृपया चुनें: a part to add subpart to',
   'canvas.toolbar.selectNodeForNextLevel': 'कृपया अगला स्तर पहले जोड़ने के लिए नोड का चयन करें',
   'canvas.toolbar.selectPartThenEnter': 'चुनें a part node, then press Enter to add subpart',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'कृपया चुनें: similarity or difference nodes (topic nodes cannot be deleted)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'कृपया चुनें: a similarity or difference node first',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'कृपया चुनें: similarity or difference nodes (topic nodes cannot be deleted)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'कृपया चुनें: a similarity or difference node first',
   'canvas.toolbar.selectStepForSubstep': 'कृपया चुनें: a step to add substep to',
   'canvas.toolbar.similarityWithIndex': 'सादृश्य {n}',
   'canvas.toolbar.stepAdded': 'चरण जोड़ा',
@@ -852,8 +811,7 @@ export default {
   'canvas.topBar.snapshotRecallCancelBtn': 'रद्द',
   'canvas.topBar.snapshotRecallHistory': 'स्नैपशॉट {n} पुनर्स्थापित से पहले',
   'canvas.topBar.snapshotRecallFailed': 'विफल: restore snapshot, please try again',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'सहेजें the diagram to your library first, then restore a snapshot.',
+  'canvas.topBar.snapshotRecallNoDiagram': 'सहेजें the diagram to your library first, then restore a snapshot.',
   'canvas.topBar.snapshotRecallNoType': 'आरेख प्रकार तैयार नहीं। थोड़ा प्रतीक्षा करें और पुनः।',
   'canvas.topBar.snapshotDeleted': 'स्नैपशॉट {n} हटाया',
   'canvas.topBar.snapshotDeleteFailed': 'विफल: delete snapshot, please try again',
@@ -911,8 +869,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'शाखा',
   'canvas.mindMapSlideOverlay.region': 'स्लाइड शो नियंत्रण',
   'canvas.mindMapSlideOverlay.progress': 'स्लाइड प्रगति — क्लिक से जाएँ',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'क्लिक canvas or Space/→ next · ← previous · Home/End first/last · Esc exit slides',
+  'canvas.mindMapSlideOverlay.shortcuts': 'क्लिक canvas or Space/→ next · ← previous · Home/End first/last · Esc exit slides',
   'canvas.mindMapSlideOverlay.exit': 'स्लाइड से बाहर',
   'canvas.mindMapSlideOverlay.collapse': 'संक्षिप्त controls',
   'canvas.mindMapSlideOverlay.expand': 'विस्तृत controls',
@@ -926,18 +883,14 @@ export default {
   'canvasPage.collaborationFooterOwnerDiagram': '{username} का आरेख «{diagramTitle}» — सहयोग',
   'canvasPage.collaborationFooterNetworkDiagramTitle': 'सहकारी आरेख «{diagramTitle}»',
   'canvasPage.collaborationFooterSchool': 'स्कूल सहयोग चल रहा — स्कूल सूची से शामिल हों।',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    '«{diagramTitle}» पर स्कूल सहयोग — स्कूल सत्र सूची से शामिल हों।',
+  'canvasPage.collaborationFooterSchoolDiagram': '«{diagramTitle}» पर स्कूल सहयोग — स्कूल सत्र सूची से शामिल हों।',
   'canvasPage.collabRoomIdleEnding': 'सत्र निष्क्रिय — ~{seconds}s में सहयोग समाप्त (संपादन से बनाए रखें)',
   'conceptMap.focus.noResult': 'कोई परिणाम नहीं',
   'conceptMap.focus.validationRequestFailed': 'सत्यापन अनुरोध विफल',
   'diagram.aiGenerating': 'ऐ...',
-  'diagram.alternativeDimensions.braceTitle':
-    'अन्य possible decomposition dimensions for this topic:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
-    'अन्य possible analogy patterns for this topic:',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'अन्य possible classification dimensions for this topic:',
+  'diagram.alternativeDimensions.braceTitle': 'अन्य possible decomposition dimensions for this topic:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'अन्य possible analogy patterns for this topic:',
+  'diagram.alternativeDimensions.treeMapTitle': 'अन्य possible classification dimensions for this topic:',
   'diagram.bridgeMap.alternativesEmpty': '[विकल्प यहाँ दिखेंगे]',
   'diagram.conceptMap.focusQuestionPrefix': 'फ़ोकस प्रश्न: ',
   'diagram.conceptMap.focusQuestionSuffix': 'दर्ज',
@@ -962,8 +915,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'जोड़ें node feature coming soon',
   'diagram.contextMenu.paste': 'चिपकाएँ',
   'diagram.contextMenu.warningCreateDiagramFirst': 'पहले आरेख बनाएँ',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'कृपया चुनें: a similarity or difference node first',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'कृपया चुनें: a similarity or difference node first',
   'diagram.defaultNewConcept': 'नया concept',
   'diagram.dimension.classificationAz': 'वर्गीकरण:',
   'diagram.dimension.classificationEn': 'वर्गीकरण:',
@@ -988,43 +940,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'संक्षिप्त toolbar',
   'canvas.mindMapSideToolbar.outline': 'रूपरेखा',
   'canvas.mindMapSideToolbar.waterfall': 'एआई विचार-मंथन',
-  'canvas.mindMapWaterfall.panelHint':
-    'चुनें nodes for AI branch ideas, then drag them onto the canvas',
-  'canvas.mindMapWaterfall.emptyHint':
-    'कोई suggestions yet. Select nodes on the canvas or tap Refresh.',
-  'canvas.mindMapWaterfall.dragHint':
-    'क्लिक to multi-select, then drag onto a map node to insert. Drop on empty canvas to add a top-level branch.',
+  'canvas.mindMapWaterfall.panelHint': 'चुनें nodes for AI branch ideas, then drag them onto the canvas',
+  'canvas.mindMapWaterfall.emptyHint': 'कोई suggestions yet. Select nodes on the canvas or tap Refresh.',
+  'canvas.mindMapWaterfall.dragHint': 'क्लिक to multi-select, then drag onto a map node to insert. Drop on empty canvas to add a top-level branch.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'जोड़ें nodes from AI brainstorm',
-  'canvas.mindMapOneSentence.intro':
-    'दर्ज a topic, or specify branch count, categories, steps, or other structure',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'उदा. 3-दिन बीजिंग यात्रा — चार शाखाएँ: वस्त्र, भोजन, आवास, परिवहन',
+  'canvas.mindMapOneSentence.intro': 'दर्ज a topic, or specify branch count, categories, steps, or other structure',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'उदा. 3-दिन बीजिंग यात्रा — चार शाखाएँ: वस्त्र, भोजन, आवास, परिवहन',
   'canvas.mindMapOneSentence.examplesTitle': 'प्रेरणा',
   'canvas.mindMapOneSentence.generateButton': 'जनरेट',
   'canvas.mindMapOneSentence.example1': '3-दिन बीजिंग यात्रा — चार शाखाएँ: वस्त्र, भोजन, आवास, परिवहन',
-  'canvas.mindMapOneSentence.example2':
-    'नए उत्पाद लॉन्च SWOT: strengths, weaknesses, opportunities, threats',
+  'canvas.mindMapOneSentence.example2': 'नए उत्पाद लॉन्च SWOT: strengths, weaknesses, opportunities, threats',
   'canvas.mindMapOneSentence.example3': 'प्राथमिक विज्ञान: जल की अवस्थाएँ — सरल लेबल, अधिकतम 6 अक्षर/नोड',
   'canvas.mindMapOneSentence.suggestion.add_node': 'एक चीनी शाखा जोड़ें',
   'canvas.mindMapOneSentence.suggestion.update_node': 'पेय विश्लेषण को पेय विश्लेषण में बदलें',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 को ग्रीन टी में बदलें',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'नंबर सक्रिय करने के बाद, आप कह सकते हैं "2.1 को बदलें..." "2 को बदलें..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'नंबर सक्रिय करने के बाद, आप कह सकते हैं "2.1 को बदलें..." "2 को बदलें..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'थीम बदलकर चाय कर दी गई है',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'पेय विश्लेषण शाखा हटाएँ',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'चीन की शाखा पूरी करें',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'मानचित्र पूरा करने में मेरी सहायता करें',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'व्यावसायिक सामग्री को सामान्य, प्राथमिक विद्यालय, जूनियर हाई स्कूल, हाई स्कूल, कॉलेज, वयस्क या विशेषज्ञ में बदलें',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'व्यावसायिक सामग्री को {level} में बदल दिया गया',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'सातवां स्तर नीचे "व्यावसायिक सामग्री" के अनुरूप है',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'संख्याएँ, चीनी, वृत्त, अक्षर या अध्याय संख्याएँ सक्षम करें',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'व्यावसायिक सामग्री को सामान्य, प्राथमिक विद्यालय, जूनियर हाई स्कूल, हाई स्कूल, कॉलेज, वयस्क या विशेषज्ञ में बदलें',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'व्यावसायिक सामग्री को {level} में बदल दिया गया',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'सातवां स्तर नीचे "व्यावसायिक सामग्री" के अनुरूप है',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'संख्याएँ, चीनी, वृत्त, अक्षर या अध्याय संख्याएँ सक्षम करें',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} नंबर सक्षम करें',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'आप कह सकते हैं "डिजिटल नंबरिंग सक्षम करें" "चीनी नंबरिंग सक्षम करें"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'आप कह सकते हैं "डिजिटल नंबरिंग सक्षम करें" "चीनी नंबरिंग सक्षम करें"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'संख्या',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'चीनी',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'घेरा',
@@ -1034,8 +974,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'छिपा हुआ नंबर',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'चीन की इस शाखा को समझाइये',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'इस नोड का परिचय दें',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'आप कह सकते हैं "चीन को समझाएं" और "इस नोड का परिचय दें"; एक नोड का चयन करने के बाद, आप "इसका परिचय दें" भी कह सकते हैं।',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'आप कह सकते हैं "चीन को समझाएं" और "इस नोड का परिचय दें"; एक नोड का चयन करने के बाद, आप "इसका परिचय दें" भी कह सकते हैं।',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'नोड ऑपरेशन गाइड',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'नोड ऑपरेशन गाइड संक्षिप्त करें',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'नाम से',
@@ -1046,73 +985,52 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'वॉयस इनपुट',
   'canvas.mindMapOneSentence.photoButton': 'अपलोड photo',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 फ़ोटो',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'सहेजें this diagram to the library first, then upload a photo.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'सहेजें this diagram to the library first, then upload a photo.',
   'canvas.mindMapOneSentence.photoInvalidType': 'JPG, PNG या WebP फ़ोटो चुनें।',
   'canvas.mindMapOneSentence.photoTooLarge': 'फ़ोटो बहुत बड़ी। अधिकतम 10MB।',
   'canvas.mindMapOneSentence.photoUntitledMap': 'Mind Map',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'हस्त-चित्रित Mind Map "{topic}" पहचाना। कैनवास पर बनाया; Document Summary में रूपरेखा।',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'हस्त-चित्रित Mind Map "{topic}" पहचाना। कैनवास पर बनाया; Document Summary में रूपरेखा। पुस्तकालय सिंक अधूरा — सहेजें या पुनः।',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'हस्त-चित्रित Mind Map "{topic}" पहचाना। कैनवास पर बनाया; Document Summary में रूपरेखा।',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'हस्त-चित्रित Mind Map "{topic}" पहचाना। कैनवास पर बनाया; Document Summary में रूपरेखा। पुस्तकालय सिंक अधूरा — सहेजें या पुनः।',
   'canvas.mindMapOneSentence.photoOcrReply': 'फ़ोटो से पाठ:\n{excerpt}\n\nपूरा Document Summary में।',
   'canvas.mindMapOneSentence.photoFailed': 'नहीं हो सका: process the photo.',
   'canvas.mindMapOneSentence.micDenied': 'माइक अनुपलब्ध — ब्राउज़र अनुमति जाँचें',
   'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
   'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'नमस्ते — कौन सा आरेख बनाना है बताएँ, या शाखा/नोड संपादन हेतु चैट जारी रखें।',
+  'canvas.mindMapOneSentence.kittyWelcome': 'नमस्ते — कौन सा आरेख बनाना है बताएँ, या शाखा/नोड संपादन हेतु चैट जारी रखें।',
   'canvas.mindMapOneSentence.switchDiagramType': '{type} में बदल रहा है…',
   'canvas.mindMapOneSentence.kittyGenerating': 'समझ गया — आरेख जनरेट…',
   'canvas.mindMapOneSentence.kittyGenerateDone': 'आरेख तैयार। शाखा/नोड संपादन हेतु लिखते रहें।',
   'canvas.mindMapOneSentence.kittyGenerateFailed': 'आरेख जनरेशन विफल। पुनः या विवरण सुधारें।',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'नहीं हो सका: apply that edit. Try rephrasing your request.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'नहीं हो सका: apply that edit. Try rephrasing your request.',
   'canvas.mindMapOneSentence.kittyEditStale': 'संपादन कैनवास पर लागू नहीं (stale/no-op)। पुनः।',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'canvas could not verify that edit. Your diagram was left unchanged.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'edit applied locally but failed to sync. Try again in a moment.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'नहीं हो सका: sync the canvas. Please try again in a moment.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'नहीं हो सका: sync the canvas ({detail}). Please try again in a moment.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'diagram is still generating — please wait, then try again.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    '{models} परिणाम स्ट्रीम हो रहे — समाप्त होते ही आपका अनुरोध चलाऊँगा।',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'अन्य model results are still streaming — I will run your request automatically when they finish.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'अन्य models finished — continuing with your request…',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'canvas could not verify that edit. Your diagram was left unchanged.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'edit applied locally but failed to sync. Try again in a moment.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'नहीं हो सका: sync the canvas. Please try again in a moment.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'नहीं हो सका: sync the canvas ({detail}). Please try again in a moment.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'diagram is still generating — please wait, then try again.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} परिणाम स्ट्रीम हो रहे — समाप्त होते ही आपका अनुरोध चलाऊँगा।',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'अन्य model results are still streaming — I will run your request automatically when they finish.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'अन्य models finished — continuing with your request…',
   'canvas.mindMapOneSentence.requestQueued': 'कतार',
   'canvas.mindMapOneSentence.requestFailed': 'विफल',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'इस आरेख को संपादित करने की अनुमति नहीं।',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'diagram was just updated, so that edit is stale. Please repeat your change.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'diagram was just updated, so that edit is stale. Please repeat your change.',
   'canvas.mindMapOneSentence.kittyEditTimeout': 'संपादन समय समाप्त — आरेख शायद अपरिवर्तित। पुनः।',
   'canvas.mindMapOneSentence.kittyEditNoOwner': 'संपादन योग्य कैनवास नहीं मिला। कैनवास खोलें, फिर पुनः।',
   'canvas.mindMapOneSentence.kittyEditAddFailed': 'क्षमा — नोड नहीं जोड़ सका। नाम जाँचें और पुनः।',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'क्षमा — नोड का नाम नहीं बदल सका। नाम जाँचें और पुनः।',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'क्षमा — नोड का नाम नहीं बदल सका। नाम जाँचें और पुनः।',
   'canvas.mindMapOneSentence.kittyEditCenterFailed': 'क्षमा — विषय अपडेट नहीं। पुनः।',
   'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'क्षमा — नोड नहीं हटा सका। नाम जाँचें और पुनः।',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'क्षमा — शाखा स्वतः पूर्ण नहीं। फिर पूछ सकते हैं।',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'क्षमा — शाखा स्वतः पूर्ण नहीं। फिर पूछ सकते हैं।',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'वह शाखा तैयार।',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'वे शाखाएँ तैयार।',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'कुछ branches are ready, but a few didn’t finish. You can ask to auto-complete again.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'कुछ branches are ready, but a few didn’t finish. You can ask to auto-complete again.',
   'canvas.mindMapOneSentence.kittyWorking': 'ठीक — काम कर रहा हूँ…',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty अनुपलब्ध। सर्वर पर FEATURE_KITTY_AGENT सक्षम जाँचें।',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'नहीं हो सका: connect canvas Kitty. Open this diagram on desktop, then try again.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty अनुपलब्ध। सर्वर पर FEATURE_KITTY_AGENT सक्षम जाँचें।',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'नहीं हो सका: connect canvas Kitty. Open this diagram on desktop, then try again.',
   'canvas.mindMapOneSentence.clarifyChoices': 'चुनें an option',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'मोबाइल Kitty इस आरेख से जुड़ा। फ़ोन से बोलें/लिखें — डेस्कटॉप इनपुट रुका।',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'फ़ोन Kitty दूसरे आरेख पर। फ़ोन से सिंक या वह आरेख यहाँ खोलें।',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'मोबाइल Kitty इस आरेख से जुड़ा। फ़ोन से बोलें/लिखें — डेस्कटॉप इनपुट रुका।',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'फ़ोन Kitty दूसरे आरेख पर। फ़ोन से सिंक या वह आरेख यहाँ खोलें।',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'उपयोग Mobile Kitty on your phone…',
   'canvas.mindMapNodeExplain.titleFallback': 'नोड स्पष्टीकरण',
   'canvas.mindMapNodeExplain.requestFailed': 'इस समय समझाने में असमर्थ, कृपया बाद में पुनः प्रयास करें।',
@@ -1132,21 +1050,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'चैट इतिहास',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'फ़ाइल अपलोड',
   'canvas.mindMapDocumentSummary.tabPaste': 'पाठ चिपकाना',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'कागजात, नोट्स या मीटिंग मिनट्स में चिपकाएँ और हम संरचना को परिष्कृत करेंगे और एक माइंड मैप तैयार करेंगे।',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'कागजात, नोट्स या मीटिंग मिनट्स में चिपकाएँ और हम संरचना को परिष्कृत करेंगे और एक माइंड मैप तैयार करेंगे।',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'चैट इतिहास',
   'canvas.mindMapDocumentSummary.intro': 'सटीक Mind Map हेतु मुख्य बिंदु निकालें',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'क्लिक to upload a file',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'PDF, Word, PPT, Excel, text, images, audio — केवल निकाला markdown रखा',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'PDF, Word, PPT, Excel, text, images, audio — केवल निकाला markdown रखा',
   'canvas.mindMapDocumentSummary.invalidFileType': 'असमर्थित प्रकार',
   'canvas.mindMapDocumentSummary.saveContent': 'सहेजें content',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'लाएँ और सहेजें',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'पृष्ठ सामग्री ला रहा है…',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'सार्वजनिक URL चिपकाएँ — अधिकतम लेख पाठ Markdown में सहेजें।',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'प्रत्यक्ष लिंक सर्वर-साइड है; लॉगिन कुकी नहीं — auth/paywall पृष्ठ अधूरे। पूर्ण स्नैपशॉट हेतु Chrome/Edge एक्सटेंशन।',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'सार्वजनिक URL चिपकाएँ — अधिकतम लेख पाठ Markdown में सहेजें।',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'प्रत्यक्ष लिंक सर्वर-साइड है; लॉगिन कुकी नहीं — auth/paywall पृष्ठ अधूरे। पूर्ण स्नैपशॉट हेतु Chrome/Edge एक्सटेंशन।',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'डाउनलोड Chrome एक्सटेंशन',
   'canvas.mindMapDocumentSummary.statusExtracting': 'निष्कर्षण…',
   'canvas.mindMapDocumentSummary.stageStarting': 'शुरू…',
@@ -1161,12 +1075,9 @@ export default {
   'canvas.mindMapDocumentSummary.sourceDeleted': 'स्रोत हटाया — फिर अपलोड कर सकते हैं',
   'canvas.mindMapDocumentSummary.extractStarted': 'सामग्री निकाल रहा है…',
   'canvas.mindMapDocumentSummary.extractFailed': 'नहीं हो सका: extract text from this file',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown तैयार। Mind Map जनरेट या स्रोत हटाकर दूसरा अपलोड।',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'हटाएँ this source, then upload, paste, or fetch a page again.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'डाउनलोड the file reader, enter the pairing code, and send WeChat or DingTalk history for this diagram.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown तैयार। Mind Map जनरेट या स्रोत हटाकर दूसरा अपलोड।',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'हटाएँ this source, then upload, paste, or fetch a page again.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'डाउनलोड the file reader, enter the pairing code, and send WeChat or DingTalk history for this diagram.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'चैट इतिहास प्राप्त',
   'canvas.mindMapDocumentSummary.chatDoneLite': 'चैट सहेजी — तैयार होने पर Generate',
   'canvas.mindMapDocumentSummary.corpusStatus': '{total} में से {completed} स्रोत अनुक्रमित',
@@ -1179,12 +1090,9 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'इंडेक्सिंग…',
   'canvas.mindMapDocumentSummary.statusFailed': 'विफल',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Knowledge Space अक्षम',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'सक्षम the Knowledge Space feature to use Document Summary.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'सहेजें this diagram to link the package and enable full RAG retrieval.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'डाउनलोड the file reader, enter the pairing code below, and send WeChat or DingTalk history to this corpus.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'सक्षम the Knowledge Space feature to use Document Summary.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'सहेजें this diagram to link the package and enable full RAG retrieval.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'डाउनलोड the file reader, enter the pairing code below, and send WeChat or DingTalk history to this corpus.',
   'canvas.mindMapDocumentSummary.pairingCode': 'पेयरिंग कोड',
   'canvas.mindMapDocumentSummary.startPairingCode': 'पेयरिंग कोड लें',
   'canvas.mindMapDocumentSummary.pairingExpires': '{minutes} मिनट में समाप्त',
@@ -1193,8 +1101,7 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'चैट इतिहास प्राप्त और corpus में',
   'canvas.mindMapDocumentSummary.chatIndexing': 'चैट ट्रांसक्रिप्ट अनुक्रमित…',
   'canvas.mindMapDocumentSummary.chatDone': 'चैट corpus में',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'अपलोड or indexing failed — refresh to try again',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'अपलोड or indexing failed — refresh to try again',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'नहीं हो सका: create pairing code',
   'canvas.mindMapDocumentSummary.chatExpired': 'पेयरिंग कोड समाप्त — नया लें हेतु रीफ़्रेश',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'रीफ़्रेश pairing code',
@@ -1210,12 +1117,10 @@ export default {
   'canvas.mindMapDocumentSummary.uploadDocHint': 'क्लिक to upload Word or PDF',
   'canvas.mindMapDocumentSummary.uploadDocSubhint': 'दस्तावेज़ सामग्री स्वतः निकालते हैं',
   'canvas.mindMapDocumentSummary.pasteLabel': 'या लंबे नोट चिपकाएँ:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'पेपर अंश, पुस्तक सार, बैठक नोट, आवश्यकताएँ आदि चिपकाएँ।',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'पेपर अंश, पुस्तक सार, बैठक नोट, आवश्यकताएँ आदि चिपकाएँ।',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'छवि अपलोड:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'क्लिक to upload JPG or PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'हस्त-चित्रित Mind Map पहचानकर बनाते हैं; अन्यथा पाठ निकालते हैं',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'हस्त-चित्रित Mind Map पहचानकर बनाते हैं; अन्यथा पाठ निकालते हैं',
   'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'हस्त-चित्रित Mind Map — कैनवास पर बनाया',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'हस्त-चित्रित Mind Map पहचान…',
   'canvas.mindMapDocumentSummary.imageOcrHint': 'नोट स्क्रीनशॉट, व्हाइटबोर्ड फ़ोटो, स्कैन के साथ।',
@@ -1232,20 +1137,14 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'केवल Word (.docx) और PDF समर्थित',
   'canvas.mindMapDocumentSummary.invalidImageType': 'केवल JPG और PNG समर्थित',
   'canvas.mindMapDocumentSummary.docTooLarge': 'फ़ाइल बहुत बड़ी। अधिकतम 20MB।',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'चिपकाया पाठ मॉडल सीमा (~900,000 अक्षर) से अधिक। छोटा करें।',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'निकाला पाठ मॉडल सीमा (~900,000 अक्षर) से अधिक। छोटा दस्तावेज़ उपयोग करें।',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'यह file’s text is too long for the model. Please upload a shorter document (under ~900,000 characters of text).',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'saved extract was missing or out of sync and has been cleared. Please upload or paste the document again.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'सामग्री सुरक्षा समीक्षा में सफल नहीं हुई. कृपया पाठ को संशोधित करें और पुनः प्रयास करें।',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'चिपकाया पाठ मॉडल सीमा (~900,000 अक्षर) से अधिक। छोटा करें।',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'निकाला पाठ मॉडल सीमा (~900,000 अक्षर) से अधिक। छोटा दस्तावेज़ उपयोग करें।',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'यह file’s text is too long for the model. Please upload a shorter document (under ~900,000 characters of text).',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'saved extract was missing or out of sync and has been cleared. Please upload or paste the document again.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'सामग्री सुरक्षा समीक्षा में सफल नहीं हुई. कृपया पाठ को संशोधित करें और पुनः प्रयास करें।',
   'canvas.mindMapSideToolbar.learningSheet': 'अध्ययन पत्र',
   'canvas.mobile.learningSheet': 'अध्ययन पत्रक',
-  'canvas.mobile.learningSheetCustomDesc':
-    'इसे खोखला करने के लिए नोड पर क्लिक करें और इसे पुनर्स्थापित करने के लिए इसे फिर से क्लिक करें।',
+  'canvas.mobile.learningSheetCustomDesc': 'इसे खोखला करने के लिए नोड पर क्लिक करें और इसे पुनर्स्थापित करने के लिए इसे फिर से क्लिक करें।',
   'canvas.mindMapSideToolbar.oneSentence': 'एक वाक्य जनरेट',
   'canvas.mindMapSideToolbar.mindClassroom': 'विचार व्याख्यान कक्ष',
   'canvas.mindClassroom.title': 'विचार व्याख्यान कक्ष',
@@ -1256,8 +1155,7 @@ export default {
   'canvas.mindClassroom.audienceLine': 'वर्तमान दर्शक: {level} (नीचे से [पेशेवर सामग्री])',
   'canvas.mindClassroom.start': 'समझाना शुरू करें',
   'canvas.mindClassroom.startComingSoon': 'अभी तक खुला नहीं है, कृपया बने रहें',
-  'canvas.mindClassroom.startPreview':
-    'Selected “{mastery}” · “{presentation}” · “{tone}” · audience “{audience}”. Lecture engine comes next — UI preview only.',
+  'canvas.mindClassroom.startPreview': 'Selected “{mastery}” · “{presentation}” · “{tone}” · audience “{audience}”. Lecture engine comes next — UI preview only.',
   'canvas.mindClassroom.queue.queued': 'पहले से ही ट्यूटोरियल कतार में शामिल हो गए हैं...',
   'canvas.mindClassroom.queue.planning': 'व्याख्यान नोट्स/शिक्षण योजनाएँ तैयार करना...',
   'canvas.mindClassroom.queue.transcriptBranch': 'शाखा {name} के लिए पाठ योजनाएँ लिखना',
@@ -1270,10 +1168,8 @@ export default {
   'canvas.mindClassroom.queue.failed': 'तैयारी की विफलता को स्पष्ट करें',
   'canvas.mindClassroom.queue.cancel': 'कतार रद्द करें',
   'canvas.mindClassroom.queue.restart': 'Restart',
-  'canvas.mindClassroom.queue.restartHint':
-    'Regenerate the script / lesson plan with the current settings',
-  'canvas.mindClassroom.queue.guestHint':
-    'आगंतुक स्पष्टीकरण के लिए स्थानीय टेम्पलेट का उपयोग करते हैं; लॉग इन करने के बाद, इंजन व्याख्यान नोट्स/शिक्षण योजनाएँ तैयार करता है।',
+  'canvas.mindClassroom.queue.restartHint': 'Regenerate the script / lesson plan with the current settings',
+  'canvas.mindClassroom.queue.guestHint': 'आगंतुक स्पष्टीकरण के लिए स्थानीय टेम्पलेट का उपयोग करते हैं; लॉग इन करने के बाद, इंजन व्याख्यान नोट्स/शिक्षण योजनाएँ तैयार करता है।',
   'canvas.mindClassroom.queue.loginRequired': 'कृपया स्पष्टीकरण शुरू करने से पहले लॉग इन करें।',
   'canvas.mindClassroom.queue.preparing': 'समझाने की तैयारी...',
   'canvas.mindClassroom.settings.masteryTitle': 'मैं इस तस्वीर से कितना परिचित हूं',
@@ -1282,20 +1178,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'पाठ की तैयारी एवं अध्यापन',
   'canvas.mindClassroom.settings.presentationTitle': 'मैं कैसे स्पष्टीकरण प्रस्तुत करना चाहता हूँ',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'कैनवस वॉयस टूर',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'मानचित्र कैनवास पर ऑडियो स्पष्टीकरण पर ध्यान केंद्रित करें, नोड द्वारा मुख्य शाखा या नोड का चयन करें।',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'मानचित्र कैनवास पर ऑडियो स्पष्टीकरण पर ध्यान केंद्रित करें, नोड द्वारा मुख्य शाखा या नोड का चयन करें।',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'स्लाइड स्पष्टीकरण',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'एआई तुलना के लिए बाईं ओर एक मानचित्र और दाईं ओर पृष्ठ-मोड़ने वाले स्पष्टीकरण के साथ स्लाइड उत्पन्न करता है।',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'विकास के तहत, जल्द ही ऑनलाइन होगा',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'एआई तुलना के लिए बाईं ओर एक मानचित्र और दाईं ओर पृष्ठ-मोड़ने वाले स्पष्टीकरण के साथ स्लाइड उत्पन्न करता है।',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'विकास के तहत, जल्द ही ऑनलाइन होगा',
   'canvas.mindClassroom.settings.tourScopeTitle': 'यात्रा विवरणात्मकता',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'मास्टर शाखा द्वारा',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'प्रथम स्तर की शाखाओं को चरण दर चरण सिखाया जाता है और लय अधिक स्थिर होती है।',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'प्रथम स्तर की शाखाओं को चरण दर चरण सिखाया जाता है और लय अधिक स्थिर होती है।',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'नोड द्वारा नोड',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'गहन पढ़ने के लिए उपयुक्त, प्रत्येक नोड की गहराई में जाएँ।',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'गहन पढ़ने के लिए उपयुक्त, प्रत्येक नोड की गहराई में जाएँ।',
   'canvas.mindClassroom.settings.slideStyleTitle': 'स्लाइड शो शैली',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'सार्वभौमिक स्लाइड',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'ब्लैकबोर्ड रिपोर्ट',
@@ -1313,8 +1204,7 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'गहन पढ़ना',
   'canvas.mindClassroom.settings.tone.examples': 'समृद्ध उदाहरण',
   'canvas.mindClassroom.settings.tone.exam_outline': 'परीक्षा की रूपरेखा',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'कृपया स्पष्टीकरण शुरू करने से पहले कैनवास पर एक माइंड मैप बनाएं।',
+  'canvas.mindClassroom.lecture.needDiagram': 'कृपया स्पष्टीकरण शुरू करने से पहले कैनवास पर एक माइंड मैप बनाएं।',
   'canvas.mindClassroom.lecture.emptySteps': 'वर्तमान मानचित्र में समझाने के लिए कोई नोड नहीं हैं।',
   'canvas.mindClassroom.lecture.cancelled': 'ट्यूटोरियल कतार रद्द कर दी गई है.',
   'canvas.mindClassroom.lecture.queueFailed': 'ट्यूटोरियल तैयारी विफल रही, कृपया बाद में पुनः प्रयास करें।',
@@ -1325,49 +1215,31 @@ export default {
   'canvas.mindClassroom.lecture.stop': 'स्पष्टीकरण का अंत',
   'canvas.mindClassroom.lecture.mute': 'ज़ोर से पढ़ना बंद करें',
   'canvas.mindClassroom.lecture.unmute': 'ज़ोर से पढ़ना शुरू करें',
-  'canvas.mindClassroom.lecture.script.noBranches': 'कुछ बिंदु',
-  'canvas.mindClassroom.lecture.script.leafNode': 'इस शाखा के बारे में अभी कोई और विवरण नहीं है।',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'नमस्ते सहपाठियों। आज हम "{topic}" के आसपास सीख रहे हैं, "{audience}" दर्शकों का सामना कर रहे हैं, और "{mastery}" की गति से आगे बढ़ रहे हैं। पूरी तस्वीर में मुख्य रूप से शामिल हैं: {branches}। पहले समग्र चित्र को देखें, और फिर उसे टुकड़े-टुकड़े करके सुलझाएं।',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'सबसे पहले कहानी के शीर्षक के रूप में "{topic}" के बारे में सोचें। "{audience}" का सामना करते हुए, हम पूरी तस्वीर से विवरण की ओर बढ़ेंगे: कहानी में ये अध्याय हैं-{branches}।',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'आइए पहले "{topic}" को एक साथ देखें। यदि आप "{audience}" होते, तो आप सबसे पहले किन भागों पर ध्यान देते? पूरी तस्वीर में मोटे तौर पर शामिल हैं: {branches}। हम सवाल पूछते और सवालों के जवाब देते हुए नीचे चले गए।',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'अभी निष्कर्ष याद करने में जल्दबाजी न करें। "{topic}" का सामना करते हुए, आपको क्यों लगता है कि यह चित्र बनाने लायक है? हम "{mastery}" की गहराई का अनुसरण करते हैं और इन शाखाओं से पूछते हैं: {branches}।',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    '"{topic}" ({audience}) पर एक नज़र डालें। ट्रंक: {branches}। इसके बाद एक-एक करके बिंदु पर पहुंचें।',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'गहन पठन आरंभ: विषय "{topic}" है। कृपया पहले समग्र संरचना को समझें - {branches} - और फिर प्रत्येक शाखा में इसे ध्यान से पढ़ें। श्रोता सेटिंग: {audience}।',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'एक उदाहरण से आरंभ करें. थीम "{topic}" को जीवन या कक्षा के एक दृश्य के रूप में सोचा जा सकता है; पूरे चित्र की शाखाएँ अलग-अलग दृश्यों की तरह हैं: {branches}। श्रोता: {audience}।',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'परीक्षण बिंदुओं का अवलोकन: "{topic}"। रूपरेखा के अनुसार मुख्य बिंदुओं को रिकॉर्ड करें——{branches}। कठिनाई "{audience}" से संरेखित है और लय "{mastery}" है।',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'शाखा {index}/{total}: "{title}" को देखें। इसके नीचे भी: {children}। कृपया इस अनुभाग की संपूर्ण भूमिका को समझने के लिए मानचित्र स्थिति देखें।',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'कहानी अध्याय {index} "{title}" तक पहुँचती है। इस अध्याय में प्रकट हुआ: {children}। इस बारे में सोचें कि वे चित्र के समग्र कथानक को कैसे आगे बढ़ाते हैं।',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'मुझे आपसे यह पूछना है: जब आप "{title}" का उल्लेख करते हैं, तो आप क्या सोचते हैं? आरेख देता है: {children}। आइए तुलना करें ({index}/{total})।',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'अनुवर्ती प्रश्न: "{title}" को एक अलग शाखा होने की आवश्यकता क्यों है? उपबिंदु "{children}" के साथ इसका क्या संबंध है? कृपया पहले स्वयं इसका उत्तर दें, और फिर मानचित्र ({index}/{total}) देखें।',
-  'canvas.mindClassroom.lecture.script.branch.fast': '"{title}" → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    '"{title}" को गहनता से पढ़ें। कृपया अधीनस्थ जानकारी को एक-एक करके पढ़ें: {children}। यह शाखा पैराग्राफ {index}/{total} में है। शब्दांकन और स्तर पर ध्यान दें.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    '"{title}" को समझने में सहायता के लिए एक उदाहरण दें: आप इसे {children} के साथ एक विशिष्ट दृश्य के रूप में सोच सकते हैं। हम शाखा {index}/{total} पर हैं।',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'परीक्षण बिंदु {index}/{total}: "{title}"। अधीनस्थ बिंदु: {children}। समीक्षा करते समय पहले शीर्षक याद रखें और फिर विवरण भरें।',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'समग्र समीक्षा: हमें अभी "{topic}" के ढांचे के बारे में पता चला। यह अनुशंसा की जाती है कि आप पूरी तस्वीर को फिर से स्कैन करें, दो या तीन बिंदुओं को चिह्नित करें जो अभी भी आपके लिए अपरिचित हैं, और अगली बार वहीं से शुरू करें।',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'समीक्षा निष्कर्ष: क्या आप "{topic}" पुस्तक को बंद करके मुख्य बिंदुओं को दोबारा बता सकते हैं? यदि कोई अनुभाग अटक जाता है, तो बस मानचित्र पर अनुभाग पर वापस जाएँ और उसे फिर से देखें।',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'पाठ की तैयारी और समापन: "{topic}" को "{audience}" पढ़ाते समय, आप मानचित्र के अनुक्रम का पालन कर सकते हैं: उद्घाटन - विस्तार - समापन। आप एक निश्चित शाखा को कक्षा प्रश्नों में भी विभाजित कर सकते हैं।',
   'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
   'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
   'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
   'canvas.mindClassroom.lecture.captionShow': 'Show captions',
+  'canvas.mindClassroom.lecture.script.noBranches': 'कुछ बिंदु',
+  'canvas.mindClassroom.lecture.script.leafNode': 'इस शाखा के बारे में अभी कोई और विवरण नहीं है।',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'नमस्ते सहपाठियों। आज हम "{topic}" के आसपास सीख रहे हैं, "{audience}" दर्शकों का सामना कर रहे हैं, और "{mastery}" की गति से आगे बढ़ रहे हैं। पूरी तस्वीर में मुख्य रूप से शामिल हैं: {branches}। पहले समग्र चित्र को देखें, और फिर उसे टुकड़े-टुकड़े करके सुलझाएं।',
+  'canvas.mindClassroom.lecture.script.overview.story': 'सबसे पहले कहानी के शीर्षक के रूप में "{topic}" के बारे में सोचें। "{audience}" का सामना करते हुए, हम पूरी तस्वीर से विवरण की ओर बढ़ेंगे: कहानी में ये अध्याय हैं-{branches}।',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'आइए पहले "{topic}" को एक साथ देखें। यदि आप "{audience}" होते, तो आप सबसे पहले किन भागों पर ध्यान देते? पूरी तस्वीर में मोटे तौर पर शामिल हैं: {branches}। हम सवाल पूछते और सवालों के जवाब देते हुए नीचे चले गए।',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'अभी निष्कर्ष याद करने में जल्दबाजी न करें। "{topic}" का सामना करते हुए, आपको क्यों लगता है कि यह चित्र बनाने लायक है? हम "{mastery}" की गहराई का अनुसरण करते हैं और इन शाखाओं से पूछते हैं: {branches}।',
+  'canvas.mindClassroom.lecture.script.overview.fast': '"{topic}" ({audience}) पर एक नज़र डालें। ट्रंक: {branches}। इसके बाद एक-एक करके बिंदु पर पहुंचें।',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'गहन पठन आरंभ: विषय "{topic}" है। कृपया पहले समग्र संरचना को समझें - {branches} - और फिर प्रत्येक शाखा में इसे ध्यान से पढ़ें। श्रोता सेटिंग: {audience}।',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'एक उदाहरण से आरंभ करें. थीम "{topic}" को जीवन या कक्षा के एक दृश्य के रूप में सोचा जा सकता है; पूरे चित्र की शाखाएँ अलग-अलग दृश्यों की तरह हैं: {branches}। श्रोता: {audience}।',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'परीक्षण बिंदुओं का अवलोकन: "{topic}"। रूपरेखा के अनुसार मुख्य बिंदुओं को रिकॉर्ड करें——{branches}। कठिनाई "{audience}" से संरेखित है और लय "{mastery}" है।',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'शाखा {index}/{total}: "{title}" को देखें। इसके नीचे भी: {children}। कृपया इस अनुभाग की संपूर्ण भूमिका को समझने के लिए मानचित्र स्थिति देखें।',
+  'canvas.mindClassroom.lecture.script.branch.story': 'कहानी अध्याय {index} "{title}" तक पहुँचती है। इस अध्याय में प्रकट हुआ: {children}। इस बारे में सोचें कि वे चित्र के समग्र कथानक को कैसे आगे बढ़ाते हैं।',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'मुझे आपसे यह पूछना है: जब आप "{title}" का उल्लेख करते हैं, तो आप क्या सोचते हैं? आरेख देता है: {children}। आइए तुलना करें ({index}/{total})।',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'अनुवर्ती प्रश्न: "{title}" को एक अलग शाखा होने की आवश्यकता क्यों है? उपबिंदु "{children}" के साथ इसका क्या संबंध है? कृपया पहले स्वयं इसका उत्तर दें, और फिर मानचित्र ({index}/{total}) देखें।',
+  'canvas.mindClassroom.lecture.script.branch.fast': '"{title}" → {children}. ({index}/{total})',
+  'canvas.mindClassroom.lecture.script.branch.close_read': '"{title}" को गहनता से पढ़ें। कृपया अधीनस्थ जानकारी को एक-एक करके पढ़ें: {children}। यह शाखा पैराग्राफ {index}/{total} में है। शब्दांकन और स्तर पर ध्यान दें.',
+  'canvas.mindClassroom.lecture.script.branch.examples': '"{title}" को समझने में सहायता के लिए एक उदाहरण दें: आप इसे {children} के साथ एक विशिष्ट दृश्य के रूप में सोच सकते हैं। हम शाखा {index}/{total} पर हैं।',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'परीक्षण बिंदु {index}/{total}: "{title}"। अधीनस्थ बिंदु: {children}। समीक्षा करते समय पहले शीर्षक याद रखें और फिर विवरण भरें।',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'समग्र समीक्षा: हमें अभी "{topic}" के ढांचे के बारे में पता चला। यह अनुशंसा की जाती है कि आप पूरी तस्वीर को फिर से स्कैन करें, दो या तीन बिंदुओं को चिह्नित करें जो अभी भी आपके लिए अपरिचित हैं, और अगली बार वहीं से शुरू करें।',
+  'canvas.mindClassroom.lecture.script.closing.review': 'समीक्षा निष्कर्ष: क्या आप "{topic}" पुस्तक को बंद करके मुख्य बिंदुओं को दोबारा बता सकते हैं? यदि कोई अनुभाग अटक जाता है, तो बस मानचित्र पर अनुभाग पर वापस जाएँ और उसे फिर से देखें।',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'पाठ की तैयारी और समापन: "{topic}" को "{audience}" पढ़ाते समय, आप मानचित्र के अनुक्रम का पालन कर सकते हैं: उद्घाटन - विस्तार - समापन। आप एक निश्चित शाखा को कक्षा प्रश्नों में भी विभाजित कर सकते हैं।',
   'canvas.mindMapSideToolbar.oneSentenceIntro': 'एक वाक्य में विषय/संपादन — मानचित्र जनरेट या सुधार',
   'canvas.mindMapSideToolbar.documentSummary': 'दस्तावेज़ सारांश',
   'fileCenter.intro': 'पैकेज=this आरेख के स्रोत। फ़ाइल, नोट, वेब — शाखाएँ इनसे पूर्ण।',
@@ -1375,8 +1247,7 @@ export default {
   'fileCenter.packageNameLabel': 'पैकेज नाम',
   'fileCenter.createPackage': 'बनाएँ package',
   'fileCenter.deletePackage': 'हटाएँ package',
-  'fileCenter.confirmDeletePackage':
-    'हटाएँ this package and all of its sources? This cannot be undone.',
+  'fileCenter.confirmDeletePackage': 'हटाएँ this package and all of its sources? This cannot be undone.',
   'fileCenter.corpusStatus': '{total} में से {completed} स्रोत अनुक्रमित',
   'fileCenter.noSources': 'कोई sources yet. Add one below.',
   'fileCenter.addSource': 'जोड़ें source',
@@ -1406,12 +1277,9 @@ export default {
   'canvas.mindMapSideToolbar.outlineEmpty': 'कोई nodes yet',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI जनरेट',
   'canvas.mindMapSideToolbar.outlineEditHint': 'इनलाइन संपादन हेतु पंक्ति पर डबल-क्लिक',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'संपादित structure in the outline — drag to reorder, paste lines to bulk-add',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'खींचें to reorder; drop above/below for siblings, center to nest as child',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'चुनें a node and paste multi-line text to add sibling nodes in bulk',
+  'canvas.mindMapSideToolbar.outlineIntro': 'संपादित structure in the outline — drag to reorder, paste lines to bulk-add',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'खींचें to reorder; drop above/below for siblings, center to nest as child',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'चुनें a node and paste multi-line text to add sibling nodes in bulk',
   'canvas.mindMapPaste.inserted': '{count} sibling नोड डाले',
   'canvas.mindMapPaste.truncated': 'पंक्ति सीमा — केवल पहली 50 पंक्तियाँ',
   'canvas.mindMapSideToolbar.realtimeSync': 'लाइव सिंक',
@@ -1421,19 +1289,15 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'हटाएँ branch',
   'canvas.mindMapSideToolbar.expandBranch': 'विस्तृत branch',
   'canvas.mindMapSideToolbar.collapseBranch': 'संक्षिप्त branch',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'विस्तृत the mind map from the current topic in one sentence.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'विस्तृत the mind map from the current topic in one sentence.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'सक्षम learning sheet',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'अध्ययन पत्र से बाहर',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'पूर्ण आरेख पुनर्स्थापित',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'पुनर्स्थापना आइकन',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'रीस्टोर खोखलेपन में प्रवेश करने से पहले वर्तमान छवि को छवि के साथ अधिलेखित कर देगा। खोखले हुए नोड्स भर दिए जाएंगे और आपके द्वारा बदला गया टेक्स्ट ढक दिया जाएगा। जारी रखना?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'चुनें how to create a learning sheet for practice and review.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'रीस्टोर खोखलेपन में प्रवेश करने से पहले वर्तमान छवि को छवि के साथ अधिलेखित कर देगा। खोखले हुए नोड्स भर दिए जाएंगे और आपके द्वारा बदला गया टेक्स्ट ढक दिया जाएगा। जारी रखना?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'चुनें how to create a learning sheet for practice and review.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'सब खाली छोड़ दो',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'केंद्रीय विषय को छोड़कर, अन्य सभी नोड्स को खोखला कर दिया गया है, और संदर्भ उत्तर आरेख के नीचे प्रदर्शित किए गए हैं।',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'केंद्रीय विषय को छोड़कर, अन्य सभी नोड्स को खोखला कर दिया गया है, और संदर्भ उत्तर आरेख के नीचे प्रदर्शित किए गए हैं।',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'सभी नोड्स को खोखला करें',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'यादृच्छिक रिक्त',
   'canvas.mindMapSideToolbar.learningSheetRandomDesc': '~20% नोड रिक्त; उत्तर आरेख के नीचे।',
@@ -1443,8 +1307,7 @@ export default {
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'सक्रिय · {count} node(s) blanked',
   'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'चुनें mode · click nodes on the canvas',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'कस्टम blank mode',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'क्लिक to blank, click again to restore · {count} blanked · Esc to exit',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'क्लिक to blank, click again to restore · {count} blanked · Esc to exit',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'पूर्ण',
   'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'विषय और संरचनात्मक नोड रिक्त नहीं',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'रिक्त नोड',
@@ -1452,8 +1315,7 @@ export default {
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'नोड पाठ पुनर्स्थापित',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'छिपाएँ reference answers',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'संदर्भ उत्तर रखें',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'बंद होने पर, उत्तर नॉकआउट क्षेत्र में कैनवास पर प्रदर्शित नहीं होता है',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'बंद होने पर, उत्तर नॉकआउट क्षेत्र में कैनवास पर प्रदर्शित नहीं होता है',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'कैनवास उत्तर',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'दिखाएँ',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'छिपाएँ',
@@ -1624,8 +1486,7 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'नहीं हो सका: load school sessions',
   'mindgraphLanding.networkError': 'नेटवर्क त्रुटि',
   'mindgraphLanding.networkErrorJoin': 'नेटवर्क त्रुटि, शामिल नहीं',
-  'mindgraphLanding.orgSessionsEmpty':
-    'कोई school sessions right now. A colleague must start “School collaboration” on the canvas.',
+  'mindgraphLanding.orgSessionsEmpty': 'कोई school sessions right now. A colleague must start “School collaboration” on the canvas.',
   'mindgraphLanding.participantsOnline': '{n} ऑनलाइन',
   'mindgraphLanding.schoolCollab': 'स्कूल सहयोग',
   'mindgraphLanding.sharedCodeHint': 'दर्ज the invitation code (xxx-xxx) to join their session.',
@@ -1689,8 +1550,7 @@ export default {
   'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
   'canvas.ribbon.saveToFolderNew': 'New folder and save',
   'canvas.ribbon.savedToFolder': 'Saved to {name}',
-  'canvas.ribbon.saveToFolderFailed':
-    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderFailed': 'The diagram was saved, but it could not be placed in the folder',
   'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'कैनवास साफ़ करें और रिक्त मानचित्र पर वापस लौटें',
   'canvas.ribbon.tip.formatPainter': 'नोड शैली की प्रतिलिपि बनाएँ और अन्य नोड्स पर क्लिक करें',
@@ -1721,8 +1581,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'शिक्षण एवं अनुसंधान संघ को साझा करें',
   'canvas.ribbon.shareToSeminarTip': 'वर्तमान में सहेजे गए मानचित्र को चल रहे सेमिनार में भेजें',
   'canvas.ribbon.shareToSeminarEmpty': 'अभी तक कोई शिक्षण सेमिनार नहीं चल रहा है',
-  'canvas.ribbon.shareToSeminarHint':
-    'MindMate पहले माइंडमेट पर एक शिक्षण सेमिनार शुरू करें या उसमें शामिल हों, और फिर इस मानचित्र को साझा करने के लिए वापस आएं।',
+  'canvas.ribbon.shareToSeminarHint': 'MindMate पहले माइंडमेट पर एक शिक्षण सेमिनार शुरू करें या उसमें शामिल हों, और फिर इस मानचित्र को साझा करने के लिए वापस आएं।',
   'canvas.ribbon.shareToSeminarConfirm': 'शेयर करना',
   'canvas.ribbon.shareToSeminarNote': 'पीएस (वैकल्पिक)',
   'canvas.ribbon.shareToSeminarDone': '"{title}" से साझा किया गया',
@@ -1754,8 +1613,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'स्नैपशॉट का नाम बदल दिया गया है',
   'canvas.ribbon.historyRenameFailed': 'नाम बदलें विफल, कृपया पुनः प्रयास करें',
   'canvas.ribbon.historyDelete': 'स्नैपशॉट हटाएँ',
-  'canvas.ribbon.historyDeleteConfirm':
-    'क्या आप वाकई "{name}" को हटाना चाहते हैं? इस एक्शन को वापस नहीं किया जा सकता।',
+  'canvas.ribbon.historyDeleteConfirm': 'क्या आप वाकई "{name}" को हटाना चाहते हैं? इस एक्शन को वापस नहीं किया जा सकता।',
   'canvas.ribbon.historyEmpty': 'सहेजने के बाद, ऐतिहासिक संस्करण यहां प्रदर्शित किया जाएगा',
   'canvas.ribbon.historyRestoreUndo': 'वर्तमान संस्करण को पुनर्स्थापित करने से पहले',
   'canvas.ribbon.groupDanger': 'रीसेट करें',
@@ -1788,14 +1646,12 @@ export default {
   'canvas.ribbon.docGenerate': 'दस्तावेज़ निर्माण',
   'canvas.ribbon.webGenerate': 'वेब लिंक जनरेशन',
   'canvas.ribbon.voiceSummary': 'रिकॉर्डिंग सारांश',
-  'canvas.ribbon.sourceLocked':
-    'वर्तमान मानचित्र ने स्रोत के रूप में {source} का उपयोग किया है। कृपया किसी अन्य पीढ़ी पद्धति में बदलने से पहले एक नया मानचित्र बनाएं।',
+  'canvas.ribbon.sourceLocked': 'वर्तमान मानचित्र ने स्रोत के रूप में {source} का उपयोग किया है। कृपया किसी अन्य पीढ़ी पद्धति में बदलने से पहले एक नया मानचित्र बनाएं।',
   'canvas.ribbon.sourceKind.doc': 'दस्तावेज़',
   'canvas.ribbon.sourceKind.web': 'जाल संपर्क',
   'canvas.ribbon.sourceKind.voice': 'रिकॉर्डिंग',
   'canvas.ribbon.assocLine': 'संबद्ध पंक्ति',
-  'canvas.ribbon.assocLineHint':
-    'कनेक्ट करने के लिए दूसरे नोड पर क्लिक करें. रद्द करने के लिए Esc या रिक्त कैनवास.',
+  'canvas.ribbon.assocLineHint': 'कनेक्ट करने के लिए दूसरे नोड पर क्लिक करें. रद्द करने के लिए Esc या रिक्त कैनवास.',
   'canvas.ribbon.assocLineSameSide': 'एसोसिएशन लाइनें केवल एक ही तरफ के नोड्स को जोड़ सकती हैं',
   'canvas.ribbon.assocLineDelete': 'संबंधित पंक्तियाँ हटाएँ',
   'canvas.ribbon.summary': 'सारांश',
@@ -1805,17 +1661,13 @@ export default {
   'canvas.ribbon.makeLearningSheet': 'एक स्टडी शीट बनाएं',
   'canvas.ribbon.makeLearningSheetHint': 'समीक्षा को अधिक कुशल बनाने के लिए एक क्लिक से अध्ययन पत्रक बनाएं',
   'canvas.dragPractice.toolbar': 'खींचें और छोड़ें व्यायाम',
-  'canvas.dragPractice.toolbarTip':
-    'कक्षा को ड्रैग-एंड-ड्रॉप पूर्ण करना: स्वतंत्र रूप से खोखला करना, निरीक्षण के लिए शब्द खंडों को चित्र में वापस खींचना',
+  'canvas.dragPractice.toolbarTip': 'कक्षा को ड्रैग-एंड-ड्रॉप पूर्ण करना: स्वतंत्र रूप से खोखला करना, निरीक्षण के लिए शब्द खंडों को चित्र में वापस खींचना',
   'canvas.dragPractice.title': 'खींचें और छोड़ें व्यायाम',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'इसे खाली करने के लिए नोड पर क्लिक करें · {count} चयनित · समाप्त होने पर शुरू करने के लिए नीचे क्लिक करें',
-  'canvas.dragPractice.pickThenStart':
-    'कृपया नोड को रिक्त स्थान के रूप में सेट करने के लिए उस पर क्लिक करें, और फिर दाईं ओर "अभ्यास प्रारंभ करें" पर क्लिक करें',
+  'canvas.dragPractice.pickHint': 'इसे खाली करने के लिए नोड पर क्लिक करें · {count} चयनित · समाप्त होने पर शुरू करने के लिए नीचे क्लिक करें',
+  'canvas.dragPractice.pickThenStart': 'कृपया नोड को रिक्त स्थान के रूप में सेट करने के लिए उस पर क्लिक करें, और फिर दाईं ओर "अभ्यास प्रारंभ करें" पर क्लिक करें',
   'canvas.dragPractice.start': 'अभ्यास शुरू करें',
   'canvas.dragPractice.restart': 'पुनः आरंभ करें',
   'canvas.dragPractice.restarted': 'प्रैक्टिस फिर से शुरू कर दी गई है',
@@ -1868,14 +1720,12 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'ब्रैकेट को खोखला कर दें',
   'canvas.ribbon.aiHero.learningSheet.title': 'खोखला ब्रैकेट आरेख',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'कक्षा अभ्यास और समीक्षा के लिए उपयुक्त, यादृच्छिक या अनुकूलित खोखलापन चुनें',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'कक्षा अभ्यास और समीक्षा के लिए उपयुक्त, यादृच्छिक या अनुकूलित खोखलापन चुनें',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'बुद्धिशीलता',
   'canvas.ribbon.aiHero.brainstorm.title': 'एआई विचार-मंथन',
   'canvas.ribbon.aiHero.brainstorm.line1': 'शाखा सुझाव उत्पन्न करने के लिए नोड का चयन करें',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'इसकी जाँच करें और इसे मानचित्र पर लागू करें, या इसे कैनवास पर खींचें।',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'इसकी जाँच करें और इसे मानचित्र पर लागू करें, या इसे कैनवास पर खींचें।',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'संवाद बदलें',
   'canvas.ribbon.aiHero.oneSentence.title': 'संवादी संशोधन',
   'canvas.ribbon.aiHero.oneSentence.line1': 'विषय या संशोधन अनुरोध का एक वाक्य में वर्णन करें',
@@ -1894,13 +1744,11 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'डालना',
   'canvas.hero.math.title': 'सूत्र सम्मिलित करें',
-  'canvas.hero.math.line1':
-    'LaTeX में प्रवेश करने के लिए फॉर्मूला कीबोर्ड का उपयोग करें, और फिर पुष्टि के बाद नोड लिखें।',
+  'canvas.hero.math.line1': 'LaTeX में प्रवेश करने के लिए फॉर्मूला कीबोर्ड का उपयोग करें, और फिर पुष्टि के बाद नोड लिखें।',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'सहयोग',
   'canvas.hero.collab.title': 'ऑनलाइन सहयोग',
-  'canvas.hero.collab.line1':
-    'सहकर्मियों को एक साथ चित्रों को संशोधित करने के लिए आमंत्रित करने के लिए इंट्रा-स्कूल या आमंत्रण कोड सहयोग सक्षम करें',
+  'canvas.hero.collab.line1': 'सहकर्मियों को एक साथ चित्रों को संशोधित करने के लिए आमंत्रित करने के लिए इंट्रा-स्कूल या आमंत्रण कोड सहयोग सक्षम करें',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'निर्यात',
   'canvas.hero.worksheet.title': 'डीओसी/पीडीएफ में निर्यात करें',
@@ -1919,8 +1767,7 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '"विषय को व्यावसायिक शिक्षा में बदलें"',
   'canvas.voiceCommandGuide.example.delete_node': '"चीन शाखा हटाएं"',
   'canvas.voiceCommandGuide.example.explain_node': '"चीन को समझाओ"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations':
-    '"इस नोड के लिए एसोसिएशन अनुशंसाएँ करें"',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations': '"इस नोड के लिए एसोसिएशन अनुशंसाएँ करें"',
   'canvas.gestureGuide.dragNode': 'मोबाइल नोड',
   'canvas.gestureGuide.dragNodeHint': 'एक उंगली खींचें',
   'canvas.gestureGuide.slashDeleteHint': 'एक उंगली से ऊपर से नीचे की ओर स्वाइप करें या बाईं ओर क्लिक करें',

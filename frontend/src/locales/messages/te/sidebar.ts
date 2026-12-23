@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'సూపర్ సభ్యుడు',
   'sidebar.logoSiteQrTitle': 'వెబ్‌సైట్ QR కోడ్',
   'sidebar.logoSiteQrHint': 'QR కోడ్‌ని స్కాన్ చేయడానికి దయచేసి మీ ఫోన్‌లోని కెమెరా/WeChatని ఉపయోగించండి',
-  'sidebar.mindmateSeminarHistory.title': 'ఆన్‌లైన్ సహకారం',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'ముగింపు సెమినార్',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'పాల్గొనే వారందరికీ ఈ వర్క్‌షాప్ గది మూసివేయబడుతుంది మరియు అందరూ గది నుండి నిష్క్రమిస్తారు.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'సెమినార్ నుండి నిష్క్రమించండి',

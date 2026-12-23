@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'சூப்பர்மெம்பர்',
   'sidebar.logoSiteQrTitle': 'இணையதள QR குறியீடு',
   'sidebar.logoSiteQrHint': 'QR குறியீட்டை ஸ்கேன் செய்ய உங்கள் மொபைலில் உள்ள கேமரா/WeChat ஐப் பயன்படுத்தவும்',
-  'sidebar.mindmateSeminarHistory.title': 'ஆன்லைன் ஒத்துழைப்பு',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'இறுதியில் கருத்தரங்கு',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'இந்த பட்டறை அறை அனைத்து பங்கேற்பாளர்களுக்கும் மூடப்பட்டிருக்கும், மேலும் அனைவரும் அறையை விட்டு வெளியேறுவார்கள்.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'கருத்தரங்கை விடுங்கள்',

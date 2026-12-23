@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'စူပါအဖွဲ့ဝင်',
   'sidebar.logoSiteQrTitle': 'ဝဘ်ဆိုဒ် QR ကုဒ်',
   'sidebar.logoSiteQrHint': 'QR ကုဒ်ကို စကင်န်ဖတ်ရန် သင့်ဖုန်းရှိ ကင်မရာ/ WeChat ကို အသုံးပြုပါ။',
-  'sidebar.mindmateSeminarHistory.title': 'အွန်လိုင်းပူးပေါင်းဆောင်ရွက်မှု',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'ဟောပြောပွဲပြီးဆုံးသည်။',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'သင်တန်းသားအားလုံးအတွက် ဤအလုပ်ရုံအခန်းကို ပိတ်ထားပြီး လူတိုင်းအခန်းထဲမှ ထွက်ပါမည်။',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'ဟောပြောပွဲမှ ထွက်ခွာပါ။',

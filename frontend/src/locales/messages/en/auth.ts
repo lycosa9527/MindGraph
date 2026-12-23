@@ -32,7 +32,8 @@ export default {
   'auth.voiceNotes.micLost': 'Microphone was disconnected — voice notes stopped.',
   'auth.voiceNotes.authFailed': 'Voice notes auth failed. Please sign in again.',
   'auth.voiceNotes.wsClosed': 'Voice notes connection closed — session stopped.',
-  'auth.voiceNotes.budgetExceeded': 'Voice notes blocked: daily AI usage limit or thinking coins exhausted.',
+  'auth.voiceNotes.budgetExceeded':
+    'Voice notes blocked: daily AI usage limit or thinking coins exhausted.',
   'auth.voiceNotes.sessionBusy': 'Another voice notes session is already active. Stop it first.',
   'auth.voiceNotes.recording': 'Recording',
   'auth.voiceNotes.paused': 'Paused',
@@ -47,7 +48,8 @@ export default {
   'auth.voiceNotes.status.waiting': 'Waiting to record',
   'auth.voiceNotes.status.connectingAsr': 'Connecting speech recognition',
   'auth.voiceNotes.status.recording': 'Recording · recognizing speech',
-  'auth.voiceNotes.status.recordingAndSeparating': 'Recording · recognizing speech · separating talkers',
+  'auth.voiceNotes.status.recordingAndSeparating':
+    'Recording · recognizing speech · separating talkers',
   'auth.voiceNotes.status.paused': 'Paused',
   'auth.voiceNotes.status.stopping': 'Stopping',
   'auth.voiceNotes.status.savingTranscript': 'Saving transcript',
@@ -60,7 +62,8 @@ export default {
   'auth.voiceNotes.savedAt': 'Transcript saved at {time}',
   'auth.voiceNotes.unsavedChanges': 'Unsaved transcript',
   'auth.voiceNotes.closeWhileRecordingTitle': 'Recording in progress',
-  'auth.voiceNotes.closeWhileRecordingBody': 'Closing hides this window but does not stop recording. The transcript auto-saves to this mindmap every 30 seconds. Hide the window anyway?',
+  'auth.voiceNotes.closeWhileRecordingBody':
+    'Closing hides this window but does not stop recording. The transcript auto-saves to this mindmap every 30 seconds. Hide the window anyway?',
   'auth.voiceNotes.closeWhileRecordingConfirm': 'Hide window',
   'auth.voiceNotes.recordingContinues': 'Recording continues. Reopen Recording summary anytime.',
   'auth.voiceNotes.noCurrentDiagram': 'Save this mindmap first, then use Recording summary.',
@@ -76,8 +79,10 @@ export default {
   'auth.voiceNotes.tencentAuth': 'Speech recognition auth failed. Check the Tencent Cloud keys.',
   'auth.voiceNotes.tencentService': 'Tencent Cloud ASR is not enabled. Open it in the console.',
   'auth.voiceNotes.tencentQuota': 'ASR quota is exhausted. Enable postpay or buy a resource pack.',
-  'auth.voiceNotes.tencentArrears': 'Tencent Cloud account is in arrears; speech recognition is paused.',
-  'auth.voiceNotes.tencentConcurrency': 'Speech recognition is at its concurrency limit. Try again shortly.',
+  'auth.voiceNotes.tencentArrears':
+    'Tencent Cloud account is in arrears; speech recognition is paused.',
+  'auth.voiceNotes.tencentConcurrency':
+    'Speech recognition is at its concurrency limit. Try again shortly.',
   'auth.voiceNotes.tencentAudio': 'Audio could not be recognized. Try again.',
   'auth.voiceNotes.tencentSendRate': 'Audio was sent too fast. Keep realtime recording.',
   'auth.voiceNotes.tencentIdle': 'Recording was silent too long; recognition disconnected.',
@@ -96,7 +101,8 @@ export default {
   'auth.updateLogEmpty': 'No release notes are available.',
   'auth.productRoadmap': 'Product roadmap',
   'auth.productRoadmap.ribbon': 'Roadmap',
-  'auth.productRoadmap.line1': 'What is in progress, what is next, and what is still being considered.',
+  'auth.productRoadmap.line1':
+    'What is in progress, what is next, and what is still being considered.',
   'auth.productRoadmapModalTitle': 'Product roadmap',
   'auth.productRoadmapLoadError': 'Could not load the product roadmap. Try again later.',
   'auth.productRoadmapEmpty': 'The roadmap is still empty.',
@@ -128,13 +134,19 @@ export default {
   'privacy.backToSignIn': 'Back to sign in',
   'auth.downloadDesktopShortcut': 'Add to desktop',
   'auth.platformQuickGuide': 'Platform quick start guide',
-  'auth.pwaIosInstallHint': 'Tap Share in Safari, Chrome, or Edge, then choose “Add to Home Screen”.',
-  'auth.pwaAndroidInstallHint': 'Open the browser menu (⋮) and tap Install app or Add to Home screen.',
-  'auth.pwaSafariMacInstallHint': 'In Safari, choose File → Add to Dock, or Share → Add to Dock (macOS Sonoma or later).',
-  'auth.pwaDesktopInstallHint': 'Use the browser menu (⋮) or the install icon in the address bar (Chrome, Edge, or Brave).',
+  'auth.pwaIosInstallHint':
+    'Tap Share in Safari, Chrome, or Edge, then choose “Add to Home Screen”.',
+  'auth.pwaAndroidInstallHint':
+    'Open the browser menu (⋮) and tap Install app or Add to Home screen.',
+  'auth.pwaSafariMacInstallHint':
+    'In Safari, choose File → Add to Dock, or Share → Add to Dock (macOS Sonoma or later).',
+  'auth.pwaDesktopInstallHint':
+    'Use the browser menu (⋮) or the install icon in the address bar (Chrome, Edge, or Brave).',
   'auth.pwaInstallSuccess': 'MindGraph has been added to your desktop.',
-  'auth.pwaDevInstallHint': 'PWA install is off in normal dev mode. Use production build (npm run build + backend) or run npm run dev:pwa, then use Chrome/Edge on HTTPS or localhost.',
-  'auth.pwaInsecureOriginHint': 'Open MindGraph in the browser at its HTTPS address (not a saved HTML file) before installing to desktop.',
+  'auth.pwaDevInstallHint':
+    'PWA install is off in normal dev mode. Use production build (npm run build + backend) or run npm run dev:pwa, then use Chrome/Edge on HTTPS or localhost.',
+  'auth.pwaInsecureOriginHint':
+    'Open MindGraph in the browser at its HTTPS address (not a saved HTML file) before installing to desktop.',
   'auth.backToLogin': 'Back to Login',
   'auth.captcha': 'Captcha',
   'auth.captchaLength4': 'Please enter the 4-character captcha',
@@ -168,11 +180,15 @@ export default {
   'auth.downloadWordAddin': 'Word add-in',
   'auth.downloadFileReader': 'WeChat history reader',
   'auth.downloadFileReaderHint': 'Windows tool for reading WeChat or DingTalk chat history.',
-  'auth.schoolTierFeatureUnavailable': 'This feature requires the Standard or Professional school tier (Basic tier excluded).',
-  'auth.schoolSubscriptionExpiredDowngraded': 'Your school subscription has ended. Teachers and school managers are locked out. Contact the platform administrator to renew.',
-  'auth.diagramLimitReached': 'Trial schools allow up to {max} saved diagrams per teacher. Delete one to save a new diagram.',
+  'auth.schoolTierFeatureUnavailable':
+    'This feature requires the Standard or Professional school tier (Basic tier excluded).',
+  'auth.schoolSubscriptionExpiredDowngraded':
+    'Your school subscription has ended. Teachers and school managers are locked out. Contact the platform administrator to renew.',
+  'auth.diagramLimitReached':
+    'Trial schools allow up to {max} saved diagrams per teacher. Delete one to save a new diagram.',
   'auth.downloadOpenclawSkill': 'WorkBuddy skill',
-  'auth.downloadOpenclawSkillHint': 'Includes your account and the current token. Regenerating the token invalidates old skill packs and the Chrome extension.',
+  'auth.downloadOpenclawSkillHint':
+    'Includes your account and the current token. Regenerating the token invalidates old skill packs and the Chrome extension.',
   'auth.changePhoneButton': 'Change phone',
   'auth.passwordChangeSuccess': 'Password changed successfully',
   'auth.passwordChangeFailed': 'Password change failed',
@@ -249,7 +265,8 @@ export default {
   'auth.landing.headline': 'Make every thought clearly visible',
   'auth.landing.headlinePrefix': 'Make every ',
   'auth.landing.headlineAccent': 'thought clearly visible',
-  'auth.landing.subcopy': 'Multimodal AI for mind diagrams, MindMate for heuristic research support—an immersive visual thinking space for teachers and students.',
+  'auth.landing.subcopy':
+    'Multimodal AI for mind diagrams, MindMate for heuristic research support—an immersive visual thinking space for teachers and students.',
   'auth.landing.badge': 'AI thinking education platform',
   'auth.landing.hubLabel': 'Mind',
   'auth.landing.nodeInspiration': 'Spark',
@@ -277,17 +294,26 @@ export default {
   'auth.landing.teacherLoginTab': 'Teacher',
   'auth.landing.studentLoginTab': 'Student',
   'auth.landing.schoolLoginTab': 'School portal',
-  'auth.landing.schoolHint': 'Pick a school, then jump in from that school platform. After the first login, this browser stays signed in.',
+  'auth.landing.schoolHint':
+    'Pick a connected school to sign in. Beijing Bayi School users should enter from DingTalk. Other schools open that school authorization page. After the first login, this browser stays signed in.',
   'auth.schoolSso.bayiName': 'Beijing Bayi School',
   'auth.schoolSso.yannanName': 'Yannan Primary School',
-  'auth.schoolSso.jumpHint': 'Open this site from the school platform. After the first successful login, later visits sign in automatically.',
+  'auth.schoolSso.jumpHint':
+    'Open this site from the school platform. After the first successful login, later visits sign in automatically.',
   'auth.schoolSso.notReady': 'This school connection is not ready yet. Try again later.',
-  'auth.schoolSso.failed': 'School login failed. Open this site again from the school platform.',
+  'auth.schoolSso.failed': 'School login failed. Open this site again from the school platform or the school login tab.',
   'auth.schoolSso.bayiDingTalkHint': 'Please click from the DingTalk platform to gain access.',
   'auth.schoolSso.joinUs': 'Join us',
-  'auth.schoolSso.joinHint': 'School not connected yet? Give this jump URL to the school platform and provide a user-info API. After the first successful login, this browser stays signed in.',
-  'auth.schoolSso.joinNeed': 'Provide an HTTPS user-info API that returns a stable user id and a name or nickname.',
+  'auth.schoolSso.oauthHint':
+    'Use the button below to open the school authorization page. The school platform can also open the login entry directly. After the first successful login, later visits sign in automatically.',
+  'auth.schoolSso.joinHint':
+    'School not connected yet? Give this login entry to the school platform and connect with the OAuth 2.0 authorization-code flow. After the first successful login, this browser stays signed in.',
+  'auth.schoolSso.joinNeed':
+    'Provide the authorize URL, token URL, userinfo URL, and the client_id and client_secret issued to us. Register the callback URL exactly as shown.',
   'auth.schoolSso.jumpUrlLabel': 'Jump URL',
+  'auth.schoolSso.startUrlLabel': 'Login entry',
+  'auth.schoolSso.callbackUrlLabel': 'Callback URL',
+  'auth.schoolSso.oauthContinue': 'Open school authorization page',
   'auth.schoolSso.copy': 'Copy',
   'auth.schoolSso.copied': 'Copied',
   'auth.schoolSso.copyFailed': 'Copy failed. Select the URL and copy it yourself.',
@@ -303,7 +329,7 @@ export default {
   'auth.landing.agreeTermsRequired': 'Please accept the terms to continue',
   'auth.landing.loginCta': 'Sign in',
   'auth.landing.orSocial': 'Or continue with',
-  'auth.landing.noAccount': 'Don\'t have an account?',
+  'auth.landing.noAccount': "Don't have an account?",
   'auth.landing.registerNow': 'Sign up',
   'auth.landing.legalPrefix': 'By signing in you agree to the ',
   'auth.landing.userAgreementLink': 'Terms of Use',
@@ -316,7 +342,8 @@ export default {
   'auth.modal.hybridRegisterEmailTab': 'Education email',
   'auth.modal.hybridRegisterEmailTabAny': 'Email',
   'auth.modal.hybridRegisterPhoneTab': 'Phone + invitation code',
-  'auth.modal.mainlandSalesNotice': 'Need access in mainland China? Use your mobile number and invitation code, or contact customer support.',
+  'auth.modal.mainlandSalesNotice':
+    'Need access in mainland China? Use your mobile number and invitation code, or contact customer support.',
   'auth.modal.registrationEmailLabel': 'Educational email only',
   'auth.modal.registrationEmailLabelAny': 'Email address',
   'auth.modal.registrationEmailHint': '',
@@ -329,9 +356,11 @@ export default {
   'auth.modal.sendEmailCode': 'Send email code',
   'auth.modal.sendingEmailCode': 'Sending...',
   'auth.modal.emailCodePlaceholder': '6-digit code from email',
-  'auth.modal.acknowledgeOverseas': 'I understand and will use the software for educational purposes only.',
+  'auth.modal.acknowledgeOverseas':
+    'I understand and will use the software for educational purposes only.',
   'auth.modal.acknowledgeOverseasAny': 'I understand and agree to the overseas registration terms.',
-  'auth.modal.acknowledgeOverseasAnyScBrowser': 'I understand and agree to the overseas registration terms, and that Simplified Chinese is not available on this path.',
+  'auth.modal.acknowledgeOverseasAnyScBrowser':
+    'I understand and agree to the overseas registration terms, and that Simplified Chinese is not available on this path.',
   'auth.modal.acknowledgeOverseasScBrowser': '',
   'auth.modal.acknowledgeOverseasRequired': 'Please confirm the notice above.',
   'auth.loginPhoneOrEmail': 'Phone or email',
@@ -352,13 +381,17 @@ export default {
   'auth.username': 'Username',
   'auth.waitCaptchaLoad': 'Please wait for captcha to load',
   'auth.quickRegPageTitle': 'Quick registration',
-  'auth.quickRegPageHint': 'Open this page from the link your school shared. Enter your phone and the 6-digit room code shown in the facilitator’s quick registration window (it refreshes about every 30 seconds). The code shows you are in the session; it does not verify phone ownership the way an SMS code would.',
-  'auth.quickRegLinkInvalid': 'This registration link is not active (expired or closed). Open the current link from the facilitator again.',
-  'auth.quickRegProbeRateLimited': 'Too many checks from this page. Wait a moment and refresh, or try again later.',
+  'auth.quickRegPageHint':
+    'Open this page from the link your school shared. Enter your phone and the 6-digit room code shown in the facilitator’s quick registration window (it refreshes about every 30 seconds). The code shows you are in the session; it does not verify phone ownership the way an SMS code would.',
+  'auth.quickRegLinkInvalid':
+    'This registration link is not active (expired or closed). Open the current link from the facilitator again.',
+  'auth.quickRegProbeRateLimited':
+    'Too many checks from this page. Wait a moment and refresh, or try again later.',
   'auth.quickRegSessionSignups': 'Signed up this session: {n}',
   'auth.quickRegRoomCodeLabel': 'Room code',
   'auth.quickRegRoomCodePlaceholder': '6 digits',
-  'auth.quickRegRoomCodeHint': 'Match the large digits on the facilitator’s quick registration dialog; enter the code before it changes.',
+  'auth.quickRegRoomCodeHint':
+    'Match the large digits on the facilitator’s quick registration dialog; enter the code before it changes.',
   'auth.quickRegRoomCodeEnter6': 'Enter the 6-digit room code',
   'auth.quickRegMaxUses': 'Max signups for this link',
   'auth.quickRegHeadcount': 'Max',
@@ -368,16 +401,19 @@ export default {
   'auth.quickRegSubmit': 'Complete registration',
   'auth.quickRegSubmitting': 'Registering…',
   'auth.quickRegRegisterSuccess': 'Registration successful',
-  'auth.quickRegSessionUnsure': 'Registration may have succeeded. If you are not signed in, go back and use verification code login, or refresh this page.',
+  'auth.quickRegSessionUnsure':
+    'Registration may have succeeded. If you are not signed in, go back and use verification code login, or refresh this page.',
   'auth.quickRegBackToSignIn': 'Use standard login / register',
   'auth.quickRegSelectOrg': 'Select school',
   'auth.quickRegOrgLoadError': 'Could not load schools. Please try again.',
   'auth.quickRegMintError': 'Could not open the registration channel. Please try again.',
   'auth.quickRegCloseConfirmTitle': 'End quick registration?',
-  'auth.quickRegCloseConfirm': 'Closing this window stops new students from joining with the current QR and room code.',
+  'auth.quickRegCloseConfirm':
+    'Closing this window stops new students from joining with the current QR and room code.',
   'auth.setPasswordWithSms': 'Set login password',
   'auth.setPasswordWithSmsTitle': 'Set password via SMS',
-  'auth.setPasswordWithSmsHint': 'We send a code to your bound phone. After setting a password you can sign in with password or a verification code.',
+  'auth.setPasswordWithSmsHint':
+    'We send a code to your bound phone. After setting a password you can sign in with password or a verification code.',
   'auth.setPasswordWithSmsSubmit': 'Save password',
   'auth.setPasswordWithSmsSubmitting': 'Saving…',
   'auth.accountAvatar': 'Avatar',
@@ -403,21 +439,26 @@ export default {
   'auth.clientShell': 'Interface',
   'auth.clientShellMobile': 'Mobile',
   'auth.clientShellDesktop': 'Desktop',
-  'auth.clientShellHint': 'After you choose, this device keeps that version when the screen rotates.',
+  'auth.clientShellHint':
+    'After you choose, this device keeps that version when the screen rotates.',
   'auth.clientShellSaveError': 'Could not save the interface. Please try again.',
   'auth.clientShellSaved': 'Saved for this device',
   'auth.askDownloadLocation': 'Exported files',
   'auth.askDownloadLocationToggle': 'Always ask where to save downloaded files',
-  'auth.askDownloadLocationHint': 'When this is off, exported files go to the browser download folder. When it is on, each export asks where to save. This choice stays on this device.',
-  'auth.askDownloadLocationUnsupported': 'This device cannot choose a save location. The file is handed over through the share sheet or a browser download.',
-  'auth.bayiNamePrompt.toast': 'This is your first visit from Xiaozhi. Enter your name and save it. This window will not appear again after the name is saved.',
+  'auth.askDownloadLocationHint':
+    'When this is off, exported files go to the browser download folder. When it is on, each export asks where to save. This choice stays on this device.',
+  'auth.askDownloadLocationUnsupported':
+    'This device cannot choose a save location. The file is handed over through the share sheet or a browser download.',
+  'auth.bayiNamePrompt.toast':
+    'This is your first visit from Xiaozhi. Enter your name and save it. This window will not appear again after the name is saved.',
   'auth.dingtalkBindSection': 'DingTalk MindBot',
   'auth.glassesBindSection': 'Smart device',
   'auth.glassesBindButton': 'Bind device',
   'auth.glassesBindUnbind': 'Unbind device',
   'auth.glassesBindLinked': 'Bound',
   'auth.glassesBindTitle': 'Bind a smart device',
-  'auth.glassesBindInstructions': 'Wear the glasses and look at this QR code. The glasses take the photo on their own, and it is saved to this account.',
+  'auth.glassesBindInstructions':
+    'Wear the glasses and look at this QR code. The glasses take the photo on their own, and it is saved to this account.',
   'auth.glassesBindWaiting': 'Waiting for the glasses photo…',
   'auth.glassesBindSuccess': 'Smart device bound',
   'auth.glassesBindMintError': 'Could not start binding. Please try again.',
@@ -430,7 +471,8 @@ export default {
   'auth.dingtalkBindUnbindError': 'Could not unlink. Please try again.',
   'auth.dingtalkBindRebind': 'Link again',
   'auth.dingtalkBindTitle': 'Link DingTalk account',
-  'auth.dingtalkBindInstructions': 'Send the 6-digit code shown below (for example 123-456) as a text message to your school DingTalk MindBot.',
+  'auth.dingtalkBindInstructions':
+    'Send the 6-digit code shown below (for example 123-456) as a text message to your school DingTalk MindBot.',
   'auth.dingtalkBindPairWaiting': 'Waiting for MindBot to receive your code…',
   'auth.dingtalkBindCodeHint': 'Send this code only — no extra text.',
   'auth.dingtalkBindCountdown': 'Session expires in {s}s',
@@ -445,7 +487,8 @@ export default {
   'auth.dingtalkBindLinkedLabel': 'Linked ({staff})',
   'auth.dingtalkBindAlreadyLinked': 'Currently linked: {staff}',
   'auth.dingtalkUnbindTitle': 'Unlink DingTalk account',
-  'auth.dingtalkUnbindInstructions': 'Send the code below from your linked DingTalk account to MindBot to confirm unlinking.',
+  'auth.dingtalkUnbindInstructions':
+    'Send the code below from your linked DingTalk account to MindBot to confirm unlinking.',
   'auth.dingtalkUnbindPairWaiting': 'Waiting for your linked DingTalk account to confirm…',
   'auth.dingtalkUnbindCodeHint': 'Send this code only from your linked DingTalk account.',
   'auth.dingtalkUnbindExpiredHint': 'Unlink session expired. Start again.',
@@ -458,20 +501,25 @@ export default {
   'auth.qrLoginInviteRequired': 'Enter your school invitation code before using QR login',
   'auth.qrLoginProvidersFailed': 'Could not load QR login settings. Please try again.',
   'auth.qrLoginProviderDisabled': 'This sign-in method is not available',
-  'auth.qrLoginNotLinked': 'Please bind your account first. Sign in with your password, link WeChat under Account linking, then scan again. If you forgot the password, use Forgot password.',
+  'auth.qrLoginNotLinked':
+    'Please bind your account first. Sign in with your password, link WeChat under Account linking, then scan again. If you forgot the password, use Forgot password.',
   'auth.qrLoginExchangeFailed': 'QR sign-in failed. Please try again.',
   'auth.qrLoginInvalidState': 'QR session expired. Close and scan again.',
-  'auth.qrLoginInvalidCode': 'WeChat authorization expired or was already used. Close the QR and scan again.',
+  'auth.qrLoginInvalidCode':
+    'WeChat authorization expired or was already used. Close the QR and scan again.',
   'auth.qrLoginRateLimited': 'WeChat login is busy. Wait a minute and try again.',
-  'auth.qrLoginMisconfigured': 'WeChat login is not configured correctly. Contact your administrator.',
+  'auth.qrLoginMisconfigured':
+    'WeChat login is not configured correctly. Contact your administrator.',
   'auth.qrLoginCorpMismatch': 'DingTalk organization does not match your school settings.',
   'auth.oauthExternalTaken': 'This WeChat is already linked to another user.',
-  'auth.oauthAlreadyBound': 'This account already has WeChat linked. Unlink it first to bind a different one.',
+  'auth.oauthAlreadyBound':
+    'This account already has WeChat linked. Unlink it first to bind a different one.',
   'auth.qrLoginDisabled': 'QR sign-in is not available.',
   'auth.qrLoginStartFailed': 'Could not start QR sign-in. Please try again.',
   'auth.qrLoginSuccess': 'Signed in successfully',
   'auth.accountBindingsSection': 'Account linking',
-  'auth.accountBindingsHint': 'MindBot saves to DingTalk; WeChat/DingTalk are for QR sign-in (bind here first)',
+  'auth.accountBindingsHint':
+    'MindBot saves to DingTalk; WeChat/DingTalk are for QR sign-in (bind here first)',
   'auth.bindingWechat': 'WeChat',
   'auth.bindingDingtalk': 'DingTalk',
   'auth.bindingMindbot': 'MindBot',

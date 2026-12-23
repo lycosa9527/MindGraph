@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Super członek',
   'sidebar.logoSiteQrTitle': 'Kod QR witryny',
   'sidebar.logoSiteQrHint': 'Zeskanuj aparatem telefonu lub WeChat',
-  'sidebar.mindmateSeminarHistory.title': 'Współpraca online',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Zakończ seminarium',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'To zakończy sesję dla wszystkich. Uczestnicy opuszczą pokój.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Opuść seminarium',

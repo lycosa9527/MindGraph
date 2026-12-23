@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Szupertag',
   'sidebar.logoSiteQrTitle': 'Weboldal QR kódja',
   'sidebar.logoSiteQrHint': 'Kérjük, használja a telefon kameráját/WeChat-jét a QR-kód beolvasásához',
-  'sidebar.mindmateSeminarHistory.title': 'Online együttműködés',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'végi szeminárium',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Ez a műhelyterem minden résztvevő számára zárva lesz, és mindenki kimegy a teremből.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Hagyja el a szemináriumot',

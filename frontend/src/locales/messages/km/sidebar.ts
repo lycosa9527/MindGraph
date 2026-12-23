@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'សមាជិកជាន់ខ្ពស់',
   'sidebar.logoSiteQrTitle': 'កូដ QR គេហទំព័រ',
   'sidebar.logoSiteQrHint': 'សូមប្រើកាមេរ៉ា/WeChat នៅលើទូរសព្ទរបស់អ្នក ដើម្បីស្កេនកូដ QR',
-  'sidebar.mindmateSeminarHistory.title': 'កិច្ចសហប្រតិបត្តិការតាមអ៊ីនធឺណិត',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'បញ្ចប់សិក្ខាសាលា',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'បន្ទប់សិក្ខាសាលានេះនឹងត្រូវបានបិទសម្រាប់អ្នកចូលរួមទាំងអស់ ហើយគ្រប់គ្នានឹងចេញពីបន្ទប់។',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'ចាកចេញពីសិក្ខាសាលា',

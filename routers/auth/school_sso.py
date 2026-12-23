@@ -20,7 +20,7 @@ router = APIRouter()
 
 @router.get("/school-sso/schools")
 async def list_school_sso_portal(request: Request):
-    """School names, jump URLs, and 加入我们 fields for the 校外登录 tab."""
+    """School names, login entries, callback URLs, and 加入我们 fields for 校外登录."""
     return school_sso_portal_payload(str(request.base_url))
 
 
@@ -29,8 +29,8 @@ async def resume_school_sso(request: Request):
     """
     Re-open a session from the school resume cookie.
 
-    The first successful jump stores ``mg_school_sso``. A later visit to
-    ``/auth`` can restore login without another school-platform token.
+    The first successful school login stores ``mg_school_sso``. A later visit to
+    ``/auth`` can restore login without another school authorization.
     """
     existing = getattr(request.state, AUTH_CONTEXT_USER_ATTR, None)
     if existing is not None:

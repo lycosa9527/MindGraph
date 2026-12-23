@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * 校外登录: pick a school whose platform jumps here with a token, or 加入我们.
+ * 校外登录: pick a connected school, or 加入我们.
  */
 import { computed, onMounted, ref, watch } from 'vue'
 
@@ -13,9 +13,11 @@ import {
   type SchoolSsoJoin,
   type SchoolSsoSchool,
   fetchSchoolSsoPortal,
+  schoolSsoCallbackUrl,
   schoolSsoJumpUrl,
   schoolSsoPickHintKey,
   schoolSsoPickToastKey,
+  schoolSsoStartsOAuth,
 } from '@/utils/schoolSsoPortal'
 
 const JOIN_SLUG = 'join'
@@ -27,6 +29,7 @@ const join = ref<SchoolSsoJoin>({
   name_key: 'auth.schoolSso.joinUs',
   hint_key: 'auth.schoolSso.joinHint',
   jump_url_template: '',
+  callback_url_template: '',
 })
 const loading = ref(true)
 const selectedSlug = ref<string | null>(null)
@@ -36,8 +39,17 @@ const selectedSchool = computed(
   () => schools.value.find((row) => row.slug === selectedSlug.value) || null
 )
 const joinSelected = computed(() => selectedSlug.value === JOIN_SLUG)
+const selectedOauth = computed(() =>
+  selectedSchool.value ? schoolSsoStartsOAuth(selectedSchool.value) : false
+)
 const selectedJumpUrl = computed(() =>
   selectedSchool.value ? schoolSsoJumpUrl(selectedSchool.value, origin.value) : ''
+)
+const selectedCallbackUrl = computed(() =>
+  selectedSchool.value ? schoolSsoCallbackUrl(selectedSchool.value, origin.value) : ''
+)
+const selectedUrlLabelKey = computed(() =>
+  selectedOauth.value ? 'auth.schoolSso.startUrlLabel' : 'auth.schoolSso.jumpUrlLabel'
 )
 
 onMounted(() => {
@@ -72,8 +84,7 @@ watch(joinModalOpen, (open) => {
   }
 })
 
-async function copyJumpUrl(): Promise<void> {
-  const value = selectedJumpUrl.value
+async function copyUrl(value: string): Promise<void> {
   if (!value) {
     return
   }
@@ -82,6 +93,17 @@ async function copyJumpUrl(): Promise<void> {
     notify.successKey('auth.schoolSso.copied', 2500)
   } catch {
     notify.errorKey('auth.schoolSso.copyFailed', 2500)
+  }
+}
+
+function continueOauth(): void {
+  const school = selectedSchool.value
+  if (!school || !school.ready || !schoolSsoStartsOAuth(school)) {
+    return
+  }
+  const startUrl = schoolSsoJumpUrl(school, origin.value)
+  if (startUrl) {
+    window.location.assign(startUrl)
   }
 }
 </script>
@@ -158,17 +180,41 @@ async function copyJumpUrl(): Promise<void> {
       class="school-sso-panel__url"
     >
       <p class="school-sso-panel__status">
-        <I18nText k="auth.schoolSso.jumpUrlLabel" />
+        <I18nText :k="selectedUrlLabelKey" />
       </p>
       <code class="school-sso-panel__code">{{ selectedJumpUrl }}</code>
       <button
         type="button"
         class="school-sso-panel__copy"
-        @click="copyJumpUrl"
+        @click="copyUrl(selectedJumpUrl)"
       >
         <I18nText k="auth.schoolSso.copy" />
       </button>
     </div>
+    <div
+      v-if="selectedSchool && selectedCallbackUrl"
+      class="school-sso-panel__url"
+    >
+      <p class="school-sso-panel__status">
+        <I18nText k="auth.schoolSso.callbackUrlLabel" />
+      </p>
+      <code class="school-sso-panel__code">{{ selectedCallbackUrl }}</code>
+      <button
+        type="button"
+        class="school-sso-panel__copy"
+        @click="copyUrl(selectedCallbackUrl)"
+      >
+        <I18nText k="auth.schoolSso.copy" />
+      </button>
+    </div>
+    <button
+      v-if="selectedSchool && selectedSchool.ready && selectedOauth"
+      type="button"
+      class="school-sso-panel__continue"
+      @click="continueOauth"
+    >
+      <I18nText k="auth.schoolSso.oauthContinue" />
+    </button>
   </div>
 </template>
 
@@ -239,6 +285,7 @@ async function copyJumpUrl(): Promise<void> {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  margin-bottom: 0.75rem;
 }
 
 .school-sso-panel__code {
@@ -253,7 +300,8 @@ async function copyJumpUrl(): Promise<void> {
   word-break: break-all;
 }
 
-.school-sso-panel__copy {
+.school-sso-panel__copy,
+.school-sso-panel__continue {
   align-self: flex-start;
   padding: 0.4rem 0.75rem;
   border: 1px solid #c7d2fe;
@@ -263,6 +311,13 @@ async function copyJumpUrl(): Promise<void> {
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+.school-sso-panel__continue {
+  margin-top: 0.15rem;
+  background: #4338ca;
+  border-color: #4338ca;
+  color: #fff;
 }
 
 @keyframes school-sso-spin {

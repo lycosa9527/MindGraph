@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Supermembru',
   'sidebar.logoSiteQrTitle': 'Cod QR de site',
   'sidebar.logoSiteQrHint': 'Vă rugăm să utilizați camera/WeChat de pe telefon pentru a scana codul QR',
-  'sidebar.mindmateSeminarHistory.title': 'Colaborare online',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'încheie seminar',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Această sală de atelier va fi închisă pentru toți participanții și toată lumea va ieși din sală.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Părăsiți seminarul',

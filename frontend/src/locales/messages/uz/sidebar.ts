@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Super a’zo',
   'sidebar.logoSiteQrTitle': 'Sayt QR kodi',
   'sidebar.logoSiteQrHint': 'Telefon kamerasi yoki WeChat bilan skanerlang',
-  'sidebar.mindmateSeminarHistory.title': 'Onlayn hamkorlik',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Seminarni tugatish',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Bu sessiyani hamma uchun tugatadi. Ishtirokchilar xonadan chiqadi.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Seminarni tark eting',

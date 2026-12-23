@@ -234,6 +234,9 @@ run_backend() {
     tests/auth/test_user_session_prefs.py \
     tests/auth/test_auth_me_presence.py \
     tests/auth/test_school_sso.py \
+    tests/auth/test_school_sso_oauth.py \
+    tests/auth/test_school_sso_http.py \
+    tests/auth/test_school_sso_roundtrip.py \
     tests/test_module_activity.py \
     tests/test_national_dashboard.py \
     tests/test_china_geo.py \

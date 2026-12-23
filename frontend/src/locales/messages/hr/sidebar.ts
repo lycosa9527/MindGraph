@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Superčlan',
   'sidebar.logoSiteQrTitle': 'QR kod web stranice',
   'sidebar.logoSiteQrHint': 'Koristite kameru/WeChat na svom telefonu da skenirate QR kod',
-  'sidebar.mindmateSeminarHistory.title': 'Online suradnja',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'završetak seminara',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Ova radionica će biti zatvorena za sve sudionike i svi će izaći iz sobe.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Napustite seminar',

@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'スーパーメンバー',
   'sidebar.logoSiteQrTitle': 'サイト QR コード',
   'sidebar.logoSiteQrHint': 'スマートフォンのカメラまたは WeChat でスキャン',
-  'sidebar.mindmateSeminarHistory.title': 'オンライン共同編集',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'セミナーを終了',
   'sidebar.mindmateSeminarHistory.stopConfirm': '全員のセッションが終了します。参加者はルームから退出します。',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'セミナーを退席する',

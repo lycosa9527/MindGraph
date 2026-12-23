@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Superlid',
   'sidebar.logoSiteQrTitle': 'Werf-QR-kode',
   'sidebar.logoSiteQrHint': 'Skandeer met jou foonkamera of WeChat',
-  'sidebar.mindmateSeminarHistory.title': 'Aanlyn-samewerking',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Beëindig seminaar',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Dit beëindig die sessie vir almal. Deelnemers sal die kamer verlaat.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Verlaat die seminaar',

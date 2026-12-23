@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Anëtar super',
   'sidebar.logoSiteQrTitle': 'Kodi QR i faqes',
   'sidebar.logoSiteQrHint': 'Skanoni me kamerën e telefonit ose WeChat',
-  'sidebar.mindmateSeminarHistory.title': 'Bashkëpunim online',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Përfundo seminarin',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Kjo do ta përfundojë sesionin për të gjithë. Pjesëmarrësit do të largohen nga dhoma.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Lini seminarin',

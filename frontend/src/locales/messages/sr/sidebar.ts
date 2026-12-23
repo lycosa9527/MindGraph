@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Суперчлан',
   'sidebar.logoSiteQrTitle': 'КР код веб локације',
   'sidebar.logoSiteQrHint': 'Користите камеру/ВеЦхат на свом телефону да скенирате КР код',
-  'sidebar.mindmateSeminarHistory.title': 'Онлине сарадња',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'крај семинара',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Ова радионица ће бити затворена за све учеснике и сви ће изаћи из собе.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Напустите семинар',

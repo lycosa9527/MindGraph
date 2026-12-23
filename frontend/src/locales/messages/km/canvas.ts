@@ -23,10 +23,8 @@ export default {
   'canvas.export.svgError': 'ការនាំចេញ SVG បានបរាជ័យ សូមព្យាយាមម្តងទៀត',
   'canvas.export.svgSuccess': 'ការនាំចេញ SVG បានជោគជ័យ',
   'canvas.export.unknownFormat': 'មិនស្គាល់ទម្រង់នាំចេញ៖ {format}',
-  'canvas.export.checkBrowserDownloads':
-    'The file download has started. Open the browser downloads list to find it.',
-  'canvas.export.checkMobileDownloads':
-    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkBrowserDownloads': 'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads': 'The file download has started. Check the browser downloads or the Files app.',
   'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'គ្មានចម្លើយរួមបញ្ចូល',
   'canvas.exportOptions.answerInclude': 'ជាមួយនឹងចម្លើយ',
@@ -38,8 +36,7 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'ផ្ដេក',
   'canvas.exportOptions.layoutPortrait': 'បញ្ឈរ',
   'canvas.worksheetText.cancel': 'បោះបង់',
-  'canvas.worksheetText.defaultInstruction':
-    'បន្ថែមខ្លឹមសារដែលត្រូវគ្នាក្នុងចន្លោះទទេ ដើម្បីកែលម្អរចនាសម្ព័ន្ធទាំងមូលនៃដ្យាក្រាម។',
+  'canvas.worksheetText.defaultInstruction': 'បន្ថែមខ្លឹមសារដែលត្រូវគ្នាក្នុងចន្លោះទទេ ដើម្បីកែលម្អរចនាសម្ព័ន្ធទាំងមូលនៃដ្យាក្រាម។',
   'canvas.worksheetText.dragDiagramHint': 'អូសដើម្បីកែតម្រូវទីតាំង · អូសជ្រុងដើម្បីពង្រីក',
   'canvas.worksheetText.alignGroup': 'ការតម្រឹមរូបតំណាង',
   'canvas.worksheetText.alignLeft': 'តម្រឹមឆ្វេង',
@@ -48,8 +45,7 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'បង្ហាញលេខកូដ QR នៅជ្រុងខាងស្តាំខាងក្រោមនៃសន្លឹកសិក្សា',
   'canvas.worksheetText.sheetQrFailed': 'ការបង្កើតកូដ QR បានបរាជ័យ សូមព្យាយាមម្តងទៀត',
   'canvas.worksheetText.classPersonal': 'ថ្នាក់ផ្ទាល់ខ្លួន',
-  'canvas.worksheetText.classPersonalHint':
-    'នាំចេញតាមទំហំថ្នាក់ មួយទំព័រក្នុងមនុស្សម្នាក់ លេខកូដ QR ដែលមានលេខសៀរៀល',
+  'canvas.worksheetText.classPersonalHint': 'នាំចេញតាមទំហំថ្នាក់ មួយទំព័រក្នុងមនុស្សម្នាក់ លេខកូដ QR ដែលមានលេខសៀរៀល',
   'canvas.worksheetText.classPersonalFailed': 'មិនអាចបង្កើតសន្លឹកកិច្ចការក្នុងថ្នាក់បានទេ សូមព្យាយាមម្តងទៀត',
   'canvas.worksheetText.classPersonalEmpty': 'មិន​ទាន់​មាន​សិស្ស​នៅ​ក្នុង​ថ្នាក់​នេះ​នៅ​ឡើយ​ទេ។',
   'canvas.worksheetText.classPersonalNone': 'មិនមានថ្នាក់សម្រាប់នាំចេញនៅឡើយទេ',
@@ -64,17 +60,14 @@ export default {
   'canvas.worksheetText.hide': 'លាក់',
   'canvas.worksheetText.instructionLabel': 'អត្ថបទពិពណ៌នា',
   'canvas.worksheetText.instructionPrefix': 'ទាមទារ៖',
-  'canvas.worksheetText.modalHint':
-    'ការនាំចេញ PDF គឺងាយស្រួលសម្រាប់ការបោះពុម្ព។ នៅពេលនាំចេញឯកសារ វាលដូចជាឈ្មោះអាចត្រូវបានកែសម្រួល ហើយរូបតំណាងនៅតែជារូបភាព។',
-  'canvas.worksheetText.headerCaptureFailed':
-    'ការបង្កើតបឋមកថាសន្លឹកសិក្សាបានបរាជ័យ ហើយ PDF ដោយគ្មានបឋមកថាត្រូវបាននាំចេញ។',
+  'canvas.worksheetText.modalHint': 'ការនាំចេញ PDF គឺងាយស្រួលសម្រាប់ការបោះពុម្ព។ នៅពេលនាំចេញឯកសារ វាលដូចជាឈ្មោះអាចត្រូវបានកែសម្រួល ហើយរូបតំណាងនៅតែជារូបភាព។',
+  'canvas.worksheetText.headerCaptureFailed': 'ការបង្កើតបឋមកថាសន្លឹកសិក្សាបានបរាជ័យ ហើយ PDF ដោយគ្មានបឋមកថាត្រូវបាននាំចេញ។',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'សិក្សារបៀបតែមួយ',
   'canvas.worksheetText.learningSheetModeOn': 'បើក',
   'canvas.worksheetText.learningSheetModeOff': 'ការបិទ',
   'canvas.worksheetText.learningSheetPanelTitle': 'សិក្សាបឋមកថាតែមួយ',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'ជម្រើសខាងក្រោមមាននៅក្នុងរបៀបសន្លឹកសិក្សាប៉ុណ្ណោះ ហើយនឹងបង្ហាញនៅខាងលើរូបតំណាង។',
+  'canvas.worksheetText.learningSheetPanelHint': 'ជម្រើសខាងក្រោមមាននៅក្នុងរបៀបសន្លឹកសិក្សាប៉ុណ្ណោះ ហើយនឹងបង្ហាញនៅខាងលើរូបតំណាង។',
   'canvas.worksheetText.exportSettings': 'ជម្រើសនាំចេញ',
   'canvas.worksheetText.previewDiagram': 'រូបភាព',
   'canvas.worksheetText.previewEmpty': 'បន្ទាប់ពីបើកវាល អ្នកអាចមើលបឋមកថាសន្លឹកសិក្សា។',
@@ -109,27 +102,18 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'កម្រិតពណ៌ឡើងលើ និងចុះក្រោម',
   'canvas.worksheetText.compareSourceCurrent': 'ផ្ទាំងក្រណាត់បច្ចុប្បន្ន',
   'canvas.worksheetText.compareSnapshotOption': 'កំណែ {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'អ្នកអាចជ្រើសរើសផ្ទាំងក្រណាត់បច្ចុប្បន្ន។ ប្រសិនបើមានលទ្ធផលគំរូច្រើន ឬកំណែប្រវត្តិសាស្ត្រ ពួកវាក៏នឹងបង្ហាញនៅក្នុងបញ្ជីផងដែរ។',
-  'canvas.worksheetText.compareCaptureFailed':
-    'ការនាំចេញការប្រៀបធៀបរូបភាពពីរបានបរាជ័យ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
+  'canvas.worksheetText.compareSourcesHint': 'អ្នកអាចជ្រើសរើសផ្ទាំងក្រណាត់បច្ចុប្បន្ន។ ប្រសិនបើមានលទ្ធផលគំរូច្រើន ឬកំណែប្រវត្តិសាស្ត្រ ពួកវាក៏នឹងបង្ហាញនៅក្នុងបញ្ជីផងដែរ។',
+  'canvas.worksheetText.compareCaptureFailed': 'ការនាំចេញការប្រៀបធៀបរូបភាពពីរបានបរាជ័យ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
   'canvas.worksheetText.compareNeedTwo': 'សូមជ្រើសរើសប្រភពរូបតំណាងសម្រាប់ផ្នែកនីមួយៗ។',
-  'canvas.import.invalidFile':
-    'ឯកសារដ្យាក្រាមមិនត្រឹមត្រូវ។ ជ្រើស MindGraph .mg, .cmap, .xmind, .mm ឬ .emmx។',
+  'canvas.import.invalidFile': 'ឯកសារដ្យាក្រាមមិនត្រឹមត្រូវ។ ជ្រើស MindGraph .mg, .cmap, .xmind, .mm ឬ .emmx។',
   'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'មិនអាចញែកឯកសាររូបភាពបានទេ សូមព្យាយាមម្តងទៀត',
-  'canvas.import.cmapHeuristicSemantics':
-    'ឯកសារ CmapTools នេះប្រើការតំរែតំរង់លំដាប់អត្ថបទដើម្បីកាត់ទំនាក់ទំនងការតភ្ជាប់។ សូមផ្ទៀងផ្ទាត់វាប្រឆាំងនឹងរូបភាពដើមនៅលើផ្ទាំងក្រណាត់។',
-  'canvas.import.cmapConnectionFallback':
-    'ទំនាក់ទំនង semantic ត្រូវបានស្តារឡើងវិញដោយផ្អែកលើការតភ្ជាប់ក្រាហ្វ IHMC ជាជាងវត្ថុដែលស្នើ។',
-  'canvas.import.cmapEmptyLayout':
-    'កូអរដោណេថ្នាំងមិនត្រូវបានស្ដារឡើងវិញទេ ហើយប្លង់ត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិម្តងទៀត។',
-  'canvas.import.cmapLayoutLabelCollision':
-    'ស្លាកគោលគំនិតស្ទួនចែករំលែកយុថ្កាប្លង់ ហើយមុខតំណែងនាំចូលមួយចំនួនអាចមិនត្រឹមត្រូវ។',
-  'canvas.import.cmapLayoutFailed':
-    'ករណីលើកលែងមួយបានកើតឡើងនៅក្នុងការញែកប្លង់ ហើយកូអរដោនេត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិជំនួសវិញ។',
-  'canvas.reset.confirmBody':
-    'តើអ្នកប្រាកដថាចង់កំណត់ឡើងវិញទេ? តំណាងបច្ចុប្បន្ន ក្ដារលាយថ្នាំង និងអ្វីៗផ្សេងទៀតនឹងត្រូវបាត់បង់ និងមិនអាចស្ដារឡើងវិញបានទេ។',
+  'canvas.import.cmapHeuristicSemantics': 'ឯកសារ CmapTools នេះប្រើការតំរែតំរង់លំដាប់អត្ថបទដើម្បីកាត់ទំនាក់ទំនងការតភ្ជាប់។ សូមផ្ទៀងផ្ទាត់វាប្រឆាំងនឹងរូបភាពដើមនៅលើផ្ទាំងក្រណាត់។',
+  'canvas.import.cmapConnectionFallback': 'ទំនាក់ទំនង semantic ត្រូវបានស្តារឡើងវិញដោយផ្អែកលើការតភ្ជាប់ក្រាហ្វ IHMC ជាជាងវត្ថុដែលស្នើ។',
+  'canvas.import.cmapEmptyLayout': 'កូអរដោណេថ្នាំងមិនត្រូវបានស្ដារឡើងវិញទេ ហើយប្លង់ត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិម្តងទៀត។',
+  'canvas.import.cmapLayoutLabelCollision': 'ស្លាកគោលគំនិតស្ទួនចែករំលែកយុថ្កាប្លង់ ហើយមុខតំណែងនាំចូលមួយចំនួនអាចមិនត្រឹមត្រូវ។',
+  'canvas.import.cmapLayoutFailed': 'ករណីលើកលែងមួយបានកើតឡើងនៅក្នុងការញែកប្លង់ ហើយកូអរដោនេត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិជំនួសវិញ។',
+  'canvas.reset.confirmBody': 'តើអ្នកប្រាកដថាចង់កំណត់ឡើងវិញទេ? តំណាងបច្ចុប្បន្ន ក្ដារលាយថ្នាំង និងអ្វីៗផ្សេងទៀតនឹងត្រូវបាត់បង់ និងមិនអាចស្ដារឡើងវិញបានទេ។',
   'canvas.reset.confirmButton': 'កំណត់ឡើងវិញ',
   'canvas.reset.confirmTitle': 'កំណត់ឡើងវិញទៅគំរូលំនាំដើម',
   'canvas.reset.warnSelectType': 'មិនអាចកំណត់ឡើងវិញបានទេ៖ សូមជ្រើសរើសប្រភេទរូបតំណាងជាមុនសិន',
@@ -141,16 +125,13 @@ export default {
   'canvas.shortcutGuide.addSibling': 'បន្ថែមថ្នាំងបងប្អូន',
   'canvas.shortcutGuide.addSiblingDesc': 'បញ្ចូលថ្នាំងបងប្អូនឱ្យបានរហ័សសម្រាប់ថ្នាំងដែលបានជ្រើសរើសបច្ចុប្បន្ន។',
   'canvas.shortcutGuide.editText': 'កែសម្រួលអត្ថបទ',
-  'canvas.shortcutGuide.editTextDesc':
-    'ហៅប្រអប់បញ្ចូលដោយផ្ទាល់ដើម្បីកែប្រែអត្ថបទ ចុច Enter ឬបាត់បង់ការផ្តោតអារម្មណ៍ ដើម្បីរក្សាទុកដោយស្វ័យប្រវត្តិ និងគណនាទំហំថ្មីភ្លាមៗ។',
+  'canvas.shortcutGuide.editTextDesc': 'ហៅប្រអប់បញ្ចូលដោយផ្ទាល់ដើម្បីកែប្រែអត្ថបទ ចុច Enter ឬបាត់បង់ការផ្តោតអារម្មណ៍ ដើម្បីរក្សាទុកដោយស្វ័យប្រវត្តិ និងគណនាទំហំថ្មីភ្លាមៗ។',
   'canvas.shortcutGuide.doubleClick': 'ចុចពីរដងដើម្បីកែប្រែអត្ថបទ',
   'canvas.shortcutGuide.deleteNode': 'លុបថ្នាំង',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'លុបថ្នាំងដែលបានជ្រើសរើស និងសាខារងរបស់វាចេញយ៉ាងឆាប់រហ័ស (ថ្នាំងឫសត្រូវបានការពារប្រឆាំងនឹងការលុបដោយចៃដន្យ)។',
+  'canvas.shortcutGuide.deleteNodeDesc': 'លុបថ្នាំងដែលបានជ្រើសរើស និងសាខារងរបស់វាចេញយ៉ាងឆាប់រហ័ស (ថ្នាំងឫសត្រូវបានការពារប្រឆាំងនឹងការលុបដោយចៃដន្យ)។',
   'canvas.shortcutGuide.arrowNav': 'ការរុករកគ្រាប់ចុចព្រួញ',
   'canvas.shortcutGuide.selectNav': 'ជ្រើសរើសការរុករក',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'ម៉ាស៊ីនគណនាធរណីមាត្រ Euclidean ឈានមុខគេក្នុងឧស្សាហកម្មនេះ។ ដោយមិនគិតពីរបៀបកំណត់ប្រភេទ គ្រាប់ចុចព្រួញនឹងលោតដោយស្វ័យប្រវត្តិ ហើយជ្រើសរើសថ្នាំងដែលនៅជិតបំផុត ដោយផ្អែកលើកូអរដោនេជាក់ស្តែងពីរវិមាត្ររបស់ថ្នាំងនៅលើផ្ទាំងក្រណាត់ ដែលនាំមកនូវអារម្មណ៍គ្មានថ្នេរដូចជាដំណើរការកម្មវិធីដើមនៅលើកុំព្យូទ័រ។',
+  'canvas.shortcutGuide.arrowNavDesc': 'ម៉ាស៊ីនគណនាធរណីមាត្រ Euclidean ឈានមុខគេក្នុងឧស្សាហកម្មនេះ។ ដោយមិនគិតពីរបៀបកំណត់ប្រភេទ គ្រាប់ចុចព្រួញនឹងលោតដោយស្វ័យប្រវត្តិ ហើយជ្រើសរើសថ្នាំងដែលនៅជិតបំផុត ដោយផ្អែកលើកូអរដោនេជាក់ស្តែងពីរវិមាត្ររបស់ថ្នាំងនៅលើផ្ទាំងក្រណាត់ ដែលនាំមកនូវអារម្មណ៍គ្មានថ្នេរដូចជាដំណើរការកម្មវិធីដើមនៅលើកុំព្យូទ័រ។',
   'canvas.shortcutGuide.cancel': 'ដោះធីក/កែសម្រួល',
   'canvas.shortcutGuide.cancelDesc': 'ដោះធីក ឬកែសម្រួលដោយចុចតែម្តង។',
   'canvas.shortcutGuide.undo': 'មិនធ្វើការផ្លាស់ប្តូរ',
@@ -263,24 +244,21 @@ export default {
   'canvas.share.sendFileDocx': '(.docx)',
   'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'នាំចូល',
-  'canvas.toolbar.importMg': 'នាំចូលឯកសារដ្យាក្រាម',
-  'canvas.toolbar.importHanddrawn': 'រូបភាព / គំនូរដោយដៃ',
   'canvas.toolbar.importExisting': 'Import existing diagram',
   'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
   'canvas.toolbar.importExistingMg': 'Import .mg',
   'canvas.toolbar.importExistingOther': 'Import from other software',
+  'canvas.toolbar.importMg': 'នាំចូលឯកសារដ្យាក្រាម',
+  'canvas.toolbar.importHanddrawn': 'រូបភាព / គំនូរដោយដៃ',
   'canvas.toolbar.importHanddrawnInvalidType': 'សូមជ្រើសរើសរូបភាព JPG, PNG ឬ WebP',
   'canvas.toolbar.importHanddrawnTooLarge': 'រូបភាពធំពេក អតិបរមា 10MB',
   'canvas.toolbar.importHanddrawnProgress': 'ការទទួលស្គាល់គំនូរដោយដៃ...',
   'canvas.toolbar.importHanddrawnSuccess': 'កំណត់អត្តសញ្ញាណ និងបង្កើតឡើងវិញទៅក្នុងផែនទីចិត្តដែលអាចកែសម្រួលបាន។',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'ផែនទីគំនិតដែលគូរដោយដៃមិនត្រូវបានគេទទួលស្គាល់ទេ សូមប្តូរវាទៅជារូបភាពដែលមានរចនាសម្ព័ន្ធច្បាស់លាស់ជាងនេះ។',
+  'canvas.toolbar.importHanddrawnNotDetected': 'ផែនទីគំនិតដែលគូរដោយដៃមិនត្រូវបានគេទទួលស្គាល់ទេ សូមប្តូរវាទៅជារូបភាពដែលមានរចនាសម្ព័ន្ធច្បាស់លាស់ជាងនេះ។',
   'canvas.toolbar.importHanddrawnFailed': 'ការទទួលស្គាល់គំនូរដោយដៃបានបរាជ័យ សូមព្យាយាមម្តងទៀត',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'ការផ្ទៀងផ្ទាត់ម៉ូដែល Vision បានបរាជ័យ៖ សូមពិនិត្យមើលថាតើ QWEN_API_KEY នៅក្នុង .env គឺជាសោ DashScope ត្រឹមត្រូវដែរឬទេ',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'ការផ្ទៀងផ្ទាត់ម៉ូដែល Vision បានបរាជ័យ៖ សូមពិនិត្យមើលថាតើ QWEN_API_KEY នៅក្នុង .env គឺជាសោ DashScope ត្រឹមត្រូវដែរឬទេ',
   'canvas.toolbar.importHanddrawnManualTitle': 'ការបញ្ជាក់ដោយដៃ',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'បញ្ជាក់ប្រភេទរូបតំណាងដែលបានទទួលស្គាល់ និងអត្ថបទថ្នាំង ហើយបន្ទាប់មកនាំចូលវាទៅក្នុងផ្ទាំងក្រណាត់។',
+  'canvas.toolbar.importHanddrawnManualHint': 'បញ្ជាក់ប្រភេទរូបតំណាងដែលបានទទួលស្គាល់ និងអត្ថបទថ្នាំង ហើយបន្ទាប់មកនាំចូលវាទៅក្នុងផ្ទាំងក្រណាត់។',
   'canvas.toolbar.importHanddrawnManualType': 'ប្រភេទរូបភាព',
   'canvas.toolbar.importHanddrawnManualImport': 'នាំចូលផ្ទាំងក្រណាត់',
   'canvas.toolbar.importHanddrawnManualCancel': 'បោះបង់',
@@ -300,8 +278,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'ហេតុផល',
   'canvas.toolbar.importHanddrawnFieldEffects': 'លទ្ធផល',
   'canvas.toolbar.importHanddrawnFieldOutline': 'សាខា',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'មានថ្នាំងមួយក្នុងមួយជួរ ហើយចន្លោះពីរដំបូងក្នុងបន្ទាត់តំណាងឱ្យកម្រិតបន្ទាប់។',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'មានថ្នាំងមួយក្នុងមួយជួរ ហើយចន្លោះពីរដំបូងក្នុងបន្ទាត់តំណាងឱ្យកម្រិតបន្ទាប់។',
   'canvas.toolbar.importHanddrawnFieldStep': 'ជំហាន',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'ជំហាន​រង',
   'canvas.toolbar.importHanddrawnAddStep': 'បន្ថែមជំហាន',
@@ -310,8 +287,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'គូប្រៀបធៀប',
   'canvas.toolbar.importHanddrawnPairsHint': 'បន្ទាត់នីមួយៗត្រូវបានសរសេរ "ឆ្វេង | ស្តាំ" ។',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'ទំនាក់ទំនង',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'បន្ទាត់នីមួយៗត្រូវបានសរសេរជា "ចំណុចចាប់ផ្តើម | ទំនាក់ទំនង | ចំណុចបញ្ចប់" ។',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'បន្ទាត់នីមួយៗត្រូវបានសរសេរជា "ចំណុចចាប់ផ្តើម | ទំនាក់ទំនង | ចំណុចបញ្ចប់" ។',
   'canvas.toolbar.importSuccess': 'រូបតំណាងត្រូវបាននាំចូលដោយជោគជ័យ',
   'canvas.toolbar.flowStructureApplied': 'របៀបរចនាសម្ព័ន្ធត្រូវបានប្តូរ',
   'canvas.toolbar.flowStructureVertical': 'ប្លង់បញ្ឈរ',
@@ -347,20 +323,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'ពណ៌ស្វាយ',
   'canvas.toolbar.mindMapThemeRainbow': 'សាខាឥន្ទធនូ',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'បុរាណ',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'កណ្តាលមុំខាងស្តាំ · កម្រិតជ្រុងមូល 1 · កម្រិតគូសបន្ទាត់ពីក្រោម 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'កណ្តាលមុំខាងស្តាំ · កម្រិតជ្រុងមូល 1 · កម្រិតគូសបន្ទាត់ពីក្រោម 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'មុំខាងស្តាំ',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Right Angle Center · មុំខាងស្តាំ កម្រិត 1 · មុំខាងស្តាំ កម្រិត 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Right Angle Center · មុំខាងស្តាំ កម្រិត 1 · មុំខាងស្តាំ កម្រិត 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'ពពុះ',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Bubble center · Bubble level 1 · Underline level 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Bubble center · Bubble level 1 · Underline level 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'គូសបន្ទាត់ពីក្រោម',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'កណ្តាលមុំខាងស្តាំ · កម្រិតបន្ទាត់ក្រោម 1 · កម្រិតបន្ទាត់ក្រោម 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'កណ្តាលមុំខាងស្តាំ · កម្រិតបន្ទាត់ក្រោម 1 · កម្រិតបន្ទាត់ក្រោម 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'ជ្រុងមូលទន់ភ្លន់',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Fillet center · Ellipse level 1 · Underline level 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Fillet center · Ellipse level 1 · Underline level 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Morandi ឆើតឆាយ',
   'canvas.toolbar.mindMapThemeNordicBlue': 'ពណ៌ខៀវបុរាណ Nordic',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek ងងឹត',
@@ -396,16 +367,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI បានបង្កើត',
   'canvas.toolbar.aiGenerateTooltip': 'បង្កើតដោយផ្អែកលើប្រធានបទកណ្តាល',
   'canvas.toolbar.personalKnowledge': 'មូលដ្ឋានចំណេះដឹងផ្ទាល់ខ្លួន',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'ជ្រើសរើសថតឯកសារមូលដ្ឋានចំណេះដឹងផ្ទាល់ខ្លួនសម្រាប់ដ្យាក្រាមនេះ។ រូបតំណាងថ្មីមិនត្រូវបានប្រើតាមលំនាំដើមទេ។',
+  'canvas.toolbar.personalKnowledgeTooltip': 'ជ្រើសរើសថតឯកសារមូលដ្ឋានចំណេះដឹងផ្ទាល់ខ្លួនសម្រាប់ដ្យាក្រាមនេះ។ រូបតំណាងថ្មីមិនត្រូវបានប្រើតាមលំនាំដើមទេ។',
   'canvas.knowledge.emptyIgnored': 'ថតទទេ ឬឯកសារដែលមិនទាន់ដំណើរការ នឹងមិនចូលរួមក្នុងជំនាន់នោះទេ។',
   'canvas.toolbar.aiGenerating': 'កំពុង​បង្កើត...',
   'canvas.toolbar.professionalContent.label': 'មាតិកាវិជ្ជាជីវៈ',
   'canvas.toolbar.professionalContent.tooltip': 'ជ្រើសរើសការលំបាករបស់ទស្សនិកជនសម្រាប់មាតិកាដែលបង្កើតដោយ AI',
   'canvas.toolbar.professionalContent.panelTitle': 'វិជ្ជាជីវៈដែលចង់បាននៃមាតិកាដែលបង្កើតដោយ AI',
   'canvas.toolbar.professionalContent.guideTitle': 'ជ្រើសរើសការលំបាករបស់ទស្សនិកជនជាមុនសិន',
-  'canvas.toolbar.professionalContent.guideBody':
-    'ចុចទីនេះដើម្បីជ្រើសរើសដំណាក់កាល ឬឈុតឆាក ហើយខ្លឹមសារដូចជា ការបង្កើត AI ការផ្លាស់ប្តូរការសន្ទនាជាដើមនឹងត្រូវបានរៀបចំឡើងទៅតាមភាពលំបាក។ បន្ទាប់ពីជ្រើសរើស ប៊ូតុងនឹងទទួលបានស្លាកសញ្ញាដំណាក់កាលសិក្សា។',
+  'canvas.toolbar.professionalContent.guideBody': 'ចុចទីនេះដើម្បីជ្រើសរើសដំណាក់កាល ឬឈុតឆាក ហើយខ្លឹមសារដូចជា ការបង្កើត AI ការផ្លាស់ប្តូរការសន្ទនាជាដើមនឹងត្រូវបានរៀបចំឡើងទៅតាមភាពលំបាក។ បន្ទាប់ពីជ្រើសរើស ប៊ូតុងនឹងទទួលបានស្លាកសញ្ញាដំណាក់កាលសិក្សា។',
   'canvas.toolbar.professionalContent.guideAction': 'ដើម្បីជ្រើសរើស',
   'canvas.toolbar.professionalContent.guideDismiss': 'បានដឹង',
   'canvas.toolbar.professionalContent.level.general.title': 'សកល',
@@ -422,17 +391,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'សេណារីយ៉ូជាក់ស្តែង',
   'canvas.toolbar.professionalContent.level.expert.title': 'អ្នកជំនាញ',
   'canvas.toolbar.professionalContent.level.expert.description': 'ចម្រាញ់យ៉ាងជ្រាលជ្រៅ',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'មាតិកាដែលបង្កើតដោយ AI ជាបន្តបន្ទាប់នឹងមានភាពស៊ីសង្វាក់គ្នាជាមួយនឹងកម្រិតការយល់ដឹងរបស់ទស្សនិកជន "{level}"',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'មាតិកាដែលបង្កើតដោយ AI ជាបន្តបន្ទាប់នឹងស្ថិតក្នុងរចនាប័ទ្ម "សកល" ដោយគ្មានឧបសគ្គបន្ថែម។',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'មាតិកាបច្ចុប្បន្នគឺ "{current}" ការលំបាក; នៅពេលអនាគត ខ្ញុំនឹងចុច "{next}" ដើម្បីជួយអ្នកក្នុងការបង្កើតវា។',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'ទស្សនិកជនបច្ចុប្បន្ន៖ {level} (ពីខាងក្រោម [ខ្លឹមសារវិជ្ជាជីវៈ])',
+  'canvas.toolbar.professionalContent.notify.preference': 'មាតិកាដែលបង្កើតដោយ AI ជាបន្តបន្ទាប់នឹងមានភាពស៊ីសង្វាក់គ្នាជាមួយនឹងកម្រិតការយល់ដឹងរបស់ទស្សនិកជន "{level}"',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'មាតិកាដែលបង្កើតដោយ AI ជាបន្តបន្ទាប់នឹងស្ថិតក្នុងរចនាប័ទ្ម "សកល" ដោយគ្មានឧបសគ្គបន្ថែម។',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'មាតិកាបច្ចុប្បន្នគឺ "{current}" ការលំបាក; នៅពេលអនាគត ខ្ញុំនឹងចុច "{next}" ដើម្បីជួយអ្នកក្នុងការបង្កើតវា។',
+  'canvas.toolbar.professionalContent.audienceLine': 'ទស្សនិកជនបច្ចុប្បន្ន៖ {level} (ពីខាងក្រោម [ខ្លឹមសារវិជ្ជាជីវៈ])',
   'canvas.toolbar.educationStage': 'រយៈពេលសិក្សា',
-  'canvas.toolbar.educationStageTooltip':
-    'ជ្រើសរើសដំណាក់កាលសិក្សា ដើម្បីប៉ះពាល់ដល់ជម្រៅនៃមាតិកាដែលបង្កើតដោយ AI ។',
+  'canvas.toolbar.educationStageTooltip': 'ជ្រើសរើសដំណាក់កាលសិក្សា ដើម្បីប៉ះពាល់ដល់ជម្រៅនៃមាតិកាដែលបង្កើតដោយ AI ។',
   'canvas.toolbar.educationStageClear': 'សកល',
   'canvas.toolbar.educationStagePrimary': 'សាលាបឋមសិក្សា',
   'canvas.toolbar.educationStageMiddle': 'អនុវិទ្យាល័យ',
@@ -484,13 +448,11 @@ export default {
   'canvas.toolbar.exit': 'ឈប់',
   'canvas.toolbar.exitFullscreen': 'ចេញពីអេក្រង់ពេញ',
   'canvas.toolbar.highlighter': 'ប៊ិចបន្លិច',
-  'canvas.toolbar.highlighterTooltip':
-    'អនុវត្តចំណារពន្យល់ទៅកាន់ផ្ទាំងក្រណាត់ ហើយសម្អាតពួកវាដោយស្វ័យប្រវត្តិ នៅពេលចេញពីការបង្ហាញ',
+  'canvas.toolbar.highlighterTooltip': 'អនុវត្តចំណារពន្យល់ទៅកាន់ផ្ទាំងក្រណាត់ ហើយសម្អាតពួកវាដោយស្វ័យប្រវត្តិ នៅពេលចេញពីការបង្ហាញ',
   'canvas.toolbar.highlighterChooseColor': 'ពណ៌បន្លិច',
   'canvas.toolbar.highlighterPaletteAria': 'ជ្រើសរើសពណ៌បន្លិច',
   'canvas.toolbar.insertEquation': 'បញ្ចូលរូបមន្ត',
-  'canvas.toolbar.insertEquationTooltip':
-    'បញ្ចូលរូបមន្តក្នុងជួរ ($...$) នៅទស្សន៍ទ្រនិច; ប្រសិនបើមិនកែសម្រួលទេ បន្ថែមទៅថ្នាំងដែលបានជ្រើសរើស',
+  'canvas.toolbar.insertEquationTooltip': 'បញ្ចូលរូបមន្តក្នុងជួរ ($...$) នៅទស្សន៍ទ្រនិច; ប្រសិនបើមិនកែសម្រួលទេ បន្ថែមទៅថ្នាំងដែលបានជ្រើសរើស',
   'canvas.toolbar.insertEquationSelectNode': 'សូមជ្រើសរើសថ្នាំងជាមុនសិន',
   'canvas.toolbar.insertEquationDialogTitle': 'បញ្ចូលរូបមន្ត',
   'canvas.toolbar.insertEquationLoading': 'កំពុងផ្ទុកកម្មវិធីនិពន្ធសមីការ...',
@@ -524,7 +486,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'ចំណុចកណ្តាល',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'ក=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -545,7 +507,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'ទ្រឹស្តីបទស៊ីនុស',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'កូស៊ីនុស(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'ស៊ីនុស(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'មុំទ្វេ',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'រយៈពេលឆ្លងកាត់នព្វន្ធ',
@@ -629,8 +591,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'ស្តារលំនាំដើម',
   'canvas.classroomRemote.topicsTitle': 'កំណត់ស្បែកជាមុន',
   'canvas.presentation.learningSheetConfirmTitle': 'ចូល​បញ្ចាំង​?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'អ្នក​នៅ​តែ​កែ​សម្រួល​ដ្យាក្រាម​ដង្កៀប។ ការ​ចូល​ទៅ​ក្នុង​កម្មវិធី​នេះ​នឹង​បញ្ចប់​ការ​កែសម្រួល​ប្រហោង ហើយ​ខ្លឹមសារ​ប្រហោង​នឹង​ត្រូវ​បាន​រក្សា​ទុក។ បន្ត?',
+  'canvas.presentation.learningSheetConfirmBody': 'អ្នក​នៅ​តែ​កែ​សម្រួល​ដ្យាក្រាម​ដង្កៀប។ ការ​ចូល​ទៅ​ក្នុង​កម្មវិធី​នេះ​នឹង​បញ្ចប់​ការ​កែសម្រួល​ប្រហោង ហើយ​ខ្លឹមសារ​ប្រហោង​នឹង​ត្រូវ​បាន​រក្សា​ទុក។ បន្ត?',
   'canvas.presentation.learningSheetConfirmProceed': 'ទៅបង្ហាញ',
   'canvas.presentationContextMenu.laserPointer': 'ព្រួញឡាស៊ែរ',
   'canvas.presentationContextMenu.spotlight': 'ការយកចិត្តទុកដាក់',
@@ -688,8 +649,7 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'សូមបញ្ចូលអត្ថបទប្រធានបទត្រឹមត្រូវសម្រាប់ថ្នាំងជាមុនសិន',
   'canvas.subgraphPreview.topicNodeNotSupported': 'សូមជ្រើសរើសថ្នាំងសាខាដើម្បីបង្កើតក្រាហ្វរង',
   'canvas.subgraphPreview.historyLabel': 'ជំនាន់ឆ្លាតវៃនៃអត្ថបទរង',
-  'canvas.toolbar.formatBrushActivated':
-    'រចនាប័ទ្មត្រូវបានចម្លង ចុចលើថ្នាំងគោលដៅម្តង ដើម្បីអនុវត្តវា។ ចុចពីរដងលើ Format Painter ដើម្បីអនុវត្តវាជាបន្តបន្ទាប់ (Esc ឬចុចលើចន្លោះទទេដើម្បីបោះបង់)',
+  'canvas.toolbar.formatBrushActivated': 'រចនាប័ទ្មត្រូវបានចម្លង ចុចលើថ្នាំងគោលដៅម្តង ដើម្បីអនុវត្តវា។ ចុចពីរដងលើ Format Painter ដើម្បីអនុវត្តវាជាបន្តបន្ទាប់ (Esc ឬចុចលើចន្លោះទទេដើម្បីបោះបង់)',
   'canvas.toolbar.formatBrushApplied': 'ទម្រង់បានអនុវត្តចំពោះថ្នាំង {count}',
   'canvas.toolbar.formatBrushApplyFailed': 'មិនអាចអនុវត្តទម្រង់ទៅថ្នាំងដែលបានជ្រើសរើសបានទេ។',
   'canvas.toolbar.formatBrushCancelled': 'ជក់ធ្វើទ្រង់ទ្រាយត្រូវបានលុបចោល',
@@ -700,18 +660,15 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'បានប្តូរទិសដៅប្លង់',
   'canvas.toolbar.learningSheetRestored': 'សន្លឹកសិក្សាត្រូវបានស្ដារឡើងវិញ',
   'canvas.toolbar.moreAppConceptMapModes': 'គំរូផែនទីគំនិត',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'បច្ចុប្បន្ន​នេះ​ជា​ទម្រង់​ស្តង់ដារ របៀប​ជា​ច្រើន​ទៀត​នឹង​ត្រូវ​បាន​បញ្ចេញ​ក្នុង​ពេល​ឆាប់ៗ',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'បច្ចុប្បន្ន​នេះ​ជា​ទម្រង់​ស្តង់ដារ របៀប​ជា​ច្រើន​ទៀត​នឹង​ត្រូវ​បាន​បញ្ចេញ​ក្នុង​ពេល​ឆាប់ៗ',
   'canvas.toolbar.moreAppLearningSheet': 'ដ្យាក្រាមតង្កៀបប្រហោង',
   'canvas.toolbar.moreAppLearningSheetDesc': 'ទុកវាចោលដោយចៃដន្យ វាជាវិធីល្អក្នុងការសិក្សា និងពិនិត្យឡើងវិញ',
   'canvas.toolbar.moreAppWaterfall': 'ការបំផុសគំនិត AI',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'ជ្រើសរើសក្នុងចំណោមថ្នាំងជាក្រុម ដើម្បីធ្វើឱ្យការគិតខុសគ្នា និងរួមគ្នាច្បាស់លាស់',
+  'canvas.toolbar.moreAppWaterfallDesc': 'ជ្រើសរើសក្នុងចំណោមថ្នាំងជាក្រុម ដើម្បីធ្វើឱ្យការគិតខុសគ្នា និងរួមគ្នាច្បាស់លាស់',
   'canvas.toolbar.moreAppSnapshot': 'រូបថត',
   'canvas.toolbar.moreAppSnapshotDesc': 'រក្សាទុកកំណែនៃរូបតំណាងបច្ចុប្បន្ន (រហូតដល់ 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'បកប្រែ',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'ប្រើ AI ដើម្បីបកប្រែថ្នាំង និងស្លាកការតភ្ជាប់ទាំងអស់នៅក្នុងដ្យាក្រាមយោងទៅតាមភាសាចំណុចប្រទាក់បច្ចុប្បន្ន',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'ប្រើ AI ដើម្បីបកប្រែថ្នាំង និងស្លាកការតភ្ជាប់ទាំងអស់នៅក្នុងដ្យាក្រាមយោងទៅតាមភាសាចំណុចប្រទាក់បច្ចុប្បន្ន',
   'canvas.toolbar.translateLabelTitle': 'រូបតំណាងការបកប្រែ',
   'canvas.toolbar.translateLabelSource': 'ស្លាកដែលត្រូវបកប្រែ ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'ភាសាគោលដៅ',
@@ -723,29 +680,23 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'មានធាតុ {n} មិនត្រូវបានបង្ហាញ...',
   'canvas.toolbar.translateLabelInProgress': 'កំពុងបកប្រែរូបតំណាង...',
   'canvas.toolbar.translateLabelBannerTitle': 'រូបតំណាងបកប្រែ',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'ភាសាចំណុចប្រទាក់បច្ចុប្បន្នមិនត្រូវបានគាំទ្រជាគោលដៅបកប្រែទេ ហើយលទ្ធផលជាភាសាអង់គ្លេសនឹងត្រូវបានប្រើ។',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'ភាសាចំណុចប្រទាក់បច្ចុប្បន្នមិនត្រូវបានគាំទ្រជាគោលដៅបកប្រែទេ ហើយលទ្ធផលជាភាសាអង់គ្លេសនឹងត្រូវបានប្រើ។',
   'canvas.toolbar.translateLabelFailed': 'ការបកប្រែបានបរាជ័យ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ',
   'canvas.toolbar.translateLabelDone': 'ការបកប្រែបានបញ្ចប់',
   'canvas.toolbar.moreAppVirtualKeyboard': 'ក្តារចុចនិម្មិត',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'ក្តារចុចភាសាអង់គ្លេសនៅលើអេក្រង់; សម្រាប់ភាសាចិន និងភាសាផ្សេងទៀត សូមប្រើវិធីសាស្ត្របញ្ចូលប្រព័ន្ធ',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'ក្តារចុចភាសាអង់គ្លេសនៅលើអេក្រង់; សម្រាប់ភាសាចិន និងភាសាផ្សេងទៀត សូមប្រើវិធីសាស្ត្របញ្ចូលប្រព័ន្ធ',
   'canvas.toolbar.virtualKeyboardClose': 'បិទក្តារចុច',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'ការជ្រើសរើសថ្នាំង និងបញ្ចូលវាដោយផ្ទាល់នឹងជម្រះមាតិកាដើម។ អ្នកក៏អាចចុចពីរដងលើស្លាកដើម្បីបញ្ចូលការកែសម្រួល។',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'ការជ្រើសរើសថ្នាំង និងបញ្ចូលវាដោយផ្ទាល់នឹងជម្រះមាតិកាដើម។ អ្នកក៏អាចចុចពីរដងលើស្លាកដើម្បីបញ្ចូលការកែសម្រួល។',
   'canvas.toolbar.virtualKeyboardIme': 'វិធីសាស្ត្របញ្ចូលប្រព័ន្ធ',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'សូមប្រើក្តារចុចរូបវន្ត ឬក្តារចុចប្រព័ន្ធដើម្បីបញ្ចូល។ បង្អួចបេក្ខជនត្រូវបានផ្តល់ដោយវិធីសាស្ត្របញ្ចូលប្រព័ន្ធ។',
+  'canvas.toolbar.virtualKeyboardImeHint': 'សូមប្រើក្តារចុចរូបវន្ត ឬក្តារចុចប្រព័ន្ធដើម្បីបញ្ចូល។ បង្អួចបេក្ខជនត្រូវបានផ្តល់ដោយវិធីសាស្ត្របញ្ចូលប្រព័ន្ធ។',
   'canvas.toolbar.snapshotSaveFirst': 'សូម​រក្សា​ទុក​រូប​តំណាង​ជា​មុន​សិន ហើយ​បន្ទាប់​មក​ថត​រូប',
   'canvas.toolbar.snapshotTaken': 'រូបថត {n} ត្រូវបានរក្សាទុក',
   'canvas.toolbar.snapshotFailed': 'ការរក្សាទុករូបថតមិនបានជោគជ័យទេ សូមព្យាយាមម្តងទៀត',
-  'canvas.toolbar.snapshotTooLarge':
-    'រូបថតធំពេក (អតិបរមា {max} KB) ។ សូមសម្រួលខ្លឹមសាររូបភាព ហើយព្យាយាមម្តងទៀត។',
+  'canvas.toolbar.snapshotTooLarge': 'រូបថតធំពេក (អតិបរមា {max} KB) ។ សូមសម្រួលខ្លឹមសាររូបភាព ហើយព្យាយាមម្តងទៀត។',
   'canvas.toolbar.snapshotRateLimited': 'ប្រតិបត្តិការថតរូបញឹកញាប់ពេក សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
   'canvas.toolbar.snapshotDiagramNotFound': 'រកមិនឃើញរូបតំណាងទេ។ សូមផ្ទុកទំព័រឡើងវិញ ឬបើកពីបណ្ណាល័យ។',
   'canvas.library.diagramNotFound': 'រកមិនឃើញរូបតំណាង ប្រហែលជាត្រូវបានលុបហើយ។ សូមបើកផែនទីផ្សេងទៀតពីវិចិត្រសាល។',
-  'canvas.library.saveBeforeSwitchFailed':
-    'ផែនទីបច្ចុប្បន្នមិនអាចត្រូវបានរក្សាទុកមុនពេលប្តូរទេ សូមស្នាក់នៅទីនេះ ហើយព្យាយាមម្តងទៀត។',
+  'canvas.library.saveBeforeSwitchFailed': 'ផែនទីបច្ចុប្បន្នមិនអាចត្រូវបានរក្សាទុកមុនពេលប្តូរទេ សូមស្នាក់នៅទីនេះ ហើយព្យាយាមម្តងទៀត។',
   'canvas.toolbar.snapshotConflict': 'មិនអាចរក្សាទុករូបថត (ជម្លោះ) សូមព្យាយាមម្តងទៀត។',
   'canvas.toolbar.newAssociation': 'ការផ្សារភ្ជាប់ថ្មី',
   'canvas.toolbar.newAttribute': 'លក្ខណៈសម្បត្តិថ្មី។',
@@ -772,22 +723,17 @@ export default {
   'canvas.toolbar.delete': 'លុប',
   'canvas.toolbar.saveShortcut': 'បញ្ជា (Ctrl) + ស',
   'canvas.toolbar.selectBranchOrChild': 'សូមជ្រើសរើសសាខា ឬក្រុមរងជាមុនសិន',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'សូមជ្រើសរើសប្រភេទ ឬថ្នាំងធាតុរង (ថ្នាំងប្រធានបទមិនអាចលុបបានទេ)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'សូមជ្រើសរើសមូលហេតុ ឬថ្នាំងលទ្ធផលជាមុនសិន (កុំជ្រើសរើសព្រឹត្តិការណ៍កម្រិតមធ្យម) បន្ទាប់មកចុច Enter ដើម្បីបន្ថែមក្នុងជួរដូចគ្នា',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'សូមជ្រើសរើសប្រភេទ ឬធាតុនៅក្រោមប្រភេទដើម្បីបន្ថែមធាតុរង ឬជ្រើសរើសប្រធានបទដើម្បីបន្ថែមប្រភេទថ្មី',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'សូមជ្រើសរើសប្រភេទ ឬថ្នាំងធាតុរង (ថ្នាំងប្រធានបទមិនអាចលុបបានទេ)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'សូមជ្រើសរើសមូលហេតុ ឬថ្នាំងលទ្ធផលជាមុនសិន (កុំជ្រើសរើសព្រឹត្តិការណ៍កម្រិតមធ្យម) បន្ទាប់មកចុច Enter ដើម្បីបន្ថែមក្នុងជួរដូចគ្នា',
+  'canvas.toolbar.selectTreeBranchForChild': 'សូមជ្រើសរើសប្រភេទ ឬធាតុនៅក្រោមប្រភេទដើម្បីបន្ថែមធាតុរង ឬជ្រើសរើសប្រធានបទដើម្បីបន្ថែមប្រភេទថ្មី',
   'canvas.toolbar.selectNodesFirst': 'សូមជ្រើសរើសថ្នាំង និងដំណើរការ',
   'canvas.toolbar.nodeStyleFollow': 'ធ្វើតាមថ្នាំង',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'នៅពេលបើក របាររចនាប័ទ្មថ្នាំងធ្វើតាមថ្នាំងដែលបានជ្រើសរើស។ នៅពេលបិទ វាត្រូវបានលាក់។',
+  'canvas.toolbar.nodeStyleFollowHint': 'នៅពេលបើក របាររចនាប័ទ្មថ្នាំងធ្វើតាមថ្នាំងដែលបានជ្រើសរើស។ នៅពេលបិទ វាត្រូវបានលាក់។',
   'canvas.toolbar.selectNodesToDelete': 'សូមជ្រើសរើសថ្នាំងដែលត្រូវលុបជាមុនសិន',
   'canvas.toolbar.selectPartForSubpart': 'ដំបូងសូមជ្រើសរើសថ្នាំងដែលអ្នកចង់បន្ថែមផ្នែករង',
   'canvas.toolbar.selectNodeForNextLevel': 'សូមជ្រើសរើសថ្នាំងដើម្បីបន្ថែមកម្រិតបន្ទាប់ជាមុនសិន',
   'canvas.toolbar.selectPartThenEnter': 'សូមជ្រើសរើសថ្នាំងមួយចំនួន ហើយចុច Enter ដើម្បីបន្ថែមផ្នែករង',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'សូមជ្រើសរើសថ្នាំងស្រដៀងគ្នា ឬភាពខុសគ្នា (ថ្នាំងប្រធានបទមិនអាចលុបបានទេ)',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'សូមជ្រើសរើសថ្នាំងស្រដៀងគ្នា ឬភាពខុសគ្នា (ថ្នាំងប្រធានបទមិនអាចលុបបានទេ)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'សូមជ្រើសរើសថ្នាំងភាពស្រដៀងគ្នា ឬភាពខុសគ្នាជាមុនសិន',
   'canvas.toolbar.selectStepForSubstep': 'ដំបូងសូមជ្រើសរើសថ្នាំងជំហានដែលអ្នកចង់បន្ថែមជំហានរង',
   'canvas.toolbar.similarityWithIndex': 'ភាពស្រដៀងគ្នា {n}',
@@ -923,8 +869,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'សាខា',
   'canvas.mindMapSlideOverlay.region': 'ការគ្រប់គ្រងការបញ្ចាំងស្លាយ',
   'canvas.mindMapSlideOverlay.progress': 'ស្លាយវឌ្ឍនភាព ចុចដើម្បីលោត',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'ចុចលើផ្ទាំងក្រណាត់ ឬចុច Space/→ Next page · ← ទំព័រមុន · Home/End Home/End Page · Esc ដើម្បីចេញពីការបញ្ចាំងស្លាយ',
+  'canvas.mindMapSlideOverlay.shortcuts': 'ចុចលើផ្ទាំងក្រណាត់ ឬចុច Space/→ Next page · ← ទំព័រមុន · Home/End Home/End Page · Esc ដើម្បីចេញពីការបញ្ចាំងស្លាយ',
   'canvas.mindMapSlideOverlay.exit': 'ចេញពីការបញ្ចាំងស្លាយ',
   'canvas.mindMapSlideOverlay.collapse': 'បង្រួមរបារត្រួតពិនិត្យ',
   'canvas.mindMapSlideOverlay.expand': 'ពង្រីករបារត្រួតពិនិត្យ',
@@ -937,18 +882,14 @@ export default {
   'canvasPage.collaborationFooterOwner': 'ការសហការលើអ៊ីនធឺណិតសម្រាប់ {username}',
   'canvasPage.collaborationFooterOwnerDiagram': '"{diagramTitle}" រូបតំណាងការរួមសម្រាប់ {username}',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」កិច្ចសហការតាមអ៊ីនធឺណិត',
-  'canvasPage.collaborationFooterSchool':
-    'កិច្ចសហការក្នុងបរិវេណសាលាកំពុងដំណើរការ — មិត្តរួមការងារអាចចូលរួមពីបញ្ជីសន្ទនា។',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'ការសហការក្នុងបរិវេណសាលា "{diagramTitle}" កំពុងដំណើរការ - មិត្តរួមការងារអាចចូលរួមពីបញ្ជីសន្ទនា។',
-  'canvasPage.collabRoomIdleEnding':
-    'ការសហការរូបតំណាងនឹងបញ្ចប់ដោយស្វ័យប្រវត្តិបន្ទាប់ពីនៅទំនេរប្រហែល {seconds} វិនាទី - ការកែសម្រួលរូបតំណាងអាចត្រូវបានពន្យារពេល',
+  'canvasPage.collaborationFooterSchool': 'កិច្ចសហការក្នុងបរិវេណសាលាកំពុងដំណើរការ — មិត្តរួមការងារអាចចូលរួមពីបញ្ជីសន្ទនា។',
+  'canvasPage.collaborationFooterSchoolDiagram': 'ការសហការក្នុងបរិវេណសាលា "{diagramTitle}" កំពុងដំណើរការ - មិត្តរួមការងារអាចចូលរួមពីបញ្ជីសន្ទនា។',
+  'canvasPage.collabRoomIdleEnding': 'ការសហការរូបតំណាងនឹងបញ្ចប់ដោយស្វ័យប្រវត្តិបន្ទាប់ពីនៅទំនេរប្រហែល {seconds} វិនាទី - ការកែសម្រួលរូបតំណាងអាចត្រូវបានពន្យារពេល',
   'conceptMap.focus.noResult': 'គ្មានលទ្ធផល',
   'conceptMap.focus.validationRequestFailed': 'សំណើផ្ទៀងផ្ទាត់បានបរាជ័យ',
   'diagram.aiGenerating': 'អាយ...',
   'diagram.alternativeDimensions.braceTitle': 'ទំហំដែលអាចកើតមានផ្សេងទៀតនៃប្រធានបទនេះ៖',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
-    'ភាពស្រដៀងគ្នាផ្សេងទៀតដែលអាចកើតមានសម្រាប់ប្រធានបទនេះ៖',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'ភាពស្រដៀងគ្នាផ្សេងទៀតដែលអាចកើតមានសម្រាប់ប្រធានបទនេះ៖',
   'diagram.alternativeDimensions.treeMapTitle': 'វិមាត្រចាត់ថ្នាក់ដែលអាចកើតមានផ្សេងទៀតសម្រាប់ប្រធានបទនេះ៖',
   'diagram.bridgeMap.alternativesEmpty': '[ទំនាក់ទំនងជំនួសនឹងត្រូវបានបង្ហាញនៅទីនេះ]',
   'diagram.conceptMap.focusQuestionPrefix': 'សំណួរផ្តោតអារម្មណ៍៖',
@@ -999,44 +940,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'បង្រួមរបារឧបករណ៍',
   'canvas.mindMapSideToolbar.outline': 'គ្រោងឋានានុក្រម',
   'canvas.mindMapSideToolbar.waterfall': 'ការបំផុសគំនិត AI',
-  'canvas.mindMapWaterfall.panelHint':
-    'ជ្រើសរើសថ្នាំងដើម្បីបង្កើតការណែនាំសាខា ហើយអូសពួកវាទៅផ្ទាំងក្រណាត់ដើម្បីបញ្ចូលពួកវា។',
-  'canvas.mindMapWaterfall.emptyHint':
-    'មិនមានការណែនាំនៅឡើយទេ សូមជ្រើសរើសថ្នាំងនៅលើផ្ទាំងក្រណាត់ជាមុនសិន ឬចុចដើម្បីបង្កើតឡើងវិញ។',
-  'canvas.mindMapWaterfall.dragHint':
-    'ចុចជ្រើសរើសច្រើន ហើយអូសវាទៅថ្នាំងផែនទីដើម្បីបញ្ចូល។ អូសវាទៅចន្លោះទទេ ដើម្បីបន្ថែមវាជាសាខាកម្រិតទីមួយ។',
+  'canvas.mindMapWaterfall.panelHint': 'ជ្រើសរើសថ្នាំងដើម្បីបង្កើតការណែនាំសាខា ហើយអូសពួកវាទៅផ្ទាំងក្រណាត់ដើម្បីបញ្ចូលពួកវា។',
+  'canvas.mindMapWaterfall.emptyHint': 'មិនមានការណែនាំនៅឡើយទេ សូមជ្រើសរើសថ្នាំងនៅលើផ្ទាំងក្រណាត់ជាមុនសិន ឬចុចដើម្បីបង្កើតឡើងវិញ។',
+  'canvas.mindMapWaterfall.dragHint': 'ចុចជ្រើសរើសច្រើន ហើយអូសវាទៅថ្នាំងផែនទីដើម្បីបញ្ចូល។ អូសវាទៅចន្លោះទទេ ដើម្បីបន្ថែមវាជាសាខាកម្រិតទីមួយ។',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'អូសក្នុងថ្នាំងពីការបំផុសគំនិត AI',
-  'canvas.mindMapOneSentence.intro':
-    'បញ្ចូលប្រធានបទ ឬពិពណ៌នាអំពីតម្រូវការរចនាសម្ព័ន្ធ ដូចជាចំនួនសាខា វិមាត្រចាត់ថ្នាក់ ជំហានជាដើម។',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'ឧទាហរណ៍៖ ផែនការទេសចរណ៍ទីក្រុងប៉េកាំងរយៈពេលបីថ្ងៃ មានបួនសាខា៖ សំលៀកបំពាក់ អាហារ ការស្នាក់នៅ និងការដឹកជញ្ជូន',
+  'canvas.mindMapOneSentence.intro': 'បញ្ចូលប្រធានបទ ឬពិពណ៌នាអំពីតម្រូវការរចនាសម្ព័ន្ធ ដូចជាចំនួនសាខា វិមាត្រចាត់ថ្នាក់ ជំហានជាដើម។',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'ឧទាហរណ៍៖ ផែនការទេសចរណ៍ទីក្រុងប៉េកាំងរយៈពេលបីថ្ងៃ មានបួនសាខា៖ សំលៀកបំពាក់ អាហារ ការស្នាក់នៅ និងការដឹកជញ្ជូន',
   'canvas.mindMapOneSentence.examplesTitle': 'ការបំផុសគំនិតដែលបានណែនាំ',
   'canvas.mindMapOneSentence.generateButton': 'ចាប់ផ្តើមបង្កើត',
-  'canvas.mindMapOneSentence.example1':
-    'គម្រោង​ធ្វើ​ដំណើរ​រយៈពេល​បី​ថ្ងៃ​របស់​ទីក្រុង​ប៉េកាំង មាន​សាខា​ចំនួន​បួន​គឺ សំលៀកបំពាក់ អាហារ ការ​ស្នាក់នៅ និង​មធ្យោបាយ​ធ្វើដំណើរ',
-  'canvas.mindMapOneSentence.example2':
-    'ប្រើ SWOT ដើម្បីវិភាគ "ការចេញផលិតផលថ្មី"៖ ចំណុចខ្លាំង ចំណុចខ្សោយ ឱកាស ការគំរាមកំហែង',
-  'canvas.mindMapOneSentence.example3':
-    'ថ្នាក់វិទ្យាសាស្ត្របឋមសិក្សា "ការផ្លាស់ប្តូររដ្ឋបីនៃទឹក" ភាសាសាមញ្ញមិនលើសពី 6 ពាក្យក្នុងមួយកម្រិត',
+  'canvas.mindMapOneSentence.example1': 'គម្រោង​ធ្វើ​ដំណើរ​រយៈពេល​បី​ថ្ងៃ​របស់​ទីក្រុង​ប៉េកាំង មាន​សាខា​ចំនួន​បួន​គឺ សំលៀកបំពាក់ អាហារ ការ​ស្នាក់នៅ និង​មធ្យោបាយ​ធ្វើដំណើរ',
+  'canvas.mindMapOneSentence.example2': 'ប្រើ SWOT ដើម្បីវិភាគ "ការចេញផលិតផលថ្មី"៖ ចំណុចខ្លាំង ចំណុចខ្សោយ ឱកាស ការគំរាមកំហែង',
+  'canvas.mindMapOneSentence.example3': 'ថ្នាក់វិទ្យាសាស្ត្របឋមសិក្សា "ការផ្លាស់ប្តូររដ្ឋបីនៃទឹក" ភាសាសាមញ្ញមិនលើសពី 6 ពាក្យក្នុងមួយកម្រិត',
   'canvas.mindMapOneSentence.suggestion.add_node': 'បន្ថែមសាខាចិន',
   'canvas.mindMapOneSentence.suggestion.update_node': 'ផ្លាស់ប្តូរការវិភាគភេសជ្ជៈទៅជាការវិភាគភេសជ្ជៈ',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'ប្តូរ 2.1 ទៅតែបៃតង',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'បន្ទាប់ពីធ្វើឱ្យលេខសកម្ម អ្នកអាចនិយាយថា "ប្តូរលេខ 2.1 ទៅ..." "ប្តូរលេខ 2 ទៅ..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'បន្ទាប់ពីធ្វើឱ្យលេខសកម្ម អ្នកអាចនិយាយថា "ប្តូរលេខ 2.1 ទៅ..." "ប្តូរលេខ 2 ទៅ..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'ប្រធានបទត្រូវបានប្តូរទៅជាតែ',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'លុបសាខាវិភាគភេសជ្ជៈ',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'បំពេញសាខារបស់ប្រទេសចិន',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'ជួយខ្ញុំបំពេញផែនទី',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'ផ្លាស់ប្តូរខ្លឹមសារវិជ្ជាជីវៈទៅជាទូទៅ បឋមសិក្សា អនុវិទ្យាល័យ វិទ្យាល័យ មហាវិទ្យាល័យ មនុស្សពេញវ័យ ឬអ្នកជំនាញ',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'ខ្លឹមសារវិជ្ជាជីវៈបានប្តូរទៅជា {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'កម្រិតទីប្រាំពីរគឺស្របជាមួយ "មាតិកាវិជ្ជាជីវៈ" នៅខាងក្រោម',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'ផ្លាស់ប្តូរខ្លឹមសារវិជ្ជាជីវៈទៅជាទូទៅ បឋមសិក្សា អនុវិទ្យាល័យ វិទ្យាល័យ មហាវិទ្យាល័យ មនុស្សពេញវ័យ ឬអ្នកជំនាញ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'ខ្លឹមសារវិជ្ជាជីវៈបានប្តូរទៅជា {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'កម្រិតទីប្រាំពីរគឺស្របជាមួយ "មាតិកាវិជ្ជាជីវៈ" នៅខាងក្រោម',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'បើកលេខ ចិន រង្វង់ អក្សរ ឬលេខជំពូក',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'បើកលេខ {style}',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'អ្នកអាចនិយាយថា "បើកលេខលេខឌីជីថល" "បើកលេខលេខចិន"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'អ្នកអាចនិយាយថា "បើកលេខលេខឌីជីថល" "បើកលេខលេខចិន"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'លេខ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'ចិន',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'រង្វង់',
@@ -1046,8 +974,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'លេខលាក់',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'ពន្យល់ពីសាខានៃប្រទេសចិននេះ។',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'ណែនាំថ្នាំងនេះ។',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'អ្នកអាចនិយាយថា "ពន្យល់ប្រទេសចិន" និង "ណែនាំថ្នាំងនេះ"; បន្ទាប់ពីជ្រើសរើសថ្នាំង អ្នកក៏អាចនិយាយថា "ណែនាំវា" ផងដែរ។',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'អ្នកអាចនិយាយថា "ពន្យល់ប្រទេសចិន" និង "ណែនាំថ្នាំងនេះ"; បន្ទាប់ពីជ្រើសរើសថ្នាំង អ្នកក៏អាចនិយាយថា "ណែនាំវា" ផងដែរ។',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'ការណែនាំអំពីប្រតិបត្តិការថ្នាំង',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'បង្រួមការណែនាំប្រតិបត្តិការថ្នាំង',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'តាមឈ្មោះ',
@@ -1062,77 +989,48 @@ export default {
   'canvas.mindMapOneSentence.photoInvalidType': 'សូមជ្រើសរើសរូបភាព JPG, PNG ឬ WebP ។',
   'canvas.mindMapOneSentence.photoTooLarge': 'រូបភាពធំពេក អតិបរមា 10MB។',
   'canvas.mindMapOneSentence.photoUntitledMap': 'ផែនទីចិត្ត',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'បានរកឃើញផែនទីគំនិត "{topic}" ដែលគូរដោយដៃ។ បានកសាងឡើងវិញជាផ្ទាំងក្រណាត់ គ្រោងរចនាសម្ព័ន្ធត្រូវបានរក្សាទុកក្នុងឯកសារសង្ខេប។',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'បានរកឃើញផែនទីគំនិត "{topic}" ដែលគូរដោយដៃ។ បានកសាងឡើងវិញនៅក្នុងផ្ទាំងក្រណាត់ដើម គ្រោងរចនាសម្ព័ន្ធត្រូវបានរក្សាទុកក្នុងឯកសារសង្ខេប។ ការធ្វើសមកាលកម្មវិចិត្រសាលមិនត្រូវបានបញ្ចប់ទេ សូមរក្សាទុក ឬព្យាយាមម្តងទៀត។',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'អត្ថបទរូបភាពដែលទទួលស្គាល់៖\n{excerpt}\n\nអត្ថបទពេញលេញត្រូវបានរក្សាទុកក្នុងសេចក្តីសង្ខេបឯកសារ។',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'បានរកឃើញផែនទីគំនិត "{topic}" ដែលគូរដោយដៃ។ បានកសាងឡើងវិញជាផ្ទាំងក្រណាត់ គ្រោងរចនាសម្ព័ន្ធត្រូវបានរក្សាទុកក្នុងឯកសារសង្ខេប។',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'បានរកឃើញផែនទីគំនិត "{topic}" ដែលគូរដោយដៃ។ បានកសាងឡើងវិញនៅក្នុងផ្ទាំងក្រណាត់ដើម គ្រោងរចនាសម្ព័ន្ធត្រូវបានរក្សាទុកក្នុងឯកសារសង្ខេប។ ការធ្វើសមកាលកម្មវិចិត្រសាលមិនត្រូវបានបញ្ចប់ទេ សូមរក្សាទុក ឬព្យាយាមម្តងទៀត។',
+  'canvas.mindMapOneSentence.photoOcrReply': 'អត្ថបទរូបភាពដែលទទួលស្គាល់៖\n{excerpt}\n\nអត្ថបទពេញលេញត្រូវបានរក្សាទុកក្នុងសេចក្តីសង្ខេបឯកសារ។',
   'canvas.mindMapOneSentence.photoFailed': 'រូបភាពមិនអាចដំណើរការបានទេ។',
   'canvas.mindMapOneSentence.micDenied': 'មិនមានមីក្រូហ្វូនទេ សូមពិនិត្យមើលការអនុញ្ញាតរបស់កម្មវិធីរុករកតាមអ៊ីនធឺណិត',
   'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
   'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'ជំរាបសួរ ប្រាប់ខ្ញុំពីដ្យាក្រាមចិត្តដែលអ្នកចង់គូរ ឬឱ្យខ្ញុំជួយអ្នកកែប្រែវានៅពេលក្រោយ។',
+  'canvas.mindMapOneSentence.kittyWelcome': 'ជំរាបសួរ ប្រាប់ខ្ញុំពីដ្យាក្រាមចិត្តដែលអ្នកចង់គូរ ឬឱ្យខ្ញុំជួយអ្នកកែប្រែវានៅពេលក្រោយ។',
   'canvas.mindMapOneSentence.switchDiagramType': 'យល់ព្រម ប្តូរទៅ {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'យល់ព្រម កំពុងបង្កើតផែនទី...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'ផែនទីត្រូវបានបង្កើតឡើង។ បន្តវាយបញ្ចូលដើម្បីកែប្រែសាខា ឬថ្នាំង។',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'ការបង្កើតផែនទីបានបរាជ័យ សូមព្យាយាមម្តងទៀត ឬកែតម្រូវការពិពណ៌នា។',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'មិនអាចបញ្ចប់ការកែប្រែបានទេ សូមព្យាយាមម្តងទៀតដោយប្រើពាក្យផ្សេងទៀត។',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'ការកែប្រែនេះមិនមានឥទ្ធិពលលើផ្ទាំងក្រណាត់ទេ (វាអាចផុតកំណត់ ឬមិនមានការផ្លាស់ប្តូរទេ) សូមព្យាយាមម្តងទៀត។',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'ផ្ទាំងក្រណាត់បានបរាជ័យក្នុងការបញ្ជាក់ការផ្លាស់ប្តូរនេះ ហើយផែនទីនៅតែដដែល។',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'ឯកសារមូលដ្ឋានត្រូវបានកែប្រែ ប៉ុន្តែការធ្វើសមកាលកម្មបានបរាជ័យ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'ការធ្វើសមកាលកម្មផ្ទាំងក្រណាត់បានបរាជ័យ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'ការធ្វើសមកាលកម្មផ្ទាំងក្រណាត់បានបរាជ័យ ({detail}) សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'ផែនទីកំពុងត្រូវបានបង្កើត សូមរង់ចាំរហូតដល់វាត្រូវបានបញ្ចប់ មុនពេលធ្វើការផ្លាស់ប្តូរ។',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'លទ្ធផលនៃ {models} នៅតែត្រូវបានបង្កើត ហើយសំណើរបស់អ្នកនឹងត្រូវបានប្រតិបត្តិដោយស្វ័យប្រវត្តិបន្ទាប់ពីបញ្ចប់។',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'លទ្ធផលនៃម៉ូដែលផ្សេងទៀតនៅតែត្រូវបានបង្កើត ហើយសំណើរបស់អ្នកនឹងត្រូវបានប្រតិបត្តិដោយស្វ័យប្រវត្តិបន្ទាប់ពីបញ្ចប់។',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'ម៉ូដែលផ្សេងទៀតត្រូវបានបញ្ចប់ ហើយកំពុងបន្តអនុវត្តការស្នើសុំរបស់អ្នក...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'ផែនទីត្រូវបានបង្កើតឡើង។ បន្តវាយបញ្ចូលដើម្បីកែប្រែសាខា ឬថ្នាំង។',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'ការបង្កើតផែនទីបានបរាជ័យ សូមព្យាយាមម្តងទៀត ឬកែតម្រូវការពិពណ៌នា។',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'មិនអាចបញ្ចប់ការកែប្រែបានទេ សូមព្យាយាមម្តងទៀតដោយប្រើពាក្យផ្សេងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditStale': 'ការកែប្រែនេះមិនមានឥទ្ធិពលលើផ្ទាំងក្រណាត់ទេ (វាអាចផុតកំណត់ ឬមិនមានការផ្លាស់ប្តូរទេ) សូមព្យាយាមម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'ផ្ទាំងក្រណាត់បានបរាជ័យក្នុងការបញ្ជាក់ការផ្លាស់ប្តូរនេះ ហើយផែនទីនៅតែដដែល។',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'ឯកសារមូលដ្ឋានត្រូវបានកែប្រែ ប៉ុន្តែការធ្វើសមកាលកម្មបានបរាជ័យ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'ការធ្វើសមកាលកម្មផ្ទាំងក្រណាត់បានបរាជ័យ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'ការធ្វើសមកាលកម្មផ្ទាំងក្រណាត់បានបរាជ័យ ({detail}) សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'ផែនទីកំពុងត្រូវបានបង្កើត សូមរង់ចាំរហូតដល់វាត្រូវបានបញ្ចប់ មុនពេលធ្វើការផ្លាស់ប្តូរ។',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'លទ្ធផលនៃ {models} នៅតែត្រូវបានបង្កើត ហើយសំណើរបស់អ្នកនឹងត្រូវបានប្រតិបត្តិដោយស្វ័យប្រវត្តិបន្ទាប់ពីបញ្ចប់។',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'លទ្ធផលនៃម៉ូដែលផ្សេងទៀតនៅតែត្រូវបានបង្កើត ហើយសំណើរបស់អ្នកនឹងត្រូវបានប្រតិបត្តិដោយស្វ័យប្រវត្តិបន្ទាប់ពីបញ្ចប់។',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'ម៉ូដែលផ្សេងទៀតត្រូវបានបញ្ចប់ ហើយកំពុងបន្តអនុវត្តការស្នើសុំរបស់អ្នក...',
   'canvas.mindMapOneSentence.requestQueued': 'តម្រង់ជួរ',
   'canvas.mindMapOneSentence.requestFailed': 'មិនបានបញ្ចប់',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'បច្ចុប្បន្ន អ្នកមិនមានសិទ្ធិកែប្រែផែនទីនេះទេ។',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'ផែនទីទើបតែត្រូវបានធ្វើបច្ចុប្បន្នភាព ហើយការកែប្រែនេះបានផុតកំណត់ហើយ។ សូមបញ្ជាក់ការកែប្រែរបស់អ្នកម្តងទៀត។',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'ការកែប្រែនេះបានអស់ពេល ហើយផែនទីប្រហែលជាមិនត្រូវបានធ្វើបច្ចុប្បន្នភាពទេ។ សូមព្យាយាមម្តងទៀត។',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'មិនអាចរកឃើញផ្ទាំងក្រណាត់ដែលអាចកែសម្រួលបាននៅពេលនេះទេ។ សូមបញ្ជាក់ថាផ្ទាំងក្រណាត់បើកហើយព្យាយាមម្តងទៀត។',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'សូមអភ័យទោស មិនអាចបន្ថែមថ្នាំងបានទេ។ សូមបញ្ជាក់ឈ្មោះ ហើយព្យាយាមម្តងទៀត។',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'សូមអភ័យទោស ថ្នាំងមិនអាចកែប្រែបានទេ។ សូមបញ្ជាក់ឈ្មោះ ហើយព្យាយាមម្តងទៀត។',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'សូមអភ័យទោស ប្រធានបទមិនអាចធ្វើបច្ចុប្បន្នភាពបានទេ។ សូមព្យាយាមម្តងទៀត។',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'សូមអភ័យទោស ថ្នាំងមិនអាចលុបបានទេ។ សូមបញ្ជាក់ឈ្មោះ ហើយព្យាយាមម្តងទៀត។',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'សូមអភ័យទោស មិនមានការបំពេញដោយស្វ័យប្រវត្តិសម្រាប់សាខានេះទេ។ អ្នកអាចនិយាយថា "បំពេញដោយស្វ័យប្រវត្តិ" ម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'ផែនទីទើបតែត្រូវបានធ្វើបច្ចុប្បន្នភាព ហើយការកែប្រែនេះបានផុតកំណត់ហើយ។ សូមបញ្ជាក់ការកែប្រែរបស់អ្នកម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'ការកែប្រែនេះបានអស់ពេល ហើយផែនទីប្រហែលជាមិនត្រូវបានធ្វើបច្ចុប្បន្នភាពទេ។ សូមព្យាយាមម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'មិនអាចរកឃើញផ្ទាំងក្រណាត់ដែលអាចកែសម្រួលបាននៅពេលនេះទេ។ សូមបញ្ជាក់ថាផ្ទាំងក្រណាត់បើកហើយព្យាយាមម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'សូមអភ័យទោស មិនអាចបន្ថែមថ្នាំងបានទេ។ សូមបញ្ជាក់ឈ្មោះ ហើយព្យាយាមម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'សូមអភ័យទោស ថ្នាំងមិនអាចកែប្រែបានទេ។ សូមបញ្ជាក់ឈ្មោះ ហើយព្យាយាមម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'សូមអភ័យទោស ប្រធានបទមិនអាចធ្វើបច្ចុប្បន្នភាពបានទេ។ សូមព្យាយាមម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'សូមអភ័យទោស ថ្នាំងមិនអាចលុបបានទេ។ សូមបញ្ជាក់ឈ្មោះ ហើយព្យាយាមម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'សូមអភ័យទោស មិនមានការបំពេញដោយស្វ័យប្រវត្តិសម្រាប់សាខានេះទេ។ អ្នកអាចនិយាយថា "បំពេញដោយស្វ័យប្រវត្តិ" ម្តងទៀត។',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'សាខានេះត្រូវបានបញ្ចប់។',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'សាខាទាំងនេះត្រូវបានបញ្ចប់។',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'សាខា​ខ្លះ​ត្រូវ​បាន​បញ្ចប់ រីឯ​សាខា​ខ្លះ​ទៀត​មិន​ទាន់​មាន។ អ្នកអាចនិយាយថា "បំពេញដោយស្វ័យប្រវត្តិ" ម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'សាខា​ខ្លះ​ត្រូវ​បាន​បញ្ចប់ រីឯ​សាខា​ខ្លះ​ទៀត​មិន​ទាន់​មាន។ អ្នកអាចនិយាយថា "បំពេញដោយស្វ័យប្រវត្តិ" ម្តងទៀត។',
   'canvas.mindMapOneSentence.kittyWorking': 'យល់ព្រម កំពុងដំណើរការ...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'មិនអាចភ្ជាប់ទៅផ្ទាំងក្រណាត់ Kitty បានទេនៅពេលនេះ។ សូមបញ្ជាក់ថាផែនទីបើកនៅលើកុំព្យូទ័រ ហើយព្យាយាមម្តងទៀត។',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'មិនអាចភ្ជាប់ទៅផ្ទាំងក្រណាត់ Kitty បានទេនៅពេលនេះ។ សូមបញ្ជាក់ថាផែនទីបើកនៅលើកុំព្យូទ័រ ហើយព្យាយាមម្តងទៀត។',
   'canvas.mindMapOneSentence.clarifyChoices': 'សូមជ្រើសរើសមួយ។',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'ទូរស័ព្ទដៃ Kitty ត្រូវបានរកឃើញ ហើយកំពុងភ្ជាប់ទៅរូបភាពនេះ។ សូម​ចុច​ឱ្យ​ជាប់​ដើម្បី​និយាយ ឬ​វាយ​អក្សរ​លើ​ទូរសព្ទ​ដៃ​របស់​អ្នក។ ការវាយអក្សរនៅលើកុំព្យូទ័រត្រូវបានផ្អាក។',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty បានបើកផែនទីមួយផ្សេងទៀតនៅលើទូរស័ព្ទដៃរបស់នាង។ សូមធ្វើសមកាលកម្មវានៅលើទូរសព្ទរបស់អ្នក ឬបើកផែនទីនៅទីនេះ។',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'ទូរស័ព្ទដៃ Kitty ត្រូវបានរកឃើញ ហើយកំពុងភ្ជាប់ទៅរូបភាពនេះ។ សូម​ចុច​ឱ្យ​ជាប់​ដើម្បី​និយាយ ឬ​វាយ​អក្សរ​លើ​ទូរសព្ទ​ដៃ​របស់​អ្នក។ ការវាយអក្សរនៅលើកុំព្យូទ័រត្រូវបានផ្អាក។',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty បានបើកផែនទីមួយផ្សេងទៀតនៅលើទូរស័ព្ទដៃរបស់នាង។ សូមធ្វើសមកាលកម្មវានៅលើទូរសព្ទរបស់អ្នក ឬបើកផែនទីនៅទីនេះ។',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'សូមបញ្ចូល Kitty នៅលើទូរសព្ទរបស់អ្នក...',
   'canvas.mindMapNodeExplain.titleFallback': 'ការពន្យល់អំពីថ្នាំង',
   'canvas.mindMapNodeExplain.requestFailed': 'មិនអាចពន្យល់បានទេនៅពេលនេះ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។',
@@ -1152,21 +1050,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'ប្រវត្តិជជែក',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'ផ្ទុកឡើងឯកសារ',
   'canvas.mindMapDocumentSummary.tabPaste': 'ការបិទភ្ជាប់អត្ថបទ',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'បិទភ្ជាប់ក្នុងឯកសារ កំណត់ចំណាំ ឬកំណត់ហេតុកិច្ចប្រជុំ ហើយយើងនឹងកែលម្អរចនាសម្ព័ន្ធ និងបង្កើតផែនទីគំនិត។',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'បិទភ្ជាប់ក្នុងឯកសារ កំណត់ចំណាំ ឬកំណត់ហេតុកិច្ចប្រជុំ ហើយយើងនឹងកែលម្អរចនាសម្ព័ន្ធ និងបង្កើតផែនទីគំនិត។',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'ប្រវត្តិជជែក',
   'canvas.mindMapDocumentSummary.intro': 'ការកែលម្អចំណុចស្នូល និងបង្កើតផែនទីចិត្តដែលមានភាពត្រឹមត្រូវជាងមុន',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'ចុច​ដើម្បី​ផ្ទុក​ឯកសារ',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'គាំទ្រ PDF, Word, PPT, Excel, អត្ថបទ, រូបភាព, អូឌីយ៉ូ; មានតែ Markdown ដែលបានស្រង់ចេញប៉ុណ្ណោះដែលត្រូវបានរក្សាទុក',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'គាំទ្រ PDF, Word, PPT, Excel, អត្ថបទ, រូបភាព, អូឌីយ៉ូ; មានតែ Markdown ដែលបានស្រង់ចេញប៉ុណ្ណោះដែលត្រូវបានរក្សាទុក',
   'canvas.mindMapDocumentSummary.invalidFileType': 'ប្រភេទឯកសារនេះមិនត្រូវបានគាំទ្រទេ។',
   'canvas.mindMapDocumentSummary.saveContent': 'រក្សាទុកមាតិកា',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'ចាប់យកនិងរក្សាទុក',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'កំពុងរុករកមាតិកាគេហទំព័រ...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'បិទភ្ជាប់តំណគេហទំព័រសាធារណៈ ហើយយើងនឹងព្យាយាមឱ្យអស់ពីសមត្ថភាពដើម្បីរុករកអត្ថបទ ហើយរក្សាទុកវាជា Markdown ។',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'ការបិទភ្ជាប់ដោយផ្ទាល់នូវតំណនឹងត្រូវបានរុករកដោយម៉ាស៊ីនមេ ហើយស្ថានភាពចូលរបស់អ្នកមិនអាចប្រើបានទេ។ ទំព័រមួយចំនួនដែលត្រូវការការចូល ឬការអនុញ្ញាត ប្រហែលជាមិនត្រូវបានថតទាំងស្រុងនោះទេ។ សម្រាប់រូបថតទំព័របណ្ដាញពេញលេញ សូមប្រើផ្នែកបន្ថែម Chrome ។',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'បិទភ្ជាប់តំណគេហទំព័រសាធារណៈ ហើយយើងនឹងព្យាយាមឱ្យអស់ពីសមត្ថភាពដើម្បីរុករកអត្ថបទ ហើយរក្សាទុកវាជា Markdown ។',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'ការបិទភ្ជាប់ដោយផ្ទាល់នូវតំណនឹងត្រូវបានរុករកដោយម៉ាស៊ីនមេ ហើយស្ថានភាពចូលរបស់អ្នកមិនអាចប្រើបានទេ។ ទំព័រមួយចំនួនដែលត្រូវការការចូល ឬការអនុញ្ញាត ប្រហែលជាមិនត្រូវបានថតទាំងស្រុងនោះទេ។ សម្រាប់រូបថតទំព័របណ្ដាញពេញលេញ សូមប្រើផ្នែកបន្ថែម Chrome ។',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'ទាញយកផ្នែកបន្ថែមរបស់ Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'កំពុងស្រង់ចេញ…',
   'canvas.mindMapDocumentSummary.stageStarting': 'ក្នុងការរៀបចំ…',
@@ -1181,12 +1075,9 @@ export default {
   'canvas.mindMapDocumentSummary.sourceDeleted': 'ប្រភព​ត្រូវ​បាន​លុប​ហើយ​អាច​ត្រូវ​បាន​ផ្ទុក​ឡើង​ម្តង​ទៀត​',
   'canvas.mindMapDocumentSummary.extractStarted': 'កំពុងស្រង់ខ្លឹមសារ...',
   'canvas.mindMapDocumentSummary.extractFailed': 'មិនអាចស្រង់អត្ថបទចេញពីឯកសារនេះបានទេ។',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown រួចរាល់ហើយ។ ផែនទីគំនិតអាចត្រូវបានបង្កើត ឬប្រភពអាចត្រូវបានលុប និងបង្ហោះឡើងវិញ។',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'សូមលុបប្រភពនេះមុនពេលបង្ហោះ បិទភ្ជាប់ ឬបិទភ្ជាប់បណ្តាញភ្ជាប់ម្តងទៀត។',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'ទាញយកឧបករណ៍អានឯកសារ បញ្ចូលលេខកូដផ្គូផ្គង ហើយផ្ញើប្រវត្តិជជែក WeChat ឬ DingTalk ទៅកាន់តារាងនេះ។',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown រួចរាល់ហើយ។ ផែនទីគំនិតអាចត្រូវបានបង្កើត ឬប្រភពអាចត្រូវបានលុប និងបង្ហោះឡើងវិញ។',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'សូមលុបប្រភពនេះមុនពេលបង្ហោះ បិទភ្ជាប់ ឬបិទភ្ជាប់បណ្តាញភ្ជាប់ម្តងទៀត។',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'ទាញយកឧបករណ៍អានឯកសារ បញ្ចូលលេខកូដផ្គូផ្គង ហើយផ្ញើប្រវត្តិជជែក WeChat ឬ DingTalk ទៅកាន់តារាងនេះ។',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'បានទទួលប្រវត្តិជជែក',
   'canvas.mindMapDocumentSummary.chatDoneLite': 'ប្រវត្តិជជែកត្រូវបានរក្សាទុក ហើយអាចបង្កើតបានដោយការចុច',
   'canvas.mindMapDocumentSummary.corpusStatus': 'សន្ទស្សន៍ {completed}/{total} ប្រភព',
@@ -1199,12 +1090,9 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'កំពុងធ្វើលិបិក្រម…',
   'canvas.mindMapDocumentSummary.statusFailed': 'បរាជ័យ',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'ទំហំចំណេះដឹងមិនត្រូវបានបើកទេ។',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'សេចក្តីសង្ខេបឯកសារអាចរកបាននៅពេលដែលមុខងារ Knowledge Space ត្រូវបានបើក។',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'សូមរក្សាទុកតារាងជាមុនដើម្បីភ្ជាប់កញ្ចប់ និងបើកការទាញយក RAG ។',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'ទាញយកឧបករណ៍អានឯកសារ បញ្ចូលលេខកូដផ្គូផ្គងខាងក្រោម ហើយផ្ញើកំណត់ត្រាជជែក WeChat ឬ DingTalk ទៅកាន់មូលដ្ឋានទិន្នន័យនេះ។',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'សេចក្តីសង្ខេបឯកសារអាចរកបាននៅពេលដែលមុខងារ Knowledge Space ត្រូវបានបើក។',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'សូមរក្សាទុកតារាងជាមុនដើម្បីភ្ជាប់កញ្ចប់ និងបើកការទាញយក RAG ។',
+  'canvas.mindMapDocumentSummary.chatIntro': 'ទាញយកឧបករណ៍អានឯកសារ បញ្ចូលលេខកូដផ្គូផ្គងខាងក្រោម ហើយផ្ញើកំណត់ត្រាជជែក WeChat ឬ DingTalk ទៅកាន់មូលដ្ឋានទិន្នន័យនេះ។',
   'canvas.mindMapDocumentSummary.pairingCode': 'លេខកូដផ្គូផ្គង',
   'canvas.mindMapDocumentSummary.startPairingCode': 'ទទួលបានលេខកូដផ្គូផ្គង',
   'canvas.mindMapDocumentSummary.pairingExpires': 'មានសុពលភាពក្នុងរយៈពេល {minutes} នាទី។',
@@ -1213,41 +1101,33 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'ប្រវត្តិជជែកត្រូវបានទទួល និងបន្ថែមទៅក្នុងមូលដ្ឋានទិន្នន័យ',
   'canvas.mindMapDocumentSummary.chatIndexing': 'កំពុងធ្វើលិបិក្រមប្រវត្តិជជែក...',
   'canvas.mindMapDocumentSummary.chatDone': 'ប្រវត្តិជជែកត្រូវបានបញ្ចូលទៅក្នុងមូលដ្ឋានទិន្នន័យ',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'ការបង្ហោះ ឬការធ្វើលិបិក្រមបានបរាជ័យ សូមផ្ទុកឡើងវិញនូវលេខកូដផ្គូផ្គង ហើយព្យាយាមម្តងទៀត',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'ការបង្ហោះ ឬការធ្វើលិបិក្រមបានបរាជ័យ សូមផ្ទុកឡើងវិញនូវលេខកូដផ្គូផ្គង ហើយព្យាយាមម្តងទៀត',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'មិនអាចបង្កើតលេខកូដផ្គូផ្គងបានទេ។',
   'canvas.mindMapDocumentSummary.chatExpired': 'លេខកូដផ្គូផ្គងបានផុតកំណត់ហើយ សូមផ្ទុកឡើងវិញដើម្បីទទួលបានលេខកូដថ្មី។',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'ផ្ទុកឡើងវិញនូវលេខកូដផ្គូផ្គង',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'មិនអាចចាប់ផ្តើមវគ្គសង្ខេបឯកសារបានទេ។',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'រូបភាពមានទំហំធំពេក សូមបង្ហោះឯកសារក្នុងរង្វង់ 10MB',
   'canvas.mindMapDocumentSummary.generateNoCorpus': 'សូមបន្ថែមប្រភពយ៉ាងហោចណាស់មួយជាមុនសិន បន្ទាប់មកចុច បង្កើត',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'សូមបង្ហោះ បិទភ្ជាប់ ឬរុករកមាតិកាគេហទំព័រជាមុនសិន បន្ទាប់មកចុចបង្កើត',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'សូមបង្ហោះ បិទភ្ជាប់ ឬរុករកមាតិកាគេហទំព័រជាមុនសិន បន្ទាប់មកចុចបង្កើត',
   'canvas.mindMapDocumentSummary.collabDisabled': 'មិនអាចប្រើបានក្នុងអំឡុងពេលសហការផ្ទាល់',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'ប្រភពត្រូវបានបន្ថែមទៅមូលដ្ឋានទិន្នន័យ',
   'canvas.mindMapDocumentSummary.ingestSuccessLite': 'មាតិកាត្រូវបានរក្សាទុក អ្នកអាចចុចដើម្បីបង្កើតផែនទីគំនិត',
   'canvas.mindMapDocumentSummary.ingestFailed': 'បរាជ័យក្នុងការបន្ថែមប្រភព',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'ឯកសារក្នុងស្រុក៖',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'ចុចដើម្បីផ្ទុកឯកសារ Word ឬ PDF',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'យើងនឹងញែកមាតិកាឯកសារដោយស្វ័យប្រវត្តិ និងកែលម្អរចនាសម្ព័ន្ធ',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'យើងនឹងញែកមាតិកាឯកសារដោយស្វ័យប្រវត្តិ និងកែលម្អរចនាសម្ព័ន្ធ',
   'canvas.mindMapDocumentSummary.pasteLabel': 'ឬបិទភ្ជាប់កំណត់ចំណាំអត្ថបទវែងណាមួយដោយផ្ទាល់៖',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'អ្នក​អាច​បិទភ្ជាប់​បំណែក​អត្ថបទ ការ​អាន​សេចក្ដី​សង្ខេប​នាទី​ពិភាក្សា​ការងារ ឯកសារ​តម្រូវការ​ជាដើម​ដោយ​សេរី​នៅទីនេះ។ យើង​នឹង​តម្រៀប​វា​សម្រាប់​អ្នក​ជា​ស្រទាប់​ដោយ​ស្រទាប់!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'អ្នក​អាច​បិទភ្ជាប់​បំណែក​អត្ថបទ ការ​អាន​សេចក្ដី​សង្ខេប​នាទី​ពិភាក្សា​ការងារ ឯកសារ​តម្រូវការ​ជាដើម​ដោយ​សេរី​នៅទីនេះ។ យើង​នឹង​តម្រៀប​វា​សម្រាប់​អ្នក​ជា​ស្រទាប់​ដោយ​ស្រទាប់!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'បង្ហោះរូបភាព៖',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'ចុចដើម្បីបង្ហោះរូបភាព JPG, PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'ផែនទីគំនិតដែលគូរដោយដៃនឹងត្រូវបានសាងសង់ឡើងវិញដោយស្វ័យប្រវត្តិទៅផ្ទាំងក្រណាត់។ រូបភាពធម្មតានឹងដកស្រង់អត្ថបទ។',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'ផែនទីគំនិតដែលគូរដោយដៃបានកំណត់អត្តសញ្ញាណ និងស្ថាបនាឡើងវិញជាផ្ទាំងក្រណាត់',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'ផែនទីគំនិតដែលគូរដោយដៃនឹងត្រូវបានសាងសង់ឡើងវិញដោយស្វ័យប្រវត្តិទៅផ្ទាំងក្រណាត់។ រូបភាពធម្មតានឹងដកស្រង់អត្ថបទ។',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'ផែនទីគំនិតដែលគូរដោយដៃបានកំណត់អត្តសញ្ញាណ និងស្ថាបនាឡើងវិញជាផ្ទាំងក្រណាត់',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'ការទទួលស្គាល់ផែនទីគំនិតដែលគូរដោយដៃ...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'គាំទ្ររូបភាពដែលមានអត្ថបទដូចជា រូបថតអេក្រង់ចំណាំ រូបថតក្តារខៀន និងឯកសារដែលបានស្កេន។',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'គាំទ្ររូបភាពដែលមានអត្ថបទដូចជា រូបថតអេក្រង់ចំណាំ រូបថតក្តារខៀន និងឯកសារដែលបានស្កេន។',
   'canvas.mindMapDocumentSummary.removeImage': 'លុបរូបភាព',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'បណ្តាញភ្ជាប់៖',
   'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'បិទភ្ជាប់តំណទៅអត្ថបទ ប្លក់ ឬទំព័រព័ត៌មាន',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'យើងនឹងរុករកអត្ថបទនៃគេហទំព័រ ហើយបន្ថែមវាទៅក្នុងមូលដ្ឋានទិន្នន័យសម្រាប់ការធ្វើលិបិក្រម។',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'យើងនឹងរុករកអត្ថបទនៃគេហទំព័រ ហើយបន្ថែមវាទៅក្នុងមូលដ្ឋានទិន្នន័យសម្រាប់ការធ្វើលិបិក្រម។',
   'canvas.mindMapDocumentSummary.generateButton': 'បង្កើតផែនទីចិត្ត',
   'canvas.mindMapDocumentSummary.generateSuccess': 'ផែនទីគំនិតត្រូវបានបង្កើតឡើង',
   'canvas.mindMapDocumentSummary.generateFailed': 'ជំនាន់បរាជ័យ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ',
@@ -1257,33 +1137,25 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'គាំទ្រតែឯកសារ Word (.docx) និង PDF ប៉ុណ្ណោះ។',
   'canvas.mindMapDocumentSummary.invalidImageType': 'គាំទ្រតែរូបភាព JPG និង PNG ប៉ុណ្ណោះ។',
   'canvas.mindMapDocumentSummary.docTooLarge': 'ឯកសារមានទំហំធំពេក សូមបង្ហោះឯកសារក្នុងរង្វង់ 20MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'អត្ថបទដែលបានបិទភ្ជាប់លើសពីដែនកំណត់នៃការបញ្ចូលគំរូ (ប្រហែល 900,000 តួអក្សរ) សូមកាត់បន្ថយវា ហើយព្យាយាមម្តងទៀត។',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'អត្ថបទដែលបានស្រង់ចេញលើសពីដែនកំណត់នៃការបញ្ចូលគំរូ (ប្រហែល 900,000 តួអក្សរ) សូមប្រើឯកសារខ្លីជាងនេះ។',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'អត្ថបទដែលបានស្រង់ចេញពីឯកសារនេះវែងពេក ហើយមិនអាចផ្ញើទៅកាន់គំរូបានទេ។ សូមបង្ហោះឯកសារខ្លីជាងនេះ (អត្ថបទដែលបានស្រង់ចេញក្នុងរង្វង់ប្រហែល 900,000 តួអក្សរ)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'ការដកស្រង់ដែលបានរក្សាទុកបានបាត់ ឬមិនសមកាលកម្មជាមួយទំហំផ្ទុក ហើយត្រូវបានសម្អាតដោយស្វ័យប្រវត្តិ។ សូមបង្ហោះឡើងវិញ ឬបិទភ្ជាប់ឯកសារ។',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'ខ្លឹមសារបានបរាជ័យក្នុងការត្រួតពិនិត្យសុវត្ថិភាព សូមកែប្រែអត្ថបទ ហើយព្យាយាមម្តងទៀត។',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'អត្ថបទដែលបានបិទភ្ជាប់លើសពីដែនកំណត់នៃការបញ្ចូលគំរូ (ប្រហែល 900,000 តួអក្សរ) សូមកាត់បន្ថយវា ហើយព្យាយាមម្តងទៀត។',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'អត្ថបទដែលបានស្រង់ចេញលើសពីដែនកំណត់នៃការបញ្ចូលគំរូ (ប្រហែល 900,000 តួអក្សរ) សូមប្រើឯកសារខ្លីជាងនេះ។',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'អត្ថបទដែលបានស្រង់ចេញពីឯកសារនេះវែងពេក ហើយមិនអាចផ្ញើទៅកាន់គំរូបានទេ។ សូមបង្ហោះឯកសារខ្លីជាងនេះ (អត្ថបទដែលបានស្រង់ចេញក្នុងរង្វង់ប្រហែល 900,000 តួអក្សរ)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'ការដកស្រង់ដែលបានរក្សាទុកបានបាត់ ឬមិនសមកាលកម្មជាមួយទំហំផ្ទុក ហើយត្រូវបានសម្អាតដោយស្វ័យប្រវត្តិ។ សូមបង្ហោះឡើងវិញ ឬបិទភ្ជាប់ឯកសារ។',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'ខ្លឹមសារបានបរាជ័យក្នុងការត្រួតពិនិត្យសុវត្ថិភាព សូមកែប្រែអត្ថបទ ហើយព្យាយាមម្តងទៀត។',
   'canvas.mindMapSideToolbar.learningSheet': 'ដ្យាក្រាមតង្កៀបប្រហោង',
   'canvas.mobile.learningSheet': 'សន្លឹកសិក្សា',
-  'canvas.mobile.learningSheetCustomDesc':
-    'ចុច​ថ្នាំង​ដើម្បី​ប្រហោង​វា​ចេញ ហើយ​ចុច​វា​ម្ដង​ទៀត​ដើម្បី​ស្ដារ​វា​ឡើង​វិញ។',
+  'canvas.mobile.learningSheetCustomDesc': 'ចុច​ថ្នាំង​ដើម្បី​ប្រហោង​វា​ចេញ ហើយ​ចុច​វា​ម្ដង​ទៀត​ដើម្បី​ស្ដារ​វា​ឡើង​វិញ។',
   'canvas.mindMapSideToolbar.oneSentence': 'ការកែប្រែការសន្ទនា',
   'canvas.mindMapSideToolbar.mindClassroom': 'សាលបង្រៀនការគិត',
   'canvas.mindClassroom.title': 'សាលបង្រៀនការគិត',
-  'canvas.mindClassroom.intro':
-    'ពន្យល់ជុំវិញផែនទី៖ អ្នកអាចជ្រើសរើសដំណើរទេសចរណ៍ជាសំឡេងផ្ទាំងក្រណាត់ ឬការពន្យល់ស្លាយពីរជួរ។',
+  'canvas.mindClassroom.intro': 'ពន្យល់ជុំវិញផែនទី៖ អ្នកអាចជ្រើសរើសដំណើរទេសចរណ៍ជាសំឡេងផ្ទាំងក្រណាត់ ឬការពន្យល់ស្លាយពីរជួរ។',
   'canvas.mindClassroom.lead': 'អនុញ្ញាតឱ្យគ្រូ AI និយាយជាមួយអ្នកជុំវិញផែនទីគំនិតនេះ។',
   'canvas.mindClassroom.mascotBubble': 'បន្ទប់បង្រៀនគិតមកដល់ហើយ!',
   'canvas.mindClassroom.mascotDismiss': 'ទាញទៅបាត',
   'canvas.mindClassroom.audienceLine': 'ទស្សនិកជនបច្ចុប្បន្ន៖ {level} (ពីខាងក្រោម [ខ្លឹមសារវិជ្ជាជីវៈ])',
   'canvas.mindClassroom.start': 'ចាប់ផ្តើមពន្យល់',
   'canvas.mindClassroom.startComingSoon': 'មិនទាន់បើកទេ សូមរង់ចាំតាមដានទាំងអស់គ្នា',
-  'canvas.mindClassroom.startPreview':
-    'បានជ្រើសរើស "{mastery}" · "{presentation}" · "{tone}" · ទស្សនិកជន "{audience}" ។ បន្ទាប់ពីចូល តម្រង់ជួរដើម្បីបង្កើតកំណត់ចំណាំការបង្រៀន/ផែនការបង្រៀន។ អ្នកទស្សនាប្រើគំរូក្នុងស្រុក។',
+  'canvas.mindClassroom.startPreview': 'បានជ្រើសរើស "{mastery}" · "{presentation}" · "{tone}" · ទស្សនិកជន "{audience}" ។ បន្ទាប់ពីចូល តម្រង់ជួរដើម្បីបង្កើតកំណត់ចំណាំការបង្រៀន/ផែនការបង្រៀន។ អ្នកទស្សនាប្រើគំរូក្នុងស្រុក។',
   'canvas.mindClassroom.queue.queued': 'បានចូលរួមក្នុងជួរមេរៀនរួចហើយ...',
   'canvas.mindClassroom.queue.planning': 'បង្កើត​កំណត់​ត្រា​បង្រៀន​/ផែនការ​បង្រៀន...',
   'canvas.mindClassroom.queue.transcriptBranch': 'ការសរសេរផែនការមេរៀនសម្រាប់សាខា {name}',
@@ -1296,10 +1168,8 @@ export default {
   'canvas.mindClassroom.queue.failed': 'ពន្យល់ពីការបរាជ័យក្នុងការរៀបចំ',
   'canvas.mindClassroom.queue.cancel': 'បោះបង់ជួរ',
   'canvas.mindClassroom.queue.restart': 'សរសេរផែនការមេរៀនឡើងវិញ',
-  'canvas.mindClassroom.queue.restartHint':
-    'បង្កើតកំណត់ចំណាំការបង្រៀន/ផែនការមេរៀនឡើងវិញជាមួយនឹងជម្រើសបច្ចុប្បន្ន',
-  'canvas.mindClassroom.queue.guestHint':
-    'អ្នកទស្សនាប្រើគំរូក្នុងស្រុកសម្រាប់ការពន្យល់; បន្ទាប់​ពី​ចូល​ម៉ាស៊ីន​បង្កើត​កំណត់​ត្រា​បង្រៀន/ផែនការ​បង្រៀន។',
+  'canvas.mindClassroom.queue.restartHint': 'បង្កើតកំណត់ចំណាំការបង្រៀន/ផែនការមេរៀនឡើងវិញជាមួយនឹងជម្រើសបច្ចុប្បន្ន',
+  'canvas.mindClassroom.queue.guestHint': 'អ្នកទស្សនាប្រើគំរូក្នុងស្រុកសម្រាប់ការពន្យល់; បន្ទាប់​ពី​ចូល​ម៉ាស៊ីន​បង្កើត​កំណត់​ត្រា​បង្រៀន/ផែនការ​បង្រៀន។',
   'canvas.mindClassroom.queue.loginRequired': 'សូមចូលជាមុនសិន មុននឹងចាប់ផ្តើមការពន្យល់។',
   'canvas.mindClassroom.queue.preparing': 'កំពុងរៀបចំពន្យល់...',
   'canvas.mindClassroom.settings.masteryTitle': 'តើ​ខ្ញុំ​ស្គាល់​រូបភាព​នេះ​កម្រិត​ណា?',
@@ -1308,20 +1178,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'ការរៀបចំមេរៀន និងការបង្រៀន',
   'canvas.mindClassroom.settings.presentationTitle': 'របៀបដែលខ្ញុំចង់ឱ្យការពន្យល់ត្រូវបានបង្ហាញ',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'ផ្តោតលើការពន្យល់ជាសំឡេងនៅលើផ្ទាំងក្រណាត់ផែនទី ជ្រើសរើសសាខាមេ ឬថ្នាំងដោយថ្នាំង។',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'ផ្តោតលើការពន្យល់ជាសំឡេងនៅលើផ្ទាំងក្រណាត់ផែនទី ជ្រើសរើសសាខាមេ ឬថ្នាំងដោយថ្នាំង។',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'ការពន្យល់ស្លាយ',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI បង្កើតស្លាយ ដោយមានផែនទីនៅខាងឆ្វេងសម្រាប់ការប្រៀបធៀប និងការពន្យល់បង្វិលទំព័រនៅខាងស្តាំ។',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'ស្ថិតក្រោមការអភិវឌ្ឍន៍ នឹងមានអ៊ីនធឺណិតក្នុងពេលឆាប់ៗនេះ',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI បង្កើតស្លាយ ដោយមានផែនទីនៅខាងឆ្វេងសម្រាប់ការប្រៀបធៀប និងការពន្យល់បង្វិលទំព័រនៅខាងស្តាំ។',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'ស្ថិតក្រោមការអភិវឌ្ឍន៍ នឹងមានអ៊ីនធឺណិតក្នុងពេលឆាប់ៗនេះ',
   'canvas.mindClassroom.settings.tourScopeTitle': 'ភាពលម្អិតនៃដំណើរកម្សាន្ត',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'ដោយសាខាមេ',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'សាខាកម្រិតទីមួយត្រូវបានបង្រៀនជាជំហាន ៗ ហើយចង្វាក់កាន់តែមានស្ថេរភាព។',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'សាខាកម្រិតទីមួយត្រូវបានបង្រៀនជាជំហាន ៗ ហើយចង្វាក់កាន់តែមានស្ថេរភាព។',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'ថ្នាំងដោយថ្នាំង',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'ចូលជ្រៅទៅក្នុងគ្រប់ថ្នាំង សមរម្យសម្រាប់ការអានដែលពឹងផ្អែកខ្លាំង។',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'ចូលជ្រៅទៅក្នុងគ្រប់ថ្នាំង សមរម្យសម្រាប់ការអានដែលពឹងផ្អែកខ្លាំង។',
   'canvas.mindClassroom.settings.slideStyleTitle': 'រចនាប័ទ្មការបញ្ចាំងស្លាយ',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'ស្លាយជាសកល',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'របាយការណ៍ក្តារខៀន',
@@ -1350,54 +1215,34 @@ export default {
   'canvas.mindClassroom.lecture.stop': 'ចុងបញ្ចប់នៃការពន្យល់',
   'canvas.mindClassroom.lecture.mute': 'បិទការអានឱ្យខ្លាំង',
   'canvas.mindClassroom.lecture.unmute': 'ចាប់ផ្តើមអានខ្លាំងៗ',
-  'canvas.mindClassroom.lecture.script.noBranches': 'ចំណុចមួយចំនួន',
-  'canvas.mindClassroom.lecture.script.leafNode': 'មិនមានព័ត៌មានលម្អិតបន្ថែមអំពីសាខានេះនៅឡើយទេ។',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'សួស្តីមិត្តរួមថ្នាក់។ ថ្ងៃនេះយើងកំពុងសិក្សាជុំវិញ "{topic}" ប្រឈមមុខនឹងទស្សនិកជន "{audience}" ហើយលាតត្រដាងតាមល្បឿន "{mastery}" ។ រូបភាពទាំងមូលរួមមាន: {branches} ។ សូមក្រឡេកមើលរូបភាពរួមជាមុនសិន ហើយបន្ទាប់មកតម្រៀបវាចេញជាដុំៗ។',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'ជាដំបូងសូមគិតអំពី "{topic}" ជាចំណងជើងនៃរឿងមួយ។ ប្រឈមមុខនឹង "{audience}" យើងនឹងចេញពីរូបភាពទាំងមូលទៅព័ត៌មានលម្អិត៖ មានជំពូកទាំងនេះនៅក្នុងរឿង-{branches} ។',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'តោះមើល "{topic}" ទាំងអស់គ្នាជាមុនសិន។ ប្រសិនបើអ្នកជា "{audience}" តើអ្នកនឹងសម្គាល់ឃើញផ្នែកអ្វីខ្លះមុនគេ? រូបភាពទាំងមូលរួមបញ្ចូល៖ {branches} ។ យើង​ចុះ​ទៅ​សួរ​សំណួរ និង​ឆ្លើយ​សំណួរ។',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'កុំប្រញាប់ដើម្បីទន្ទេញចាំសេចក្តីសន្និដ្ឋាននៅឡើយទេ។ ប្រឈមមុខនឹង "{topic}" ហេតុអ្វីបានជាអ្នកគិតថាវាសមនឹងបង្កើតរូបភាព? យើងធ្វើតាមជម្រៅនៃ "{mastery}" ហើយសួរពីសាខាទាំងនេះ៖ {branches} ។',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'សូមក្រឡេកមើល "{topic}" ({audience}) ។ ដើម៖ {branches} ។ បន្ទាប់​មក​ដល់​ចំណុច​ម្តង​មួយៗ។',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'ការបើកការអានដែលពឹងផ្អែកខ្លាំង៖ ប្រធានបទគឺ "{topic}" ។ សូមចាប់យករចនាសម្ព័ន្ធទាំងមូលជាមុនសិន - {branches} - ហើយបន្ទាប់មកអានវាដោយប្រុងប្រយ័ត្ននៅក្នុងសាខានីមួយៗ។ ការកំណត់ទស្សនិកជន៖ {audience} ។',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'ចាប់ផ្តើមជាមួយឧទាហរណ៍មួយ។ ប្រធានបទ "{topic}" អាចត្រូវបានគិតថាជាឈុតឆាកក្នុងជីវិត ឬថ្នាក់រៀន។ សាខានៃរូបភាពទាំងមូលគឺដូចជាឈុតផ្សេងគ្នា៖ {branches} ។ ទស្សនិកជន៖ {audience} ។',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'ទិដ្ឋភាពទូទៅនៃពិន្ទុសាកល្បង៖ "{topic}" ។ កត់ត្រាចំណុចសំខាន់ៗយោងទៅតាមគ្រោង ——{branches} ។ ការលំបាកត្រូវបានតម្រឹមទៅ "{audience}" ហើយចង្វាក់គឺ "{mastery}" ។',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'សាខា {index}/{total}៖ មើល "{title}" ។ នៅក្រោមវាផងដែរ៖ {children} ។ សូមយោងទៅលើទីតាំងនៃផែនទី ដើម្បីយល់ពីតួនាទីនៃផ្នែកនេះទាំងមូល។',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'រឿងឈានដល់ជំពូក {index} "{title}" ។ បានបង្ហាញនៅក្នុងជំពូកនេះ៖ {children} ។ គិតអំពីរបៀបដែលពួកគេជំរុញគ្រោងទាំងមូលនៃរូបភាព។',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'ខ្ញុំ​សូម​សួរ​អ្នក​ថា ពេល​អ្នក​លើក​ឡើង "{title}" តើ​អ្នក​គិត​យ៉ាង​ណា? ដ្យាក្រាមផ្តល់ឱ្យ៖ {children} ។ ចូរប្រៀបធៀប ({index}/{total}) ។',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'សំណួរបន្ត៖ ហេតុអ្វីបានជា "{title}" ត្រូវការជាសាខាដាច់ដោយឡែក? តើទំនាក់ទំនងរបស់វាជាមួយចំណុចរង "{children}" ជាអ្វី? សូមឆ្លើយដោយខ្លួនឯងជាមុនសិន ហើយបន្ទាប់មកយោងទៅលើផែនទី ({index}/{total})។',
-  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'អាន "{title}" ខ្លាំង។ សូមអានព័ត៌មានអ្នកក្រោមបង្គាប់ម្តងមួយៗ៖ {children} ។ សាខានេះស្ថិតនៅក្នុងកថាខណ្ឌ {index}/{total} ។ យកចិត្តទុកដាក់លើពាក្យនិងកម្រិត។',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'ផ្តល់ឧទាហរណ៍មួយដើម្បីជួយឱ្យយល់ "{title}"៖ អ្នកអាចគិតថាវាជាឈុតជាក់លាក់មួយដែលមាន {children} នៅក្នុងវា។ យើងស្ថិតនៅសាខា {index}/{total} ។',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'ចំណុចសាកល្បង {index}/{total}៖ "{title}" ។ ពិន្ទុរង៖ {children} ។ នៅពេលពិនិត្យ សូមទន្ទេញចំណងជើងជាមុនសិន រួចបំពេញព័ត៌មានលម្អិត។',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'ការពិនិត្យសរុប៖ យើងទើបតែបានស្គាល់គ្រោងឆ្អឹង "{topic}"។ វាត្រូវបានណែនាំអោយអ្នកស្កែនរូបភាពទាំងមូលម្តងទៀត គូសពីរ ឬបីចំនុចដែលនៅតែមិនស្គាល់អ្នក ហើយចាប់ផ្តើមពីទីនោះនៅពេលបន្ទាប់។',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'ការសន្និដ្ឋានឡើងវិញ៖ តើអ្នកអាចប្រាប់ចំណុចសំខាន់ៗឡើងវិញដោយបិទសៀវភៅ "{topic}" បានទេ? ប្រសិនបើផ្នែកមួយជាប់គាំង គ្រាន់តែត្រលប់ទៅផ្នែកនៅលើផែនទី ហើយឆ្លងកាត់វាម្តងទៀត។',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'ការរៀបចំ និងបិទមេរៀន៖ នៅពេលបង្រៀន "{topic}" ទៅ "{audience}" អ្នកអាចអនុវត្តតាមលំដាប់លំដោយនៃផែនទី៖ បើក-ពង្រីក-បិទ។ អ្នកក៏អាចបំបែកសាខាជាក់លាក់មួយទៅជាសំណួរក្នុងថ្នាក់ផងដែរ។',
   'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
   'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
   'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
   'canvas.mindClassroom.lecture.captionShow': 'Show captions',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'ប្រើប្រយោគមួយដើម្បីពិពណ៌នាអំពីប្រធានបទ ឬតម្រូវការកែប្រែ ហើយបង្កើត និងកែតម្រូវផែនទីដោយឆ្លាតវៃ',
+  'canvas.mindClassroom.lecture.script.noBranches': 'ចំណុចមួយចំនួន',
+  'canvas.mindClassroom.lecture.script.leafNode': 'មិនមានព័ត៌មានលម្អិតបន្ថែមអំពីសាខានេះនៅឡើយទេ។',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'សួស្តីមិត្តរួមថ្នាក់។ ថ្ងៃនេះយើងកំពុងសិក្សាជុំវិញ "{topic}" ប្រឈមមុខនឹងទស្សនិកជន "{audience}" ហើយលាតត្រដាងតាមល្បឿន "{mastery}" ។ រូបភាពទាំងមូលរួមមាន: {branches} ។ សូមក្រឡេកមើលរូបភាពរួមជាមុនសិន ហើយបន្ទាប់មកតម្រៀបវាចេញជាដុំៗ។',
+  'canvas.mindClassroom.lecture.script.overview.story': 'ជាដំបូងសូមគិតអំពី "{topic}" ជាចំណងជើងនៃរឿងមួយ។ ប្រឈមមុខនឹង "{audience}" យើងនឹងចេញពីរូបភាពទាំងមូលទៅព័ត៌មានលម្អិត៖ មានជំពូកទាំងនេះនៅក្នុងរឿង-{branches} ។',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'តោះមើល "{topic}" ទាំងអស់គ្នាជាមុនសិន។ ប្រសិនបើអ្នកជា "{audience}" តើអ្នកនឹងសម្គាល់ឃើញផ្នែកអ្វីខ្លះមុនគេ? រូបភាពទាំងមូលរួមបញ្ចូល៖ {branches} ។ យើង​ចុះ​ទៅ​សួរ​សំណួរ និង​ឆ្លើយ​សំណួរ។',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'កុំប្រញាប់ដើម្បីទន្ទេញចាំសេចក្តីសន្និដ្ឋាននៅឡើយទេ។ ប្រឈមមុខនឹង "{topic}" ហេតុអ្វីបានជាអ្នកគិតថាវាសមនឹងបង្កើតរូបភាព? យើងធ្វើតាមជម្រៅនៃ "{mastery}" ហើយសួរពីសាខាទាំងនេះ៖ {branches} ។',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'សូមក្រឡេកមើល "{topic}" ({audience}) ។ ដើម៖ {branches} ។ បន្ទាប់​មក​ដល់​ចំណុច​ម្តង​មួយៗ។',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'ការបើកការអានដែលពឹងផ្អែកខ្លាំង៖ ប្រធានបទគឺ "{topic}" ។ សូមចាប់យករចនាសម្ព័ន្ធទាំងមូលជាមុនសិន - {branches} - ហើយបន្ទាប់មកអានវាដោយប្រុងប្រយ័ត្ននៅក្នុងសាខានីមួយៗ។ ការកំណត់ទស្សនិកជន៖ {audience} ។',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'ចាប់ផ្តើមជាមួយឧទាហរណ៍មួយ។ ប្រធានបទ "{topic}" អាចត្រូវបានគិតថាជាឈុតឆាកក្នុងជីវិត ឬថ្នាក់រៀន។ សាខានៃរូបភាពទាំងមូលគឺដូចជាឈុតផ្សេងគ្នា៖ {branches} ។ ទស្សនិកជន៖ {audience} ។',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'ទិដ្ឋភាពទូទៅនៃពិន្ទុសាកល្បង៖ "{topic}" ។ កត់ត្រាចំណុចសំខាន់ៗយោងទៅតាមគ្រោង ——{branches} ។ ការលំបាកត្រូវបានតម្រឹមទៅ "{audience}" ហើយចង្វាក់គឺ "{mastery}" ។',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'សាខា {index}/{total}៖ មើល "{title}" ។ នៅក្រោមវាផងដែរ៖ {children} ។ សូមយោងទៅលើទីតាំងនៃផែនទី ដើម្បីយល់ពីតួនាទីនៃផ្នែកនេះទាំងមូល។',
+  'canvas.mindClassroom.lecture.script.branch.story': 'រឿងឈានដល់ជំពូក {index} "{title}" ។ បានបង្ហាញនៅក្នុងជំពូកនេះ៖ {children} ។ គិតអំពីរបៀបដែលពួកគេជំរុញគ្រោងទាំងមូលនៃរូបភាព។',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'ខ្ញុំ​សូម​សួរ​អ្នក​ថា ពេល​អ្នក​លើក​ឡើង "{title}" តើ​អ្នក​គិត​យ៉ាង​ណា? ដ្យាក្រាមផ្តល់ឱ្យ៖ {children} ។ ចូរប្រៀបធៀប ({index}/{total}) ។',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'សំណួរបន្ត៖ ហេតុអ្វីបានជា "{title}" ត្រូវការជាសាខាដាច់ដោយឡែក? តើទំនាក់ទំនងរបស់វាជាមួយចំណុចរង "{children}" ជាអ្វី? សូមឆ្លើយដោយខ្លួនឯងជាមុនសិន ហើយបន្ទាប់មកយោងទៅលើផែនទី ({index}/{total})។',
+  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'អាន "{title}" ខ្លាំង។ សូមអានព័ត៌មានអ្នកក្រោមបង្គាប់ម្តងមួយៗ៖ {children} ។ សាខានេះស្ថិតនៅក្នុងកថាខណ្ឌ {index}/{total} ។ យកចិត្តទុកដាក់លើពាក្យនិងកម្រិត។',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'ផ្តល់ឧទាហរណ៍មួយដើម្បីជួយឱ្យយល់ "{title}"៖ អ្នកអាចគិតថាវាជាឈុតជាក់លាក់មួយដែលមាន {children} នៅក្នុងវា។ យើងស្ថិតនៅសាខា {index}/{total} ។',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'ចំណុចសាកល្បង {index}/{total}៖ "{title}" ។ ពិន្ទុរង៖ {children} ។ នៅពេលពិនិត្យ សូមទន្ទេញចំណងជើងជាមុនសិន រួចបំពេញព័ត៌មានលម្អិត។',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'ការពិនិត្យសរុប៖ យើងទើបតែបានស្គាល់គ្រោងឆ្អឹង "{topic}"។ វាត្រូវបានណែនាំអោយអ្នកស្កែនរូបភាពទាំងមូលម្តងទៀត គូសពីរ ឬបីចំនុចដែលនៅតែមិនស្គាល់អ្នក ហើយចាប់ផ្តើមពីទីនោះនៅពេលបន្ទាប់។',
+  'canvas.mindClassroom.lecture.script.closing.review': 'ការសន្និដ្ឋានឡើងវិញ៖ តើអ្នកអាចប្រាប់ចំណុចសំខាន់ៗឡើងវិញដោយបិទសៀវភៅ "{topic}" បានទេ? ប្រសិនបើផ្នែកមួយជាប់គាំង គ្រាន់តែត្រលប់ទៅផ្នែកនៅលើផែនទី ហើយឆ្លងកាត់វាម្តងទៀត។',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'ការរៀបចំ និងបិទមេរៀន៖ នៅពេលបង្រៀន "{topic}" ទៅ "{audience}" អ្នកអាចអនុវត្តតាមលំដាប់លំដោយនៃផែនទី៖ បើក-ពង្រីក-បិទ។ អ្នកក៏អាចបំបែកសាខាជាក់លាក់មួយទៅជាសំណួរក្នុងថ្នាក់ផងដែរ។',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'ប្រើប្រយោគមួយដើម្បីពិពណ៌នាអំពីប្រធានបទ ឬតម្រូវការកែប្រែ ហើយបង្កើត និងកែតម្រូវផែនទីដោយឆ្លាតវៃ',
   'canvas.mindMapSideToolbar.documentSummary': 'សង្ខេបឯកសារ',
-  'fileCenter.intro':
-    'កញ្ចប់គឺជាបណ្តុំនៃប្រភពដែលបានរៀបចំសម្រាប់តារាងបច្ចុប្បន្ន។ នៅពេលអ្នកបន្ថែមឯកសារ កំណត់ចំណាំ ឬគេហទំព័រ ដ្យាក្រាមនឹងបំពេញសាខាដោយស្វ័យប្រវត្តិដោយផ្អែកលើប្រភពទាំងនោះ។',
+  'fileCenter.intro': 'កញ្ចប់គឺជាបណ្តុំនៃប្រភពដែលបានរៀបចំសម្រាប់តារាងបច្ចុប្បន្ន។ នៅពេលអ្នកបន្ថែមឯកសារ កំណត់ចំណាំ ឬគេហទំព័រ ដ្យាក្រាមនឹងបំពេញសាខាដោយស្វ័យប្រវត្តិដោយផ្អែកលើប្រភពទាំងនោះ។',
   'fileCenter.defaultPackageName': 'កញ្ចប់ទិន្នន័យគ្មានឈ្មោះ',
   'fileCenter.packageNameLabel': 'ឈ្មោះកញ្ចប់',
   'fileCenter.createPackage': 'បង្កើតកញ្ចប់មួយ។',
@@ -1422,8 +1267,7 @@ export default {
   'fileCenter.statusFailed': 'បរាជ័យ',
   'fileCenter.chunkingTooltip': 'ម៉ាស៊ីន​និង​របៀប​ច្របូកច្របល់ (H = Hierarchy)',
   'fileCenter.featureDisabledTitle': 'ទំហំចំណេះដឹងមិនត្រូវបានបើកទេ។',
-  'fileCenter.featureDisabledHint':
-    'សេចក្តីសង្ខេបឯកសារអាចរកបាននៅពេលដែលមុខងារ Knowledge Space ត្រូវបានបើក។',
+  'fileCenter.featureDisabledHint': 'សេចក្តីសង្ខេបឯកសារអាចរកបាននៅពេលដែលមុខងារ Knowledge Space ត្រូវបានបើក។',
   'fileCenter.createFailed': 'បរាជ័យក្នុងការបង្កើតកញ្ចប់',
   'fileCenter.updateFailed': 'បរាជ័យក្នុងការធ្វើបច្ចុប្បន្នភាពកញ្ចប់',
   'fileCenter.deleteFailed': 'ការលុបបានបរាជ័យ',
@@ -1433,12 +1277,9 @@ export default {
   'canvas.mindMapSideToolbar.outlineEmpty': 'មិនទាន់មានខ្លឹមសារថ្នាំងនៅឡើយទេ',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'ជំនាន់ឆ្លាតវៃ AI',
   'canvas.mindMapSideToolbar.outlineEditHint': 'ចុចពីរដងលើអត្ថបទថ្នាំង ដើម្បីកែប្រែវាដោយផ្ទាល់ក្នុងពេលជាក់ស្តែង។',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'ប្រើគ្រោងដើម្បីកែសម្រួលរចនាសម្ព័ន្ធផែនទី អូសនិងទម្លាក់ដើម្បីកែតម្រូវលំដាប់ និងបិទភ្ជាប់បន្ទាត់ជាច្រើនដើម្បីបន្ថែមពួកវាជាបាច់។',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'អូសនិងទម្លាក់ដើម្បីកែសម្រួលលំដាប់; ដាក់វានៅខាងលើ/ខាងក្រោមថ្នាំងសម្រាប់ការប្តូរបងប្អូន ហើយដាក់វានៅកណ្តាលសម្រាប់ថ្នាំងកុមារ',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'បន្ទាប់ពីជ្រើសរើសថ្នាំង និងបិទភ្ជាប់បន្ទាត់ជាច្រើននៃអត្ថបទ ថ្នាំងដែលមានកម្រិតដូចគ្នាអាចត្រូវបានបន្ថែមជាបាច់',
+  'canvas.mindMapSideToolbar.outlineIntro': 'ប្រើគ្រោងដើម្បីកែសម្រួលរចនាសម្ព័ន្ធផែនទី អូសនិងទម្លាក់ដើម្បីកែតម្រូវលំដាប់ និងបិទភ្ជាប់បន្ទាត់ជាច្រើនដើម្បីបន្ថែមពួកវាជាបាច់។',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'អូសនិងទម្លាក់ដើម្បីកែសម្រួលលំដាប់; ដាក់វានៅខាងលើ/ខាងក្រោមថ្នាំងសម្រាប់ការប្តូរបងប្អូន ហើយដាក់វានៅកណ្តាលសម្រាប់ថ្នាំងកុមារ',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'បន្ទាប់ពីជ្រើសរើសថ្នាំង និងបិទភ្ជាប់បន្ទាត់ជាច្រើននៃអត្ថបទ ថ្នាំងដែលមានកម្រិតដូចគ្នាអាចត្រូវបានបន្ថែមជាបាច់',
   'canvas.mindMapPaste.inserted': '{count} ថ្នាំងបងប្អូនបានបញ្ចូល',
   'canvas.mindMapPaste.truncated': 'លើសដែនកំណត់ មានតែ 50 ជួរដំបូងដែលបានបញ្ចូល',
   'canvas.mindMapSideToolbar.realtimeSync': 'ការធ្វើសមកាលកម្មតាមពេលវេលាជាក់ស្តែង',
@@ -1448,53 +1289,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'លុបសាខា',
   'canvas.mindMapSideToolbar.expandBranch': 'ពង្រីកសាខា',
   'canvas.mindMapSideToolbar.collapseBranch': 'សាខាបិទ',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'ដោយផ្អែកលើប្រធានបទបច្ចុប្បន្ន ពង្រីករចនាសម្ព័ន្ធផែនទីគំនិតដោយឆ្លាតវៃក្នុងប្រយោគមួយ។',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'ដោយផ្អែកលើប្រធានបទបច្ចុប្បន្ន ពង្រីករចនាសម្ព័ន្ធផែនទីគំនិតដោយឆ្លាតវៃក្នុងប្រយោគមួយ។',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'បើកដ្យាក្រាមតង្កៀបប្រហោង',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'ចេញពីដ្យាក្រាមតង្កៀបប្រហោង',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'ត្រឡប់ទៅរូបភាពពេញលេញវិញ។',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'ស្តាររូបតំណាង',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'ការស្តារឡើងវិញនឹងសរសេរជាន់លើរូបភាពបច្ចុប្បន្នជាមួយនឹងរូបភាពមុនពេលបញ្ចូលប្រហោង។ ថ្នាំងប្រហោងនឹងត្រូវបានបំពេញ ហើយអត្ថបទដែលអ្នកបានផ្លាស់ប្តូរនឹងត្រូវបានបិទបាំង។ បន្ត?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'ជ្រើសរើសវិធីសាស្រ្តមួយដើម្បីបង្កើតដ្យាក្រាមរន្ទាដែលមានប្រហោង ដែលសមរម្យសម្រាប់ការអនុវត្តក្នុងថ្នាក់រៀន និងការពិនិត្យឡើងវិញ។',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'ការស្តារឡើងវិញនឹងសរសេរជាន់លើរូបភាពបច្ចុប្បន្នជាមួយនឹងរូបភាពមុនពេលបញ្ចូលប្រហោង។ ថ្នាំងប្រហោងនឹងត្រូវបានបំពេញ ហើយអត្ថបទដែលអ្នកបានផ្លាស់ប្តូរនឹងត្រូវបានបិទបាំង។ បន្ត?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'ជ្រើសរើសវិធីសាស្រ្តមួយដើម្បីបង្កើតដ្យាក្រាមរន្ទាដែលមានប្រហោង ដែលសមរម្យសម្រាប់ការអនុវត្តក្នុងថ្នាក់រៀន និងការពិនិត្យឡើងវិញ។',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'ទុកឲ្យទទេ',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'លើកលែងតែប្រធានបទកណ្តាល ថ្នាំងផ្សេងទៀតទាំងអស់ត្រូវបានលាក់ទុក ហើយចម្លើយយោងត្រូវបានបង្ហាញខាងក្រោមដ្យាក្រាម។',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'លើកលែងតែប្រធានបទកណ្តាល ថ្នាំងផ្សេងទៀតទាំងអស់ត្រូវបានលាក់ទុក ហើយចម្លើយយោងត្រូវបានបង្ហាញខាងក្រោមដ្យាក្រាម។',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'ប្រហោងចេញថ្នាំងទាំងអស់។',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'ទុកចោលដោយចៃដន្យ',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'ប្រព័ន្ធបិទដោយស្វ័យប្រវត្តិប្រហែល 20% នៃថ្នាំងដោយចៃដន្យ ហើយចម្លើយយោងត្រូវបានបង្ហាញខាងក្រោមដ្យាក្រាម។',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    'ថ្នាំង {count} ត្រូវបានប្រហោងចេញ · Esc ដើម្បីបិទ',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'ប្រព័ន្ធបិទដោយស្វ័យប្រវត្តិប្រហែល 20% នៃថ្នាំងដោយចៃដន្យ ហើយចម្លើយយោងត្រូវបានបង្ហាញខាងក្រោមដ្យាក្រាម។',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': 'ថ្នាំង {count} ត្រូវបានប្រហោងចេញ · Esc ដើម្បីបិទ',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'ប្រហោងផ្ទាល់ខ្លួន',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'កណ្តុរប្រែទៅជាញញួរចុចលើថ្នាំងដើម្បីប្រហោងវាចេញ; ចុចម្តងទៀតដើម្បីស្ដារ។',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'កណ្តុរប្រែទៅជាញញួរចុចលើថ្នាំងដើម្បីប្រហោងវាចេញ; ចុចម្តងទៀតដើម្បីស្ដារ។',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'បានបើក · បិទ {count} ថ្នាំង',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'នៅក្នុងរបៀបប្រហោង · សូមចុចលើថ្នាំងនៅលើផ្ទាំងក្រណាត់',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'នៅក្នុងរបៀបប្រហោង · សូមចុចលើថ្នាំងនៅលើផ្ទាំងក្រណាត់',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'របៀបវាយចេញតាមបំណង',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'ចុច​ថ្នាំង​ដើម្បី​ប្រហោង ចុច​ម្ដងទៀត​ដើម្បី​ស្ដារ · {count} ត្រូវ​បាន​ប្រហោង​ចេញ · Esc ដើម្បី​ចេញ',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'ចុច​ថ្នាំង​ដើម្បី​ប្រហោង ចុច​ម្ដងទៀត​ដើម្បី​ស្ដារ · {count} ត្រូវ​បាន​ប្រហោង​ចេញ · Esc ដើម្បី​ចេញ',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'បញ្ចប់',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'ថ្នាំងកណ្តាល និងថ្នាំងរចនាសម្ព័ន្ធមិនអាចប្រហោងចេញបានទេ។',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'ថ្នាំងកណ្តាល និងថ្នាំងរចនាសម្ព័ន្ធមិនអាចប្រហោងចេញបានទេ។',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'ថ្នាំងប្រហោង',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'ថ្នាំងប្រហោងដោយចៃដន្យ',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'ស្តារអត្ថបទថ្នាំង',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'លាក់ចម្លើយយោង',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'រក្សាចម្លើយយោង',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'នៅពេលបិទ ចំលើយមិនត្រូវបានបង្ហាញនៅលើផ្ទាំងក្រណាត់នៅក្នុងតំបន់វាយចេញទេ។',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'នៅពេលបិទ ចំលើយមិនត្រូវបានបង្ហាញនៅលើផ្ទាំងក្រណាត់នៅក្នុងតំបន់វាយចេញទេ។',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'ចម្លើយយោងផ្ទាំងក្រណាត់',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'បង្ហាញ',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'លាក់',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'គ្រាប់ចុចផ្លូវកាត់៖ Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'បើក MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'បង្កើតសន្លឹកសិក្សាដោយចុចតែម្តងដើម្បីធ្វើឱ្យការពិនិត្យឡើងវិញកាន់តែមានប្រសិទ្ធភាព',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'នាំចេញរូបភាព ឬ PDFs ដើម្បីបោះពុម្ព និងចែករំលែកជាមួយសិស្សសម្រាប់ការអនុវត្ត។',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'បង្កើតសន្លឹកសិក្សាដោយចុចតែម្តងដើម្បីធ្វើឱ្យការពិនិត្យឡើងវិញកាន់តែមានប្រសិទ្ធភាព',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'នាំចេញរូបភាព ឬ PDFs ដើម្បីបោះពុម្ព និងចែករំលែកជាមួយសិស្សសម្រាប់ការអនុវត្ត។',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'បានដឹង',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'កុំរំលឹកម្តងទៀត',
   'diagram.flow.newCause': 'ហេតុផលថ្មី។',
@@ -1585,8 +1413,7 @@ export default {
   'editor.redo': 'ធ្វើឡើងវិញ',
   'editor.saveDiagram': 'រក្សាទុកគំនូសតាង',
   'editor.selectDiagramType': 'ជ្រើសរើសប្រភេទគំនូសតាង',
-  'editor.slotsFull':
-    'ទំហំផ្ទុកពេញ ហើយការសន្សំដោយស្វ័យប្រវត្តិគឺមិនអាចទៅរួចទេ។ សូមលុបរូបតំណាងដែលមានស្រាប់ ដើម្បីបង្កើនទំហំផ្ទុក។',
+  'editor.slotsFull': 'ទំហំផ្ទុកពេញ ហើយការសន្សំដោយស្វ័យប្រវត្តិគឺមិនអាចទៅរួចទេ។ សូមលុបរូបតំណាងដែលមានស្រាប់ ដើម្បីបង្កើនទំហំផ្ទុក។',
   'editor.undo': 'បោះបង់',
   'editor.zoomIn': 'ពង្រីក',
   'editor.zoomOut': 'ពង្រីក',
@@ -1627,8 +1454,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'ដ្យាក្រាមដើមឈើ',
   'landing.diagramGrid.voice_notes.desc': 'ការកត់ត្រាផែនទីដែលបានបង្កើត',
   'landing.diagramGrid.voice_notes.title': 'កំណត់ចំណាំសំឡេង',
-  'landing.template.freePlaceholder':
-    'ពណ៌នាអំពីប្រធានបទ ឬតម្រូវការរចនាសម្ព័ន្ធ ដូចជាសាខា ជំហាន ប្រភេទ... ឬជ្រើសរើសគំរូរូបភាពពីខាងក្រោម',
+  'landing.template.freePlaceholder': 'ពណ៌នាអំពីប្រធានបទ ឬតម្រូវការរចនាសម្ព័ន្ធ ដូចជាសាខា ជំហាន ប្រភេទ... ឬជ្រើសរើសគំរូរូបភាពពីខាងក្រោម',
   'landing.template.slot.criterion': 'លក្ខណៈវិនិច្ឆ័យចំណាត់ថ្នាក់',
   'landing.template.slot.event': 'ព្រឹត្តិការណ៍',
   'landing.template.slot.itemA': 'រឿង ក',
@@ -1660,8 +1486,7 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'មិនអាចផ្ទុកវគ្គក្នុងបរិវេណសាលាបានទេ។',
   'mindgraphLanding.networkError': 'កំហុសបណ្តាញ',
   'mindgraphLanding.networkErrorJoin': 'បណ្តាញមានបញ្ហា ការចូលរួមបានបរាជ័យ',
-  'mindgraphLanding.orgSessionsEmpty':
-    'បច្ចុប្បន្នមិនមានវគ្គសហការក្នុងបរិវេណសាលាដើម្បីចូលរួមទេ (សហសេវិកចាំបាច់ត្រូវបើក ​​"កិច្ចសហការក្នុងបរិវេណសាលា")។',
+  'mindgraphLanding.orgSessionsEmpty': 'បច្ចុប្បន្នមិនមានវគ្គសហការក្នុងបរិវេណសាលាដើម្បីចូលរួមទេ (សហសេវិកចាំបាច់ត្រូវបើក ​​"កិច្ចសហការក្នុងបរិវេណសាលា")។',
   'mindgraphLanding.participantsOnline': '{n} មនុស្សនៅលើអ៊ីនធឺណិត',
   'mindgraphLanding.schoolCollab': 'កិច្ចសហការក្នុងបរិវេណសាលា',
   'mindgraphLanding.sharedCodeHint': 'បញ្ចូលលេខកូដអញ្ជើញ (xxx-xxx) ដើម្បីចូលរួមវគ្គសហការរបស់ភាគីម្ខាងទៀត។',
@@ -1725,8 +1550,7 @@ export default {
   'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
   'canvas.ribbon.saveToFolderNew': 'New folder and save',
   'canvas.ribbon.savedToFolder': 'Saved to {name}',
-  'canvas.ribbon.saveToFolderFailed':
-    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderFailed': 'The diagram was saved, but it could not be placed in the folder',
   'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'សម្អាតផ្ទាំងក្រណាត់ ហើយត្រឡប់ទៅផែនទីទទេវិញ។',
   'canvas.ribbon.tip.formatPainter': 'ចម្លងរចនាប័ទ្មថ្នាំង ហើយចុចលើថ្នាំងផ្សេងទៀត។',
@@ -1757,8 +1581,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'ចែករំលែកដល់សមាគមបង្រៀន និងស្រាវជ្រាវ',
   'canvas.ribbon.shareToSeminarTip': 'ផ្ញើផែនទីដែលបានរក្សាទុកបច្ចុប្បន្នទៅសិក្ខាសាលាដែលកំពុងដំណើរការ',
   'canvas.ribbon.shareToSeminarEmpty': 'មិនទាន់មានសិក្ខាសាលាបង្រៀនបន្តនៅឡើយ',
-  'canvas.ribbon.shareToSeminarHint':
-    'ចាប់ផ្តើម ឬចូលរួមសិក្ខាសាលាបង្រៀននៅលើ MindMate ជាមុនសិន ហើយបន្ទាប់មកត្រលប់មកចែករំលែកផែនទីនេះ។',
+  'canvas.ribbon.shareToSeminarHint': 'ចាប់ផ្តើម ឬចូលរួមសិក្ខាសាលាបង្រៀននៅលើ MindMate ជាមុនសិន ហើយបន្ទាប់មកត្រលប់មកចែករំលែកផែនទីនេះ។',
   'canvas.ribbon.shareToSeminarConfirm': 'ចែករំលែក',
   'canvas.ribbon.shareToSeminarNote': 'PS (ស្រេចចិត្ត)',
   'canvas.ribbon.shareToSeminarDone': 'ចែករំលែកទៅ "{title}"',
@@ -1790,8 +1613,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'រូបថតត្រូវបានប្តូរឈ្មោះ',
   'canvas.ribbon.historyRenameFailed': 'ការប្តូរឈ្មោះបានបរាជ័យ សូមព្យាយាមម្តងទៀត',
   'canvas.ribbon.historyDelete': 'លុបរូបថត',
-  'canvas.ribbon.historyDeleteConfirm':
-    'តើអ្នកប្រាកដថាចង់លុប "{name}" មែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។',
+  'canvas.ribbon.historyDeleteConfirm': 'តើអ្នកប្រាកដថាចង់លុប "{name}" មែនទេ? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។',
   'canvas.ribbon.historyEmpty': 'បន្ទាប់ពីរក្សាទុក កំណែប្រវត្តិសាស្ត្រនឹងត្រូវបានបង្ហាញនៅទីនេះ',
   'canvas.ribbon.historyRestoreUndo': 'មុនពេលស្តារកំណែបច្ចុប្បន្ន',
   'canvas.ribbon.groupDanger': 'កំណត់ឡើងវិញ',
@@ -1824,8 +1646,7 @@ export default {
   'canvas.ribbon.docGenerate': 'ការបង្កើតឯកសារ',
   'canvas.ribbon.webGenerate': 'ការបង្កើតបណ្តាញភ្ជាប់',
   'canvas.ribbon.voiceSummary': 'សង្ខេបការថត',
-  'canvas.ribbon.sourceLocked':
-    'ផែនទីបច្ចុប្បន្នបានប្រើ {source} ជាប្រភព។ សូម​បង្កើត​ផែនទី​ថ្មី​មួយ​មុន​នឹង​ប្តូរ​ទៅ​វិធីសាស្ត្រ​ជំនាន់​ផ្សេង។',
+  'canvas.ribbon.sourceLocked': 'ផែនទីបច្ចុប្បន្នបានប្រើ {source} ជាប្រភព។ សូម​បង្កើត​ផែនទី​ថ្មី​មួយ​មុន​នឹង​ប្តូរ​ទៅ​វិធីសាស្ត្រ​ជំនាន់​ផ្សេង។',
   'canvas.ribbon.sourceKind.doc': 'ឯកសារ',
   'canvas.ribbon.sourceKind.web': 'បណ្តាញភ្ជាប់',
   'canvas.ribbon.sourceKind.voice': 'ការថត',
@@ -1838,20 +1659,15 @@ export default {
   'canvas.ribbon.insertIcon': 'រូបតំណាង',
   'canvas.ribbon.insertLink': 'តំណភ្ជាប់',
   'canvas.ribbon.makeLearningSheet': 'ធ្វើសន្លឹកសិក្សា',
-  'canvas.ribbon.makeLearningSheetHint':
-    'បង្កើតសន្លឹកសិក្សាដោយចុចតែម្តងដើម្បីធ្វើឱ្យការពិនិត្យឡើងវិញកាន់តែមានប្រសិទ្ធភាព',
+  'canvas.ribbon.makeLearningSheetHint': 'បង្កើតសន្លឹកសិក្សាដោយចុចតែម្តងដើម្បីធ្វើឱ្យការពិនិត្យឡើងវិញកាន់តែមានប្រសិទ្ធភាព',
   'canvas.dragPractice.toolbar': 'អូសនិងទម្លាក់លំហាត់',
-  'canvas.dragPractice.toolbarTip':
-    'ការ​បញ្ចប់​ការ​អូស​និង​ទម្លាក់​ក្នុង​ថ្នាក់​រៀន៖ ការ​ដក​ឃ្លា​ដោយ​ឯករាជ្យ អូស​កំណាត់​ពាក្យ​ត្រឡប់​ទៅ​ក្នុង​រូបភាព​ដើម្បី​ពិនិត្យ',
+  'canvas.dragPractice.toolbarTip': 'ការ​បញ្ចប់​ការ​អូស​និង​ទម្លាក់​ក្នុង​ថ្នាក់​រៀន៖ ការ​ដក​ឃ្លា​ដោយ​ឯករាជ្យ អូស​កំណាត់​ពាក្យ​ត្រឡប់​ទៅ​ក្នុង​រូបភាព​ដើម្បី​ពិនិត្យ',
   'canvas.dragPractice.title': 'អូសនិងទម្លាក់លំហាត់',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'ចុចលើថ្នាំងដើម្បីធ្វើឱ្យវាទទេ · {count} ដែលបានជ្រើសរើស · ចុចខាងក្រោមដើម្បីចាប់ផ្តើមនៅពេលបញ្ចប់',
-  'canvas.dragPractice.pickThenStart':
-    'សូមចុចលើថ្នាំងដើម្បីកំណត់វាជាចន្លោះទទេ ហើយបន្ទាប់មកចុច "ចាប់ផ្តើមអនុវត្ត" នៅជ្រុងខាងស្តាំ។',
+  'canvas.dragPractice.pickHint': 'ចុចលើថ្នាំងដើម្បីធ្វើឱ្យវាទទេ · {count} ដែលបានជ្រើសរើស · ចុចខាងក្រោមដើម្បីចាប់ផ្តើមនៅពេលបញ្ចប់',
+  'canvas.dragPractice.pickThenStart': 'សូមចុចលើថ្នាំងដើម្បីកំណត់វាជាចន្លោះទទេ ហើយបន្ទាប់មកចុច "ចាប់ផ្តើមអនុវត្ត" នៅជ្រុងខាងស្តាំ។',
   'canvas.dragPractice.start': 'ចាប់ផ្តើមអនុវត្ត',
   'canvas.dragPractice.restart': 'ចាប់ផ្តើមឡើងវិញ',
   'canvas.dragPractice.restarted': 'ការអនុវត្តត្រូវបានចាប់ផ្តើមឡើងវិញ',
@@ -1904,8 +1720,7 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'ដកដង្កៀបចេញ',
   'canvas.ribbon.aiHero.learningSheet.title': 'ដ្យាក្រាមតង្កៀបប្រហោង',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'ជ្រើសរើសការបិទដោយចៃដន្យ ឬតាមបំណង ដែលសមរម្យសម្រាប់ការអនុវត្តក្នុងថ្នាក់រៀន និងការពិនិត្យឡើងវិញ',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'ជ្រើសរើសការបិទដោយចៃដន្យ ឬតាមបំណង ដែលសមរម្យសម្រាប់ការអនុវត្តក្នុងថ្នាក់រៀន និងការពិនិត្យឡើងវិញ',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'ការបំផុសគំនិត',
   'canvas.ribbon.aiHero.brainstorm.title': 'ការបំផុសគំនិត AI',
@@ -1933,8 +1748,7 @@ export default {
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'កិច្ចសហប្រតិបត្តិការ',
   'canvas.hero.collab.title': 'កិច្ចសហប្រតិបត្តិការតាមអ៊ីនធឺណិត',
-  'canvas.hero.collab.line1':
-    'បើកដំណើរការការសហការគ្នានៅក្នុងសាលា ឬលេខកូដអញ្ជើញ ដើម្បីអញ្ជើញមិត្តរួមការងារឱ្យកែប្រែរូបភាពជាមួយគ្នា',
+  'canvas.hero.collab.line1': 'បើកដំណើរការការសហការគ្នានៅក្នុងសាលា ឬលេខកូដអញ្ជើញ ដើម្បីអញ្ជើញមិត្តរួមការងារឱ្យកែប្រែរូបភាពជាមួយគ្នា',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'នាំចេញ',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
@@ -1953,8 +1767,7 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '"ផ្លាស់ប្តូរប្រធានបទទៅការអប់រំវិជ្ជាជីវៈ"',
   'canvas.voiceCommandGuide.example.delete_node': '"លុបសាខាចិន"',
   'canvas.voiceCommandGuide.example.explain_node': '"ពន្យល់ពីប្រទេសចិន"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations':
-    'msgstr "ធ្វើ​ការណែនាំ​សមាគម​សម្រាប់​ថ្នាំង​នេះ។"',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations': 'msgstr "ធ្វើ​ការណែនាំ​សមាគម​សម្រាប់​ថ្នាំង​នេះ។"',
   'canvas.gestureGuide.dragNode': 'ថ្នាំងចល័ត',
   'canvas.gestureGuide.dragNodeHint': 'ម្រាមដៃមួយអូស',
   'canvas.gestureGuide.slashDeleteHint': 'អូសពីលើចុះក្រោមដោយប្រើម្រាមដៃមួយ ឬចុចខាងឆ្វេង',

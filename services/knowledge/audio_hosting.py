@@ -11,8 +11,9 @@ Security properties:
 - The client never supplies a path, so the fetch route cannot be used for
   path traversal; it serves only files we explicitly registered.
 
-Requires a publicly reachable ``EXTERNAL_HOST`` (or ``KNOWLEDGE_AUDIO_PUBLIC_BASE``)
-so Alibaba Cloud can reach the server.
+Requires a publicly reachable origin (``KNOWLEDGE_AUDIO_PUBLIC_BASE``,
+``EXTERNAL_BASE_URL``, or ``EXTERNAL_HOST``) so Alibaba Cloud can reach
+the server. Public hosts use https and omit the process bind port.
 
 Author: lycosa9527
 Made by: MindSpring Team
@@ -43,9 +44,13 @@ _FETCH_ROUTE = "/api/knowledge-space/audio-fetch/"
 def publish_audio(file_path: str, ttl_sec: int = _DEFAULT_TTL_SEC) -> tuple[str, str]:
     """Register an audio file for temporary public fetch; return ``(token, url)``.
 
-    Raises ``RuntimeError`` if Redis is unavailable so the caller can fail the
-    source rather than submit an unreachable URL.
+    Raises ``RuntimeError`` if Redis is unavailable or no public origin is
+    configured, so the caller can fail the source rather than submit an
+    unreachable URL.
     """
+    base = (config.KNOWLEDGE_AUDIO_PUBLIC_BASE or "").rstrip("/")
+    if not base:
+        raise RuntimeError("Public audio fetch origin is not configured")
     token = secrets.token_urlsafe(32)
     client = get_redis()
     if client is None:
@@ -55,7 +60,7 @@ def publish_audio(file_path: str, ttl_sec: int = _DEFAULT_TTL_SEC) -> tuple[str,
     except REDIS_ERRORS as exc:
         raise RuntimeError(f"Failed to register audio for transcription hosting: {exc}") from exc
 
-    url = f"{config.KNOWLEDGE_AUDIO_PUBLIC_BASE}{_FETCH_ROUTE}{token}"
+    url = f"{base}{_FETCH_ROUTE}{token}"
     logger.info("[AudioHosting] Published audio token (ttl=%ds): %s", ttl_sec, url)
     return token, url
 

@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Υπερμέλος',
   'sidebar.logoSiteQrTitle': 'Κωδικός QR ιστότοπου',
   'sidebar.logoSiteQrHint': 'Χρησιμοποιήστε την κάμερα/WeChat στο τηλέφωνό σας για να σαρώσετε τον κωδικό QR',
-  'sidebar.mindmateSeminarHistory.title': 'Διαδικτυακή συνεργασία',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'τέλος σεμιναρίου',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Αυτή η αίθουσα εργαστηρίου θα είναι κλειστή για όλους τους συμμετέχοντες και όλοι θα βγουν από την αίθουσα.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Αφήστε το σεμινάριο',

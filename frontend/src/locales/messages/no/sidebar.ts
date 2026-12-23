@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Supermedlem',
   'sidebar.logoSiteQrTitle': 'Nettstedets QR-kode',
   'sidebar.logoSiteQrHint': 'Bruk kameraet/WeChat på telefonen for å skanne QR-koden',
-  'sidebar.mindmateSeminarHistory.title': 'Samarbeid på nett',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'avslutte seminar',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Dette verkstedrommet vil være stengt for alle deltakere og alle vil forlate rommet.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Forlat seminaret',

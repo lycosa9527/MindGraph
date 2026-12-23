@@ -35,11 +35,19 @@ def school_sso_public_origin(request_base: str) -> str:
     return (request_base or "").strip().rstrip("/")
 
 
-def school_jump_url(origin: str, jump_path: str) -> str:
-    """Absolute jump URL a school platform should open, without the token value."""
+def school_jump_url(origin: str, jump_path: str, *, oauth_start: bool = False) -> str:
+    """Absolute start URL. OAuth schools omit the token query."""
     base = (origin or "").rstrip("/")
     path = jump_path if jump_path.startswith("/") else f"/{jump_path}"
+    if oauth_start:
+        return f"{base}{path}"
     return f"{base}{path}{JUMP_TOKEN_QUERY}"
+
+
+def school_callback_url(origin: str, slug: str) -> str:
+    """Exact OAuth redirect URI registered with the school."""
+    base = (origin or "").rstrip("/")
+    return f"{base}/sso/{slug}/callback"
 
 
 def school_sso_join_payload(origin: str) -> dict[str, str]:
@@ -47,7 +55,8 @@ def school_sso_join_payload(origin: str) -> dict[str, str]:
     return {
         "name_key": JOIN_NAME_KEY,
         "hint_key": JOIN_HINT_KEY,
-        "jump_url_template": school_jump_url(origin, "/sso/{slug}"),
+        "jump_url_template": school_jump_url(origin, "/sso/{slug}", oauth_start=True),
+        "callback_url_template": school_callback_url(origin, "{slug}"),
         "wecom_qr_url": public_http_url(SCHOOL_SSO_JOIN_WECOM_QR_URL),
         "mp_qr_url": public_http_url(SCHOOL_SSO_JOIN_MP_QR_URL),
     }
@@ -64,9 +73,11 @@ def school_sso_portal_payload(request_base: str) -> dict[str, Any]:
                 "name_key": row.name_key,
                 "ready": row.ready,
                 "jump_path": row.jump_path,
-                "jump_url": school_jump_url(origin, row.jump_path),
+                "jump_url": school_jump_url(origin, row.jump_path, oauth_start=row.oauth_start),
+                "callback_url": school_callback_url(origin, row.slug) if row.oauth_start else "",
                 "pick_toast_key": row.pick_toast_key,
                 "pick_hint_key": row.pick_hint_key,
+                "login_mode": "oauth" if row.oauth_start else "token",
             }
         )
     return {

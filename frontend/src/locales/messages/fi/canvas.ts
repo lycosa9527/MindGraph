@@ -17,17 +17,14 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'PDF-vienti epäonnistui, yritä uudelleen',
   'canvas.export.pdfSuccess': 'PDF-vienti onnistui',
-  'canvas.export.clipboardFallback':
-    'Leikepöydälle kirjoittaminen ei onnistu, sen sijaan ladattiin PNG',
+  'canvas.export.clipboardFallback': 'Leikepöydälle kirjoittaminen ei onnistu, sen sijaan ladattiin PNG',
   'canvas.export.pngError': 'PNG-vienti epäonnistui, yritä uudelleen',
   'canvas.export.pngSuccess': 'PNG-kuvan vienti onnistui',
   'canvas.export.svgError': 'SVG-vienti epäonnistui, yritä uudelleen',
   'canvas.export.svgSuccess': 'SVG-vienti onnistui',
   'canvas.export.unknownFormat': 'Tuntematon vientimuoto: {format}',
-  'canvas.export.checkBrowserDownloads':
-    'The file download has started. Open the browser downloads list to find it.',
-  'canvas.export.checkMobileDownloads':
-    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkBrowserDownloads': 'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads': 'The file download has started. Check the browser downloads or the Files app.',
   'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Ei vastausta',
   'canvas.exportOptions.answerInclude': 'vastausten kanssa',
@@ -39,8 +36,7 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Vaakasuora',
   'canvas.exportOptions.layoutPortrait': 'muotokuva',
   'canvas.worksheetText.cancel': 'Peruuttaa',
-  'canvas.worksheetText.defaultInstruction':
-    'Lisää vastaavaa sisältöä tyhjään tilaan parantaaksesi kaavion yleistä rakennetta.',
+  'canvas.worksheetText.defaultInstruction': 'Lisää vastaavaa sisältöä tyhjään tilaan parantaaksesi kaavion yleistä rakennetta.',
   'canvas.worksheetText.dragDiagramHint': 'Säädä sijaintia vetämällä · Zoomaa vetämällä kulmia',
   'canvas.worksheetText.alignGroup': 'Kuvakkeiden kohdistaminen',
   'canvas.worksheetText.alignLeft': 'vasemmalle tasattuna',
@@ -49,10 +45,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Näytä QR-koodi tutkimuslomakkeen oikeaan alakulmaan',
   'canvas.worksheetText.sheetQrFailed': 'QR-koodin luominen epäonnistui, yritä uudelleen',
   'canvas.worksheetText.classPersonal': 'Luokan personointi',
-  'canvas.worksheetText.classPersonalHint':
-    'Vienti luokkakoon mukaan, yksi sivu per henkilö, QR-koodi sarjanumerolla',
-  'canvas.worksheetText.classPersonalFailed':
-    'Kurssin tutkimuslomaketta ei voi luoda, yritä uudelleen',
+  'canvas.worksheetText.classPersonalHint': 'Vienti luokkakoon mukaan, yksi sivu per henkilö, QR-koodi sarjanumerolla',
+  'canvas.worksheetText.classPersonalFailed': 'Kurssin tutkimuslomaketta ei voi luoda, yritä uudelleen',
   'canvas.worksheetText.classPersonalEmpty': 'Tällä luokalla ei ole vielä oppilaita',
   'canvas.worksheetText.classPersonalNone': 'Vientiä ei ole vielä saatavilla',
   'canvas.worksheetText.centerDiagram': 'keskusta',
@@ -66,21 +60,17 @@ export default {
   'canvas.worksheetText.hide': 'piilottaa',
   'canvas.worksheetText.instructionLabel': 'Kuvausteksti',
   'canvas.worksheetText.instructionPrefix': 'Vaatia:',
-  'canvas.worksheetText.modalHint':
-    'PDF-tiedoston vienti on helppoa tulostamista varten; Vietäessä asiakirjaa, kenttiä, kuten nimi, voidaan muokata, ja kuvake pysyy kuvana.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Tutkimusarkin otsikon luonti epäonnistui, ja PDF ilman otsikkoa on viety.',
+  'canvas.worksheetText.modalHint': 'PDF-tiedoston vienti on helppoa tulostamista varten; Vietäessä asiakirjaa, kenttiä, kuten nimi, voidaan muokata, ja kuvake pysyy kuvana.',
+  'canvas.worksheetText.headerCaptureFailed': 'Tutkimusarkin otsikon luonti epäonnistui, ja PDF ilman otsikkoa on viety.',
   'canvas.worksheetText.modalTitle': 'Vie DOC/PDF-tiedostoon',
   'canvas.worksheetText.learningSheetMode': 'Opiskele yksimuoto',
   'canvas.worksheetText.learningSheetModeOn': 'kytke päälle',
   'canvas.worksheetText.learningSheetModeOff': 'päättäminen',
   'canvas.worksheetText.learningSheetPanelTitle': 'Tutki yksittäinen otsikko',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Seuraavat vaihtoehdot ovat käytettävissä vain tutkimuslomaketilassa ja näkyvät kuvakkeen yläpuolella.',
+  'canvas.worksheetText.learningSheetPanelHint': 'Seuraavat vaihtoehdot ovat käytettävissä vain tutkimuslomaketilassa ja näkyvät kuvakkeen yläpuolella.',
   'canvas.worksheetText.exportSettings': 'Vientivaihtoehdot',
   'canvas.worksheetText.previewDiagram': 'Kuva',
-  'canvas.worksheetText.previewEmpty':
-    'Kun olet käynnistänyt kentän, voit esikatsella tutkimuslomakkeen otsikkoa.',
+  'canvas.worksheetText.previewEmpty': 'Kun olet käynnistänyt kentän, voit esikatsella tutkimuslomakkeen otsikkoa.',
   'canvas.worksheetText.previewFailed': 'Graafista esikatselua ei voi luoda.',
   'canvas.worksheetText.previewLabel': 'Esikatselu',
   'canvas.worksheetText.previewLoading': 'Tallennetaan kuvaketta…',
@@ -112,27 +102,18 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Kontrasti ylös ja alas',
   'canvas.worksheetText.compareSourceCurrent': 'nykyinen kangas',
   'canvas.worksheetText.compareSnapshotOption': 'Versio {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'Voit valita nykyisen kankaan; jos mallin tuloksia tai historiallisia versioita on useita, ne näkyvät myös luettelossa.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Kahden kuvan vertailun vienti epäonnistui. Yritä myöhemmin uudelleen.',
+  'canvas.worksheetText.compareSourcesHint': 'Voit valita nykyisen kankaan; jos mallin tuloksia tai historiallisia versioita on useita, ne näkyvät myös luettelossa.',
+  'canvas.worksheetText.compareCaptureFailed': 'Kahden kuvan vertailun vienti epäonnistui. Yritä myöhemmin uudelleen.',
   'canvas.worksheetText.compareNeedTwo': 'Valitse kuvakelähde jokaiselle puolelle.',
-  'canvas.import.invalidFile':
-    'Virheellinen kaaviotiedosto. Valitse MindGraph .mg, .cmap, .xmind, .mm tai .emmx.',
+  'canvas.import.invalidFile': 'Virheellinen kaaviotiedosto. Valitse MindGraph .mg, .cmap, .xmind, .mm tai .emmx.',
   'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Kuvatiedostoa ei voi jäsentää, yritä uudelleen',
-  'canvas.import.cmapHeuristicSemantics':
-    'Tämä CmapTools-tiedosto käyttää tekstisekvenssin regressiota yhteyssuhteen päättämiseen. Varmista, että se vastaa alkuperäistä kankaalla olevaa kuvaa.',
-  'canvas.import.cmapConnectionFallback':
-    'Semanttiset suhteet palautetaan IHMC-graafiyhteyksien perusteella propositioiden sijaan.',
-  'canvas.import.cmapEmptyLayout':
-    'Solmukoordinaatteja ei ole palautettu ja asettelu on luotu automaattisesti uudelleen.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Päällekkäiset konseptitunnisteet jakavat asetteluankkurit, ja jotkin tuontipaikat voivat olla epätarkkoja.',
-  'canvas.import.cmapLayoutFailed':
-    'Asettelun jäsentämisessä tapahtui poikkeus, ja koordinaatit on luotu sen sijaan automaattisesti.',
-  'canvas.reset.confirmBody':
-    'Haluatko varmasti nollata? Nykyinen esitys, solmupaletti ja kaikki muu menetetään, eikä niitä voi palauttaa.',
+  'canvas.import.cmapHeuristicSemantics': 'Tämä CmapTools-tiedosto käyttää tekstisekvenssin regressiota yhteyssuhteen päättämiseen. Varmista, että se vastaa alkuperäistä kankaalla olevaa kuvaa.',
+  'canvas.import.cmapConnectionFallback': 'Semanttiset suhteet palautetaan IHMC-graafiyhteyksien perusteella propositioiden sijaan.',
+  'canvas.import.cmapEmptyLayout': 'Solmukoordinaatteja ei ole palautettu ja asettelu on luotu automaattisesti uudelleen.',
+  'canvas.import.cmapLayoutLabelCollision': 'Päällekkäiset konseptitunnisteet jakavat asetteluankkurit, ja jotkin tuontipaikat voivat olla epätarkkoja.',
+  'canvas.import.cmapLayoutFailed': 'Asettelun jäsentämisessä tapahtui poikkeus, ja koordinaatit on luotu sen sijaan automaattisesti.',
+  'canvas.reset.confirmBody': 'Haluatko varmasti nollata? Nykyinen esitys, solmupaletti ja kaikki muu menetetään, eikä niitä voi palauttaa.',
   'canvas.reset.confirmButton': 'nollaa',
   'canvas.reset.confirmTitle': 'Palauta oletusmalli',
   'canvas.reset.warnSelectType': 'Nollaus epäonnistui: Valitse ensin kuvakkeen tyyppi',
@@ -142,19 +123,15 @@ export default {
   'canvas.shortcutGuide.addChild': 'Lisää lapsisolmu',
   'canvas.shortcutGuide.addChildDesc': 'Lisää lapsisolmuja nopeasti valittuun solmuun.',
   'canvas.shortcutGuide.addSibling': 'Lisää sisarussolmu',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'Lisää nopeasti sisarussolmut tällä hetkellä valitulle solmulle.',
+  'canvas.shortcutGuide.addSiblingDesc': 'Lisää nopeasti sisarussolmut tällä hetkellä valitulle solmulle.',
   'canvas.shortcutGuide.editText': 'Muokkaa tekstiä',
-  'canvas.shortcutGuide.editTextDesc':
-    'Muokkaa tekstiä avaamalla syöttöruutu suoraan, painamalla Enter tai menettääksesi tarkennus tallentaaksesi ja laskeaksesi uuden koon välittömästi.',
+  'canvas.shortcutGuide.editTextDesc': 'Muokkaa tekstiä avaamalla syöttöruutu suoraan, painamalla Enter tai menettääksesi tarkennus tallentaaksesi ja laskeaksesi uuden koon välittömästi.',
   'canvas.shortcutGuide.doubleClick': 'Muokkaa tekstiä kaksoisnapsauttamalla',
   'canvas.shortcutGuide.deleteNode': 'Poista solmu',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Poista valittu solmu ja sen alihaarat nopeasti (juurisolmu on suojattu tahattomalta poistamiselta).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Poista valittu solmu ja sen alihaarat nopeasti (juurisolmu on suojattu tahattomalta poistamiselta).',
   'canvas.shortcutGuide.arrowNav': 'Navigointi nuolinäppäimillä',
   'canvas.shortcutGuide.selectNav': 'Valitse navigointi',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Alan johtava euklidisen geometrian laskentakone. Ladontatilasta riippumatta nuolinäppäimet hyppäävät automaattisesti lähimmän parhaan solmun kohdalle ja valitsevat sen kankaalla olevan solmun todellisten fyysisten kaksiulotteisten koordinaattien perusteella, mikä tuo saumattoman sukkulan tunteen kuin natiiviohjelmiston käyttäminen työpöydällä.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Alan johtava euklidisen geometrian laskentakone. Ladontatilasta riippumatta nuolinäppäimet hyppäävät automaattisesti lähimmän parhaan solmun kohdalle ja valitsevat sen kankaalla olevan solmun todellisten fyysisten kaksiulotteisten koordinaattien perusteella, mikä tuo saumattoman sukkulan tunteen kuin natiiviohjelmiston käyttäminen työpöydällä.',
   'canvas.shortcutGuide.cancel': 'Poista valinta/muokkaa',
   'canvas.shortcutGuide.cancelDesc': 'Poista valinta tai muokkaa yhdellä napsautuksella.',
   'canvas.shortcutGuide.undo': 'Kumoa muutokset',
@@ -164,8 +141,7 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Näytä/piilota viitevastaukset',
   'canvas.shortcutGuide.recalcLayout': 'Laske asettelu uudelleen',
   'canvas.shortcutGuide.multiSelect': 'Solmun monivalinta',
-  'canvas.shortcutGuide.multiSelectDesc':
-    'Vedä ja pudota valitaksesi useita solmuja osoitintilassa.',
+  'canvas.shortcutGuide.multiSelectDesc': 'Vedä ja pudota valitaksesi useita solmuja osoitintilassa.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl + vedä',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Canvas vedä',
@@ -179,8 +155,7 @@ export default {
   'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Säädä sijaintia vetämällä ja pudottamalla',
   'canvas.gestureGuide.dragDropHintLaptop': 'Vedä solmu, sininen pisteellinen laatikko',
-  'canvas.gestureGuide.dragDropHintTouch':
-    'Pitkä painallus ja vetäminen, sinisellä pisteellä oleva laatikko',
+  'canvas.gestureGuide.dragDropHintTouch': 'Pitkä painallus ja vetäminen, sinisellä pisteellä oleva laatikko',
   'canvas.gestureGuide.boxSelect': 'Box-select nodes',
   'canvas.gestureGuide.boxSelectHint': 'Drag to select',
   'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
@@ -269,26 +244,21 @@ export default {
   'canvas.share.sendFileDocx': '(.docx)',
   'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'tuoda',
-  'canvas.toolbar.importMg': 'Tuo kaaviotiedosto',
-  'canvas.toolbar.importHanddrawn': 'Kuvia/käsinpiirroksia',
   'canvas.toolbar.importExisting': 'Import existing diagram',
   'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
   'canvas.toolbar.importExistingMg': 'Import .mg',
   'canvas.toolbar.importExistingOther': 'Import from other software',
+  'canvas.toolbar.importMg': 'Tuo kaaviotiedosto',
+  'canvas.toolbar.importHanddrawn': 'Kuvia/käsinpiirroksia',
   'canvas.toolbar.importHanddrawnInvalidType': 'Valitse JPG-, PNG- tai WebP-kuva',
   'canvas.toolbar.importHanddrawnTooLarge': 'Kuva on liian suuri, enintään 10 Mt',
   'canvas.toolbar.importHanddrawnProgress': 'Käsinpiirustusten tunnistaminen...',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Tunnistettu ja rekonstruoitu muokattavaksi ajatuskartaksi',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'Käsin piirrettyä mielikarttaa ei tunnistettu, vaihda se kuvaksi, jolla on selkeämpi rakenne.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Käsin piirustuksen tunnistus epäonnistui, yritä uudelleen',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision mallin todennus epäonnistui: Tarkista, onko .env:n QWEN_API_KEY kelvollinen DashScope-avain',
+  'canvas.toolbar.importHanddrawnSuccess': 'Tunnistettu ja rekonstruoitu muokattavaksi ajatuskartaksi',
+  'canvas.toolbar.importHanddrawnNotDetected': 'Käsin piirrettyä mielikarttaa ei tunnistettu, vaihda se kuvaksi, jolla on selkeämpi rakenne.',
+  'canvas.toolbar.importHanddrawnFailed': 'Käsin piirustuksen tunnistus epäonnistui, yritä uudelleen',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision mallin todennus epäonnistui: Tarkista, onko .env:n QWEN_API_KEY kelvollinen DashScope-avain',
   'canvas.toolbar.importHanddrawnManualTitle': 'Manuaalinen vahvistus',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Vahvista tunnistettu kuvaketyyppi ja solmun teksti ja tuo se sitten kankaalle.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Vahvista tunnistettu kuvaketyyppi ja solmun teksti ja tuo se sitten kankaalle.',
   'canvas.toolbar.importHanddrawnManualType': 'Kuvan tyyppi',
   'canvas.toolbar.importHanddrawnManualImport': 'Tuo kangas',
   'canvas.toolbar.importHanddrawnManualCancel': 'Peruuttaa',
@@ -308,8 +278,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'syy',
   'canvas.toolbar.importHanddrawnFieldEffects': 'tulos',
   'canvas.toolbar.importHanddrawnFieldOutline': 'haara',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Jokaisella rivillä on yksi solmu, ja rivin kaksi ensimmäistä välilyöntiä edustavat seuraavaa tasoa.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Jokaisella rivillä on yksi solmu, ja rivin kaksi ensimmäistä välilyöntiä edustavat seuraavaa tasoa.',
   'canvas.toolbar.importHanddrawnFieldStep': 'askel',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'alavaihe',
   'canvas.toolbar.importHanddrawnAddStep': 'Lisää vaiheita',
@@ -318,8 +287,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'analoginen pari',
   'canvas.toolbar.importHanddrawnPairsHint': 'Jokainen rivi on kirjoitettu "vasen | oikea".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'suhde',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Jokainen rivi on kirjoitettu "aloituspiste | suhde | loppupiste".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Jokainen rivi on kirjoitettu "aloituspiste | suhde | loppupiste".',
   'canvas.toolbar.importSuccess': 'Kuvakkeen tuonti onnistui',
   'canvas.toolbar.flowStructureApplied': 'Rakennetila vaihdettu',
   'canvas.toolbar.flowStructureVertical': 'pystysuora asettelu',
@@ -355,19 +323,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Violetti',
   'canvas.toolbar.mindMapThemeRainbow': 'sateenkaaren oksa',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'klassinen',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Oikean kulman keskipiste · Pyöristetyn kulman taso 1 · Alleviivaus taso 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Oikean kulman keskipiste · Pyöristetyn kulman taso 1 · Alleviivaus taso 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'oikea kulma',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Oikean kulman keskipiste · Oikean kulman taso 1 · Oikean kulman taso 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Oikean kulman keskipiste · Oikean kulman taso 1 · Oikean kulman taso 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'kupla',
   'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Kuplakeskus · Kuplataso 1 · Alleviivaus taso 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Korostaa',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Oikean kulman keskipiste · Alleviivaus taso 1 · Alleviivaus taso 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Oikean kulman keskipiste · Alleviivaus taso 1 · Alleviivaus taso 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Pehmeästi pyöristetyt kulmat',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Filee keskipiste · Ellipsitaso 1 · Alleviivaus taso 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Filee keskipiste · Ellipsitaso 1 · Alleviivaus taso 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Tyylikäs Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klassinen Nordic Blue',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -403,19 +367,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI luotu',
   'canvas.toolbar.aiGenerateTooltip': 'Luo keskeisen teeman perusteella',
   'canvas.toolbar.personalKnowledge': 'henkilökohtainen tietopohja',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Valitse tälle kaaviolle henkilökohtainen tietokantakansio. Uusia kuvakkeita ei käytetä oletusarvoisesti.',
-  'canvas.knowledge.emptyIgnored':
-    'Tyhjät kansiot tai tiedostot, joita ei ole vielä käsitelty, eivät osallistu luomiseen.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Valitse tälle kaaviolle henkilökohtainen tietokantakansio. Uusia kuvakkeita ei käytetä oletusarvoisesti.',
+  'canvas.knowledge.emptyIgnored': 'Tyhjät kansiot tai tiedostot, joita ei ole vielä käsitelty, eivät osallistu luomiseen.',
   'canvas.toolbar.aiGenerating': 'Luodaan…',
   'canvas.toolbar.professionalContent.label': 'Ammattimainen sisältö',
-  'canvas.toolbar.professionalContent.tooltip':
-    'Valitse tekoälyn luomalle sisällölle yleisön vaikeusaste',
-  'canvas.toolbar.professionalContent.panelTitle':
-    'Toivottua ammattitaitoa tekoälyn luomassa sisällössä',
+  'canvas.toolbar.professionalContent.tooltip': 'Valitse tekoälyn luomalle sisällölle yleisön vaikeusaste',
+  'canvas.toolbar.professionalContent.panelTitle': 'Toivottua ammattitaitoa tekoälyn luomassa sisällössä',
   'canvas.toolbar.professionalContent.guideTitle': 'Valitse ensin yleisön vaikeusaste',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Napsauta tätä valitaksesi vaiheen tai kohtauksen, ja sisältö, kuten tekoälyn luominen, dialogin muutokset jne., järjestetään vaikeuden mukaan. Valinnan jälkeen painike saa akateemisen vaiheen tunnisteen.',
+  'canvas.toolbar.professionalContent.guideBody': 'Napsauta tätä valitaksesi vaiheen tai kohtauksen, ja sisältö, kuten tekoälyn luominen, dialogin muutokset jne., järjestetään vaikeuden mukaan. Valinnan jälkeen painike saa akateemisen vaiheen tunnisteen.',
   'canvas.toolbar.professionalContent.guideAction': 'valita',
   'canvas.toolbar.professionalContent.guideDismiss': 'tiesi',
   'canvas.toolbar.professionalContent.level.general.title': 'Universaali',
@@ -432,17 +391,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Käytännön skenaarioita',
   'canvas.toolbar.professionalContent.level.expert.title': 'asiantuntija',
   'canvas.toolbar.professionalContent.level.expert.description': 'Syvästi hienostunut',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'Myöhemmin tekoälyn luoma sisältö vastaa paremmin yleisön tietoisuustasoa "{level}"',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'Myöhemmin tekoälyn luoma sisältö on "universaalista" tyyliä ilman ylimääräisiä vaikeusrajoituksia.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Nykyisen sisällön vaikeusaste on "{current}"; Painan jatkossa "{next}" auttaakseni sinua sen luomisessa.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Nykyinen yleisö: {level} (alhaalta [Ammattimainen sisältö])',
+  'canvas.toolbar.professionalContent.notify.preference': 'Myöhemmin tekoälyn luoma sisältö vastaa paremmin yleisön tietoisuustasoa "{level}"',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Myöhemmin tekoälyn luoma sisältö on "universaalista" tyyliä ilman ylimääräisiä vaikeusrajoituksia.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Nykyisen sisällön vaikeusaste on "{current}"; Painan jatkossa "{next}" auttaakseni sinua sen luomisessa.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Nykyinen yleisö: {level} (alhaalta [Ammattimainen sisältö])',
   'canvas.toolbar.educationStage': 'akateeminen ajanjakso',
-  'canvas.toolbar.educationStageTooltip':
-    'Valitse akateeminen vaihe vaikuttaaksesi tekoälyn luoman sisällön syvyyteen.',
+  'canvas.toolbar.educationStageTooltip': 'Valitse akateeminen vaihe vaikuttaaksesi tekoälyn luoman sisällön syvyyteen.',
   'canvas.toolbar.educationStageClear': 'Universaali',
   'canvas.toolbar.educationStagePrimary': 'peruskoulu',
   'canvas.toolbar.educationStageMiddle': 'yläasteella',
@@ -468,15 +422,12 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Aihesolmun poistaminen epäonnistui',
   'canvas.toolbar.keepOneDifference': 'Säilytä ainakin yksi ero',
   'canvas.toolbar.keepOneSimilarity': 'Säilytä vähintään yksi samankaltaisuus',
-  'canvas.toolbar.keepOneSimilarityAndDifference':
-    'Säilytä vähintään yksi samankaltaisuus ja yksi ero',
+  'canvas.toolbar.keepOneSimilarityAndDifference': 'Säilytä vähintään yksi samankaltaisuus ja yksi ero',
   'canvas.toolbar.cannotGenerate': 'Luominen ei onnistu',
   'canvas.toolbar.causeAdded': 'Syy-solmu lisätty',
   'canvas.toolbar.childAdded': 'Lapsi lisätty',
-  'canvas.toolbar.collabAiBlocked':
-    'Yhteistyötilassa vain kuvakkeen omistaja voi käyttää tekoälyn luomista',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Tämä ominaisuus ei ole käytettävissä, kun liityt yhteistyöhön osallistuvana vieraana.',
+  'canvas.toolbar.collabAiBlocked': 'Yhteistyötilassa vain kuvakkeen omistaja voi käyttää tekoälyn luomista',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Tämä ominaisuus ei ole käytettävissä, kun liityt yhteistyöhön osallistuvana vieraana.',
   'canvas.toolbar.colorLabel': 'väri',
   'canvas.toolbar.conceptGeneration': 'luoda käsitteitä',
   'canvas.toolbar.conceptMapModesDev': 'Konseptikarttatilatoiminto on kehitteillä',
@@ -497,13 +448,11 @@ export default {
   'canvas.toolbar.exit': 'lopettaa',
   'canvas.toolbar.exitFullscreen': 'Poistu koko näytöstä',
   'canvas.toolbar.highlighter': 'korostuskynä',
-  'canvas.toolbar.highlighterTooltip':
-    'Lisää merkintöjä kankaalle ja tyhjennä ne automaattisesti, kun poistut esittelystä',
+  'canvas.toolbar.highlighterTooltip': 'Lisää merkintöjä kankaalle ja tyhjennä ne automaattisesti, kun poistut esittelystä',
   'canvas.toolbar.highlighterChooseColor': 'korostusväri',
   'canvas.toolbar.highlighterPaletteAria': 'Valitse korostusväri',
   'canvas.toolbar.insertEquation': 'Lisää kaava',
-  'canvas.toolbar.insertEquationTooltip':
-    'Lisää rivin kaava ($...$) kohdistimen kohdalle; jos et muokkaa, lisää valittuun solmuun',
+  'canvas.toolbar.insertEquationTooltip': 'Lisää rivin kaava ($...$) kohdistimen kohdalle; jos et muokkaa, lisää valittuun solmuun',
   'canvas.toolbar.insertEquationSelectNode': 'Valitse ensin solmu',
   'canvas.toolbar.insertEquationDialogTitle': 'Lisää kaava',
   'canvas.toolbar.insertEquationLoading': 'Ladataan yhtälöeditoria...',
@@ -537,7 +486,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'keskipiste',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A = πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C = 2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A = 1/2bh',
@@ -558,7 +507,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sinilause',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Kosini (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sini(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Kaksoiskulma',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Aritmeettinen läpäisytermi',
@@ -624,12 +573,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'lopettaa',
   'canvas.presentationTimer.startPresenting': 'aloita puhe',
   'canvas.presentationTimer.closeHud': 'Sulje ajastin',
-  'canvas.cachedResult.notice':
-    'Tallenna tulokset välimuistiin ja käytä toimintoa uudelleen saadaksesi uusia tuloksia',
+  'canvas.cachedResult.notice': 'Tallenna tulokset välimuistiin ja käytä toimintoa uudelleen saadaksesi uusia tuloksia',
   'canvas.classroomRemote.ariaLabel': 'Luokkahuoneen kelluva työkalu',
   'canvas.classroomRemote.formatPainter': 'Muotomaalari',
-  'canvas.classroomRemote.resetPosition':
-    'Kaksoisnapsauta otsikkopalkkia palauttaaksesi paikan ja koon',
+  'canvas.classroomRemote.resetPosition': 'Kaksoisnapsauta otsikkopalkkia palauttaaksesi paikan ja koon',
   'canvas.classroomRemote.resize': 'Muuta kokoa vetämällä',
   'canvas.classroomRemote.tabTopics': 'teema',
   'canvas.classroomRemote.tabView': 'näkymä',
@@ -644,8 +591,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Palauta oletusarvo',
   'canvas.classroomRemote.topicsTitle': 'Esiasetetut teemat',
   'canvas.presentation.learningSheetConfirmTitle': 'Esiintymään?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Olet edelleen muokkaamassa poistosulkukaaviota. Esitykseen osallistuminen lopettaa koverretun editoinnin ja koverrettu sisältö säilyy. Jatkaa?',
+  'canvas.presentation.learningSheetConfirmBody': 'Olet edelleen muokkaamassa poistosulkukaaviota. Esitykseen osallistuminen lopettaa koverretun editoinnin ja koverrettu sisältö säilyy. Jatkaa?',
   'canvas.presentation.learningSheetConfirmProceed': 'Mene näyttelemään',
   'canvas.presentationContextMenu.laserPointer': 'laserosoitin',
   'canvas.presentationContextMenu.spotlight': 'valokeilassa',
@@ -703,8 +649,7 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'Kirjoita ensin kelvollinen aiheteksti solmulle',
   'canvas.subgraphPreview.topicNodeNotSupported': 'Valitse haarasolmut luodaksesi alikaavioita',
   'canvas.subgraphPreview.historyLabel': 'Älykäs aligraafien luominen',
-  'canvas.toolbar.formatBrushActivated':
-    'Tyyli on kopioitu, napsauta kohdesolmua kerran ottaaksesi sen käyttöön. Kaksoisnapsauta Format Painteriä käyttääksesi sitä jatkuvasti (Esc tai napsauta tyhjää kohtaa peruuttaaksesi)',
+  'canvas.toolbar.formatBrushActivated': 'Tyyli on kopioitu, napsauta kohdesolmua kerran ottaaksesi sen käyttöön. Kaksoisnapsauta Format Painteriä käyttääksesi sitä jatkuvasti (Esc tai napsauta tyhjää kohtaa peruuttaaksesi)',
   'canvas.toolbar.formatBrushApplied': '{count} solmuissa käytetty muoto',
   'canvas.toolbar.formatBrushApplyFailed': 'Muotoilua ei voi käyttää valittuihin solmuihin',
   'canvas.toolbar.formatBrushCancelled': 'Muotoiltu sivellin peruutettu',
@@ -715,19 +660,15 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Asettelun suunta vaihdettu',
   'canvas.toolbar.learningSheetRestored': 'Opintolehti on palautettu',
   'canvas.toolbar.moreAppConceptMapModes': 'käsitekarttakuvio',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'Tällä hetkellä vakiotila, lisää tiloja julkaistaan ​​pian',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'Tällä hetkellä vakiotila, lisää tiloja julkaistaan ​​pian',
   'canvas.toolbar.moreAppLearningSheet': 'Ontto sulkukaavio',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Jätä se satunnaisesti tyhjäksi, se on hyvä tapa tutkia ja arvioida',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Jätä se satunnaisesti tyhjäksi, se on hyvä tapa tutkia ja arvioida',
   'canvas.toolbar.moreAppWaterfall': 'AI aivoriihi',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Valitse eräsolmujen joukosta tehdäksesi hajaantuneen ja konvergentin ajattelun selkeäksi',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Valitse eräsolmujen joukosta tehdäksesi hajaantuneen ja konvergentin ajattelun selkeäksi',
   'canvas.toolbar.moreAppSnapshot': 'Tilannekuva',
   'canvas.toolbar.moreAppSnapshotDesc': 'Tallenna versio nykyisestä kuvakkeesta (enintään 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'kääntää',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Käytä tekoälyä kääntääksesi kaikki kaavion solmu- ja yhteystunnisteet nykyisen käyttöliittymän kielen mukaan',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Käytä tekoälyä kääntääksesi kaikki kaavion solmu- ja yhteystunnisteet nykyisen käyttöliittymän kielen mukaan',
   'canvas.toolbar.translateLabelTitle': 'Käännöskuvake',
   'canvas.toolbar.translateLabelSource': 'Käännettävät tunnisteet ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'kohdekieli',
@@ -739,32 +680,23 @@ export default {
   'canvas.toolbar.translateLabelAndMore': '{n} tuotetta ei näytetä...',
   'canvas.toolbar.translateLabelInProgress': 'Käännetään kuvaketta…',
   'canvas.toolbar.translateLabelBannerTitle': 'Käännöskuvake',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Nykyistä käyttöliittymän kieltä ei tueta käännöskohteena, ja englanninkielistä tulostusta käytetään.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Nykyistä käyttöliittymän kieltä ei tueta käännöskohteena, ja englanninkielistä tulostusta käytetään.',
   'canvas.toolbar.translateLabelFailed': 'Käännös epäonnistui, yritä myöhemmin uudelleen',
   'canvas.toolbar.translateLabelDone': 'Käännös valmis',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtuaalinen näppäimistö',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'Englanti-näytöllinen näppäimistö; kiinalle ja muille kielille, käytä järjestelmän syöttötapaa',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Englanti-näytöllinen näppäimistö; kiinalle ja muille kielille, käytä järjestelmän syöttötapaa',
   'canvas.toolbar.virtualKeyboardClose': 'Sulje näppäimistö',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Solmun valitseminen ja sen syöttäminen suoraan tyhjentää alkuperäisen sisällön; Voit myös aloittaa muokkauksen kaksoisnapsauttamalla tarraa.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Solmun valitseminen ja sen syöttäminen suoraan tyhjentää alkuperäisen sisällön; Voit myös aloittaa muokkauksen kaksoisnapsauttamalla tarraa.',
   'canvas.toolbar.virtualKeyboardIme': 'Järjestelmän syöttötapa',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Käytä syöttämiseen fyysistä näppäimistöä tai järjestelmän näppäimistöä. Ehdokasikkuna saadaan järjestelmän syöttötavalla.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Käytä syöttämiseen fyysistä näppäimistöä tai järjestelmän näppäimistöä. Ehdokasikkuna saadaan järjestelmän syöttötavalla.',
   'canvas.toolbar.snapshotSaveFirst': 'Tallenna kuvake ensin ja ota sitten tilannekuva',
   'canvas.toolbar.snapshotTaken': 'Tilannekuva {n} tallennettu',
   'canvas.toolbar.snapshotFailed': 'Tilannekuvan tallennus epäonnistui, yritä uudelleen',
-  'canvas.toolbar.snapshotTooLarge':
-    'Tilannekuva on liian suuri (enintään {max} kt). Yksinkertaista kuvan sisältöä ja yritä uudelleen.',
-  'canvas.toolbar.snapshotRateLimited':
-    'Snapshot-toiminto on liian usein, yritä myöhemmin uudelleen.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Kuvaketta ei löydy. Päivitä sivu tai avaa kirjastosta.',
-  'canvas.library.diagramNotFound':
-    'Kuvaketta ei löydy, se on saatettu poistaa. Avaa muut kartat galleriasta.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Nykyistä karttaa ei voi tallentaa ennen vaihtamista. Pysy täällä ja yritä uudelleen.',
+  'canvas.toolbar.snapshotTooLarge': 'Tilannekuva on liian suuri (enintään {max} kt). Yksinkertaista kuvan sisältöä ja yritä uudelleen.',
+  'canvas.toolbar.snapshotRateLimited': 'Snapshot-toiminto on liian usein, yritä myöhemmin uudelleen.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Kuvaketta ei löydy. Päivitä sivu tai avaa kirjastosta.',
+  'canvas.library.diagramNotFound': 'Kuvaketta ei löydy, se on saatettu poistaa. Avaa muut kartat galleriasta.',
+  'canvas.library.saveBeforeSwitchFailed': 'Nykyistä karttaa ei voi tallentaa ennen vaihtamista. Pysy täällä ja yritä uudelleen.',
   'canvas.toolbar.snapshotConflict': 'Tilannekuvaa ei voi tallentaa (ristiriita). Yritä uudelleen.',
   'canvas.toolbar.newAssociation': 'Uusi assosiaatio',
   'canvas.toolbar.newAttribute': 'uusia kiinteistöjä',
@@ -791,26 +723,19 @@ export default {
   'canvas.toolbar.delete': 'poistaa',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Valitse ensin haara tai alisolmu',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Valitse luokka tai alanimikkeen solmu (aiheen solmuja ei voi poistaa)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Valitse ensin syy- tai tulossolmu (älä valitse välitapahtumaa) ja lisää sitten samaan sarakkeeseen painamalla Enter',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Valitse luokka tai merkintä luokan alta lisätäksesi alakohteita tai valitse aihe lisätäksesi uuden luokan',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Valitse luokka tai alanimikkeen solmu (aiheen solmuja ei voi poistaa)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Valitse ensin syy- tai tulossolmu (älä valitse välitapahtumaa) ja lisää sitten samaan sarakkeeseen painamalla Enter',
+  'canvas.toolbar.selectTreeBranchForChild': 'Valitse luokka tai merkintä luokan alta lisätäksesi alakohteita tai valitse aihe lisätäksesi uuden luokan',
   'canvas.toolbar.selectNodesFirst': 'Valitse solmu ja toimi',
   'canvas.toolbar.nodeStyleFollow': 'seuraa solmua',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Kun se on käytössä, solmun tyylipalkki seuraa valittua solmua; kun se on sammutettu, se on piilotettu.',
+  'canvas.toolbar.nodeStyleFollowHint': 'Kun se on käytössä, solmun tyylipalkki seuraa valittua solmua; kun se on sammutettu, se on piilotettu.',
   'canvas.toolbar.selectNodesToDelete': 'Valitse ensin poistettava solmu',
   'canvas.toolbar.selectPartForSubpart': 'Valitse ensin solmu, johon haluat lisätä alaosion',
   'canvas.toolbar.selectNodeForNextLevel': 'Valitse solmu lisätäksesi seuraavan tason ensin',
-  'canvas.toolbar.selectPartThenEnter':
-    'Valitse joitakin solmuja ja lisää alaosia painamalla Enter',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Valitse samankaltaisuus- tai erosolmu (aiheen solmuja ei voi poistaa)',
+  'canvas.toolbar.selectPartThenEnter': 'Valitse joitakin solmuja ja lisää alaosia painamalla Enter',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Valitse samankaltaisuus- tai erosolmu (aiheen solmuja ei voi poistaa)',
   'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Valitse ensin samankaltaisuus- tai erosolmu',
-  'canvas.toolbar.selectStepForSubstep':
-    'Valitse ensin askelsolmu, johon haluat lisätä alivaiheita',
+  'canvas.toolbar.selectStepForSubstep': 'Valitse ensin askelsolmu, johon haluat lisätä alivaiheita',
   'canvas.toolbar.similarityWithIndex': 'Samankaltaisuudet {n}',
   'canvas.toolbar.stepAdded': 'Vaihe lisätty',
   'canvas.toolbar.styleApplied': 'Tyyli käytössä',
@@ -858,11 +783,9 @@ export default {
   'canvas.topBar.resetTemplate': 'Palauta oletusmalli',
   'canvas.topBar.resetCanvas': 'nollaa kangas',
   'canvas.topBar.schoolCollab': 'Yhteistyö kampuksella',
-  'canvas.topBar.zhihuiUnavailable':
-    'Älykkäät piirustuskaaviot eivät ole tällä hetkellä saatavilla',
+  'canvas.topBar.zhihuiUnavailable': 'Älykkäät piirustuskaaviot eivät ole tällä hetkellä saatavilla',
   'canvas.topBar.zhihuiNeedMindmap': 'Kuva tukee vain mielenkartoitusta',
-  'canvas.topBar.zhihuiSaveFailed':
-    'Kartan tallentaminen epäonnistui, eikä luotua karttaa voi avata.',
+  'canvas.topBar.zhihuiSaveFailed': 'Kartan tallentaminen epäonnistui, eikä luotua karttaa voi avata.',
   'canvas.topBar.sharedCollab': 'Tee yhteistyötä yhdessä',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Suorat tekstitykset (mikrofoni)',
@@ -883,20 +806,16 @@ export default {
   'canvas.translation.stop': 'Lopeta käännös',
   'canvas.topBar.snapshotRecallTooltip': 'Palauta tilannekuva {n}',
   'canvas.topBar.snapshotRecallTitle': 'Palauta tilannekuva',
-  'canvas.topBar.snapshotRecallConfirm':
-    'Palautetaanko tilannekuva {n}? Nykyiset muutokset korvataan.',
+  'canvas.topBar.snapshotRecallConfirm': 'Palautetaanko tilannekuva {n}? Nykyiset muutokset korvataan.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'toipua',
   'canvas.topBar.snapshotRecallCancelBtn': 'Peruuttaa',
   'canvas.topBar.snapshotRecallHistory': 'Tilannekuva {n} ennen palautusta',
   'canvas.topBar.snapshotRecallFailed': 'Tilannekuvan palautus epäonnistui, yritä uudelleen',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'Tallenna kuvake ensin galleriaan ja palauta sitten tilannekuva.',
-  'canvas.topBar.snapshotRecallNoType':
-    'Kuvaketyyppi ei ole vielä valmis, yritä myöhemmin uudelleen.',
+  'canvas.topBar.snapshotRecallNoDiagram': 'Tallenna kuvake ensin galleriaan ja palauta sitten tilannekuva.',
+  'canvas.topBar.snapshotRecallNoType': 'Kuvaketyyppi ei ole vielä valmis, yritä myöhemmin uudelleen.',
   'canvas.topBar.snapshotDeleted': 'Poistettu tilannekuva {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Tilannekuvan poistaminen epäonnistui. Yritä uudelleen',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'Palauta tilannekuva napsauttamalla {n} · Ctrl+napsauta poistaaksesi',
+  'canvas.topBar.snapshotBadgeTooltip': 'Palauta tilannekuva napsauttamalla {n} · Ctrl+napsauta poistaaksesi',
   'canvas.topBar.snapshotRecallingTooltip': 'Palautetaan tilannekuvaa {n}…',
   'canvas.zoomControls.exitFullscreen': 'Poistu koko näytöstä',
   'canvas.zoomControls.fitCanvas': 'Mukauta kankaalle',
@@ -950,8 +869,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'haara',
   'canvas.mindMapSlideOverlay.region': 'Diaesityksen ohjaus',
   'canvas.mindMapSlideOverlay.progress': 'Dian edistyminen, hyppää napsauttamalla',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Napsauta kankaalla tai paina Välilyönti/→ Seuraava sivu · ← Edellinen sivu · Aloitus/Lopeta aloitussivu/Loppusivu · Esc poistuaksesi diaesityksestä',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Napsauta kankaalla tai paina Välilyönti/→ Seuraava sivu · ← Edellinen sivu · Aloitus/Lopeta aloitussivu/Loppusivu · Esc poistuaksesi diaesityksestä',
   'canvas.mindMapSlideOverlay.exit': 'Lopeta diaesitys',
   'canvas.mindMapSlideOverlay.collapse': 'Tiivistä ohjauspalkki',
   'canvas.mindMapSlideOverlay.expand': 'Laajenna ohjauspalkki',
@@ -962,21 +880,16 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Tiivistä verkkoyhteistyötä',
   'canvasPage.collaborationFooter': 'Yhteistyö verkossa',
   'canvasPage.collaborationFooterOwner': 'Verkkoyhteistyö: {username}',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    'Käyttäjän {username} kaavio «{diagramTitle}» — yhteistyö',
+  'canvasPage.collaborationFooterOwnerDiagram': 'Käyttäjän {username} kaavio «{diagramTitle}» — yhteistyö',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Verkkoyhteistyö',
-  'canvasPage.collaborationFooterSchool':
-    'Kampuksella on käynnissä yhteistyö – kollegat voivat liittyä keskusteluluettelosta.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Kampusyhteistyö "{diagramTitle}" on käynnissä - kollegat voivat liittyä keskusteluluettelosta.',
-  'canvasPage.collabRoomIdleEnding':
-    'Kuvakkeiden yhteistyö päättyy automaattisesti, kun se on ollut käyttämättömänä noin {seconds} sekuntia - kuvakkeiden muokkaaminen voi viivästyä',
+  'canvasPage.collaborationFooterSchool': 'Kampuksella on käynnissä yhteistyö – kollegat voivat liittyä keskusteluluettelosta.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Kampusyhteistyö "{diagramTitle}" on käynnissä - kollegat voivat liittyä keskusteluluettelosta.',
+  'canvasPage.collabRoomIdleEnding': 'Kuvakkeiden yhteistyö päättyy automaattisesti, kun se on ollut käyttämättömänä noin {seconds} sekuntia - kuvakkeiden muokkaaminen voi viivästyä',
   'conceptMap.focus.noResult': 'Ei tuloksia',
   'conceptMap.focus.validationRequestFailed': 'Vahvistuspyyntö epäonnistui',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Muut mahdolliset tämän aiheen ulottuvuudet:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
-    'Muita mahdollisia analogioita tälle aiheelle:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Muita mahdollisia analogioita tälle aiheelle:',
   'diagram.alternativeDimensions.treeMapTitle': 'Muut mahdolliset tämän aiheen luokitusmitat:',
   'diagram.bridgeMap.alternativesEmpty': '[Vaihtoehtoiset suhteet näytetään täällä]',
   'diagram.conceptMap.focusQuestionPrefix': 'Tarkennuskysymys: ',
@@ -1002,8 +915,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Solmutoiminnon lisääminen on kehitteillä',
   'diagram.contextMenu.paste': 'Liitä',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Luo ensin kuvake',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'Valitse ensin samankaltaisuus- tai erosolmu',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Valitse ensin samankaltaisuus- tai erosolmu',
   'diagram.defaultNewConcept': 'uusi konsepti',
   'diagram.dimension.classificationAz': 'Luokitteluperuste',
   'diagram.dimension.classificationEn': 'Luokitteluperuste',
@@ -1028,45 +940,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Tiivistä työkalupalkki',
   'canvas.mindMapSideToolbar.outline': 'hierarkkinen ääriviiva',
   'canvas.mindMapSideToolbar.waterfall': 'AI aivoriihi',
-  'canvas.mindMapWaterfall.panelHint':
-    'Valitse solmu haaraehdotusten luomiseksi ja lisää ne vetämällä ne kankaalle.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Ei vielä ehdotuksia. Valitse ensin kankaalle solmu tai luo uudelleen napsauttamalla.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Napsauta monivalinta ja vedä se karttasolmuun lisättäväksi; vetämällä se tyhjään tilaan lisätäksesi sen ensimmäisen tason haaraksi.',
+  'canvas.mindMapWaterfall.panelHint': 'Valitse solmu haaraehdotusten luomiseksi ja lisää ne vetämällä ne kankaalle.',
+  'canvas.mindMapWaterfall.emptyHint': 'Ei vielä ehdotuksia. Valitse ensin kankaalle solmu tai luo uudelleen napsauttamalla.',
+  'canvas.mindMapWaterfall.dragHint': 'Napsauta monivalinta ja vedä se karttasolmuun lisättäväksi; vetämällä se tyhjään tilaan lisätäksesi sen ensimmäisen tason haaraksi.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Vedä solmuja tekoälyn aivoriihistä',
-  'canvas.mindMapOneSentence.intro':
-    'Syötä aihe tai kuvaile rakenteellisia vaatimuksia, kuten haarojen lukumäärä, luokitusmitat, askelmat jne.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Esimerkiksi: Pekingin kolmen päivän kiertuesuunnitelma, neljä haaraa: vaatteet, ruoka, majoitus ja kuljetus',
+  'canvas.mindMapOneSentence.intro': 'Syötä aihe tai kuvaile rakenteellisia vaatimuksia, kuten haarojen lukumäärä, luokitusmitat, askelmat jne.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Esimerkiksi: Pekingin kolmen päivän kiertuesuunnitelma, neljä haaraa: vaatteet, ruoka, majoitus ja kuljetus',
   'canvas.mindMapOneSentence.examplesTitle': 'Suositeltava inspiraatio',
   'canvas.mindMapOneSentence.generateButton': 'Aloita luominen',
-  'canvas.mindMapOneSentence.example1':
-    'Pekingin kolmen päivän matkasuunnitelma, neljä haaraa: vaatteet, ruoka, majoitus ja kuljetus',
-  'canvas.mindMapOneSentence.example2':
-    'Käytä SWOT-analyysiä "uuden tuotteen lanseeraukseen": vahvuuksia, heikkouksia, mahdollisuuksia, uhkia',
-  'canvas.mindMapOneSentence.example3':
-    'Peruskoulun luonnontieteiden luokka "Veden kolme tilamuutosta", yksinkertainen kieli, enintään 6 sanaa tasoa kohden',
+  'canvas.mindMapOneSentence.example1': 'Pekingin kolmen päivän matkasuunnitelma, neljä haaraa: vaatteet, ruoka, majoitus ja kuljetus',
+  'canvas.mindMapOneSentence.example2': 'Käytä SWOT-analyysiä "uuden tuotteen lanseeraukseen": vahvuuksia, heikkouksia, mahdollisuuksia, uhkia',
+  'canvas.mindMapOneSentence.example3': 'Peruskoulun luonnontieteiden luokka "Veden kolme tilamuutosta", yksinkertainen kieli, enintään 6 sanaa tasoa kohden',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Lisää kiinalainen haara',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Muuta juomaanalyysi juomaanalyysiksi',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Vaihda 2.1 vihreään teehen',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'Kun olet aktivoinut numeron, voit sanoa "Muuta 2.1 to..." "Vaihda 2nd to..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Kun olet aktivoinut numeron, voit sanoa "Muuta 2.1 to..." "Vaihda 2nd to..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Teema vaihtuu teeksi',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Poista juoma-analyysihaara',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Täydennä Kiinan haara',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Auta minua täydentämään karttaa',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Muuta ammatillinen sisältö yleiseksi, peruskouluksi, yläasteeksi, lukioksi, korkeakouluksi, aikuiseksi tai asiantuntijaksi',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'Ammattimainen sisältö muutettu muotoon {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Seitsemäs taso on yhdenmukainen alaosassa olevan "ammattimaisen sisällön" kanssa',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Ota käyttöön numerot, kiina, ympyrät, kirjaimet tai lukunumerot',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Muuta ammatillinen sisältö yleiseksi, peruskouluksi, yläasteeksi, lukioksi, korkeakouluksi, aikuiseksi tai asiantuntijaksi',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Ammattimainen sisältö muutettu muotoon {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Seitsemäs taso on yhdenmukainen alaosassa olevan "ammattimaisen sisällön" kanssa',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Ota käyttöön numerot, kiina, ympyrät, kirjaimet tai lukunumerot',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Ota {style} numero käyttöön',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'Voit sanoa "ota digitaalinen numerointi käyttöön" "ota käyttöön kiinalainen numerointi"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Voit sanoa "ota digitaalinen numerointi käyttöön" "ota käyttöön kiinalainen numerointi"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'määrä',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'kiinalainen',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'ympyrä',
@@ -1076,8 +974,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Piilotettu numero',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Selitä tämä Kiinan haara',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Esittele tämä solmu',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'Voit sanoa "Explain China" ja "Introduce this node"; solmun valinnan jälkeen voit myös sanoa "Introduce this".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Voit sanoa "Explain China" ja "Introduce this node"; solmun valinnan jälkeen voit myös sanoa "Introduce this".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Solmun käyttöopas',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Tiivistä solmun käyttöopas',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'nimellä',
@@ -1088,88 +985,55 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Äänisyöttö',
   'canvas.mindMapOneSentence.photoButton': 'Lataa kuvia',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Kuvia',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Tallenna kuvake galleriaan ennen kuvan lataamista.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Tallenna kuvake galleriaan ennen kuvan lataamista.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Valitse JPG-, PNG- tai WebP-kuva.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Kuva on liian suuri, enintään 10 Mt.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'mielen kartta',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Käsin piirretty ajatuskartta "{topic}" havaittu. Uudelleen rakennettu kankaalle, rakenteen ääriviivat tallennettu asiakirjan yhteenvetoon.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Käsin piirretty ajatuskartta "{topic}" havaittu. Uudelleen rakennettu alkuperäiseen kankaaseen, rakenteen ääriviivat tallennettu asiakirjan yhteenvetoon. Gallerian synkronointi ei ole valmis, tallenna tai yritä uudelleen.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Tunnistettu kuvateksti:\n{excerpt}\n\nKoko teksti on tallennettu asiakirjan yhteenvetoon.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Käsin piirretty ajatuskartta "{topic}" havaittu. Uudelleen rakennettu kankaalle, rakenteen ääriviivat tallennettu asiakirjan yhteenvetoon.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Käsin piirretty ajatuskartta "{topic}" havaittu. Uudelleen rakennettu alkuperäiseen kankaaseen, rakenteen ääriviivat tallennettu asiakirjan yhteenvetoon. Gallerian synkronointi ei ole valmis, tallenna tai yritä uudelleen.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Tunnistettu kuvateksti:\n{excerpt}\n\nKoko teksti on tallennettu asiakirjan yhteenvetoon.',
   'canvas.mindMapOneSentence.photoFailed': 'Kuvaa ei voi käsitellä.',
-  'canvas.mindMapOneSentence.micDenied':
-    'Mikrofoni ei ole käytettävissä, tarkista selaimen käyttöoikeudet',
+  'canvas.mindMapOneSentence.micDenied': 'Mikrofoni ei ole käytettävissä, tarkista selaimen käyttöoikeudet',
   'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
   'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Hei, kerro minulle, minkä mielikuvan haluat piirtää, tai anna minun auttaa sinua muokkaamaan sitä myöhemmin.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Hei, kerro minulle, minkä mielikuvan haluat piirtää, tai anna minun auttaa sinua muokkaamaan sitä myöhemmin.',
   'canvas.mindMapOneSentence.switchDiagramType': 'OK, vaihdetaan {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'OK, luodaan karttaa...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Kartta on luotu. Jatka kirjoittamista muokataksesi haaraa tai solmua.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Kartan luominen epäonnistui, yritä uudelleen tai muuta kuvausta.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Muokkausta ei voi suorittaa loppuun, yritä uudelleen toisella sanalla.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Tämä muutos ei tullut voimaan kankaalla (se on saattanut vanhentua tai muutosta ei ole tehty), yritä uudelleen.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvas ei vahvistanut tätä muutosta, ja kartta on säilynyt ennallaan.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Paikallista tiedostoa on muokattu, mutta synkronointi epäonnistui. Yritä myöhemmin uudelleen.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Kanvassynkronointi epäonnistui, yritä myöhemmin uudelleen.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Kankaan synkronointi epäonnistui ({detail}), yritä myöhemmin uudelleen.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Karttaa luodaan. Odota, kunnes se on valmis, ennen kuin teet muutoksia.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'Kohteen {models} tuloksia luodaan edelleen, ja pyyntösi suoritetaan automaattisesti valmistumisen jälkeen.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Muiden mallien tuloksia luodaan edelleen, ja pyyntösi suoritetaan automaattisesti valmistumisen jälkeen.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Muut mallit ovat valmistuneet ja jatkavat pyyntösi toteuttamista...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Kartta on luotu. Jatka kirjoittamista muokataksesi haaraa tai solmua.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Kartan luominen epäonnistui, yritä uudelleen tai muuta kuvausta.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Muokkausta ei voi suorittaa loppuun, yritä uudelleen toisella sanalla.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Tämä muutos ei tullut voimaan kankaalla (se on saattanut vanhentua tai muutosta ei ole tehty), yritä uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas ei vahvistanut tätä muutosta, ja kartta on säilynyt ennallaan.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Paikallista tiedostoa on muokattu, mutta synkronointi epäonnistui. Yritä myöhemmin uudelleen.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Kanvassynkronointi epäonnistui, yritä myöhemmin uudelleen.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Kankaan synkronointi epäonnistui ({detail}), yritä myöhemmin uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Karttaa luodaan. Odota, kunnes se on valmis, ennen kuin teet muutoksia.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Kohteen {models} tuloksia luodaan edelleen, ja pyyntösi suoritetaan automaattisesti valmistumisen jälkeen.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Muiden mallien tuloksia luodaan edelleen, ja pyyntösi suoritetaan automaattisesti valmistumisen jälkeen.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Muut mallit ovat valmistuneet ja jatkavat pyyntösi toteuttamista...',
   'canvas.mindMapOneSentence.requestQueued': 'Jonotus',
   'canvas.mindMapOneSentence.requestFailed': 'Ei valmis',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'Sinulla ei tällä hetkellä ole lupaa muokata tätä karttaa.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Kartta on juuri päivitetty ja tämä muutos on vanhentunut. Ilmoita muutoksesi uudelleen.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Tämä muutos on aikakatkaissut, eikä karttaa ehkä ole päivitetty. Yritä uudelleen.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Muokattavaa kangasta ei löydy tällä hetkellä. Varmista, että kangas on auki, ja yritä uudelleen.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Valitettavasti solmua ei voitu lisätä. Vahvista nimi ja yritä uudelleen.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Valitettavasti solmua ei voi muokata. Vahvista nimi ja yritä uudelleen.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Valitettavasti aihetta ei voitu päivittää. Yritä uudelleen.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Valitettavasti solmua ei voitu poistaa. Vahvista nimi ja yritä uudelleen.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Valitettavasti tälle haaralle ei ole automaattista täydennystä. Voit sanoa "automaattinen täydennys" uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Sinulla ei tällä hetkellä ole lupaa muokata tätä karttaa.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Kartta on juuri päivitetty ja tämä muutos on vanhentunut. Ilmoita muutoksesi uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Tämä muutos on aikakatkaissut, eikä karttaa ehkä ole päivitetty. Yritä uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Muokattavaa kangasta ei löydy tällä hetkellä. Varmista, että kangas on auki, ja yritä uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Valitettavasti solmua ei voitu lisätä. Vahvista nimi ja yritä uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Valitettavasti solmua ei voi muokata. Vahvista nimi ja yritä uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Valitettavasti aihetta ei voitu päivittää. Yritä uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Valitettavasti solmua ei voitu poistaa. Vahvista nimi ja yritä uudelleen.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Valitettavasti tälle haaralle ei ole automaattista täydennystä. Voit sanoa "automaattinen täydennys" uudelleen.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Tämä haara on valmis.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Nämä haarat on saatu valmiiksi.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Jotkut haarat on saatu valmiiksi, kun taas toiset eivät. Voit sanoa "automaattinen täydennys" uudelleen.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Jotkut haarat on saatu valmiiksi, kun taas toiset eivät. Voit sanoa "automaattinen täydennys" uudelleen.',
   'canvas.mindMapOneSentence.kittyWorking': 'OK, käsitellään...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty ei ole tällä hetkellä tavoitettavissa. Varmista, että FEATURE_KITTY_AGENT on päällä.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Ei voi muodostaa yhteyttä Canvas Kittyyn tällä hetkellä. Varmista, että kartta on auki tietokoneella, ja yritä uudelleen.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty ei ole tällä hetkellä tavoitettavissa. Varmista, että FEATURE_KITTY_AGENT on päällä.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Ei voi muodostaa yhteyttä Canvas Kittyyn tällä hetkellä. Varmista, että kartta on auki tietokoneella, ja yritä uudelleen.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Valitse yksi',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Matkapuhelin Kitty on havaittu ja muodostaa yhteyden tähän kuvaan. Paina ja pidä painettuna puhuaksesi tai kirjoittaaksesi matkapuhelimellasi. Kirjoittaminen tietokoneella on keskeytetty.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty avasi toisen kartan matkapuhelimessaan. Synkronoi se puhelimellasi tai avaa kartta tästä.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Matkapuhelin Kitty on havaittu ja muodostaa yhteyden tähän kuvaan. Paina ja pidä painettuna puhuaksesi tai kirjoittaaksesi matkapuhelimellasi. Kirjoittaminen tietokoneella on keskeytetty.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty avasi toisen kartan matkapuhelimessaan. Synkronoi se puhelimellasi tai avaa kartta tästä.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Kirjoita Kitty puhelimellasi…',
   'canvas.mindMapNodeExplain.titleFallback': 'Solmun selitys',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'Ei voi selittää tällä hetkellä, yritä myöhemmin uudelleen.',
+  'canvas.mindMapNodeExplain.requestFailed': 'Ei voi selittää tällä hetkellä, yritä myöhemmin uudelleen.',
   'canvas.mindMapNodeExplain.thinking': 'Ajattelu',
   'canvas.mindMapNodeExplain.thinkingDone': 'Loppunut ajattelu',
   'canvas.mindMapNodeExplain.pageStats': 'Löytyi {found} sivua, luettu {fetched} sivua',
@@ -1186,21 +1050,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Keskusteluhistoria',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Tiedoston lataus',
   'canvas.mindMapDocumentSummary.tabPaste': 'Tekstin liittäminen',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Liitä paperit, muistiinpanot tai kokouspöytäkirjat, niin tarkennamme rakennetta ja luomme ajatuskartan.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Liitä paperit, muistiinpanot tai kokouspöytäkirjat, niin tarkennamme rakennetta ja luomme ajatuskartan.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Keskusteluhistoria',
   'canvas.mindMapDocumentSummary.intro': 'Jalostaa ydinpisteitä ja luoda tarkempia ajatuskarttoja',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Lataa tiedosto napsauttamalla',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Tukee PDF, Word, PPT, Excel, tekstiä, kuvia, ääntä; vain purettu Markdown säilytetään',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Tukee PDF, Word, PPT, Excel, tekstiä, kuvia, ääntä; vain purettu Markdown säilytetään',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Tätä tiedostotyyppiä ei tueta',
   'canvas.mindMapDocumentSummary.saveContent': 'Tallenna sisältö',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Tartu ja säästä',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Indeksoidaan verkkosisältöä...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Liitä julkisen verkkosivun linkki, niin yritämme parhaamme indeksoida tekstin ja tallentaa sen Markdown-nimellä.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'Palvelin indeksoi linkin liittämisen suoraan, eikä kirjautumistilaasi voida käyttää. Joitakin kirjautumista tai käyttöoikeuksia vaativia sivuja ei välttämättä kaapata kokonaan. Täydellisen verkkosivun tilannekuvan saat käyttämällä Chrome-laajennusta.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Liitä julkisen verkkosivun linkki, niin yritämme parhaamme indeksoida tekstin ja tallentaa sen Markdown-nimellä.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Palvelin indeksoi linkin liittämisen suoraan, eikä kirjautumistilaasi voida käyttää. Joitakin kirjautumista tai käyttöoikeuksia vaativia sivuja ei välttämättä kaapata kokonaan. Täydellisen verkkosivun tilannekuvan saat käyttämällä Chrome-laajennusta.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Lataa Chrome-laajennus',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Puretaan…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Valmisteilla…',
@@ -1209,25 +1069,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Kuvatekstiä tunnistetaan...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Transkriptoidaan ääntä…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Poimintatuloksia tallennetaan…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Lataaminen uudelleen korvaa tämän kuvan nykyisen ainoan lähteen',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Lataaminen uudelleen korvaa tämän kuvan nykyisen ainoan lähteen',
   'canvas.mindMapDocumentSummary.fromSource': 'Lähettäjä {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Poista lähde',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Lähde on poistettu ja voidaan ladata uudelleen',
   'canvas.mindMapDocumentSummary.extractStarted': 'Poimitaan sisältöä...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Tekstiä ei voi purkaa tästä tiedostosta',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown on valmis. Mielikarttoja voidaan luoda tai lähde voidaan poistaa ja ladata uudelleen.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Poista tämä lähde ennen kuin lataat, liität tai liität verkkolinkin uudelleen.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Lataa tiedostonlukutyökalu, anna pariliitoskoodi ja lähetä WeChat- tai DingTalk-chat-historia tähän kaavioon.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown on valmis. Mielikarttoja voidaan luoda tai lähde voidaan poistaa ja ladata uudelleen.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Poista tämä lähde ennen kuin lataat, liität tai liität verkkolinkin uudelleen.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Lataa tiedostonlukutyökalu, anna pariliitoskoodi ja lähetä WeChat- tai DingTalk-chat-historia tähän kaavioon.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Keskusteluhistoria vastaanotettu',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Chat-historia on tallennettu, ja se voidaan luoda napsauttamalla',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Chat-historia on tallennettu, ja se voidaan luoda napsauttamalla',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indeksoitu {completed}/{total} lähdettä',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Ei vielä lähdettä, lisää se alla olevaan välilehteen.',
+  'canvas.mindMapDocumentSummary.noSources': 'Ei vielä lähdettä, lisää se alla olevaan välilehteen.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Tietokantaa ei ole vielä luotu',
   'canvas.mindMapDocumentSummary.addSource': 'lisää lähde',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Lisää tietokantaan',
@@ -1236,64 +1090,44 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indeksoidaan…',
   'canvas.mindMapDocumentSummary.statusFailed': 'epäonnistua',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Tietoavaruus ei ole käytössä',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Asiakirjojen yhteenvedot ovat käytettävissä, kun Knowledge Space -ominaisuus on käytössä.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Tallenna ensin kaavio liittääksesi paketin ja ottaaksesi RAG-haun käyttöön.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Lataa tiedostonlukutyökalu, kirjoita alla oleva pariliitoskoodi ja lähetä WeChat- tai DingTalk-chat-tietueet tähän tietokantaan.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Asiakirjojen yhteenvedot ovat käytettävissä, kun Knowledge Space -ominaisuus on käytössä.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Tallenna ensin kaavio liittääksesi paketin ja ottaaksesi RAG-haun käyttöön.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Lataa tiedostonlukutyökalu, kirjoita alla oleva pariliitoskoodi ja lähetä WeChat- tai DingTalk-chat-tietueet tähän tietokantaan.',
   'canvas.mindMapDocumentSummary.pairingCode': 'pariliitoskoodi',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Hanki pariliitoskoodi',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Voimassa {minutes} minuutin sisällä',
   'canvas.mindMapDocumentSummary.downloadReader': 'Lataa tiedostojen lukutyökalu (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Odotetaan latausta…',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'Chat-historia on vastaanotettu ja lisätty tietokantaan',
+  'canvas.mindMapDocumentSummary.chatReceived': 'Chat-historia on vastaanotettu ja lisätty tietokantaan',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Indeksoidaan keskusteluhistoriaa...',
   'canvas.mindMapDocumentSummary.chatDone': 'Keskusteluhistoria on lisätty tietokantaan',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Lähetys tai indeksointi epäonnistui. Päivitä pariliitoskoodi ja yritä uudelleen',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Lähetys tai indeksointi epäonnistui. Päivitä pariliitoskoodi ja yritä uudelleen',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Pariliitoskoodia ei voi luoda',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Pariliitoskoodi on vanhentunut. Päivitä saadaksesi uuden koodin',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Pariliitoskoodi on vanhentunut. Päivitä saadaksesi uuden koodin',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Päivitä pariliitoskoodi',
-  'canvas.mindMapDocumentSummary.sessionStartFailed':
-    'Asiakirjan yhteenvetoistunnon aloittaminen epäonnistui',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'Kuva on liian suuri, lähetä tiedosto, jonka koko on 10 Mt',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Lisää ensin vähintään yksi lähde ja napsauta sitten Luo',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Lataa, liitä tai indeksoi verkkosisältö ensin ja napsauta sitten Luo',
+  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Asiakirjan yhteenvetoistunnon aloittaminen epäonnistui',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'Kuva on liian suuri, lähetä tiedosto, jonka koko on 10 Mt',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Lisää ensin vähintään yksi lähde ja napsauta sitten Luo',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Lataa, liitä tai indeksoi verkkosisältö ensin ja napsauta sitten Luo',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Ei saatavilla live-yhteistyön aikana',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Lähde on lisätty tietokantaan',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Sisältö on tallennettu, voit luoda ajatuskartan napsauttamalla',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Sisältö on tallennettu, voit luoda ajatuskartan napsauttamalla',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Lähteen lisääminen epäonnistui',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Paikallinen dokumentaatio:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Napsauta ladataksesi Word- tai PDF-asiakirjoja',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Jäsennämme asiakirjan sisällön automaattisesti ja tarkennamme rakennetta',
-  'canvas.mindMapDocumentSummary.pasteLabel':
-    'Tai liitä mikä tahansa pitkä tekstihuomautus suoraan:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Tänne voit liittää vapaasti esseekappaleita, lukutiivistelmiä, työkeskustelupöytäkirjoja, vaatimusasiakirjoja jne. Lajittelemme sen puolestasi kerros kerrokselta!',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Jäsennämme asiakirjan sisällön automaattisesti ja tarkennamme rakennetta',
+  'canvas.mindMapDocumentSummary.pasteLabel': 'Tai liitä mikä tahansa pitkä tekstihuomautus suoraan:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Tänne voit liittää vapaasti esseekappaleita, lukutiivistelmiä, työkeskustelupöytäkirjoja, vaatimusasiakirjoja jne. Lajittelemme sen puolestasi kerros kerrokselta!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Lataa kuvia:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Napsauta ladataksesi JPG- tai PNG-kuvia',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'Käsin piirretyt ajatuskartat rekonstruoidaan automaattisesti kankaalle; tavalliset kuvat poimivat tekstiä.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Käsin piirretyt ajatuskartat tunnistettiin ja rekonstruoitiin kankaalle',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'Käsin piirrettyjen ajatuskarttojen tunnistaminen...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Tukee tekstiä sisältäviä kuvia, kuten muistiinpanojen kuvakaappauksia, taulun valokuvia ja skannattuja asiakirjoja.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Käsin piirretyt ajatuskartat rekonstruoidaan automaattisesti kankaalle; tavalliset kuvat poimivat tekstiä.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Käsin piirretyt ajatuskartat tunnistettiin ja rekonstruoitiin kankaalle',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Käsin piirrettyjen ajatuskarttojen tunnistaminen...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Tukee tekstiä sisältäviä kuvia, kuten muistiinpanojen kuvakaappauksia, taulun valokuvia ja skannattuja asiakirjoja.',
   'canvas.mindMapDocumentSummary.removeImage': 'Poista kuva',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Verkkolinkki:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Liitä linkki artikkeliin, blogiin tai uutissivulle',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Indeksoimme verkkosivun tekstin ja lisäämme sen tietokantaan indeksointia varten.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Liitä linkki artikkeliin, blogiin tai uutissivulle',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Indeksoimme verkkosivun tekstin ja lisäämme sen tietokantaan indeksointia varten.',
   'canvas.mindMapDocumentSummary.generateButton': 'Luo ajatuskarttoja',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Mielikartta on luotu',
   'canvas.mindMapDocumentSummary.generateFailed': 'Luominen epäonnistui, yritä myöhemmin uudelleen',
@@ -1302,56 +1136,40 @@ export default {
   'canvas.mindMapDocumentSummary.emptyUrl': 'Anna verkkolinkki',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Tukee vain Word- (.docx)- ja PDF-tiedostoja',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Tukee vain JPG- ja PNG-kuvia',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'Asiakirja on liian suuri, lähetä tiedosto, jonka koko on 20 Mt',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Liitetty teksti ylittää mallin syöttörajan (noin 900 000 merkkiä), lyhennä tekstiä ja yritä uudelleen.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Poimittu teksti ylittää mallin syöttörajan (noin 900 000 merkkiä), käytä lyhyempää asiakirjaa.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Tästä tiedostosta purettu teksti on liian pitkä, eikä sitä voida lähettää malliin. Lataa lyhyempi asiakirja (poimittu teksti noin 900 000 merkin sisällä)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Tallennettu ote puuttui tai ei ole synkronoitu tallennustilan kanssa, ja se on tyhjennetty automaattisesti. Lataa tai liitä asiakirja uudelleen.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Sisältö ei läpäissyt turvallisuustarkastusta. Muokkaa tekstiä ja yritä uudelleen.',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'Asiakirja on liian suuri, lähetä tiedosto, jonka koko on 20 Mt',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Liitetty teksti ylittää mallin syöttörajan (noin 900 000 merkkiä), lyhennä tekstiä ja yritä uudelleen.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Poimittu teksti ylittää mallin syöttörajan (noin 900 000 merkkiä), käytä lyhyempää asiakirjaa.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Tästä tiedostosta purettu teksti on liian pitkä, eikä sitä voida lähettää malliin. Lataa lyhyempi asiakirja (poimittu teksti noin 900 000 merkin sisällä)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Tallennettu ote puuttui tai ei ole synkronoitu tallennustilan kanssa, ja se on tyhjennetty automaattisesti. Lataa tai liitä asiakirja uudelleen.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Sisältö ei läpäissyt turvallisuustarkastusta. Muokkaa tekstiä ja yritä uudelleen.',
   'canvas.mindMapSideToolbar.learningSheet': 'Ontto sulkukaavio',
   'canvas.mobile.learningSheet': 'opintolevy',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Napsauta solmua tyhjentääksesi sen ja napsauta sitä uudelleen palauttaaksesi sen.',
+  'canvas.mobile.learningSheetCustomDesc': 'Napsauta solmua tyhjentääksesi sen ja napsauta sitä uudelleen palauttaaksesi sen.',
   'canvas.mindMapSideToolbar.oneSentence': 'Keskustelumuutos',
   'canvas.mindMapSideToolbar.mindClassroom': 'Ajatteleva luentosali',
   'canvas.mindClassroom.title': 'Ajatteleva luentosali',
-  'canvas.mindClassroom.intro':
-    'Selitä kartalla: Voit valita kanvas-äänikierroksen tai kaksoissarakkeen dian selityksen.',
+  'canvas.mindClassroom.intro': 'Selitä kartalla: Voit valita kanvas-äänikierroksen tai kaksoissarakkeen dian selityksen.',
   'canvas.mindClassroom.lead': 'Anna tekoäly-opettajan puhua sinulle tämän ajatuskartan ympärillä',
   'canvas.mindClassroom.mascotBubble': 'Ajatteleva luentosali on täällä!',
   'canvas.mindClassroom.mascotDismiss': 'Kiinnitä pohjaan',
-  'canvas.mindClassroom.audienceLine':
-    'Nykyinen yleisö: {level} (alhaalta [Ammattimainen sisältö])',
+  'canvas.mindClassroom.audienceLine': 'Nykyinen yleisö: {level} (alhaalta [Ammattimainen sisältö])',
   'canvas.mindClassroom.start': 'Aloita selittäminen',
   'canvas.mindClassroom.startComingSoon': 'Ei vielä auki, pysy kuulolla',
-  'canvas.mindClassroom.startPreview':
-    'Valittu "{mastery}" · "{presentation}" · "{tone}" · Yleisö "{audience}". Kun olet kirjautunut sisään, ole jonossa luentomuistiinpanojen/opetussuunnitelmien luomiseksi; vierailijat käyttävät paikallisia malleja.',
+  'canvas.mindClassroom.startPreview': 'Valittu "{mastery}" · "{presentation}" · "{tone}" · Yleisö "{audience}". Kun olet kirjautunut sisään, ole jonossa luentomuistiinpanojen/opetussuunnitelmien luomiseksi; vierailijat käyttävät paikallisia malleja.',
   'canvas.mindClassroom.queue.queued': 'Olen jo liittynyt opetusohjelmien jonoon…',
   'canvas.mindClassroom.queue.planning': 'Luodaan muistiinpanoja/opetussuunnitelmia...',
-  'canvas.mindClassroom.queue.transcriptBranch':
-    'Tuntisuunnitelmien kirjoittaminen haaralle {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining':
-    'Muiden tuntisuunnitelmien kirjoittaminen ({done}/{total})',
-  'canvas.mindClassroom.queue.transcript':
-    'Luentomuistiinpanojen/tuntisuunnitelmien kirjoittaminen...',
+  'canvas.mindClassroom.queue.transcriptBranch': 'Tuntisuunnitelmien kirjoittaminen haaralle {name}',
+  'canvas.mindClassroom.queue.transcriptRemaining': 'Muiden tuntisuunnitelmien kirjoittaminen ({done}/{total})',
+  'canvas.mindClassroom.queue.transcript': 'Luentomuistiinpanojen/tuntisuunnitelmien kirjoittaminen...',
   'canvas.mindClassroom.queue.generating': 'Luodaan diaesitystä…',
   'canvas.mindClassroom.queue.loadingVoice': 'Ladataan ääniä…',
   'canvas.mindClassroom.queue.ready': 'Voi aloittaa luennon',
-  'canvas.mindClassroom.queue.readyHint':
-    'Luentomuistiinpanot/tuntisuunnitelmat ovat valmiit ja luento voi alkaa.',
+  'canvas.mindClassroom.queue.readyHint': 'Luentomuistiinpanot/tuntisuunnitelmat ovat valmiit ja luento voi alkaa.',
   'canvas.mindClassroom.queue.failed': 'Selitä valmistelun epäonnistuminen',
   'canvas.mindClassroom.queue.cancel': 'Peruuta jono',
   'canvas.mindClassroom.queue.restart': 'Kirjoita tuntisuunnitelmat uudelleen',
-  'canvas.mindClassroom.queue.restartHint':
-    'Luo luentomuistiinpanot/tuntisuunnitelmat uudelleen nykyisillä valinnoilla',
-  'canvas.mindClassroom.queue.guestHint':
-    'Vierailijat käyttävät paikallisia malleja selityksiin; sisäänkirjautumisen jälkeen kone luo muistiinpanot/opetussuunnitelmat.',
+  'canvas.mindClassroom.queue.restartHint': 'Luo luentomuistiinpanot/tuntisuunnitelmat uudelleen nykyisillä valinnoilla',
+  'canvas.mindClassroom.queue.guestHint': 'Vierailijat käyttävät paikallisia malleja selityksiin; sisäänkirjautumisen jälkeen kone luo muistiinpanot/opetussuunnitelmat.',
   'canvas.mindClassroom.queue.loginRequired': 'Kirjaudu sisään ennen selityksen aloittamista.',
   'canvas.mindClassroom.queue.preparing': 'Valmistautuu selittämään...',
   'canvas.mindClassroom.settings.masteryTitle': 'Kuinka tuttu olenkaan tästä kuvasta',
@@ -1360,20 +1178,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Oppituntien valmistelu ja opetus',
   'canvas.mindClassroom.settings.presentationTitle': 'Miten haluan selityksen esitettävän',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Keskity ääniselitteeseen karttakankaalla, valitse päähaara tai solmu solmukohtaisesti.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Keskity ääniselitteeseen karttakankaalla, valitse päähaara tai solmu solmukohtaisesti.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Dian selitys',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'Tekoäly luo dioja, joiden vasemmalla on kartta vertailua varten ja sivun käännösselitys oikealla.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'Kehitteillä, tulee pian verkkoon',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'Tekoäly luo dioja, joiden vasemmalla on kartta vertailua varten ja sivun käännösselitys oikealla.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Kehitteillä, tulee pian verkkoon',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Kiertueen tarkkuus',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Mestarihaaran mukaan',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Ensimmäisen tason haarat opetetaan askel askeleelta ja rytmi on vakaampi.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Ensimmäisen tason haarat opetetaan askel askeleelta ja rytmi on vakaampi.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Solmu solmulta',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Mene syvälle jokaiseen solmuun, joka sopii intensiiviseen lukemiseen.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Mene syvälle jokaiseen solmuun, joka sopii intensiiviseen lukemiseen.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Diaesitystyyli',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Universaalit liukumäet',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'taulun raportti',
@@ -1391,12 +1204,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intensiivistä lukemista',
   'canvas.mindClassroom.settings.tone.examples': 'Rikkaita esimerkkejä',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Tutkimuksen pääpiirteet',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Luo kankaalle ajatuskartta ennen selityksen aloittamista.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Luo kankaalle ajatuskartta ennen selityksen aloittamista.',
   'canvas.mindClassroom.lecture.emptySteps': 'Nykyisessä kartassa ei ole selitettävää solmua.',
   'canvas.mindClassroom.lecture.cancelled': 'Oppituntijono on peruutettu.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Opetusohjelman valmistelu epäonnistui, yritä myöhemmin uudelleen.',
+  'canvas.mindClassroom.lecture.queueFailed': 'Opetusohjelman valmistelu epäonnistui, yritä myöhemmin uudelleen.',
   'canvas.mindClassroom.lecture.pause': 'tauko',
   'canvas.mindClassroom.lecture.resume': 'jatkaa',
   'canvas.mindClassroom.lecture.prev': 'Edellinen jakso',
@@ -1404,60 +1215,39 @@ export default {
   'canvas.mindClassroom.lecture.stop': 'Selityksen loppu',
   'canvas.mindClassroom.lecture.mute': 'Kytke ääneen lukeminen pois päältä',
   'canvas.mindClassroom.lecture.unmute': 'Aloita lukeminen ääneen',
-  'canvas.mindClassroom.lecture.script.noBranches': 'Muutama kohta',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Tästä haarasta ei ole vielä tarkempaa tietoa.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Hei luokkatoverit. Tänään opimme kohteen "{topic}" ympärillä, kohtaamme "{audience}"-yleisön ja avaudumme "{mastery}" -vauhtiin. Koko kuva sisältää pääasiassa: {branches}. Katso ensin kokonaiskuvaa ja lajittele se sitten pala palalta.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Ajattele ensin "{topic}" tarinan otsikkona. "{audience}" edessä siirrymme koko kuvasta yksityiskohtiin: tarinassa on nämä luvut-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Katsotaan ensin "{topic}" yhdessä. Jos olisit "{audience}", mitkä osat huomaisit ensimmäisenä? Koko kuva sisältää suunnilleen: {branches}. Menimme alas kyselemään ja vastaamaan kysymyksiin.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Älä vielä kiirehdi ulkoa johtopäätöstä. Kun kohtaat "{topic}", miksi mielestäsi kannattaa tehdä kuva? Seuraamme "{mastery}" syvyyttä ja kysymme näistä haaroista: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Katso nopeasti "{topic}" ({audience}). Tavaratila: {branches}. Siirry seuraavaksi pisteeseen yksitellen.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Intensiivinen lukemisen avaus: Teemana "{topic}". Ole hyvä ja ymmärrä ensin yleinen rakenne - {branches} - ja mene sitten jokaiseen haaraan lukeaksesi huolellisesti. Yleisöasetus: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Aloita esimerkillä. Teemaa "{topic}" voidaan pitää kohtauksena elämässä tai luokkahuoneessa; koko kuvan oksat ovat kuin eri kohtauksia: {branches}. Yleisö: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Testipisteiden yleiskatsaus: "{topic}". Kirjaa pääkohdat ääriviivan mukaan——{branches}. Vaikeus on kohdistettu "{audience}" ja rytmi on "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Haara {index}/{total}: Katso "{title}". Myös sen alla: {children}. Katso kartan sijainti ymmärtääksesi tämän osan roolin kokonaisuutena.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Tarina saavuttaa luvun {index} "{title}". Ilmestynyt tässä luvussa: {children}. Ajattele, kuinka ne edistävät kuvan yleistä juonetta.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Esitän sinulle kysymyksen: Kun mainitset "{title}", mitä ajattelet? Kaavio antaa: {children}. Verrataan ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Jatkokysymys: Miksi "{title}":n on oltava erillinen haara? Mikä on sen suhde alakohtaan "{children}"? Vastaa ensin itse ja katso sitten karttaa ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Lue "{title}" intensiivisesti. Lue alatiedot yksitellen: {children}. Tämä haara on kappaleessa {index}/{total}. Kiinnitä huomiota sanamuotoon ja tasoon.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Anna esimerkki, joka auttaa ymmärtämään "{title}": voit ajatella sen tiettynä kohtauksena, jossa on {children}. Olemme haarassa {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Testipiste {index}/{total}: "{title}". Toissijaiset pisteet: {children}. Kun tarkistat, muista ensin otsikko ja täytä sitten tiedot.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Yleisarvio: Saimme juuri tuntea "{topic}" -rungon. On suositeltavaa skannata koko kuva uudelleen, merkitä kaksi tai kolme pistettä, jotka ovat sinulle vielä tuntemattomia, ja aloittaa niistä seuraavalla kerralla.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Tarkistuksen johtopäätös: Voitko kertoa pääkohdat uudelleen sulkemalla kirjan "{topic}"? Jos jokin osa juuttuu, palaa kartalla olevaan osaan ja käy se uudelleen läpi.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Oppitunnin valmistelu ja päättäminen: Kun opetat "{topic}" - "{audience}", voit seurata kartan järjestystä: avaus - laajennus - sulkeminen. Voit myös jakaa tietyn haaran luokan kysymyksiin.',
   'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
   'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
   'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
   'canvas.mindClassroom.lecture.captionShow': 'Show captions',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Kuvaile aihetta tai muokkausvaatimuksia yhdellä lauseella ja luo ja säädä kartta älykkäästi',
+  'canvas.mindClassroom.lecture.script.noBranches': 'Muutama kohta',
+  'canvas.mindClassroom.lecture.script.leafNode': 'Tästä haarasta ei ole vielä tarkempaa tietoa.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Hei luokkatoverit. Tänään opimme kohteen "{topic}" ympärillä, kohtaamme "{audience}"-yleisön ja avaudumme "{mastery}" -vauhtiin. Koko kuva sisältää pääasiassa: {branches}. Katso ensin kokonaiskuvaa ja lajittele se sitten pala palalta.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Ajattele ensin "{topic}" tarinan otsikkona. "{audience}" edessä siirrymme koko kuvasta yksityiskohtiin: tarinassa on nämä luvut-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Katsotaan ensin "{topic}" yhdessä. Jos olisit "{audience}", mitkä osat huomaisit ensimmäisenä? Koko kuva sisältää suunnilleen: {branches}. Menimme alas kyselemään ja vastaamaan kysymyksiin.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Älä vielä kiirehdi ulkoa johtopäätöstä. Kun kohtaat "{topic}", miksi mielestäsi kannattaa tehdä kuva? Seuraamme "{mastery}" syvyyttä ja kysymme näistä haaroista: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Katso nopeasti "{topic}" ({audience}). Tavaratila: {branches}. Siirry seuraavaksi pisteeseen yksitellen.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Intensiivinen lukemisen avaus: Teemana "{topic}". Ole hyvä ja ymmärrä ensin yleinen rakenne - {branches} - ja mene sitten jokaiseen haaraan lukeaksesi huolellisesti. Yleisöasetus: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Aloita esimerkillä. Teemaa "{topic}" voidaan pitää kohtauksena elämässä tai luokkahuoneessa; koko kuvan oksat ovat kuin eri kohtauksia: {branches}. Yleisö: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Testipisteiden yleiskatsaus: "{topic}". Kirjaa pääkohdat ääriviivan mukaan——{branches}. Vaikeus on kohdistettu "{audience}" ja rytmi on "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Haara {index}/{total}: Katso "{title}". Myös sen alla: {children}. Katso kartan sijainti ymmärtääksesi tämän osan roolin kokonaisuutena.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Tarina saavuttaa luvun {index} "{title}". Ilmestynyt tässä luvussa: {children}. Ajattele, kuinka ne edistävät kuvan yleistä juonetta.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Esitän sinulle kysymyksen: Kun mainitset "{title}", mitä ajattelet? Kaavio antaa: {children}. Verrataan ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Jatkokysymys: Miksi "{title}":n on oltava erillinen haara? Mikä on sen suhde alakohtaan "{children}"? Vastaa ensin itse ja katso sitten karttaa ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Lue "{title}" intensiivisesti. Lue alatiedot yksitellen: {children}. Tämä haara on kappaleessa {index}/{total}. Kiinnitä huomiota sanamuotoon ja tasoon.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Anna esimerkki, joka auttaa ymmärtämään "{title}": voit ajatella sen tiettynä kohtauksena, jossa on {children}. Olemme haarassa {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Testipiste {index}/{total}: "{title}". Toissijaiset pisteet: {children}. Kun tarkistat, muista ensin otsikko ja täytä sitten tiedot.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Yleisarvio: Saimme juuri tuntea "{topic}" -rungon. On suositeltavaa skannata koko kuva uudelleen, merkitä kaksi tai kolme pistettä, jotka ovat sinulle vielä tuntemattomia, ja aloittaa niistä seuraavalla kerralla.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Tarkistuksen johtopäätös: Voitko kertoa pääkohdat uudelleen sulkemalla kirjan "{topic}"? Jos jokin osa juuttuu, palaa kartalla olevaan osaan ja käy se uudelleen läpi.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Oppitunnin valmistelu ja päättäminen: Kun opetat "{topic}" - "{audience}", voit seurata kartan järjestystä: avaus - laajennus - sulkeminen. Voit myös jakaa tietyn haaran luokan kysymyksiin.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Kuvaile aihetta tai muokkausvaatimuksia yhdellä lauseella ja luo ja säädä kartta älykkäästi',
   'canvas.mindMapSideToolbar.documentSummary': 'Asiakirjan yhteenveto',
-  'fileCenter.intro':
-    'Paketti on kokoelma lähteitä, jotka on järjestetty nykyistä kaaviota varten. Kun lisäät tiedostoja, muistiinpanoja tai verkkosivuja, kaavio täydentää automaattisesti haarat näiden lähteiden perusteella.',
+  'fileCenter.intro': 'Paketti on kokoelma lähteitä, jotka on järjestetty nykyistä kaaviota varten. Kun lisäät tiedostoja, muistiinpanoja tai verkkosivuja, kaavio täydentää automaattisesti haarat näiden lähteiden perusteella.',
   'fileCenter.defaultPackageName': 'Nimetön datapaketti',
   'fileCenter.packageNameLabel': 'Paketin nimi',
   'fileCenter.createPackage': 'Luo paketti',
   'fileCenter.deletePackage': 'Poista paketti',
-  'fileCenter.confirmDeletePackage':
-    'Poistetaanko tämä paketti ja kaikki sen lähteet? Tätä toimintoa ei voi kumota.',
+  'fileCenter.confirmDeletePackage': 'Poistetaanko tämä paketti ja kaikki sen lähteet? Tätä toimintoa ei voi kumota.',
   'fileCenter.corpusStatus': 'Indeksoitu {completed}/{total} lähdettä',
   'fileCenter.noSources': 'Ei vielä lähdettä, lisää alle.',
   'fileCenter.addSource': 'lisää lähde',
@@ -1469,8 +1259,7 @@ export default {
   'fileCenter.pastePlaceholder': 'Liitä muistiinpanot tai teksti lähteeksi…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Liitä tai kirjoita verkkosivun teksti lähteeksi…',
-  'fileCenter.saveDiagramForRag':
-    'Tallenna ensin kaavio liittääksesi paketin ja ottaaksesi RAG-haun käyttöön.',
+  'fileCenter.saveDiagramForRag': 'Tallenna ensin kaavio liittääksesi paketin ja ottaaksesi RAG-haun käyttöön.',
   'fileCenter.statusReady': 'Valmis · RAG käytössä',
   'fileCenter.statusPending': 'Lisätty',
   'fileCenter.statusIndexing': 'Indeksoidaan…',
@@ -1478,8 +1267,7 @@ export default {
   'fileCenter.statusFailed': 'epäonnistua',
   'fileCenter.chunkingTooltip': 'Moottoreiden ja tilojen paloittelu (H = hierarkia)',
   'fileCenter.featureDisabledTitle': 'Tietoavaruus ei ole käytössä',
-  'fileCenter.featureDisabledHint':
-    'Asiakirjojen yhteenvedot ovat käytettävissä, kun Knowledge Space -ominaisuus on käytössä.',
+  'fileCenter.featureDisabledHint': 'Asiakirjojen yhteenvedot ovat käytettävissä, kun Knowledge Space -ominaisuus on käytössä.',
   'fileCenter.createFailed': 'Paketin luominen epäonnistui',
   'fileCenter.updateFailed': 'Paketin päivittäminen epäonnistui',
   'fileCenter.deleteFailed': 'Poistaminen epäonnistui',
@@ -1488,14 +1276,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Sulje ääriviivat',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Ei vielä solmun sisältöä',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI älykäs sukupolvi',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Kaksoisnapsauta solmun tekstiä muokataksesi sitä suoraan reaaliajassa.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Käytä ääriviivaa muokataksesi kartan rakennetta, vetämällä ja pudottamalla järjestystä ja liittämällä useita rivejä lisätäksesi ne erissä.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Säädä järjestystä vetämällä ja pudottamalla; laita se solmun ylä-/alapuolelle sisarustransponointia varten ja aseta se keskelle lapsisolmua varten',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'Kun olet valinnut solmun ja liittänyt useita tekstirivejä, saman tason solmuja voidaan lisätä erissä',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Kaksoisnapsauta solmun tekstiä muokataksesi sitä suoraan reaaliajassa.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Käytä ääriviivaa muokataksesi kartan rakennetta, vetämällä ja pudottamalla järjestystä ja liittämällä useita rivejä lisätäksesi ne erissä.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Säädä järjestystä vetämällä ja pudottamalla; laita se solmun ylä-/alapuolelle sisarustransponointia varten ja aseta se keskelle lapsisolmua varten',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'Kun olet valinnut solmun ja liittänyt useita tekstirivejä, saman tason solmuja voidaan lisätä erissä',
   'canvas.mindMapPaste.inserted': '{count} sisarussolmua lisätty',
   'canvas.mindMapPaste.truncated': 'Raja ylitetty, vain ensimmäiset 50 riviä lisätty',
   'canvas.mindMapSideToolbar.realtimeSync': 'Reaaliaikainen synkronointi',
@@ -1505,53 +1289,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'poista haara',
   'canvas.mindMapSideToolbar.expandBranch': 'Laajenna haaraa',
   'canvas.mindMapSideToolbar.collapseBranch': 'sulje haara',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Laajenna ajatuskartan rakennetta älykkäästi ajankohtaisen aiheen perusteella yhdellä lauseella.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Laajenna ajatuskartan rakennetta älykkäästi ajankohtaisen aiheen perusteella yhdellä lauseella.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Avaa ontto kannatinkaavio',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Poistu ontto sulkukaaviosta',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Palauta koko kuva',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'palautuskuvake',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Restore korvaa nykyisen kuvan kuvalla ennen kuin se siirtyy tyhjäksi. Koverretut solmut täytetään ja muuttamasi teksti peitetään. Jatkaa?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Valitse menetelmä luodaksesi koverretun telinekaavion, joka sopii luokkahuoneen harjoitteluun ja arviointiin.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Restore korvaa nykyisen kuvan kuvalla ennen kuin se siirtyy tyhjäksi. Koverretut solmut täytetään ja muuttamasi teksti peitetään. Jatkaa?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Valitse menetelmä luodaksesi koverretun telinekaavion, joka sopii luokkahuoneen harjoitteluun ja arviointiin.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Jätä kaikki tyhjäksi',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'Keskeistä teemaa lukuun ottamatta kaikki muut solmut on tyhjät ja viitevastaukset näkyvät kaavion alla.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Keskeistä teemaa lukuun ottamatta kaikki muut solmut on tyhjät ja viitevastaukset näkyvät kaavion alla.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Tyhjennä kaikki solmut',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Satunnaisesti jätetty tyhjäksi',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Järjestelmä kovertaa automaattisesti noin 20 % solmuista satunnaisesti ja referenssivastaus näkyy kaavion alla.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} solmut on koverrettu · Esc sulkeaksesi',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Järjestelmä kovertaa automaattisesti noin 20 % solmuista satunnaisesti ja referenssivastaus näkyy kaavion alla.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} solmut on koverrettu · Esc sulkeaksesi',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Mukautettu koverrus',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Hiiri muuttuu vasaraksi, napsauta solmua kovertaaksesi sen; napsauta uudelleen palauttaaksesi.',
-  'canvas.mindMapSideToolbar.learningSheetActiveStatus': "Avattu · Rei'itetty {count} solmua",
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'Onttotilassa · Napsauta kankaalla olevaa solmua',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Hiiri muuttuu vasaraksi, napsauta solmua kovertaaksesi sen; napsauta uudelleen palauttaaksesi.',
+  'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Avattu · Rei\'itetty {count} solmua',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Onttotilassa · Napsauta kankaalla olevaa solmua',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Mukautettu tyrmäystila',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Napsauta solmua tyhjentääksesi, napsauta uudelleen palauttaaksesi · {count} on koverrettu · Esc poistuaksesi',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Napsauta solmua tyhjentääksesi, napsauta uudelleen palauttaaksesi · {count} on koverrettu · Esc poistuaksesi',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Valmis',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Keskussolmua ja rakennesolmua ei voi kovertaa',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Keskussolmua ja rakennesolmua ei voi kovertaa',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Ontto solmut',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Satunnaisesti ontot solmut',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Palauta solmun teksti',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Piilota viitevastaukset',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Säilytä viitevastaukset',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Kun suljetaan, vastausta ei näytetä poistoalueella olevalla kankaalla',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Kun suljetaan, vastausta ei näytetä poistoalueella olevalla kankaalla',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Kanvasviittausvastaukset',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'show',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'piilottaa',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Pikanäppäin: Ctrl + Vaihto + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Avaa MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Luo tutkimusarkkeja yhdellä napsautuksella tehdäksesi tarkastelusta tehokkaampaa',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Vie PNG- tai PDF-muotoon, tulosta ja jaa opiskelijoiden kanssa harjoittelua varten.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Luo tutkimusarkkeja yhdellä napsautuksella tehdäksesi tarkastelusta tehokkaampaa',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Vie PNG- tai PDF-muotoon, tulosta ja jaa opiskelijoiden kanssa harjoittelua varten.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'tiesi',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Älä muistuta uudestaan',
   'diagram.flow.newCause': 'uusia syitä',
@@ -1631,8 +1402,7 @@ export default {
   'editor.savedSuccess': 'tallennettu',
   'editor.saveNeedsLogin': 'Ole hyvä ja kirjaudu sisään ja tallenna',
   'editor.saveWaitForGeneration': 'Odota, kunnes AI-sukupolvi on valmis, ennen kuin tallennat.',
-  'editor.saveBlockedSubgraphPreview':
-    'Ota käyttöön tai hylkää tekoälyn alikuvan esikatselu ennen tallentamista.',
+  'editor.saveBlockedSubgraphPreview': 'Ota käyttöön tai hylkää tekoälyn alikuvan esikatselu ennen tallentamista.',
   'editor.saveBlockedCollabActive': 'Tallenna muutokset yhteistyöistunnolla live-yhteistyön aikana',
   'editor.saveBlockedCollabGuest': 'Vain isäntä voi tallentaa yhteistyön aikana',
   'editor.saveNothingToSave': 'Nothing to save yet',
@@ -1643,8 +1413,7 @@ export default {
   'editor.redo': 'Toista',
   'editor.saveDiagram': 'Tallenna kaavio',
   'editor.selectDiagramType': 'Valitse kaavion tyyppi',
-  'editor.slotsFull':
-    'Tila on täynnä eikä automaattinen tallennus ole mahdollista. Vapauta tilaa poistamalla olemassa olevat kuvakkeet.',
+  'editor.slotsFull': 'Tila on täynnä eikä automaattinen tallennus ole mahdollista. Vapauta tilaa poistamalla olemassa olevat kuvakkeet.',
   'editor.undo': 'Peruuttaa',
   'editor.zoomIn': 'suurentaa',
   'editor.zoomOut': 'loitontaa',
@@ -1685,8 +1454,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'puu kaavio',
   'landing.diagramGrid.voice_notes.desc': 'Tallennetaan luotua karttaa',
   'landing.diagramGrid.voice_notes.title': 'Äänimuistiinpanot',
-  'landing.template.freePlaceholder':
-    'Kuvaile aihetta tai rakenteellisia vaatimuksia, kuten haarat, askeleet, luokat...tai valitse kuvapohja alta',
+  'landing.template.freePlaceholder': 'Kuvaile aihetta tai rakenteellisia vaatimuksia, kuten haarat, askeleet, luokat...tai valitse kuvapohja alta',
   'landing.template.slot.criterion': 'Luokittelukriteerit',
   'landing.template.slot.event': 'tapahtuma',
   'landing.template.slot.itemA': 'Asia A',
@@ -1699,12 +1467,10 @@ export default {
   'discovery.gallery.sectionTitle': 'Löydä upeita kuvakkeita',
   'discovery.gallery.item1.title': 'Fyysiset muutokset vs. kemialliset muutokset',
   'discovery.gallery.item2.title': 'Projektisuunnittelun ajatuskartta',
-  'discovery.gallery.item3.title':
-    'Vaiheet yhden muuttujan toisen asteen yhtälöiden ratkaisemiseksi',
+  'discovery.gallery.item3.title': 'Vaiheet yhden muuttujan toisen asteen yhtälöiden ratkaisemiseksi',
   'discovery.gallery.item4.title': 'Voiman ja kentän suhde',
   'mindgraphLanding.cancel': 'Peruuttaa',
-  'mindgraphLanding.codeFormatInvalid':
-    'Esittelykoodin muoto on virheellinen (pitäisi olla xxx-xxx)',
+  'mindgraphLanding.codeFormatInvalid': 'Esittelykoodin muoto on virheellinen (pitäisi olla xxx-xxx)',
   'mindgraphLanding.codeIncomplete': 'Anna täydellinen esittelykoodi',
   'mindgraphLanding.collaborate': 'Yhteistyö',
   'mindgraphLanding.dialogSchoolTitle': 'Yhteistyö kampuksella',
@@ -1720,12 +1486,10 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Kampuksella istuntoa ei voi ladata',
   'mindgraphLanding.networkError': 'verkkovirhe',
   'mindgraphLanding.networkErrorJoin': 'Verkkovirhe, liittyminen epäonnistui',
-  'mindgraphLanding.orgSessionsEmpty':
-    'Tällä hetkellä ei ole kampuksella yhteistyöistuntoja, joihin liittyä (kollegoilla on oltava kampuksella yhteistyö käytössä).',
+  'mindgraphLanding.orgSessionsEmpty': 'Tällä hetkellä ei ole kampuksella yhteistyöistuntoja, joihin liittyä (kollegoilla on oltava kampuksella yhteistyö käytössä).',
   'mindgraphLanding.participantsOnline': '{n} ihmisiä verkossa',
   'mindgraphLanding.schoolCollab': 'Yhteistyö kampuksella',
-  'mindgraphLanding.sharedCodeHint':
-    'Anna kutsukoodi (xxx-xxx) liittyäksesi toisen osapuolen yhteistyöistuntoon.',
+  'mindgraphLanding.sharedCodeHint': 'Anna kutsukoodi (xxx-xxx) liittyäksesi toisen osapuolen yhteistyöistuntoon.',
   'mindgraphLanding.sharedCollab': 'Tee yhteistyötä yhdessä',
   'mindgraphLanding.joinDiagramEdit': 'Lisää kuvakeeditori',
   'mindgraphLanding.welcome': '{username}Hei, olen MindGraph AI -ajattelukaavion avustaja',
@@ -1786,8 +1550,7 @@ export default {
   'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
   'canvas.ribbon.saveToFolderNew': 'New folder and save',
   'canvas.ribbon.savedToFolder': 'Saved to {name}',
-  'canvas.ribbon.saveToFolderFailed':
-    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderFailed': 'The diagram was saved, but it could not be placed in the folder',
   'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Tyhjennä kangas ja palaa tyhjään karttaan',
   'canvas.ribbon.tip.formatPainter': 'Kopioi solmun tyyli ja napsauta muita solmuja',
@@ -1816,18 +1579,15 @@ export default {
   'canvas.ribbon.teachStudents': 'kerro opiskelijoille',
   'canvas.ribbon.teachStudentsTip': 'Kuinka opetat tämän kaavion opiskelijoille?',
   'canvas.ribbon.shareToSeminar': 'Jaa opetus- ja tutkimusyhdistykselle',
-  'canvas.ribbon.shareToSeminarTip':
-    'Lähetä tällä hetkellä tallennettu kartta meneillään olevaan seminaariin',
+  'canvas.ribbon.shareToSeminarTip': 'Lähetä tällä hetkellä tallennettu kartta meneillään olevaan seminaariin',
   'canvas.ribbon.shareToSeminarEmpty': 'Opetusseminaareja ei ole vielä käynnissä',
-  'canvas.ribbon.shareToSeminarHint':
-    'Aloita ensin MindMate-opetusseminaari tai liity siihen ja palaa sitten jakamaan tämä kartta.',
+  'canvas.ribbon.shareToSeminarHint': 'Aloita ensin MindMate-opetusseminaari tai liity siihen ja palaa sitten jakamaan tämä kartta.',
   'canvas.ribbon.shareToSeminarConfirm': 'jakaa',
   'canvas.ribbon.shareToSeminarNote': 'PS (valinnainen)',
   'canvas.ribbon.shareToSeminarDone': 'Jaettu käyttäjälle "{title}"',
   'canvas.ribbon.shareToSeminarFailed': 'Jakaminen epäonnistui, yritä uudelleen',
   'canvas.ribbon.shareToSeminarNeedSave': 'Tallenna tämä kartta ensin',
-  'canvas.ribbon.shareToSeminarLogin':
-    'Sinun on kirjauduttava sisään voidaksesi jakaa opetus- ja tutkimusfoorumiin',
+  'canvas.ribbon.shareToSeminarLogin': 'Sinun on kirjauduttava sisään voidaksesi jakaa opetus- ja tutkimusfoorumiin',
   'canvas.ribbon.tip.bold': 'Lihavoi valitun solmun teksti',
   'canvas.ribbon.tip.italic': 'Aseta valitun solmun teksti kursivoituksi',
   'canvas.ribbon.tip.alignLeft': 'Solmun teksti vasemmalle tasattuna',
@@ -1842,8 +1602,7 @@ export default {
   'canvas.ribbon.groupExchange': 'Tuonti ja vienti',
   'canvas.ribbon.groupVersions': 'Versio',
   'canvas.ribbon.historyVersions': 'Historiallinen versio',
-  'canvas.ribbon.historyVersionsTip':
-    'Tarkastele manuaalisesti tallennettuja historiallisia versioita',
+  'canvas.ribbon.historyVersionsTip': 'Tarkastele manuaalisesti tallennettuja historiallisia versioita',
   'canvas.ribbon.historyCurrent': 'Nykyinen versio',
   'canvas.ribbon.historyBackToLatest': 'Palaa uusimpaan',
   'canvas.ribbon.historySnapshot': 'Tilannekuva {n}',
@@ -1854,8 +1613,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Snapshot on nimetty uudelleen',
   'canvas.ribbon.historyRenameFailed': 'Uudelleennimeäminen epäonnistui, yritä uudelleen',
   'canvas.ribbon.historyDelete': 'Poista tilannekuva',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Haluatko varmasti poistaa kohteen "{name}"? Tätä toimintoa ei voi kumota.',
+  'canvas.ribbon.historyDeleteConfirm': 'Haluatko varmasti poistaa kohteen "{name}"? Tätä toimintoa ei voi kumota.',
   'canvas.ribbon.historyEmpty': 'Tallennuksen jälkeen historiallinen versio näytetään tässä',
   'canvas.ribbon.historyRestoreUndo': 'Ennen nykyisen version palauttamista',
   'canvas.ribbon.groupDanger': 'nollaa',
@@ -1888,36 +1646,28 @@ export default {
   'canvas.ribbon.docGenerate': 'Asiakirjan luominen',
   'canvas.ribbon.webGenerate': 'Verkkolinkkien luominen',
   'canvas.ribbon.voiceSummary': 'Tallennuksen yhteenveto',
-  'canvas.ribbon.sourceLocked':
-    'Nykyinen kartta on käyttänyt lähteenä {source}. Luo uusi kartta ennen kuin vaihdat toisen sukupolven menetelmään.',
+  'canvas.ribbon.sourceLocked': 'Nykyinen kartta on käyttänyt lähteenä {source}. Luo uusi kartta ennen kuin vaihdat toisen sukupolven menetelmään.',
   'canvas.ribbon.sourceKind.doc': 'asiakirja',
   'canvas.ribbon.sourceKind.web': 'Web-linkki',
   'canvas.ribbon.sourceKind.voice': 'tallennus',
   'canvas.ribbon.assocLine': 'liittyvä rivi',
-  'canvas.ribbon.assocLineHint':
-    'Napsauta toista solmua muodostaaksesi yhteyden. Esc tai tyhjä kangas peruuttaaksesi.',
-  'canvas.ribbon.assocLineSameSide':
-    'Assosiaatiolinjat voivat yhdistää vain samalla puolella olevia solmuja',
+  'canvas.ribbon.assocLineHint': 'Napsauta toista solmua muodostaaksesi yhteyden. Esc tai tyhjä kangas peruuttaaksesi.',
+  'canvas.ribbon.assocLineSameSide': 'Assosiaatiolinjat voivat yhdistää vain samalla puolella olevia solmuja',
   'canvas.ribbon.assocLineDelete': 'Poista liittyvät rivit',
   'canvas.ribbon.summary': 'yhteenveto',
   'canvas.ribbon.insertImage': 'kuva',
   'canvas.ribbon.insertIcon': 'kuvake',
   'canvas.ribbon.insertLink': 'Linkki',
   'canvas.ribbon.makeLearningSheet': 'Tee opiskelulomake',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Luo tutkimusarkkeja yhdellä napsautuksella tehdäksesi tarkastelusta tehokkaampaa',
+  'canvas.ribbon.makeLearningSheetHint': 'Luo tutkimusarkkeja yhdellä napsautuksella tehdäksesi tarkastelusta tehokkaampaa',
   'canvas.dragPractice.toolbar': 'Vedä ja pudota harjoitus',
-  'canvas.dragPractice.toolbarTip':
-    'Luokkahuoneen vedä ja pudota -suoritus: itsenäinen koverrus, sanapalojen vetäminen takaisin kuvaan tarkastettavaksi',
+  'canvas.dragPractice.toolbarTip': 'Luokkahuoneen vedä ja pudota -suoritus: itsenäinen koverrus, sanapalojen vetäminen takaisin kuvaan tarkastettavaksi',
   'canvas.dragPractice.title': 'Vedä ja pudota harjoitus',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Tyhjennä se napsauttamalla solmua · {count} valittu · Aloita napsauttamalla alla, kun olet valmis',
-  'canvas.dragPractice.pickThenStart':
-    'Napsauta solmua asettaaksesi sen tyhjäksi tilaksi ja napsauta sitten oikealla puolella "Aloita harjoitus".',
+  'canvas.dragPractice.pickHint': 'Tyhjennä se napsauttamalla solmua · {count} valittu · Aloita napsauttamalla alla, kun olet valmis',
+  'canvas.dragPractice.pickThenStart': 'Napsauta solmua asettaaksesi sen tyhjäksi tilaksi ja napsauta sitten oikealla puolella "Aloita harjoitus".',
   'canvas.dragPractice.start': 'Aloita harjoittelu',
   'canvas.dragPractice.restart': 'käynnistä uudelleen',
   'canvas.dragPractice.restarted': 'Harjoittelu on aloitettu uudelleen',
@@ -1925,11 +1675,9 @@ export default {
   'canvas.dragPractice.allDone': 'Kaikki tehty, mahtavaa!',
   'canvas.dragPractice.needBlanks': 'Valitse ensin vähintään yksi harjoituspaikka',
   'canvas.dragPractice.fullBlankTitle': 'tyhjentää kaikki',
-  'canvas.dragPractice.fullBlankDesc':
-    'Pidä keskussolmu ja aseta kaikki loput tyhjiksi ennen aloittamista',
+  'canvas.dragPractice.fullBlankDesc': 'Pidä keskussolmu ja aseta kaikki loput tyhjiksi ennen aloittamista',
   'canvas.dragPractice.randomTitle': 'satunnainen ontto',
-  'canvas.dragPractice.randomDesc':
-    'Aloita valitsemalla satunnaisesti joitain solmuja vapaiksi työpaikoiksi.',
+  'canvas.dragPractice.randomDesc': 'Aloita valitsemalla satunnaisesti joitain solmuja vapaiksi työpaikoiksi.',
   'canvas.dragPractice.customTitle': 'Manuaalinen napsautus',
   'canvas.dragPractice.customDesc': 'Napsauta tyhjää kohtaa kankaalla aloittaaksesi harjoittelun',
   'canvas.dragPractice.protectedNode': 'Keskisolmuja ei voi käyttää harjoitustiloina',
@@ -1945,16 +1693,14 @@ export default {
   'canvas.ribbon.imageUrl': 'Kuvan osoite',
   'canvas.ribbon.imagePick': 'Valitse kuva',
   'canvas.ribbon.imageInvalid': 'Anna kelvollinen kuvan osoite tai valitse tiedosto',
-  'canvas.ribbon.imageTooLarge':
-    'Kuva on liian suuri, vaihda pienempään tiedostoon tai käytä URL-osoitetta',
+  'canvas.ribbon.imageTooLarge': 'Kuva on liian suuri, vaihda pienempään tiedostoon tai käytä URL-osoitetta',
   'canvas.ribbon.imageConfirm': 'lisää kuva',
   'canvas.ribbon.clearIcon': 'poista kuvake',
   'canvas.ribbon.openLink': 'avaa linkki',
   'canvas.ribbon.enlargeImage': 'Klikkaa suurentaaksesi kuvaa',
   'canvas.ribbon.aiHero.doc.ribbon': 'Asiakirjan jalostus',
   'canvas.ribbon.aiHero.doc.title': 'Lataa asiakirjat',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Muunna asiakirjat mielikartoiksi ja tarkenna älykkäästi avainkohtia',
+  'canvas.ribbon.aiHero.doc.line1': 'Muunna asiakirjat mielikartoiksi ja tarkenna älykkäästi avainkohtia',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Karttaa lukeva verkkosivu',
   'canvas.ribbon.aiHero.web.title': 'Verkkolinkkien translitterointi',
@@ -1970,32 +1716,27 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'Tuo keskustelut ja luo karttoja yhdellä napsautuksella',
   'canvas.ribbon.aiHero.classroom.ribbon': 'oppimisen artefakti',
   'canvas.ribbon.aiHero.classroom.title': 'Avaa Thinking Lecture Hall',
-  'canvas.ribbon.aiHero.classroom.line1':
-    'Anna tekoäly-opettajan puhua sinulle tämän ajatuskartan ympärillä',
+  'canvas.ribbon.aiHero.classroom.line1': 'Anna tekoäly-opettajan puhua sinulle tämän ajatuskartan ympärillä',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Koverra kannatin',
   'canvas.ribbon.aiHero.learningSheet.title': 'Ontto sulkukaavio',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Valitse satunnainen tai räätälöity koverrus, joka sopii luokkahuoneharjoitteluun ja tarkasteluun',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Valitse satunnainen tai räätälöity koverrus, joka sopii luokkahuoneharjoitteluun ja tarkasteluun',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'aivoriihi',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI aivoriihi',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Valitse solmu haaraehdotusten luomiseksi',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'Tarkista se ja käytä sitä kartalla tai vedä se kankaalle.',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'Tarkista se ja käytä sitä kartalla tai vedä se kankaalle.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Muuta dialogia',
   'canvas.ribbon.aiHero.oneSentence.title': 'Keskustelumuutos',
   'canvas.ribbon.aiHero.oneSentence.line1': 'Kuvaile aihetta tai muutospyyntöä yhdellä lauseella',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Luo ja säädä karttoja älykkäästi',
   'canvas.ribbon.aiHero.link.ribbon': 'lisää',
   'canvas.ribbon.aiHero.link.title': 'Lisää linkki',
-  'canvas.ribbon.aiHero.link.line1':
-    'Solmun näyttönimi, täydellinen osoite on piilotettu linkkikuvakkeeseen',
+  'canvas.ribbon.aiHero.link.line1': 'Solmun näyttönimi, täydellinen osoite on piilotettu linkkikuvakkeeseen',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'lisää',
   'canvas.hero.image.title': 'lisää kuva',
-  'canvas.hero.image.line1':
-    'Liitä kuvan osoite tai valitse tiedosto paikalliselta tietokoneeltasi',
+  'canvas.hero.image.line1': 'Liitä kuvan osoite tai valitse tiedosto paikalliselta tietokoneeltasi',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'lisää',
   'canvas.hero.icon.title': 'lisää kuvake',
@@ -2003,18 +1744,15 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'lisää',
   'canvas.hero.math.title': 'Lisää kaava',
-  'canvas.hero.math.line1':
-    'Syötä LaTeX kaavanäppäimistöllä ja kirjoita sitten solmu vahvistuksen jälkeen.',
+  'canvas.hero.math.line1': 'Syötä LaTeX kaavanäppäimistöllä ja kirjoita sitten solmu vahvistuksen jälkeen.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'yhteistyötä',
   'canvas.hero.collab.title': 'Yhteistyö verkossa',
-  'canvas.hero.collab.line1':
-    'Ota käyttöön koulun sisäinen tai kutsukoodiyhteistyö kutsuaksesi kollegoita muokkaamaan kuvia yhdessä',
+  'canvas.hero.collab.line1': 'Ota käyttöön koulun sisäinen tai kutsukoodiyhteistyö kutsuaksesi kollegoita muokkaamaan kuvia yhdessä',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Viedä',
   'canvas.hero.worksheet.title': 'Vie DOC/PDF-tiedostoon',
-  'canvas.hero.worksheet.line1':
-    'Määritä tutkimusarkin otsikko- ja paperiasetukset, esikatsele ja vie',
+  'canvas.hero.worksheet.line1': 'Määritä tutkimusarkin otsikko- ja paperiasetukset, esikatsele ja vie',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galleria',
   'canvas.hero.slotFull.title': 'Galleria on täynnä',
@@ -2029,17 +1767,13 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '"Vaihda teema ammatilliseen koulutukseen"',
   'canvas.voiceCommandGuide.example.delete_node': '"Poista Kiinan haara"',
   'canvas.voiceCommandGuide.example.explain_node': '"Selitä Kiina"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations':
-    '"Tee yhdistyssuositus tälle solmulle."',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations': '"Tee yhdistyssuositus tälle solmulle."',
   'canvas.gestureGuide.dragNode': 'mobiili solmu',
   'canvas.gestureGuide.dragNodeHint': 'Vedä yhdellä sormella',
-  'canvas.gestureGuide.slashDeleteHint':
-    'Pyyhkäise ylhäältä alas yhdellä sormella tai hiiren vasemmalla napsautuksella',
-  'canvas.gestureGuide.slashSiblingHint':
-    'Pyyhkäise vasemmalle tai oikealle yhdellä sormella tai hiiren vasemmalla napsautuksella',
+  'canvas.gestureGuide.slashDeleteHint': 'Pyyhkäise ylhäältä alas yhdellä sormella tai hiiren vasemmalla napsautuksella',
+  'canvas.gestureGuide.slashSiblingHint': 'Pyyhkäise vasemmalle tai oikealle yhdellä sormella tai hiiren vasemmalla napsautuksella',
   'canvas.gestureGuide.slashChild': 'Lisää lapsisolmu',
-  'canvas.gestureGuide.slashChildHint':
-    'Pyyhkäise alhaalta ylös yhdellä sormella tai hiiren vasemmalla napsautuksella',
+  'canvas.gestureGuide.slashChildHint': 'Pyyhkäise alhaalta ylös yhdellä sormella tai hiiren vasemmalla napsautuksella',
   'canvas.inlineRecPicker.prevPage': 'Edellinen sivu',
   'canvas.inlineRecPicker.nextPage': 'Seuraava sivu',
   'canvas.toolbar.moreApps': 'Lisää sovelluksia',

@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'สมาชิกพิเศษ',
   'sidebar.logoSiteQrTitle': 'คิวอาร์โค้ดไซต์',
   'sidebar.logoSiteQrHint': 'สแกนด้วยกล้องโทรศัพท์หรือ WeChat',
-  'sidebar.mindmateSeminarHistory.title': 'ความร่วมมือออนไลน์',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'จบสัมมนา',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'จะจบเซสชันสำหรับทุกคน ผู้เข้าร่วมจะออกจากห้อง',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'ออกจากสัมมนา',

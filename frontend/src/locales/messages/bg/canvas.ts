@@ -17,17 +17,14 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'Експортирането на PDF неуспешно, моля, опитайте отново',
   'canvas.export.pdfSuccess': 'Успешно експортиране на PDF',
-  'canvas.export.clipboardFallback':
-    'Не може да се записва в клипборда, вместо това е изтеглен PNG',
+  'canvas.export.clipboardFallback': 'Не може да се записва в клипборда, вместо това е изтеглен PNG',
   'canvas.export.pngError': 'Експортирането на PNG не бе успешно, моля, опитайте отново',
   'canvas.export.pngSuccess': 'PNG изображението е експортирано успешно',
   'canvas.export.svgError': 'Неуспешно експортиране на SVG, моля, опитайте отново',
   'canvas.export.svgSuccess': 'Успешно експортиране на SVG',
   'canvas.export.unknownFormat': 'Неизвестен формат за експортиране: {format}',
-  'canvas.export.checkBrowserDownloads':
-    'The file download has started. Open the browser downloads list to find it.',
-  'canvas.export.checkMobileDownloads':
-    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkBrowserDownloads': 'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads': 'The file download has started. Check the browser downloads or the Files app.',
   'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Няма включен отговор',
   'canvas.exportOptions.answerInclude': 'с отговори',
@@ -39,10 +36,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Хоризонтална',
   'canvas.exportOptions.layoutPortrait': 'портрет',
   'canvas.worksheetText.cancel': 'Отказ',
-  'canvas.worksheetText.defaultInstruction':
-    'Добавете съответното съдържание в празното пространство, за да подобрите цялостната структура на диаграмата.',
-  'canvas.worksheetText.dragDiagramHint':
-    'Плъзнете, за да коригирате позицията · Плъзнете ъглите, за да увеличите',
+  'canvas.worksheetText.defaultInstruction': 'Добавете съответното съдържание в празното пространство, за да подобрите цялостната структура на диаграмата.',
+  'canvas.worksheetText.dragDiagramHint': 'Плъзнете, за да коригирате позицията · Плъзнете ъглите, за да увеличите',
   'canvas.worksheetText.alignGroup': 'Подравняване на иконите',
   'canvas.worksheetText.alignLeft': 'ляво подравнено',
   'canvas.worksheetText.alignRight': 'Подравнете надясно',
@@ -50,10 +45,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Покажете QR кода в долния десен ъгъл на учебния лист',
   'canvas.worksheetText.sheetQrFailed': 'Неуспешно генериране на QR код, моля, опитайте отново',
   'canvas.worksheetText.classPersonal': 'Персонализиране на класа',
-  'canvas.worksheetText.classPersonalHint':
-    'Експортиране по размер на класа, една страница на човек, QR код със сериен номер',
-  'canvas.worksheetText.classPersonalFailed':
-    'Не може да се генерира учебен лист, моля, опитайте отново',
+  'canvas.worksheetText.classPersonalHint': 'Експортиране по размер на класа, една страница на човек, QR код със сериен номер',
+  'canvas.worksheetText.classPersonalFailed': 'Не може да се генерира учебен лист, моля, опитайте отново',
   'canvas.worksheetText.classPersonalEmpty': 'Все още няма ученици в този клас',
   'canvas.worksheetText.classPersonalNone': 'Все още няма налични класове за експортиране',
   'canvas.worksheetText.centerDiagram': 'център',
@@ -67,21 +60,17 @@ export default {
   'canvas.worksheetText.hide': 'скрий се',
   'canvas.worksheetText.instructionLabel': 'Текст на описанието',
   'canvas.worksheetText.instructionPrefix': 'Изискване:',
-  'canvas.worksheetText.modalHint':
-    'Експортирането на PDF е лесно за печат; when exporting the document, fields such as name can be edited, and the icon remains a picture.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Генерирането на горния колонтитул на учебния лист е неуспешно и PDF файл без горен колонтитул е експортиран.',
+  'canvas.worksheetText.modalHint': 'Експортирането на PDF е лесно за печат; when exporting the document, fields such as name can be edited, and the icon remains a picture.',
+  'canvas.worksheetText.headerCaptureFailed': 'Генерирането на горния колонтитул на учебния лист е неуспешно и PDF файл без горен колонтитул е експортиран.',
   'canvas.worksheetText.modalTitle': 'Експортиране в DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Проучване на единичен режим',
   'canvas.worksheetText.learningSheetModeOn': 'включете',
   'canvas.worksheetText.learningSheetModeOff': 'закриване',
   'canvas.worksheetText.learningSheetPanelTitle': 'Проучете едно заглавие',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Следните опции са налични само в режим на работен лист и ще се показват над иконата.',
+  'canvas.worksheetText.learningSheetPanelHint': 'Следните опции са налични само в режим на работен лист и ще се показват над иконата.',
   'canvas.worksheetText.exportSettings': 'Опции за експортиране',
   'canvas.worksheetText.previewDiagram': 'Илюстрация',
-  'canvas.worksheetText.previewEmpty':
-    'След като включите полето, можете да прегледате заглавката на учебния лист.',
+  'canvas.worksheetText.previewEmpty': 'След като включите полето, можете да прегледате заглавката на учебния лист.',
   'canvas.worksheetText.previewFailed': 'Не може да се генерира графичен преглед.',
   'canvas.worksheetText.previewLabel': 'Преглед',
   'canvas.worksheetText.previewLoading': 'Иконата се заснема...',
@@ -113,28 +102,18 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Контраст нагоре и надолу',
   'canvas.worksheetText.compareSourceCurrent': 'текущо платно',
   'canvas.worksheetText.compareSnapshotOption': 'Версия {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'Можете да изберете текущото платно; ако има множество резултати от модели или исторически версии, те също ще се появят в списъка.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Неуспешно експортиране на сравнение на двойно изображение, моля, опитайте отново по-късно.',
+  'canvas.worksheetText.compareSourcesHint': 'Можете да изберете текущото платно; ако има множество резултати от модели или исторически версии, те също ще се появят в списъка.',
+  'canvas.worksheetText.compareCaptureFailed': 'Неуспешно експортиране на сравнение на двойно изображение, моля, опитайте отново по-късно.',
   'canvas.worksheetText.compareNeedTwo': 'Моля, изберете източник на икона за всяка страна.',
-  'canvas.import.invalidFile':
-    'Невалиден файл с диаграма. Изберете MindGraph .mg, .cmap, .xmind, .mm или .emmx.',
+  'canvas.import.invalidFile': 'Невалиден файл с диаграма. Изберете MindGraph .mg, .cmap, .xmind, .mm или .emmx.',
   'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
-  'canvas.import.parseError':
-    'Файлът с изображение не може да бъде анализиран, моля, опитайте отново',
-  'canvas.import.cmapHeuristicSemantics':
-    'Този файл на CmapTools използва регресия на текстова последователност, за да изведе връзката на връзката. Моля, проверете го спрямо оригиналното изображение на платното.',
-  'canvas.import.cmapConnectionFallback':
-    'Семантичните отношения се възстановяват въз основа на графични връзки на IHMC, а не на пропозиционални обекти.',
-  'canvas.import.cmapEmptyLayout':
-    'Координатите на възлите не са възстановени и оформлението е автоматично генерирано отново.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Дублираните концептуални етикети споделят анкери на оформлението и някои позиции за импортиране може да са неточни.',
-  'canvas.import.cmapLayoutFailed':
-    'Възникна изключение при синтактичния анализ на оформлението и вместо това координатите бяха автоматично генерирани.',
-  'canvas.reset.confirmBody':
-    'Сигурни ли сте, че искате да нулирате? Текущото представяне, палитрата на възлите и всичко останало ще бъдат загубени и не могат да бъдат възстановени.',
+  'canvas.import.parseError': 'Файлът с изображение не може да бъде анализиран, моля, опитайте отново',
+  'canvas.import.cmapHeuristicSemantics': 'Този файл на CmapTools използва регресия на текстова последователност, за да изведе връзката на връзката. Моля, проверете го спрямо оригиналното изображение на платното.',
+  'canvas.import.cmapConnectionFallback': 'Семантичните отношения се възстановяват въз основа на графични връзки на IHMC, а не на пропозиционални обекти.',
+  'canvas.import.cmapEmptyLayout': 'Координатите на възлите не са възстановени и оформлението е автоматично генерирано отново.',
+  'canvas.import.cmapLayoutLabelCollision': 'Дублираните концептуални етикети споделят анкери на оформлението и някои позиции за импортиране може да са неточни.',
+  'canvas.import.cmapLayoutFailed': 'Възникна изключение при синтактичния анализ на оформлението и вместо това координатите бяха автоматично генерирани.',
+  'canvas.reset.confirmBody': 'Сигурни ли сте, че искате да нулирате? Текущото представяне, палитрата на възлите и всичко останало ще бъдат загубени и не могат да бъдат възстановени.',
   'canvas.reset.confirmButton': 'нулиране',
   'canvas.reset.confirmTitle': 'Нулирайте шаблона по подразбиране',
   'canvas.reset.warnSelectType': 'Не може да се нулира: Моля, първо изберете типа на иконата',
@@ -146,16 +125,13 @@ export default {
   'canvas.shortcutGuide.addSibling': 'Добавяне на сроден възел',
   'canvas.shortcutGuide.addSiblingDesc': 'Бързо вмъкване на сродни възли за текущо избрания възел.',
   'canvas.shortcutGuide.editText': 'Редактиране на текст',
-  'canvas.shortcutGuide.editTextDesc':
-    'Извикайте директно полето за въвеждане на място, за да промените текста, натиснете Enter или изгубете фокуса, за да запазите автоматично и незабавно да изчислите новия размер.',
+  'canvas.shortcutGuide.editTextDesc': 'Извикайте директно полето за въвеждане на място, за да промените текста, натиснете Enter или изгубете фокуса, за да запазите автоматично и незабавно да изчислите новия размер.',
   'canvas.shortcutGuide.doubleClick': 'Щракнете двукратно, за да промените текста',
   'canvas.shortcutGuide.deleteNode': 'Изтриване на възел',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Бързо премахване на избрания възел и неговите подклонове (основният възел е защитен срещу случайно изтриване).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Бързо премахване на избрания възел и неговите подклонове (основният възел е защитен срещу случайно изтриване).',
   'canvas.shortcutGuide.arrowNav': 'Навигация със стрелки',
   'canvas.shortcutGuide.selectNav': 'Изберете навигация',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Водещата в индустрията машина за изчисляване на евклидова геометрия. Независимо от режима на набор, клавишите със стрелки автоматично ще прескочат до и ще изберат най-близкия най-добър възел въз основа на действителните физически двуизмерни координати на възела върху платното, създавайки усещане за безпроблемно движение като при работа с роден софтуер на работния плот.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Водещата в индустрията машина за изчисляване на евклидова геометрия. Независимо от режима на набор, клавишите със стрелки автоматично ще прескочат до и ще изберат най-близкия най-добър възел въз основа на действителните физически двуизмерни координати на възела върху платното, създавайки усещане за безпроблемно движение като при работа с роден софтуер на работния плот.',
   'canvas.shortcutGuide.cancel': 'Махнете отметката/Редактирайте',
   'canvas.shortcutGuide.cancelDesc': 'Премахнете отметката или редактирайте с едно кликване.',
   'canvas.shortcutGuide.undo': 'Отмяна на промените',
@@ -165,8 +141,7 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Показване/скриване на референтни отговори',
   'canvas.shortcutGuide.recalcLayout': 'Преизчислете оформлението',
   'canvas.shortcutGuide.multiSelect': 'Множествен избор на възел',
-  'canvas.shortcutGuide.multiSelectDesc':
-    'Плъзнете и пуснете, за да изберете множество възли в режим на показалец.',
+  'canvas.shortcutGuide.multiSelectDesc': 'Плъзнете и пуснете, за да изберете множество възли в режим на показалец.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl + плъзгане',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Плъзгане на платно',
@@ -180,8 +155,7 @@ export default {
   'canvas.gestureGuide.tapHintLaptop': 'Click',
   'canvas.gestureGuide.dragDrop': 'Плъзнете и пуснете, за да коригирате позицията',
   'canvas.gestureGuide.dragDropHintLaptop': 'Плъзнете възел, синя пунктирана кутия',
-  'canvas.gestureGuide.dragDropHintTouch':
-    'Продължително натискане и плъзгане, синя пунктирана кутия',
+  'canvas.gestureGuide.dragDropHintTouch': 'Продължително натискане и плъзгане, синя пунктирана кутия',
   'canvas.gestureGuide.boxSelect': 'Box-select nodes',
   'canvas.gestureGuide.boxSelectHint': 'Drag to select',
   'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
@@ -270,26 +244,21 @@ export default {
   'canvas.share.sendFileDocx': '(.docx)',
   'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'импортиране',
-  'canvas.toolbar.importMg': 'Импортирайте файл с диаграма',
-  'canvas.toolbar.importHanddrawn': 'Картини/ръчни рисунки',
   'canvas.toolbar.importExisting': 'Import existing diagram',
   'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
   'canvas.toolbar.importExistingMg': 'Import .mg',
   'canvas.toolbar.importExistingOther': 'Import from other software',
+  'canvas.toolbar.importMg': 'Импортирайте файл с диаграма',
+  'canvas.toolbar.importHanddrawn': 'Картини/ръчни рисунки',
   'canvas.toolbar.importHanddrawnInvalidType': 'Моля, изберете JPG, PNG или WebP изображение',
   'canvas.toolbar.importHanddrawnTooLarge': 'Изображението е твърде голямо, максимум 10 MB',
   'canvas.toolbar.importHanddrawnProgress': 'Разпознаване на ръчни рисунки...',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Идентифициран и реконструиран в редактируема мисловна карта',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'Ръчно нарисуваната мисловна карта не беше разпозната, моля, променете я на картина с по-ясна структура.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Неуспешно разпознаване на рисунка на ръка, моля, опитайте отново',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Неуспешно удостоверяване на Vision модел: Моля, проверете дали QWEN_API_KEY в .env е валиден DashScope ключ',
+  'canvas.toolbar.importHanddrawnSuccess': 'Идентифициран и реконструиран в редактируема мисловна карта',
+  'canvas.toolbar.importHanddrawnNotDetected': 'Ръчно нарисуваната мисловна карта не беше разпозната, моля, променете я на картина с по-ясна структура.',
+  'canvas.toolbar.importHanddrawnFailed': 'Неуспешно разпознаване на рисунка на ръка, моля, опитайте отново',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Неуспешно удостоверяване на Vision модел: Моля, проверете дали QWEN_API_KEY в .env е валиден DashScope ключ',
   'canvas.toolbar.importHanddrawnManualTitle': 'Ръчно потвърждение',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Потвърдете разпознатия тип икона и текст на възел и след това го импортирайте в платното.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Потвърдете разпознатия тип икона и текст на възел и след това го импортирайте в платното.',
   'canvas.toolbar.importHanddrawnManualType': 'Тип илюстрация',
   'canvas.toolbar.importHanddrawnManualImport': 'Импортирайте платно',
   'canvas.toolbar.importHanddrawnManualCancel': 'Отказ',
@@ -309,8 +278,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'причина',
   'canvas.toolbar.importHanddrawnFieldEffects': 'резултат',
   'canvas.toolbar.importHanddrawnFieldOutline': 'клон',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Има един възел на ред и първите две интервали в реда представляват следващото ниво.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Има един възел на ред и първите две интервали в реда представляват следващото ниво.',
   'canvas.toolbar.importHanddrawnFieldStep': 'стъпка',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'подстъпка',
   'canvas.toolbar.importHanddrawnAddStep': 'Добавете стъпки',
@@ -319,8 +287,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'аналогова двойка',
   'canvas.toolbar.importHanddrawnPairsHint': 'Всеки ред е написан "ляво | дясно".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'отношение',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Всеки ред е написан като "начална точка | връзка | крайна точка".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Всеки ред е написан като "начална точка | връзка | крайна точка".',
   'canvas.toolbar.importSuccess': 'Иконата е импортирана успешно',
   'canvas.toolbar.flowStructureApplied': 'Режимът на структурата е превключен',
   'canvas.toolbar.flowStructureVertical': 'вертикално оформление',
@@ -356,20 +323,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Лилаво',
   'canvas.toolbar.mindMapThemeRainbow': 'клон на дъгата',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'класически',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Център под прав ъгъл · Заоблен ъгъл, ниво 1 · Подчертано ниво 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Център под прав ъгъл · Заоблен ъгъл, ниво 1 · Подчертано ниво 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'прав ъгъл',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Прав ъгъл център · Прав ъгъл Ниво 1 · Прав ъгъл Ниво 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Прав ъгъл център · Прав ъгъл Ниво 1 · Прав ъгъл Ниво 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'балон',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Център на мехурчета · Ниво на мехурчета 1 · Ниво на подчертаване 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Център на мехурчета · Ниво на мехурчета 1 · Ниво на подчертаване 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Подчертайте',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Център под прав ъгъл · Ниво на подчертаване 1 · Ниво на подчертаване 2',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Център под прав ъгъл · Ниво на подчертаване 1 · Ниво на подчертаване 2',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Меко заоблени ъгли',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Филет център · Елипса ниво 1 · Подчертаване ниво 3',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Филет център · Елипса ниво 1 · Подчертаване ниво 3',
   'canvas.toolbar.mindMapThemeMorandi': 'Елегантен Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Класическо северно синьо',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -405,19 +367,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI генериран',
   'canvas.toolbar.aiGenerateTooltip': 'Генериране въз основа на централна тема',
   'canvas.toolbar.personalKnowledge': 'лична база от знания',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Изберете папка с лична база знания за тази диаграма. Новите икони не се използват по подразбиране.',
-  'canvas.knowledge.emptyIgnored':
-    'Празни папки или файлове, които все още не са обработени, няма да участват в генерирането.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Изберете папка с лична база знания за тази диаграма. Новите икони не се използват по подразбиране.',
+  'canvas.knowledge.emptyIgnored': 'Празни папки или файлове, които все още не са обработени, няма да участват в генерирането.',
   'canvas.toolbar.aiGenerating': 'Генериране...',
   'canvas.toolbar.professionalContent.label': 'Професионално съдържание',
-  'canvas.toolbar.professionalContent.tooltip':
-    'Изберете трудност на аудиторията за съдържание, генерирано от AI',
-  'canvas.toolbar.professionalContent.panelTitle':
-    'Желан професионализъм на съдържание, генерирано от AI',
+  'canvas.toolbar.professionalContent.tooltip': 'Изберете трудност на аудиторията за съдържание, генерирано от AI',
+  'canvas.toolbar.professionalContent.panelTitle': 'Желан професионализъм на съдържание, генерирано от AI',
   'canvas.toolbar.professionalContent.guideTitle': 'Първо изберете трудност на публиката',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Щракнете тук, за да изберете етап или сцена. Генерирането на AI, промените в диалога и т.н. ще организират съдържанието според трудността. След като изберете, бутонът ще получи етикета за академичен етап.',
+  'canvas.toolbar.professionalContent.guideBody': 'Щракнете тук, за да изберете етап или сцена. Генерирането на AI, промените в диалога и т.н. ще организират съдържанието според трудността. След като изберете, бутонът ще получи етикета за академичен етап.',
   'canvas.toolbar.professionalContent.guideAction': 'да избирам',
   'canvas.toolbar.professionalContent.guideDismiss': 'знаеше',
   'canvas.toolbar.professionalContent.level.general.title': 'Универсален',
@@ -434,17 +391,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Практически сценарии',
   'canvas.toolbar.professionalContent.level.expert.title': 'експерт',
   'canvas.toolbar.professionalContent.level.expert.description': 'Дълбоко рафинирано',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'Следващото генерирано от AI съдържание ще бъде в по-голяма степен в съответствие с нивото на информираност на аудиторията „{level}“',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'Следващото генерирано от AI съдържание ще бъде в "универсален" стил, без допълнителни ограничения за трудност.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Текущото съдържание е трудност "{current}"; в бъдеще ще натисна "{next}", за да ви помогна при генерирането му.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Текуща аудитория: {level} (от дъното [Професионално съдържание])',
+  'canvas.toolbar.professionalContent.notify.preference': 'Следващото генерирано от AI съдържание ще бъде в по-голяма степен в съответствие с нивото на информираност на аудиторията „{level}“',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Следващото генерирано от AI съдържание ще бъде в "универсален" стил, без допълнителни ограничения за трудност.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Текущото съдържание е трудност "{current}"; в бъдеще ще натисна "{next}", за да ви помогна при генерирането му.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Текуща аудитория: {level} (от дъното [Професионално съдържание])',
   'canvas.toolbar.educationStage': 'академичен период',
-  'canvas.toolbar.educationStageTooltip':
-    'Изберете академичния етап, за да повлияете на дълбочината на генерираното от AI съдържание.',
+  'canvas.toolbar.educationStageTooltip': 'Изберете академичния етап, за да повлияете на дълбочината на генерираното от AI съдържание.',
   'canvas.toolbar.educationStageClear': 'Универсален',
   'canvas.toolbar.educationStagePrimary': 'основно училище',
   'canvas.toolbar.educationStageMiddle': 'прогимназия',
@@ -474,14 +426,11 @@ export default {
   'canvas.toolbar.cannotGenerate': 'Не може да се генерира',
   'canvas.toolbar.causeAdded': 'Добавен възел за причина',
   'canvas.toolbar.childAdded': 'Добавено дете',
-  'canvas.toolbar.collabAiBlocked':
-    'В режим на сътрудничество само собственикът на иконата може да използва генериране на AI',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Тази функция не е налична, когато се присъединявате като съвместен гост.',
+  'canvas.toolbar.collabAiBlocked': 'В режим на сътрудничество само собственикът на иконата може да използва генериране на AI',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Тази функция не е налична, когато се присъединявате като съвместен гост.',
   'canvas.toolbar.colorLabel': 'цвят',
   'canvas.toolbar.conceptGeneration': 'генерират концепции',
-  'canvas.toolbar.conceptMapModesDev':
-    'Функцията за режим на концептуална карта е в процес на разработка',
+  'canvas.toolbar.conceptMapModesDev': 'Функцията за режим на концептуална карта е в процес на разработка',
   'canvas.toolbar.createDiagramFirst': 'Моля, първо създайте икона',
   'canvas.toolbar.deleteAnalogyPairHistory': 'Изтриване на аналогова двойка',
   'canvas.toolbar.deleteAttributeHistory': 'Изтриване на атрибути',
@@ -499,13 +448,11 @@ export default {
   'canvas.toolbar.exit': 'напусни',
   'canvas.toolbar.exitFullscreen': 'Изход от цял ​​екран',
   'canvas.toolbar.highlighter': 'хайлайтър писалка',
-  'canvas.toolbar.highlighterTooltip':
-    'Приложете анотации към платното и ги изчистете автоматично при излизане от демонстрацията',
+  'canvas.toolbar.highlighterTooltip': 'Приложете анотации към платното и ги изчистете автоматично при излизане от демонстрацията',
   'canvas.toolbar.highlighterChooseColor': 'цвят на хайлайтъра',
   'canvas.toolbar.highlighterPaletteAria': 'Изберете цвят на хайлайтъра',
   'canvas.toolbar.insertEquation': 'Вмъкване на формула',
-  'canvas.toolbar.insertEquationTooltip':
-    'Вмъкване на вградена формула ($...$) в курсора; ако не редактирате, добавете към избрания възел',
+  'canvas.toolbar.insertEquationTooltip': 'Вмъкване на вградена формула ($...$) в курсора; ако не редактирате, добавете към избрания възел',
   'canvas.toolbar.insertEquationSelectNode': 'Моля, първо изберете възел',
   'canvas.toolbar.insertEquationDialogTitle': 'Вмъкване на формула',
   'canvas.toolbar.insertEquationLoading': 'Редакторът на уравненията се зарежда...',
@@ -539,7 +486,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'средна точка',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -560,7 +507,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Синусова теорема',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Косинус (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Синус (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Двоен ъгъл',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+...+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Срок на преминаване на аритметика',
@@ -626,12 +573,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'напуснете',
   'canvas.presentationTimer.startPresenting': 'започнете реч',
   'canvas.presentationTimer.closeHud': 'Затваряне на таймера',
-  'canvas.cachedResult.notice':
-    'Кеширайте резултатите и използвайте функцията отново, за да получите нови резултати',
+  'canvas.cachedResult.notice': 'Кеширайте резултатите и използвайте функцията отново, за да получите нови резултати',
   'canvas.classroomRemote.ariaLabel': 'Плаващ инструмент за класната стая',
   'canvas.classroomRemote.formatPainter': 'Format Painter',
-  'canvas.classroomRemote.resetPosition':
-    'Щракнете двукратно върху заглавната лента, за да нулирате позицията и размера',
+  'canvas.classroomRemote.resetPosition': 'Щракнете двукратно върху заглавната лента, за да нулирате позицията и размера',
   'canvas.classroomRemote.resize': 'Плъзнете, за да преоразмерите',
   'canvas.classroomRemote.tabTopics': 'тема',
   'canvas.classroomRemote.tabView': 'изглед',
@@ -646,8 +591,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Възстановяване по подразбиране',
   'canvas.classroomRemote.topicsTitle': 'Предварително зададени теми',
   'canvas.presentation.learningSheetConfirmTitle': 'Влизане в прожекцията?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Все още редактирате диаграмата на нокаут скобите. Влизането в шоуто ще прекрати издълбаното редактиране и издълбаното съдържание ще бъде запазено. Продължаване?',
+  'canvas.presentation.learningSheetConfirmBody': 'Все още редактирате диаграмата на нокаут скобите. Влизането в шоуто ще прекрати издълбаното редактиране и издълбаното съдържание ще бъде запазено. Продължаване?',
   'canvas.presentation.learningSheetConfirmProceed': 'Отиди да покажеш',
   'canvas.presentationContextMenu.laserPointer': 'лазерна показалка',
   'canvas.presentationContextMenu.spotlight': 'прожектор',
@@ -696,44 +640,35 @@ export default {
   'canvas.subgraphPreview.hint': 'Визуализация на AI субграф',
   'canvas.subgraphPreview.accept': 'осиновяване',
   'canvas.subgraphPreview.discard': 'Отхвърлено',
-  'canvas.subgraphPreview.previewReady':
-    'Подграфът е генериран, моля, приемете го или го отхвърлете',
+  'canvas.subgraphPreview.previewReady': 'Подграфът е генериран, моля, приемете го или го отхвърлете',
   'canvas.subgraphPreview.accepted': 'AI подграф е приет',
   'canvas.subgraphPreview.discarded': 'Отхвърлен AI подграф',
   'canvas.subgraphPreview.generationFailed': 'Неуспешно генериране на подграф',
   'canvas.subgraphPreview.emptyResult': 'AI не върна налични дъщерни възли',
   'canvas.subgraphPreview.mergeFailed': 'Не може да се обедини подграф в текущия възел',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'Моля, първо въведете валиден текст на темата за възела',
-  'canvas.subgraphPreview.topicNodeNotSupported':
-    'Моля, изберете възли на разклонения, за да генерирате подграфи',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'Моля, първо въведете валиден текст на темата за възела',
+  'canvas.subgraphPreview.topicNodeNotSupported': 'Моля, изберете възли на разклонения, за да генерирате подграфи',
   'canvas.subgraphPreview.historyLabel': 'Интелигентно генериране на подграфи',
-  'canvas.toolbar.formatBrushActivated':
-    'Стилът е копиран, щракнете веднъж върху целевия възел, за да го приложите. Щракнете двукратно върху Format Painter, за да го приложите непрекъснато (Esc или щракнете върху празното място, за да отмените)',
+  'canvas.toolbar.formatBrushActivated': 'Стилът е копиран, щракнете веднъж върху целевия възел, за да го приложите. Щракнете двукратно върху Format Painter, за да го приложите непрекъснато (Esc или щракнете върху празното място, за да отмените)',
   'canvas.toolbar.formatBrushApplied': 'Форматът е приложен към {count} възли',
   'canvas.toolbar.formatBrushApplyFailed': 'Не може да се приложи форматиране към избрани възли',
   'canvas.toolbar.formatBrushCancelled': 'Четката за форматиране е отменена',
   'canvas.toolbar.formatBrushSelectSource': 'Моля, първо изберете възел като източник на стил',
   'canvas.toolbar.formatBrushStyleEmpty': 'Не може да се прочете стилът на избрания възел',
   'canvas.toolbar.formatLabel': 'формат',
-  'canvas.toolbar.formatPainter':
-    'Format Painter (щракнете два пъти, за да приложите непрекъснато)',
+  'canvas.toolbar.formatPainter': 'Format Painter (щракнете два пъти, за да приложите непрекъснато)',
   'canvas.toolbar.layoutDirectionToggled': 'Посоката на оформлението е променена',
   'canvas.toolbar.learningSheetRestored': 'Учебният лист е възстановен',
   'canvas.toolbar.moreAppConceptMapModes': 'модел на концептуална карта',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'Понастоящем стандартният режим, скоро ще бъдат пуснати още режими',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'Понастоящем стандартният режим, скоро ще бъдат пуснати още режими',
   'canvas.toolbar.moreAppLearningSheet': 'Диаграма на кухи скоби',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Оставете го празно произволно, това е добър начин за изучаване и преглед',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Оставете го празно произволно, това е добър начин за изучаване и преглед',
   'canvas.toolbar.moreAppWaterfall': 'AI мозъчна атака',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Изберете между партидните възли, за да направите различното и конвергентното мислене ясно',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Изберете между партидните възли, за да направите различното и конвергентното мислене ясно',
   'canvas.toolbar.moreAppSnapshot': 'Моментна снимка',
   'canvas.toolbar.moreAppSnapshotDesc': 'Запазване на версия на текущата икона (до 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'превеждам',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Използвайте AI, за да преведете всички етикети на възли и връзки в диаграмата според текущия език на интерфейса',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Използвайте AI, за да преведете всички етикети на възли и връзки в диаграмата според текущия език на интерфейса',
   'canvas.toolbar.translateLabelTitle': 'Икона за превод',
   'canvas.toolbar.translateLabelSource': 'Етикети за превод ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'целеви език',
@@ -745,36 +680,24 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Има {n} елементи, които не са показани...',
   'canvas.toolbar.translateLabelInProgress': 'Икона за превод...',
   'canvas.toolbar.translateLabelBannerTitle': 'Икона за превод',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Текущият език на интерфейса не се поддържа като цел за превод и ще се използва изход на английски.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Текущият език на интерфейса не се поддържа като цел за превод и ще се използва изход на английски.',
   'canvas.toolbar.translateLabelFailed': 'Неуспешен превод, моля, опитайте отново по-късно',
   'canvas.toolbar.translateLabelDone': 'Преводът е завършен',
   'canvas.toolbar.moreAppVirtualKeyboard': 'виртуална клавиатура',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'Английска екранна клавиатура; за китайски и други езици, моля, използвайте системния метод за въвеждане',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Английска екранна клавиатура; за китайски и други езици, моля, използвайте системния метод за въвеждане',
   'canvas.toolbar.virtualKeyboardClose': 'Затворете клавиатурата',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Избирането на възел и директното му въвеждане ще изчисти оригиналното съдържание; можете също да щракнете двукратно върху етикета, за да влезете в редактирането.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Избирането на възел и директното му въвеждане ще изчисти оригиналното съдържание; можете също да щракнете двукратно върху етикета, за да влезете в редактирането.',
   'canvas.toolbar.virtualKeyboardIme': 'Системен метод на въвеждане',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Моля, използвайте физическата клавиатура или системната клавиатура за въвеждане. Прозорецът на кандидата се предоставя от системния метод за въвеждане.',
-  'canvas.toolbar.snapshotSaveFirst':
-    'Моля, първо запазете иконата и след това направете моментна снимка',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Моля, използвайте физическата клавиатура или системната клавиатура за въвеждане. Прозорецът на кандидата се предоставя от системния метод за въвеждане.',
+  'canvas.toolbar.snapshotSaveFirst': 'Моля, първо запазете иконата и след това направете моментна снимка',
   'canvas.toolbar.snapshotTaken': 'Моментна снимка {n} запазена',
-  'canvas.toolbar.snapshotFailed':
-    'Запазването на моментна снимка не бе успешно, моля, опитайте отново',
-  'canvas.toolbar.snapshotTooLarge':
-    'Моментната снимка е твърде голяма (максимум {max} KB). Моля, опростете съдържанието на изображението и опитайте отново.',
-  'canvas.toolbar.snapshotRateLimited':
-    'Операцията за моментна снимка е твърде честа, моля, опитайте отново по-късно.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Няма намерена икона. Моля, опреснете страницата или отворете от библиотеката.',
-  'canvas.library.diagramNotFound':
-    'Иконата не е намерена, може да е изтрита. Моля, отворете други карти от галерията.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Текущата карта не може да бъде запазена преди превключване, моля, останете тук и опитайте отново.',
-  'canvas.toolbar.snapshotConflict':
-    'Не може да се запази моментна снимка (конфликт). Моля, опитайте отново.',
+  'canvas.toolbar.snapshotFailed': 'Запазването на моментна снимка не бе успешно, моля, опитайте отново',
+  'canvas.toolbar.snapshotTooLarge': 'Моментната снимка е твърде голяма (максимум {max} KB). Моля, опростете съдържанието на изображението и опитайте отново.',
+  'canvas.toolbar.snapshotRateLimited': 'Операцията за моментна снимка е твърде честа, моля, опитайте отново по-късно.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Няма намерена икона. Моля, опреснете страницата или отворете от библиотеката.',
+  'canvas.library.diagramNotFound': 'Иконата не е намерена, може да е изтрита. Моля, отворете други карти от галерията.',
+  'canvas.library.saveBeforeSwitchFailed': 'Текущата карта не може да бъде запазена преди превключване, моля, останете тук и опитайте отново.',
+  'canvas.toolbar.snapshotConflict': 'Не може да се запази моментна снимка (конфликт). Моля, опитайте отново.',
   'canvas.toolbar.newAssociation': 'Нова асоциация',
   'canvas.toolbar.newAttribute': 'нови имоти',
   'canvas.toolbar.newBranch': 'нов клон',
@@ -800,29 +723,19 @@ export default {
   'canvas.toolbar.delete': 'изтрий',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Моля, първо изберете клон или подвъзел',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Моля, изберете възел на категория или подточка (възлите на темата не могат да бъдат изтрити)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Моля, първо изберете възела за причина или резултат (не избирайте междинното събитие), след което натиснете Enter, за да добавите в същата колона',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Моля, изберете категория или запис под категория, за да добавите под-елементи, или изберете тема, за да добавите нова категория',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Моля, изберете възел на категория или подточка (възлите на темата не могат да бъдат изтрити)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Моля, първо изберете възела за причина или резултат (не избирайте междинното събитие), след което натиснете Enter, за да добавите в същата колона',
+  'canvas.toolbar.selectTreeBranchForChild': 'Моля, изберете категория или запис под категория, за да добавите под-елементи, или изберете тема, за да добавите нова категория',
   'canvas.toolbar.selectNodesFirst': 'Моля, изберете възела и работете',
   'canvas.toolbar.nodeStyleFollow': 'следвайте възела',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Когато е включена, лентата със стил на възел следва избрания възел; когато е изключено, е скрито.',
+  'canvas.toolbar.nodeStyleFollowHint': 'Когато е включена, лентата със стил на възел следва избрания възел; когато е изключено, е скрито.',
   'canvas.toolbar.selectNodesToDelete': 'Моля, първо изберете възела за изтриване',
-  'canvas.toolbar.selectPartForSubpart':
-    'Моля, първо изберете възела, към който искате да добавите подраздел',
-  'canvas.toolbar.selectNodeForNextLevel':
-    'Моля, първо изберете възела, за да добавите следващото ниво',
-  'canvas.toolbar.selectPartThenEnter':
-    'Моля, изберете някои възли и натиснете Enter, за да добавите подчасти',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Моля, изберете възел за сходство или разлика (възлите на темата не могат да бъдат изтрити)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'Моля, първо изберете възела за сходство или разлика',
-  'canvas.toolbar.selectStepForSubstep':
-    'Моля, първо изберете възела на стъпката, където искате да добавите подстъпки',
+  'canvas.toolbar.selectPartForSubpart': 'Моля, първо изберете възела, към който искате да добавите подраздел',
+  'canvas.toolbar.selectNodeForNextLevel': 'Моля, първо изберете възела, за да добавите следващото ниво',
+  'canvas.toolbar.selectPartThenEnter': 'Моля, изберете някои възли и натиснете Enter, за да добавите подчасти',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Моля, изберете възел за сходство или разлика (възлите на темата не могат да бъдат изтрити)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Моля, първо изберете възела за сходство или разлика',
+  'canvas.toolbar.selectStepForSubstep': 'Моля, първо изберете възела на стъпката, където искате да добавите подстъпки',
   'canvas.toolbar.similarityWithIndex': 'Прилики {n}',
   'canvas.toolbar.stepAdded': 'Добавена стъпка',
   'canvas.toolbar.styleApplied': 'Приложен стил',
@@ -872,8 +785,7 @@ export default {
   'canvas.topBar.schoolCollab': 'Сътрудничество в кампуса',
   'canvas.topBar.zhihuiUnavailable': 'Интелигентните диаграми за чертане в момента не са налични',
   'canvas.topBar.zhihuiNeedMindmap': 'Илюстрацията поддържа само мисловни карти',
-  'canvas.topBar.zhihuiSaveFailed':
-    'Неуспешно запазване на картата и не може да се отвори генерираната карта.',
+  'canvas.topBar.zhihuiSaveFailed': 'Неуспешно запазване на картата и не може да се отвори генерираната карта.',
   'canvas.topBar.sharedCollab': 'Сътрудничете заедно',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Субтитри на живо (микрофон)',
@@ -881,37 +793,29 @@ export default {
   'canvas.subtitles.listening': 'Слушам...',
   'canvas.subtitles.micFailed': 'Не може да се използва микрофон.',
   'canvas.subtitles.micUnavailable': 'Текущият браузър не може да използва микрофона.',
-  'canvas.subtitles.wsError':
-    'Неуспешна връзка със субтитрите, моля, проверете мрежата и състоянието на влизане.',
+  'canvas.subtitles.wsError': 'Неуспешна връзка със субтитрите, моля, проверете мрежата и състоянието на влизане.',
   'canvas.subtitles.genericError': 'Грешка в субтитрите',
   'canvas.translation.tooltip': 'Превод на живо (микрофон)',
   'canvas.translation.aria': 'Превключете превода в реално време',
   'canvas.translation.listening': 'Слушане за превод...',
   'canvas.translation.micFailed': 'Не може да се използва микрофон.',
   'canvas.translation.micUnavailable': 'Текущият браузър не може да използва микрофона.',
-  'canvas.translation.wsError':
-    'Неуспешна връзка за превод, моля, проверете мрежата и състоянието на влизане.',
+  'canvas.translation.wsError': 'Неуспешна връзка за превод, моля, проверете мрежата и състоянието на влизане.',
   'canvas.translation.genericError': 'Грешка в превода',
   'canvas.translation.start': 'Започнете превода',
   'canvas.translation.stop': 'Спрете превода',
   'canvas.topBar.snapshotRecallTooltip': 'Възстановяване на моментна снимка {n}',
   'canvas.topBar.snapshotRecallTitle': 'Възстановяване на моментна снимка',
-  'canvas.topBar.snapshotRecallConfirm':
-    'Възстановяване на моментна снимка {n}? Настоящите промени ще бъдат заменени.',
+  'canvas.topBar.snapshotRecallConfirm': 'Възстановяване на моментна снимка {n}? Настоящите промени ще бъдат заменени.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'възстанови се',
   'canvas.topBar.snapshotRecallCancelBtn': 'Отказ',
   'canvas.topBar.snapshotRecallHistory': 'Моментна снимка {n} преди възстановяване',
-  'canvas.topBar.snapshotRecallFailed':
-    'Възстановяването на моментната снимка не бе успешно, моля, опитайте отново',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'Моля, първо запазете иконата в галерията и след това възстановете моментната снимка.',
-  'canvas.topBar.snapshotRecallNoType':
-    'Типът икона все още не е готов, моля, опитайте отново по-късно.',
+  'canvas.topBar.snapshotRecallFailed': 'Възстановяването на моментната снимка не бе успешно, моля, опитайте отново',
+  'canvas.topBar.snapshotRecallNoDiagram': 'Моля, първо запазете иконата в галерията и след това възстановете моментната снимка.',
+  'canvas.topBar.snapshotRecallNoType': 'Типът икона все още не е готов, моля, опитайте отново по-късно.',
   'canvas.topBar.snapshotDeleted': 'Изтрита моментна снимка {n}',
-  'canvas.topBar.snapshotDeleteFailed':
-    'Неуспешно изтриване на моментната снимка, моля, опитайте отново',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'Щракнете, за да възстановите моментна снимка {n} · Ctrl+щракнете, за да изтриете',
+  'canvas.topBar.snapshotDeleteFailed': 'Неуспешно изтриване на моментната снимка, моля, опитайте отново',
+  'canvas.topBar.snapshotBadgeTooltip': 'Щракнете, за да възстановите моментна снимка {n} · Ctrl+щракнете, за да изтриете',
   'canvas.topBar.snapshotRecallingTooltip': 'Възстановява се моментна снимка {n}…',
   'canvas.zoomControls.exitFullscreen': 'Изход от цял ​​екран',
   'canvas.zoomControls.fitCanvas': 'Адаптирайте се към платно',
@@ -965,8 +869,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'клон',
   'canvas.mindMapSlideOverlay.region': 'Контрол на слайдшоуто',
   'canvas.mindMapSlideOverlay.progress': 'Напредък на слайда, щракнете, за да скочите',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Кликнете върху платното или натиснете интервал/→ Следваща страница · ← Предишна страница · Начало/Край Начало/Крайна страница · Esc, за да излезете от слайдшоуто',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Кликнете върху платното или натиснете интервал/→ Следваща страница · ← Предишна страница · Начало/Край Начало/Крайна страница · Esc, за да излезете от слайдшоуто',
   'canvas.mindMapSlideOverlay.exit': 'Изход от слайдшоуто',
   'canvas.mindMapSlideOverlay.collapse': 'Свиване на контролната лента',
   'canvas.mindMapSlideOverlay.expand': 'Разширете контролната лента',
@@ -977,22 +880,17 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Близко онлайн сътрудничество',
   'canvasPage.collaborationFooter': 'Онлайн сътрудничество',
   'canvasPage.collaborationFooterOwner': 'Онлайн сътрудничество за {username}',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    'Диаграмата «{diagramTitle}» на {username} — сътрудничество',
+  'canvasPage.collaborationFooterOwnerDiagram': 'Диаграмата «{diagramTitle}» на {username} — сътрудничество',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Онлайн сътрудничество',
-  'canvasPage.collaborationFooterSchool':
-    'Сътрудничеството в кампуса е в ход - колегите могат да се присъединят от списъка за разговори.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Сътрудничеството в кампуса „{diagramTitle}“ е в ход – колегите могат да се присъединят от списъка за разговори.',
-  'canvasPage.collabRoomIdleEnding':
-    'Съвместната работа с икони автоматично ще приключи след неактивност за около {seconds} секунди - редактирането на икони може да се забави',
+  'canvasPage.collaborationFooterSchool': 'Сътрудничеството в кампуса е в ход - колегите могат да се присъединят от списъка за разговори.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Сътрудничеството в кампуса „{diagramTitle}“ е в ход – колегите могат да се присъединят от списъка за разговори.',
+  'canvasPage.collabRoomIdleEnding': 'Съвместната работа с икони автоматично ще приключи след неактивност за около {seconds} секунди - редактирането на икони може да се забави',
   'conceptMap.focus.noResult': 'Няма резултати',
   'conceptMap.focus.validationRequestFailed': 'Неуспешна заявка за проверка',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Други възможни измерения на тази тема:',
   'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Други възможни аналогии за тази тема:',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'Други възможни класификационни измерения за тази тема:',
+  'diagram.alternativeDimensions.treeMapTitle': 'Други възможни класификационни измерения за тази тема:',
   'diagram.bridgeMap.alternativesEmpty': '[Тук ще бъдат показани алтернативни връзки]',
   'diagram.conceptMap.focusQuestionPrefix': 'Фокусен въпрос: ',
   'diagram.conceptMap.focusQuestionSuffix': 'Моля, въведете',
@@ -1017,8 +915,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Добавянето на функция за възел е в процес на разработка',
   'diagram.contextMenu.paste': 'Залепете',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Моля, първо създайте икона',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'Моля, първо изберете възела за сходство или разлика',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Моля, първо изберете възела за сходство или разлика',
   'diagram.defaultNewConcept': 'нова концепция',
   'diagram.dimension.classificationAz': 'Класификационна основа',
   'diagram.dimension.classificationEn': 'Класификационна основа',
@@ -1043,46 +940,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Свиване на лентата с инструменти',
   'canvas.mindMapSideToolbar.outline': 'йерархична схема',
   'canvas.mindMapSideToolbar.waterfall': 'AI мозъчна атака',
-  'canvas.mindMapWaterfall.panelHint':
-    'Изберете възела, за да генерирате предложения за разклонения, и ги плъзнете към платното, за да ги вмъкнете.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Все още няма предложения, моля, първо изберете възела на платното или щракнете, за да генерирате отново.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Щракнете върху множествен избор и го плъзнете към възела на картата, за да го вмъкнете; плъзнете го на празно място, за да го добавите като клон от първо ниво.',
+  'canvas.mindMapWaterfall.panelHint': 'Изберете възела, за да генерирате предложения за разклонения, и ги плъзнете към платното, за да ги вмъкнете.',
+  'canvas.mindMapWaterfall.emptyHint': 'Все още няма предложения, моля, първо изберете възела на платното или щракнете, за да генерирате отново.',
+  'canvas.mindMapWaterfall.dragHint': 'Щракнете върху множествен избор и го плъзнете към възела на картата, за да го вмъкнете; плъзнете го на празно място, за да го добавите като клон от първо ниво.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Плъзнете възли от AI мозъчна атака',
-  'canvas.mindMapOneSentence.intro':
-    'Въведете темата или опишете структурните изисквания като брой клонове, класификационни измерения, стъпки и т.н.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Например: план за тридневна обиколка на Пекин, четири клона: облекло, храна, настаняване и транспорт',
+  'canvas.mindMapOneSentence.intro': 'Въведете темата или опишете структурните изисквания като брой клонове, класификационни измерения, стъпки и т.н.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Например: план за тридневна обиколка на Пекин, четири клона: облекло, храна, настаняване и транспорт',
   'canvas.mindMapOneSentence.examplesTitle': 'Препоръчително вдъхновение',
   'canvas.mindMapOneSentence.generateButton': 'Започнете да генерирате',
-  'canvas.mindMapOneSentence.example1':
-    'Тридневен план за пътуване в Пекин, четири клона: облекло, храна, настаняване и транспорт',
-  'canvas.mindMapOneSentence.example2':
-    'Използвайте SWOT, за да анализирате „пускането на нов продукт“: силни, слаби страни, възможности, заплахи',
-  'canvas.mindMapOneSentence.example3':
-    'Научен клас в началното училище „Три промени на състоянието на водата“, прост език, не повече от 6 думи на ниво',
+  'canvas.mindMapOneSentence.example1': 'Тридневен план за пътуване в Пекин, четири клона: облекло, храна, настаняване и транспорт',
+  'canvas.mindMapOneSentence.example2': 'Използвайте SWOT, за да анализирате „пускането на нов продукт“: силни, слаби страни, възможности, заплахи',
+  'canvas.mindMapOneSentence.example3': 'Научен клас в началното училище „Три промени на състоянието на водата“, прост език, не повече от 6 думи на ниво',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Добавете китайски клон',
-  'canvas.mindMapOneSentence.suggestion.update_node':
-    'Промяна на анализ на напитки на анализ на напитки',
+  'canvas.mindMapOneSentence.suggestion.update_node': 'Промяна на анализ на напитки на анализ на напитки',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Сменете 2.1 със зелен чай',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'След като активирате номера, можете да кажете "Промяна на 2.1 на..." "Промяна на 2-ри на..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'След като активирате номера, можете да кажете "Промяна на 2.1 на..." "Промяна на 2-ри на..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Темата е сменена на чай',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Изтриване на клон за анализ на напитки',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Завършете клона на Китай',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Помогнете ми да попълня картата',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Променете професионалното съдържание на общо, основно училище, прогимназия, гимназия, колеж, възрастен или експерт',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'Професионалното съдържание е променено на {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Седмото ниво е в съответствие с „Професионално съдържание“ в долната част',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Активиране на числа, китайски, кръгове, букви или номера на глави',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Променете професионалното съдържание на общо, основно училище, прогимназия, гимназия, колеж, възрастен или експерт',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Професионалното съдържание е променено на {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Седмото ниво е в съответствие с „Професионално съдържание“ в долната част',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Активиране на числа, китайски, кръгове, букви или номера на глави',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Активиране на {style} номер',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'Можете да кажете "разреши цифрово номериране" "разреши китайско номериране"',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Можете да кажете "разреши цифрово номериране" "разреши китайско номериране"',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'номер',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'китайски',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'кръг',
@@ -1092,8 +974,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Скрит номер',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Обяснете този клон на Китай',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Представете този възел',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'Можете да кажете „Обяснете Китай“ и „Представете този възел“; след като изберете възел, можете също да кажете „Въведете това“.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Можете да кажете „Обяснете Китай“ и „Представете този възел“; след като изберете възел, можете също да кажете „Въведете това“.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Ръководство за работа на възела',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Ръководство за работа с възел за свиване',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'по име',
@@ -1104,89 +985,55 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Гласово въвеждане',
   'canvas.mindMapOneSentence.photoButton': 'Качи снимки',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Снимки',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Моля, запазете иконата в галерията, преди да качите изображението.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Моля, запазете иконата в галерията, преди да качите изображението.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Моля, изберете JPG, PNG или WebP изображение.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Изображението е твърде голямо, максимум 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'мисловна карта',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Открита е ръчно нарисувана мисловна карта „{topic}“. Преустроено в платно, контурът на структурата е запазен в резюмето на документа.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Открита е ръчно нарисувана мисловна карта „{topic}“. Възстановено в естествено платно, контурът на структурата е запазен в резюмето на документа. Синхронизирането на галерията не е завършено, моля, запазете или опитайте отново.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Разпознат текст на изображението:\n{excerpt}\n\nПълният текст е записан в резюмето на документа.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Открита е ръчно нарисувана мисловна карта „{topic}“. Преустроено в платно, контурът на структурата е запазен в резюмето на документа.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Открита е ръчно нарисувана мисловна карта „{topic}“. Възстановено в естествено платно, контурът на структурата е запазен в резюмето на документа. Синхронизирането на галерията не е завършено, моля, запазете или опитайте отново.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Разпознат текст на изображението:\n{excerpt}\n\nПълният текст е записан в резюмето на документа.',
   'canvas.mindMapOneSentence.photoFailed': 'Изображението не може да бъде обработено.',
-  'canvas.mindMapOneSentence.micDenied':
-    'Микрофонът не е наличен, моля, проверете разрешенията на браузъра',
+  'canvas.mindMapOneSentence.micDenied': 'Микрофонът не е наличен, моля, проверете разрешенията на браузъра',
   'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
   'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Здравейте, кажете ми каква мисловна диаграма искате да нарисувате или ми позволете да ви помогна да я промените по-късно.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Здравейте, кажете ми каква мисловна диаграма искате да нарисувате или ми позволете да ви помогна да я промените по-късно.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Добре, преминавам към {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'Добре, генерира се карта...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Картата е генерирана. Продължете да пишете, за да промените клона или възела.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Неуспешно генериране на карта, моля, опитайте отново или коригирайте описанието.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Не може да завърши модификацията, моля, опитайте отново с друга дума.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Тази модификация не влезе в сила върху платното (може да е изтекла или няма промяна), моля, опитайте отново.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvas не успя да потвърди тази промяна и картата остана такава, каквато е.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Локалният файл е променен, но синхронизирането е неуспешно. Моля, опитайте отново по-късно.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Синхронизирането на платното не бе успешно, моля, опитайте отново по-късно.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Неуспешно синхронизиране на Canvas ({detail}), моля, опитайте отново по-късно.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Картата се генерира, моля, изчакайте да бъде завършена, преди да правите промени.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'Резултатите от {models} все още се генерират и вашата заявка ще бъде автоматично изпълнена след завършване.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Резултатите от други модели все още се генерират и вашата заявка ще бъде автоматично изпълнена след завършване.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Други модели са завършени и продължават да изпълняват вашата заявка...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Картата е генерирана. Продължете да пишете, за да промените клона или възела.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Неуспешно генериране на карта, моля, опитайте отново или коригирайте описанието.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Не може да завърши модификацията, моля, опитайте отново с друга дума.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Тази модификация не влезе в сила върху платното (може да е изтекла или няма промяна), моля, опитайте отново.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas не успя да потвърди тази промяна и картата остана такава, каквато е.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Локалният файл е променен, но синхронизирането е неуспешно. Моля, опитайте отново по-късно.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Синхронизирането на платното не бе успешно, моля, опитайте отново по-късно.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Неуспешно синхронизиране на Canvas ({detail}), моля, опитайте отново по-късно.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Картата се генерира, моля, изчакайте да бъде завършена, преди да правите промени.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'Резултатите от {models} все още се генерират и вашата заявка ще бъде автоматично изпълнена след завършване.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Резултатите от други модели все още се генерират и вашата заявка ще бъде автоматично изпълнена след завършване.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Други модели са завършени и продължават да изпълняват вашата заявка...',
   'canvas.mindMapOneSentence.requestQueued': 'На опашка',
   'canvas.mindMapOneSentence.requestFailed': 'Не е завършен',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'В момента нямате разрешение да променяте тази карта.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Картата току-що беше актуализирана и тази модификация е изтекла. Моля, заявете отново вашата модификация.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Тази модификация изтече и картата може да не е актуализирана. Моля, опитайте отново.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Редактируемото платно не може да бъде намерено в момента. Моля, потвърдете, че платното е отворено и опитайте отново.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'За съжаление възелът не можа да бъде добавен. Моля, потвърдете името и опитайте отново.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'За съжаление възелът не може да бъде модифициран. Моля, потвърдете името и опитайте отново.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'За съжаление темата не можа да бъде актуализирана. Моля, опитайте отново.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'За съжаление възелът не можа да бъде изтрит. Моля, потвърдете името и опитайте отново.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'За съжаление няма автоматично довършване за този клон. Можете отново да кажете „автоматично довършване“.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'В момента нямате разрешение да променяте тази карта.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Картата току-що беше актуализирана и тази модификация е изтекла. Моля, заявете отново вашата модификация.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Тази модификация изтече и картата може да не е актуализирана. Моля, опитайте отново.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Редактируемото платно не може да бъде намерено в момента. Моля, потвърдете, че платното е отворено и опитайте отново.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'За съжаление възелът не можа да бъде добавен. Моля, потвърдете името и опитайте отново.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'За съжаление възелът не може да бъде модифициран. Моля, потвърдете името и опитайте отново.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'За съжаление темата не можа да бъде актуализирана. Моля, опитайте отново.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'За съжаление възелът не можа да бъде изтрит. Моля, потвърдете името и опитайте отново.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'За съжаление няма автоматично довършване за този клон. Можете отново да кажете „автоматично довършване“.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Този клон е завършен.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Тези клонове са завършени.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Някои клонове са завършени, а други не. Можете отново да кажете „автоматично довършване“.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Някои клонове са завършени, а други не. Можете отново да кажете „автоматично довършване“.',
   'canvas.mindMapOneSentence.kittyWorking': 'Добре, обработка...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Кити в момента не е налице, моля, уверете се, че FEATURE_KITTY_AGENT е включен.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'В момента не може да се свърже с canvas Kitty. Моля, потвърдете, че картата е отворена на компютъра и опитайте отново.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Кити в момента не е налице, моля, уверете се, че FEATURE_KITTY_AGENT е включен.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'В момента не може да се свърже с canvas Kitty. Моля, потвърдете, че картата е отворена на компютъра и опитайте отново.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Моля, изберете един',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Мобилният телефон Kitty е открит и се свързва с това изображение. Моля, натиснете и задръжте, за да говорите или пишете на мобилния си телефон. Въвеждането на компютъра е на пауза.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Кити отвори друга карта на мобилния си телефон. Моля, синхронизирайте го на телефона си или отворете картата тук.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
-    'Моля, въведете Kitty на телефона си...',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Мобилният телефон Kitty е открит и се свързва с това изображение. Моля, натиснете и задръжте, за да говорите или пишете на мобилния си телефон. Въвеждането на компютъра е на пауза.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Кити отвори друга карта на мобилния си телефон. Моля, синхронизирайте го на телефона си или отворете картата тук.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Моля, въведете Kitty на телефона си...',
   'canvas.mindMapNodeExplain.titleFallback': 'Обяснение на възела',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'Не мога да обясня в момента, моля, опитайте отново по-късно.',
+  'canvas.mindMapNodeExplain.requestFailed': 'Не мога да обясня в момента, моля, опитайте отново по-късно.',
   'canvas.mindMapNodeExplain.thinking': 'Мислене',
   'canvas.mindMapNodeExplain.thinkingDone': 'Свършено мислене',
   'canvas.mindMapNodeExplain.pageStats': 'Намерени {found} страници, прочетени {fetched} страници',
@@ -1203,22 +1050,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'История на чата',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Качване на файл',
   'canvas.mindMapDocumentSummary.tabPaste': 'Поставяне на текст',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Поставете документи, бележки или протоколи от срещи и ние ще прецизираме структурата и ще генерираме мисловна карта.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Поставете документи, бележки или протоколи от срещи и ние ще прецизираме структурата и ще генерираме мисловна карта.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'История на чата',
-  'canvas.mindMapDocumentSummary.intro':
-    'Прецизиране на основните точки и генериране на по-точни мисловни карти',
+  'canvas.mindMapDocumentSummary.intro': 'Прецизиране на основните точки и генериране на по-точни мисловни карти',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Кликнете, за да качите файл',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Поддържа PDF, Word, PPT, Excel, текст, снимки, аудио; само извлеченият Markdown се запазва',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Поддържа PDF, Word, PPT, Excel, текст, снимки, аудио; само извлеченият Markdown се запазва',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Този тип файл не се поддържа',
   'canvas.mindMapDocumentSummary.saveContent': 'Запазване на съдържание',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Грабнете и запазете',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Обхождане на уеб съдържание...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Поставете връзката към публичната уеб страница и ние ще направим всичко възможно да обходим текста и да го запазим като Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'Директното поставяне на връзката ще бъде обходено от сървъра и вашето състояние на влизане не може да бъде използвано. Някои страници, които изискват влизане или разрешения, може да не бъдат напълно заснети. За пълна моментна снимка на уеб страница, моля, използвайте разширението за Chrome.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Поставете връзката към публичната уеб страница и ние ще направим всичко възможно да обходим текста и да го запазим като Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Директното поставяне на връзката ще бъде обходено от сървъра и вашето състояние на влизане не може да бъде използвано. Някои страници, които изискват влизане или разрешения, може да не бъдат напълно заснети. За пълна моментна снимка на уеб страница, моля, използвайте разширението за Chrome.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Изтеглете разширението за Chrome',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Извлича се...',
   'canvas.mindMapDocumentSummary.stageStarting': 'В процес на подготовка…',
@@ -1227,25 +1069,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Текстът на изображението се разпознава...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Транскрибира се аудио...',
   'canvas.mindMapDocumentSummary.stageStoring': 'Резултатите от извличането се запазват...',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Повторното качване ще замени текущия единствен източник на това изображение',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Повторното качване ще замени текущия единствен източник на това изображение',
   'canvas.mindMapDocumentSummary.fromSource': 'От {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Премахване на източника',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Източникът е изтрит и може да бъде качен отново',
   'canvas.mindMapDocumentSummary.extractStarted': 'Извлича се съдържание...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Не може да се извлече текст от този файл',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown е готов. Мисловните карти могат да бъдат генерирани или източникът може да бъде изтрит и качен отново.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Моля, изтрийте този източник, преди да качите, поставите или поставите отново уеб връзката.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Изтеглете инструмента за четене на файлове, въведете кода за сдвояване и изпратете историята на чата на WeChat или DingTalk към тази диаграма.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown е готов. Мисловните карти могат да бъдат генерирани или източникът може да бъде изтрит и качен отново.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Моля, изтрийте този източник, преди да качите, поставите или поставите отново уеб връзката.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Изтеглете инструмента за четене на файлове, въведете кода за сдвояване и изпратете историята на чата на WeChat или DingTalk към тази диаграма.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Историята на чатовете е получена',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Историята на чатовете е запазена и може да се генерира чрез щракване',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Историята на чатовете е запазена и може да се генерира чрез щракване',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Индексирани {completed}/{total} източници',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Все още няма източник, моля, добавете го в раздела по-долу.',
+  'canvas.mindMapDocumentSummary.noSources': 'Все още няма източник, моля, добавете го в раздела по-долу.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Все още няма създадена база данни',
   'canvas.mindMapDocumentSummary.addSource': 'добавете източник',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Добавяне към база данни',
@@ -1254,121 +1090,86 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Индексиране...',
   'canvas.mindMapDocumentSummary.statusFailed': 'провалят се',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Пространството за знания не е активирано',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Резюметата на документи са налични, когато функцията Пространство на знанието е активирана.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Моля, първо запазете диаграмата, за да асоциирате пакета и да активирате извличането на RAG.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Изтеглете инструмента за четене на файлове, въведете кода за сдвояване по-долу и изпратете WeChat или DingTalk записи за чат към тази база данни.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Резюметата на документи са налични, когато функцията Пространство на знанието е активирана.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Моля, първо запазете диаграмата, за да асоциирате пакета и да активирате извличането на RAG.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Изтеглете инструмента за четене на файлове, въведете кода за сдвояване по-долу и изпратете WeChat или DingTalk записи за чат към тази база данни.',
   'canvas.mindMapDocumentSummary.pairingCode': 'код за сдвояване',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Вземете код за сдвояване',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Валидно в рамките на {minutes} минути',
-  'canvas.mindMapDocumentSummary.downloadReader':
-    'Изтеглете инструмента за четене на файлове (Windows)',
+  'canvas.mindMapDocumentSummary.downloadReader': 'Изтеглете инструмента за четене на файлове (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Чака се качване...',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'Историята на чатовете е получена и добавена към базата данни',
+  'canvas.mindMapDocumentSummary.chatReceived': 'Историята на чатовете е получена и добавена към базата данни',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Историята на разговорите се индексира...',
   'canvas.mindMapDocumentSummary.chatDone': 'Историята на чатовете е добавена към базата данни',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Качването или индексирането не бе успешно, моля, опреснете кода за сдвояване и опитайте отново',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Качването или индексирането не бе успешно, моля, опреснете кода за сдвояване и опитайте отново',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Не може да се създаде код за сдвояване',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Кодът за сдвояване е изтекъл, моля, опреснете, за да получите нов код',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Кодът за сдвояване е изтекъл, моля, опреснете, за да получите нов код',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Обновяване на кода за сдвояване',
-  'canvas.mindMapDocumentSummary.sessionStartFailed':
-    'Не може да се започне сесия за обобщение на документа',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'Изображението е твърде голямо, моля, качете файл в рамките на 10 MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Моля, първо добавете поне един източник, след което щракнете върху Генериране',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Моля, първо качете, поставете или обходете уеб съдържанието, след което щракнете върху Генериране',
+  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Не може да се започне сесия за обобщение на документа',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'Изображението е твърде голямо, моля, качете файл в рамките на 10 MB',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Моля, първо добавете поне един източник, след което щракнете върху Генериране',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Моля, първо качете, поставете или обходете уеб съдържанието, след което щракнете върху Генериране',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Не е налично по време на сътрудничество на живо',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Източникът е добавен към базата данни',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Съдържанието е запазено, можете да щракнете, за да генерирате мисловна карта',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Съдържанието е запазено, можете да щракнете, за да генерирате мисловна карта',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Неуспешно добавяне на източник',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Местна документация:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Кликнете, за да качите Word или PDF документи',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Ние автоматично ще анализираме съдържанието на документа и ще прецизираме структурата',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Ние автоматично ще анализираме съдържанието на документа и ще прецизираме структурата',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Или директно поставете дълга текстова бележка:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Тук можете свободно да поставяте фрагменти от есе, резюмета на четене, минути за работни дискусии, документи с изисквания и др. Ние ще го подредим за вас слой по слой!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Тук можете свободно да поставяте фрагменти от есе, резюмета на четене, минути за работни дискусии, документи с изисквания и др. Ние ще го подредим за вас слой по слой!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Качи снимки:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Кликнете, за да качите JPG, PNG изображения',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'Ръчно рисуваните мисловни карти ще бъдат автоматично реконструирани върху платното; обикновените снимки ще извлекат текст.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Ръчно рисувани мисловни карти, идентифицирани и реконструирани на платно',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'Разпознаване на ръчно нарисувани мисловни карти...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Поддържа изображения, съдържащи текст, като екранни снимки на бележки, снимки на бяла дъска и сканирани документи.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Ръчно рисуваните мисловни карти ще бъдат автоматично реконструирани върху платното; обикновените снимки ще извлекат текст.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Ръчно рисувани мисловни карти, идентифицирани и реконструирани на платно',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Разпознаване на ръчно нарисувани мисловни карти...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Поддържа изображения, съдържащи текст, като екранни снимки на бележки, снимки на бяла дъска и сканирани документи.',
   'canvas.mindMapDocumentSummary.removeImage': 'Премахване на изображението',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Уеб връзка:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Поставете връзка към статия, блог или страница с новини',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Ние ще обходим текста на уеб страницата и ще го добавим към базата данни за индексиране.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Поставете връзка към статия, блог или страница с новини',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Ние ще обходим текста на уеб страницата и ще го добавим към базата данни за индексиране.',
   'canvas.mindMapDocumentSummary.generateButton': 'Генерирайте мисловни карти',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Мисловната карта е генерирана',
-  'canvas.mindMapDocumentSummary.generateFailed':
-    'Неуспешно генериране, моля, опитайте отново по-късно',
+  'canvas.mindMapDocumentSummary.generateFailed': 'Неуспешно генериране, моля, опитайте отново по-късно',
   'canvas.mindMapDocumentSummary.loadFailed': 'Не може да се зареди генерираната карта',
   'canvas.mindMapDocumentSummary.emptyDocument': 'Моля, качете документ или поставете текст',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Моля, въведете уеб връзка',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Поддържа само Word (.docx) и PDF файлове',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Поддържа само JPG и PNG изображения',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'Документът е твърде голям, моля, качете файл в рамките на 20 MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Поставеният текст надвишава ограничението за въвеждане на модела (приблизително 900 000 знака), моля, съкратете го и опитайте отново',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Извлеченият текст надвишава ограничението за въвеждане на модела (около 900 000 знака), моля, използвайте по-кратък документ.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Текстът, извлечен от този файл, е твърде дълъг и не може да бъде изпратен на модела. Моля, качете по-кратък документ (извлечен текст в рамките на приблизително 900 000 знака)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Запазеният екстракт липсваше или не беше синхронизиран с хранилището и беше автоматично изчистен. Моля, качете отново или поставете документа.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Съдържанието не премина проверка за сигурност. Моля, променете текста и опитайте отново.',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'Документът е твърде голям, моля, качете файл в рамките на 20 MB',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Поставеният текст надвишава ограничението за въвеждане на модела (приблизително 900 000 знака), моля, съкратете го и опитайте отново',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Извлеченият текст надвишава ограничението за въвеждане на модела (около 900 000 знака), моля, използвайте по-кратък документ.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Текстът, извлечен от този файл, е твърде дълъг и не може да бъде изпратен на модела. Моля, качете по-кратък документ (извлечен текст в рамките на приблизително 900 000 знака)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Запазеният екстракт липсваше или не беше синхронизиран с хранилището и беше автоматично изчистен. Моля, качете отново или поставете документа.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Съдържанието не премина проверка за сигурност. Моля, променете текста и опитайте отново.',
   'canvas.mindMapSideToolbar.learningSheet': 'Диаграма на кухи скоби',
   'canvas.mobile.learningSheet': 'учебен лист',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Щракнете върху възела, за да го издълбаете, и щракнете върху него отново, за да го възстановите.',
+  'canvas.mobile.learningSheetCustomDesc': 'Щракнете върху възела, за да го издълбаете, и щракнете върху него отново, за да го възстановите.',
   'canvas.mindMapSideToolbar.oneSentence': 'Разговорна модификация',
   'canvas.mindMapSideToolbar.mindClassroom': 'Мислеща лекционна зала',
   'canvas.mindClassroom.title': 'Мислеща лекционна зала',
-  'canvas.mindClassroom.intro':
-    'Обяснете около картата: Можете да изберете гласова обиколка с платно или обяснение в слайд в две колони.',
+  'canvas.mindClassroom.intro': 'Обяснете около картата: Можете да изберете гласова обиколка с платно или обяснение в слайд в две колони.',
   'canvas.mindClassroom.lead': 'Нека учителят по AI говори с вас около тази мисловна карта',
   'canvas.mindClassroom.mascotBubble': 'Мислещата лекционна зала е тук!',
   'canvas.mindClassroom.mascotDismiss': 'Приберете до дъното',
-  'canvas.mindClassroom.audienceLine':
-    'Текуща аудитория: {level} (от дъното [Професионално съдържание])',
+  'canvas.mindClassroom.audienceLine': 'Текуща аудитория: {level} (от дъното [Професионално съдържание])',
   'canvas.mindClassroom.start': 'Започнете да обяснявате',
   'canvas.mindClassroom.startComingSoon': 'Все още не е отворено, моля, останете на линия',
-  'canvas.mindClassroom.startPreview':
-    'Избрано „{mastery}“ · „{presentation}“ · „{tone}“ · Аудитория „{audience}“. След като влезете, наредете се на опашка, за да генерирате бележки за лекции/планове за преподаване; посетителите използват местни шаблони.',
+  'canvas.mindClassroom.startPreview': 'Избрано „{mastery}“ · „{presentation}“ · „{tone}“ · Аудитория „{audience}“. След като влезете, наредете се на опашка, за да генерирате бележки за лекции/планове за преподаване; посетителите използват местни шаблони.',
   'canvas.mindClassroom.queue.queued': 'Вече се присъединихте към опашката за уроци...',
   'canvas.mindClassroom.queue.planning': 'Генериране на бележки за лекции/планове за обучение...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Писане на планове за уроци за филиал {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining':
-    'Писане на други планове за уроци ({done}/{total})',
+  'canvas.mindClassroom.queue.transcriptRemaining': 'Писане на други планове за уроци ({done}/{total})',
   'canvas.mindClassroom.queue.transcript': 'Писане на бележки за лекции/планове за уроци...',
   'canvas.mindClassroom.queue.generating': 'Слайдшоуто се генерира...',
   'canvas.mindClassroom.queue.loadingVoice': 'Гласовете се зареждат...',
   'canvas.mindClassroom.queue.ready': 'Може да започне лекция',
-  'canvas.mindClassroom.queue.readyHint':
-    'Бележките за лекции/плановете за уроци са готови и лекцията може да започне.',
+  'canvas.mindClassroom.queue.readyHint': 'Бележките за лекции/плановете за уроци са готови и лекцията може да започне.',
   'canvas.mindClassroom.queue.failed': 'Обяснете неуспешната подготовка',
   'canvas.mindClassroom.queue.cancel': 'Отмени опашката',
   'canvas.mindClassroom.queue.restart': 'Пренапишете плановете на уроците',
-  'canvas.mindClassroom.queue.restartHint':
-    'Генерирайте повторно бележки за лекции/планове за уроци с текущите селекции',
-  'canvas.mindClassroom.queue.guestHint':
-    'Посетителите използват местни шаблони за обяснения; след като влезете, машината генерира бележки за лекции/планове за обучение.',
+  'canvas.mindClassroom.queue.restartHint': 'Генерирайте повторно бележки за лекции/планове за уроци с текущите селекции',
+  'canvas.mindClassroom.queue.guestHint': 'Посетителите използват местни шаблони за обяснения; след като влезете, машината генерира бележки за лекции/планове за обучение.',
   'canvas.mindClassroom.queue.loginRequired': 'Моля, първо влезте, преди да започнете обяснението.',
   'canvas.mindClassroom.queue.preparing': 'Подготвям се да обясня...',
   'canvas.mindClassroom.settings.masteryTitle': 'Колко съм запознат с тази снимка',
@@ -1377,20 +1178,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Подготовка и преподаване на урока',
   'canvas.mindClassroom.settings.presentationTitle': 'Как искам да бъде представено обяснението',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Фокусирайте се върху звуковото обяснение на платното на картата, изберете основен клон или възел по възел.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Фокусирайте се върху звуковото обяснение на платното на картата, изберете основен клон или възел по възел.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Слайд обяснение',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI генерира слайдове с карта отляво за сравнение и обяснение за обръщане на страници отдясно.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'В процес на разработка, скоро ще бъде онлайн',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI генерира слайдове с карта отляво за сравнение и обяснение за обръщане на страници отдясно.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'В процес на разработка, скоро ще бъде онлайн',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Детайлност на обиколката',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'По главен клон',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Клоновете от първо ниво се преподават стъпка по стъпка и ритъмът е по-стабилен.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Клоновете от първо ниво се преподават стъпка по стъпка и ритъмът е по-стабилен.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Възел по възел',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Влезте дълбоко във всеки възел, подходящ за интензивно четене.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Влезте дълбоко във всеки възел, подходящ за интензивно четене.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Стил на слайдшоу',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Универсални слайдове',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'доклад на дъската',
@@ -1408,12 +1204,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'интензивно четене',
   'canvas.mindClassroom.settings.tone.examples': 'Богати примери',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Конспект на изпита',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Моля, създайте мисловна карта върху платното, преди да започнете обяснението.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Моля, създайте мисловна карта върху платното, преди да започнете обяснението.',
   'canvas.mindClassroom.lecture.emptySteps': 'В текущата карта няма възли за обяснение.',
   'canvas.mindClassroom.lecture.cancelled': 'Опашката за обучение е анулирана.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Подготовката на урока е неуспешна, моля, опитайте отново по-късно.',
+  'canvas.mindClassroom.lecture.queueFailed': 'Подготовката на урока е неуспешна, моля, опитайте отново по-късно.',
   'canvas.mindClassroom.lecture.pause': 'пауза',
   'canvas.mindClassroom.lecture.resume': 'продължи',
   'canvas.mindClassroom.lecture.prev': 'Предишен раздел',
@@ -1421,60 +1215,39 @@ export default {
   'canvas.mindClassroom.lecture.stop': 'Край на обяснението',
   'canvas.mindClassroom.lecture.mute': 'Изключете четенето на глас',
   'canvas.mindClassroom.lecture.unmute': 'Започнете да четете на глас',
-  'canvas.mindClassroom.lecture.script.noBranches': 'Някои точки',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Все още няма повече подробности за този клон.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Здравейте съученици. Днес се учим около „{topic}“, с лице към публиката „{audience}“ и се разгръщаме с темпото на „{mastery}“. Цялата картина включва основно: {branches}. Първо погледнете общата картина и след това я подредете част по част.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Първо помислете за "{topic}" като заглавие на история. Изправени пред „{audience}“, ще преминем от цялата картина към детайлите: има тези глави в историята-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Нека първо да разгледаме "{topic}" заедно. Ако бяхте "{audience}", кои части бихте забелязали първо? Цялата картина грубо включва: {branches}. Слязохме да задаваме въпроси и да отговаряме на въпроси.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Все още не бързайте да запаметявате заключението. Изправени пред „{topic}“, защо мислите, че си струва да направите снимка? Следваме дълбочината на "{mastery}" и питаме от тези клонове: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Разгледайте набързо „{topic}“ ({audience}). Багажник: {branches}. След това стигнете до точката един по един.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Начало за интензивно четене: Темата е „{topic}“. Моля, разберете първо цялостната структура - {branches} - и след това отидете във всеки клон, за да прочетете внимателно. Настройка на аудиторията: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Започнете с пример. Темата „{topic}“ може да се разглежда като сцена от живота или класната стая; разклоненията на цялата картина са като различни сцени: {branches}. Публика: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Преглед на тестовите точки: "{topic}". Запишете основните моменти според схемата—{branches}. Трудността е подравнена на „{audience}“, а ритъмът е „{mastery}“.',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Клон {index}/{total}: Вижте „{title}“. Също така под него: {children}. Моля, вижте позицията на картата, за да разберете ролята на този раздел като цяло.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Историята достига до глава {index} "{title}". Появява се в тази глава: {children}. Помислете как те развиват общия сюжет на картината.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Нека ви задам един въпрос: Когато споменете "{title}", за какво се сещате? Диаграмата дава: {children}. Да сравним ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Допълнителен въпрос: Защо „{title}“ трябва да бъде отделен клон? Каква е връзката му с подточка "{children}"? Моля, първо отговорете сами и след това вижте картата ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Четете "{title}" интензивно. Моля, прочетете подчинената информация една по една: {children}. Този клон е в параграф {index}/{total}. Обърнете внимание на формулировката и нивото.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Дайте пример, за да разберете „{title}“: можете да мислите за него като за конкретна сцена с {children} в нея. Ние сме на клон {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Тестова точка {index}/{total}: "{title}". Подчинени точки: {children}. Когато преглеждате, първо запомнете заглавието и след това попълвайте подробностите.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Общ преглед: Току-що се запознахме със скелета на "{topic}". Препоръчително е да сканирате отново цялата картина, да маркирате две или три точки, които все още не са ви познати, и да започнете следващия път от там.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Заключение от прегледа: Можете ли да преразкажете основните моменти, като затворите книгата "{topic}"? Ако една секция заседне, просто се върнете към секцията на картата и преминете през нея отново.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Подготовка и закриване на урока: Когато преподавате "{topic}" до "{audience}", можете да следвате последователността на картата: отваряне - разширяване - затваряне. Можете също така да разделите определен клон на въпроси за класа.',
   'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
   'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
   'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
   'canvas.mindClassroom.lecture.captionShow': 'Show captions',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Използвайте едно изречение, за да опишете темата или изискванията за модификация и интелигентно генерирайте и коригирайте картата',
+  'canvas.mindClassroom.lecture.script.noBranches': 'Някои точки',
+  'canvas.mindClassroom.lecture.script.leafNode': 'Все още няма повече подробности за този клон.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Здравейте съученици. Днес се учим около „{topic}“, с лице към публиката „{audience}“ и се разгръщаме с темпото на „{mastery}“. Цялата картина включва основно: {branches}. Първо погледнете общата картина и след това я подредете част по част.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Първо помислете за "{topic}" като заглавие на история. Изправени пред „{audience}“, ще преминем от цялата картина към детайлите: има тези глави в историята-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Нека първо да разгледаме "{topic}" заедно. Ако бяхте "{audience}", кои части бихте забелязали първо? Цялата картина грубо включва: {branches}. Слязохме да задаваме въпроси и да отговаряме на въпроси.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Все още не бързайте да запаметявате заключението. Изправени пред „{topic}“, защо мислите, че си струва да направите снимка? Следваме дълбочината на "{mastery}" и питаме от тези клонове: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Разгледайте набързо „{topic}“ ({audience}). Багажник: {branches}. След това стигнете до точката един по един.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Начало за интензивно четене: Темата е „{topic}“. Моля, разберете първо цялостната структура - {branches} - и след това отидете във всеки клон, за да прочетете внимателно. Настройка на аудиторията: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Започнете с пример. Темата „{topic}“ може да се разглежда като сцена от живота или класната стая; разклоненията на цялата картина са като различни сцени: {branches}. Публика: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Преглед на тестовите точки: "{topic}". Запишете основните моменти според схемата—{branches}. Трудността е подравнена на „{audience}“, а ритъмът е „{mastery}“.',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Клон {index}/{total}: Вижте „{title}“. Също така под него: {children}. Моля, вижте позицията на картата, за да разберете ролята на този раздел като цяло.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Историята достига до глава {index} "{title}". Появява се в тази глава: {children}. Помислете как те развиват общия сюжет на картината.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Нека ви задам един въпрос: Когато споменете "{title}", за какво се сещате? Диаграмата дава: {children}. Да сравним ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Допълнителен въпрос: Защо „{title}“ трябва да бъде отделен клон? Каква е връзката му с подточка "{children}"? Моля, първо отговорете сами и след това вижте картата ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Четете "{title}" интензивно. Моля, прочетете подчинената информация една по една: {children}. Този клон е в параграф {index}/{total}. Обърнете внимание на формулировката и нивото.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Дайте пример, за да разберете „{title}“: можете да мислите за него като за конкретна сцена с {children} в нея. Ние сме на клон {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Тестова точка {index}/{total}: "{title}". Подчинени точки: {children}. Когато преглеждате, първо запомнете заглавието и след това попълвайте подробностите.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Общ преглед: Току-що се запознахме със скелета на "{topic}". Препоръчително е да сканирате отново цялата картина, да маркирате две или три точки, които все още не са ви познати, и да започнете следващия път от там.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Заключение от прегледа: Можете ли да преразкажете основните моменти, като затворите книгата "{topic}"? Ако една секция заседне, просто се върнете към секцията на картата и преминете през нея отново.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Подготовка и закриване на урока: Когато преподавате "{topic}" до "{audience}", можете да следвате последователността на картата: отваряне - разширяване - затваряне. Можете също така да разделите определен клон на въпроси за класа.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Използвайте едно изречение, за да опишете темата или изискванията за модификация и интелигентно генерирайте и коригирайте картата',
   'canvas.mindMapSideToolbar.documentSummary': 'Резюме на документа',
-  'fileCenter.intro':
-    'Пакетът е колекция от източници, организирани за текущата диаграма. Когато добавяте файлове, бележки или уеб страници, диаграмата автоматично допълва разклонения въз основа на тези източници.',
+  'fileCenter.intro': 'Пакетът е колекция от източници, организирани за текущата диаграма. Когато добавяте файлове, бележки или уеб страници, диаграмата автоматично допълва разклонения въз основа на тези източници.',
   'fileCenter.defaultPackageName': 'Пакет от данни без име',
   'fileCenter.packageNameLabel': 'Име на пакета',
   'fileCenter.createPackage': 'Създайте пакет',
   'fileCenter.deletePackage': 'Изтриване на пакет',
-  'fileCenter.confirmDeletePackage':
-    'Да се ​​изтрие ли този пакет и всички негови източници? Това действие не може да бъде отменено.',
+  'fileCenter.confirmDeletePackage': 'Да се ​​изтрие ли този пакет и всички негови източници? Това действие не може да бъде отменено.',
   'fileCenter.corpusStatus': 'Индексирани {completed}/{total} източници',
   'fileCenter.noSources': 'Все още няма източник, моля, добавете по-долу.',
   'fileCenter.addSource': 'добавете източник',
@@ -1485,10 +1258,8 @@ export default {
   'fileCenter.pasteTitlePlaceholder': 'Заглавие (по избор)',
   'fileCenter.pastePlaceholder': 'Поставете бележки или текст като източник...',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
-  'fileCenter.webContentPlaceholder':
-    'Поставете или въведете текста на уеб страницата като източник...',
-  'fileCenter.saveDiagramForRag':
-    'Моля, първо запазете диаграмата, за да асоциирате пакета и да активирате извличането на RAG.',
+  'fileCenter.webContentPlaceholder': 'Поставете или въведете текста на уеб страницата като източник...',
+  'fileCenter.saveDiagramForRag': 'Моля, първо запазете диаграмата, за да асоциирате пакета и да активирате извличането на RAG.',
   'fileCenter.statusReady': 'Готов · RAG активиран',
   'fileCenter.statusPending': 'Добавено',
   'fileCenter.statusIndexing': 'Индексиране...',
@@ -1496,8 +1267,7 @@ export default {
   'fileCenter.statusFailed': 'провалят се',
   'fileCenter.chunkingTooltip': 'Разкъсване на двигатели и режими (H = Йерархия)',
   'fileCenter.featureDisabledTitle': 'Пространството за знания не е активирано',
-  'fileCenter.featureDisabledHint':
-    'Резюметата на документи са налични, когато функцията Пространство на знанието е активирана.',
+  'fileCenter.featureDisabledHint': 'Резюметата на документи са налични, когато функцията Пространство на знанието е активирана.',
   'fileCenter.createFailed': 'Неуспешно създаване на пакет',
   'fileCenter.updateFailed': 'Неуспешно актуализиране на пакета',
   'fileCenter.deleteFailed': 'Изтриването не бе успешно',
@@ -1506,14 +1276,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Затворете контура',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Все още няма съдържание на възел',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI интелигентно поколение',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Щракнете двукратно върху текста на възела, за да го промените директно в реално време.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Използвайте контура, за да редактирате структурата на картата, плъзнете и пуснете, за да коригирате реда, и поставете няколко реда, за да ги добавите на групи.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Плъзнете и пуснете, за да коригирате реда; поставете го над/под възела за братско транспониране и го поставете в средата за дъщерен възел',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'След като изберете възела и поставите няколко реда текст, възли от едно и също ниво могат да се добавят на партиди',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Щракнете двукратно върху текста на възела, за да го промените директно в реално време.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Използвайте контура, за да редактирате структурата на картата, плъзнете и пуснете, за да коригирате реда, и поставете няколко реда, за да ги добавите на групи.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Плъзнете и пуснете, за да коригирате реда; поставете го над/под възела за братско транспониране и го поставете в средата за дъщерен възел',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'След като изберете възела и поставите няколко реда текст, възли от едно и също ниво могат да се добавят на партиди',
   'canvas.mindMapPaste.inserted': 'Вмъкнати са {count} сродни възли',
   'canvas.mindMapPaste.truncated': 'Ограничението е надвишено, вмъкнати са само първите 50 реда',
   'canvas.mindMapSideToolbar.realtimeSync': 'Синхронизация в реално време',
@@ -1523,54 +1289,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'изтриване на клон',
   'canvas.mindMapSideToolbar.expandBranch': 'Разширете клона',
   'canvas.mindMapSideToolbar.collapseBranch': 'затваряне на клон',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Въз основа на текущата тема, интелигентно разширете структурата на мисловната карта в едно изречение.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Въз основа на текущата тема, интелигентно разширете структурата на мисловната карта в едно изречение.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Отворете диаграмата на кухата скоба',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Излезте от диаграмата на издълбаната скоба',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Възстановете до пълен образ',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'икона за възстановяване',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Възстановяването ще презапише текущото изображение с изображението, преди да влезе в издълбаване. Издълбаните възли ще бъдат запълнени и текстът, който сте променили, ще бъде покрит. Продължаване?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Изберете метод за създаване на издълбана диаграма на скеле, подходяща за практика и преглед в класната стая.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Възстановяването ще презапише текущото изображение с изображението, преди да влезе в издълбаване. Издълбаните възли ще бъдат запълнени и текстът, който сте променили, ще бъде покрит. Продължаване?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Изберете метод за създаване на издълбана диаграма на скеле, подходяща за практика и преглед в класната стая.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Оставете всичко празно',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'С изключение на централната тема, всички други възли са издълбани и референтните отговори се показват под диаграмата.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'С изключение на централната тема, всички други възли са издълбани и референтните отговори се показват под диаграмата.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Издълбайте всички възли',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Произволно оставено празно',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Системата автоматично издълбава около 20% от възлите на случаен принцип и референтният отговор се показва под диаграмата.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} възли са издълбани · Esc за затваряне',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Системата автоматично издълбава около 20% от възлите на случаен принцип и референтният отговор се показва под диаграмата.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} възли са издълбани · Esc за затваряне',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Издълбаване по поръчка',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Мишката се превръща в чук, щракнете върху възела, за да го издълбаете; щракнете отново, за да възстановите.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Мишката се превръща в чук, щракнете върху възела, за да го издълбаете; щракнете отново, за да възстановите.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Отворени · Отворени {count} възли',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'В режим на издълбаване · Моля, щракнете върху възела върху платното',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'В режим на издълбаване · Моля, щракнете върху възела върху платното',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Персонализиран нокаут режим',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Щракнете върху възела, за да издълбаете, щракнете отново, за да възстановите · {count} е издълбан · Esc за изход',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Щракнете върху възела, за да издълбаете, щракнете отново, за да възстановите · {count} е издълбан · Esc за изход',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Завършете',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Централният възел и структурният възел не могат да бъдат издълбани',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Централният възел и структурният възел не могат да бъдат издълбани',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Издълбайте възли',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Случайно кухи възли',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Възстановете текста на възела',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Скриване на справочните отговори',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Запазете справочните отговори',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Когато е затворен, отговорът не се показва на платното в зоната за нокаут',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Когато е затворен, отговорът не се показва на платното в зоната за нокаут',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Референтни отговори на Canvas',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'шоу',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'скрий се',
-  'canvas.mindMapSideToolbar.learningSheetAnswersShortcut':
-    'Клавиш за бърз достъп: Ctrl + Shift + H',
+  'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Клавиш за бърз достъп: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Отворете MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Създавайте учебни листове с едно кликване, за да направите прегледа по-ефективен',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Експортирайте в PNG или PDF, отпечатайте и споделете с учениците за практика.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Създавайте учебни листове с едно кликване, за да направите прегледа по-ефективен',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Експортирайте в PNG или PDF, отпечатайте и споделете с учениците за практика.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'знаеше',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Не напомняй отново',
   'diagram.flow.newCause': 'нови причини',
@@ -1649,12 +1401,9 @@ export default {
   'editor.unsavedChanges': 'Има незапазени промени',
   'editor.savedSuccess': 'запазени',
   'editor.saveNeedsLogin': 'Моля, влезте и запазете',
-  'editor.saveWaitForGeneration':
-    'Моля, изчакайте, докато генерирането на AI завърши, преди да запазите.',
-  'editor.saveBlockedSubgraphPreview':
-    'Моля, приемете или отхвърлете визуализацията на AI подизображение, преди да запазите.',
-  'editor.saveBlockedCollabActive':
-    'Запазване на промените чрез сесия за сътрудничество по време на съвместна работа на живо',
+  'editor.saveWaitForGeneration': 'Моля, изчакайте, докато генерирането на AI завърши, преди да запазите.',
+  'editor.saveBlockedSubgraphPreview': 'Моля, приемете или отхвърлете визуализацията на AI подизображение, преди да запазите.',
+  'editor.saveBlockedCollabActive': 'Запазване на промените чрез сесия за сътрудничество по време на съвместна работа на живо',
   'editor.saveBlockedCollabGuest': 'Само хостът може да записва по време на сътрудничество',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Запазването не бе успешно, моля, опитайте отново',
@@ -1664,8 +1413,7 @@ export default {
   'editor.redo': 'Повторете',
   'editor.saveDiagram': 'Запазване на диаграмата',
   'editor.selectDiagramType': 'Изберете тип диаграма',
-  'editor.slotsFull':
-    'Пространството е пълно и автоматичното запазване не е възможно. Моля, изтрийте съществуващите икони, за да освободите място.',
+  'editor.slotsFull': 'Пространството е пълно и автоматичното запазване не е възможно. Моля, изтрийте съществуващите икони, за да освободите място.',
   'editor.undo': 'Отказ',
   'editor.zoomIn': 'уголемяване',
   'editor.zoomOut': 'намалете мащаба',
@@ -1706,8 +1454,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'дървовидна диаграма',
   'landing.diagramGrid.voice_notes.desc': 'Записване на генерирана карта',
   'landing.diagramGrid.voice_notes.title': 'Гласови бележки',
-  'landing.template.freePlaceholder':
-    'Опишете темата или структурните изисквания, като клонове, стъпки, категории...или изберете шаблон за илюстрация отдолу',
+  'landing.template.freePlaceholder': 'Опишете темата или структурните изисквания, като клонове, стъпки, категории...или изберете шаблон за илюстрация отдолу',
   'landing.template.slot.criterion': 'Критерии за класификация',
   'landing.template.slot.event': 'събитие',
   'landing.template.slot.itemA': 'Нещо А',
@@ -1723,16 +1470,14 @@ export default {
   'discovery.gallery.item3.title': 'Стъпки за решаване на квадратни уравнения на една променлива',
   'discovery.gallery.item4.title': 'Връзката между сила и поле',
   'mindgraphLanding.cancel': 'Отказ',
-  'mindgraphLanding.codeFormatInvalid':
-    'Форматът на демо кода е неправилен (трябва да бъде xxx-xxx)',
+  'mindgraphLanding.codeFormatInvalid': 'Форматът на демо кода е неправилен (трябва да бъде xxx-xxx)',
   'mindgraphLanding.codeIncomplete': 'Моля, въведете пълния демо код',
   'mindgraphLanding.collaborate': 'Сътрудничество',
   'mindgraphLanding.dialogSchoolTitle': 'Сътрудничество в кампуса',
   'mindgraphLanding.dialogSharedTitle': 'Сътрудничете заедно',
   'mindgraphLanding.import': 'импортиране',
   'mindgraphLanding.languageMenuTitle': 'Език (интерфейс, синхронизиран с AI изход)',
-  'mindgraphLanding.inputPlaceholder':
-    'Опишете вашата икона или изберете конкретен шаблон за икона по-долу...',
+  'mindgraphLanding.inputPlaceholder': 'Опишете вашата икона или изберете конкретен шаблон за икона по-долу...',
   'mindgraphLanding.join': 'присъединете се',
   'mindgraphLanding.joinFailed': 'Присъединяването не бе успешно',
   'mindgraphLanding.joinPresentationFailed': 'Неуспешно присъединяване към демонстрацията',
@@ -1741,16 +1486,13 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Не може да се зареди сесия в кампуса',
   'mindgraphLanding.networkError': 'мрежова грешка',
   'mindgraphLanding.networkErrorJoin': 'Мрежова грешка, присъединяването не бе успешно',
-  'mindgraphLanding.orgSessionsEmpty':
-    'Понастоящем няма сесии за сътрудничество в кампуса, към които да се присъедините (колегите трябва да имат включено „сътрудничество в кампуса“).',
+  'mindgraphLanding.orgSessionsEmpty': 'Понастоящем няма сесии за сътрудничество в кампуса, към които да се присъедините (колегите трябва да имат включено „сътрудничество в кампуса“).',
   'mindgraphLanding.participantsOnline': '{n} души онлайн',
   'mindgraphLanding.schoolCollab': 'Сътрудничество в кампуса',
-  'mindgraphLanding.sharedCodeHint':
-    'Въведете кода на поканата (xxx-xxx), за да се присъедините към сесията за сътрудничество на другата страна.',
+  'mindgraphLanding.sharedCodeHint': 'Въведете кода на поканата (xxx-xxx), за да се присъедините към сесията за сътрудничество на другата страна.',
   'mindgraphLanding.sharedCollab': 'Сътрудничете заедно',
   'mindgraphLanding.joinDiagramEdit': 'Добавете редактор на икони',
-  'mindgraphLanding.welcome':
-    '{username}Здравейте, аз съм асистент за мисловна диаграма на MindGraph AI',
+  'mindgraphLanding.welcome': '{username}Здравейте, аз съм асистент за мисловна диаграма на MindGraph AI',
   'canvasPage.collabReconnecting': 'Повторно свързване на сътрудничество...',
   'canvasPage.collabConnectionFailed': 'Връзката за сътрудничество е прекъсната.',
   'canvasPage.collabRetryConnection': 'Опитайте отново',
@@ -1808,8 +1550,7 @@ export default {
   'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
   'canvas.ribbon.saveToFolderNew': 'New folder and save',
   'canvas.ribbon.savedToFolder': 'Saved to {name}',
-  'canvas.ribbon.saveToFolderFailed':
-    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderFailed': 'The diagram was saved, but it could not be placed in the folder',
   'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Изчистете платното и се върнете към празната карта',
   'canvas.ribbon.tip.formatPainter': 'Копирайте стила на възела и щракнете върху други възли',
@@ -1820,8 +1561,7 @@ export default {
   'canvas.ribbon.tip.docGenerate': 'Качете файл или поставете текст, за да генерирате карта',
   'canvas.ribbon.tip.webGenerate': 'Обхождайте уеб страници и генерирайте карти',
   'canvas.ribbon.tip.voiceSummary': 'Генериране на карта след запис',
-  'canvas.ribbon.tip.waterfall':
-    'Препоръчайте клонове за избрания възел - могат да се плъзгат към платното',
+  'canvas.ribbon.tip.waterfall': 'Препоръчайте клонове за избрания възел - могат да се плъзгат към платното',
   'canvas.ribbon.tip.oneSentence': 'Опишете темата или модификацията с едно изречение',
   'canvas.ribbon.tip.aiSubgraph': 'Разширяване на подклон от избрания възел',
   'canvas.ribbon.tip.addChild': 'Добавете подтема под избрания възел',
@@ -1841,15 +1581,13 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Споделете с асоциацията за преподаване и изследване',
   'canvas.ribbon.shareToSeminarTip': 'Изпратете текущо запазената карта на текущ семинар',
   'canvas.ribbon.shareToSeminarEmpty': 'Все още няма текущи учебни семинари',
-  'canvas.ribbon.shareToSeminarHint':
-    'Първо започнете или се присъединете към учебен семинар на MindMate и след това се върнете, за да споделите тази карта.',
+  'canvas.ribbon.shareToSeminarHint': 'Първо започнете или се присъединете към учебен семинар на MindMate и след това се върнете, за да споделите тази карта.',
   'canvas.ribbon.shareToSeminarConfirm': 'споделяне',
   'canvas.ribbon.shareToSeminarNote': 'PS (по избор)',
   'canvas.ribbon.shareToSeminarDone': 'Споделено с „{title}“',
   'canvas.ribbon.shareToSeminarFailed': 'Споделянето не бе успешно, моля, опитайте отново',
   'canvas.ribbon.shareToSeminarNeedSave': 'Моля, първо запазете тази карта',
-  'canvas.ribbon.shareToSeminarLogin':
-    'Трябва да влезете, за да споделите във форума за обучение и изследвания',
+  'canvas.ribbon.shareToSeminarLogin': 'Трябва да влезете, за да споделите във форума за обучение и изследвания',
   'canvas.ribbon.tip.bold': 'Направете текста на избрания възел удебелен',
   'canvas.ribbon.tip.italic': 'Задайте текста на избрания възел в курсив',
   'canvas.ribbon.tip.alignLeft': 'Текстът на възела е подравнен вляво',
@@ -1875,8 +1613,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Моментната снимка е преименувана',
   'canvas.ribbon.historyRenameFailed': 'Преименуването не бе успешно, моля, опитайте отново',
   'canvas.ribbon.historyDelete': 'Изтриване на моментна снимка',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Сигурни ли сте, че искате да изтриете „{name}“? Това действие не може да бъде отменено.',
+  'canvas.ribbon.historyDeleteConfirm': 'Сигурни ли сте, че искате да изтриете „{name}“? Това действие не може да бъде отменено.',
   'canvas.ribbon.historyEmpty': 'След запазване тук ще се покаже историческата версия',
   'canvas.ribbon.historyRestoreUndo': 'Преди да възстановите текущата версия',
   'canvas.ribbon.groupDanger': 'нулиране',
@@ -1909,36 +1646,28 @@ export default {
   'canvas.ribbon.docGenerate': 'Генериране на документи',
   'canvas.ribbon.webGenerate': 'Генериране на уеб връзки',
   'canvas.ribbon.voiceSummary': 'Резюме на записа',
-  'canvas.ribbon.sourceLocked':
-    'Текущата карта е използвала {source} като източник. Моля, създайте нова карта, преди да преминете към друг метод на генериране.',
+  'canvas.ribbon.sourceLocked': 'Текущата карта е използвала {source} като източник. Моля, създайте нова карта, преди да преминете към друг метод на генериране.',
   'canvas.ribbon.sourceKind.doc': 'документ',
   'canvas.ribbon.sourceKind.web': 'Уеб връзка',
   'canvas.ribbon.sourceKind.voice': 'записване',
   'canvas.ribbon.assocLine': 'свързана линия',
-  'canvas.ribbon.assocLineHint':
-    'Кликнете върху друг възел, за да се свържете. Esc или празно платно за отмяна.',
-  'canvas.ribbon.assocLineSameSide':
-    'Асоциативните линии могат да свързват възли само от една и съща страна',
+  'canvas.ribbon.assocLineHint': 'Кликнете върху друг възел, за да се свържете. Esc или празно платно за отмяна.',
+  'canvas.ribbon.assocLineSameSide': 'Асоциативните линии могат да свързват възли само от една и съща страна',
   'canvas.ribbon.assocLineDelete': 'Изтрийте свързаните редове',
   'canvas.ribbon.summary': 'резюме',
   'canvas.ribbon.insertImage': 'снимка',
   'canvas.ribbon.insertIcon': 'икона',
   'canvas.ribbon.insertLink': 'Връзка',
   'canvas.ribbon.makeLearningSheet': 'Направете учебен лист',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Създавайте учебни листове с едно кликване, за да направите прегледа по-ефективен',
+  'canvas.ribbon.makeLearningSheetHint': 'Създавайте учебни листове с едно кликване, за да направите прегледа по-ефективен',
   'canvas.dragPractice.toolbar': 'Упражнение с плъзгане и пускане',
-  'canvas.dragPractice.toolbarTip':
-    'Завършване с плъзгане и пускане в класната стая: независимо издълбаване, плъзгане на части от думи обратно в картината за проверка',
+  'canvas.dragPractice.toolbarTip': 'Завършване с плъзгане и пускане в класната стая: независимо издълбаване, плъзгане на части от думи обратно в картината за проверка',
   'canvas.dragPractice.title': 'Упражнение с плъзгане и пускане',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Щракнете върху възела, за да го направите празен · {count} избран · Щракнете по-долу, за да започнете, когато приключите',
-  'canvas.dragPractice.pickThenStart':
-    'Моля, щракнете върху възела, за да го зададете като празно място, и след това щракнете върху „Стартиране на практика“ от дясната страна',
+  'canvas.dragPractice.pickHint': 'Щракнете върху възела, за да го направите празен · {count} избран · Щракнете по-долу, за да започнете, когато приключите',
+  'canvas.dragPractice.pickThenStart': 'Моля, щракнете върху възела, за да го зададете като празно място, и след това щракнете върху „Стартиране на практика“ от дясната страна',
   'canvas.dragPractice.start': 'Започнете да практикувате',
   'canvas.dragPractice.restart': 'рестартирайте',
   'canvas.dragPractice.restarted': 'Тренировките са подновени',
@@ -1946,22 +1675,16 @@ export default {
   'canvas.dragPractice.allDone': 'Готово, страхотно!',
   'canvas.dragPractice.needBlanks': 'Моля, първо изберете поне едно място за тренировка',
   'canvas.dragPractice.fullBlankTitle': 'издълбай всичко',
-  'canvas.dragPractice.fullBlankDesc':
-    'Запазете централния възел и задайте всички останали празни, преди да започнете.',
+  'canvas.dragPractice.fullBlankDesc': 'Запазете централния възел и задайте всички останали празни, преди да започнете.',
   'canvas.dragPractice.randomTitle': 'произволно издълбаване',
-  'canvas.dragPractice.randomDesc':
-    'Започнете, като произволно изберете някои възли като свободни места.',
+  'canvas.dragPractice.randomDesc': 'Започнете, като произволно изберете някои възли като свободни места.',
   'canvas.dragPractice.customTitle': 'Ръчно щракване',
-  'canvas.dragPractice.customDesc':
-    'Кликнете върху празно място на платното, за да започнете да тренирате',
-  'canvas.dragPractice.protectedNode':
-    'Централните възли не могат да се използват като пространства за практика',
-  'canvas.dragPractice.emptyNode':
-    'Празните възли не могат да се използват като слотове за упражнения',
+  'canvas.dragPractice.customDesc': 'Кликнете върху празно място на платното, за да започнете да тренирате',
+  'canvas.dragPractice.protectedNode': 'Централните възли не могат да се използват като пространства за практика',
+  'canvas.dragPractice.emptyNode': 'Празните възли не могат да се използват като слотове за упражнения',
   'canvas.ribbon.selectTwoNodes': 'Моля, първо изберете два възела',
   'canvas.ribbon.insertComingSoon': 'Възможността за вмъкване ще бъде налична скоро',
-  'canvas.ribbon.summaryNeedSiblings':
-    'Моля, изберете последователни възли под един и същ родителски възел',
+  'canvas.ribbon.summaryNeedSiblings': 'Моля, изберете последователни възли под един и същ родителски възел',
   'canvas.ribbon.summaryDelete': 'Изтриване на резюмето',
   'canvas.ribbon.linkName': 'име',
   'canvas.ribbon.linkUrl': 'Адрес на връзката',
@@ -1970,21 +1693,18 @@ export default {
   'canvas.ribbon.imageUrl': 'Адрес на изображението',
   'canvas.ribbon.imagePick': 'Изберете снимка',
   'canvas.ribbon.imageInvalid': 'Моля, въведете валиден адрес на изображение или изберете файл',
-  'canvas.ribbon.imageTooLarge':
-    'Изображението е твърде голямо, моля, сменете го на по-малък файл или използвайте URL адреса',
+  'canvas.ribbon.imageTooLarge': 'Изображението е твърде голямо, моля, сменете го на по-малък файл или използвайте URL адреса',
   'canvas.ribbon.imageConfirm': 'добавете снимка',
   'canvas.ribbon.clearIcon': 'икона за премахване',
   'canvas.ribbon.openLink': 'отворен линк',
   'canvas.ribbon.enlargeImage': 'Кликнете, за да увеличите изображението',
   'canvas.ribbon.aiHero.doc.ribbon': 'Прецизиране на документа',
   'canvas.ribbon.aiHero.doc.title': 'Качване на документи',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Преобразувайте документи в мисловни карти, за да прецизирате интелигентно ключови точки',
+  'canvas.ribbon.aiHero.doc.line1': 'Преобразувайте документи в мисловни карти, за да прецизирате интелигентно ключови точки',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Уеб страница за четене на карта',
   'canvas.ribbon.aiHero.web.title': 'Транслитерация на уеб връзки',
-  'canvas.ribbon.aiHero.web.line1':
-    'Въведете мрежовата връзка и интелигентно прецизирайте резюмето',
+  'canvas.ribbon.aiHero.web.line1': 'Въведете мрежовата връзка и интелигентно прецизирайте резюмето',
   'canvas.ribbon.aiHero.web.line2': '',
   'canvas.ribbon.aiHero.voice.ribbon': 'Артефакт на срещата',
   'canvas.ribbon.aiHero.voice.title': 'Включете запис в реално време',
@@ -1996,34 +1716,27 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'Импортирайте разговори и генерирайте карти с едно кликване',
   'canvas.ribbon.aiHero.classroom.ribbon': 'артефакт за обучение',
   'canvas.ribbon.aiHero.classroom.title': 'Отворете Мислещата лекционна зала',
-  'canvas.ribbon.aiHero.classroom.line1':
-    'Нека учителят по AI говори с вас около тази мисловна карта',
+  'canvas.ribbon.aiHero.classroom.line1': 'Нека учителят по AI говори с вас около тази мисловна карта',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Издълбайте скобата',
   'canvas.ribbon.aiHero.learningSheet.title': 'Диаграма на кухи скоби',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Изберете произволно или персонализирано издълбаване, подходящо за практика и преглед в класната стая',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Изберете произволно или персонализирано издълбаване, подходящо за практика и преглед в класната стая',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'мозъчна атака',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI мозъчна атака',
-  'canvas.ribbon.aiHero.brainstorm.line1':
-    'Изберете възела, за да генерирате предложения за разклонения',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'Поставете отметка и го приложете към картата или го плъзнете към платното.',
+  'canvas.ribbon.aiHero.brainstorm.line1': 'Изберете възела, за да генерирате предложения за разклонения',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'Поставете отметка и го приложете към картата или го плъзнете към платното.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Промяна на диалога',
   'canvas.ribbon.aiHero.oneSentence.title': 'Разговорна модификация',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'Опишете темата или искането за промяна с едно изречение',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'Опишете темата или искането за промяна с едно изречение',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Интелигентно генериране и коригиране на карти',
   'canvas.ribbon.aiHero.link.ribbon': 'вмъкнете',
   'canvas.ribbon.aiHero.link.title': 'Добавете връзка',
-  'canvas.ribbon.aiHero.link.line1':
-    'Показваното име на възела, пълният адрес е скрит в иконата на връзката',
+  'canvas.ribbon.aiHero.link.line1': 'Показваното име на възела, пълният адрес е скрит в иконата на връзката',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'вмъкнете',
   'canvas.hero.image.title': 'добавете снимка',
-  'canvas.hero.image.line1':
-    'Поставете адреса на изображението или изберете файла от вашия локален компютър',
+  'canvas.hero.image.line1': 'Поставете адреса на изображението или изберете файла от вашия локален компютър',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'вмъкнете',
   'canvas.hero.icon.title': 'добавяне на икона',
@@ -2031,18 +1744,15 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'вмъкнете',
   'canvas.hero.math.title': 'Вмъкване на формула',
-  'canvas.hero.math.line1':
-    'Използвайте клавиатурата с формули, за да въведете LaTeX и след това напишете възела след потвърждение.',
+  'canvas.hero.math.line1': 'Използвайте клавиатурата с формули, за да въведете LaTeX и след това напишете възела след потвърждение.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'сътрудничество',
   'canvas.hero.collab.title': 'Онлайн сътрудничество',
-  'canvas.hero.collab.line1':
-    'Активирайте вътрешноучилищно сътрудничество или сътрудничество с код за покана, за да поканите колеги да променят снимки заедно',
+  'canvas.hero.collab.line1': 'Активирайте вътрешноучилищно сътрудничество или сътрудничество с код за покана, за да поканите колеги да променят снимки заедно',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Експортиране',
   'canvas.hero.worksheet.title': 'Експортиране в DOC/PDF',
-  'canvas.hero.worksheet.line1':
-    'Задаване на горен колонтитул на учебен лист и опции за хартия, визуализация и експортиране',
+  'canvas.hero.worksheet.line1': 'Задаване на горен колонтитул на учебен лист и опции за хартия, визуализация и експортиране',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Галерия',
   'canvas.hero.slotFull.title': 'Галерията е пълна',
@@ -2054,29 +1764,23 @@ export default {
   'canvas.voiceCommandGuide.example.auto_complete_branch': '„Завършете този китайски клон“',
   'canvas.voiceCommandGuide.example.auto_complete': '„Автоматично завършване на цялата картина“',
   'canvas.voiceCommandGuide.example.select_node': '"Изберете Китай"',
-  'canvas.voiceCommandGuide.example.update_center':
-    '„Промяна на темата към професионално образование“',
+  'canvas.voiceCommandGuide.example.update_center': '„Промяна на темата към професионално образование“',
   'canvas.voiceCommandGuide.example.delete_node': '„Изтриване на китайския клон“',
   'canvas.voiceCommandGuide.example.explain_node': '„Обяснете Китай“',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations':
-    '„Направете препоръки за свързване за този възел“',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations': '„Направете препоръки за свързване за този възел“',
   'canvas.gestureGuide.dragNode': 'мобилен възел',
   'canvas.gestureGuide.dragNodeHint': 'Плъзгане с един пръст',
-  'canvas.gestureGuide.slashDeleteHint':
-    'Плъзнете отгоре надолу с един пръст или щракнете с левия бутон',
-  'canvas.gestureGuide.slashSiblingHint':
-    'Плъзнете наляво или надясно с един пръст или щракнете с левия бутон',
+  'canvas.gestureGuide.slashDeleteHint': 'Плъзнете отгоре надолу с един пръст или щракнете с левия бутон',
+  'canvas.gestureGuide.slashSiblingHint': 'Плъзнете наляво или надясно с един пръст или щракнете с левия бутон',
   'canvas.gestureGuide.slashChild': 'Добавете дъщерен възел',
-  'canvas.gestureGuide.slashChildHint':
-    'Плъзнете отдолу нагоре с един пръст или щракнете с левия бутон',
+  'canvas.gestureGuide.slashChildHint': 'Плъзнете отдолу нагоре с един пръст или щракнете с левия бутон',
   'canvas.inlineRecPicker.prevPage': 'Предишна страница',
   'canvas.inlineRecPicker.nextPage': 'Следваща страница',
   'canvas.toolbar.moreApps': 'Още приложения',
   'canvas.topBar.shareCommunity': 'Споделете с общността',
   'canvas.hero.communityExport.ribbon': 'споделяне',
   'canvas.hero.communityExport.title': 'Споделете с общността',
-  'canvas.hero.communityExport.line1':
-    'Попълнете заглавие и категория, генерирайте миниатюра и я публикувайте',
+  'canvas.hero.communityExport.line1': 'Попълнете заглавие и категория, генерирайте миниатюра и я публикувайте',
   'canvas.hero.communityExport.line2': '',
   'canvas.hero.communityExport.editTitle': 'Редактиране на публикация в общността',
 } as const

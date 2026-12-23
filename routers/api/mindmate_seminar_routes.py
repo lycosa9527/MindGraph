@@ -503,32 +503,6 @@ async def list_organization_sessions(
     return {"sessions": sessions}
 
 
-@router.get("/status")
-async def collab_status(
-    request: Request,
-    code: str = Query(..., min_length=7, max_length=7),
-    current_user: User = Depends(get_current_user),
-):
-    """Return live status for a MindMate collab room code."""
-    identifier = get_rate_limit_identifier(current_user, request)
-    await check_endpoint_rate_limit(
-        "mindmate_seminar_status",
-        identifier,
-        max_requests=60,
-        window_seconds=60,
-    )
-    mgr = get_mindmate_seminar_manager()
-    session = await mgr.load_session_by_code(code)
-    if not session:
-        raise HTTPException(status_code=404, detail="Room not found")
-    if not await mgr.user_may_connect(current_user.id, session):
-        raise HTTPException(status_code=404, detail="Room not found")
-    status = await mgr.get_status(code)
-    if not status:
-        raise HTTPException(status_code=404, detail="Room not found")
-    return status
-
-
 @router.get("/my/hosted")
 async def my_hosted_session(
     request: Request,

@@ -12,6 +12,12 @@ import os
 from urllib.parse import urlparse
 
 from config.settings import config
+from services.auth.school_sso.oauth_config import (
+    oauth_env_prefix,
+    oauth_school_slugs,
+    oauth_settings_ready,
+    school_oauth_settings,
+)
 from services.auth.tsec.config import (
     PROVIDER_TSEC,
     requested_captcha_provider,
@@ -79,6 +85,43 @@ def _fail(message: str) -> None:
     raise RuntimeError(message)
 
 
+def _https_url(raw: str) -> bool:
+    """True when the value is an absolute HTTPS URL."""
+    parsed = urlparse((raw or "").strip())
+    return parsed.scheme == "https" and bool(parsed.netloc)
+
+
+def _guard_school_oauth() -> None:
+    """When a school OAuth client is configured, require a complete HTTPS registration."""
+    for slug in oauth_school_slugs():
+        settings = school_oauth_settings(slug)
+        prefix = oauth_env_prefix(slug)
+        if settings is None or prefix is None:
+            continue
+        started = any(
+            (
+                settings.client_id,
+                settings.client_secret,
+                settings.authorize_url,
+                settings.token_url,
+                settings.userinfo_url,
+            )
+        )
+        if not started:
+            continue
+        if not oauth_settings_ready(settings):
+            _fail(
+                f"{prefix}_OAUTH_CLIENT_ID, {prefix}_OAUTH_CLIENT_SECRET, "
+                f"{prefix}_OAUTH_AUTHORIZE_URL, {prefix}_OAUTH_TOKEN_URL, and "
+                f"{prefix}_OAUTH_USERINFO_URL must all be set together"
+            )
+        _require_strong_secret(f"{prefix}_OAUTH_CLIENT_SECRET", settings.client_secret, frozenset())
+        if not (
+            _https_url(settings.authorize_url) and _https_url(settings.token_url) and _https_url(settings.userinfo_url)
+        ):
+            _fail(f"{slug} OAuth endpoints must be HTTPS in production")
+
+
 def _warn_removed_oauth_master_flag() -> None:
     """Leftover FEATURE_OAUTH_LOGIN no longer enables WeChat or DingTalk QR."""
     if os.getenv("FEATURE_OAUTH_LOGIN") is None:
@@ -102,6 +145,7 @@ def enforce_production_security_guards() -> None:
     if BAYI_DECRYPTION_KEY:
         # 小致 encrypts /loginByXz tokens with a fixed key. Use that value as-is.
         _require_strong_secret("BAYI_DECRYPTION_KEY", BAYI_DECRYPTION_KEY, frozenset())
+    _guard_school_oauth()
 
     device_secret = os.getenv("DEVICE_REGISTRATION_SECRET", "").strip()
     if os.getenv("FEATURE_SMART_RESPONSE", "False").strip().lower() in ("true", "1", "yes"):

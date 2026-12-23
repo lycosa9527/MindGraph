@@ -161,6 +161,24 @@ async def test_feature_flag_gate_blocks_packed_roles_when_both_off():
 
 
 @pytest.mark.asyncio
+async def test_feature_flag_gate_allows_audio_fetch_when_knowledge_space_off():
+    """DashScope audio fetch stays up when File Center is off."""
+    call_next = AsyncMock(return_value=MagicMock(status_code=200))
+    with patch(
+        "services.infrastructure.http.feature_gate.config",
+        SimpleNamespace(FEATURE_KNOWLEDGE_SPACE=False),
+    ):
+        blocked = await feature_flag_gate(_request("/api/knowledge-space/packages"), call_next)
+        allowed = await feature_flag_gate(
+            _request("/api/knowledge-space/audio-fetch/token"),
+            call_next,
+        )
+    assert blocked.status_code == 404
+    assert allowed.status_code == 200
+    call_next.assert_awaited_once()
+
+
+@pytest.mark.asyncio
 async def test_feature_flag_gate_does_not_block_kitty_prefix():
     """Kitty Agent is a core module and is not behind a feature-flag gate."""
     call_next = AsyncMock(return_value=MagicMock(status_code=200))

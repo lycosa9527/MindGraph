@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Super-Mitglied',
   'sidebar.logoSiteQrTitle': 'Website-QR-Code',
   'sidebar.logoSiteQrHint': 'Mit Handykamera oder WeChat scannen',
-  'sidebar.mindmateSeminarHistory.title': 'Online-Kollaboration',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Seminar beenden',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Dies beendet die Sitzung für alle. Teilnehmer verlassen den Raum.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Verlassen Sie das Seminar',

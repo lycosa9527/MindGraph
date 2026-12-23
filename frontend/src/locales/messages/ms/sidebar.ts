@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'ahli super',
   'sidebar.logoSiteQrTitle': 'Kode QR situs',
   'sidebar.logoSiteQrHint': 'Pindai dengan kamera ponsel atau WeChat',
-  'sidebar.mindmateSeminarHistory.title': 'Kolaborasi daring',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Akhiri seminar',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Ini akan mengakhiri sesi untuk semua orang. Peserta akan keluar dari ruangan.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Tinggalkan seminar',

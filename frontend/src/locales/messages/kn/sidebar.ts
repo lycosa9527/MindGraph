@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'ಸೂಪರ್ ಸದಸ್ಯ',
   'sidebar.logoSiteQrTitle': 'ವೆಬ್‌ಸೈಟ್ QR ಕೋಡ್',
   'sidebar.logoSiteQrHint': 'QR ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಕ್ಯಾಮರಾ/WeChat ಬಳಸಿ',
-  'sidebar.mindmateSeminarHistory.title': 'ಆನ್‌ಲೈನ್ ಸಹಯೋಗ',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'ಸೆಮಿನಾರ್ ಅಂತ್ಯ',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'ಈ ಕಾರ್ಯಾಗಾರದ ಕೊಠಡಿಯನ್ನು ಎಲ್ಲಾ ಭಾಗವಹಿಸುವವರಿಗೆ ಮುಚ್ಚಲಾಗುತ್ತದೆ ಮತ್ತು ಎಲ್ಲರೂ ಕೊಠಡಿಯಿಂದ ನಿರ್ಗಮಿಸುತ್ತಾರೆ.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'ಸೆಮಿನಾರ್ ಬಿಡಿ',

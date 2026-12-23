@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'सुपर सदस्य',
   'sidebar.logoSiteQrTitle': 'साइट QR कोड',
   'sidebar.logoSiteQrHint': 'फ़ोन कैमरे या WeChat से स्कैन करें',
-  'sidebar.mindmateSeminarHistory.title': 'ऑनलाइन सहयोग',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'सेमिनार समाप्त करें',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'यह सभी के लिए सत्र समाप्त कर देगा। प्रतिभागी कक्ष छोड़ देंगे।',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'सेमिनार छोड़ो',

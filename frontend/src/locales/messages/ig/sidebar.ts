@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Super Member',
   'sidebar.logoSiteQrTitle': 'Site QR code',
   'sidebar.logoSiteQrHint': 'Scan with your phone camera or WeChat',
-  'sidebar.mindmateSeminarHistory.title': 'Online collab',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'End seminar',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'This will end the session for everyone. Participants will leave the room.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Hapụ seminarị',

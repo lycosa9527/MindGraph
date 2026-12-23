@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Superjäsen',
   'sidebar.logoSiteQrTitle': 'Verkkosivuston QR-koodi',
   'sidebar.logoSiteQrHint': 'Käytä puhelimesi kameraa/WeChatia QR-koodin skannaamiseen',
-  'sidebar.mindmateSeminarHistory.title': 'Yhteistyö verkossa',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'loppuseminaari',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Tämä työpajahuone on suljettu kaikilta osallistujilta ja kaikki poistuvat huoneesta.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Poistu seminaarista',

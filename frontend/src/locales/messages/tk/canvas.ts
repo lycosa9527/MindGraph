@@ -23,10 +23,8 @@ export default {
   'canvas.export.svgError': 'SVG eksporty şowsuz boldy, gaýtadan synanyşmagyňyzy haýyş edýäris',
   'canvas.export.svgSuccess': 'SVG eksporty üstünlikli',
   'canvas.export.unknownFormat': 'Näbelli eksport formaty: {format}',
-  'canvas.export.checkBrowserDownloads':
-    'The file download has started. Open the browser downloads list to find it.',
-  'canvas.export.checkMobileDownloads':
-    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkBrowserDownloads': 'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads': 'The file download has started. Check the browser downloads or the Files app.',
   'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Jogap ýok',
   'canvas.exportOptions.answerInclude': 'jogaplar bilen',
@@ -38,10 +36,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Gorizontal',
   'canvas.exportOptions.layoutPortrait': 'portret',
   'canvas.worksheetText.cancel': 'Elatyr',
-  'canvas.worksheetText.defaultInstruction':
-    'Diagrammanyň umumy gurluşyny gowulandyrmak üçin boş ýere degişli mazmun goşuň.',
-  'canvas.worksheetText.dragDiagramHint':
-    'Positionagdaýy sazlamak üçin süýräň · Omakynlaşdyrmak üçin burçlary süýräň',
+  'canvas.worksheetText.defaultInstruction': 'Diagrammanyň umumy gurluşyny gowulandyrmak üçin boş ýere degişli mazmun goşuň.',
+  'canvas.worksheetText.dragDiagramHint': 'Positionagdaýy sazlamak üçin süýräň · Omakynlaşdyrmak üçin burçlary süýräň',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -49,10 +45,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint':
-    'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed':
-    'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -66,21 +60,17 @@ export default {
   'canvas.worksheetText.hide': 'gizle',
   'canvas.worksheetText.instructionLabel': 'Düşündiriş teksti',
   'canvas.worksheetText.instructionPrefix': 'Talap:',
-  'canvas.worksheetText.modalHint':
-    'PDF eksport etmek çap etmek üçin amatly; resminama eksport edilende, at ýaly meýdanlary redaktirläp bolýar we nyşan surat bolup galýar.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Okuw sahypasynyň sözbaşy nesli şowsuz boldy we sözbaşysyz PDF eksport edildi.',
+  'canvas.worksheetText.modalHint': 'PDF eksport etmek çap etmek üçin amatly; resminama eksport edilende, at ýaly meýdanlary redaktirläp bolýar we nyşan surat bolup galýar.',
+  'canvas.worksheetText.headerCaptureFailed': 'Okuw sahypasynyň sözbaşy nesli şowsuz boldy we sözbaşysyz PDF eksport edildi.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Singleeke tertibi öwreniň',
   'canvas.worksheetText.learningSheetModeOn': 'açyň',
   'canvas.worksheetText.learningSheetModeOff': 'ýapmak',
   'canvas.worksheetText.learningSheetPanelTitle': 'Singleeke sözbaşy öwreniň',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Aşakdaky wariantlar diňe okuw sahypasy re modeiminde elýeterlidir we nyşanyň üstünde peýda bolar.',
+  'canvas.worksheetText.learningSheetPanelHint': 'Aşakdaky wariantlar diňe okuw sahypasy re modeiminde elýeterlidir we nyşanyň üstünde peýda bolar.',
   'canvas.worksheetText.exportSettings': 'Eksport görnüşleri',
   'canvas.worksheetText.previewDiagram': 'Illustration',
-  'canvas.worksheetText.previewEmpty':
-    'Meýdany açanyňyzdan soň, okuw sahypasynyň sözbaşysyny öňünden görüp bilersiňiz.',
+  'canvas.worksheetText.previewEmpty': 'Meýdany açanyňyzdan soň, okuw sahypasynyň sözbaşysyny öňünden görüp bilersiňiz.',
   'canvas.worksheetText.previewFailed': 'Grafiki deslapky syn döredip bolmaýar.',
   'canvas.worksheetText.previewLabel': 'Öňünden syn',
   'canvas.worksheetText.previewLoading': 'Nyşan almak ...',
@@ -112,27 +102,18 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile':
-    'Nädogry grafik faýly, MindGraph tarapyndan eksport edilen MG faýlyny ýa-da CmapTools-yň CMAP faýlyny saýlaň, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
+  'canvas.import.invalidFile': 'Nädogry grafik faýly, MindGraph tarapyndan eksport edilen MG faýlyny ýa-da CmapTools-yň CMAP faýlyny saýlaň, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Surat faýlyny derňäp bolmaýar, gaýtadan synanyşyň',
-  'canvas.import.cmapHeuristicSemantics':
-    'Bu CmapTools faýly, baglanyşyk gatnaşyklaryny kesgitlemek üçin tekst yzygiderliligi regressiýasyny ulanýar. Tuwaletdäki asyl surata garşy barlaň.',
-  'canvas.import.cmapConnectionFallback':
-    'Semantik gatnaşyklar teklip edilýän obýektlere däl-de, IHMC grafiki baglanyşyklaryna esaslanýar.',
-  'canvas.import.cmapEmptyLayout':
-    'Düwün koordinatlary dikeldilmedi we düzüliş awtomatiki usulda döredildi.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Dublikat düşünje bellikleri düzüliş labyrlaryny paýlaşýar we käbir import pozisiýalary nädogry bolup biler.',
-  'canvas.import.cmapLayoutFailed':
-    'Düzediş derňewinde kadadan çykma bolup, ýerine koordinatlar awtomatiki usulda döredildi.',
-  'canvas.reset.confirmBody':
-    'Täzeden düzmek isleýändigiňize ynanýarsyňyzmy? Häzirki şekillendiriş, düwün palitrasy we beýleki zatlar ýitiriler we dikeldilip bilinmez.',
+  'canvas.import.cmapHeuristicSemantics': 'Bu CmapTools faýly, baglanyşyk gatnaşyklaryny kesgitlemek üçin tekst yzygiderliligi regressiýasyny ulanýar. Tuwaletdäki asyl surata garşy barlaň.',
+  'canvas.import.cmapConnectionFallback': 'Semantik gatnaşyklar teklip edilýän obýektlere däl-de, IHMC grafiki baglanyşyklaryna esaslanýar.',
+  'canvas.import.cmapEmptyLayout': 'Düwün koordinatlary dikeldilmedi we düzüliş awtomatiki usulda döredildi.',
+  'canvas.import.cmapLayoutLabelCollision': 'Dublikat düşünje bellikleri düzüliş labyrlaryny paýlaşýar we käbir import pozisiýalary nädogry bolup biler.',
+  'canvas.import.cmapLayoutFailed': 'Düzediş derňewinde kadadan çykma bolup, ýerine koordinatlar awtomatiki usulda döredildi.',
+  'canvas.reset.confirmBody': 'Täzeden düzmek isleýändigiňize ynanýarsyňyzmy? Häzirki şekillendiriş, düwün palitrasy we beýleki zatlar ýitiriler we dikeldilip bilinmez.',
   'canvas.reset.confirmButton': 'täzeden düzmek',
   'canvas.reset.confirmTitle': 'Bellenen şablona täzeden düzmek',
   'canvas.reset.warnSelectType': 'Täzeden düzüp bolmaýar: Ilki bilen nyşan görnüşini saýlaň',
@@ -142,19 +123,15 @@ export default {
   'canvas.shortcutGuide.addChild': 'Çaga düwünini goşuň',
   'canvas.shortcutGuide.addChildDesc': 'Häzirki wagtda saýlanan düwmä çaga düwünlerini çalt goşuň.',
   'canvas.shortcutGuide.addSibling': 'Dogan düwünini goşuň',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'Häzirki saýlanan düwün üçin dogan düwünlerini çalt salyň.',
+  'canvas.shortcutGuide.addSiblingDesc': 'Häzirki saýlanan düwün üçin dogan düwünlerini çalt salyň.',
   'canvas.shortcutGuide.editText': 'Teksti redaktirläň',
-  'canvas.shortcutGuide.editTextDesc':
-    'Teksti üýtgetmek üçin giriş gutusyna göni jaň ediň, Enter basyň ýa-da täze ululygy awtomatiki hasaplamak we derrew hasaplamak üçin Enter basyň ýa-da ünsi ýitiriň.',
+  'canvas.shortcutGuide.editTextDesc': 'Teksti üýtgetmek üçin giriş gutusyna göni jaň ediň, Enter basyň ýa-da täze ululygy awtomatiki hasaplamak we derrew hasaplamak üçin Enter basyň ýa-da ünsi ýitiriň.',
   'canvas.shortcutGuide.doubleClick': 'Teksti üýtgetmek üçin iki gezek basyň',
   'canvas.shortcutGuide.deleteNode': 'Düwünleri pozuň',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Saýlanan düwünleri we onuň aşaky şahalaryny çalt aýyryň (kök düwün tötänleýin ýok edilmeginden goralýar).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Saýlanan düwünleri we onuň aşaky şahalaryny çalt aýyryň (kök düwün tötänleýin ýok edilmeginden goralýar).',
   'canvas.shortcutGuide.arrowNav': 'Ok düwmesiniň nawigasiýasy',
   'canvas.shortcutGuide.selectNav': 'Nawigasiýa saýlaň',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Senagatyň öňdebaryjy ucewklid geometriýasyny hasaplaýyş hereketlendirijisi. Görkeziş tertibine garamazdan, ok düwmeleri awtomatiki usulda böküp, kanwadaky düwüniň hakyky fiziki iki ölçegli koordinatlaryna esaslanyp iň ýakyn düwün saýlar we iş stolunda ýerli programma üpjünçiligi ýaly bökdençsiz gatnaw duýgusyny döreder.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Senagatyň öňdebaryjy ucewklid geometriýasyny hasaplaýyş hereketlendirijisi. Görkeziş tertibine garamazdan, ok düwmeleri awtomatiki usulda böküp, kanwadaky düwüniň hakyky fiziki iki ölçegli koordinatlaryna esaslanyp iň ýakyn düwün saýlar we iş stolunda ýerli programma üpjünçiligi ýaly bökdençsiz gatnaw duýgusyny döreder.',
   'canvas.shortcutGuide.cancel': 'Barlamak / redaktirlemek',
   'canvas.shortcutGuide.cancelDesc': 'Bir gezek basmak bilen belläň ýa-da redaktirläň.',
   'canvas.shortcutGuide.undo': 'Üýtgeşmeleri yzyna al',
@@ -164,8 +141,7 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Salgy jogaplaryny görkez / gizle',
   'canvas.shortcutGuide.recalcLayout': 'Tertibi täzeden hasaplaň',
   'canvas.shortcutGuide.multiSelect': 'Düwün köp saýlaw',
-  'canvas.shortcutGuide.multiSelectDesc':
-    'Ctrl basyp saklaň we birnäçe düwün saýlamak üçin süýräň.',
+  'canvas.shortcutGuide.multiSelectDesc': 'Ctrl basyp saklaň we birnäçe düwün saýlamak üçin süýräň.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl süýräň',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Kanwas süýräň',
@@ -268,26 +244,21 @@ export default {
   'canvas.share.sendFileDocx': '(.docx)',
   'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'import',
-  'canvas.toolbar.importMg': 'Import diagram file',
-  'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importExisting': 'Import existing diagram',
   'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
   'canvas.toolbar.importExistingMg': 'Import .mg',
   'canvas.toolbar.importExistingOther': 'Import from other software',
+  'canvas.toolbar.importMg': 'Import diagram file',
+  'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'El bilen tassyklamak',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Ykrar edilen nyşan görnüşini we düwün tekstini tassyklaň we soňra kanwada import ediň.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Ykrar edilen nyşan görnüşini we düwün tekstini tassyklaň we soňra kanwada import ediň.',
   'canvas.toolbar.importHanddrawnManualType': 'Illustration görnüşi',
   'canvas.toolbar.importHanddrawnManualImport': 'Kanwany import ediň',
   'canvas.toolbar.importHanddrawnManualCancel': 'Elatyr',
@@ -307,8 +278,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'sebäp',
   'canvas.toolbar.importHanddrawnFieldEffects': 'Netije',
   'canvas.toolbar.importHanddrawnFieldOutline': 'şahasy',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Her setirde bir düwün bar we setirdäki ilkinji iki boşluk indiki derejäni görkezýär.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Her setirde bir düwün bar we setirdäki ilkinji iki boşluk indiki derejäni görkezýär.',
   'canvas.toolbar.importHanddrawnFieldStep': 'ädim',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'çalyşmak',
   'canvas.toolbar.importHanddrawnAddStep': 'Stepsdimler goşuň',
@@ -317,8 +287,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'meňzeş jübüt',
   'canvas.toolbar.importHanddrawnPairsHint': 'Her setir "çep | sag" ýazylýar.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'gatnaşygy',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Her setir "başlangyç nokat | gatnaşyk | gutarýan nokat" hökmünde ýazylýar.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Her setir "başlangyç nokat | gatnaşyk | gutarýan nokat" hökmünde ýazylýar.',
   'canvas.toolbar.importSuccess': 'Nyşan üstünlikli getirildi',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -354,20 +323,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Gyrmyzy',
   'canvas.toolbar.mindMapThemeRainbow': 'älemgoşaryň şahasy',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'Klassiki',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Sag burç merkezi · Tegelek burç derejesi 1 · 2-nji derejäni çyzyň',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Sag burç merkezi · Tegelek burç derejesi 1 · 2-nji derejäni çyzyň',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'dogry burç',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Sag burç merkezi · Sag burç derejesi 1 · Sag burç derejesi 2',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Sag burç merkezi · Sag burç derejesi 1 · Sag burç derejesi 2',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'köpürjik',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Köpürjik merkezi · Köpürjik derejesi 1 · 2-nji derejäni çyzyň',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Köpürjik merkezi · Köpürjik derejesi 1 · 2-nji derejäni çyzyň',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Aşagy çyzyň',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Sag burç merkezi · 1-nji derejäni çyzmak · 2-nji derejäni çyzmak',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Sag burç merkezi · 1-nji derejäni çyzmak · 2-nji derejäni çyzmak',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Softumşak tegelek burçlar',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Fillet merkezi · Ellips derejesi 1 · 3-nji derejäni çyzyň',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Fillet merkezi · Ellips derejesi 1 · 3-nji derejäni çyzyň',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegant Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klassiki Demirgazyk Gök',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Garaňky',
@@ -403,18 +367,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Merkezi mowzuga esaslanyp dörediň',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored':
-    'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Öndürmek…',
   'canvas.toolbar.professionalContent.label': 'Hünär mazmuny',
-  'canvas.toolbar.professionalContent.tooltip':
-    'AI-den döredilen mazmun üçin tomaşaçylaryň kynlygyny saýlaň',
+  'canvas.toolbar.professionalContent.tooltip': 'AI-den döredilen mazmun üçin tomaşaçylaryň kynlygyny saýlaň',
   'canvas.toolbar.professionalContent.panelTitle': 'AI-den döredilen mazmunyň islenýän ussatlygy',
   'canvas.toolbar.professionalContent.guideTitle': 'Ilki bilen diňleýjiniň kynlygyny saýlaň',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Sahnany ýa-da sahnany saýlamak üçin şu ýere basyň we AI nesli, gepleşik üýtgeşmeleri we ş.m. kynçylyklara görä tertiplener. Saýlansoň, düwme akademiki etap belligini alar.',
+  'canvas.toolbar.professionalContent.guideBody': 'Sahnany ýa-da sahnany saýlamak üçin şu ýere basyň we AI nesli, gepleşik üýtgeşmeleri we ş.m. kynçylyklara görä tertiplener. Saýlansoň, düwme akademiki etap belligini alar.',
   'canvas.toolbar.professionalContent.guideAction': 'saýlamak',
   'canvas.toolbar.professionalContent.guideDismiss': 'bilýärdi',
   'canvas.toolbar.professionalContent.level.general.title': 'Univershliumumy',
@@ -431,17 +391,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Amaly ssenariýler',
   'canvas.toolbar.professionalContent.level.expert.title': 'bilermen',
   'canvas.toolbar.professionalContent.level.expert.description': 'Çuňňur arassalandy',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'AI-den soňky mazmun "{level}" tomaşaçylaryň habardarlyk derejesine has laýyk bolar',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'AI-den soňky mazmun goşmaça kynçylyklar bolmazdan "ähliumumy" stilde bolar.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Häzirki mazmun "{current}" kynçylyk; gelejekde, ony döretmäge kömek etmek üçin "{next}" basaryn.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Häzirki diňleýjiler: {level} (aşakdan [Professional mazmun])',
+  'canvas.toolbar.professionalContent.notify.preference': 'AI-den soňky mazmun "{level}" tomaşaçylaryň habardarlyk derejesine has laýyk bolar',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'AI-den soňky mazmun goşmaça kynçylyklar bolmazdan "ähliumumy" stilde bolar.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Häzirki mazmun "{current}" kynçylyk; gelejekde, ony döretmäge kömek etmek üçin "{next}" basaryn.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Häzirki diňleýjiler: {level} (aşakdan [Professional mazmun])',
   'canvas.toolbar.educationStage': 'okuw döwri',
-  'canvas.toolbar.educationStageTooltip':
-    'AI-den döredilen mazmunyň çuňlugyna täsir etmek üçin akademiki tapgyry saýlaň.',
+  'canvas.toolbar.educationStageTooltip': 'AI-den döredilen mazmunyň çuňlugyna täsir etmek üçin akademiki tapgyry saýlaň.',
   'canvas.toolbar.educationStageClear': 'Univershliumumy',
   'canvas.toolbar.educationStagePrimary': 'başlangyç mekdebi',
   'canvas.toolbar.educationStageMiddle': 'orta mekdep',
@@ -467,14 +422,12 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Mowzuk düwünini pozup bolmaýar',
   'canvas.toolbar.keepOneDifference': 'Iň bolmanda bir tapawudy saklaň',
   'canvas.toolbar.keepOneSimilarity': 'Iň bolmanda bir meňzeşligi saklaň',
-  'canvas.toolbar.keepOneSimilarityAndDifference':
-    'Iň bolmanda bir meňzeşligi we bir tapawudy saklaň',
+  'canvas.toolbar.keepOneSimilarityAndDifference': 'Iň bolmanda bir meňzeşligi we bir tapawudy saklaň',
   'canvas.toolbar.cannotGenerate': 'Öndürip bolmaýar',
   'canvas.toolbar.causeAdded': 'Sebäp düwmesi goşuldy',
   'canvas.toolbar.childAdded': 'Çaga goşuldy',
   'canvas.toolbar.collabAiBlocked': 'Bilelikdäki tertipde AI neslini diňe nyşan eýesi ulanyp biler',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Bilelikdäki myhman hökmünde goşulanyňyzda bu aýratynlyk elýeterli däl.',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Bilelikdäki myhman hökmünde goşulanyňyzda bu aýratynlyk elýeterli däl.',
   'canvas.toolbar.colorLabel': 'reňk',
   'canvas.toolbar.conceptGeneration': 'düşünjeleri döretmek',
   'canvas.toolbar.conceptMapModesDev': 'Konsepsiýa karta re modeimi funksiýasy işlenip düzülýär',
@@ -495,13 +448,11 @@ export default {
   'canvas.toolbar.exit': 'taşla',
   'canvas.toolbar.exitFullscreen': 'Doly ekrandan çykyň',
   'canvas.toolbar.highlighter': 'has uly ruçka',
-  'canvas.toolbar.highlighterTooltip':
-    'Kanwada bellikleri boýaglaň we demodan çykanyňyzda awtomatiki arassalaň',
+  'canvas.toolbar.highlighterTooltip': 'Kanwada bellikleri boýaglaň we demodan çykanyňyzda awtomatiki arassalaň',
   'canvas.toolbar.highlighterChooseColor': 'has açyk reňk',
   'canvas.toolbar.highlighterPaletteAria': 'Has açyk reňk saýlaň',
   'canvas.toolbar.insertEquation': 'Formula salyň',
-  'canvas.toolbar.insertEquationTooltip':
-    'Kursoryň içine içerki formula ($ ... $) salyň; redaktirlemeýän bolsa, saýlanan düwmä goşuň',
+  'canvas.toolbar.insertEquationTooltip': 'Kursoryň içine içerki formula ($ ... $) salyň; redaktirlemeýän bolsa, saýlanan düwmä goşuň',
   'canvas.toolbar.insertEquationSelectNode': 'Ilki bilen düwün saýlaň',
   'canvas.toolbar.insertEquationDialogTitle': 'Formula salyň',
   'canvas.toolbar.insertEquationLoading': 'Deňlik redaktory ýüklenýär ...',
@@ -535,7 +486,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'orta nokat',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y = mx + b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y = ax² + bx + c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A = πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C = 2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A = 1/2bh',
@@ -556,7 +507,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Gowy teorema',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Kozin (α ± β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sine (α ± β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Iki burç',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1 + 2 +… + n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Arifmetiki geçiş termini',
@@ -622,12 +573,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'taşla',
   'canvas.presentationTimer.startPresenting': 'çykyş edip başla',
   'canvas.presentationTimer.closeHud': 'Taýmeri ýapyň',
-  'canvas.cachedResult.notice':
-    'Keş netijeleri we täze netijeleri almak üçin funksiýany gaýtadan ulanyň',
+  'canvas.cachedResult.notice': 'Keş netijeleri we täze netijeleri almak üçin funksiýany gaýtadan ulanyň',
   'canvas.classroomRemote.ariaLabel': 'Synpda ýüzmek guraly',
   'canvas.classroomRemote.formatPainter': 'Suratkeş',
-  'canvas.classroomRemote.resetPosition':
-    'Positionerini we ululygyny täzeden düzmek üçin sözbaşy setirine iki gezek basyň',
+  'canvas.classroomRemote.resetPosition': 'Positionerini we ululygyny täzeden düzmek üçin sözbaşy setirine iki gezek basyň',
   'canvas.classroomRemote.resize': 'Ölçegini üýtgetmek üçin süýräň',
   'canvas.classroomRemote.tabTopics': 'mowzuk',
   'canvas.classroomRemote.tabView': 'görmek',
@@ -642,8 +591,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Dymmak',
   'canvas.classroomRemote.topicsTitle': 'Temalary belläň',
   'canvas.presentation.learningSheetConfirmTitle': 'Ekrana girýärsiňizmi?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Siz henizem nokaut ýaýynyň diagrammasyny redaktirleýärsiňiz. Görkezişe girmek, içerki redaktirlemäni tamamlar we içi boş mazmun saklanar. Dowam et?',
+  'canvas.presentation.learningSheetConfirmBody': 'Siz henizem nokaut ýaýynyň diagrammasyny redaktirleýärsiňiz. Görkezişe girmek, içerki redaktirlemäni tamamlar we içi boş mazmun saklanar. Dowam et?',
   'canvas.presentation.learningSheetConfirmProceed': 'Görkezmäge git',
   'canvas.presentationContextMenu.laserPointer': 'lazer görkezijisi',
   'canvas.presentationContextMenu.spotlight': 'ünsi',
@@ -665,8 +613,7 @@ export default {
   'canvas.floatingToolbar.textColor': 'tekstiň reňki',
   'canvas.floatingToolbar.typography': 'ýazmak',
   'canvas.floatingToolbar.explain': 'Düwün düşündirişi',
-  'canvas.floatingToolbar.explainNeedsConfirm':
-    'Ilki bilen düwün mazmunyny tassyklamagyňyzy haýyş edýäris',
+  'canvas.floatingToolbar.explainNeedsConfirm': 'Ilki bilen düwün mazmunyny tassyklamagyňyzy haýyş edýäris',
   'canvas.floatingToolbar.fontDefault': 'Bellenen şrift',
   'canvas.floatingToolbar.fontSimSun': 'Aýdym dinastiýasy',
   'canvas.floatingToolbar.fontKaiTi': 'yzygiderli skript',
@@ -699,13 +646,10 @@ export default {
   'canvas.subgraphPreview.generationFailed': 'Subgraf öndürmek şowsuz boldy',
   'canvas.subgraphPreview.emptyResult': 'AI elýeterli çaga düwünlerini yzyna gaýtarmady',
   'canvas.subgraphPreview.mergeFailed': 'Subgrafy häzirki düwmä birleşdirip bolmaýar',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'Ilki bilen düwün üçin dogry mowzuk tekstini ýazmagyňyzy haýyş edýäris',
-  'canvas.subgraphPreview.topicNodeNotSupported':
-    'Subgraflary döretmek üçin şahanyň düwünlerini saýlaň',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'Ilki bilen düwün üçin dogry mowzuk tekstini ýazmagyňyzy haýyş edýäris',
+  'canvas.subgraphPreview.topicNodeNotSupported': 'Subgraflary döretmek üçin şahanyň düwünlerini saýlaň',
   'canvas.subgraphPreview.historyLabel': 'Subgraflaryň akylly nesli',
-  'canvas.toolbar.formatBrushActivated':
-    'Stil göçürildi, ulanmak üçin maksat düwmesine bir gezek basyň. Üznüksiz ulanmak üçin Format suratkeşine iki gezek basyň (Esc ýa-da ýatyrmak üçin boş ýere basyň)',
+  'canvas.toolbar.formatBrushActivated': 'Stil göçürildi, ulanmak üçin maksat düwmesine bir gezek basyň. Üznüksiz ulanmak üçin Format suratkeşine iki gezek basyň (Esc ýa-da ýatyrmak üçin boş ýere basyň)',
   'canvas.toolbar.formatBrushApplied': 'Format {count} düwünlerine ulanylýar',
   'canvas.toolbar.formatBrushApplyFailed': 'Saýlanan düwünlere formatirlemegi ulanyp bolmaýar',
   'canvas.toolbar.formatBrushCancelled': 'Format çotgasy ýatyryldy',
@@ -716,19 +660,15 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'Salgy ugry üýtgedildi',
   'canvas.toolbar.learningSheetRestored': 'Okuw sahypasy dikeldildi',
   'canvas.toolbar.moreAppConceptMapModes': 'düşünje kartasynyň nagşy',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'Häzirki wagtda adaty re modeim, ýakyn wagtda has köp reesim çykar',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'Häzirki wagtda adaty re modeim, ýakyn wagtda has köp reesim çykar',
   'canvas.toolbar.moreAppLearningSheet': 'Boş ýaýyň diagrammasy',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Tötänleýin boş goýuň, öwrenmek we gözden geçirmek üçin gowy usul',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Tötänleýin boş goýuň, öwrenmek we gözden geçirmek üçin gowy usul',
   'canvas.toolbar.moreAppWaterfall': 'AI beýni hüjümi',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Tapawutly we ýakyn pikirlenmäni aç-açan etmek üçin partiýa düwünleriniň arasynda saýlaň',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Tapawutly we ýakyn pikirlenmäni aç-açan etmek üçin partiýa düwünleriniň arasynda saýlaň',
   'canvas.toolbar.moreAppSnapshot': 'Surata düşürmek',
   'canvas.toolbar.moreAppSnapshotDesc': 'Häzirki nyşanyň wersiýasyny ýazdyryň (10-a çenli)',
   'canvas.toolbar.moreAppTranslateLabel': 'terjime et',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Diagrammadaky ähli düwünleri we baglanyşyk belliklerini häzirki interfeýs diline görä terjime etmek üçin AI ulanyň',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Diagrammadaky ähli düwünleri we baglanyşyk belliklerini häzirki interfeýs diline görä terjime etmek üçin AI ulanyň',
   'canvas.toolbar.translateLabelTitle': 'Terjime nyşany',
   'canvas.toolbar.translateLabelSource': 'Terjime edilmeli bellikler ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'maksatly dil',
@@ -740,33 +680,24 @@ export default {
   'canvas.toolbar.translateLabelAndMore': '{n} görkezilmeýän zatlar bar ...',
   'canvas.toolbar.translateLabelInProgress': 'Terjime nyşany ...',
   'canvas.toolbar.translateLabelBannerTitle': 'Terjime nyşany',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Häzirki interfeýs dili terjime maksady hökmünde goldanylmaýar we iňlis dilinde ulanylar.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Häzirki interfeýs dili terjime maksady hökmünde goldanylmaýar we iňlis dilinde ulanylar.',
   'canvas.toolbar.translateLabelFailed': 'Terjime şowsuz boldy, soňrak synanyşyň',
   'canvas.toolbar.translateLabelDone': 'Terjime tamamlandy',
   'canvas.toolbar.moreAppVirtualKeyboard': 'wirtual klawiatura',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'Ekrandaky iňlis klawiaturasy; Hytaý we beýleki diller üçin ulgam giriş usulyny ulanyň',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'Ekrandaky iňlis klawiaturasy; Hytaý we beýleki diller üçin ulgam giriş usulyny ulanyň',
   'canvas.toolbar.virtualKeyboardClose': 'Klawiaturany ýapyň',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Düwün saýlamak we gönüden-göni girizmek asyl mazmuny arassalaýar; redaktirlemek üçin bellige iki gezek basyp bilersiňiz.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Düwün saýlamak we gönüden-göni girizmek asyl mazmuny arassalaýar; redaktirlemek üçin bellige iki gezek basyp bilersiňiz.',
   'canvas.toolbar.virtualKeyboardIme': 'Ulgam giriş usuly',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Giriş üçin fiziki klawiaturany ýa-da ulgam klawiaturasyny ulanyň. Dalaşgär penjiresi ulgam giriş usuly bilen üpjün edilýär.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Giriş üçin fiziki klawiaturany ýa-da ulgam klawiaturasyny ulanyň. Dalaşgär penjiresi ulgam giriş usuly bilen üpjün edilýär.',
   'canvas.toolbar.snapshotSaveFirst': 'Ilki bilen nyşany ýatda saklaň we soňra surata alyň',
   'canvas.toolbar.snapshotTaken': 'Surat {n} ýatda saklandy',
   'canvas.toolbar.snapshotFailed': 'Surata düşürmek şowsuz boldy, gaýtadan synanyşyň',
-  'canvas.toolbar.snapshotTooLarge':
-    'Surata düşürmek gaty uly (iň ýokary {max} KB). Surat mazmunyny ýönekeýleşdiriň we gaýtadan synanyşyň.',
+  'canvas.toolbar.snapshotTooLarge': 'Surata düşürmek gaty uly (iň ýokary {max} KB). Surat mazmunyny ýönekeýleşdiriň we gaýtadan synanyşyň.',
   'canvas.toolbar.snapshotRateLimited': 'Surata almak operasiýasy gaty ýygy, soňrak synanyşyň.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Nyşan tapylmady Sahypany täzeläň ýa-da kitaphanadan açyň.',
-  'canvas.library.diagramNotFound':
-    'Nyşan tapylmady, öçürilen bolmagy mümkin. Galereýadan beýleki kartalary açmagyňyzy haýyş edýäris.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Häzirki kartany üýtgetmezden ozal ýazdyryp bolmaýar, şu ýerde galyp, gaýtadan synanyşmagyňyzy haýyş edýäris.',
-  'canvas.toolbar.snapshotConflict':
-    'Surata düşürip bolmaýar (gapma-garşylyk). Gaýtadan synanyşmagyňyzy haýyş edýäris.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Nyşan tapylmady Sahypany täzeläň ýa-da kitaphanadan açyň.',
+  'canvas.library.diagramNotFound': 'Nyşan tapylmady, öçürilen bolmagy mümkin. Galereýadan beýleki kartalary açmagyňyzy haýyş edýäris.',
+  'canvas.library.saveBeforeSwitchFailed': 'Häzirki kartany üýtgetmezden ozal ýazdyryp bolmaýar, şu ýerde galyp, gaýtadan synanyşmagyňyzy haýyş edýäris.',
+  'canvas.toolbar.snapshotConflict': 'Surata düşürip bolmaýar (gapma-garşylyk). Gaýtadan synanyşmagyňyzy haýyş edýäris.',
   'canvas.toolbar.newAssociation': 'Täze birleşme',
   'canvas.toolbar.newAttribute': 'täze häsiýetler',
   'canvas.toolbar.newBranch': 'täze şahasy',
@@ -792,27 +723,19 @@ export default {
   'canvas.toolbar.delete': 'poz',
   'canvas.toolbar.saveShortcut': 'Ctrl + S.',
   'canvas.toolbar.selectBranchOrChild': 'Ilki bilen şahany ýa-da subnody saýlaň',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Kategoriýa ýa-da kiçi element düwünini saýlaň (mowzuk düwünlerini pozup bolmaýar)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Ilki bilen sebäbini ýa-da netije düwünini saýlaň (aralyk hadysany saýlamaň), soňra şol sütüne goşmak üçin Enter basyň',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Sub-elementleri goşmak üçin bir kategoriýany ýa-da kategoriýadaky ýazgyny saýlaň ýa-da täze kategoriýa goşmak üçin mowzuk saýlaň',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Kategoriýa ýa-da kiçi element düwünini saýlaň (mowzuk düwünlerini pozup bolmaýar)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Ilki bilen sebäbini ýa-da netije düwünini saýlaň (aralyk hadysany saýlamaň), soňra şol sütüne goşmak üçin Enter basyň',
+  'canvas.toolbar.selectTreeBranchForChild': 'Sub-elementleri goşmak üçin bir kategoriýany ýa-da kategoriýadaky ýazgyny saýlaň ýa-da täze kategoriýa goşmak üçin mowzuk saýlaň',
   'canvas.toolbar.selectNodesFirst': 'Düwüni saýlaň we işlediň',
   'canvas.toolbar.nodeStyleFollow': 'düwün',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Işledilende düwün stili saýlanan düwmä eýerýär; öçürilende gizlenýär.',
+  'canvas.toolbar.nodeStyleFollowHint': 'Işledilende düwün stili saýlanan düwmä eýerýär; öçürilende gizlenýär.',
   'canvas.toolbar.selectNodesToDelete': 'Ilki bilen pozmak üçin düwün saýlaň',
   'canvas.toolbar.selectPartForSubpart': 'Ilki bilen kiçi bölüm goşmak isleýän düwüniňizi saýlaň',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter':
-    'Käbir düwünleri saýlaň we kiçi bölümleri goşmak üçin Enter basyň',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Meňzeşligi ýa-da tapawut düwünini saýlaň (mowzuk düwünlerini pozup bolmaýar)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'Ilki bilen meňzeşligi ýa-da tapawut düwünini saýlaň',
-  'canvas.toolbar.selectStepForSubstep':
-    'Ilki bilen goşmaçalar goşmak isleýän ädim düwüniňizi saýlaň',
+  'canvas.toolbar.selectPartThenEnter': 'Käbir düwünleri saýlaň we kiçi bölümleri goşmak üçin Enter basyň',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Meňzeşligi ýa-da tapawut düwünini saýlaň (mowzuk düwünlerini pozup bolmaýar)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Ilki bilen meňzeşligi ýa-da tapawut düwünini saýlaň',
+  'canvas.toolbar.selectStepForSubstep': 'Ilki bilen goşmaçalar goşmak isleýän ädim düwüniňizi saýlaň',
   'canvas.toolbar.similarityWithIndex': 'Meňzeşlikler {n}',
   'canvas.toolbar.stepAdded': 'Stepdim goşuldy',
   'canvas.toolbar.styleApplied': 'Stil ulanylýar',
@@ -862,8 +785,7 @@ export default {
   'canvas.topBar.schoolCollab': 'Uniwersitet şäherçesinde hyzmatdaşlyk',
   'canvas.topBar.zhihuiUnavailable': 'Akylly çyzgy çyzgylary häzirki wagtda elýeterli däl',
   'canvas.topBar.zhihuiNeedMindmap': 'Illustration diňe akyl kartasyny goldaýar',
-  'canvas.topBar.zhihuiSaveFailed':
-    'Kartany ýatda saklap bilmedi we döredilen kartany açyp bilmedi.',
+  'canvas.topBar.zhihuiSaveFailed': 'Kartany ýatda saklap bilmedi we döredilen kartany açyp bilmedi.',
   'canvas.topBar.sharedCollab': 'Bilelikde işleşiň',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Göni subtitrler (mikrofon)',
@@ -888,14 +810,12 @@ export default {
   'canvas.topBar.snapshotRecallConfirmBtn': 'dikeldiň',
   'canvas.topBar.snapshotRecallCancelBtn': 'Elatyr',
   'canvas.topBar.snapshotRecallHistory': 'Dikeltmezden ozal surat {n}',
-  'canvas.topBar.snapshotRecallFailed':
-    'Surata düşürmek şowsuz boldy, gaýtadan synanyşmagyňyzy haýyş edýäris',
+  'canvas.topBar.snapshotRecallFailed': 'Surata düşürmek şowsuz boldy, gaýtadan synanyşmagyňyzy haýyş edýäris',
   'canvas.topBar.snapshotRecallNoDiagram': 'Nyşanany ilki galereýa ýazdyryň we suraty dikeldiň.',
   'canvas.topBar.snapshotRecallNoType': 'Nyşan görnüşi entek taýýar däl, soňrak synanyşyň.',
   'canvas.topBar.snapshotDeleted': 'Öçürilen surat {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Suraty pozup bilmedi, gaýtadan synanyşyň',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'Suraty dikeltmek üçin basyň {n} · Ctrl + pozmak üçin basyň',
+  'canvas.topBar.snapshotBadgeTooltip': 'Suraty dikeltmek üçin basyň {n} · Ctrl + pozmak üçin basyň',
   'canvas.topBar.snapshotRecallingTooltip': 'Suratyňy dikeltmek {n}…',
   'canvas.zoomControls.exitFullscreen': 'Doly ekrandan çykyň',
   'canvas.zoomControls.fitCanvas': 'Tuwaletlere uýgunlaşyň',
@@ -949,8 +869,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'şahasy',
   'canvas.mindMapSlideOverlay.region': 'Slaýd görkeziş dolandyryşy',
   'canvas.mindMapSlideOverlay.progress': 'Öňe gidişligi, bökmek üçin basyň',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Tuwaletiň üstüne basyň ýa-da Space / → Indiki sahypa · ← Öňki sahypa · Baş sahypa / Ahyrky sahypa / Ahyrky sahypa · Slaýdşowdan çykmak üçin Esc basyň',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Tuwaletiň üstüne basyň ýa-da Space / → Indiki sahypa · ← Öňki sahypa · Baş sahypa / Ahyrky sahypa / Ahyrky sahypa · Slaýdşowdan çykmak üçin Esc basyň',
   'canvas.mindMapSlideOverlay.exit': 'Slaýdşowdan çykyň',
   'canvas.mindMapSlideOverlay.collapse': 'Dolandyryş çyzygyny ýykmak',
   'canvas.mindMapSlideOverlay.expand': 'Dolandyryş zolagyny giňeltmek',
@@ -963,19 +882,15 @@ export default {
   'canvasPage.collaborationFooterOwner': '{username} üçin onlaýn hyzmatdaşlyk',
   'canvasPage.collaborationFooterOwnerDiagram': '{username} üçin "{diagramTitle}" synergiýa nyşany',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '__ {diagramTitle} 」Onlaýn hyzmatdaşlyk',
-  'canvasPage.collaborationFooterSchool':
-    'Uniwersitet şäherçesinde hyzmatdaşlyk dowam edýär - kärdeşler söhbetdeşlik sanawyna goşulyp bilerler.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Uniwersitet şäherçesindäki hyzmatdaşlygy "{diagramTitle}" dowam edýär - kärdeşler söhbetdeşlik sanawyna goşulyp bilerler.',
-  'canvasPage.collabRoomIdleEnding':
-    'Nyşan hyzmatdaşlygy {seconds} sekuntlap ​​işsiz bolandan soň awtomatiki usulda gutarar - nyşanlary redaktirlemek gijikdirilip bilner',
+  'canvasPage.collaborationFooterSchool': 'Uniwersitet şäherçesinde hyzmatdaşlyk dowam edýär - kärdeşler söhbetdeşlik sanawyna goşulyp bilerler.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Uniwersitet şäherçesindäki hyzmatdaşlygy "{diagramTitle}" dowam edýär - kärdeşler söhbetdeşlik sanawyna goşulyp bilerler.',
+  'canvasPage.collabRoomIdleEnding': 'Nyşan hyzmatdaşlygy {seconds} sekuntlap ​​işsiz bolandan soň awtomatiki usulda gutarar - nyşanlary redaktirlemek gijikdirilip bilner',
   'conceptMap.focus.noResult': 'Netije ýok',
   'conceptMap.focus.validationRequestFailed': 'Barlamak haýyşy şowsuz',
   'diagram.aiGenerating': 'AI ...',
   'diagram.alternativeDimensions.braceTitle': 'Bu mowzugyň beýleki mümkin ölçegleri:',
   'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Bu mowzuk üçin başga meňzeşlikler:',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'Bu mowzuk üçin mümkin bolan beýleki klassifikasiýa ölçegleri:',
+  'diagram.alternativeDimensions.treeMapTitle': 'Bu mowzuk üçin mümkin bolan beýleki klassifikasiýa ölçegleri:',
   'diagram.bridgeMap.alternativesEmpty': '[Alternatiw gatnaşyklar şu ýerde görkeziler]',
   'diagram.conceptMap.focusQuestionPrefix': 'Fokus soraglary:',
   'diagram.conceptMap.focusQuestionSuffix': 'Giriň',
@@ -1000,8 +915,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Düwün funksiýasyny goşmak işlenip düzülýär',
   'diagram.contextMenu.paste': 'Goýuň',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Ilki bilen nyşan dörediň',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'Ilki bilen meňzeşligi ýa-da tapawut düwünini saýlaň',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Ilki bilen meňzeşligi ýa-da tapawut düwünini saýlaň',
   'diagram.defaultNewConcept': 'täze düşünje',
   'diagram.dimension.classificationAz': 'Klassifikasiýa esaslary',
   'diagram.dimension.classificationEn': 'Klassifikasiýa esaslary',
@@ -1026,44 +940,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Gurallar panelini ýykmak',
   'canvas.mindMapSideToolbar.outline': 'iýerarhiki meýilnama',
   'canvas.mindMapSideToolbar.waterfall': 'AI beýni hüjümi',
-  'canvas.mindMapWaterfall.panelHint':
-    'Şahamça tekliplerini döretmek üçin düwün saýlaň we goýmak üçin kanwada süýräň.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Entek teklip ýok, kanwadaky düwün saýlaň ýa-da täzeden döretmek üçin basyň.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Köp saýlamak düwmesine basyň we goýmak üçin karta düwünine süýräň; birinji derejeli şaha hökmünde goşmak üçin boş ýere süýräň.',
+  'canvas.mindMapWaterfall.panelHint': 'Şahamça tekliplerini döretmek üçin düwün saýlaň we goýmak üçin kanwada süýräň.',
+  'canvas.mindMapWaterfall.emptyHint': 'Entek teklip ýok, kanwadaky düwün saýlaň ýa-da täzeden döretmek üçin basyň.',
+  'canvas.mindMapWaterfall.dragHint': 'Köp saýlamak düwmesine basyň we goýmak üçin karta düwünine süýräň; birinji derejeli şaha hökmünde goşmak üçin boş ýere süýräň.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'AI beýni hüjüminden düwünleri süýräň',
-  'canvas.mindMapOneSentence.intro':
-    'Mowzugy giriziň ýa-da şahalaryň sany, klassifikasiýa ölçegleri, ädimler we ş.m. ýaly gurluş talaplaryny beýan ediň.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Mysal üçin: Pekin üç günlük gezelenç meýilnamasy, dört şahasy: egin-eşik, iýmit, ýaşaýyş jaýy we ulag',
+  'canvas.mindMapOneSentence.intro': 'Mowzugy giriziň ýa-da şahalaryň sany, klassifikasiýa ölçegleri, ädimler we ş.m. ýaly gurluş talaplaryny beýan ediň.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Mysal üçin: Pekin üç günlük gezelenç meýilnamasy, dört şahasy: egin-eşik, iýmit, ýaşaýyş jaýy we ulag',
   'canvas.mindMapOneSentence.examplesTitle': 'Maslahat berilýän ylham',
   'canvas.mindMapOneSentence.generateButton': 'Döredip başlaň',
-  'canvas.mindMapOneSentence.example1':
-    'Pekin üç günlük syýahat meýilnamasy, dört şahasy: egin-eşik, iýmit, ýaşaýyş jaýy we ulag',
-  'canvas.mindMapOneSentence.example2':
-    '"Täze önüm çykarylyşyny" derňemek üçin SWOT ulanyň: güýçli taraplary, gowşak taraplary, mümkinçilikleri, howplary',
-  'canvas.mindMapOneSentence.example3':
-    'Başlangyç mekdep ylym synpy "Suwuň üç döwlet üýtgemegi", ýönekeý dil, her derejä 6 sözden köp bolmaly däl',
+  'canvas.mindMapOneSentence.example1': 'Pekin üç günlük syýahat meýilnamasy, dört şahasy: egin-eşik, iýmit, ýaşaýyş jaýy we ulag',
+  'canvas.mindMapOneSentence.example2': '"Täze önüm çykarylyşyny" derňemek üçin SWOT ulanyň: güýçli taraplary, gowşak taraplary, mümkinçilikleri, howplary',
+  'canvas.mindMapOneSentence.example3': 'Başlangyç mekdep ylym synpy "Suwuň üç döwlet üýtgemegi", ýönekeý dil, her derejä 6 sözden köp bolmaly däl',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Hytaý şahasyny goşuň',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Içgi derňewini içgi derňewine üýtgediň',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 gök çaýa üýtgediň',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'San işjeňleşdirilenden soň "2.1-den üýtgediň ..." "2-njini üýtgediň" diýip bilersiňiz.',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'San işjeňleşdirilenden soň "2.1-den üýtgediň ..." "2-njini üýtgediň" diýip bilersiňiz.',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Tema çaýa üýtgedildi',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Içgi derňew bölümini pozuň',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Hytaýyň şahamçasyny tamamlaň',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Kartany doldurmaga kömek ediň',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Hünär mazmunyny umumy, başlangyç synp, orta mekdep, orta mekdep, kollej, ulular ýa-da hünärmen hökmünde üýtgediň',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Hünär mazmunyny umumy, başlangyç synp, orta mekdep, orta mekdep, kollej, ulular ýa-da hünärmen hökmünde üýtgediň',
   'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Hünär mazmuny {level} üýtgedi',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Seventhedinji dereje aşagyndaky "Professional mazmun" bilen gabat gelýär',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Sanlary, hytaý dilini, tegelekleri, harplary ýa-da bap sanlaryny açyň',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Seventhedinji dereje aşagyndaky "Professional mazmun" bilen gabat gelýär',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Sanlary, hytaý dilini, tegelekleri, harplary ýa-da bap sanlaryny açyň',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} belgisini işlediň',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    '"Sanly belgilemegi işjeňleşdiriň" "hytaý belgilerine mümkinçilik beriň" diýip bilersiňiz',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': '"Sanly belgilemegi işjeňleşdiriň" "hytaý belgilerine mümkinçilik beriň" diýip bilersiňiz',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'sany',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'Hytaýlylar',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'tegelek',
@@ -1073,8 +974,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Gizlin belgisi',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Hytaýyň bu şahasyny düşündiriň',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Bu düwün bilen tanyşdyryň',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    '"Hytaýy düşündir" we "Bu düwün bilen tanyşdyryň" diýip bilersiňiz; düwün saýlanyňyzdan soň "Muny tanyşdyryň" hem aýdyp bilersiňiz.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': '"Hytaýy düşündir" we "Bu düwün bilen tanyşdyryň" diýip bilersiňiz; düwün saýlanyňyzdan soň "Muny tanyşdyryň" hem aýdyp bilersiňiz.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Düwün operasiýa gollanmasy',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Düwün operasiýa gollanmasyny ýykyň',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'ady bilen',
@@ -1085,88 +985,55 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Ses giriş',
   'canvas.mindMapOneSentence.photoButton': 'Suratlary ýükläň',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Suratlar',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Suraty ýüklemezden ozal nyşany galereýa ýazmagyňyzy haýyş edýäris.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Suraty ýüklemezden ozal nyşany galereýa ýazmagyňyzy haýyş edýäris.',
   'canvas.mindMapOneSentence.photoInvalidType': 'JPG, PNG ýa-da WebP şekilini saýlaň.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Surat gaty uly, iň ýokary 10MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'akyl kartasy',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'El bilen çekilen akyl kartasy "{topic}" tapyldy. Kanwada täzeden gurlan, resminamalaryň gysgaça mazmuny üçin saklanan gurluş görnüşi.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'El bilen çekilen akyl kartasy "{topic}" tapyldy. Nativeerli kanwada täzeden gurlan, resminama gysgaça mazmuny üçin saklanan gurluş görnüşi. Galereýa sinhronizasiýasy tamamlanmady, ýatda saklaň ýa-da gaýtadan synanyşyň.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Ykrar edilen surat teksti:\n{excerpt}\n\nDoly tekst resminamanyň gysgaça mazmunynda saklandy.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'El bilen çekilen akyl kartasy "{topic}" tapyldy. Kanwada täzeden gurlan, resminamalaryň gysgaça mazmuny üçin saklanan gurluş görnüşi.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'El bilen çekilen akyl kartasy "{topic}" tapyldy. Nativeerli kanwada täzeden gurlan, resminama gysgaça mazmuny üçin saklanan gurluş görnüşi. Galereýa sinhronizasiýasy tamamlanmady, ýatda saklaň ýa-da gaýtadan synanyşyň.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Ykrar edilen surat teksti:\n{excerpt}\n\nDoly tekst resminamanyň gysgaça mazmunynda saklandy.',
   'canvas.mindMapOneSentence.photoFailed': 'Suraty gaýtadan işlemek mümkin däl',
   'canvas.mindMapOneSentence.micDenied': 'Mikrofon elýeterli däl, brauzeriň rugsatlaryny barlaň',
   'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
   'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Salam, haýsy akyl diagrammasyny çekmek isleýändigiňizi aýdyň ýa-da soňundan üýtgetmäge kömek ediň.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Salam, haýsy akyl diagrammasyny çekmek isleýändigiňizi aýdyň ýa-da soňundan üýtgetmäge kömek ediň.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Bolýar, {type} geçmek…',
   'canvas.mindMapOneSentence.kittyGenerating': 'Bolýar, karta döredýär ...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Karta döredildi Şahany ýa-da düwünini üýtgetmek üçin ýazmagy dowam etdiriň.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Kartany döretmek şowsuz, gaýtadan synanyşyň ýa-da düşündirişini düzediň.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Üýtgetmäni tamamlap bilmedim, başga bir söz bilen gaýtadan synanyşyň.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Bu üýtgetme kanwada täsir etmedi (möhleti gutaran ýa-da üýtgeşiklik ýok), gaýtadan synanyşyň.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvas bu üýtgeşmäni tassyklap bilmedi we karta öňki ýaly galdy.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Fileerli faýl üýtgedildi, ýöne sinhronizasiýa şowsuz boldy. Soňrak synanyşyň.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Canvas sinhronlamak şowsuz boldy, soňrak synanyşyň.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Kanwanyň sinhronizasiýasy şowsuz boldy ({detail}), soňrak synanyşyň.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Karta döredilýär, üýtgetmezden ozal gutarýança garaşyň.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    '{models} netijeleri henizem döredilýär we islegiňiz gutarandan soň awtomatiki ýerine ýetiriler.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Beýleki modelleriň netijeleri henizem döredilýär we islegiňiz gutarandan soň awtomatiki ýerine ýetiriler.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Beýleki modeller tamamlandy we haýyşyňyzy ýerine ýetirmegi dowam etdirýärler ...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Karta döredildi Şahany ýa-da düwünini üýtgetmek üçin ýazmagy dowam etdiriň.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Kartany döretmek şowsuz, gaýtadan synanyşyň ýa-da düşündirişini düzediň.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Üýtgetmäni tamamlap bilmedim, başga bir söz bilen gaýtadan synanyşyň.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Bu üýtgetme kanwada täsir etmedi (möhleti gutaran ýa-da üýtgeşiklik ýok), gaýtadan synanyşyň.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas bu üýtgeşmäni tassyklap bilmedi we karta öňki ýaly galdy.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Fileerli faýl üýtgedildi, ýöne sinhronizasiýa şowsuz boldy. Soňrak synanyşyň.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Canvas sinhronlamak şowsuz boldy, soňrak synanyşyň.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Kanwanyň sinhronizasiýasy şowsuz boldy ({detail}), soňrak synanyşyň.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Karta döredilýär, üýtgetmezden ozal gutarýança garaşyň.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} netijeleri henizem döredilýär we islegiňiz gutarandan soň awtomatiki ýerine ýetiriler.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Beýleki modelleriň netijeleri henizem döredilýär we islegiňiz gutarandan soň awtomatiki ýerine ýetiriler.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Beýleki modeller tamamlandy we haýyşyňyzy ýerine ýetirmegi dowam etdirýärler ...',
   'canvas.mindMapOneSentence.requestQueued': 'Nobat',
   'canvas.mindMapOneSentence.requestFailed': 'Tamamlanmady',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'Häzirki wagtda bu kartany üýtgetmäge rugsadyňyz ýok.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Karta ýaňy täzelendi we bu üýtgetmegiň möhleti gutardy. Üýtgetmäňizi täzeden aýdyň.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Bu üýtgetme möhleti gutardy we karta täzelenmedik bolmagy mümkin. Gaýtadan synanyşmagyňyzy haýyş edýäris.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Düzedip bolýan kanwany häzirki wagtda tapyp bolmaýar. Kanwanyň açykdygyna göz ýetiriň we gaýtadan synanyşyň.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Bagyşlaň, düwün goşup bolmady Adyny tassyklaň we gaýtadan synanyşyň.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Bagyşlaň, düwün üýtgedilip bilinmez. Adyny tassyklaň we gaýtadan synanyşyň.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Bagyşlaň, mowzuk täzelenip bilmedi. Gaýtadan synanyşmagyňyzy haýyş edýäris.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Bagyşlaň, düwün öçürilip bilinmedi. Adyny tassyklaň we gaýtadan synanyşyň.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Bagyşlaň, bu şahamça üçin awtomatiki usul ýok. Againene-de "awtomatiki" diýip bilersiňiz.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Häzirki wagtda bu kartany üýtgetmäge rugsadyňyz ýok.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Karta ýaňy täzelendi we bu üýtgetmegiň möhleti gutardy. Üýtgetmäňizi täzeden aýdyň.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Bu üýtgetme möhleti gutardy we karta täzelenmedik bolmagy mümkin. Gaýtadan synanyşmagyňyzy haýyş edýäris.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Düzedip bolýan kanwany häzirki wagtda tapyp bolmaýar. Kanwanyň açykdygyna göz ýetiriň we gaýtadan synanyşyň.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Bagyşlaň, düwün goşup bolmady Adyny tassyklaň we gaýtadan synanyşyň.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Bagyşlaň, düwün üýtgedilip bilinmez. Adyny tassyklaň we gaýtadan synanyşyň.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Bagyşlaň, mowzuk täzelenip bilmedi. Gaýtadan synanyşmagyňyzy haýyş edýäris.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Bagyşlaň, düwün öçürilip bilinmedi. Adyny tassyklaň we gaýtadan synanyşyň.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Bagyşlaň, bu şahamça üçin awtomatiki usul ýok. Againene-de "awtomatiki" diýip bilersiňiz.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Bu şahamça tamamlandy',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Bu şahalar tamamlandy.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Käbir şahalar gurlupdyr, beýlekileri bolsa tamamlanmandyr. Againene-de "awtomatiki" diýip bilersiňiz.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Käbir şahalar gurlupdyr, beýlekileri bolsa tamamlanmandyr. Againene-de "awtomatiki" diýip bilersiňiz.',
   'canvas.mindMapOneSentence.kittyWorking': 'Bolýar, gaýtadan işlemek ...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Häzirki wagtda Kitti kanwasyna birigip bolmaýar. Kartanyň kompýuterde açykdygyny tassyklaň we gaýtadan synanyşyň.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Häzirki wagtda Kitti kanwasyna birigip bolmaýar. Kartanyň kompýuterde açykdygyny tassyklaň we gaýtadan synanyşyň.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Birini saýlaň',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Jübi telefony Kitty tapyldy we bu surata birikýär. Jübi telefonyňyzda gürlemek ýa-da ýazmak üçin basyp saklaň. Kompýuterde ýazmak duruzylýar.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitti jübi telefonynda başga bir kartany açdy. Telefonyňyzda sinhronlaň ýa-da kartany şu ýerde açmagyňyzy haýyş edýäris.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
-    'Telefonyňyzda Kittä girmegiňizi haýyş edýäris ...',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Jübi telefony Kitty tapyldy we bu surata birikýär. Jübi telefonyňyzda gürlemek ýa-da ýazmak üçin basyp saklaň. Kompýuterde ýazmak duruzylýar.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitti jübi telefonynda başga bir kartany açdy. Telefonyňyzda sinhronlaň ýa-da kartany şu ýerde açmagyňyzy haýyş edýäris.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Telefonyňyzda Kittä girmegiňizi haýyş edýäris ...',
   'canvas.mindMapNodeExplain.titleFallback': 'Düwün düşündirişi',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'Häzirki wagtda düşündirip bilmedim, soňrak synanyşyň.',
+  'canvas.mindMapNodeExplain.requestFailed': 'Häzirki wagtda düşündirip bilmedim, soňrak synanyşyň.',
   'canvas.mindMapNodeExplain.thinking': 'Oýlanmak',
   'canvas.mindMapNodeExplain.thinkingDone': 'Tamamlandy',
   'canvas.mindMapNodeExplain.pageStats': '{found} sahypalary tapyldy, {fetched} sahypalary okaň',
@@ -1183,22 +1050,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Söhbet taryhy',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Faýl ýüklemek',
   'canvas.mindMapDocumentSummary.tabPaste': 'Tekst goýmak',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Kagyzlara, belliklere ýa-da ýygnak minutlaryna goýuň, gurluşyny hasam kämilleşdireris we akyl kartasyny dörederis.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Kagyzlara, belliklere ýa-da ýygnak minutlaryna goýuň, gurluşyny hasam kämilleşdireris we akyl kartasyny dörederis.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Söhbet taryhy',
-  'canvas.mindMapDocumentSummary.intro':
-    'Esasy nokatlary arassalamak we has takyk akyl kartalaryny döretmek',
+  'canvas.mindMapDocumentSummary.intro': 'Esasy nokatlary arassalamak we has takyk akyl kartalaryny döretmek',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Faýl ýüklemek üçin basyň',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'PDF, Word, PPT, Excel, tekst, suratlar, ses goldaýar; diňe çykarylan Markdown saklanýar',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'PDF, Word, PPT, Excel, tekst, suratlar, ses goldaýar; diňe çykarylan Markdown saklanýar',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Bu faýl görnüşi goldanylmaýar',
   'canvas.mindMapDocumentSummary.saveContent': 'Mazmuny ýazdyryň',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Tutuň we saklaň',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Web mazmunyny gözlemek ...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Köpçülikleýin web sahypasynyň baglanyşygyny goýuň we teksti gözlemek we Markdown görnüşinde saklamak üçin elimizden gelenini ederis.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'Baglanyşygy gönüden-göni ýelmemek serwer tarapyndan gözlener we giriş ýagdaýyňyzy ulanyp bolmaz. Giriş ýa-da rugsatlary talap edýän käbir sahypalar doly ele alynmazlygy mümkin. Doly web sahypasy suraty üçin, Chrome giňeltmesini ulanyň.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Köpçülikleýin web sahypasynyň baglanyşygyny goýuň we teksti gözlemek we Markdown görnüşinde saklamak üçin elimizden gelenini ederis.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Baglanyşygy gönüden-göni ýelmemek serwer tarapyndan gözlener we giriş ýagdaýyňyzy ulanyp bolmaz. Giriş ýa-da rugsatlary talap edýän käbir sahypalar doly ele alynmazlygy mümkin. Doly web sahypasy suraty üçin, Chrome giňeltmesini ulanyň.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Chrome giňeltmesini göçürip alyň',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Gazyp almak ...',
   'canvas.mindMapDocumentSummary.stageStarting': 'Taýýarlyk…',
@@ -1207,25 +1069,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Suratyň tekstini tanamak ...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Ses ýazmak ...',
   'canvas.mindMapDocumentSummary.stageStoring': 'Gazyp almak netijelerini tygşytlamak…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Againene-de ýüklemek, bu suratyň häzirki çeşmesini çalşar',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Againene-de ýüklemek, bu suratyň häzirki çeşmesini çalşar',
   'canvas.mindMapDocumentSummary.fromSource': '{name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Çeşmäni aýyryň',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Çeşme öçürildi we täzeden ýükläp bolýar',
   'canvas.mindMapDocumentSummary.extractStarted': 'Mazmuny çykarmak ...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Bu faýldan tekst alyp bolmaýar',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown taýýar. Akyl kartalary döredilip ýa-da çeşme öçürilip we täzeden ýüklenip bilner.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Web baglanyşygyny täzeden ýüklemezden, goýmazdan ýa-da goýmazdan ozal bu çeşmäni pozmagyňyzy haýyş edýäris.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Faýl okamak guralyny göçürip alyň, jübütleme koduny giriziň we WeChat ýa-da DingTalk söhbet taryhyny bu diagramma iberiň.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown taýýar. Akyl kartalary döredilip ýa-da çeşme öçürilip we täzeden ýüklenip bilner.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Web baglanyşygyny täzeden ýüklemezden, goýmazdan ýa-da goýmazdan ozal bu çeşmäni pozmagyňyzy haýyş edýäris.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Faýl okamak guralyny göçürip alyň, jübütleme koduny giriziň we WeChat ýa-da DingTalk söhbet taryhyny bu diagramma iberiň.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Söhbet taryhy',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Söhbet taryhy ýatda saklandy we basmak arkaly döredilip bilner',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Söhbet taryhy ýatda saklandy we basmak arkaly döredilip bilner',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indekslenen {completed} / {total} çeşmeleri',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Entek çeşme ýok, aşakdaky goýmada goşmagyňyzy haýyş edýäris.',
+  'canvas.mindMapDocumentSummary.noSources': 'Entek çeşme ýok, aşakdaky goýmada goşmagyňyzy haýyş edýäris.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Entek maglumat bazasy döredilmedi',
   'canvas.mindMapDocumentSummary.addSource': 'çeşme goş',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Maglumat bazasyna goşuň',
@@ -1234,64 +1090,44 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indeksirlemek…',
   'canvas.mindMapDocumentSummary.statusFailed': 'şowsuz',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Bilim giňişligi açyk däl',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Bilim giňişligi aýratynlygy açylanda resminamanyň gysgaça mazmuny bar.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Bukjany birleşdirmek we RAG gözlegini açmak üçin ilki diagrammany ýazmagyňyzy haýyş edýäris.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Faýl okamak guralyny göçürip alyň, aşakdaky jübüt kody giriziň we WeChat ýa-da DingTalk söhbet ýazgylaryny bu maglumat bazasyna iberiň.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Bilim giňişligi aýratynlygy açylanda resminamanyň gysgaça mazmuny bar.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Bukjany birleşdirmek we RAG gözlegini açmak üçin ilki diagrammany ýazmagyňyzy haýyş edýäris.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Faýl okamak guralyny göçürip alyň, aşakdaky jübüt kody giriziň we WeChat ýa-da DingTalk söhbet ýazgylaryny bu maglumat bazasyna iberiň.',
   'canvas.mindMapDocumentSummary.pairingCode': 'jübüt kody',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Jübüt kody alyň',
   'canvas.mindMapDocumentSummary.pairingExpires': '{minutes} minutyň içinde hereket edýär',
   'canvas.mindMapDocumentSummary.downloadReader': 'Faýl okamak guralyny (Windows) göçürip alyň',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Uploadüklemäge garaşýan…',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'Söhbet taryhy kabul edildi we maglumatlar bazasyna goşuldy',
+  'canvas.mindMapDocumentSummary.chatReceived': 'Söhbet taryhy kabul edildi we maglumatlar bazasyna goşuldy',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Söhbet taryhyny indeksirlemek ...',
   'canvas.mindMapDocumentSummary.chatDone': 'Çat taryhy maglumatlar bazasyna goşuldy',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Uploadüklemek ýa-da indeksirlemek şowsuz boldy, jübüt koduny täzeläň we gaýtadan synanyşyň',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Uploadüklemek ýa-da indeksirlemek şowsuz boldy, jübüt koduny täzeläň we gaýtadan synanyşyň',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Jübüt kody döredip bolmaýar',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Jübütlemek kody gutardy, täze kod almak üçin täzeläň',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Jübütlemek kody gutardy, täze kod almak üçin täzeläň',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Jübüt kody täzeläň',
-  'canvas.mindMapDocumentSummary.sessionStartFailed':
-    'Resminamanyň gysgaça sessiýasyna başlap bilmedim',
+  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Resminamanyň gysgaça sessiýasyna başlap bilmedim',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'Surat gaty uly, 10MB içinde bir faýl ýükläň',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Ilki bilen iň bolmanda bir çeşme goşuň, soňra "Dörediň" düwmesine basyň',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Ilki bilen web mazmunyny ýükläň, goýuň ýa-da gözläň, soňra "Dörediň" düwmesine basyň',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Ilki bilen iň bolmanda bir çeşme goşuň, soňra "Dörediň" düwmesine basyň',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Ilki bilen web mazmunyny ýükläň, goýuň ýa-da gözläň, soňra "Dörediň" düwmesine basyň',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Göni hyzmatdaşlykda elýeterli däl',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Çeşme maglumatlar bazasyna goşuldy',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Mazmun ýatda saklandy, akyl kartasyny döretmek üçin basyp bilersiňiz',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Mazmun ýatda saklandy, akyl kartasyny döretmek üçin basyp bilersiňiz',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Çeşme goşup bilmedi',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Documenterli resminamalar:',
-  'canvas.mindMapDocumentSummary.uploadDocHint':
-    'Word ýa-da PDF resminamalaryny ýüklemek üçin basyň',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Resminamanyň mazmunyny awtomatiki öwreneris we gurluşyny arassalarys',
-  'canvas.mindMapDocumentSummary.pasteLabel':
-    'Ora-da islendik uzyn tekst belligini gönüden-göni goýuň:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Düzme böleklerini, gysgaça mazmuny, iş çekişme minutlaryny, talap resminamalaryny we ş.m. arkaýyn goýup bilersiňiz. Biz ony gatlak boýunça tertipläris!',
+  'canvas.mindMapDocumentSummary.uploadDocHint': 'Word ýa-da PDF resminamalaryny ýüklemek üçin basyň',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Resminamanyň mazmunyny awtomatiki öwreneris we gurluşyny arassalarys',
+  'canvas.mindMapDocumentSummary.pasteLabel': 'Ora-da islendik uzyn tekst belligini gönüden-göni goýuň:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Düzme böleklerini, gysgaça mazmuny, iş çekişme minutlaryny, talap resminamalaryny we ş.m. arkaýyn goýup bilersiňiz. Biz ony gatlak boýunça tertipläris!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Suratlary ýükläň:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'JPG, PNG suratlaryny ýüklemek üçin basyň',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'El bilen çekilen aň kartalary awtomatiki usulda kanwada täzeden gurlar; adaty suratlar teksti çykarar.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'El bilen çyzylan akyl kartalary kesgitlenip, kanwada täzeden guruldy',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'El bilen çekilen akyl kartalaryny tanamak ...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Bellik skrinşotlary, tagtadaky suratlar we skanirlenen resminamalar ýaly teksti öz içine alýan şekilleri goldaýar.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'El bilen çekilen aň kartalary awtomatiki usulda kanwada täzeden gurlar; adaty suratlar teksti çykarar.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'El bilen çyzylan akyl kartalary kesgitlenip, kanwada täzeden guruldy',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'El bilen çekilen akyl kartalaryny tanamak ...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Bellik skrinşotlary, tagtadaky suratlar we skanirlenen resminamalar ýaly teksti öz içine alýan şekilleri goldaýar.',
   'canvas.mindMapDocumentSummary.removeImage': 'Suraty aýyryň',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Web baglanyşygy:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Makalany, blogy ýa-da habar sahypasyna baglanyşygy goýuň',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Web sahypasynyň tekstini gözläris we indeksirlemek üçin maglumat bazasyna goşarys.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Makalany, blogy ýa-da habar sahypasyna baglanyşygy goýuň',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Web sahypasynyň tekstini gözläris we indeksirlemek üçin maglumat bazasyna goşarys.',
   'canvas.mindMapDocumentSummary.generateButton': 'Akyl kartalaryny dörediň',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Akyl kartasy döredildi',
   'canvas.mindMapDocumentSummary.generateFailed': 'Nesil şowsuz boldy, soňrak synanyşyň',
@@ -1301,53 +1137,39 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'Diňe Word (.docx) we PDF faýllaryny goldaýar',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Diňe JPG we PNG suratlaryny goldaýar',
   'canvas.mindMapDocumentSummary.docTooLarge': 'Resminama gaty uly, 20 MB içinde bir faýl ýükläň',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Goýlan tekst modeliň giriş çäginden geçýär (takmynan 900,000 simwol), gysgaldyň we gaýtadan synanyşyň.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Çykarylan tekst modeliň giriş çäginden geçýär (takmynan 900,000 simwol), gysga resminama ulanyň.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Bu faýldan alnan tekst gaty uzyn we modele iberilip bilinmez. Has gysga resminama ýükläň (takmynan 900,000 simwoldan alnan tekst)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Saklanan ekstrakt ýitirim boldy ýa-da ammar bilen sinhronlaşmady we awtomatiki usulda arassalandy. Resminamany täzeden ýükläň ýa-da goýuň.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Mazmun howpsuzlyk synyndan geçmedi. Teksti üýtgediň we gaýtadan synanyşyň.',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Goýlan tekst modeliň giriş çäginden geçýär (takmynan 900,000 simwol), gysgaldyň we gaýtadan synanyşyň.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Çykarylan tekst modeliň giriş çäginden geçýär (takmynan 900,000 simwol), gysga resminama ulanyň.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Bu faýldan alnan tekst gaty uzyn we modele iberilip bilinmez. Has gysga resminama ýükläň (takmynan 900,000 simwoldan alnan tekst)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Saklanan ekstrakt ýitirim boldy ýa-da ammar bilen sinhronlaşmady we awtomatiki usulda arassalandy. Resminamany täzeden ýükläň ýa-da goýuň.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Mazmun howpsuzlyk synyndan geçmedi. Teksti üýtgediň we gaýtadan synanyşyň.',
   'canvas.mindMapSideToolbar.learningSheet': 'Boş ýaýyň diagrammasy',
   'canvas.mobile.learningSheet': 'okuw sahypasy',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Ony boşatmak üçin düwmä basyň we dikeltmek üçin ýene bir gezek basyň.',
+  'canvas.mobile.learningSheetCustomDesc': 'Ony boşatmak üçin düwmä basyň we dikeltmek üçin ýene bir gezek basyň.',
   'canvas.mindMapSideToolbar.oneSentence': 'Söhbet üýtgetmesi',
   'canvas.mindMapSideToolbar.mindClassroom': 'Pikir alyş zaly',
   'canvas.mindClassroom.title': 'Pikir alyş zaly',
-  'canvas.mindClassroom.intro':
-    'Kartanyň töwereginde düşündiriň: Kanwas ses gezelençini ýa-da iki sütünli slaýd düşündirişini saýlap bilersiňiz.',
+  'canvas.mindClassroom.intro': 'Kartanyň töwereginde düşündiriň: Kanwas ses gezelençini ýa-da iki sütünli slaýd düşündirişini saýlap bilersiňiz.',
   'canvas.mindClassroom.lead': 'AI mugallymy size bu pikir kartasynyň töwereginde gürleşsin',
   'canvas.mindClassroom.mascotBubble': 'Oýlanma leksiýasy şu ýerde!',
   'canvas.mindClassroom.mascotDismiss': 'Aşakda saklaň',
-  'canvas.mindClassroom.audienceLine':
-    'Häzirki diňleýjiler: {level} (aşakdan [Professional mazmun])',
+  'canvas.mindClassroom.audienceLine': 'Häzirki diňleýjiler: {level} (aşakdan [Professional mazmun])',
   'canvas.mindClassroom.start': 'Düşündirip başlaň',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview':
-    'Saýlanan "{mastery}" · "{presentation}" · "{tone}" · Tomaşaçylar "{audience}". Hasaba gireniňizden soň, leksiýa belliklerini / okuw meýilnamalaryny düzmek üçin nobata duruň; gelýänler ýerli şablonlary ulanýarlar.',
+  'canvas.mindClassroom.startPreview': 'Saýlanan "{mastery}" · "{presentation}" · "{tone}" · Tomaşaçylar "{audience}". Hasaba gireniňizden soň, leksiýa belliklerini / okuw meýilnamalaryny düzmek üçin nobata duruň; gelýänler ýerli şablonlary ulanýarlar.',
   'canvas.mindClassroom.queue.queued': 'Eýýäm okuw hataryna goşuldy…',
   'canvas.mindClassroom.queue.planning': 'Leksiýa belliklerini / okuw meýilnamalaryny döretmek ...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Şahamça üçin meýilnamalary ýazmak {name}',
-  'canvas.mindClassroom.queue.transcriptRemaining':
-    'Beýleki sapak meýilnamalaryny ýazmak ({done} / {total})',
-  'canvas.mindClassroom.queue.transcript':
-    'Leksiýa belliklerini / sapak meýilnamalaryny ýazmak ...',
+  'canvas.mindClassroom.queue.transcriptRemaining': 'Beýleki sapak meýilnamalaryny ýazmak ({done} / {total})',
+  'canvas.mindClassroom.queue.transcript': 'Leksiýa belliklerini / sapak meýilnamalaryny ýazmak ...',
   'canvas.mindClassroom.queue.generating': 'Slaýdşow döretmek ...',
   'canvas.mindClassroom.queue.loadingVoice': 'Sesleri ýüklemek…',
   'canvas.mindClassroom.queue.ready': 'Leksiýa başlap bilersiňiz',
-  'canvas.mindClassroom.queue.readyHint':
-    'Leksiýa bellikleri / sapak meýilnamalary taýýar we leksiýa başlap biler.',
+  'canvas.mindClassroom.queue.readyHint': 'Leksiýa bellikleri / sapak meýilnamalary taýýar we leksiýa başlap biler.',
   'canvas.mindClassroom.queue.failed': 'Taýýarlygyň şowsuzlygyny düşündiriň',
   'canvas.mindClassroom.queue.cancel': 'Nobaty ýatyryň',
   'canvas.mindClassroom.queue.restart': 'Sapak meýilnamalaryny täzeden ýazyň',
-  'canvas.mindClassroom.queue.restartHint':
-    'Häzirki saýlamalar bilen leksiýa belliklerini / sapak meýilnamalaryny täzeläň',
-  'canvas.mindClassroom.queue.guestHint':
-    'Bu ýere gelýänler düşündiriş üçin ýerli şablonlary ulanýarlar; gireniňizden soň, hereketlendiriji leksiýa belliklerini / okuw meýilnamalaryny döredýär.',
+  'canvas.mindClassroom.queue.restartHint': 'Häzirki saýlamalar bilen leksiýa belliklerini / sapak meýilnamalaryny täzeläň',
+  'canvas.mindClassroom.queue.guestHint': 'Bu ýere gelýänler düşündiriş üçin ýerli şablonlary ulanýarlar; gireniňizden soň, hereketlendiriji leksiýa belliklerini / okuw meýilnamalaryny döredýär.',
   'canvas.mindClassroom.queue.loginRequired': 'Düşündirişe başlamazdan ozal giriň.',
   'canvas.mindClassroom.queue.preparing': 'Düşündirmäge taýýarlanýar ...',
   'canvas.mindClassroom.settings.masteryTitle': 'Bu surat bilen nähili tanyş',
@@ -1356,20 +1178,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Sapak taýýarlamak we okatmak',
   'canvas.mindClassroom.settings.presentationTitle': 'Düşündirişiň nähili berilmegini isleýärin',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Kanwas ses gezelenji',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Karta kanwasyndaky ses düşündirişine ünsi jemläň, esasy şahany ýa-da düwün düwünini saýlaň.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Karta kanwasyndaky ses düşündirişine ünsi jemläň, esasy şahany ýa-da düwün düwünini saýlaň.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Slaýd düşündirişi',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI deňeşdirmek üçin çepde karta we sagda sahypa öwrülişi bilen slaýdlar döredýär.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'Ösüş astynda, ýakyn wagtda onlaýn bolar',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI deňeşdirmek üçin çepde karta we sagda sahypa öwrülişi bilen slaýdlar döredýär.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Ösüş astynda, ýakyn wagtda onlaýn bolar',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Syýahat granulary',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Ussat şahasy tarapyndan',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Birinji derejeli şahalara ädimme-ädim öwredilýär we ritm has durnukly bolýar.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Birinji derejeli şahalara ädimme-ädim öwredilýär we ritm has durnukly bolýar.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Düwün boýunça düwün',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Güýçli okamak üçin amatly her düwünlere giriň.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Güýçli okamak üçin amatly her düwünlere giriň.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Slaýdşow stili',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Univershliumumy slaýdlar',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'tagtanyň hasabaty',
@@ -1387,8 +1204,7 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intensiw okamak',
   'canvas.mindClassroom.settings.tone.examples': 'Baý mysallar',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Synag meýilnamasy',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Düşündirişe başlamazdan ozal kanwada akyl kartasyny dörediň.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Düşündirişe başlamazdan ozal kanwada akyl kartasyny dörediň.',
   'canvas.mindClassroom.lecture.emptySteps': 'Häzirki kartada düşündirjek düwünler ýok.',
   'canvas.mindClassroom.lecture.cancelled': 'Okuw nobaty ýatyryldy.',
   'canvas.mindClassroom.lecture.queueFailed': 'Okuw taýýarlygy şowsuz boldy, soňrak synanyşyň.',
@@ -1399,60 +1215,39 @@ export default {
   'canvas.mindClassroom.lecture.stop': 'Düşündirişiň soňy',
   'canvas.mindClassroom.lecture.mute': 'Gaty sesli okaň',
   'canvas.mindClassroom.lecture.unmute': 'Gaty ses bilen okap başlaň',
-  'canvas.mindClassroom.lecture.script.noBranches': 'Käbir nokatlar',
-  'canvas.mindClassroom.lecture.script.leafNode': 'Bu pudak barada entek jikme-jiklik ýok.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Salam, klasdaşlarym. Bu gün "{topic}" töwereginde, "{audience}" tomaşaçylara ýüz tutýarys we "{mastery}" tizliginde ösýäris. Suratyň hemmesi esasan: {branches}. Ilki umumy surata serediň we soňra bölek-bölek tertipläň.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Ilki bilen "{topic}" hekaýanyň ady hökmünde pikir ediň. "{audience}" bilen ýüzbe-ýüz bolanymyzda, tutuş suratdan jikme-jikliklere geçeris: hekaýada bu baplar bar -{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Ilki bilen "{topic}" -e seredeliň. "{audience}" bolsaňyz, ilki haýsy böleklere üns bererdiňiz? Tutuş surat takmynan öz içine alýar: {branches}. Sorag bermäge we soraglara jogap bermäge gitdik.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Netijäni entek ýatda saklamaga howlukmaň. "{topic}" bilen ýüzbe-ýüz bolsaňyz, näme üçin surat çekmäge mynasyp diýip pikir edýärsiňiz? "{mastery}" çuňlugyna eýerýäris we bu şahalardan soraýarys: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    '"{topic}" ({audience}) çalt göz aýlaň. Magistral: {branches}. Ondan soň bir nokada ýetiň.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Güýçli okamak: Mowzuk "{topic}". Ilki bilen umumy gurluşy - {branches} düşüniň we ony her şahada üns bilen okaň. Tomaşaçylaryň sazlamasy: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Mysal bilen başlaň. "{topic}" mowzugyny durmuşda ýa-da synpda bir sahna hökmünde pikir edip bolar; tutuş suratyň şahalary dürli sahnalara meňzeýär: {branches}. Tomaşaçylar: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Synag nokatlaryna syn: "{topic}". Esasy nokatlary meýilnama boýunça ýazyň ——{branches}. Kynçylyk "{audience}" deňleşdirildi we ritm "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Şahamça {index} / {total}: "{title}" serediň. Şeýle hem onuň aşagynda: {children}. Bu bölümiň tutuşlygyna roluna düşünmek üçin kartanyň ýagdaýyna serediň.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Hekaýa {index} "{title}" bapyna ýetýär. Bu bapda peýda boldy: {children}. Suratyň umumy sýu plotetini nädip öňe sürýändikleri barada pikir ediň.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Size şuny soraýyn: "{title}" diýlende, näme hakda pikir edýärsiňiz? Diagramma berýär: {children}. Geliň deňeşdireliň ({index} / {total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Indiki sorag: "{title}" näme üçin aýratyn şaha bolmaly? "{children}" kiçi nokady bilen nähili baglanyşygy bar? Ilki bilen özüňize jogap beriň, soňra karta serediň ({index} / {total}).',
-  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    '"{title}" intensiw okaň. Garamagyndaky maglumatlary birin-birin okaň: {children}. Bu şaha {index} / {total} paragrafda. Sözleme we derejä üns beriň.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    '"{title}" düşünmäge kömek etmek üçin mysal beriň: siz ony {children} bolan belli bir sahna diýip pikir edip bilersiňiz. Biz {index} / {total} şahasynda.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Synag nokady {index} / {total}: "{title}". Garamagyndaky nokatlar: {children}. Gözden geçirilende ilki ady ýatda saklaň we jikme-jiklikleri dolduryň.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Umumy syn: "{topic}" süňküni ýaňy tanadyk. Tutuş suraty täzeden gözden geçirip, size nätanyş iki ýa-da üç nokady belläp, indiki gezek şol ýerden başlamagyňyz maslahat berilýär.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Syn netijesi: "{topic}" kitabyny ýapyp, esasy pikirleri aýdyp bilersiňizmi? Bir bölüm ýapyşsa, kartadaky bölüme gaýdyp, täzeden geçiň.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Sapagy taýýarlamak we ýapmak: "{topic}" -den "{audience}" öwredilende, kartanyň yzygiderliligini yzarlap bilersiňiz: açmak - giňeltmek - ýapmak. Şeýle hem belli bir şahany synp soraglaryna bölüp bilersiňiz.',
   'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
   'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
   'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
   'canvas.mindClassroom.lecture.captionShow': 'Show captions',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Mowzugy ýa-da üýtgetme talaplaryny beýan etmek üçin bir sözlem ulanyň we kartany aňsatlyk bilen dörediň we sazlaň',
+  'canvas.mindClassroom.lecture.script.noBranches': 'Käbir nokatlar',
+  'canvas.mindClassroom.lecture.script.leafNode': 'Bu pudak barada entek jikme-jiklik ýok.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Salam, klasdaşlarym. Bu gün "{topic}" töwereginde, "{audience}" tomaşaçylara ýüz tutýarys we "{mastery}" tizliginde ösýäris. Suratyň hemmesi esasan: {branches}. Ilki umumy surata serediň we soňra bölek-bölek tertipläň.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Ilki bilen "{topic}" hekaýanyň ady hökmünde pikir ediň. "{audience}" bilen ýüzbe-ýüz bolanymyzda, tutuş suratdan jikme-jikliklere geçeris: hekaýada bu baplar bar -{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Ilki bilen "{topic}" -e seredeliň. "{audience}" bolsaňyz, ilki haýsy böleklere üns bererdiňiz? Tutuş surat takmynan öz içine alýar: {branches}. Sorag bermäge we soraglara jogap bermäge gitdik.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Netijäni entek ýatda saklamaga howlukmaň. "{topic}" bilen ýüzbe-ýüz bolsaňyz, näme üçin surat çekmäge mynasyp diýip pikir edýärsiňiz? "{mastery}" çuňlugyna eýerýäris we bu şahalardan soraýarys: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': '"{topic}" ({audience}) çalt göz aýlaň. Magistral: {branches}. Ondan soň bir nokada ýetiň.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Güýçli okamak: Mowzuk "{topic}". Ilki bilen umumy gurluşy - {branches} düşüniň we ony her şahada üns bilen okaň. Tomaşaçylaryň sazlamasy: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Mysal bilen başlaň. "{topic}" mowzugyny durmuşda ýa-da synpda bir sahna hökmünde pikir edip bolar; tutuş suratyň şahalary dürli sahnalara meňzeýär: {branches}. Tomaşaçylar: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Synag nokatlaryna syn: "{topic}". Esasy nokatlary meýilnama boýunça ýazyň ——{branches}. Kynçylyk "{audience}" deňleşdirildi we ritm "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Şahamça {index} / {total}: "{title}" serediň. Şeýle hem onuň aşagynda: {children}. Bu bölümiň tutuşlygyna roluna düşünmek üçin kartanyň ýagdaýyna serediň.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Hekaýa {index} "{title}" bapyna ýetýär. Bu bapda peýda boldy: {children}. Suratyň umumy sýu plotetini nädip öňe sürýändikleri barada pikir ediň.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Size şuny soraýyn: "{title}" diýlende, näme hakda pikir edýärsiňiz? Diagramma berýär: {children}. Geliň deňeşdireliň ({index} / {total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Indiki sorag: "{title}" näme üçin aýratyn şaha bolmaly? "{children}" kiçi nokady bilen nähili baglanyşygy bar? Ilki bilen özüňize jogap beriň, soňra karta serediň ({index} / {total}).',
+  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
+  'canvas.mindClassroom.lecture.script.branch.close_read': '"{title}" intensiw okaň. Garamagyndaky maglumatlary birin-birin okaň: {children}. Bu şaha {index} / {total} paragrafda. Sözleme we derejä üns beriň.',
+  'canvas.mindClassroom.lecture.script.branch.examples': '"{title}" düşünmäge kömek etmek üçin mysal beriň: siz ony {children} bolan belli bir sahna diýip pikir edip bilersiňiz. Biz {index} / {total} şahasynda.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Synag nokady {index} / {total}: "{title}". Garamagyndaky nokatlar: {children}. Gözden geçirilende ilki ady ýatda saklaň we jikme-jiklikleri dolduryň.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Umumy syn: "{topic}" süňküni ýaňy tanadyk. Tutuş suraty täzeden gözden geçirip, size nätanyş iki ýa-da üç nokady belläp, indiki gezek şol ýerden başlamagyňyz maslahat berilýär.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Syn netijesi: "{topic}" kitabyny ýapyp, esasy pikirleri aýdyp bilersiňizmi? Bir bölüm ýapyşsa, kartadaky bölüme gaýdyp, täzeden geçiň.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Sapagy taýýarlamak we ýapmak: "{topic}" -den "{audience}" öwredilende, kartanyň yzygiderliligini yzarlap bilersiňiz: açmak - giňeltmek - ýapmak. Şeýle hem belli bir şahany synp soraglaryna bölüp bilersiňiz.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Mowzugy ýa-da üýtgetme talaplaryny beýan etmek üçin bir sözlem ulanyň we kartany aňsatlyk bilen dörediň we sazlaň',
   'canvas.mindMapSideToolbar.documentSummary': 'Resminamanyň gysgaça mazmuny',
-  'fileCenter.intro':
-    'Bukja, häzirki diagramma üçin guralan çeşmeleriň ýygyndysydyr. Faýllary, bellikleri ýa-da web sahypalaryny goşanyňyzda, diagramma şol çeşmelere esaslanýan şahalary awtomatiki usulda tamamlaýar.',
+  'fileCenter.intro': 'Bukja, häzirki diagramma üçin guralan çeşmeleriň ýygyndysydyr. Faýllary, bellikleri ýa-da web sahypalaryny goşanyňyzda, diagramma şol çeşmelere esaslanýan şahalary awtomatiki usulda tamamlaýar.',
   'fileCenter.defaultPackageName': 'Ady agzalmadyk maglumatlar bukjasy',
   'fileCenter.packageNameLabel': 'Bukjanyň ady',
   'fileCenter.createPackage': 'Bukja dörediň',
   'fileCenter.deletePackage': 'Bukjany pozuň',
-  'fileCenter.confirmDeletePackage':
-    'Bu bukjany we ähli çeşmelerini pozuň? Bu hereketi yzyna gaýtaryp bolmaz.',
+  'fileCenter.confirmDeletePackage': 'Bu bukjany we ähli çeşmelerini pozuň? Bu hereketi yzyna gaýtaryp bolmaz.',
   'fileCenter.corpusStatus': 'Indekslenen {completed} / {total} çeşmeleri',
   'fileCenter.noSources': 'Entek çeşme ýok, aşakda goşmagyňyzy haýyş edýäris.',
   'fileCenter.addSource': 'çeşme goş',
@@ -1463,10 +1258,8 @@ export default {
   'fileCenter.pasteTitlePlaceholder': 'Ady (islege görä)',
   'fileCenter.pastePlaceholder': 'Bellikleri ýa-da teksti çeşme hökmünde goýuň…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
-  'fileCenter.webContentPlaceholder':
-    'Web sahypasynyň tekstini çeşme hökmünde goýuň ýa-da giriziň…',
-  'fileCenter.saveDiagramForRag':
-    'Bukjany birleşdirmek we RAG gözlegini açmak üçin ilki diagrammany ýazmagyňyzy haýyş edýäris.',
+  'fileCenter.webContentPlaceholder': 'Web sahypasynyň tekstini çeşme hökmünde goýuň ýa-da giriziň…',
+  'fileCenter.saveDiagramForRag': 'Bukjany birleşdirmek we RAG gözlegini açmak üçin ilki diagrammany ýazmagyňyzy haýyş edýäris.',
   'fileCenter.statusReady': 'Taýýar · RAG açyk',
   'fileCenter.statusPending': 'Goşuldy',
   'fileCenter.statusIndexing': 'Indeksirlemek…',
@@ -1474,8 +1267,7 @@ export default {
   'fileCenter.statusFailed': 'şowsuz',
   'fileCenter.chunkingTooltip': 'Dwigateller we reesimler (H = Iýerarhiýa)',
   'fileCenter.featureDisabledTitle': 'Bilim giňişligi açyk däl',
-  'fileCenter.featureDisabledHint':
-    'Bilim giňişligi aýratynlygy açylanda resminamanyň gysgaça mazmuny bar.',
+  'fileCenter.featureDisabledHint': 'Bilim giňişligi aýratynlygy açylanda resminamanyň gysgaça mazmuny bar.',
   'fileCenter.createFailed': 'Bukja döredip bilmedi',
   'fileCenter.updateFailed': 'Bukjany täzeläp bilmedi',
   'fileCenter.deleteFailed': 'Öçürmek şowsuz',
@@ -1484,14 +1276,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Çyzgy ýapyň',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Entek düwün mazmuny ýok',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI akylly nesil',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Hakyky wagtda göni üýtgetmek üçin düwün tekstine iki gezek basyň.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Kartanyň gurluşyny redaktirlemek üçin tertibi ulanyň, tertibi sazlamak üçin süýräň we taşlaň we toparlara goşmak üçin birnäçe setir goýuň.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Sargydy sazlamak üçin süýräň we taşlaň; doganlaryň transpozisiýasy üçin düwüniň ýokarsyna / aşagyna goýuň we çaga düwüniniň ortasyna goýuň',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'Düwün saýlanylandan we tekstiň birnäçe setirini ýelmenden soň, birmeňzeş derejeli düwünleri partiýalara goşup bolýar',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Hakyky wagtda göni üýtgetmek üçin düwün tekstine iki gezek basyň.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Kartanyň gurluşyny redaktirlemek üçin tertibi ulanyň, tertibi sazlamak üçin süýräň we taşlaň we toparlara goşmak üçin birnäçe setir goýuň.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Sargydy sazlamak üçin süýräň we taşlaň; doganlaryň transpozisiýasy üçin düwüniň ýokarsyna / aşagyna goýuň we çaga düwüniniň ortasyna goýuň',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'Düwün saýlanylandan we tekstiň birnäçe setirini ýelmenden soň, birmeňzeş derejeli düwünleri partiýalara goşup bolýar',
   'canvas.mindMapPaste.inserted': '{count} dogan düwünleri goýuldy',
   'canvas.mindMapPaste.truncated': 'Çäk geçdi, diňe ilkinji 50 hatar goýuldy',
   'canvas.mindMapSideToolbar.realtimeSync': 'Hakyky sinhronizasiýa',
@@ -1501,53 +1289,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'şahany poz',
   'canvas.mindMapSideToolbar.expandBranch': 'Şahamçany giňeltmek',
   'canvas.mindMapSideToolbar.collapseBranch': 'şahasy ýap',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Häzirki mowzuga esaslanyp, bir sözlemde akyl kartasynyň gurluşyny akyl bilen giňeldiň.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Häzirki mowzuga esaslanyp, bir sözlemde akyl kartasynyň gurluşyny akyl bilen giňeldiň.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Boş ýaýyň diagrammasyny açyň',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Çukurly ýaýyň diagrammasyndan çykyň',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Doly surata dikeltmek',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'nyşany dikeltmek',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Dikeltmek, boşluga girmezden ozal häzirki suraty şekil bilen ýazar. Çukurly düwünler doldurylar we üýtgeden tekstiňiz ýapylar. Dowam et?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Synpda tejribe we gözden geçirmek üçin amatly çukur çyzgysyny döretmek usulyny saýlaň.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Dikeltmek, boşluga girmezden ozal häzirki suraty şekil bilen ýazar. Çukurly düwünler doldurylar we üýtgeden tekstiňiz ýapylar. Dowam et?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Synpda tejribe we gözden geçirmek üçin amatly çukur çyzgysyny döretmek usulyny saýlaň.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Hemmesini boş goýuň',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'Merkezi mowzukdan başga ähli düwünler boş, salgylanma jogaplary diagrammanyň aşagynda görkezilýär.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Merkezi mowzukdan başga ähli düwünler boş, salgylanma jogaplary diagrammanyň aşagynda görkezilýär.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Nhli düwünleri boşadyň',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Tötänleýin boş goýuldy',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Ulgam düwünleriň takmynan 20% -ini awtomatiki usulda boşadýar we salgylanma jogaby diagrammanyň aşagynda görkezilýär.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} düwünleri boşadyldy · Esc ýapmak',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Ulgam düwünleriň takmynan 20% -ini awtomatiki usulda boşadýar we salgylanma jogaby diagrammanyň aşagynda görkezilýär.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} düwünleri boşadyldy · Esc ýapmak',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Omörite boşluk',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Syçan çekiçe öwrülýär, ony boşatmak üçin düwmä basyň; dikeltmek üçin ýene bir gezek basyň.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Syçan çekiçe öwrülýär, ony boşatmak üçin düwmä basyň; dikeltmek üçin ýene bir gezek basyň.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Açyldy · {count} düwünleri',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'Boş re modeimde · Kanwadaky düwmä basyň',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Boş re modeimde · Kanwadaky düwmä basyň',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Ockörite nokaut tertibi',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Çukur üçin düwmä basyň, dikeltmek üçin ýene bir gezek basyň · {count} boşadyldy · Çykmak üçin Esc',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Çukur üçin düwmä basyň, dikeltmek üçin ýene bir gezek basyň · {count} boşadyldy · Çykmak üçin Esc',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Tamamla',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Merkezi düwün we gurluş düwünini boşadyp bolmaýar',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Merkezi düwün we gurluş düwünini boşadyp bolmaýar',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Düwünleri boşadyň',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Tötänleýin boş düwünler',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Düwün tekstini dikeltmek',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Salgy jogaplaryny gizläň',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Salgy jogaplaryny saklaň',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Closedapylanda, jogap nokaut meýdançasyndaky kanwada görkezilmeýär',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Closedapylanda, jogap nokaut meýdançasyndaky kanwada görkezilmeýär',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Canvas salgylanma jogaplary',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'görkezmek',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'gizle',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Salgylanma düwmesi: Ctrl + Shift + H.',
   'canvas.mindMapSideToolbar.openMindmate': 'MindMate açyň',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Synlary has netijeli etmek üçin bir gezek basmak bilen okuw sahypalaryny dörediň',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Talyplar bilen tejribe alyşmak we paýlaşmak üçin suratlary ýa-da PDF-leri eksport ediň.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Synlary has netijeli etmek üçin bir gezek basmak bilen okuw sahypalaryny dörediň',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Talyplar bilen tejribe alyşmak we paýlaşmak üçin suratlary ýa-da PDF-leri eksport ediň.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'bilýärdi',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Againene ýatlatma',
   'diagram.flow.newCause': 'täze sebäpler',
@@ -1627,8 +1402,7 @@ export default {
   'editor.savedSuccess': 'halas edildi',
   'editor.saveNeedsLogin': 'Hasaba giriň we ýazdyryň',
   'editor.saveWaitForGeneration': 'AI nesli tygşytlamazdan ozal garaşyň.',
-  'editor.saveBlockedSubgraphPreview':
-    'Saklamazdan ozal AI kiçi surat deslapky synyny kabul ediň ýa-da taşlaň.',
+  'editor.saveBlockedSubgraphPreview': 'Saklamazdan ozal AI kiçi surat deslapky synyny kabul ediň ýa-da taşlaň.',
   'editor.saveBlockedCollabActive': 'Göni hyzmatdaşlygyň dowamynda üýtgeşmeleri ýazyň',
   'editor.saveBlockedCollabGuest': 'Hyzmatdaşlyk wagtynda diňe öý eýesi tygşytlap biler',
   'editor.saveNothingToSave': 'Nothing to save yet',
@@ -1639,8 +1413,7 @@ export default {
   'editor.redo': 'Gaýtadan işlediň',
   'editor.saveDiagram': 'Diagrammany ýazdyryň',
   'editor.selectDiagramType': 'Diagrammanyň görnüşini saýlaň',
-  'editor.slotsFull':
-    'Boş ýer doly we awtomatiki tygşytlamak mümkin däl. Boş ýer boşatmak üçin bar bolan nyşanlary pozuň.',
+  'editor.slotsFull': 'Boş ýer doly we awtomatiki tygşytlamak mümkin däl. Boş ýer boşatmak üçin bar bolan nyşanlary pozuň.',
   'editor.undo': 'Elatyr',
   'editor.zoomIn': 'ulaltmak',
   'editor.zoomOut': 'ulaltmak',
@@ -1681,8 +1454,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'agaç diagrammasy',
   'landing.diagramGrid.voice_notes.desc': 'Döredilen kartany ýazga almak',
   'landing.diagramGrid.voice_notes.title': 'Ses bellikleri',
-  'landing.template.freePlaceholder':
-    'Şahamçalar, ädimler, kategoriýalar ýaly mowzugy ýa-da gurluş talaplaryny aýdyp beriň ýa-da aşakdan surat şablonyny saýlaň',
+  'landing.template.freePlaceholder': 'Şahamçalar, ädimler, kategoriýalar ýaly mowzugy ýa-da gurluş talaplaryny aýdyp beriň ýa-da aşakdan surat şablonyny saýlaň',
   'landing.template.slot.criterion': 'Klassifikasiýa ölçegleri',
   'landing.template.slot.event': 'waka',
   'landing.template.slot.itemA': 'A zat',
@@ -1705,8 +1477,7 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Bilelikde işleşiň',
   'mindgraphLanding.import': 'import',
   'mindgraphLanding.languageMenuTitle': 'Dil (AI çykyşy bilen sinhronlaşdyrylan interfeýs)',
-  'mindgraphLanding.inputPlaceholder':
-    'Nyşanyňyzy suratlandyryň ýa-da aşakda belli bir nyşan şablonyny saýlaň ...',
+  'mindgraphLanding.inputPlaceholder': 'Nyşanyňyzy suratlandyryň ýa-da aşakda belli bir nyşan şablonyny saýlaň ...',
   'mindgraphLanding.join': 'goşul',
   'mindgraphLanding.joinFailed': 'Goşulyp bilmedi',
   'mindgraphLanding.joinPresentationFailed': 'Demo goşulyp bilmedi',
@@ -1715,16 +1486,13 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Uniwersitet şäherçesindäki sessiýany ýükläp bolmaýar',
   'mindgraphLanding.networkError': 'ulgam ýalňyşlygy',
   'mindgraphLanding.networkErrorJoin': 'Tor ýalňyşlygy, goşulmak şowsuz',
-  'mindgraphLanding.orgSessionsEmpty':
-    'Häzirki wagtda uniwersitet şäherçesinde hyzmatdaşlyk sessiýalary ýok (kärdeşler "uniwersitet şäherçesindäki hyzmatdaşlygy" açmaly).',
+  'mindgraphLanding.orgSessionsEmpty': 'Häzirki wagtda uniwersitet şäherçesinde hyzmatdaşlyk sessiýalary ýok (kärdeşler "uniwersitet şäherçesindäki hyzmatdaşlygy" açmaly).',
   'mindgraphLanding.participantsOnline': '{n} onlaýn adamlar',
   'mindgraphLanding.schoolCollab': 'Uniwersitet şäherçesinde hyzmatdaşlyk',
-  'mindgraphLanding.sharedCodeHint':
-    'Beýleki tarapyň bilelikdäki sessiýasyna goşulmak üçin çakylyk koduny (xxx-xxx) giriziň.',
+  'mindgraphLanding.sharedCodeHint': 'Beýleki tarapyň bilelikdäki sessiýasyna goşulmak üçin çakylyk koduny (xxx-xxx) giriziň.',
   'mindgraphLanding.sharedCollab': 'Bilelikde işleşiň',
   'mindgraphLanding.joinDiagramEdit': 'Nyşan redaktoryny goşuň',
-  'mindgraphLanding.welcome':
-    '{username} Salam, men MindGraph AI pikirleniş diagrammasynyň kömekçisi',
+  'mindgraphLanding.welcome': '{username} Salam, men MindGraph AI pikirleniş diagrammasynyň kömekçisi',
   'canvasPage.collabReconnecting': 'Hyzmatdaşlygy täzeden birikdirmek ...',
   'canvasPage.collabConnectionFailed': 'Hyzmatdaşlyk birikmesi kesildi.',
   'canvasPage.collabRetryConnection': 'Gaýtadan synanyşyň',
@@ -1782,8 +1550,7 @@ export default {
   'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
   'canvas.ribbon.saveToFolderNew': 'New folder and save',
   'canvas.ribbon.savedToFolder': 'Saved to {name}',
-  'canvas.ribbon.saveToFolderFailed':
-    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderFailed': 'The diagram was saved, but it could not be placed in the folder',
   'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Kanwany arassalaň we boş karta gaýdyň',
   'canvas.ribbon.tip.formatPainter': 'Düwün stilini göçüriň we beýleki düwünlere basyň',
@@ -1794,8 +1561,7 @@ export default {
   'canvas.ribbon.tip.docGenerate': 'Karta döretmek üçin faýl ýükläň ýa-da tekst goýuň',
   'canvas.ribbon.tip.webGenerate': 'Web sahypalaryny gözläň we kartalary dörediň',
   'canvas.ribbon.tip.voiceSummary': 'Ordingazga alandan soň karta dörediň',
-  'canvas.ribbon.tip.waterfall':
-    'Saýlanan düwün üçin şahalary maslahat beriň - kanwada süýräp bilersiňiz',
+  'canvas.ribbon.tip.waterfall': 'Saýlanan düwün üçin şahalary maslahat beriň - kanwada süýräp bilersiňiz',
   'canvas.ribbon.tip.oneSentence': 'Mowzugy ýa-da üýtgetmäni bir sözlemde aýdyp beriň',
   'canvas.ribbon.tip.aiSubgraph': 'Saýlanan düwünden kiçi şahany giňeltmek',
   'canvas.ribbon.tip.addChild': 'Saýlanan düwüniň aşagyna subtopik goşuň',
@@ -1808,16 +1574,14 @@ export default {
   'canvas.ribbon.tip.explain': 'AI saýlanan düwünleri düşündirsin',
   'canvas.ribbon.tip.classroom': 'AI mugallymy size bu kartada ýol görkezsin',
   'canvas.ribbon.tip.collabOrg': 'Mekdebimizdäki kärdeşlerimizi bilelikde redaktirlemäge çagyryň',
-  'canvas.ribbon.tip.collabCross':
-    'Bu kartany redaktirlemek üçin mekdepleriň arasynda hyzmatdaşlyk ediň',
+  'canvas.ribbon.tip.collabCross': 'Bu kartany redaktirlemek üçin mekdepleriň arasynda hyzmatdaşlyk ediň',
   'canvas.ribbon.tip.collabOff': 'Häzirki hyzmatdaşlyk sessiýasyny tamamlaň',
   'canvas.ribbon.teachStudents': 'okuwçylara aýdyň',
   'canvas.ribbon.teachStudentsTip': 'Bu diagrammany okuwçylara nädip öwredýärsiňiz?',
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint':
-    'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1849,8 +1613,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Suratyň ady üýtgedildi',
   'canvas.ribbon.historyRenameFailed': 'Adyny üýtgetmek başartmady, gaýtadan synanyşyň',
   'canvas.ribbon.historyDelete': 'Suraty pozuň',
-  'canvas.ribbon.historyDeleteConfirm':
-    '"{name}" pozmak isleýändigiňize ynanýarsyňyzmy? Bu hereketi yzyna gaýtaryp bolmaz.',
+  'canvas.ribbon.historyDeleteConfirm': '"{name}" pozmak isleýändigiňize ynanýarsyňyzmy? Bu hereketi yzyna gaýtaryp bolmaz.',
   'canvas.ribbon.historyEmpty': 'Saklanandan soň, taryhy wersiýa şu ýerde görkeziler',
   'canvas.ribbon.historyRestoreUndo': 'Häzirki wersiýasyny dikeltmezden ozal',
   'canvas.ribbon.groupDanger': 'täzeden düzmek',
@@ -1883,35 +1646,28 @@ export default {
   'canvas.ribbon.docGenerate': 'Resminamalary döretmek',
   'canvas.ribbon.webGenerate': 'Web baglanyşyk döretmek',
   'canvas.ribbon.voiceSummary': 'Gysgaça mazmun',
-  'canvas.ribbon.sourceLocked':
-    'Häzirki karta çeşme hökmünde {source} ulandy. Başga nesil usulyna geçmezden ozal täze karta dörediň.',
+  'canvas.ribbon.sourceLocked': 'Häzirki karta çeşme hökmünde {source} ulandy. Başga nesil usulyna geçmezden ozal täze karta dörediň.',
   'canvas.ribbon.sourceKind.doc': 'resminama',
   'canvas.ribbon.sourceKind.web': 'Web baglanyşyk',
   'canvas.ribbon.sourceKind.voice': 'ýazga almak',
   'canvas.ribbon.assocLine': 'baglanyşykly setir',
   'canvas.ribbon.assocLineHint': 'Birikmek üçin başga düwmä basyň. Esc ýa-da boş kanwas.',
-  'canvas.ribbon.assocLineSameSide':
-    'Assosiasiýa setirleri diňe bir tarapdaky düwünleri birleşdirip biler',
+  'canvas.ribbon.assocLineSameSide': 'Assosiasiýa setirleri diňe bir tarapdaky düwünleri birleşdirip biler',
   'canvas.ribbon.assocLineDelete': 'Baglanyşyk setirleri pozuň',
   'canvas.ribbon.summary': 'gysgaça mazmun',
   'canvas.ribbon.insertImage': 'surat',
   'canvas.ribbon.insertIcon': 'nyşany',
   'canvas.ribbon.insertLink': 'Baglanyşyk',
   'canvas.ribbon.makeLearningSheet': 'Okuw sahypasyny düzüň',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Synlary has netijeli etmek üçin bir gezek basmak bilen okuw sahypalaryny dörediň',
+  'canvas.ribbon.makeLearningSheetHint': 'Synlary has netijeli etmek üçin bir gezek basmak bilen okuw sahypalaryny dörediň',
   'canvas.dragPractice.toolbar': 'Maşklary süýräň we taşlaň',
-  'canvas.dragPractice.toolbarTip':
-    'Synp otagyny süýräp-gutarmak: garaşsyz çukur, söz böleklerini gözden geçirmek üçin surata çekmek',
+  'canvas.dragPractice.toolbarTip': 'Synp otagyny süýräp-gutarmak: garaşsyz çukur, söz böleklerini gözden geçirmek üçin surata çekmek',
   'canvas.dragPractice.title': 'Maşklary süýräň we taşlaň',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Boş etmek üçin düwmä basyň · {count} saýlandy · Gutarandan soň başlamak üçin aşak basyň',
-  'canvas.dragPractice.pickThenStart':
-    'Boş ýer hökmünde bellemek üçin düwmä basyň we sag tarapdaky "Amaly başla" düwmesine basmagyňyzy haýyş edýäris',
+  'canvas.dragPractice.pickHint': 'Boş etmek üçin düwmä basyň · {count} saýlandy · Gutarandan soň başlamak üçin aşak basyň',
+  'canvas.dragPractice.pickThenStart': 'Boş ýer hökmünde bellemek üçin düwmä basyň we sag tarapdaky "Amaly başla" düwmesine basmagyňyzy haýyş edýäris',
   'canvas.dragPractice.start': 'Türgenleşip başlaň',
   'canvas.dragPractice.restart': 'täzeden açyň',
   'canvas.dragPractice.restarted': 'Tejribe täzeden başlandy',
@@ -1919,14 +1675,12 @@ export default {
   'canvas.dragPractice.allDone': 'Hemmesi ýerine ýetirildi, ajaýyp!',
   'canvas.dragPractice.needBlanks': 'Ilki bilen iň bolmanda bir tejribe ýerini saýlaň',
   'canvas.dragPractice.fullBlankTitle': 'hemmesini boş goý',
-  'canvas.dragPractice.fullBlankDesc':
-    'Merkezi düwün saklaň we başlamazdan ozal galanlaryny boş goýuň.',
+  'canvas.dragPractice.fullBlankDesc': 'Merkezi düwün saklaň we başlamazdan ozal galanlaryny boş goýuň.',
   'canvas.dragPractice.randomTitle': 'tötänleýin boşluk',
   'canvas.dragPractice.randomDesc': 'Käbir düwünleri boş ýer hökmünde tötänleýin saýlap başlaň.',
   'canvas.dragPractice.customTitle': 'El bilen basyň',
   'canvas.dragPractice.customDesc': 'Türgenleşip başlamak üçin kanwadaky boş ýere basyň',
-  'canvas.dragPractice.protectedNode':
-    'Merkez düwünlerini tejribe meýdançalary hökmünde ulanyp bolmaz',
+  'canvas.dragPractice.protectedNode': 'Merkez düwünlerini tejribe meýdançalary hökmünde ulanyp bolmaz',
   'canvas.dragPractice.emptyNode': 'Boş düwünleri tejribe ýeri hökmünde ulanyp bolmaz',
   'canvas.ribbon.selectTwoNodes': 'Ilki bilen iki düwün saýlaň',
   'canvas.ribbon.insertComingSoon': 'Goýmak mümkinçiligi ýakyn wagtda elýeterli bolar',
@@ -1946,8 +1700,7 @@ export default {
   'canvas.ribbon.enlargeImage': 'Suraty ulaltmak üçin basyň',
   'canvas.ribbon.aiHero.doc.ribbon': 'Resminamalary gaýtadan işlemek',
   'canvas.ribbon.aiHero.doc.title': 'Resminamalary ýükläň',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Esasy nokatlary akyl taýdan arassalamak üçin resminamalary aň kartalaryna öwüriň',
+  'canvas.ribbon.aiHero.doc.line1': 'Esasy nokatlary akyl taýdan arassalamak üçin resminamalary aň kartalaryna öwüriň',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Kartany okamak web sahypasy',
   'canvas.ribbon.aiHero.web.title': 'Web baglanyşygynyň terjimesi',
@@ -1956,22 +1709,18 @@ export default {
   'canvas.ribbon.aiHero.voice.ribbon': 'Duşuşyk artefakty',
   'canvas.ribbon.aiHero.voice.title': 'Hakyky ýazgyny açyň',
   'canvas.ribbon.aiHero.voice.line1': 'Tekst üçin hakyky wagt çykyşy',
-  'canvas.ribbon.aiHero.voice.line2':
-    'Bir wagtyň özünde terjime we möhüm nokatlaryň akylly gysgaça mazmuny',
+  'canvas.ribbon.aiHero.voice.line2': 'Bir wagtyň özünde terjime we möhüm nokatlaryň akylly gysgaça mazmuny',
   'canvas.ribbon.aiHero.chat.ribbon': 'Söhbet importy',
   'canvas.ribbon.aiHero.chat.title': 'Söhbet taryhyny import ediň',
   'canvas.ribbon.aiHero.chat.line1': 'Jübüt kody ulanyp, okyjyny birikdiriň',
-  'canvas.ribbon.aiHero.chat.line2':
-    'Gepleşikleri import ediň we bir gezek basmak bilen kartalary dörediň',
+  'canvas.ribbon.aiHero.chat.line2': 'Gepleşikleri import ediň we bir gezek basmak bilen kartalary dörediň',
   'canvas.ribbon.aiHero.classroom.ribbon': 'artefakt öwrenmek',
   'canvas.ribbon.aiHero.classroom.title': 'Oýlanma leksiýasyny açyň',
-  'canvas.ribbon.aiHero.classroom.line1':
-    'AI mugallymy size bu pikir kartasynyň töwereginde gürleşsin',
+  'canvas.ribbon.aiHero.classroom.line1': 'AI mugallymy size bu pikir kartasynyň töwereginde gürleşsin',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Garaşygy boşadyň',
   'canvas.ribbon.aiHero.learningSheet.title': 'Boş ýaýyň diagrammasy',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Synpda tejribe we gözden geçirmek üçin tötänleýin ýa-da ýöriteleşdirilen boşlugy saýlaň',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Synpda tejribe we gözden geçirmek üçin tötänleýin ýa-da ýöriteleşdirilen boşlugy saýlaň',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'beýni hüjümi',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI beýni hüjümi',
@@ -1979,8 +1728,7 @@ export default {
   'canvas.ribbon.aiHero.brainstorm.line2': 'Barlaň we kartada ulanyň ýa-da kanwada süýräň.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Dialogy üýtgediň',
   'canvas.ribbon.aiHero.oneSentence.title': 'Söhbet üýtgetmesi',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'Mowzugy ýa-da üýtgetmek haýyşyny bir sözlemde aýdyp beriň',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'Mowzugy ýa-da üýtgetmek haýyşyny bir sözlemde aýdyp beriň',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Kartalary akyl bilen dörediň we sazlaň',
   'canvas.ribbon.aiHero.link.ribbon': 'goýmak',
   'canvas.ribbon.aiHero.link.title': 'Salgy goşuň',
@@ -1996,18 +1744,15 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'goýmak',
   'canvas.hero.math.title': 'Formula salyň',
-  'canvas.hero.math.line1':
-    'LaTeX-e girmek üçin formula klawiaturasyny ulanyň we tassyklandan soň düwün ýazyň.',
+  'canvas.hero.math.line1': 'LaTeX-e girmek üçin formula klawiaturasyny ulanyň we tassyklandan soň düwün ýazyň.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'hyzmatdaşlygy',
   'canvas.hero.collab.title': 'Onlaýn hyzmatdaşlyk',
-  'canvas.hero.collab.line1':
-    'Mekdepdäki ýa-da kärdeşleri bilelikde suratlary üýtgetmäge çagyrmak üçin çakylyk kody hyzmatdaşlygyny üpjün ediň',
+  'canvas.hero.collab.line1': 'Mekdepdäki ýa-da kärdeşleri bilelikde suratlary üýtgetmäge çagyrmak üçin çakylyk kody hyzmatdaşlygyny üpjün ediň',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Eksport',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1':
-    'Okuw sahypasynyň sözbaşysyny we kagyz görnüşlerini düzüň, deslapky syn we eksport',
+  'canvas.hero.worksheet.line1': 'Okuw sahypasynyň sözbaşysyny we kagyz görnüşlerini düzüň, deslapky syn we eksport',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galereýa',
   'canvas.hero.slotFull.title': 'Galereýa doly',

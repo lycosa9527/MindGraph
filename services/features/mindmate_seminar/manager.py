@@ -688,22 +688,6 @@ class MindmateSeminarManager:
             participant_counts_fn=self.participant_counts_for_codes,
         )
 
-    async def get_status(self, code: str) -> Optional[Dict[str, Any]]:
-        """Return live session metadata for a code, or live=False when absent."""
-        session = await self.load_session_by_code(code)
-        if not session:
-            return {"live": False, "code": normalize_collab_code(code)}
-        return {
-            "live": True,
-            "code": session.code,
-            "session_id": session.id,
-            "title": session.title,
-            "visibility": session.visibility,
-            "participant_count": await self.participant_count(session.code),
-            "expires_at": session.expires_at.isoformat() + "Z" if session.expires_at else None,
-            "owner_user_id": session.owner_user_id,
-        }
-
     async def get_hosted_session(self, user_id: int) -> Optional[Dict[str, Any]]:
         """Return payload for the user's newest live hosted session, if any."""
         async with user_rls_session(user_id) as db:

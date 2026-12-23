@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'عضو سوبر',
   'sidebar.logoSiteQrTitle': 'رمز الاستجابة السريعة للموقع',
   'sidebar.logoSiteQrHint': 'يرجى استخدام الكاميرا/WeChat على هاتفك لمسح رمز الاستجابة السريعة',
-  'sidebar.mindmateSeminarHistory.title': 'التعاون عبر الإنترنت',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'نهاية الندوة',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'ستكون غرفة الورشة مغلقة أمام جميع المشاركين وسيخرج الجميع من الغرفة.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'ترك الندوة',

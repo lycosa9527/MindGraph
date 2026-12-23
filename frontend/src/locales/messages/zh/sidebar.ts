@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': '超级会员',
   'sidebar.logoSiteQrTitle': '网站二维码',
   'sidebar.logoSiteQrHint': '请使用手机上的相机/微信扫描二维码',
-  'sidebar.mindmateSeminarHistory.title': '在线协同',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': '结束研讨会',
   'sidebar.mindmateSeminarHistory.stopConfirm': '将为所有参与者结束此研讨房间，所有人将退出房间。',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': '退出教研会',

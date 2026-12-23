@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': '超級會員',
   'sidebar.logoSiteQrTitle': '網站二維碼',
   'sidebar.logoSiteQrHint': '請使用手機上的相機/微信掃描二維碼',
-  'sidebar.mindmateSeminarHistory.title': '在線協同',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': '結束研討會',
   'sidebar.mindmateSeminarHistory.stopConfirm': '將為所有參與者結束此研討房間，所有人將退出房間。',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': '退出教研會',

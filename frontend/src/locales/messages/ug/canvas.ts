@@ -17,17 +17,14 @@ export default {
   'canvas.export.librarySaved': 'Saved to My outcomes',
   'canvas.export.pdfError': 'PDF ئېكسپورتى مەغلۇپ بولدى ، قايتا سىناڭ',
   'canvas.export.pdfSuccess': 'PDF ئېكسپورتى مۇۋەپپەقىيەتلىك بولدى',
-  'canvas.export.clipboardFallback':
-    'چاپلاش تاختىسىغا يېزىشقا ئامالسىز ، ئۇنىڭ ئورنىغا PNG چۈشۈرۈلدى',
+  'canvas.export.clipboardFallback': 'چاپلاش تاختىسىغا يېزىشقا ئامالسىز ، ئۇنىڭ ئورنىغا PNG چۈشۈرۈلدى',
   'canvas.export.pngError': 'PNG ئېكىسپورت مەغلۇب بولدى ، قايتا سىناڭ',
   'canvas.export.pngSuccess': 'PNG رەسىمى مۇۋەپپەقىيەتلىك ئېكسپورت قىلىندى',
   'canvas.export.svgError': 'SVG ئېكسپورتى مەغلۇپ بولدى ، قايتا سىناڭ',
   'canvas.export.svgSuccess': 'SVG ئېكىسپورت مۇۋەپپەقىيەتلىك بولدى',
   'canvas.export.unknownFormat': 'نامەلۇم ئېكسپورت شەكلى: {format}',
-  'canvas.export.checkBrowserDownloads':
-    'The file download has started. Open the browser downloads list to find it.',
-  'canvas.export.checkMobileDownloads':
-    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkBrowserDownloads': 'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads': 'The file download has started. Check the browser downloads or the Files app.',
   'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'ھېچقانداق جاۋاب يوق',
   'canvas.exportOptions.answerInclude': 'جاۋاب بىلەن',
@@ -39,8 +36,7 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'توغرىسىغا',
   'canvas.exportOptions.layoutPortrait': 'سۈرەت',
   'canvas.worksheetText.cancel': 'بىكار قىلىش',
-  'canvas.worksheetText.defaultInstruction':
-    'بوش ئورۇنغا مۇناسىپ مەزمۇن قوشۇپ ، دىئاگراممىنىڭ ئومۇمىي قۇرۇلمىسىنى ياخشىلاڭ.',
+  'canvas.worksheetText.defaultInstruction': 'بوش ئورۇنغا مۇناسىپ مەزمۇن قوشۇپ ، دىئاگراممىنىڭ ئومۇمىي قۇرۇلمىسىنى ياخشىلاڭ.',
   'canvas.worksheetText.dragDiagramHint': 'ئورۇننى تەڭشەشكە سۆرەپ · بۇلۇڭنى چوڭايتىپ چوڭايتىڭ',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
@@ -49,10 +45,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint':
-    'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed':
-    'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -66,21 +60,17 @@ export default {
   'canvas.worksheetText.hide': 'يوشۇر',
   'canvas.worksheetText.instructionLabel': 'چۈشەندۈرۈش تېكىستى',
   'canvas.worksheetText.instructionPrefix': 'تەلەپ:',
-  'canvas.worksheetText.modalHint':
-    'PDF ئېكىسپورت قىلىش بېسىپ چىقىرىشقا قۇلايلىق. ھۆججەتنى ئېكسپورت قىلغاندا ، ئىسىم قاتارلىق ساھەلەرنى تەھرىرلىگىلى بولىدۇ ، سىنبەلگە يەنىلا رەسىم بولۇپ قالىدۇ.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'تەتقىقات جەدۋىلىنىڭ باش ئەۋلادلىرى مەغلۇب بولدى ۋە باش بەتسىز PDF ئېكسپورت قىلىندى.',
+  'canvas.worksheetText.modalHint': 'PDF ئېكىسپورت قىلىش بېسىپ چىقىرىشقا قۇلايلىق. ھۆججەتنى ئېكسپورت قىلغاندا ، ئىسىم قاتارلىق ساھەلەرنى تەھرىرلىگىلى بولىدۇ ، سىنبەلگە يەنىلا رەسىم بولۇپ قالىدۇ.',
+  'canvas.worksheetText.headerCaptureFailed': 'تەتقىقات جەدۋىلىنىڭ باش ئەۋلادلىرى مەغلۇب بولدى ۋە باش بەتسىز PDF ئېكسپورت قىلىندى.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'يەككە ھالەتنى ئۆگىنىڭ',
   'canvas.worksheetText.learningSheetModeOn': 'قوزغىتىڭ',
   'canvas.worksheetText.learningSheetModeOff': 'تاقاش',
   'canvas.worksheetText.learningSheetPanelTitle': 'يەككە ماۋزۇنى ئۆگىنىڭ',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'تۆۋەندىكى تاللاشلار پەقەت ئۆگىنىش جەدۋىلىدىلا بار ، سىنبەلگىنىڭ ئۈستىدە كۆرۈنىدۇ.',
+  'canvas.worksheetText.learningSheetPanelHint': 'تۆۋەندىكى تاللاشلار پەقەت ئۆگىنىش جەدۋىلىدىلا بار ، سىنبەلگىنىڭ ئۈستىدە كۆرۈنىدۇ.',
   'canvas.worksheetText.exportSettings': 'ئېكسپورت تاللانمىلىرى',
   'canvas.worksheetText.previewDiagram': 'Illustration',
-  'canvas.worksheetText.previewEmpty':
-    'مەيداننى ئاچقاندىن كېيىن ، ئۆگىنىش جەدۋىلىنىڭ بېشىنى ئالدىن كۆرەلەيسىز.',
+  'canvas.worksheetText.previewEmpty': 'مەيداننى ئاچقاندىن كېيىن ، ئۆگىنىش جەدۋىلىنىڭ بېشىنى ئالدىن كۆرەلەيسىز.',
   'canvas.worksheetText.previewFailed': 'گرافىكلىق ئالدىن كۆرۈش ھاسىل قىلالمىدى.',
   'canvas.worksheetText.previewLabel': 'ئالدىن كۆرۈش',
   'canvas.worksheetText.previewLoading': 'سىنبەلگە…',
@@ -112,27 +102,18 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile':
-    'ئىناۋەتسىز گرافىك ھۆججىتى ، MindGraph ئېكسپورت قىلغان MG ھۆججىتىنى ياكى CmapTools نىڭ CMAP ھۆججىتىنى تاللاڭ, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
+  'canvas.import.invalidFile': 'ئىناۋەتسىز گرافىك ھۆججىتى ، MindGraph ئېكسپورت قىلغان MG ھۆججىتىنى ياكى CmapTools نىڭ CMAP ھۆججىتىنى تاللاڭ, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'رەسىم ھۆججىتىنى تەھلىل قىلىشقا ئامالسىز ، قايتا سىناڭ',
-  'canvas.import.cmapHeuristicSemantics':
-    'بۇ CmapTools ھۆججىتى تېكىست تەرتىپىنى تەڭشەش ئارقىلىق ئۇلىنىش مۇناسىۋىتىنى يەكۈنلەيدۇ. كانايدىكى ئەسلى رەسىمگە قارشى دەلىللەڭ.',
-  'canvas.import.cmapConnectionFallback':
-    'مەنا مۇناسىۋىتى تەشەببۇسكارلىق ئوبيېكتى بولماستىن ، IHMC گرافىك ئۇلىنىشىنى ئاساس قىلىپ ئەسلىگە كېلىدۇ.',
-  'canvas.import.cmapEmptyLayout':
-    'تۈگۈن كوئوردېناتى ئەسلىگە كەلتۈرۈلمىدى ، ئورۇنلاشتۇرۇش ئاپتوماتىك قايتا ھاسىل قىلىندى.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'كۆپەيتىلگەن ئۇقۇم بەلگىسى ئورۇنلاشتۇرۇش لەڭگەرلىرىنى ھەمبەھىرلەيدۇ ، بەزى ئىمپورت ئورۇنلىرى توغرا بولماسلىقى مۇمكىن.',
-  'canvas.import.cmapLayoutFailed':
-    'ئورۇنلاشتۇرۇشنى تەھلىل قىلىشتا مۇستەسنا ئەھۋال يۈز بەردى ، ئۇنىڭ ئورنىغا كوئوردېنات ئاپتوماتىك ھاسىل قىلىندى.',
-  'canvas.reset.confirmBody':
-    'ئەسلىگە كەلتۈرمەكچىمۇ؟ نۆۋەتتىكى ۋەكىللىك ، تۈگۈن پالتىسى ۋە باشقا ھەممە نەرسە يوقاپ كېتىدۇ ۋە ئەسلىگە كەلتۈرگىلى بولمايدۇ.',
+  'canvas.import.cmapHeuristicSemantics': 'بۇ CmapTools ھۆججىتى تېكىست تەرتىپىنى تەڭشەش ئارقىلىق ئۇلىنىش مۇناسىۋىتىنى يەكۈنلەيدۇ. كانايدىكى ئەسلى رەسىمگە قارشى دەلىللەڭ.',
+  'canvas.import.cmapConnectionFallback': 'مەنا مۇناسىۋىتى تەشەببۇسكارلىق ئوبيېكتى بولماستىن ، IHMC گرافىك ئۇلىنىشىنى ئاساس قىلىپ ئەسلىگە كېلىدۇ.',
+  'canvas.import.cmapEmptyLayout': 'تۈگۈن كوئوردېناتى ئەسلىگە كەلتۈرۈلمىدى ، ئورۇنلاشتۇرۇش ئاپتوماتىك قايتا ھاسىل قىلىندى.',
+  'canvas.import.cmapLayoutLabelCollision': 'كۆپەيتىلگەن ئۇقۇم بەلگىسى ئورۇنلاشتۇرۇش لەڭگەرلىرىنى ھەمبەھىرلەيدۇ ، بەزى ئىمپورت ئورۇنلىرى توغرا بولماسلىقى مۇمكىن.',
+  'canvas.import.cmapLayoutFailed': 'ئورۇنلاشتۇرۇشنى تەھلىل قىلىشتا مۇستەسنا ئەھۋال يۈز بەردى ، ئۇنىڭ ئورنىغا كوئوردېنات ئاپتوماتىك ھاسىل قىلىندى.',
+  'canvas.reset.confirmBody': 'ئەسلىگە كەلتۈرمەكچىمۇ؟ نۆۋەتتىكى ۋەكىللىك ، تۈگۈن پالتىسى ۋە باشقا ھەممە نەرسە يوقاپ كېتىدۇ ۋە ئەسلىگە كەلتۈرگىلى بولمايدۇ.',
   'canvas.reset.confirmButton': 'reset',
   'canvas.reset.confirmTitle': 'سۈكۈتتىكى قېلىپقا قايتىڭ',
   'canvas.reset.warnSelectType': 'ئەسلىگە كەلتۈرەلمىدى: ئالدى بىلەن سىنبەلگە تىپىنى تاللاڭ',
@@ -142,19 +123,15 @@ export default {
   'canvas.shortcutGuide.addChild': 'بالا تۈگۈنى قوشۇڭ',
   'canvas.shortcutGuide.addChildDesc': 'نۆۋەتتىكى تاللانغان تۈگۈنگە بالىلار تۈگۈنىنى تېز قوشۇڭ.',
   'canvas.shortcutGuide.addSibling': 'ئاكا-ئۇكا تۈگۈنى قوشۇڭ',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'نۆۋەتتىكى تاللانغان تۈگۈنگە ئاكا-ئۇكا تۈگۈنلىرىنى تېز قىستۇرۇڭ.',
+  'canvas.shortcutGuide.addSiblingDesc': 'نۆۋەتتىكى تاللانغان تۈگۈنگە ئاكا-ئۇكا تۈگۈنلىرىنى تېز قىستۇرۇڭ.',
   'canvas.shortcutGuide.editText': 'تېكىستنى تەھرىرلەش',
-  'canvas.shortcutGuide.editTextDesc':
-    'تېكىستنى ئۆزگەرتىش ئۈچۈن بىۋاسىتە كىرگۈزۈش رامكىسىنى چاقىرىپ ، Enter نى بېسىڭ ياكى فوكۇسنى يوقىتىپ ، ئاپتوماتىك ھالدا يېڭى چوڭلۇقنى ھېسابلاڭ.',
+  'canvas.shortcutGuide.editTextDesc': 'تېكىستنى ئۆزگەرتىش ئۈچۈن بىۋاسىتە كىرگۈزۈش رامكىسىنى چاقىرىپ ، Enter نى بېسىڭ ياكى فوكۇسنى يوقىتىپ ، ئاپتوماتىك ھالدا يېڭى چوڭلۇقنى ھېسابلاڭ.',
   'canvas.shortcutGuide.doubleClick': 'تېكىستنى ئۆزگەرتىش ئۈچۈن قوش چېكىڭ',
   'canvas.shortcutGuide.deleteNode': 'تۈگۈننى ئۆچۈرۈڭ',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'تاللانغان تۈگۈن ۋە ئۇنىڭ تارماق شاخلىرىنى تېزلىكتە ئېلىڭ (يىلتىز تۈگۈنى تاسادىپىي ئۆچۈرۈلۈشتىن ساقلىنىدۇ).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'تاللانغان تۈگۈن ۋە ئۇنىڭ تارماق شاخلىرىنى تېزلىكتە ئېلىڭ (يىلتىز تۈگۈنى تاسادىپىي ئۆچۈرۈلۈشتىن ساقلىنىدۇ).',
   'canvas.shortcutGuide.arrowNav': 'يا ئوق كۇنۇپكىسى',
   'canvas.shortcutGuide.selectNav': 'يول باشلاشنى تاللاڭ',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'بۇ ساھەدىكى ئالدىنقى قاتاردىكى ئېۋكلېد گېئومېتىرىيە ھېسابلاش ماتورى. مەيلى خەت بېسىش شەكلىنىڭ قانداق بولۇشىدىن قەتئىينەزەر ، يا ئوق كۇنۇپكىسى ئاپتوماتىك ھالدا سەكرەپ چۈشۈپ ، كانايدىكى تۈگۈننىڭ ئەمەلىي فىزىكىلىق ئىككى ئۆلچەملىك كوئوردېناتىغا ئاساسەن ئەڭ يېقىن ئەڭ ياخشى تۈگۈننى تاللايدۇ ۋە ئۈستەل يۈزىدە يەرلىك يۇمشاق دېتاللارنى مەشغۇلات قىلغاندەك يوچۇقسىز تۇيغۇ بېرىدۇ.',
+  'canvas.shortcutGuide.arrowNavDesc': 'بۇ ساھەدىكى ئالدىنقى قاتاردىكى ئېۋكلېد گېئومېتىرىيە ھېسابلاش ماتورى. مەيلى خەت بېسىش شەكلىنىڭ قانداق بولۇشىدىن قەتئىينەزەر ، يا ئوق كۇنۇپكىسى ئاپتوماتىك ھالدا سەكرەپ چۈشۈپ ، كانايدىكى تۈگۈننىڭ ئەمەلىي فىزىكىلىق ئىككى ئۆلچەملىك كوئوردېناتىغا ئاساسەن ئەڭ يېقىن ئەڭ ياخشى تۈگۈننى تاللايدۇ ۋە ئۈستەل يۈزىدە يەرلىك يۇمشاق دېتاللارنى مەشغۇلات قىلغاندەك يوچۇقسىز تۇيغۇ بېرىدۇ.',
   'canvas.shortcutGuide.cancel': 'Uncheck / Edit',
   'canvas.shortcutGuide.cancelDesc': 'بىر چېكىش ئارقىلىق ئۆچۈرۈڭ ياكى تەھرىرلەڭ.',
   'canvas.shortcutGuide.undo': 'ئۆزگەرتىشلەرنى ئەمەلدىن قالدۇرۇڭ',
@@ -267,26 +244,21 @@ export default {
   'canvas.share.sendFileDocx': '(.docx)',
   'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'ئىمپورت',
-  'canvas.toolbar.importMg': 'Import diagram file',
-  'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importExisting': 'Import existing diagram',
   'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
   'canvas.toolbar.importExistingMg': 'Import .mg',
   'canvas.toolbar.importExistingOther': 'Import from other software',
+  'canvas.toolbar.importMg': 'Import diagram file',
+  'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'قولدا جەزملەشتۈرۈش',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'تونۇلغان سىنبەلگە تىپى ۋە تۈگۈن تېكىستىنى جەزملەشتۈرۈڭ ، ئاندىن ئۇنى كانايغا ئەكىرىڭ.',
+  'canvas.toolbar.importHanddrawnManualHint': 'تونۇلغان سىنبەلگە تىپى ۋە تۈگۈن تېكىستىنى جەزملەشتۈرۈڭ ، ئاندىن ئۇنى كانايغا ئەكىرىڭ.',
   'canvas.toolbar.importHanddrawnManualType': 'تەسۋىر تىپى',
   'canvas.toolbar.importHanddrawnManualImport': 'كاناي ئەكىرىش',
   'canvas.toolbar.importHanddrawnManualCancel': 'بىكار قىلىش',
@@ -306,8 +278,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'سەۋەب',
   'canvas.toolbar.importHanddrawnFieldEffects': 'نەتىجە',
   'canvas.toolbar.importHanddrawnFieldOutline': 'شۆبە',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'ھەر بىر قۇردا بىر تۈگۈن بار ، قۇردىكى ئالدىنقى ئىككى بوشلۇق كېيىنكى دەرىجىگە ۋەكىللىك قىلىدۇ.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'ھەر بىر قۇردا بىر تۈگۈن بار ، قۇردىكى ئالدىنقى ئىككى بوشلۇق كېيىنكى دەرىجىگە ۋەكىللىك قىلىدۇ.',
   'canvas.toolbar.importHanddrawnFieldStep': 'قەدەم',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'substep',
   'canvas.toolbar.importHanddrawnAddStep': 'قەدەم باسقۇچلارنى قوشۇڭ',
@@ -316,8 +287,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'ئوخشىتىش جۈپتى',
   'canvas.toolbar.importHanddrawnPairsHint': 'ھەر بىر قۇر «سول | ئوڭ» دەپ يېزىلغان.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'مۇناسىۋەت',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'ھەر بىر قۇر «باشلىنىش نۇقتىسى | مۇناسىۋەت | ئاخىرلىشىش نۇقتىسى» دەپ يېزىلغان.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'ھەر بىر قۇر «باشلىنىش نۇقتىسى | مۇناسىۋەت | ئاخىرلىشىش نۇقتىسى» دەپ يېزىلغان.',
   'canvas.toolbar.importSuccess': 'سىنبەلگە مۇۋەپپەقىيەتلىك ئىمپورت قىلىندى',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -353,20 +323,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'بىنەپشە',
   'canvas.toolbar.mindMapThemeRainbow': 'ھەسەن-ھۈسەن شاخ',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'كىلاسسىك',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'ئوڭ بۇلۇڭ مەركىزى · يۇمىلاق بۇلۇڭ دەرىجىسى 1 · ئاستى سىزىق 2',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'ئوڭ بۇلۇڭ مەركىزى · يۇمىلاق بۇلۇڭ دەرىجىسى 1 · ئاستى سىزىق 2',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'ئوڭ بۇلۇڭ',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'ئوڭ بۇلۇڭ مەركىزى · ئوڭ بۇلۇڭ 1-دەرىجە · ئوڭ بۇلۇڭ 2-دەرىجە',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'ئوڭ بۇلۇڭ مەركىزى · ئوڭ بۇلۇڭ 1-دەرىجە · ئوڭ بۇلۇڭ 2-دەرىجە',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'كۆپۈك',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'كۆپۈك مەركىزى · كۆپۈك دەرىجىسى 1 · ئاستى سىزىق 2',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'كۆپۈك مەركىزى · كۆپۈك دەرىجىسى 1 · ئاستى سىزىق 2',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'ئاستى سىزىق',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'ئوڭ بۇلۇڭ مەركىزى · ئاستى سىزىق 1 · 2-سىزىقنى سىزىڭ',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'ئوڭ بۇلۇڭ مەركىزى · ئاستى سىزىق 1 · 2-سىزىقنى سىزىڭ',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'يۇمىلاق يۇمىلاق بۇلۇڭ',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'تولدۇرۇش مەركىزى · Ellipse 1-دەرىجە · 3-سىزىقنىڭ ئاستى',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'تولدۇرۇش مەركىزى · Ellipse 1-دەرىجە · 3-سىزىقنىڭ ئاستى',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegant Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'كلاسسىك شىمالىي كۆك',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -402,18 +367,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'مەركىزى تېمىغا ئاساسەن ھاسىل قىلىڭ',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored':
-    'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Generating…',
   'canvas.toolbar.professionalContent.label': 'كەسپىي مەزمۇن',
-  'canvas.toolbar.professionalContent.tooltip':
-    'سۈنئىي ئەقىل ھاسىل قىلغان مەزمۇن ئۈچۈن تاماشىبىنلارنىڭ قىيىنچىلىقىنى تاللاڭ',
+  'canvas.toolbar.professionalContent.tooltip': 'سۈنئىي ئەقىل ھاسىل قىلغان مەزمۇن ئۈچۈن تاماشىبىنلارنىڭ قىيىنچىلىقىنى تاللاڭ',
   'canvas.toolbar.professionalContent.panelTitle': 'سۈنئىي ئەقىل ھاسىل قىلغان مەزمۇنلارنىڭ ئارزۇسى',
   'canvas.toolbar.professionalContent.guideTitle': 'ئالدى بىلەن ئۈندىدار قىيىنچىلىقىنى تاللاڭ',
-  'canvas.toolbar.professionalContent.guideBody':
-    'بۇ يەرنى چېكىپ سەھنە ياكى كۆرۈنۈشنى تاللاڭ ، سۈنئىي ئەقىل ئەۋلادلىرى ، دىئالوگ ئۆزگىرىشى قاتارلىق مەزمۇنلار قىيىنچىلىققا ئاساسەن تەشكىللىنىدۇ. تاللىغاندىن كېيىن ، بۇ كۇنۇپكا ئىلمىي سەھنە بەلگىسىنى تاپشۇرۇۋالىدۇ.',
+  'canvas.toolbar.professionalContent.guideBody': 'بۇ يەرنى چېكىپ سەھنە ياكى كۆرۈنۈشنى تاللاڭ ، سۈنئىي ئەقىل ئەۋلادلىرى ، دىئالوگ ئۆزگىرىشى قاتارلىق مەزمۇنلار قىيىنچىلىققا ئاساسەن تەشكىللىنىدۇ. تاللىغاندىن كېيىن ، بۇ كۇنۇپكا ئىلمىي سەھنە بەلگىسىنى تاپشۇرۇۋالىدۇ.',
   'canvas.toolbar.professionalContent.guideAction': 'تاللاش',
   'canvas.toolbar.professionalContent.guideDismiss': 'بىلدى',
   'canvas.toolbar.professionalContent.level.general.title': 'Universal',
@@ -430,17 +391,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'ئەمەلىي ئەھۋال',
   'canvas.toolbar.professionalContent.level.expert.title': 'مۇتەخەسسىس',
   'canvas.toolbar.professionalContent.level.expert.description': 'چوڭقۇر ئىنچىكە',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'كېيىنكى سۈنئىي ئەقىل ھاسىل قىلغان مەزمۇنلار «{level}» تاماشىبىنلارنىڭ ئاڭلىقلىق دەرىجىسىگە تېخىمۇ ماس كېلىدۇ',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'كېيىنكى سۈنئىي ئەقىل ھاسىل قىلغان مەزمۇن «ئۇنىۋېرسال» ئۇسلۇبتا بولىدۇ ، قوشۇمچە قىيىنچىلىق چەكلىمىسى بولمايدۇ.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'نۆۋەتتىكى مەزمۇن «{current}» قىيىنلىق. كەلگۈسىدە «{next}» نى بېسىپ ، ئۇنى ھاسىل قىلىشىڭىزغا ياردەم قىلىمەن.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'ھازىرقى تاماشىبىنلار: {level} (ئاستىدىن [كەسپىي مەزمۇن])',
+  'canvas.toolbar.professionalContent.notify.preference': 'كېيىنكى سۈنئىي ئەقىل ھاسىل قىلغان مەزمۇنلار «{level}» تاماشىبىنلارنىڭ ئاڭلىقلىق دەرىجىسىگە تېخىمۇ ماس كېلىدۇ',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'كېيىنكى سۈنئىي ئەقىل ھاسىل قىلغان مەزمۇن «ئۇنىۋېرسال» ئۇسلۇبتا بولىدۇ ، قوشۇمچە قىيىنچىلىق چەكلىمىسى بولمايدۇ.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'نۆۋەتتىكى مەزمۇن «{current}» قىيىنلىق. كەلگۈسىدە «{next}» نى بېسىپ ، ئۇنى ھاسىل قىلىشىڭىزغا ياردەم قىلىمەن.',
+  'canvas.toolbar.professionalContent.audienceLine': 'ھازىرقى تاماشىبىنلار: {level} (ئاستىدىن [كەسپىي مەزمۇن])',
   'canvas.toolbar.educationStage': 'ئوقۇش مۇددىتى',
-  'canvas.toolbar.educationStageTooltip':
-    'سۈنئىي ئەقىل ھاسىل قىلغان مەزمۇننىڭ چوڭقۇرلۇقىغا تەسىر كۆرسىتىش ئۈچۈن ئىلمىي باسقۇچنى تاللاڭ.',
+  'canvas.toolbar.educationStageTooltip': 'سۈنئىي ئەقىل ھاسىل قىلغان مەزمۇننىڭ چوڭقۇرلۇقىغا تەسىر كۆرسىتىش ئۈچۈن ئىلمىي باسقۇچنى تاللاڭ.',
   'canvas.toolbar.educationStageClear': 'Universal',
   'canvas.toolbar.educationStagePrimary': 'باشلانغۇچ مەكتەپ',
   'canvas.toolbar.educationStageMiddle': 'تولۇقسىز ئوتتۇرا مەكتەپ',
@@ -470,10 +426,8 @@ export default {
   'canvas.toolbar.cannotGenerate': 'ھاسىل قىلالمىدى',
   'canvas.toolbar.causeAdded': 'سەۋەب تۈگۈنى قوشۇلدى',
   'canvas.toolbar.childAdded': 'بالا قوشۇلدى',
-  'canvas.toolbar.collabAiBlocked':
-    'ھەمكارلىق شەكلىدە ، پەقەت سىنبەلگە ئىگىسىلا AI ئەۋلاد ئىشلىتەلەيدۇ',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'ھەمكارلاشقان مېھمان سۈپىتىدە قاتناشقاندا بۇ ئىقتىدارنى ئىشلەتكىلى بولمايدۇ.',
+  'canvas.toolbar.collabAiBlocked': 'ھەمكارلىق شەكلىدە ، پەقەت سىنبەلگە ئىگىسىلا AI ئەۋلاد ئىشلىتەلەيدۇ',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'ھەمكارلاشقان مېھمان سۈپىتىدە قاتناشقاندا بۇ ئىقتىدارنى ئىشلەتكىلى بولمايدۇ.',
   'canvas.toolbar.colorLabel': 'رەڭ',
   'canvas.toolbar.conceptGeneration': 'ئۇقۇم ھاسىل قىلىش',
   'canvas.toolbar.conceptMapModesDev': 'ئۇقۇم خەرىتە ھالىتى ئىقتىدارى تەتقىق قىلىنىۋاتىدۇ',
@@ -494,13 +448,11 @@ export default {
   'canvas.toolbar.exit': 'چېكىنىش',
   'canvas.toolbar.exitFullscreen': 'تولۇق ئېكراندىن چىقىڭ',
   'canvas.toolbar.highlighter': 'يورۇق قەلەم',
-  'canvas.toolbar.highlighterTooltip':
-    'كانايغا ئىزاھلارنى سىزىڭ ۋە كۆرگەزمەتىن چىققاندا ئاپتوماتىك تازىلاڭ',
+  'canvas.toolbar.highlighterTooltip': 'كانايغا ئىزاھلارنى سىزىڭ ۋە كۆرگەزمەتىن چىققاندا ئاپتوماتىك تازىلاڭ',
   'canvas.toolbar.highlighterChooseColor': 'تېخىمۇ چوڭ رەڭ',
   'canvas.toolbar.highlighterPaletteAria': 'تېخىمۇ چوڭ رەڭنى تاللاڭ',
   'canvas.toolbar.insertEquation': 'فورمۇلا قىستۇرۇش',
-  'canvas.toolbar.insertEquationTooltip':
-    'نۇر بەلگىسىگە بىر قۇر فورمۇلا ($ ... $) قىستۇرۇڭ. ئەگەر تەھرىرلىمىگەن بولسا ، تاللانغان تۈگۈنگە قوشۇڭ',
+  'canvas.toolbar.insertEquationTooltip': 'نۇر بەلگىسىگە بىر قۇر فورمۇلا ($ ... $) قىستۇرۇڭ. ئەگەر تەھرىرلىمىگەن بولسا ، تاللانغان تۈگۈنگە قوشۇڭ',
   'canvas.toolbar.insertEquationSelectNode': 'ئالدى بىلەن تۈگۈن تاللاڭ',
   'canvas.toolbar.insertEquationDialogTitle': 'فورمۇلا قىستۇرۇش',
   'canvas.toolbar.insertEquationLoading': 'تەڭلىمە تەھرىرلىگۈچ يۈكلەۋاتىدۇ ...',
@@ -534,7 +486,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'midpoint',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y = mx + b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y = ax² + bx + c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A = πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C = 2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A = 1 / 2bh',
@@ -555,7 +507,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sine theorem',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'كوسىن (α ± β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sine (α ± β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'قوش بۇلۇڭ',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1 + 2 +… + n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'ھېسابلاش ئۇسۇلى',
@@ -621,12 +573,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'چېكىنىش',
   'canvas.presentationTimer.startPresenting': 'سۆزلەشنى باشلاش',
   'canvas.presentationTimer.closeHud': 'ۋاقىتنى تاقاش',
-  'canvas.cachedResult.notice':
-    'غەملەك نەتىجىسى ۋە ئىقتىدارنى قايتا ئىشلىتىپ يېڭى نەتىجىگە ئېرىشىڭ',
+  'canvas.cachedResult.notice': 'غەملەك نەتىجىسى ۋە ئىقتىدارنى قايتا ئىشلىتىپ يېڭى نەتىجىگە ئېرىشىڭ',
   'canvas.classroomRemote.ariaLabel': 'دەرسخانا لەيلىمە قورال',
   'canvas.classroomRemote.formatPainter': 'فورمات رەسسام',
-  'canvas.classroomRemote.resetPosition':
-    'ئورۇن بالدىقىنى قوش چېكىپ ئورۇن ۋە چوڭلۇقنى ئەسلىگە كەلتۈرۈڭ',
+  'canvas.classroomRemote.resetPosition': 'ئورۇن بالدىقىنى قوش چېكىپ ئورۇن ۋە چوڭلۇقنى ئەسلىگە كەلتۈرۈڭ',
   'canvas.classroomRemote.resize': 'رازمېرىنى چوڭايتىش',
   'canvas.classroomRemote.tabTopics': 'تېما',
   'canvas.classroomRemote.tabView': 'كۆرۈش',
@@ -641,8 +591,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'سۈكۈتنى ئەسلىگە كەلتۈرۈڭ',
   'canvas.classroomRemote.topicsTitle': 'باشتېمىلارنى ئالدىن بەلگىلەڭ',
   'canvas.presentation.learningSheetConfirmTitle': 'تەكشۈرۈشكە كىرەمسىز؟',
-  'canvas.presentation.learningSheetConfirmBody':
-    'سىز يەنىلا چەكمە تىرناق دىئاگراممىسىنى تەھرىرلەۋاتىسىز. كۆرگەزمىگە كىرگەندە كاۋاكسىز تەھرىرلەش ئاخىرلىشىدۇ ، ئويۇلغان مەزمۇنلار ساقلاپ قېلىنىدۇ. داۋاملاشتۇرامسىز؟',
+  'canvas.presentation.learningSheetConfirmBody': 'سىز يەنىلا چەكمە تىرناق دىئاگراممىسىنى تەھرىرلەۋاتىسىز. كۆرگەزمىگە كىرگەندە كاۋاكسىز تەھرىرلەش ئاخىرلىشىدۇ ، ئويۇلغان مەزمۇنلار ساقلاپ قېلىنىدۇ. داۋاملاشتۇرامسىز؟',
   'canvas.presentation.learningSheetConfirmProceed': 'كۆرسەتمەكچى',
   'canvas.presentationContextMenu.laserPointer': 'لازېر كۆرسەتكۈچى',
   'canvas.presentationContextMenu.spotlight': 'يارقىن نۇقتا',
@@ -681,8 +630,7 @@ export default {
   'canvas.floatingToolbar.summaryLineDashed': 'چېكىتلىك سىزىق',
   'canvas.floatingToolbar.summaryLineDotted': 'چېكىتلىك سىزىق',
   'canvas.floatingToolbar.assocStyle': 'باغلىنىشلىق ئۇسلۇب',
-  'canvas.floatingToolbar.assocCurveDrag':
-    'رادىئاتسىيەنى تەڭشەش ئۈچۈن ئۈچ نومۇرلۇق چەمبىرەكنى سۆرەپ چىقىڭ',
+  'canvas.floatingToolbar.assocCurveDrag': 'رادىئاتسىيەنى تەڭشەش ئۈچۈن ئۈچ نومۇرلۇق چەمبىرەكنى سۆرەپ چىقىڭ',
   'canvas.floatingToolbar.assocShape': 'ئۇيۇشما سىزىق شەكلى',
   'canvas.floatingToolbar.assocShapeCurve': 'ئەگرى سىزىق',
   'canvas.floatingToolbar.assocStartArrow': 'باشلاش يا ئوق',
@@ -692,21 +640,16 @@ export default {
   'canvas.subgraphPreview.hint': 'AI subgraph ئالدىن كۆرۈش',
   'canvas.subgraphPreview.accept': 'بېقىۋېلىش',
   'canvas.subgraphPreview.discard': 'ۋاقتى ئۆتكەن',
-  'canvas.subgraphPreview.previewReady':
-    'Subgraph بارلىققا كەلدى ، ئۇنى قوبۇل قىلىڭ ياكى تاشلىۋېتىڭ',
+  'canvas.subgraphPreview.previewReady': 'Subgraph بارلىققا كەلدى ، ئۇنى قوبۇل قىلىڭ ياكى تاشلىۋېتىڭ',
   'canvas.subgraphPreview.accepted': 'سۈنئىي ئەقىل قوللىنىلدى',
   'canvas.subgraphPreview.discarded': 'كونىراپ كەتكەن سۈنئىي ئەقىل',
   'canvas.subgraphPreview.generationFailed': 'Subgraph ئەۋلاد مەغلۇب بولدى',
-  'canvas.subgraphPreview.emptyResult':
-    'سۈنئىي ئەقىل ئىشلەتكىلى بولىدىغان بالىلار تۈگۈنىنى قايتۇرمىدى',
+  'canvas.subgraphPreview.emptyResult': 'سۈنئىي ئەقىل ئىشلەتكىلى بولىدىغان بالىلار تۈگۈنىنى قايتۇرمىدى',
   'canvas.subgraphPreview.mergeFailed': 'تارماق تۈگۈننى ھازىرقى تۈگۈنگە بىرلەشتۈرگىلى بولمايدۇ',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'ئالدى بىلەن تۈگۈن ئۈچۈن ئۈنۈملۈك تېما تېكىستىنى كىرگۈزۈڭ',
-  'canvas.subgraphPreview.topicNodeNotSupported':
-    'تارماق تۈگۈن ھاسىل قىلىش ئۈچۈن تارماق تۈگۈنلەرنى تاللاڭ',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'ئالدى بىلەن تۈگۈن ئۈچۈن ئۈنۈملۈك تېما تېكىستىنى كىرگۈزۈڭ',
+  'canvas.subgraphPreview.topicNodeNotSupported': 'تارماق تۈگۈن ھاسىل قىلىش ئۈچۈن تارماق تۈگۈنلەرنى تاللاڭ',
   'canvas.subgraphPreview.historyLabel': 'ئەقلىي ئىقتىدارلىق ئەۋلاد كىچىك رەسىملەر',
-  'canvas.toolbar.formatBrushActivated':
-    'ئۇسلۇب كۆچۈرۈلگەن بولۇپ ، نىشان تۈگۈنىنى بىر قېتىم چېكىڭ. ئۇنى داۋاملىق ئىشلىتىش ئۈچۈن فورمات بوياقنى قوش چېكىڭ (Esc ياكى بوش يەرنى چېكىپ بىكار قىلىڭ)',
+  'canvas.toolbar.formatBrushActivated': 'ئۇسلۇب كۆچۈرۈلگەن بولۇپ ، نىشان تۈگۈنىنى بىر قېتىم چېكىڭ. ئۇنى داۋاملىق ئىشلىتىش ئۈچۈن فورمات بوياقنى قوش چېكىڭ (Esc ياكى بوش يەرنى چېكىپ بىكار قىلىڭ)',
   'canvas.toolbar.formatBrushApplied': '{count} تۈگۈنلىرىگە قوللىنىلغان فورمات',
   'canvas.toolbar.formatBrushApplyFailed': 'تاللانغان تۈگۈنلەرگە فورماتلاشنى قوللىنالمىدى',
   'canvas.toolbar.formatBrushCancelled': 'فورمات چوتكىسى ئەمەلدىن قالدۇرۇلدى',
@@ -717,19 +660,15 @@ export default {
   'canvas.toolbar.layoutDirectionToggled': 'ئورۇنلاشتۇرۇش يۆنىلىشى ئالماشتۇرۇلدى',
   'canvas.toolbar.learningSheetRestored': 'ئۆگىنىش جەدۋىلى ئەسلىگە كەلتۈرۈلدى',
   'canvas.toolbar.moreAppConceptMapModes': 'ئۇقۇم خەرىتىسى',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'ھازىر ئۆلچەملىك ھالەتتە ، تېخىمۇ كۆپ مودېللار پات يېقىندا ئېلان قىلىنىدۇ',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'ھازىر ئۆلچەملىك ھالەتتە ، تېخىمۇ كۆپ مودېللار پات يېقىندا ئېلان قىلىنىدۇ',
   'canvas.toolbar.moreAppLearningSheet': 'كاۋاك تىرناق دىئاگراممىسى',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'ئۇنى خالىغانچە بوش قويۇڭ ، بۇ ئۆگىنىش ۋە تەكشۈرۈشنىڭ ياخشى ئۇسۇلى',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'ئۇنى خالىغانچە بوش قويۇڭ ، بۇ ئۆگىنىش ۋە تەكشۈرۈشنىڭ ياخشى ئۇسۇلى',
   'canvas.toolbar.moreAppWaterfall': 'سۈنئىي ئەقىل',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'ئوخشىمىغان تۈگۈنلەرنى تاللاڭ ۋە ئوخشىمىغان تەپەككۇرنى ئېنىق قىلىڭ',
+  'canvas.toolbar.moreAppWaterfallDesc': 'ئوخشىمىغان تۈگۈنلەرنى تاللاڭ ۋە ئوخشىمىغان تەپەككۇرنى ئېنىق قىلىڭ',
   'canvas.toolbar.moreAppSnapshot': 'Snapshot',
   'canvas.toolbar.moreAppSnapshotDesc': 'نۆۋەتتىكى سىنبەلگىنىڭ نەشرىنى ساقلاڭ (10 گىچە)',
   'canvas.toolbar.moreAppTranslateLabel': 'تەرجىمە',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'سۈنئىي ئەقىل ئارقىلىق دىئاگراممىدىكى بارلىق تۈگۈن ۋە ئۇلىنىش بەلگىسىنى نۆۋەتتىكى كۆرۈنمە يۈزىگە ئاساسەن تەرجىمە قىلىڭ',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'سۈنئىي ئەقىل ئارقىلىق دىئاگراممىدىكى بارلىق تۈگۈن ۋە ئۇلىنىش بەلگىسىنى نۆۋەتتىكى كۆرۈنمە يۈزىگە ئاساسەن تەرجىمە قىلىڭ',
   'canvas.toolbar.translateLabelTitle': 'تەرجىمە سىنبەلگىسى',
   'canvas.toolbar.translateLabelSource': 'تەرجىمە قىلىنىدىغان خەتكۈچلەر ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'نىشان تىلى',
@@ -737,37 +676,27 @@ export default {
   'canvas.toolbar.translateLabelConfirm': 'تەرجىمە',
   'canvas.toolbar.translateLabelSelectOne': 'تەرجىمە قىلىشتىن ئىلگىرى پەقەت بىرلا تۈگۈننى تاللاڭ',
   'canvas.toolbar.translateLabelEmpty': 'تاللانغان تۈگۈندە تەرجىمە قىلىشقا بولىدىغان تېكىست يوق',
-  'canvas.toolbar.translateLabelDiagramEmpty':
-    'نۆۋەتتىكى سىنبەلگىدە تەرجىمە قىلىشقا بولىدىغان تېكىست يوق',
+  'canvas.toolbar.translateLabelDiagramEmpty': 'نۆۋەتتىكى سىنبەلگىدە تەرجىمە قىلىشقا بولىدىغان تېكىست يوق',
   'canvas.toolbar.translateLabelAndMore': 'بۇ يەردە كۆرسىتىلمىگەن {n} تۈرلەر ...',
   'canvas.toolbar.translateLabelInProgress': 'سىنبەلگە تەرجىمە…',
   'canvas.toolbar.translateLabelBannerTitle': 'سىنبەلگە تەرجىمە قىلىش',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'نۆۋەتتىكى كۆرۈنمە يۈزى تىلى تەرجىمە نىشانى سۈپىتىدە قوللىمايدۇ ، ئىنگلىزچە چىقىرىش ئىشلىتىلىدۇ.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'نۆۋەتتىكى كۆرۈنمە يۈزى تىلى تەرجىمە نىشانى سۈپىتىدە قوللىمايدۇ ، ئىنگلىزچە چىقىرىش ئىشلىتىلىدۇ.',
   'canvas.toolbar.translateLabelFailed': 'تەرجىمە مەغلۇب بولدى ، كېيىن قايتا سىناڭ',
   'canvas.toolbar.translateLabelDone': 'تەرجىمە تاماملاندى',
   'canvas.toolbar.moreAppVirtualKeyboard': 'مەۋھۇم كۇنۇپكا تاختىسى',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'ئېكراندىكى ئىنگلىزچە كۇنۇپكا تاختىسى خەنزۇچە ۋە باشقا تىللار ئۈچۈن سىستېما كىرگۈزۈش ئۇسۇلىنى ئىشلىتىڭ',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'ئېكراندىكى ئىنگلىزچە كۇنۇپكا تاختىسى خەنزۇچە ۋە باشقا تىللار ئۈچۈن سىستېما كىرگۈزۈش ئۇسۇلىنى ئىشلىتىڭ',
   'canvas.toolbar.virtualKeyboardClose': 'كۇنۇپكا تاختىسىنى تاقاڭ',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'تۈگۈننى تاللاش ۋە بىۋاسىتە كىرگۈزۈش ئەسلى مەزمۇننى تازىلايدۇ. سىز يەنە بەلگىنى قوش چېكىپ تەھرىرلەشكە كىرەلەيسىز.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'تۈگۈننى تاللاش ۋە بىۋاسىتە كىرگۈزۈش ئەسلى مەزمۇننى تازىلايدۇ. سىز يەنە بەلگىنى قوش چېكىپ تەھرىرلەشكە كىرەلەيسىز.',
   'canvas.toolbar.virtualKeyboardIme': 'سىستېما كىرگۈزۈش ئۇسۇلى',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'كىرگۈزۈش ئۈچۈن فىزىكىلىق كۇنۇپكا تاختىسى ياكى سىستېما كۇنۇپكا تاختىسىنى ئىشلىتىڭ. كاندىدات كۆزنىكىنى سىستېما كىرگۈزۈش ئۇسۇلى تەمىنلەيدۇ.',
+  'canvas.toolbar.virtualKeyboardImeHint': 'كىرگۈزۈش ئۈچۈن فىزىكىلىق كۇنۇپكا تاختىسى ياكى سىستېما كۇنۇپكا تاختىسىنى ئىشلىتىڭ. كاندىدات كۆزنىكىنى سىستېما كىرگۈزۈش ئۇسۇلى تەمىنلەيدۇ.',
   'canvas.toolbar.snapshotSaveFirst': 'سىنبەلگىنى ئاۋۋال ساقلاڭ ، ئاندىن رەسىمگە تارتىڭ',
   'canvas.toolbar.snapshotTaken': 'Snapshot {n} ساقلاندى',
   'canvas.toolbar.snapshotFailed': 'رەسىمگە تارتىش مەغلۇب بولدى ، قايتا سىناڭ',
-  'canvas.toolbar.snapshotTooLarge':
-    'رەسىمگە تارتىش بەك چوڭ (ئەڭ چوڭ {max} KB). رەسىم مەزمۇنىنى ئاددىيلاشتۇرۇپ قايتا سىناڭ.',
-  'canvas.toolbar.snapshotRateLimited':
-    'رەسىمگە تارتىش مەشغۇلاتى بەك كۆپ بولۇپ ، كېيىن قايتا سىناڭ.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'سىنبەلگە تېپىلمىدى. بەتنى يېڭىلاڭ ياكى كۈتۈپخانىدىن ئېچىڭ.',
-  'canvas.library.diagramNotFound':
-    'سىنبەلگە تېپىلمىدى ، ئۆچۈرۈلگەن بولۇشى مۇمكىن. رەسىم ئامبىرىدىن باشقا خەرىتىلەرنى ئېچىڭ.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'نۆۋەتتىكى خەرىتىنى ئالماشتۇرۇشتىن بۇرۇن ساقلىغىلى بولمايدۇ ، بۇ يەردە تۇرۇپ قايتا سىناڭ.',
+  'canvas.toolbar.snapshotTooLarge': 'رەسىمگە تارتىش بەك چوڭ (ئەڭ چوڭ {max} KB). رەسىم مەزمۇنىنى ئاددىيلاشتۇرۇپ قايتا سىناڭ.',
+  'canvas.toolbar.snapshotRateLimited': 'رەسىمگە تارتىش مەشغۇلاتى بەك كۆپ بولۇپ ، كېيىن قايتا سىناڭ.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'سىنبەلگە تېپىلمىدى. بەتنى يېڭىلاڭ ياكى كۈتۈپخانىدىن ئېچىڭ.',
+  'canvas.library.diagramNotFound': 'سىنبەلگە تېپىلمىدى ، ئۆچۈرۈلگەن بولۇشى مۇمكىن. رەسىم ئامبىرىدىن باشقا خەرىتىلەرنى ئېچىڭ.',
+  'canvas.library.saveBeforeSwitchFailed': 'نۆۋەتتىكى خەرىتىنى ئالماشتۇرۇشتىن بۇرۇن ساقلىغىلى بولمايدۇ ، بۇ يەردە تۇرۇپ قايتا سىناڭ.',
   'canvas.toolbar.snapshotConflict': 'رەسىمنى (توقۇنۇشنى) ساقلىيالمىدى. قايتا سىناڭ.',
   'canvas.toolbar.newAssociation': 'يېڭى ئۇيۇشما',
   'canvas.toolbar.newAttribute': 'يېڭى خاسلىق',
@@ -794,27 +723,19 @@ export default {
   'canvas.toolbar.delete': 'ئۆچۈرۈش',
   'canvas.toolbar.saveShortcut': 'Ctrl + S.',
   'canvas.toolbar.selectBranchOrChild': 'ئالدى بىلەن شاخ ياكى تارماق كودنى تاللاڭ',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'بىر تۈر ياكى تارماق تۈگۈننى تاللاڭ (تېما تۈگۈنىنى ئۆچۈرگىلى بولمايدۇ)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'ئالدى بىلەن سەۋەب ياكى نەتىجە تۈگۈنىنى تاللاڭ (ئارىلىقتىكى ھادىسىنى تاللىماڭ) ، ئاندىن Enter نى بېسىپ ئوخشاش بىر ئىستونغا قوشۇڭ',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'تارماق تۈر قوشۇش ئۈچۈن كاتېگورىيە ياكى تۈرنىڭ تۈرىنى تاللاڭ ياكى يېڭى سەھىپە قوشۇش ئۈچۈن تېما تاللاڭ',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'بىر تۈر ياكى تارماق تۈگۈننى تاللاڭ (تېما تۈگۈنىنى ئۆچۈرگىلى بولمايدۇ)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'ئالدى بىلەن سەۋەب ياكى نەتىجە تۈگۈنىنى تاللاڭ (ئارىلىقتىكى ھادىسىنى تاللىماڭ) ، ئاندىن Enter نى بېسىپ ئوخشاش بىر ئىستونغا قوشۇڭ',
+  'canvas.toolbar.selectTreeBranchForChild': 'تارماق تۈر قوشۇش ئۈچۈن كاتېگورىيە ياكى تۈرنىڭ تۈرىنى تاللاڭ ياكى يېڭى سەھىپە قوشۇش ئۈچۈن تېما تاللاڭ',
   'canvas.toolbar.selectNodesFirst': 'تۈگۈننى تاللاڭ ۋە مەشغۇلات قىلىڭ',
   'canvas.toolbar.nodeStyleFollow': 'تۈگۈنگە ئەگىشىڭ',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'قوزغىتىلغاندا ، تۈگۈن ئۇسلۇبى ستونى تاللانغان تۈگۈنگە ئەگىشىدۇ. تاقالغاندا ، ئۇ يوشۇرۇن بولىدۇ.',
+  'canvas.toolbar.nodeStyleFollowHint': 'قوزغىتىلغاندا ، تۈگۈن ئۇسلۇبى ستونى تاللانغان تۈگۈنگە ئەگىشىدۇ. تاقالغاندا ، ئۇ يوشۇرۇن بولىدۇ.',
   'canvas.toolbar.selectNodesToDelete': 'ئالدى بىلەن ئۆچۈرۈش ئۈچۈن تۈگۈننى تاللاڭ',
   'canvas.toolbar.selectPartForSubpart': 'ئالدى بىلەن تارماق بۆلەك قوشماقچى بولغان تۈگۈننى تاللاڭ',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter':
-    'بەزى تۈگۈنلەرنى تاللاڭ ۋە Enter نى بېسىپ تارماق بۆلەكلەرنى قوشۇڭ',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'ئوخشاشلىق ياكى پەرق تۈگۈنىنى تاللاڭ (تېما تۈگۈنىنى ئۆچۈرگىلى بولمايدۇ)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'ئالدى بىلەن ئوخشاشلىق ياكى پەرق تۈگۈنىنى تاللاڭ',
-  'canvas.toolbar.selectStepForSubstep':
-    'ئالدى بىلەن قوشۇمچە ھۆججەت قوشماقچى بولغان باسقۇچ تۈگۈنىنى تاللاڭ',
+  'canvas.toolbar.selectPartThenEnter': 'بەزى تۈگۈنلەرنى تاللاڭ ۋە Enter نى بېسىپ تارماق بۆلەكلەرنى قوشۇڭ',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'ئوخشاشلىق ياكى پەرق تۈگۈنىنى تاللاڭ (تېما تۈگۈنىنى ئۆچۈرگىلى بولمايدۇ)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'ئالدى بىلەن ئوخشاشلىق ياكى پەرق تۈگۈنىنى تاللاڭ',
+  'canvas.toolbar.selectStepForSubstep': 'ئالدى بىلەن قوشۇمچە ھۆججەت قوشماقچى بولغان باسقۇچ تۈگۈنىنى تاللاڭ',
   'canvas.toolbar.similarityWithIndex': 'ئوخشاشلىقى {n}',
   'canvas.toolbar.stepAdded': 'قەدەم قوشۇلدى',
   'canvas.toolbar.styleApplied': 'ئۇسلۇب قوللىنىلدى',
@@ -862,11 +783,9 @@ export default {
   'canvas.topBar.resetTemplate': 'سۈكۈتتىكى قېلىپقا قايتىڭ',
   'canvas.topBar.resetCanvas': 'كاناينى ئەسلىگە كەلتۈرۈش',
   'canvas.topBar.schoolCollab': 'مەكتەپتىكى ھەمكارلىق',
-  'canvas.topBar.zhihuiUnavailable':
-    'ئەقلىي ئىقتىدارلىق رەسىم سىزىش جەدۋىلىنى ھازىرچە ئىشلەتكىلى بولمايدۇ',
+  'canvas.topBar.zhihuiUnavailable': 'ئەقلىي ئىقتىدارلىق رەسىم سىزىش جەدۋىلىنى ھازىرچە ئىشلەتكىلى بولمايدۇ',
   'canvas.topBar.zhihuiNeedMindmap': 'تەسۋىر پەقەت ئەقىل خەرىتىسىنىلا قوللايدۇ',
-  'canvas.topBar.zhihuiSaveFailed':
-    'خەرىتىنى ساقلىيالمىدى ھەمدە ھاسىل قىلىنغان خەرىتىنى ئاچالمايدۇ.',
+  'canvas.topBar.zhihuiSaveFailed': 'خەرىتىنى ساقلىيالمىدى ھەمدە ھاسىل قىلىنغان خەرىتىنى ئاچالمايدۇ.',
   'canvas.topBar.sharedCollab': 'ھەمكارلىشىڭ',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Live subtitles (مىكروفون)',
@@ -881,26 +800,22 @@ export default {
   'canvas.translation.listening': 'تەرجىمە قىلىش…',
   'canvas.translation.micFailed': 'مىكروفون ئىشلىتەلمىدى.',
   'canvas.translation.micUnavailable': 'نۆۋەتتىكى توركۆرگۈچ مىكروفوننى ئىشلىتەلمەيدۇ.',
-  'canvas.translation.wsError':
-    'تەرجىمە ئۇلىنىشى مەغلۇپ بولدى ، تور ۋە كىرىش ھالىتىنى تەكشۈرۈپ بېقىڭ.',
+  'canvas.translation.wsError': 'تەرجىمە ئۇلىنىشى مەغلۇپ بولدى ، تور ۋە كىرىش ھالىتىنى تەكشۈرۈپ بېقىڭ.',
   'canvas.translation.genericError': 'تەرجىمە خاتالىقى',
   'canvas.translation.start': 'تەرجىمىنى باشلاڭ',
   'canvas.translation.stop': 'تەرجىمىنى توختىتىڭ',
   'canvas.topBar.snapshotRecallTooltip': 'رەسىمنى ئەسلىگە كەلتۈرۈش {n}',
   'canvas.topBar.snapshotRecallTitle': 'رەسىمنى ئەسلىگە كەلتۈرۈڭ',
-  'canvas.topBar.snapshotRecallConfirm':
-    'رەسىمنى ئەسلىگە كەلتۈرۈش {n}? نۆۋەتتىكى ئۆزگىرىشلەر ئالماشتۇرۇلىدۇ.',
+  'canvas.topBar.snapshotRecallConfirm': 'رەسىمنى ئەسلىگە كەلتۈرۈش {n}? نۆۋەتتىكى ئۆزگىرىشلەر ئالماشتۇرۇلىدۇ.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'ئەسلىگە كەل',
   'canvas.topBar.snapshotRecallCancelBtn': 'بىكار قىلىش',
   'canvas.topBar.snapshotRecallHistory': 'ئەسلىگە كەلتۈرۈشتىن بۇرۇن Snapshot {n}',
   'canvas.topBar.snapshotRecallFailed': 'سۈرەتنى ئەسلىگە كەلتۈرۈش مەغلۇب بولدى ، قايتا سىناڭ',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'سىنبەلگىنى ئاۋۋال رەسىم ئامبىرىغا ساقلاڭ ، ئاندىن رەسىمنى ئەسلىگە كەلتۈرۈڭ.',
+  'canvas.topBar.snapshotRecallNoDiagram': 'سىنبەلگىنى ئاۋۋال رەسىم ئامبىرىغا ساقلاڭ ، ئاندىن رەسىمنى ئەسلىگە كەلتۈرۈڭ.',
   'canvas.topBar.snapshotRecallNoType': 'سىنبەلگە تىپى تېخى تەييار ئەمەس ، كېيىن قايتا سىناڭ.',
   'canvas.topBar.snapshotDeleted': 'ئۆچۈرۈلگەن رەسىم {n}',
   'canvas.topBar.snapshotDeleteFailed': 'رەسىمنى ئۆچۈرەلمىدى ، قايتا سىناڭ',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'رەسىمنى ئەسلىگە كەلتۈرۈش ئۈچۈن چېكىڭ {n} · Ctrl + چېكىپ ئۆچۈرۈڭ',
+  'canvas.topBar.snapshotBadgeTooltip': 'رەسىمنى ئەسلىگە كەلتۈرۈش ئۈچۈن چېكىڭ {n} · Ctrl + چېكىپ ئۆچۈرۈڭ',
   'canvas.topBar.snapshotRecallingTooltip': 'رەسىمنى ئەسلىگە كەلتۈرۈش {n}…',
   'canvas.zoomControls.exitFullscreen': 'تولۇق ئېكراندىن چىقىڭ',
   'canvas.zoomControls.fitCanvas': 'كانايغا ماسلاشتۇرۇڭ',
@@ -954,8 +869,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'شۆبە',
   'canvas.mindMapSlideOverlay.region': 'تام تەسۋىرنى كونترول قىلىش',
   'canvas.mindMapSlideOverlay.progress': 'سىيرىلما ئىلگىرىلەش ، چېكىش ئۈچۈن چېكىڭ',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'كاناينى چېكىڭ ياكى بوشلۇق / → كېيىنكى بەتنى بېسىڭ · ← ئالدىنقى بەت · Home / End Home / End Page · Esc تام تەسۋىردىن چېكىنىش',
+  'canvas.mindMapSlideOverlay.shortcuts': 'كاناينى چېكىڭ ياكى بوشلۇق / → كېيىنكى بەتنى بېسىڭ · ← ئالدىنقى بەت · Home / End Home / End Page · Esc تام تەسۋىردىن چېكىنىش',
   'canvas.mindMapSlideOverlay.exit': 'تام تەسۋىردىن چېكىنىش',
   'canvas.mindMapSlideOverlay.collapse': 'كونترول بالدىقىنى يىمىرىڭ',
   'canvas.mindMapSlideOverlay.expand': 'كونترول بالدىقىنى كېڭەيتىڭ',
@@ -966,15 +880,11 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'تور ھەمكارلىقىنى تاقاش',
   'canvasPage.collaborationFooter': 'تور ھەمكارلىقى',
   'canvasPage.collaborationFooterOwner': '{username} ئۈچۈن تور ھەمكارلىقى',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    '{username} نىڭ «{diagramTitle}» بىرىكمە سىنبەلگىسى',
+  'canvasPage.collaborationFooterOwnerDiagram': '{username} نىڭ «{diagramTitle}» بىرىكمە سىنبەلگىسى',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」 تور ھەمكارلىقى',
-  'canvasPage.collaborationFooterSchool':
-    'مەكتەپ ئىچىدىكى ھەمكارلىق داۋاملىشىۋاتىدۇ - خىزمەتداشلار سۆھبەت تىزىملىكىدىن قاتناشسا بولىدۇ.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'مەكتەپنىڭ ھەمكارلىقى «{diagramTitle}» داۋاملىشىۋاتىدۇ - خىزمەتداشلار سۆھبەت تىزىملىكىدىن قاتناشسا بولىدۇ.',
-  'canvasPage.collabRoomIdleEnding':
-    'سىنبەلگە ھەمكارلىقى {seconds} سېكۇنت ئەتراپىدا بىكار تۇرغاندىن كېيىن ئاپتوماتىك ئاخىرلىشىدۇ - سىنبەلگىلەرنى تەھرىرلەشنى كېچىكتۈرگىلى بولىدۇ',
+  'canvasPage.collaborationFooterSchool': 'مەكتەپ ئىچىدىكى ھەمكارلىق داۋاملىشىۋاتىدۇ - خىزمەتداشلار سۆھبەت تىزىملىكىدىن قاتناشسا بولىدۇ.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'مەكتەپنىڭ ھەمكارلىقى «{diagramTitle}» داۋاملىشىۋاتىدۇ - خىزمەتداشلار سۆھبەت تىزىملىكىدىن قاتناشسا بولىدۇ.',
+  'canvasPage.collabRoomIdleEnding': 'سىنبەلگە ھەمكارلىقى {seconds} سېكۇنت ئەتراپىدا بىكار تۇرغاندىن كېيىن ئاپتوماتىك ئاخىرلىشىدۇ - سىنبەلگىلەرنى تەھرىرلەشنى كېچىكتۈرگىلى بولىدۇ',
   'conceptMap.focus.noResult': 'ھېچقانداق نەتىجە يوق',
   'conceptMap.focus.validationRequestFailed': 'دەلىللەش تەلىپى مەغلۇپ بولدى',
   'diagram.aiGenerating': 'AI ...',
@@ -1005,8 +915,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'تۈگۈن ئىقتىدارىنى قوشۇش تەتقىق قىلىنىۋاتىدۇ',
   'diagram.contextMenu.paste': 'چاپلاش',
   'diagram.contextMenu.warningCreateDiagramFirst': 'ئالدى بىلەن سىنبەلگە قۇرۇڭ',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'ئالدى بىلەن ئوخشاشلىق ياكى پەرق تۈگۈنىنى تاللاڭ',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'ئالدى بىلەن ئوخشاشلىق ياكى پەرق تۈگۈنىنى تاللاڭ',
   'diagram.defaultNewConcept': 'يېڭى ئۇقۇم',
   'diagram.dimension.classificationAz': 'تۈرگە ئايرىش ئاساسى',
   'diagram.dimension.classificationEn': 'تۈرگە ئايرىش ئاساسى',
@@ -1031,47 +940,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'قورال ستونىنى يىمىرىڭ',
   'canvas.mindMapSideToolbar.outline': 'قاتلاملىق سىزىق',
   'canvas.mindMapSideToolbar.waterfall': 'سۈنئىي ئەقىل',
-  'canvas.mindMapWaterfall.panelHint':
-    'تارماق تەكلىپلەرنى ھاسىل قىلىش ئۈچۈن تۈگۈننى تاللاڭ ۋە ئۇلارنى كانايغا سۆرەپ قىستۇرۇڭ.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'تېخى تەكلىپ يوق ، ئالدى بىلەن كانايدىكى تۈگۈننى تاللاڭ ياكى چېكىپ قايتا ھاسىل قىلىڭ.',
-  'canvas.mindMapWaterfall.dragHint':
-    'كۆپ تاللاشنى چېكىپ خەرىتە تۈگۈنىگە سۆرەپ قىستۇرۇڭ. ئۇنى بوش ئورۇنغا سۆرەپ بىرىنچى دەرىجىلىك تارماق قىلىپ قوشۇڭ.',
-  'canvas.mindMapWaterfall.historyAddFromPalette':
-    'سۈنئىي ئەقىلنىڭ زېھىن سىناشتىكى تۈگۈنلەرنى سۆرەپ كىرىڭ',
-  'canvas.mindMapOneSentence.intro':
-    'تېمىنى كىرگۈزۈڭ ياكى شاخ سانى ، تۈرگە ئايرىش ئۆلچىمى ، قەدەم باسقۇچلىرى قاتارلىق قۇرۇلما تەلەپلىرىنى تەسۋىرلەڭ.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'مەسىلەن: بېيجىڭ ئۈچ كۈنلۈك ساياھەت پىلانى ، كىيىم-كېچەك ، يېمەكلىك ، ياتاق ۋە قاتناشتىن ئىبارەت تۆت تارماق',
+  'canvas.mindMapWaterfall.panelHint': 'تارماق تەكلىپلەرنى ھاسىل قىلىش ئۈچۈن تۈگۈننى تاللاڭ ۋە ئۇلارنى كانايغا سۆرەپ قىستۇرۇڭ.',
+  'canvas.mindMapWaterfall.emptyHint': 'تېخى تەكلىپ يوق ، ئالدى بىلەن كانايدىكى تۈگۈننى تاللاڭ ياكى چېكىپ قايتا ھاسىل قىلىڭ.',
+  'canvas.mindMapWaterfall.dragHint': 'كۆپ تاللاشنى چېكىپ خەرىتە تۈگۈنىگە سۆرەپ قىستۇرۇڭ. ئۇنى بوش ئورۇنغا سۆرەپ بىرىنچى دەرىجىلىك تارماق قىلىپ قوشۇڭ.',
+  'canvas.mindMapWaterfall.historyAddFromPalette': 'سۈنئىي ئەقىلنىڭ زېھىن سىناشتىكى تۈگۈنلەرنى سۆرەپ كىرىڭ',
+  'canvas.mindMapOneSentence.intro': 'تېمىنى كىرگۈزۈڭ ياكى شاخ سانى ، تۈرگە ئايرىش ئۆلچىمى ، قەدەم باسقۇچلىرى قاتارلىق قۇرۇلما تەلەپلىرىنى تەسۋىرلەڭ.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'مەسىلەن: بېيجىڭ ئۈچ كۈنلۈك ساياھەت پىلانى ، كىيىم-كېچەك ، يېمەكلىك ، ياتاق ۋە قاتناشتىن ئىبارەت تۆت تارماق',
   'canvas.mindMapOneSentence.examplesTitle': 'تەۋسىيە قىلىنغان ئىلھام',
   'canvas.mindMapOneSentence.generateButton': 'ھاسىل قىلىشنى باشلاڭ',
-  'canvas.mindMapOneSentence.example1':
-    'بېيجىڭ ئۈچ كۈنلۈك ساياھەت پىلانى ، كىيىم-كېچەك ، يېمەكلىك ، ياتاق ۋە قاتناشتىن ئىبارەت تۆت تارماق',
-  'canvas.mindMapOneSentence.example2':
-    'SWOT ئارقىلىق «يېڭى مەھسۇلات ئېلان قىلىش» نى تەھلىل قىلىڭ: كۈچلۈكلۈك ، ئاجىزلىق ، پۇرسەت ، تەھدىد',
-  'canvas.mindMapOneSentence.example3':
-    'باشلانغۇچ مەكتەپ پەن سىنىپى «سۇنىڭ ئۈچ خىل ئۆزگىرىشى» ، ئاددىي تىل ، ھەر بىر سۆز 6 سۆزدىن ئېشىپ كەتمەيدۇ',
+  'canvas.mindMapOneSentence.example1': 'بېيجىڭ ئۈچ كۈنلۈك ساياھەت پىلانى ، كىيىم-كېچەك ، يېمەكلىك ، ياتاق ۋە قاتناشتىن ئىبارەت تۆت تارماق',
+  'canvas.mindMapOneSentence.example2': 'SWOT ئارقىلىق «يېڭى مەھسۇلات ئېلان قىلىش» نى تەھلىل قىلىڭ: كۈچلۈكلۈك ، ئاجىزلىق ، پۇرسەت ، تەھدىد',
+  'canvas.mindMapOneSentence.example3': 'باشلانغۇچ مەكتەپ پەن سىنىپى «سۇنىڭ ئۈچ خىل ئۆزگىرىشى» ، ئاددىي تىل ، ھەر بىر سۆز 6 سۆزدىن ئېشىپ كەتمەيدۇ',
   'canvas.mindMapOneSentence.suggestion.add_node': 'جۇڭگونىڭ تارمىقىنى قوشۇڭ',
-  'canvas.mindMapOneSentence.suggestion.update_node':
-    'ئىچىملىك ​​ئانالىزىنى ئىچىملىك ​​ئانالىزىغا ئۆزگەرتىڭ',
+  'canvas.mindMapOneSentence.suggestion.update_node': 'ئىچىملىك ​​ئانالىزىنى ئىچىملىك ​​ئانالىزىغا ئۆزگەرتىڭ',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': '2.1 نى يېشىل چايغا ئۆزگەرتىڭ',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'نومۇرنى ئاكتىپلىغاندىن كېيىن «2.1 گە ئۆزگەرتىش ...» «2-نومۇرنى ...» گە ئۆزگەرتەلەيسىز.',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'نومۇرنى ئاكتىپلىغاندىن كېيىن «2.1 گە ئۆزگەرتىش ...» «2-نومۇرنى ...» گە ئۆزگەرتەلەيسىز.',
   'canvas.mindMapOneSentence.suggestion.update_center': 'تېما چايغا ئۆزگەرتىلدى',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'ئىچىملىك ​​ئانالىز تارمىقىنى ئۆچۈرۈڭ',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'جۇڭگونىڭ تارمىقىنى تاماملاڭ',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'خەرىتىنى تاماملىشىمغا ياردەملىشىڭ',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'كەسپىي مەزمۇننى ئادەتتىكى ، باشلانغۇچ مەكتەپ ، تولۇقسىز ئوتتۇرا مەكتەپ ، تولۇق ئوتتۇرا مەكتەپ ، ئالىي مەكتەپ ، چوڭلار ياكى مۇتەخەسسىسلەرگە ئۆزگەرتىڭ',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'كەسپىي مەزمۇن {level} غا ئۆزگەرتىلدى',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'يەتتىنچى دەرىجە ئاستىدىكى «كەسپىي مەزمۇن» بىلەن بىردەك',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'سان ، خەنزۇچە ، چەمبىرەك ، ھەرپ ياكى باب نومۇرىنى قوزغىتىڭ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'كەسپىي مەزمۇننى ئادەتتىكى ، باشلانغۇچ مەكتەپ ، تولۇقسىز ئوتتۇرا مەكتەپ ، تولۇق ئوتتۇرا مەكتەپ ، ئالىي مەكتەپ ، چوڭلار ياكى مۇتەخەسسىسلەرگە ئۆزگەرتىڭ',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'كەسپىي مەزمۇن {level} غا ئۆزگەرتىلدى',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'يەتتىنچى دەرىجە ئاستىدىكى «كەسپىي مەزمۇن» بىلەن بىردەك',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'سان ، خەنزۇچە ، چەمبىرەك ، ھەرپ ياكى باب نومۇرىنى قوزغىتىڭ',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} نومۇرىنى قوزغىتىڭ',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'سىز «رەقەملىك نومۇرنى قوزغىتىش» «خەنزۇچە نومۇرنى قوزغىتىش» دېسىڭىز بولىدۇ.',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'سىز «رەقەملىك نومۇرنى قوزغىتىش» «خەنزۇچە نومۇرنى قوزغىتىش» دېسىڭىز بولىدۇ.',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'سان',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'خەنزۇچە',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'چەمبىرەك',
@@ -1081,8 +974,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'يوشۇرۇن نومۇر',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'جۇڭگونىڭ بۇ تارمىقىنى چۈشەندۈرۈڭ',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'بۇ تۈگۈننى تونۇشتۇرۇڭ',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'سىز «جۇڭگونى چۈشەندۈرۈڭ» ۋە «بۇ تۈگۈننى تونۇشتۇرۇڭ» دېيەلەيسىز تۈگۈننى تاللىغاندىن كېيىن ، «بۇنى تونۇشتۇرۇڭ» دېسىڭىزمۇ بولىدۇ.',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'سىز «جۇڭگونى چۈشەندۈرۈڭ» ۋە «بۇ تۈگۈننى تونۇشتۇرۇڭ» دېيەلەيسىز تۈگۈننى تاللىغاندىن كېيىن ، «بۇنى تونۇشتۇرۇڭ» دېسىڭىزمۇ بولىدۇ.',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'تۈگۈن مەشغۇلات قوللانمىسى',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'تۈگۈن مەشغۇلات قوللانمىسىنى يىمىرىڭ',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'ئىسمى بىلەن',
@@ -1093,82 +985,52 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'ئاۋاز كىرگۈزۈش',
   'canvas.mindMapOneSentence.photoButton': 'رەسىملەرنى يۈكلەڭ',
   'canvas.mindMapOneSentence.photoUserBubble': 'Os Photos',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'رەسىمنى يوللاشتىن بۇرۇن سىنبەلگىنى رەسىم ئامبىرىغا ساقلاڭ.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'رەسىمنى يوللاشتىن بۇرۇن سىنبەلگىنى رەسىم ئامبىرىغا ساقلاڭ.',
   'canvas.mindMapOneSentence.photoInvalidType': 'JPG ، PNG ياكى WebP رەسىمىنى تاللاڭ.',
   'canvas.mindMapOneSentence.photoTooLarge': 'رەسىم بەك چوڭ ، ئەڭ چوڭ بولغاندا 10MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'ئەقىل خەرىتىسى',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'قولدا سىزىلغان ئەقىل خەرىتىسى «{topic}» بايقالدى. كانايغا قايتا قۇرۇلدى ، ھۆججەت قىسقىچە مەزمۇنى قۇرۇلدى.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'قولدا سىزىلغان ئەقىل خەرىتىسى «{topic}» بايقالدى. يەرلىك كانايدا قايتا قۇرۇلدى ، ھۆججەت خۇلاسىسى ئۈچۈن قۇرۇلدى. رەسىم ئامبىرىنى ماسلاشتۇرۇش تاماملانمىدى ، ساقلاڭ ياكى قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'ئېتىراپ قىلىنغان رەسىم تېكىستى:\n{excerpt}\n\nتولۇق تېكىست ھۆججەت خۇلاسىسىدە ساقلاندى.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'قولدا سىزىلغان ئەقىل خەرىتىسى «{topic}» بايقالدى. كانايغا قايتا قۇرۇلدى ، ھۆججەت قىسقىچە مەزمۇنى قۇرۇلدى.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'قولدا سىزىلغان ئەقىل خەرىتىسى «{topic}» بايقالدى. يەرلىك كانايدا قايتا قۇرۇلدى ، ھۆججەت خۇلاسىسى ئۈچۈن قۇرۇلدى. رەسىم ئامبىرىنى ماسلاشتۇرۇش تاماملانمىدى ، ساقلاڭ ياكى قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'ئېتىراپ قىلىنغان رەسىم تېكىستى:\n{excerpt}\n\nتولۇق تېكىست ھۆججەت خۇلاسىسىدە ساقلاندى.',
   'canvas.mindMapOneSentence.photoFailed': 'رەسىمنى بىر تەرەپ قىلغىلى بولمايدۇ.',
-  'canvas.mindMapOneSentence.micDenied':
-    'مىكروفون ئىشلەتكىلى بولمايدۇ ، توركۆرگۈ ئىجازەتنامىسىنى تەكشۈرۈپ بېقىڭ',
+  'canvas.mindMapOneSentence.micDenied': 'مىكروفون ئىشلەتكىلى بولمايدۇ ، توركۆرگۈ ئىجازەتنامىسىنى تەكشۈرۈپ بېقىڭ',
   'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
   'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'ياخشىمۇسىز ، قايسى ئەقىل دىئاگراممىسىنى سىزىشنى خالايدىغانلىقىڭىزنى سۆزلەپ بېرىڭ ، ياكى كېيىن ئۆزگەرتىشىڭىزگە ياردەم بېرەي.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'ياخشىمۇسىز ، قايسى ئەقىل دىئاگراممىسىنى سىزىشنى خالايدىغانلىقىڭىزنى سۆزلەپ بېرىڭ ، ياكى كېيىن ئۆزگەرتىشىڭىزگە ياردەم بېرەي.',
   'canvas.mindMapOneSentence.switchDiagramType': 'بولىدۇ ، {type} غا ئالماشتۇرۇڭ…',
   'canvas.mindMapOneSentence.kittyGenerating': 'بولىدۇ ، خەرىتە ھاسىل قىلىش ...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'خەرىتە ھاسىل قىلىندى. شاخ ياكى تۈگۈننى ئۆزگەرتىش ئۈچۈن داۋاملىق خەت يېزىڭ.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'خەرىتە ھاسىل قىلىش مەغلۇب بولدى ، قايتا سىناڭ ياكى چۈشەندۈرۈشنى تەڭشەڭ.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'ئۆزگەرتىشنى تاماملىيالمىدى ، باشقا سۆز بىلەن قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'بۇ ئۆزگەرتىش كانايغا تەسىر كۆرسىتەلمىدى (ئۇنىڭ ۋاقتى توشقان بولۇشى مۇمكىن ياكى ئۆزگەرمەسلىكى مۇمكىن) ، قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvas بۇ ئۆزگىرىشنى جەزملەشتۈرەلمىدى ، خەرىتە بۇرۇنقىدەكلا قالدى.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'يەرلىك ھۆججەت ئۆزگەرتىلدى ، ئەمما ماس قەدەملەش مەغلۇب بولدى. كېيىن قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Canvas ماسقەدەملەش مەغلۇپ بولدى ، كېيىن قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Canvas ماس قەدەملەش مەغلۇب بولدى ({detail}) ، كېيىن قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'خەرىتە ھاسىل قىلىنىۋاتىدۇ ، ئۆزگەرتىشتىن بۇرۇن تاماملانغۇچە ساقلاڭ.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    '{models} نىڭ نەتىجىسى يەنىلا بارلىققا كېلىۋاتىدۇ ، تەلىپىڭىز تاماملانغاندىن كېيىن ئاپتوماتىك ئىجرا بولىدۇ.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'باشقا مودېللارنىڭ نەتىجىسى يەنىلا بارلىققا كېلىۋاتىدۇ ، تەلىپىڭىز تاماملانغاندىن كېيىن ئاپتوماتىك ئىجرا بولىدۇ.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'باشقا مودېللار تاماملىنىپ ، تەلىپىڭىزنى ئىجرا قىلىشنى داۋاملاشتۇرۇۋاتىدۇ ...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'خەرىتە ھاسىل قىلىندى. شاخ ياكى تۈگۈننى ئۆزگەرتىش ئۈچۈن داۋاملىق خەت يېزىڭ.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'خەرىتە ھاسىل قىلىش مەغلۇب بولدى ، قايتا سىناڭ ياكى چۈشەندۈرۈشنى تەڭشەڭ.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'ئۆزگەرتىشنى تاماملىيالمىدى ، باشقا سۆز بىلەن قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'بۇ ئۆزگەرتىش كانايغا تەسىر كۆرسىتەلمىدى (ئۇنىڭ ۋاقتى توشقان بولۇشى مۇمكىن ياكى ئۆزگەرمەسلىكى مۇمكىن) ، قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas بۇ ئۆزگىرىشنى جەزملەشتۈرەلمىدى ، خەرىتە بۇرۇنقىدەكلا قالدى.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'يەرلىك ھۆججەت ئۆزگەرتىلدى ، ئەمما ماس قەدەملەش مەغلۇب بولدى. كېيىن قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Canvas ماسقەدەملەش مەغلۇپ بولدى ، كېيىن قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Canvas ماس قەدەملەش مەغلۇب بولدى ({detail}) ، كېيىن قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'خەرىتە ھاسىل قىلىنىۋاتىدۇ ، ئۆزگەرتىشتىن بۇرۇن تاماملانغۇچە ساقلاڭ.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} نىڭ نەتىجىسى يەنىلا بارلىققا كېلىۋاتىدۇ ، تەلىپىڭىز تاماملانغاندىن كېيىن ئاپتوماتىك ئىجرا بولىدۇ.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'باشقا مودېللارنىڭ نەتىجىسى يەنىلا بارلىققا كېلىۋاتىدۇ ، تەلىپىڭىز تاماملانغاندىن كېيىن ئاپتوماتىك ئىجرا بولىدۇ.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'باشقا مودېللار تاماملىنىپ ، تەلىپىڭىزنى ئىجرا قىلىشنى داۋاملاشتۇرۇۋاتىدۇ ...',
   'canvas.mindMapOneSentence.requestQueued': 'ئۆچىرەتتە تۇرۇش',
   'canvas.mindMapOneSentence.requestFailed': 'تاماملانمىدى',
   'canvas.mindMapOneSentence.kittyEditAccessDenied': 'ھازىر بۇ خەرىتىنى ئۆزگەرتىش ھوقۇقىڭىز يوق.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'خەرىتە يېڭىلاندى ، بۇ ئۆزگەرتىش ۋاقتى توشتى. ئۆزگەرتىشىڭىزنى قايتا بايان قىلىڭ.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'بۇ ئۆزگەرتىش ۋاقتى ئۆتۈپ كەتتى ، خەرىتە يېڭىلانمىغان بولۇشى مۇمكىن. قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'تەھرىرلىگىلى بولىدىغان كاناينى ھازىرچە تاپقىلى بولمايدۇ. كاناينىڭ ئوچۇق ئىكەنلىكىنى جەزملەشتۈرۈڭ ۋە قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'كەچۈرۈڭ ، تۈگۈننى قوشقىلى بولمىدى. ئىسىمنى جەزملەشتۈرۈڭ ۋە قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'كەچۈرۈڭ ، تۈگۈننى ئۆزگەرتىشكە بولمايدۇ. ئىسىمنى جەزملەشتۈرۈڭ ۋە قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'خەرىتە يېڭىلاندى ، بۇ ئۆزگەرتىش ۋاقتى توشتى. ئۆزگەرتىشىڭىزنى قايتا بايان قىلىڭ.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'بۇ ئۆزگەرتىش ۋاقتى ئۆتۈپ كەتتى ، خەرىتە يېڭىلانمىغان بولۇشى مۇمكىن. قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'تەھرىرلىگىلى بولىدىغان كاناينى ھازىرچە تاپقىلى بولمايدۇ. كاناينىڭ ئوچۇق ئىكەنلىكىنى جەزملەشتۈرۈڭ ۋە قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'كەچۈرۈڭ ، تۈگۈننى قوشقىلى بولمىدى. ئىسىمنى جەزملەشتۈرۈڭ ۋە قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'كەچۈرۈڭ ، تۈگۈننى ئۆزگەرتىشكە بولمايدۇ. ئىسىمنى جەزملەشتۈرۈڭ ۋە قايتا سىناڭ.',
   'canvas.mindMapOneSentence.kittyEditCenterFailed': 'كەچۈرۈڭ ، تېما يېڭىلانمىدى. قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'كەچۈرۈڭ ، تۈگۈننى ئۆچۈرگىلى بولمايدۇ. ئىسىمنى جەزملەشتۈرۈڭ ۋە قايتا سىناڭ.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'كەچۈرۈڭ ، بۇ تارماقنىڭ ئاپتوماتىك تاماملىنىشى يوق. سىز يەنە «ئاپتوماتىك تولۇق» دېيەلەيسىز.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'كەچۈرۈڭ ، تۈگۈننى ئۆچۈرگىلى بولمايدۇ. ئىسىمنى جەزملەشتۈرۈڭ ۋە قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'كەچۈرۈڭ ، بۇ تارماقنىڭ ئاپتوماتىك تاماملىنىشى يوق. سىز يەنە «ئاپتوماتىك تولۇق» دېيەلەيسىز.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'بۇ شاخ تاماملاندى.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'بۇ شاخلار تاماملاندى.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'بەزى شاخلار پۈتكەن ، يەنە بەزىلىرى تاماملانمىغان. سىز يەنە «ئاپتوماتىك تولۇق» دېيەلەيسىز.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'بەزى شاخلار پۈتكەن ، يەنە بەزىلىرى تاماملانمىغان. سىز يەنە «ئاپتوماتىك تولۇق» دېيەلەيسىز.',
   'canvas.mindMapOneSentence.kittyWorking': 'ماقۇل ، بىر تەرەپ قىلىش ...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'ھازىر كانۋاس كىتتىغا ئۇلىنالمايدۇ. خەرىتىنىڭ كومپيۇتېردا ئوچۇق ئىكەنلىكىنى جەزملەشتۈرۈڭ ھەمدە قايتا سىناڭ.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'ھازىر كانۋاس كىتتىغا ئۇلىنالمايدۇ. خەرىتىنىڭ كومپيۇتېردا ئوچۇق ئىكەنلىكىنى جەزملەشتۈرۈڭ ھەمدە قايتا سىناڭ.',
   'canvas.mindMapOneSentence.clarifyChoices': 'بىرنى تاللاڭ',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'يان تېلېفون Kitty بايقالدى ۋە بۇ رەسىمگە ئۇلىنىۋاتىدۇ. يانفونىڭىزدا سۆزلەش ياكى يېزىش ئۈچۈن بېسىڭ. كومپيۇتېردا يېزىش توختىتىلىدۇ.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'كىتتى يان تېلېفونىدا يەنە بىر خەرىتە ئاچتى. ئۇنى تېلېفونىڭىزدا ماسقەدەملەڭ ياكى خەرىتىنى بۇ يەردىن ئېچىڭ.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'يان تېلېفون Kitty بايقالدى ۋە بۇ رەسىمگە ئۇلىنىۋاتىدۇ. يانفونىڭىزدا سۆزلەش ياكى يېزىش ئۈچۈن بېسىڭ. كومپيۇتېردا يېزىش توختىتىلىدۇ.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'كىتتى يان تېلېفونىدا يەنە بىر خەرىتە ئاچتى. ئۇنى تېلېفونىڭىزدا ماسقەدەملەڭ ياكى خەرىتىنى بۇ يەردىن ئېچىڭ.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'تېلېفونىڭىزغا كىتتى كىرگۈزۈڭ…',
   'canvas.mindMapNodeExplain.titleFallback': 'تۈگۈن چۈشەندۈرۈش',
   'canvas.mindMapNodeExplain.requestFailed': 'ھازىرچە چۈشەندۈرۈشكە ئامالسىز ، كېيىن قايتا سىناڭ.',
@@ -1188,22 +1050,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'پاراڭ تارىخى',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'ھۆججەت يوللاش',
   'canvas.mindMapDocumentSummary.tabPaste': 'تېكىست چاپلاش',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'قەغەز ، خاتىرە ياكى يىغىن خاتىرىسىگە چاپلاڭ ، بىز قۇرۇلمىنى ئىنچىكە پىششىقلاپ ، ئەقىل خەرىتىسىنى ھاسىل قىلىمىز.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'قەغەز ، خاتىرە ياكى يىغىن خاتىرىسىگە چاپلاڭ ، بىز قۇرۇلمىنى ئىنچىكە پىششىقلاپ ، ئەقىل خەرىتىسىنى ھاسىل قىلىمىز.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'پاراڭ تارىخى',
-  'canvas.mindMapDocumentSummary.intro':
-    'يادرولۇق نۇقتىلارنى ئېنىقلاپ ، تېخىمۇ توغرا ئەقىل خەرىتىسىنى ھاسىل قىلىش',
+  'canvas.mindMapDocumentSummary.intro': 'يادرولۇق نۇقتىلارنى ئېنىقلاپ ، تېخىمۇ توغرا ئەقىل خەرىتىسىنى ھاسىل قىلىش',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'ھۆججەت يوللاش ئۈچۈن چېكىڭ',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'PDF ، Word ، PPT ، Excel ، تېكىست ، رەسىم ، ئاۋازنى قوللايدۇ. پەقەت چىقىرىۋېتىلگەن Markdown ساقلاپ قېلىندى',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'PDF ، Word ، PPT ، Excel ، تېكىست ، رەسىم ، ئاۋازنى قوللايدۇ. پەقەت چىقىرىۋېتىلگەن Markdown ساقلاپ قېلىندى',
   'canvas.mindMapDocumentSummary.invalidFileType': 'بۇ ھۆججەت تىپى قوللىمايدۇ',
   'canvas.mindMapDocumentSummary.saveContent': 'مەزمۇننى ساقلاڭ',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'تۇتۇپ ساقلاڭ',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'تور مەزمۇنلىرىنى ئۆمىلەش ...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'ئاممىۋى تور بەت ئۇلانمىسىنى چاپلاڭ ، بىز پۈتۈن كۈچىمىز بىلەن تېكىستنى ئۆمىلەپ Markdown قىلىپ ساقلايمىز.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'ئۇلىنىشنى بىۋاسىتە چاپلاش مۇلازىمېتىر تەرىپىدىن ئۆمىلەيدۇ ، كىرىش ھالىتىڭىزنى ئىشلەتكىلى بولمايدۇ. كىرىش ياكى ئىجازەت تەلەپ قىلىدىغان بەزى بەتلەر تولۇق تۇتۇلماسلىقى مۇمكىن. تولۇق تور بەت رەسىمى ئۈچۈن Chrome كېڭەيتىلمىسىنى ئىشلىتىڭ.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'ئاممىۋى تور بەت ئۇلانمىسىنى چاپلاڭ ، بىز پۈتۈن كۈچىمىز بىلەن تېكىستنى ئۆمىلەپ Markdown قىلىپ ساقلايمىز.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'ئۇلىنىشنى بىۋاسىتە چاپلاش مۇلازىمېتىر تەرىپىدىن ئۆمىلەيدۇ ، كىرىش ھالىتىڭىزنى ئىشلەتكىلى بولمايدۇ. كىرىش ياكى ئىجازەت تەلەپ قىلىدىغان بەزى بەتلەر تولۇق تۇتۇلماسلىقى مۇمكىن. تولۇق تور بەت رەسىمى ئۈچۈن Chrome كېڭەيتىلمىسىنى ئىشلىتىڭ.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Chrome كېڭەيتىلمىسىنى چۈشۈرۈڭ',
   'canvas.mindMapDocumentSummary.statusExtracting': 'ئېلىش…',
   'canvas.mindMapDocumentSummary.stageStarting': 'تەييارلىقتا…',
@@ -1212,22 +1069,17 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'رەسىم تېكىستىنى تونۇش ...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'ئاۋاز خاتىرىلەش…',
   'canvas.mindMapDocumentSummary.stageStoring': 'ئېلىش نەتىجىسىنى تېجەش…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'قايتا يۈكلەش بۇ رەسىمنىڭ نۆۋەتتىكى بىردىنبىر مەنبەسىنىڭ ئورنىنى ئالىدۇ',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'قايتا يۈكلەش بۇ رەسىمنىڭ نۆۋەتتىكى بىردىنبىر مەنبەسىنىڭ ئورنىنى ئالىدۇ',
   'canvas.mindMapDocumentSummary.fromSource': '{name} دىن',
   'canvas.mindMapDocumentSummary.deleteSource': 'مەنبەنى ئۆچۈرۈڭ',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'مەنبە ئۆچۈرۈلۈپ قايتا يۈكلەشكە بولىدۇ',
   'canvas.mindMapDocumentSummary.extractStarted': 'مەزمۇن چىقىرىش ...',
   'canvas.mindMapDocumentSummary.extractFailed': 'بۇ ھۆججەتتىن تېكىست چىقىرالمىدى',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown تەييار. ئەقىل خەرىتىسى ھاسىل بولىدۇ ياكى مەنبەنى ئۆچۈرۈپ قايتا يۈكلىگىلى بولىدۇ.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'تور ئۇلانمىسىنى قايتا يوللاش ، چاپلاش ياكى چاپلاشتىن بۇرۇن بۇ مەنبەنى ئۆچۈرۈڭ.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'ھۆججەت ئوقۇش قورالىنى چۈشۈرۈڭ ، جۈپلەش كودىنى كىرگۈزۈڭ ۋە WeChat ياكى DingTalk پاراڭلىشىش تارىخىنى بۇ جەدۋەلگە ئەۋەتىڭ.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown تەييار. ئەقىل خەرىتىسى ھاسىل بولىدۇ ياكى مەنبەنى ئۆچۈرۈپ قايتا يۈكلىگىلى بولىدۇ.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'تور ئۇلانمىسىنى قايتا يوللاش ، چاپلاش ياكى چاپلاشتىن بۇرۇن بۇ مەنبەنى ئۆچۈرۈڭ.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'ھۆججەت ئوقۇش قورالىنى چۈشۈرۈڭ ، جۈپلەش كودىنى كىرگۈزۈڭ ۋە WeChat ياكى DingTalk پاراڭلىشىش تارىخىنى بۇ جەدۋەلگە ئەۋەتىڭ.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'پاراڭلىشىش تارىخى قوبۇل قىلىندى',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'پاراڭلىشىش تارىخى ساقلانغان بولۇپ ، چېكىش ئارقىلىق ھاسىل قىلغىلى بولىدۇ',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'پاراڭلىشىش تارىخى ساقلانغان بولۇپ ، چېكىش ئارقىلىق ھاسىل قىلغىلى بولىدۇ',
   'canvas.mindMapDocumentSummary.corpusStatus': 'كۆرسەتكۈچ {completed} / {total} مەنبە',
   'canvas.mindMapDocumentSummary.noSources': 'ھازىرچە مەنبە يوق ، تۆۋەندىكى بەتكۈچكە قوشۇڭ.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'ھازىرچە ھېچقانداق ساندان قۇرۇلمىدى',
@@ -1238,140 +1090,103 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indexing…',
   'canvas.mindMapDocumentSummary.statusFailed': 'مەغلۇب',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'بىلىم بوشلۇقى قوزغىتىلمىدى',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'بىلىم بوشلۇقى ئىقتىدارى قوزغىتىلغاندا ھۆججەت خۇلاسىسى بار.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'بوغچىنى باغلاپ ، RAG نى ئەسلىگە كەلتۈرۈش ئۈچۈن ئالدى بىلەن دىئاگراممىنى ساقلاڭ.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'ھۆججەت ئوقۇش قورالىنى چۈشۈرۈڭ ، تۆۋەندىكى جۈپلەش كودىنى كىرگۈزۈڭ ۋە WeChat ياكى DingTalk پاراڭ خاتىرىسىنى بۇ ساندانغا ئەۋەتىڭ.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'بىلىم بوشلۇقى ئىقتىدارى قوزغىتىلغاندا ھۆججەت خۇلاسىسى بار.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'بوغچىنى باغلاپ ، RAG نى ئەسلىگە كەلتۈرۈش ئۈچۈن ئالدى بىلەن دىئاگراممىنى ساقلاڭ.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'ھۆججەت ئوقۇش قورالىنى چۈشۈرۈڭ ، تۆۋەندىكى جۈپلەش كودىنى كىرگۈزۈڭ ۋە WeChat ياكى DingTalk پاراڭ خاتىرىسىنى بۇ ساندانغا ئەۋەتىڭ.',
   'canvas.mindMapDocumentSummary.pairingCode': 'جۈپلەش كودى',
   'canvas.mindMapDocumentSummary.startPairingCode': 'جۈپلەش كودىغا ئېرىشىڭ',
   'canvas.mindMapDocumentSummary.pairingExpires': '{minutes} مىنۇت ئىچىدە ئىناۋەتلىك',
   'canvas.mindMapDocumentSummary.downloadReader': 'ھۆججەت ئوقۇش قورالى (Windows) نى چۈشۈرۈڭ',
   'canvas.mindMapDocumentSummary.chatWaiting': 'يوللاشنى ساقلاۋاتىدۇ…',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'پاراڭلىشىش تارىخى قوبۇل قىلىندى ۋە ساندانغا قوشۇلدى',
+  'canvas.mindMapDocumentSummary.chatReceived': 'پاراڭلىشىش تارىخى قوبۇل قىلىندى ۋە ساندانغا قوشۇلدى',
   'canvas.mindMapDocumentSummary.chatIndexing': 'پاراڭلىشىش تارىخىنى كۆرسەت ...',
   'canvas.mindMapDocumentSummary.chatDone': 'ساندانغا پاراڭلىشىش تارىخى قوشۇلدى',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'يۈكلەش ياكى كۆرسەتكۈچ مەغلۇپ بولدى ، جۈپلەش كودىنى يېڭىلاپ قايتا سىناڭ',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'يۈكلەش ياكى كۆرسەتكۈچ مەغلۇپ بولدى ، جۈپلەش كودىنى يېڭىلاپ قايتا سىناڭ',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'جۈپ كود قۇرالمىدى',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'جۈپلىشىش كودىنىڭ ۋاقتى توشتى ، يېڭى كودقا ئېرىشىش ئۈچۈن يېڭىلاڭ',
+  'canvas.mindMapDocumentSummary.chatExpired': 'جۈپلىشىش كودىنىڭ ۋاقتى توشتى ، يېڭى كودقا ئېرىشىش ئۈچۈن يېڭىلاڭ',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'جۈپلىشىش كودىنى يېڭىلاڭ',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'ھۆججەت خۇلاسە يىغىنىنى باشلىيالمىدى',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'رەسىم بەك چوڭ ، 10MB ئىچىدە ھۆججەت يۈكلەڭ',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'ئالدى بىلەن كەم دېگەندە بىر مەنبە قوشۇڭ ، ئاندىن «ھاسىل قىلىش» نى چېكىڭ',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'ئالدى بىلەن تور مەزمۇنىنى يوللاش ، چاپلاش ياكى ئۆمىلەش ، ئاندىن «ھاسىل قىلىش» نى چېكىڭ',
-  'canvas.mindMapDocumentSummary.collabDisabled':
-    'نەق مەيدان ھەمكارلىق جەريانىدا ئىشلەتكىلى بولمايدۇ',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'ئالدى بىلەن كەم دېگەندە بىر مەنبە قوشۇڭ ، ئاندىن «ھاسىل قىلىش» نى چېكىڭ',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'ئالدى بىلەن تور مەزمۇنىنى يوللاش ، چاپلاش ياكى ئۆمىلەش ، ئاندىن «ھاسىل قىلىش» نى چېكىڭ',
+  'canvas.mindMapDocumentSummary.collabDisabled': 'نەق مەيدان ھەمكارلىق جەريانىدا ئىشلەتكىلى بولمايدۇ',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'مەنبە ساندانغا قوشۇلدى',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'مەزمۇن ساقلاندى ، سىز چېكىپ ئەقىل خەرىتىسىنى ھاسىل قىلالايسىز',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'مەزمۇن ساقلاندى ، سىز چېكىپ ئەقىل خەرىتىسىنى ھاسىل قىلالايسىز',
   'canvas.mindMapDocumentSummary.ingestFailed': 'مەنبە قوشۇش مەغلۇب بولدى',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'يەرلىك ھۆججەتلەر:',
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Word ياكى PDF ھۆججەتلىرىنى يۈكلەش ئۈچۈن چېكىڭ',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'ھۆججەت مەزمۇنىنى ئاپتوماتىك تەھلىل قىلىپ ، قۇرۇلمىنى مۇكەممەللەشتۈرىمىز',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'ھۆججەت مەزمۇنىنى ئاپتوماتىك تەھلىل قىلىپ ، قۇرۇلمىنى مۇكەممەللەشتۈرىمىز',
   'canvas.mindMapDocumentSummary.pasteLabel': 'ياكى ئۇزۇن تېكىست خاتىرىسىنى بىۋاسىتە چاپلاڭ:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'ماقالە پارچىلىرى ، ئوقۇش خۇلاسىسى ، خىزمەت مۇنازىرە خاتىرىسى ، تەلەپ ھۆججەتلىرى قاتارلىقلارنى بۇ يەرگە ئەركىن چاپلىسىڭىز بولىدۇ. بىز ئۇنى قاتلاممۇ-قاتلام رەتلەپ چىقىمىز!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'ماقالە پارچىلىرى ، ئوقۇش خۇلاسىسى ، خىزمەت مۇنازىرە خاتىرىسى ، تەلەپ ھۆججەتلىرى قاتارلىقلارنى بۇ يەرگە ئەركىن چاپلىسىڭىز بولىدۇ. بىز ئۇنى قاتلاممۇ-قاتلام رەتلەپ چىقىمىز!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'رەسىم يوللاش:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'JPG ، PNG رەسىملىرىنى يۈكلەش ئۈچۈن چېكىڭ',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'قولدا سىزىلغان ئەقىل خەرىتىسى كانايغا ئاپتوماتىك قايتا قۇرۇلىدۇ. ئادەتتىكى رەسىملەر تېكىستنى چىقىرىۋالىدۇ.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'قولدا سىزىلغان ئەقىل خەرىتىسى ئېنىقلانغان ۋە قايتا ياسالغان',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'قولدا سىزىلغان ئەقىل خەرىتىسىنى تونۇش ...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'خاتىرە ئېكران ، ئاق دوسكا سۈرىتى ۋە سايىلەنگەن ھۆججەت قاتارلىق تېكىست بار رەسىملەرنى قوللايدۇ.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'قولدا سىزىلغان ئەقىل خەرىتىسى كانايغا ئاپتوماتىك قايتا قۇرۇلىدۇ. ئادەتتىكى رەسىملەر تېكىستنى چىقىرىۋالىدۇ.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'قولدا سىزىلغان ئەقىل خەرىتىسى ئېنىقلانغان ۋە قايتا ياسالغان',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'قولدا سىزىلغان ئەقىل خەرىتىسىنى تونۇش ...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'خاتىرە ئېكران ، ئاق دوسكا سۈرىتى ۋە سايىلەنگەن ھۆججەت قاتارلىق تېكىست بار رەسىملەرنى قوللايدۇ.',
   'canvas.mindMapDocumentSummary.removeImage': 'رەسىمنى ئۆچۈرۈڭ',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'تور ئۇلىنىشى:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'ئۇلانمىنى ماقالە ، بىلوگ ياكى خەۋەر بېتىگە چاپلاڭ',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'بىز تور بەتنىڭ تېكىستىنى ئۆمىلەپ ، ساندانغا مۇندەرىجە قوشىمىز.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'ئۇلانمىنى ماقالە ، بىلوگ ياكى خەۋەر بېتىگە چاپلاڭ',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'بىز تور بەتنىڭ تېكىستىنى ئۆمىلەپ ، ساندانغا مۇندەرىجە قوشىمىز.',
   'canvas.mindMapDocumentSummary.generateButton': 'ئەقىل خەرىتىسىنى ھاسىل قىلىڭ',
   'canvas.mindMapDocumentSummary.generateSuccess': 'ئەقىل خەرىتىسى بارلىققا كەلدى',
   'canvas.mindMapDocumentSummary.generateFailed': 'ئەۋلاد مەغلۇب بولدى ، كېيىن قايتا سىناڭ',
   'canvas.mindMapDocumentSummary.loadFailed': 'ھاسىل قىلىنغان خەرىتىنى يۈكلىيەلمىدى',
   'canvas.mindMapDocumentSummary.emptyDocument': 'ھۆججەت يۈكلەڭ ياكى تېكىست چاپلاڭ',
   'canvas.mindMapDocumentSummary.emptyUrl': 'تور ئۇلىنىشىنى كىرگۈزۈڭ',
-  'canvas.mindMapDocumentSummary.invalidDocType':
-    'پەقەت Word (.docx) ۋە PDF ھۆججەتلىرىنىلا قوللايدۇ',
+  'canvas.mindMapDocumentSummary.invalidDocType': 'پەقەت Word (.docx) ۋە PDF ھۆججەتلىرىنىلا قوللايدۇ',
   'canvas.mindMapDocumentSummary.invalidImageType': 'پەقەت JPG ۋە PNG رەسىملىرىنىلا قوللايدۇ',
   'canvas.mindMapDocumentSummary.docTooLarge': 'ھۆججەت بەك چوڭ ، 20MB ئىچىدە ھۆججەت يۈكلەڭ',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'چاپلانغان تېكىست مودېل كىرگۈزۈش چېكىدىن ئېشىپ كەتتى (تەخمىنەن 900،000 ھەرپ) ، ئۇنى قىسقارتىپ قايتا سىناڭ',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'چىقىرىۋېتىلگەن تېكىست مودېل كىرگۈزۈش چېكىدىن ئېشىپ كەتتى (تەخمىنەن 900،000 ھەرپ) ، قىسقا ھۆججەتنى ئىشلىتىڭ.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'بۇ ھۆججەتتىن ئېلىنغان تېكىست بەك ئۇزۇن بولۇپ ، مودېلغا ئەۋەتىشكە بولمايدۇ. قىسقا ھۆججەتنى يوللاڭ (تەخمىنەن 900،000 ھەرپ ئىچىدە ئېلىنغان تېكىست)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'ساقلانغان جەۋھەر يوقاپ كەتكەن ياكى ساقلاش بىلەن ماس قەدەمدە يوق بولۇپ ، ئاپتوماتىك تازىلانغان. ھۆججەتنى قايتا يۈكلەڭ ياكى چاپلاڭ.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'مەزمۇن بىخەتەرلىك تەكشۈرۈشىدىن ئۆتەلمىدى ، تېكىستنى ئۆزگەرتىپ قايتا سىناڭ.',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'چاپلانغان تېكىست مودېل كىرگۈزۈش چېكىدىن ئېشىپ كەتتى (تەخمىنەن 900،000 ھەرپ) ، ئۇنى قىسقارتىپ قايتا سىناڭ',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'چىقىرىۋېتىلگەن تېكىست مودېل كىرگۈزۈش چېكىدىن ئېشىپ كەتتى (تەخمىنەن 900،000 ھەرپ) ، قىسقا ھۆججەتنى ئىشلىتىڭ.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'بۇ ھۆججەتتىن ئېلىنغان تېكىست بەك ئۇزۇن بولۇپ ، مودېلغا ئەۋەتىشكە بولمايدۇ. قىسقا ھۆججەتنى يوللاڭ (تەخمىنەن 900،000 ھەرپ ئىچىدە ئېلىنغان تېكىست)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'ساقلانغان جەۋھەر يوقاپ كەتكەن ياكى ساقلاش بىلەن ماس قەدەمدە يوق بولۇپ ، ئاپتوماتىك تازىلانغان. ھۆججەتنى قايتا يۈكلەڭ ياكى چاپلاڭ.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'مەزمۇن بىخەتەرلىك تەكشۈرۈشىدىن ئۆتەلمىدى ، تېكىستنى ئۆزگەرتىپ قايتا سىناڭ.',
   'canvas.mindMapSideToolbar.learningSheet': 'كاۋاك تىرناق دىئاگراممىسى',
   'canvas.mobile.learningSheet': 'ئۆگىنىش جەدۋىلى',
   'canvas.mobile.learningSheetCustomDesc': 'تۈگۈننى چېكىپ ئۇنى قايتا چېكىڭ.',
   'canvas.mindMapSideToolbar.oneSentence': 'سۆھبەت ئۆزگەرتىش',
   'canvas.mindMapSideToolbar.mindClassroom': 'تەپەككۇر دەرسخانىسى',
   'canvas.mindClassroom.title': 'تەپەككۇر دەرسخانىسى',
-  'canvas.mindClassroom.intro':
-    'خەرىتىنى چۆرىدىگەن ھالدا چۈشەندۈرۈڭ: كانۋا ئاۋازلىق ساياھىتى ياكى قوش ئىستونلىق تام تەسۋىرنى تاللىسىڭىز بولىدۇ.',
-  'canvas.mindClassroom.lead':
-    'سۈنئىي ئەقىل ئوقۇتقۇچىسى سىز بىلەن بۇ ئەقىل خەرىتىسىنى چۆرىدەپ پاراڭلىشايلى',
+  'canvas.mindClassroom.intro': 'خەرىتىنى چۆرىدىگەن ھالدا چۈشەندۈرۈڭ: كانۋا ئاۋازلىق ساياھىتى ياكى قوش ئىستونلىق تام تەسۋىرنى تاللىسىڭىز بولىدۇ.',
+  'canvas.mindClassroom.lead': 'سۈنئىي ئەقىل ئوقۇتقۇچىسى سىز بىلەن بۇ ئەقىل خەرىتىسىنى چۆرىدەپ پاراڭلىشايلى',
   'canvas.mindClassroom.mascotBubble': 'تەپەككۇر دەرسخانىسى بۇ يەردە!',
   'canvas.mindClassroom.mascotDismiss': 'ئاستىغا بېسىڭ',
   'canvas.mindClassroom.audienceLine': 'ھازىرقى تاماشىبىنلار: {level} (ئاستىدىن [كەسپىي مەزمۇن])',
   'canvas.mindClassroom.start': 'چۈشەندۈرۈشنى باشلاڭ',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview':
-    'تاللانغان "{mastery}" · "{presentation}" · "{tone}" · تاماشىبىنلار "{audience}". كىرگەندىن كېيىن ، ئۆچىرەتتە تۇرۇپ دەرسلىك خاتىرىلىرى / ئوقۇتۇش پىلانى ھاسىل قىلىڭ زىيارەتچىلەر يەرلىك قېلىپلارنى ئىشلىتىدۇ.',
+  'canvas.mindClassroom.startPreview': 'تاللانغان "{mastery}" · "{presentation}" · "{tone}" · تاماشىبىنلار "{audience}". كىرگەندىن كېيىن ، ئۆچىرەتتە تۇرۇپ دەرسلىك خاتىرىلىرى / ئوقۇتۇش پىلانى ھاسىل قىلىڭ زىيارەتچىلەر يەرلىك قېلىپلارنى ئىشلىتىدۇ.',
   'canvas.mindClassroom.queue.queued': 'ئاللىقاچان دەرسلىك ئۆچرەتكە قوشۇلدى…',
   'canvas.mindClassroom.queue.planning': 'دەرس سۆزلەش / ئوقۇتۇش پىلانى تۈزۈش ...',
   'canvas.mindClassroom.queue.transcriptBranch': 'تارماق {name} نىڭ دەرس پىلانى يېزىش',
-  'canvas.mindClassroom.queue.transcriptRemaining':
-    'باشقا دەرس پىلانلىرىنى يېزىش ({done} / {total})',
+  'canvas.mindClassroom.queue.transcriptRemaining': 'باشقا دەرس پىلانلىرىنى يېزىش ({done} / {total})',
   'canvas.mindClassroom.queue.transcript': 'دەرسلىك خاتىرىلىرى / دەرس پىلانى يېزىش ...',
   'canvas.mindClassroom.queue.generating': 'تام تەسۋىر ھاسىل قىلىش ...',
   'canvas.mindClassroom.queue.loadingVoice': 'ئاۋاز يۈكلەۋاتىدۇ…',
   'canvas.mindClassroom.queue.ready': 'دەرس سۆزلىيەلەيدۇ',
-  'canvas.mindClassroom.queue.readyHint':
-    'دەرس خاتىرىلىرى / دەرس پىلانى تەييار بولۇپ ، دەرس سۆزلەشكە باشلايدۇ.',
+  'canvas.mindClassroom.queue.readyHint': 'دەرس خاتىرىلىرى / دەرس پىلانى تەييار بولۇپ ، دەرس سۆزلەشكە باشلايدۇ.',
   'canvas.mindClassroom.queue.failed': 'تەييارلىق مەغلۇبىيىتىنى چۈشەندۈرۈڭ',
   'canvas.mindClassroom.queue.cancel': 'ئۆچرەتنى بىكار قىلىش',
   'canvas.mindClassroom.queue.restart': 'دەرس پىلانىنى قايتا يېزىڭ',
-  'canvas.mindClassroom.queue.restartHint':
-    'نۆۋەتتىكى تاللاشلار بىلەن دەرسلىك خاتىرىلىرى / دەرس پىلانىنى يېڭىلاڭ',
-  'canvas.mindClassroom.queue.guestHint':
-    'زىيارەتچىلەر چۈشەندۈرۈش ئۈچۈن يەرلىك قېلىپلارنى ئىشلىتىدۇ. كىرگەندىن كېيىن ، ماتور دەرسلىك خاتىرىلىرى / ئوقۇتۇش پىلانى ھاسىل قىلىدۇ.',
+  'canvas.mindClassroom.queue.restartHint': 'نۆۋەتتىكى تاللاشلار بىلەن دەرسلىك خاتىرىلىرى / دەرس پىلانىنى يېڭىلاڭ',
+  'canvas.mindClassroom.queue.guestHint': 'زىيارەتچىلەر چۈشەندۈرۈش ئۈچۈن يەرلىك قېلىپلارنى ئىشلىتىدۇ. كىرگەندىن كېيىن ، ماتور دەرسلىك خاتىرىلىرى / ئوقۇتۇش پىلانى ھاسىل قىلىدۇ.',
   'canvas.mindClassroom.queue.loginRequired': 'چۈشەندۈرۈشنى باشلاشتىن بۇرۇن ئالدى بىلەن كىرىڭ.',
   'canvas.mindClassroom.queue.preparing': 'چۈشەندۈرۈشكە تەييارلىق قىلىۋاتىدۇ ...',
   'canvas.mindClassroom.settings.masteryTitle': 'مەن بۇ رەسىمگە قانچىلىك تونۇش',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'بىرىنچى تونۇش',
   'canvas.mindClassroom.settings.mastery.review.title': 'قايتا قاراپ چىقىڭ',
   'canvas.mindClassroom.settings.mastery.teach.title': 'دەرس تەييارلاش ۋە ئوقۇتۇش',
-  'canvas.mindClassroom.settings.presentationTitle':
-    'چۈشەندۈرۈشنىڭ قانداق ئوتتۇرىغا قويۇلۇشىنى ئۈمىد قىلىمەن',
+  'canvas.mindClassroom.settings.presentationTitle': 'چۈشەندۈرۈشنىڭ قانداق ئوتتۇرىغا قويۇلۇشىنى ئۈمىد قىلىمەن',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas ئاۋازلىق ساياھەت',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'خەرىتە كانايدىكى ئاۋازلىق چۈشەندۈرۈشكە دىققەت قىلىڭ ، ئاساسىي شاخ ياكى تۈگۈننى تاللاڭ.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'خەرىتە كانايدىكى ئاۋازلىق چۈشەندۈرۈشكە دىققەت قىلىڭ ، ئاساسىي شاخ ياكى تۈگۈننى تاللاڭ.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'تام تەسۋىر چۈشەندۈرۈشى',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'سۈنئىي ئەقىل تام تەسۋىر ھاسىل قىلىدۇ ، سېلىشتۇرۇش ئۈچۈن سول تەرەپتە خەرىتە ، ئوڭ تەرەپتە بەت ئايلاندۇرۇش چۈشەندۈرۈشى بار.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'تەرەققىيات ئاستىدا ، پات يېقىندا توردا بولىدۇ',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'سۈنئىي ئەقىل تام تەسۋىر ھاسىل قىلىدۇ ، سېلىشتۇرۇش ئۈچۈن سول تەرەپتە خەرىتە ، ئوڭ تەرەپتە بەت ئايلاندۇرۇش چۈشەندۈرۈشى بار.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'تەرەققىيات ئاستىدا ، پات يېقىندا توردا بولىدۇ',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Tour granularity',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'ئۇستاز تارماق تەرىپىدىن',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'بىرىنچى دەرىجىلىك شاخلارغا قەدەممۇ-قەدەم ئۆگىتىلىدۇ ، رېتىمى تېخىمۇ مۇقىم بولىدۇ.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'بىرىنچى دەرىجىلىك شاخلارغا قەدەممۇ-قەدەم ئۆگىتىلىدۇ ، رېتىمى تېخىمۇ مۇقىم بولىدۇ.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'تۈگۈن ئارقىلىق تۈگۈن',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'ئىنچىكە ئوقۇشقا ماس كېلىدىغان ھەر بىر تۈگۈنگە چوڭقۇرلاپ كىرىڭ.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'ئىنچىكە ئوقۇشقا ماس كېلىدىغان ھەر بىر تۈگۈنگە چوڭقۇرلاپ كىرىڭ.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'تام تەسۋىر ئۇسلۇبى',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'ئۇنىۋېرسال تام تەسۋىر',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'قارا دوسكا دوكلاتى',
@@ -1389,12 +1204,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'ئىنچىكە ئوقۇش',
   'canvas.mindClassroom.settings.tone.examples': 'مول مىساللار',
   'canvas.mindClassroom.settings.tone.exam_outline': 'ئىمتىھان لايىھىسى',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'چۈشەندۈرۈشنى باشلاشتىن بۇرۇن كانايدا ئەقىل خەرىتىسى قۇرۇڭ.',
+  'canvas.mindClassroom.lecture.needDiagram': 'چۈشەندۈرۈشنى باشلاشتىن بۇرۇن كانايدا ئەقىل خەرىتىسى قۇرۇڭ.',
   'canvas.mindClassroom.lecture.emptySteps': 'ھازىرقى خەرىتە چۈشەندۈرىدىغان تۈگۈن يوق.',
   'canvas.mindClassroom.lecture.cancelled': 'دەرسلىك ئۆچرەت ئەمەلدىن قالدۇرۇلدى.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'دەرسلىك تەييارلىقى مەغلۇپ بولدى ، كېيىن قايتا سىناڭ.',
+  'canvas.mindClassroom.lecture.queueFailed': 'دەرسلىك تەييارلىقى مەغلۇپ بولدى ، كېيىن قايتا سىناڭ.',
   'canvas.mindClassroom.lecture.pause': 'توختاپ',
   'canvas.mindClassroom.lecture.resume': 'داۋاملاشتۇرۇش',
   'canvas.mindClassroom.lecture.prev': 'ئالدىنقى بۆلەك',
@@ -1402,61 +1215,39 @@ export default {
   'canvas.mindClassroom.lecture.stop': 'چۈشەندۈرۈشنىڭ ئاخىرى',
   'canvas.mindClassroom.lecture.mute': 'يۇقىرى ئاۋازدا ئوقۇشنى تاقاڭ',
   'canvas.mindClassroom.lecture.unmute': 'يۇقىرى ئاۋازدا ئوقۇشنى باشلاڭ',
-  'canvas.mindClassroom.lecture.script.noBranches': 'بەزى نۇقتىلار',
-  'canvas.mindClassroom.lecture.script.leafNode':
-    'بۇ شاخ توغرىسىدا ھازىرچە تېخىمۇ كۆپ تەپسىلاتلار يوق.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'ياخشىمۇسىز ، ساۋاقداشلار. بۈگۈن بىز «{topic}» ئەتراپىدا ئۆگىنىۋاتىمىز ، «{audience}» تاماشىبىنلارغا يۈزلىنىپ ، «{mastery}» نىڭ سۈرئىتى بىلەن قانات يايدۇرۇلىمىز. پۈتۈن رەسىم ئاساسلىقى: {branches}. ئالدى بىلەن ئومۇمىي رەسىمگە قاراڭ ، ئاندىن ئۇنى پارچە-پارچە رەتلەڭ.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'ئالدى بىلەن «{topic}» نى ھېكايىنىڭ تېمىسى دەپ ئويلاڭ. «{audience}» غا يۈزلىنىپ ، پۈتۈن رەسىمدىن تەپسىلاتلارغا ئۆتىمىز: ھېكايىدە بۇ بابلار بار -{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'ئالدى بىلەن «{topic}» نى بىرلىكتە كۆرۈپ باقايلى. ئەگەر سىز «{audience}» بولغان بولسىڭىز ، ئالدى بىلەن قايسى قىسىملارغا دىققەت قىلىسىز؟ پۈتۈن رەسىم ئاساسەن ئۆز ئىچىگە ئالىدۇ: {branches}. بىز سوئال سوراش ۋە سوئاللارغا جاۋاب بېرىش ئۈچۈن چۈشتۇق.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'يەكۈننى ئەستە تۇتۇشقا ئالدىرىماڭ. «{topic}» غا دۇچ كەلگەندە ، نېمىشقا رەسىم سىزىشقا ئەرزىيدۇ؟ بىز «{mastery}» نىڭ چوڭقۇرلۇقىغا ئەگىشىمىز ۋە بۇ شاخلاردىن سورايمىز: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    '«{topic}» ({audience}) غا تېز قاراپ بېقىڭ. يۈك ساندۇقى: {branches}. ئۇنىڭدىن كېيىن ، بىرمۇبىر نۇقتىغا يېتىڭ.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'ئىنچىكە ئوقۇش: تېما «{topic}». ئالدى بىلەن ئومۇمىي قۇرۇلمىنى ئىگىلىۋېلىڭ - {branches} - ئاندىن ئۇنى ھەر بىر تارماقتا ئەستايىدىل ئوقۇڭ. ئۈندىدار تەڭشىكى: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'مىسال بىلەن باشلاڭ. «{topic}» تېمىسىنى ھايات ياكى دەرسخانىدىكى بىر كۆرۈنۈش دەپ قاراشقا بولىدۇ پۈتۈن رەسىمنىڭ شاخلىرى ئوخشىمىغان كۆرۈنۈشلەرگە ئوخشايدۇ: {branches}. تاماشىبىنلار: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'سىناق نۇقتىلىرىنىڭ ئومۇمىي ئەھۋالى: "{topic}". ئاساسلىق نۇقتىلارنى تېمىغا ئاساسەن خاتىرىلەڭ ——{branches}. قىيىنچىلىق «{audience}» غا ماسلاشتۇرۇلغان ، رېتىمى «{mastery}».',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'تارماق {index} / {total}: «{title}» غا قاراڭ. ئۇنىڭ ئاستىدا: {children}. بۇ بۆلەكنىڭ رولىنى تولۇق چۈشىنىش ئۈچۈن خەرىتىنىڭ ئورنىنى كۆرۈڭ.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'بۇ ھېكايە {index} "{title}" بابىغا يەتتى. بۇ باپتا كۆرۈندى: {children}. ئۇلارنىڭ رەسىمنىڭ ئومۇمىي پىلانىنى قانداق ئىلگىرى سۈرىدىغانلىقىنى ئويلاڭ.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'مەن سىزدىن سوراپ باقاي: «{title}» نى تىلغا ئالغىنىڭىزدا ، سىز نېمىنى ئويلايسىز؟ بۇ دىئاگرامما: {children}. سېلىشتۇرۇپ باقايلى ({index} / {total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'كېيىنكى سوئال: «{title}» نېمىشقا ئايرىم تارماق بولۇشى كېرەك؟ ئۇنىڭ «{children}» تارماق نۇقتىسى بىلەن قانداق مۇناسىۋىتى بار؟ ئالدى بىلەن ئۆزىڭىزگە جاۋاب بېرىڭ ، ئاندىن خەرىتىنى كۆرۈڭ ({index} / {total}).',
-  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    '«{title}» نى ئىنچىكە ئوقۇڭ. قول ئاستىدىكى ئۇچۇرلارنى بىر-بىرلەپ ئوقۇپ چىقىڭ: {children}. بۇ شاخ {index} / {total} ئابزاستا. سۆز ۋە سەۋىيىگە دىققەت قىلىڭ.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    '«{title}» نى چۈشىنىشكە ياردەم بېرىدىغان مىسال كەلتۈرۈڭ: سىز ئۇنى {children} بار كونكرېت كۆرۈنۈش دەپ ئويلىسىڭىز بولىدۇ. بىز شۆبە {index} / {total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'سىناق نۇقتىسى {index} / {total}: "{title}". قول ئاستىدىكى نۇقتىلار: {children}. تەكشۈرگەندە ئالدى بىلەن ماۋزۇنى ئەستە ساقلاڭ ، ئاندىن تەپسىلاتلارنى تولدۇرۇڭ.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'ئومۇمىي تەكشۈرۈش: بىز «{topic}» نىڭ ئىسكىلىتىنى بىلدۇق. پۈتۈن رەسىمنى قايتا سايىلەپ ، سىزگە تېخى ناتونۇش بولغان ئىككى ياكى ئۈچ نۇقتىغا بەلگە قويۇپ ، كېلەر قېتىم شۇ يەردىن باشلاش تەۋسىيە قىلىنىدۇ.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'ئوبزور خۇلاسىسى: «{topic}» ناملىق كىتابنى تاقاش ئارقىلىق ئاساسلىق نۇقتىلارنى قايتا بايان قىلالامسىز؟ ئەگەر بىر بۆلەك چاپلىشىپ قالسا ، خەرىتىدىكى بۆلەككە قايتىپ قايتا ئۆتىسىز.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'دەرس تەييارلاش ۋە يېپىلىش: «{topic}» نى «{audience}» غا ئۆگەتكەندە ، خەرىتىنىڭ تەرتىپىگە ئەگىشىڭ: ئېچىش - كېڭەيتىش - يېپىلىش. سىز مەلۇم بىر تارماقنى دەرس سوئالىغا بۆلسىڭىزمۇ بولىدۇ.',
   'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
   'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
   'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
   'canvas.mindClassroom.lecture.captionShow': 'Show captions',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'تېما ياكى ئۆزگەرتىش تەلىپىنى تەسۋىرلەش ئۈچۈن بىر جۈملە ئىشلىتىڭ ، ئەقىل بىلەن خەرىتە ھاسىل قىلىڭ ۋە تەڭشەڭ',
+  'canvas.mindClassroom.lecture.script.noBranches': 'بەزى نۇقتىلار',
+  'canvas.mindClassroom.lecture.script.leafNode': 'بۇ شاخ توغرىسىدا ھازىرچە تېخىمۇ كۆپ تەپسىلاتلار يوق.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'ياخشىمۇسىز ، ساۋاقداشلار. بۈگۈن بىز «{topic}» ئەتراپىدا ئۆگىنىۋاتىمىز ، «{audience}» تاماشىبىنلارغا يۈزلىنىپ ، «{mastery}» نىڭ سۈرئىتى بىلەن قانات يايدۇرۇلىمىز. پۈتۈن رەسىم ئاساسلىقى: {branches}. ئالدى بىلەن ئومۇمىي رەسىمگە قاراڭ ، ئاندىن ئۇنى پارچە-پارچە رەتلەڭ.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'ئالدى بىلەن «{topic}» نى ھېكايىنىڭ تېمىسى دەپ ئويلاڭ. «{audience}» غا يۈزلىنىپ ، پۈتۈن رەسىمدىن تەپسىلاتلارغا ئۆتىمىز: ھېكايىدە بۇ بابلار بار -{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'ئالدى بىلەن «{topic}» نى بىرلىكتە كۆرۈپ باقايلى. ئەگەر سىز «{audience}» بولغان بولسىڭىز ، ئالدى بىلەن قايسى قىسىملارغا دىققەت قىلىسىز؟ پۈتۈن رەسىم ئاساسەن ئۆز ئىچىگە ئالىدۇ: {branches}. بىز سوئال سوراش ۋە سوئاللارغا جاۋاب بېرىش ئۈچۈن چۈشتۇق.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'يەكۈننى ئەستە تۇتۇشقا ئالدىرىماڭ. «{topic}» غا دۇچ كەلگەندە ، نېمىشقا رەسىم سىزىشقا ئەرزىيدۇ؟ بىز «{mastery}» نىڭ چوڭقۇرلۇقىغا ئەگىشىمىز ۋە بۇ شاخلاردىن سورايمىز: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': '«{topic}» ({audience}) غا تېز قاراپ بېقىڭ. يۈك ساندۇقى: {branches}. ئۇنىڭدىن كېيىن ، بىرمۇبىر نۇقتىغا يېتىڭ.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'ئىنچىكە ئوقۇش: تېما «{topic}». ئالدى بىلەن ئومۇمىي قۇرۇلمىنى ئىگىلىۋېلىڭ - {branches} - ئاندىن ئۇنى ھەر بىر تارماقتا ئەستايىدىل ئوقۇڭ. ئۈندىدار تەڭشىكى: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'مىسال بىلەن باشلاڭ. «{topic}» تېمىسىنى ھايات ياكى دەرسخانىدىكى بىر كۆرۈنۈش دەپ قاراشقا بولىدۇ پۈتۈن رەسىمنىڭ شاخلىرى ئوخشىمىغان كۆرۈنۈشلەرگە ئوخشايدۇ: {branches}. تاماشىبىنلار: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'سىناق نۇقتىلىرىنىڭ ئومۇمىي ئەھۋالى: "{topic}". ئاساسلىق نۇقتىلارنى تېمىغا ئاساسەن خاتىرىلەڭ ——{branches}. قىيىنچىلىق «{audience}» غا ماسلاشتۇرۇلغان ، رېتىمى «{mastery}».',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'تارماق {index} / {total}: «{title}» غا قاراڭ. ئۇنىڭ ئاستىدا: {children}. بۇ بۆلەكنىڭ رولىنى تولۇق چۈشىنىش ئۈچۈن خەرىتىنىڭ ئورنىنى كۆرۈڭ.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'بۇ ھېكايە {index} "{title}" بابىغا يەتتى. بۇ باپتا كۆرۈندى: {children}. ئۇلارنىڭ رەسىمنىڭ ئومۇمىي پىلانىنى قانداق ئىلگىرى سۈرىدىغانلىقىنى ئويلاڭ.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'مەن سىزدىن سوراپ باقاي: «{title}» نى تىلغا ئالغىنىڭىزدا ، سىز نېمىنى ئويلايسىز؟ بۇ دىئاگرامما: {children}. سېلىشتۇرۇپ باقايلى ({index} / {total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'كېيىنكى سوئال: «{title}» نېمىشقا ئايرىم تارماق بولۇشى كېرەك؟ ئۇنىڭ «{children}» تارماق نۇقتىسى بىلەن قانداق مۇناسىۋىتى بار؟ ئالدى بىلەن ئۆزىڭىزگە جاۋاب بېرىڭ ، ئاندىن خەرىتىنى كۆرۈڭ ({index} / {total}).',
+  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
+  'canvas.mindClassroom.lecture.script.branch.close_read': '«{title}» نى ئىنچىكە ئوقۇڭ. قول ئاستىدىكى ئۇچۇرلارنى بىر-بىرلەپ ئوقۇپ چىقىڭ: {children}. بۇ شاخ {index} / {total} ئابزاستا. سۆز ۋە سەۋىيىگە دىققەت قىلىڭ.',
+  'canvas.mindClassroom.lecture.script.branch.examples': '«{title}» نى چۈشىنىشكە ياردەم بېرىدىغان مىسال كەلتۈرۈڭ: سىز ئۇنى {children} بار كونكرېت كۆرۈنۈش دەپ ئويلىسىڭىز بولىدۇ. بىز شۆبە {index} / {total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'سىناق نۇقتىسى {index} / {total}: "{title}". قول ئاستىدىكى نۇقتىلار: {children}. تەكشۈرگەندە ئالدى بىلەن ماۋزۇنى ئەستە ساقلاڭ ، ئاندىن تەپسىلاتلارنى تولدۇرۇڭ.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'ئومۇمىي تەكشۈرۈش: بىز «{topic}» نىڭ ئىسكىلىتىنى بىلدۇق. پۈتۈن رەسىمنى قايتا سايىلەپ ، سىزگە تېخى ناتونۇش بولغان ئىككى ياكى ئۈچ نۇقتىغا بەلگە قويۇپ ، كېلەر قېتىم شۇ يەردىن باشلاش تەۋسىيە قىلىنىدۇ.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'ئوبزور خۇلاسىسى: «{topic}» ناملىق كىتابنى تاقاش ئارقىلىق ئاساسلىق نۇقتىلارنى قايتا بايان قىلالامسىز؟ ئەگەر بىر بۆلەك چاپلىشىپ قالسا ، خەرىتىدىكى بۆلەككە قايتىپ قايتا ئۆتىسىز.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'دەرس تەييارلاش ۋە يېپىلىش: «{topic}» نى «{audience}» غا ئۆگەتكەندە ، خەرىتىنىڭ تەرتىپىگە ئەگىشىڭ: ئېچىش - كېڭەيتىش - يېپىلىش. سىز مەلۇم بىر تارماقنى دەرس سوئالىغا بۆلسىڭىزمۇ بولىدۇ.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'تېما ياكى ئۆزگەرتىش تەلىپىنى تەسۋىرلەش ئۈچۈن بىر جۈملە ئىشلىتىڭ ، ئەقىل بىلەن خەرىتە ھاسىل قىلىڭ ۋە تەڭشەڭ',
   'canvas.mindMapSideToolbar.documentSummary': 'ھۆججەت خۇلاسىسى',
-  'fileCenter.intro':
-    'بىر بولاق نۆۋەتتىكى دىئاگراممىغا ئورۇنلاشتۇرۇلغان مەنبەلەر توپلىمى. ھۆججەت ، خاتىرە ياكى تور بەتلەرنى قوشقاندا ، دىئاگرامما شۇ مەنبەلەرگە ئاساسەن تارماقلارنى ئاپتوماتىك تاماملايدۇ.',
+  'fileCenter.intro': 'بىر بولاق نۆۋەتتىكى دىئاگراممىغا ئورۇنلاشتۇرۇلغان مەنبەلەر توپلىمى. ھۆججەت ، خاتىرە ياكى تور بەتلەرنى قوشقاندا ، دىئاگرامما شۇ مەنبەلەرگە ئاساسەن تارماقلارنى ئاپتوماتىك تاماملايدۇ.',
   'fileCenter.defaultPackageName': 'نامسىز سانلىق مەلۇمات بولىقى',
   'fileCenter.packageNameLabel': 'بوغچا ئىسمى',
   'fileCenter.createPackage': 'بوغچا قۇر',
   'fileCenter.deletePackage': 'بوغچىنى ئۆچۈرۈڭ',
-  'fileCenter.confirmDeletePackage':
-    'بۇ بولاق ۋە ئۇنىڭ بارلىق مەنبەلىرىنى ئۆچۈرەمسىز؟ بۇ ھەرىكەتنى ئەمەلدىن قالدۇرغىلى بولمايدۇ.',
+  'fileCenter.confirmDeletePackage': 'بۇ بولاق ۋە ئۇنىڭ بارلىق مەنبەلىرىنى ئۆچۈرەمسىز؟ بۇ ھەرىكەتنى ئەمەلدىن قالدۇرغىلى بولمايدۇ.',
   'fileCenter.corpusStatus': 'كۆرسەتكۈچ {completed} / {total} مەنبە',
   'fileCenter.noSources': 'ھازىرچە مەنبە يوق ، تۆۋەندە قوشۇڭ.',
   'fileCenter.addSource': 'مەنبە قوشۇڭ',
@@ -1468,8 +1259,7 @@ export default {
   'fileCenter.pastePlaceholder': 'خاتىرە ياكى تېكىستنى مەنبە قىلىپ چاپلاڭ…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'تور بەتنىڭ تېكىستىنى مەنبە قىلىپ چاپلاڭ ياكى كىرگۈزۈڭ…',
-  'fileCenter.saveDiagramForRag':
-    'بوغچىنى باغلاپ ، RAG نى ئەسلىگە كەلتۈرۈش ئۈچۈن ئالدى بىلەن دىئاگراممىنى ساقلاڭ.',
+  'fileCenter.saveDiagramForRag': 'بوغچىنى باغلاپ ، RAG نى ئەسلىگە كەلتۈرۈش ئۈچۈن ئالدى بىلەن دىئاگراممىنى ساقلاڭ.',
   'fileCenter.statusReady': 'تەييار · RAG قوزغىتىلدى',
   'fileCenter.statusPending': 'قوشۇلدى',
   'fileCenter.statusIndexing': 'Indexing…',
@@ -1487,12 +1277,9 @@ export default {
   'canvas.mindMapSideToolbar.outlineEmpty': 'تۈگۈن مەزمۇنى يوق',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI ئەقلىي ئىقتىدارلىق ئەۋلاد',
   'canvas.mindMapSideToolbar.outlineEditHint': 'تۈگۈن تېكىستىنى قوش چېكىپ ئۇنى بىۋاسىتە ئۆزگەرتىڭ.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'خەرىتىنى ئىشلىتىپ خەرىتە قۇرۇلمىسىنى تەھرىرلەڭ ، سۆرەپ تاشلاڭ ۋە تەرتىپنى تەڭشەڭ ھەمدە بىر نەچچە قۇر چاپلاپ ئۇلارنى تۈركۈمگە قوشۇڭ.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'تەرتىپنى تەڭشەش ئۈچۈن سۆرەپ تاشلاڭ. ئۇنى ئاكا-ئۇكا ئالماشتۇرۇش ئۈچۈن تۈگۈننىڭ ئۈستىگە / ئاستىغا قويۇپ ، بالىلار تۈگۈنىنىڭ ئوتتۇرىسىغا قويۇڭ',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'تۈگۈننى تاللىغاندىن كېيىن ۋە بىر نەچچە قۇر تېكىستنى چاپلىغاندىن كېيىن ، ئوخشاش دەرىجىدىكى تۈگۈنلەرنى تۈركۈمگە قوشقىلى بولىدۇ',
+  'canvas.mindMapSideToolbar.outlineIntro': 'خەرىتىنى ئىشلىتىپ خەرىتە قۇرۇلمىسىنى تەھرىرلەڭ ، سۆرەپ تاشلاڭ ۋە تەرتىپنى تەڭشەڭ ھەمدە بىر نەچچە قۇر چاپلاپ ئۇلارنى تۈركۈمگە قوشۇڭ.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'تەرتىپنى تەڭشەش ئۈچۈن سۆرەپ تاشلاڭ. ئۇنى ئاكا-ئۇكا ئالماشتۇرۇش ئۈچۈن تۈگۈننىڭ ئۈستىگە / ئاستىغا قويۇپ ، بالىلار تۈگۈنىنىڭ ئوتتۇرىسىغا قويۇڭ',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'تۈگۈننى تاللىغاندىن كېيىن ۋە بىر نەچچە قۇر تېكىستنى چاپلىغاندىن كېيىن ، ئوخشاش دەرىجىدىكى تۈگۈنلەرنى تۈركۈمگە قوشقىلى بولىدۇ',
   'canvas.mindMapPaste.inserted': '{count} ئاكا-ئۇكا تۈگۈنلىرى قىستۇرۇلدى',
   'canvas.mindMapPaste.truncated': 'چەكتىن ئېشىپ كەتتى ، پەقەت ئالدىنقى 50 قۇر قىستۇرۇلدى',
   'canvas.mindMapSideToolbar.realtimeSync': 'ھەقىقىي ۋاقىت ماس ​​قەدەملەش',
@@ -1502,54 +1289,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'شاخنى ئۆچۈرۈڭ',
   'canvas.mindMapSideToolbar.expandBranch': 'شاخنى كېڭەيتىش',
   'canvas.mindMapSideToolbar.collapseBranch': 'تارماق شاخ',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'نۆۋەتتىكى تېمىغا ئاساسەن ، ئەقىل خەرىتىسى قۇرۇلمىسىنى ئەقىل بىلەن كېڭەيتىڭ.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'نۆۋەتتىكى تېمىغا ئاساسەن ، ئەقىل خەرىتىسى قۇرۇلمىسىنى ئەقىل بىلەن كېڭەيتىڭ.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'كاۋاك تىرناق دىئاگراممىسىنى ئېچىڭ',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'كاۋاك شەكىللىك تىرناق دىئاگراممىسىدىن چىقىڭ',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'تولۇق رەسىمگە ئەسلىگە كەلتۈرۈڭ',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'سىنبەلگىنى ئەسلىگە كەلتۈرۈش',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'ئەسلىگە كەلتۈرۈش ھازىرقى رەسىمنى كاۋاكقا كىرىشتىن بۇرۇن قاپلايدۇ. كاۋاك تۈگۈنلەر تولدۇرۇلىدۇ ، سىز ئۆزگەرتكەن تېكىست يېپىلىدۇ. داۋاملاشتۇرامسىز؟',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'دەرسخانا مەشىقى ۋە تەكشۈرۈشكە ماس كېلىدىغان كاۋاك شەكىللىك دىئاگرامما ھاسىل قىلىش ئۇسۇلىنى تاللاڭ.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'ئەسلىگە كەلتۈرۈش ھازىرقى رەسىمنى كاۋاكقا كىرىشتىن بۇرۇن قاپلايدۇ. كاۋاك تۈگۈنلەر تولدۇرۇلىدۇ ، سىز ئۆزگەرتكەن تېكىست يېپىلىدۇ. داۋاملاشتۇرامسىز؟',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'دەرسخانا مەشىقى ۋە تەكشۈرۈشكە ماس كېلىدىغان كاۋاك شەكىللىك دىئاگرامما ھاسىل قىلىش ئۇسۇلىنى تاللاڭ.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'ھەممىنى بوش قويۇڭ',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'مەركىزىي باش تېمىنى ھېسابقا ئالمىغاندا ، باشقا بارلىق تۈگۈنلەر كاۋاك قىلىنغان ، پايدىلىنىش جاۋابلىرى دىئاگراممىنىڭ ئاستىدا كۆرسىتىلدى.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'مەركىزىي باش تېمىنى ھېسابقا ئالمىغاندا ، باشقا بارلىق تۈگۈنلەر كاۋاك قىلىنغان ، پايدىلىنىش جاۋابلىرى دىئاگراممىنىڭ ئاستىدا كۆرسىتىلدى.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'بارلىق تۈگۈنلەرنى بوشاڭ',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'تاسادىپىي بوش قالدى',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'بۇ سىستېما ئاپتوماتىك ھالدا تەخمىنەن% 20 تۈگۈننى چىقىرىپ تاشلايدۇ ، پايدىلىنىش جاۋابى دىئاگراممىنىڭ ئاستىدا كۆرسىتىلىدۇ.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} تۈگۈنلىرى كاۋاك قىلىندى · Esc تاقاش',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'بۇ سىستېما ئاپتوماتىك ھالدا تەخمىنەن% 20 تۈگۈننى چىقىرىپ تاشلايدۇ ، پايدىلىنىش جاۋابى دىئاگراممىنىڭ ئاستىدا كۆرسىتىلىدۇ.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} تۈگۈنلىرى كاۋاك قىلىندى · Esc تاقاش',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Custom hollowing out',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'مائۇس بولقاغا ئايلىنىدۇ ، تۈگۈننى چېكىپ ئۇنى بوش قويۇۋېتىڭ. ئەسلىگە كەلتۈرۈش ئۈچۈن قايتا چېكىڭ.',
-  'canvas.mindMapSideToolbar.learningSheetActiveStatus':
-    'ئېچىلدى · {count} تۈگۈنلىرى تۆشۈك ئېچىلدى',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'كاۋاك ھالەتتە · كانايدىكى تۈگۈننى چېكىڭ',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'مائۇس بولقاغا ئايلىنىدۇ ، تۈگۈننى چېكىپ ئۇنى بوش قويۇۋېتىڭ. ئەسلىگە كەلتۈرۈش ئۈچۈن قايتا چېكىڭ.',
+  'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'ئېچىلدى · {count} تۈگۈنلىرى تۆشۈك ئېچىلدى',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'كاۋاك ھالەتتە · كانايدىكى تۈگۈننى چېكىڭ',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'ئىختىيارىي چېكىش ھالىتى',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'تۈگۈننى چېكىپ كاۋاك قىلىڭ ، ئەسلىگە قايتۇرۇش ئۈچۈن يەنە بىر قېتىم چېكىڭ · {count} كاۋاكدان چىقىپ كەتتى · Esc چېكىنىش',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'تۈگۈننى چېكىپ كاۋاك قىلىڭ ، ئەسلىگە قايتۇرۇش ئۈچۈن يەنە بىر قېتىم چېكىڭ · {count} كاۋاكدان چىقىپ كەتتى · Esc چېكىنىش',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'تامام',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'مەركىزى تۈگۈن ۋە قۇرۇلما تۈگۈنىنى سىرتقا چىقارغىلى بولمايدۇ',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'مەركىزى تۈگۈن ۋە قۇرۇلما تۈگۈنىنى سىرتقا چىقارغىلى بولمايدۇ',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'تۈگۈنلەرنى بوش قويۇڭ',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'ئىختىيارىي تۈگۈنلەرنى بوشاشتۇرۇش',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'تۈگۈن تېكىستىنى ئەسلىگە كەلتۈرۈڭ',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'پايدىلىنىش جاۋابلىرىنى يوشۇرۇش',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'پايدىلانما جاۋابلارنى ساقلاڭ',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'تاقالغاندا ، نوكاۋ رايونىدىكى كانايدا جاۋاب كۆرۈنمەيدۇ',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'تاقالغاندا ، نوكاۋ رايونىدىكى كانايدا جاۋاب كۆرۈنمەيدۇ',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Canvas پايدىلىنىش جاۋابلىرى',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'show',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'يوشۇر',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'تېزلەتمە كۇنۇپكا: Ctrl + Shift + H.',
   'canvas.mindMapSideToolbar.openMindmate': 'MindMate نى ئېچىڭ',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'تەكشۈرۈشنى تېخىمۇ ئۈنۈملۈك قىلىش ئۈچۈن بىر چېكىش ئارقىلىق ئۆگىنىش جەدۋىلى قۇرۇڭ',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'رەسىم ياكى PDF لارنى ئېكسپورت قىلىپ ئوقۇغۇچىلار بىلەن ئورتاقلىشىڭ.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'تەكشۈرۈشنى تېخىمۇ ئۈنۈملۈك قىلىش ئۈچۈن بىر چېكىش ئارقىلىق ئۆگىنىش جەدۋىلى قۇرۇڭ',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'رەسىم ياكى PDF لارنى ئېكسپورت قىلىپ ئوقۇغۇچىلار بىلەن ئورتاقلىشىڭ.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'بىلدى',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'قايتا ئەسكەرتمەڭ',
   'diagram.flow.newCause': 'يېڭى سەۋەبلەر',
@@ -1629,10 +1402,8 @@ export default {
   'editor.savedSuccess': 'ساقلاندى',
   'editor.saveNeedsLogin': 'كىرىپ ساقلىۋېلىڭ',
   'editor.saveWaitForGeneration': 'ساقلاشتىن بۇرۇن سۈنئىي ئەقىل ئەۋلادلىرى تاماملانغۇچە ساقلاڭ.',
-  'editor.saveBlockedSubgraphPreview':
-    'ساقلاشتىن بۇرۇن سۈنئىي ئەقىلنىڭ تارماق رەسىم ئالدىن كۆرۈشنى قوبۇل قىلىڭ ياكى تاشلاڭ.',
-  'editor.saveBlockedCollabActive':
-    'نەق مەيدان ھەمكارلىق جەريانىدا ھەمكارلىق يىغىنى ئارقىلىق ئۆزگەرتىشلەرنى تېجەڭ',
+  'editor.saveBlockedSubgraphPreview': 'ساقلاشتىن بۇرۇن سۈنئىي ئەقىلنىڭ تارماق رەسىم ئالدىن كۆرۈشنى قوبۇل قىلىڭ ياكى تاشلاڭ.',
+  'editor.saveBlockedCollabActive': 'نەق مەيدان ھەمكارلىق جەريانىدا ھەمكارلىق يىغىنى ئارقىلىق ئۆزگەرتىشلەرنى تېجەڭ',
   'editor.saveBlockedCollabGuest': 'ھەمكارلىق جەريانىدا پەقەت ساھىبجاماللا تېجەپ قالالايدۇ',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'ساقلاش مەغلۇب بولدى ، قايتا سىناڭ',
@@ -1642,8 +1413,7 @@ export default {
   'editor.redo': 'Redo',
   'editor.saveDiagram': 'جەدۋەلنى ساقلاش',
   'editor.selectDiagramType': 'دىئاگرامما تۈرىنى تاللاڭ',
-  'editor.slotsFull':
-    'بوشلۇق تولۇق ، ئاپتوماتىك تېجەش مۇمكىن ئەمەس. بوشلۇقنى بىكار قىلىش ئۈچۈن مەۋجۇت سىنبەلگىلەرنى ئۆچۈرۈڭ.',
+  'editor.slotsFull': 'بوشلۇق تولۇق ، ئاپتوماتىك تېجەش مۇمكىن ئەمەس. بوشلۇقنى بىكار قىلىش ئۈچۈن مەۋجۇت سىنبەلگىلەرنى ئۆچۈرۈڭ.',
   'editor.undo': 'بىكار قىلىش',
   'editor.zoomIn': 'چوڭايتىش',
   'editor.zoomOut': 'چوڭايتىش',
@@ -1684,8 +1454,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'دەرەخ دىئاگراممىسى',
   'landing.diagramGrid.voice_notes.desc': 'ھاسىل قىلىنغان خەرىتە',
   'landing.diagramGrid.voice_notes.title': 'ئاۋاز خاتىرىلىرى',
-  'landing.template.freePlaceholder':
-    'تېما ياكى قۇرۇلما تەلەپلىرىنى تەسۋىرلەڭ ، مەسىلەن شاخ ، قەدەم ، تۈر ... ياكى تۆۋەندىن رەسىم قېلىپىنى تاللاڭ',
+  'landing.template.freePlaceholder': 'تېما ياكى قۇرۇلما تەلەپلىرىنى تەسۋىرلەڭ ، مەسىلەن شاخ ، قەدەم ، تۈر ... ياكى تۆۋەندىن رەسىم قېلىپىنى تاللاڭ',
   'landing.template.slot.criterion': 'تۈرگە ئايرىش ئۆلچىمى',
   'landing.template.slot.event': 'پائالىيەت',
   'landing.template.slot.itemA': 'Thing A.',
@@ -1698,8 +1467,7 @@ export default {
   'discovery.gallery.sectionTitle': 'ئېسىل سىنبەلگىلەرنى بايقايسىز',
   'discovery.gallery.item1.title': 'فىزىكىلىق ئۆزگىرىش بىلەن خىمىيىلىك ئۆزگىرىش',
   'discovery.gallery.item2.title': 'تۈر پىلانلاش خەرىتىسى',
-  'discovery.gallery.item3.title':
-    'بىر ئۆزگەرگۈچى مىقدارنىڭ تۆتلىك تەڭلىمىسىنى ھەل قىلىشنىڭ قەدەم باسقۇچلىرى',
+  'discovery.gallery.item3.title': 'بىر ئۆزگەرگۈچى مىقدارنىڭ تۆتلىك تەڭلىمىسىنى ھەل قىلىشنىڭ قەدەم باسقۇچلىرى',
   'discovery.gallery.item4.title': 'كۈچ بىلەن مەيداننىڭ مۇناسىۋىتى',
   'mindgraphLanding.cancel': 'بىكار قىلىش',
   'mindgraphLanding.codeFormatInvalid': 'Demo code فورماتى خاتا (xxx-xxx بولۇشى كېرەك)',
@@ -1709,8 +1477,7 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'ھەمكارلىشىڭ',
   'mindgraphLanding.import': 'ئىمپورت',
   'mindgraphLanding.languageMenuTitle': 'تىل (كۆرۈنمە يۈزى AI چىقىرىش بىلەن ماس قەدەمدە)',
-  'mindgraphLanding.inputPlaceholder':
-    'سىنبەلگىڭىزنى تەسۋىرلەڭ ياكى تۆۋەندىكى مەلۇم سىنبەلگە قېلىپىنى تاللاڭ ...',
+  'mindgraphLanding.inputPlaceholder': 'سىنبەلگىڭىزنى تەسۋىرلەڭ ياكى تۆۋەندىكى مەلۇم سىنبەلگە قېلىپىنى تاللاڭ ...',
   'mindgraphLanding.join': 'قوشۇلۇڭ',
   'mindgraphLanding.joinFailed': 'قوشۇلمىدى',
   'mindgraphLanding.joinPresentationFailed': 'كۆرگەزمىگە قاتناشمىدى',
@@ -1719,16 +1486,13 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'مەكتەپ ھويلىسىدا ئولتۇرۇشقا ئامالسىز',
   'mindgraphLanding.networkError': 'تور خاتالىقى',
   'mindgraphLanding.networkErrorJoin': 'تور خاتالىقى ، قوشۇلۇش مەغلۇب بولدى',
-  'mindgraphLanding.orgSessionsEmpty':
-    'ھازىر مەكتەپ ھويلىسىدا ھەمكارلىق يىغىنى يوق (خىزمەتداشلار «مەكتەپتىكى ھەمكارلىق» نى ئېچىشى كېرەك).',
+  'mindgraphLanding.orgSessionsEmpty': 'ھازىر مەكتەپ ھويلىسىدا ھەمكارلىق يىغىنى يوق (خىزمەتداشلار «مەكتەپتىكى ھەمكارلىق» نى ئېچىشى كېرەك).',
   'mindgraphLanding.participantsOnline': '{n} توردا',
   'mindgraphLanding.schoolCollab': 'مەكتەپتىكى ھەمكارلىق',
-  'mindgraphLanding.sharedCodeHint':
-    'قارشى تەرەپنىڭ ھەمكارلىق يىغىنىغا قاتنىشىش ئۈچۈن تەكلىپ كودى (xxx-xxx) نى كىرگۈزۈڭ.',
+  'mindgraphLanding.sharedCodeHint': 'قارشى تەرەپنىڭ ھەمكارلىق يىغىنىغا قاتنىشىش ئۈچۈن تەكلىپ كودى (xxx-xxx) نى كىرگۈزۈڭ.',
   'mindgraphLanding.sharedCollab': 'ھەمكارلىشىڭ',
   'mindgraphLanding.joinDiagramEdit': 'سىنبەلگە تەھرىرلىگۈچ قوشۇڭ',
-  'mindgraphLanding.welcome':
-    '{username} ياخشىمۇسىز ، مەن MindGraph AI تەپەككۇر دىئاگراممىسىنىڭ ياردەمچىسى',
+  'mindgraphLanding.welcome': '{username} ياخشىمۇسىز ، مەن MindGraph AI تەپەككۇر دىئاگراممىسىنىڭ ياردەمچىسى',
   'canvasPage.collabReconnecting': 'ھەمكارلىقنى قايتا ئۇلاش ...',
   'canvasPage.collabConnectionFailed': 'ھەمكارلىق ئۇلىنىشى ئۈزۈلۈپ قالدى.',
   'canvasPage.collabRetryConnection': 'قايتا سىناڭ',
@@ -1786,8 +1550,7 @@ export default {
   'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
   'canvas.ribbon.saveToFolderNew': 'New folder and save',
   'canvas.ribbon.savedToFolder': 'Saved to {name}',
-  'canvas.ribbon.saveToFolderFailed':
-    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderFailed': 'The diagram was saved, but it could not be placed in the folder',
   'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'كاناينى تازىلاپ قۇرۇق خەرىتىگە قايتىڭ',
   'canvas.ribbon.tip.formatPainter': 'تۈگۈن ئۇسلۇبىنى كۆچۈرۈپ باشقا تۈگۈنلەرنى چېكىڭ',
@@ -1798,8 +1561,7 @@ export default {
   'canvas.ribbon.tip.docGenerate': 'خەرىتە ھاسىل قىلىش ئۈچۈن ھۆججەت يۈكلەڭ ياكى تېكىست چاپلاڭ',
   'canvas.ribbon.tip.webGenerate': 'تور بەتلەرنى سىزىپ خەرىتە ھاسىل قىلىڭ',
   'canvas.ribbon.tip.voiceSummary': 'خاتىرىلەنگەندىن كېيىن خەرىتە ھاسىل قىلىڭ',
-  'canvas.ribbon.tip.waterfall':
-    'تاللانغان تۈگۈن ئۈچۈن شاخلارنى تەۋسىيە قىلىڭ - كانايغا سۆرەپ ئەۋەتسىڭىز بولىدۇ',
+  'canvas.ribbon.tip.waterfall': 'تاللانغان تۈگۈن ئۈچۈن شاخلارنى تەۋسىيە قىلىڭ - كانايغا سۆرەپ ئەۋەتسىڭىز بولىدۇ',
   'canvas.ribbon.tip.oneSentence': 'تېما ياكى ئۆزگەرتىشنى بىر جۈملە بىلەن تەسۋىرلەڭ',
   'canvas.ribbon.tip.aiSubgraph': 'تاللانغان تۈگۈندىن تارماق شاخنى كېڭەيتىڭ',
   'canvas.ribbon.tip.addChild': 'تاللانغان تۈگۈننىڭ ئاستىغا تارماق بەلۋاغ قوشۇڭ',
@@ -1819,8 +1581,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint':
-    'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1852,8 +1613,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Snapshot نىڭ ئىسمى ئۆزگەرتىلدى',
   'canvas.ribbon.historyRenameFailed': 'ئىسىم ئۆزگەرتىش مەغلۇب بولدى ، قايتا سىناڭ',
   'canvas.ribbon.historyDelete': 'رەسىمنى ئۆچۈرۈڭ',
-  'canvas.ribbon.historyDeleteConfirm':
-    '«{name}» نى ئۆچۈرمەكچىمۇ؟ بۇ ھەرىكەتنى ئەمەلدىن قالدۇرغىلى بولمايدۇ.',
+  'canvas.ribbon.historyDeleteConfirm': '«{name}» نى ئۆچۈرمەكچىمۇ؟ بۇ ھەرىكەتنى ئەمەلدىن قالدۇرغىلى بولمايدۇ.',
   'canvas.ribbon.historyEmpty': 'ساقلىغاندىن كېيىن ، تارىخى نۇسخىسى بۇ يەردە كۆرسىتىلىدۇ',
   'canvas.ribbon.historyRestoreUndo': 'نۆۋەتتىكى نەشرىنى ئەسلىگە كەلتۈرۈشتىن بۇرۇن',
   'canvas.ribbon.groupDanger': 'reset',
@@ -1886,36 +1646,28 @@ export default {
   'canvas.ribbon.docGenerate': 'ھۆججەت ھاسىل قىلىش',
   'canvas.ribbon.webGenerate': 'تور ئۇلىنىشى',
   'canvas.ribbon.voiceSummary': 'خاتىرىلەش خۇلاسىسى',
-  'canvas.ribbon.sourceLocked':
-    'نۆۋەتتىكى خەرىتە مەنبە سۈپىتىدە {source} نى ئىشلەتتى. باشقا بىر ئەۋلاد ئۇسۇلغا ئۆزگەرتىشتىن بۇرۇن يېڭى خەرىتە قۇرۇڭ.',
+  'canvas.ribbon.sourceLocked': 'نۆۋەتتىكى خەرىتە مەنبە سۈپىتىدە {source} نى ئىشلەتتى. باشقا بىر ئەۋلاد ئۇسۇلغا ئۆزگەرتىشتىن بۇرۇن يېڭى خەرىتە قۇرۇڭ.',
   'canvas.ribbon.sourceKind.doc': 'ھۆججەت',
   'canvas.ribbon.sourceKind.web': 'تور ئۇلىنىشى',
   'canvas.ribbon.sourceKind.voice': 'خاتىرىلەش',
   'canvas.ribbon.assocLine': 'مۇناسىۋەتلىك قۇر',
-  'canvas.ribbon.assocLineHint':
-    'ئۇلىنىش ئۈچۈن باشقا تۈگۈننى چېكىڭ. ئەمەلدىن قالدۇرۇش ئۈچۈن Esc ياكى قۇرۇق كاناي.',
-  'canvas.ribbon.assocLineSameSide':
-    'ئۇيۇشما لىنىيىسى پەقەت ئوخشاش تەرەپتىكى تۈگۈنلەرنى ئۇلىيالايدۇ',
+  'canvas.ribbon.assocLineHint': 'ئۇلىنىش ئۈچۈن باشقا تۈگۈننى چېكىڭ. ئەمەلدىن قالدۇرۇش ئۈچۈن Esc ياكى قۇرۇق كاناي.',
+  'canvas.ribbon.assocLineSameSide': 'ئۇيۇشما لىنىيىسى پەقەت ئوخشاش تەرەپتىكى تۈگۈنلەرنى ئۇلىيالايدۇ',
   'canvas.ribbon.assocLineDelete': 'مۇناسىۋەتلىك قۇرلارنى ئۆچۈرۈڭ',
   'canvas.ribbon.summary': 'خۇلاسە',
   'canvas.ribbon.insertImage': 'رەسىم',
   'canvas.ribbon.insertIcon': 'سىنبەلگە',
   'canvas.ribbon.insertLink': 'ئۇلىنىش',
   'canvas.ribbon.makeLearningSheet': 'ئۆگىنىش جەدۋىلى تەييارلاڭ',
-  'canvas.ribbon.makeLearningSheetHint':
-    'تەكشۈرۈشنى تېخىمۇ ئۈنۈملۈك قىلىش ئۈچۈن بىر چېكىش ئارقىلىق ئۆگىنىش جەدۋىلى قۇرۇڭ',
+  'canvas.ribbon.makeLearningSheetHint': 'تەكشۈرۈشنى تېخىمۇ ئۈنۈملۈك قىلىش ئۈچۈن بىر چېكىش ئارقىلىق ئۆگىنىش جەدۋىلى قۇرۇڭ',
   'canvas.dragPractice.toolbar': 'سۆرەپ تاشلاش',
-  'canvas.dragPractice.toolbarTip':
-    'دەرسخانىنى سۆرەپ تاشلاش تاماملاش: مۇستەقىل كاۋاك قىلىش ، سۆز پارچىلىرىنى سۆرەپ رەسىمگە قايتا تەكشۈرۈش',
+  'canvas.dragPractice.toolbarTip': 'دەرسخانىنى سۆرەپ تاشلاش تاماملاش: مۇستەقىل كاۋاك قىلىش ، سۆز پارچىلىرىنى سۆرەپ رەسىمگە قايتا تەكشۈرۈش',
   'canvas.dragPractice.title': 'سۆرەپ تاشلاش',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'تۈگۈننى چېكىپ قۇرۇق قىلىڭ · {count} تاللانغان · تۈگەتكەندىن كېيىن ئاستىنى چېكىڭ',
-  'canvas.dragPractice.pickThenStart':
-    'تۈگۈننى چېكىپ ئۇنى بوش بوشلۇق قىلىپ قويۇڭ ، ئاندىن ئوڭ تەرەپتىكى «مەشىقنى باشلاش» نى چېكىڭ',
+  'canvas.dragPractice.pickHint': 'تۈگۈننى چېكىپ قۇرۇق قىلىڭ · {count} تاللانغان · تۈگەتكەندىن كېيىن ئاستىنى چېكىڭ',
+  'canvas.dragPractice.pickThenStart': 'تۈگۈننى چېكىپ ئۇنى بوش بوشلۇق قىلىپ قويۇڭ ، ئاندىن ئوڭ تەرەپتىكى «مەشىقنى باشلاش» نى چېكىڭ',
   'canvas.dragPractice.start': 'مەشىقنى باشلاڭ',
   'canvas.dragPractice.restart': 'قايتا قوزغىتىڭ',
   'canvas.dragPractice.restarted': 'ئەمەلىيەت قايتا باشلاندى',
@@ -1923,11 +1675,9 @@ export default {
   'canvas.dragPractice.allDone': 'ھەممىسى بولدى ، قالتىس!',
   'canvas.dragPractice.needBlanks': 'ئالدى بىلەن كەم دېگەندە بىر مەشىق نۇقتىسىنى تاللاڭ',
   'canvas.dragPractice.fullBlankTitle': 'ھەممىنى بوش قويۇڭ',
-  'canvas.dragPractice.fullBlankDesc':
-    'مەركىزى تۈگۈننى ساقلاپ ، باشلاشتىن بۇرۇن قالغانلىرىنى قۇرۇق قويۇڭ',
+  'canvas.dragPractice.fullBlankDesc': 'مەركىزى تۈگۈننى ساقلاپ ، باشلاشتىن بۇرۇن قالغانلىرىنى قۇرۇق قويۇڭ',
   'canvas.dragPractice.randomTitle': 'ئىختىيارى',
-  'canvas.dragPractice.randomDesc':
-    'بوش ئورۇن سۈپىتىدە بەزى تۈگۈنلەرنى ئىختىيارى تاللاشتىن باشلاڭ.',
+  'canvas.dragPractice.randomDesc': 'بوش ئورۇن سۈپىتىدە بەزى تۈگۈنلەرنى ئىختىيارى تاللاشتىن باشلاڭ.',
   'canvas.dragPractice.customTitle': 'قولدا چېكىڭ',
   'canvas.dragPractice.customDesc': 'كانايدىكى بوش يەرنى چېكىپ مەشىقنى باشلاڭ',
   'canvas.dragPractice.protectedNode': 'مەركىزى تۈگۈنلەرنى مەشىق بوشلۇقى قىلىپ ئىشلىتىشكە بولمايدۇ',
@@ -1950,8 +1700,7 @@ export default {
   'canvas.ribbon.enlargeImage': 'رەسىمنى چوڭايتىش ئۈچۈن چېكىڭ',
   'canvas.ribbon.aiHero.doc.ribbon': 'ھۆججەت پىششىقلاش',
   'canvas.ribbon.aiHero.doc.title': 'ھۆججەتلەرنى يۈكلەڭ',
-  'canvas.ribbon.aiHero.doc.line1':
-    'ھۆججەتلەرنى ئەقىل خەرىتىسىگە ئايلاندۇرۇپ ، مۇھىم نۇقتىلارنى ئەقلىي جەھەتتىن مۇكەممەللەشتۈرۈڭ',
+  'canvas.ribbon.aiHero.doc.line1': 'ھۆججەتلەرنى ئەقىل خەرىتىسىگە ئايلاندۇرۇپ ، مۇھىم نۇقتىلارنى ئەقلىي جەھەتتىن مۇكەممەللەشتۈرۈڭ',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'خەرىتە ئوقۇش تور بېتى',
   'canvas.ribbon.aiHero.web.title': 'تور ئۇلىنىشى تەرجىمە',
@@ -1967,28 +1716,23 @@ export default {
   'canvas.ribbon.aiHero.chat.line2': 'سۆھبەتنى ئەكىرىڭ ۋە بىر چېكىش ئارقىلىق خەرىتە ھاسىل قىلىڭ',
   'canvas.ribbon.aiHero.classroom.ribbon': 'سەنئەت بۇيۇملىرىنى ئۆگىنىش',
   'canvas.ribbon.aiHero.classroom.title': 'تەپەككۇر دەرسخانىسىنى ئېچىڭ',
-  'canvas.ribbon.aiHero.classroom.line1':
-    'سۈنئىي ئەقىل ئوقۇتقۇچىسى سىز بىلەن بۇ ئەقىل خەرىتىسىنى چۆرىدەپ پاراڭلىشايلى',
+  'canvas.ribbon.aiHero.classroom.line1': 'سۈنئىي ئەقىل ئوقۇتقۇچىسى سىز بىلەن بۇ ئەقىل خەرىتىسىنى چۆرىدەپ پاراڭلىشايلى',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'تىرناقنى بوش قويۇڭ',
   'canvas.ribbon.aiHero.learningSheet.title': 'كاۋاك تىرناق دىئاگراممىسى',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'دەرسخانا مەشىقى ۋە تەكشۈرۈشكە ماس كېلىدىغان ئىختىيارى ياكى خاسلاشتۇرۇلغان كاۋاكداننى تاللاڭ',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'دەرسخانا مەشىقى ۋە تەكشۈرۈشكە ماس كېلىدىغان ئىختىيارى ياكى خاسلاشتۇرۇلغان كاۋاكداننى تاللاڭ',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'زېھىن سىناش',
   'canvas.ribbon.aiHero.brainstorm.title': 'سۈنئىي ئەقىل',
   'canvas.ribbon.aiHero.brainstorm.line1': 'تارماق تەكلىپلەرنى ھاسىل قىلىش ئۈچۈن تۈگۈننى تاللاڭ',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'ئۇنى تەكشۈرۈپ خەرىتىگە ئىشلىتىڭ ياكى كانايغا سۆرەپ كىرىڭ.',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'ئۇنى تەكشۈرۈپ خەرىتىگە ئىشلىتىڭ ياكى كانايغا سۆرەپ كىرىڭ.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'دىئالوگنى ئۆزگەرتىڭ',
   'canvas.ribbon.aiHero.oneSentence.title': 'سۆھبەت ئۆزگەرتىش',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'تېما ياكى ئۆزگەرتىش تەلىپىنى بىر جۈملە بىلەن تەسۋىرلەڭ',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'تېما ياكى ئۆزگەرتىش تەلىپىنى بىر جۈملە بىلەن تەسۋىرلەڭ',
   'canvas.ribbon.aiHero.oneSentence.line2': 'خەرىتە ئەقلىي ئىقتىدار ھاسىل قىلىدۇ ۋە تەڭشەيدۇ',
   'canvas.ribbon.aiHero.link.ribbon': 'قىستۇر',
   'canvas.ribbon.aiHero.link.title': 'ئۇلىنىش قوشۇڭ',
-  'canvas.ribbon.aiHero.link.line1':
-    'تۈگۈن كۆرسىتىش ئىسمى ، تولۇق ئادرېس ئۇلىنىش سىنبەلگىسىگە يوشۇرۇنغان',
+  'canvas.ribbon.aiHero.link.line1': 'تۈگۈن كۆرسىتىش ئىسمى ، تولۇق ئادرېس ئۇلىنىش سىنبەلگىسىگە يوشۇرۇنغان',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'قىستۇر',
   'canvas.hero.image.title': 'رەسىم قوشۇڭ',
@@ -2000,13 +1744,11 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'قىستۇر',
   'canvas.hero.math.title': 'فورمۇلا قىستۇرۇش',
-  'canvas.hero.math.line1':
-    'فورمۇلا كۇنۇپكا تاختىسىنى ئىشلىتىپ LaTeX نى كىرگۈزۈڭ ، ئاندىن جەزملەشتۈرگەندىن كېيىن تۈگۈننى يېزىڭ.',
+  'canvas.hero.math.line1': 'فورمۇلا كۇنۇپكا تاختىسىنى ئىشلىتىپ LaTeX نى كىرگۈزۈڭ ، ئاندىن جەزملەشتۈرگەندىن كېيىن تۈگۈننى يېزىڭ.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'ھەمكارلىق',
   'canvas.hero.collab.title': 'تور ھەمكارلىقى',
-  'canvas.hero.collab.line1':
-    'مەكتەپ ئىچىدىكى ياكى تەكلىپ كودى ھەمكارلىقىنى قوزغىتىپ ، خىزمەتداشلارنى رەسىملەرنى بىرلىكتە ئۆزگەرتىشكە تەكلىپ قىلىڭ',
+  'canvas.hero.collab.line1': 'مەكتەپ ئىچىدىكى ياكى تەكلىپ كودى ھەمكارلىقىنى قوزغىتىپ ، خىزمەتداشلارنى رەسىملەرنى بىرلىكتە ئۆزگەرتىشكە تەكلىپ قىلىڭ',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'ئېكسپورت',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',

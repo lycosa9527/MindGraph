@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Siêu hội viên',
   'sidebar.logoSiteQrTitle': 'Mã QR trang web',
   'sidebar.logoSiteQrHint': 'Quét bằng camera điện thoại hoặc WeChat',
-  'sidebar.mindmateSeminarHistory.title': 'Cộng tác trực tuyến',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Kết thúc hội thảo',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Thao tác này sẽ kết thúc phiên cho mọi người. Người tham gia sẽ rời phòng.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Rời khỏi hội thảo',

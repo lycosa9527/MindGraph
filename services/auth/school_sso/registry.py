@@ -1,7 +1,7 @@
 """School SSO adapter registry for the 校外登录 portal.
 
 To add a school:
-1. Copy an adapter module and fill that school's jump contract.
+1. Copy an OAuth adapter module and register that school's OAuth settings.
 2. Export a ``SchoolSsoAdapter`` with portal copy keys and account policy.
 3. Append the adapter to ``_ADAPTERS``.
 4. Add the school name i18n key.
@@ -62,6 +62,7 @@ def list_school_sso_schools() -> list[SchoolSsoSchool]:
                 jump_path=f"/sso/{adapter.slug}",
                 pick_toast_key=adapter.pick_toast_key,
                 pick_hint_key=adapter.pick_hint_key,
+                oauth_start=adapter.oauth_start,
             )
         )
     return rows
@@ -70,6 +71,6 @@ def list_school_sso_schools() -> list[SchoolSsoSchool]:
 async def resolve_school_profile(slug: str, token: str, client_ip: str) -> SchoolSsoProfile | None:
     """Dispatch a jump token to the matching school adapter."""
     adapter = get_school_sso_adapter(slug)
-    if adapter is None:
+    if adapter is None or adapter.resolve is None:
         return None
     return await adapter.resolve(token, client_ip)

@@ -41,6 +41,10 @@ _PATH_FLAG_ATTRS: tuple[tuple[str, str], ...] = (
 _OAUTH_SHARED_PREFIX = "/api/auth/oauth"
 _MARKETS_PREFIX = "/api/markets"
 _PACKED_ROLE_ASSET_PREFIX = "/api/training/assets/roles/"
+# DashScope fetches hosted lesson/File Center audio with no session. Video
+# lesson export is not gated on FEATURE_KNOWLEDGE_SPACE, so this route must
+# stay reachable when File Center is off.
+_AUDIO_FETCH_PREFIX = "/api/knowledge-space/audio-fetch"
 
 
 def _feature_enabled(attr_name: str) -> bool:
@@ -69,6 +73,8 @@ async def feature_flag_gate(request: Request, call_next):
         return await call_next(request)
 
     path = request.url.path
+    if _path_matches_prefix(path, _AUDIO_FETCH_PREFIX):
+        return await call_next(request)
     if path.startswith(_PACKED_ROLE_ASSET_PREFIX):
         if _feature_enabled("FEATURE_TRAINING") or _feature_enabled("FEATURE_WORKSHOP_CHAT"):
             return await call_next(request)

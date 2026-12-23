@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'Суперчлен',
   'sidebar.logoSiteQrTitle': 'QR-код сайту',
   'sidebar.logoSiteQrHint': 'Скануйте камерою телефону або WeChat',
-  'sidebar.mindmateSeminarHistory.title': 'Онлайн-співпраця',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'Завершити семінар',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'Це завершить сесію для всіх. Учасники покинуть кімнату.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'Залиште семінар',

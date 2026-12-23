@@ -23,10 +23,8 @@ export default {
   'canvas.export.svgError': 'SVG eksportēšana neizdevās. Lūdzu, mēģiniet vēlreiz',
   'canvas.export.svgSuccess': 'SVG eksportēšana ir veiksmīga',
   'canvas.export.unknownFormat': 'Nezināms eksporta formāts: {format}',
-  'canvas.export.checkBrowserDownloads':
-    'The file download has started. Open the browser downloads list to find it.',
-  'canvas.export.checkMobileDownloads':
-    'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkBrowserDownloads': 'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads': 'The file download has started. Check the browser downloads or the Files app.',
   'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Nav iekļauta atbilde',
   'canvas.exportOptions.answerInclude': 'ar atbildēm',
@@ -38,10 +36,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Horizontāli',
   'canvas.exportOptions.layoutPortrait': 'portrets',
   'canvas.worksheetText.cancel': 'Atcelt',
-  'canvas.worksheetText.defaultInstruction':
-    'Pievienojiet atbilstošu saturu tukšajā vietā, lai uzlabotu diagrammas vispārējo struktūru.',
-  'canvas.worksheetText.dragDiagramHint':
-    'Velciet, lai pielāgotu pozīciju · Velciet stūrus, lai tuvinātu',
+  'canvas.worksheetText.defaultInstruction': 'Pievienojiet atbilstošu saturu tukšajā vietā, lai uzlabotu diagrammas vispārējo struktūru.',
+  'canvas.worksheetText.dragDiagramHint': 'Velciet, lai pielāgotu pozīciju · Velciet stūrus, lai tuvinātu',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -49,10 +45,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint':
-    'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed':
-    'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -66,21 +60,17 @@ export default {
   'canvas.worksheetText.hide': 'paslēpties',
   'canvas.worksheetText.instructionLabel': 'Apraksta teksts',
   'canvas.worksheetText.instructionPrefix': 'Nepieciešams:',
-  'canvas.worksheetText.modalHint':
-    'PDF eksportēšana ir ērta drukāšanai; eksportējot dokumentu, var rediģēt tādus laukus kā nosaukums, un ikona paliek attēls.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'Pētījuma lapas galvenes ģenerēšana neizdevās, un tika eksportēts PDF fails bez galvenes.',
+  'canvas.worksheetText.modalHint': 'PDF eksportēšana ir ērta drukāšanai; eksportējot dokumentu, var rediģēt tādus laukus kā nosaukums, un ikona paliek attēls.',
+  'canvas.worksheetText.headerCaptureFailed': 'Pētījuma lapas galvenes ģenerēšana neizdevās, un tika eksportēts PDF fails bez galvenes.',
   'canvas.worksheetText.modalTitle': 'Export as DOC/PDF',
   'canvas.worksheetText.learningSheetMode': 'Mācieties vienā režīmā',
   'canvas.worksheetText.learningSheetModeOn': 'ieslēgt',
   'canvas.worksheetText.learningSheetModeOff': 'slēgšana',
   'canvas.worksheetText.learningSheetPanelTitle': 'Izpētiet vienu galveni',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'Tālāk norādītās opcijas ir pieejamas tikai pētījuma lapas režīmā un tiks parādītas virs ikonas.',
+  'canvas.worksheetText.learningSheetPanelHint': 'Tālāk norādītās opcijas ir pieejamas tikai pētījuma lapas režīmā un tiks parādītas virs ikonas.',
   'canvas.worksheetText.exportSettings': 'Eksportēšanas iespējas',
   'canvas.worksheetText.previewDiagram': 'Ilustrācija',
-  'canvas.worksheetText.previewEmpty':
-    'Pēc lauka ieslēgšanas varat priekšskatīt pētījuma lapas galveni.',
+  'canvas.worksheetText.previewEmpty': 'Pēc lauka ieslēgšanas varat priekšskatīt pētījuma lapas galveni.',
   'canvas.worksheetText.previewFailed': 'Nevar ģenerēt grafisko priekšskatījumu.',
   'canvas.worksheetText.previewLabel': 'Priekšskatījums',
   'canvas.worksheetText.previewLoading': 'Notiek ikonas tveršana…',
@@ -112,27 +102,18 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile':
-    'Nederīgs grafikas fails. Lūdzu, atlasiet MindGraph eksportēto MG failu vai CmapTools CMAP failu, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
+  'canvas.import.invalidFile': 'Nederīgs grafikas fails. Lūdzu, atlasiet MindGraph eksportēto MG failu vai CmapTools CMAP failu, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
   'canvas.import.parseError': 'Nevar parsēt attēla failu. Lūdzu, mēģiniet vēlreiz',
-  'canvas.import.cmapHeuristicSemantics':
-    'Šis CmapTools fails izmanto teksta secības regresiju, lai secinātu savienojuma attiecības. Lūdzu, pārbaudiet to, salīdzinot ar sākotnējo attēlu uz audekla.',
-  'canvas.import.cmapConnectionFallback':
-    'Semantiskās attiecības tiek atgūtas, pamatojoties uz IHMC grafiku savienojumiem, nevis propozicionāliem objektiem.',
-  'canvas.import.cmapEmptyLayout':
-    'Mezglu koordinātas nav atjaunotas, un izkārtojums ir automātiski ģenerēts vēlreiz.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Koncepcijas tagu dublikāti koplieto izkārtojuma enkurus, un dažas importēšanas pozīcijas var būt neprecīzas.',
-  'canvas.import.cmapLayoutFailed':
-    'Izkārtojuma parsēšanā radās izņēmums, un tā vietā tika automātiski ģenerētas koordinātas.',
-  'canvas.reset.confirmBody':
-    'Vai tiešām vēlaties atiestatīt? Pašreizējais attēlojums, mezglu palete un viss pārējais tiks zaudēts, un to nevarēs atjaunot.',
+  'canvas.import.cmapHeuristicSemantics': 'Šis CmapTools fails izmanto teksta secības regresiju, lai secinātu savienojuma attiecības. Lūdzu, pārbaudiet to, salīdzinot ar sākotnējo attēlu uz audekla.',
+  'canvas.import.cmapConnectionFallback': 'Semantiskās attiecības tiek atgūtas, pamatojoties uz IHMC grafiku savienojumiem, nevis propozicionāliem objektiem.',
+  'canvas.import.cmapEmptyLayout': 'Mezglu koordinātas nav atjaunotas, un izkārtojums ir automātiski ģenerēts vēlreiz.',
+  'canvas.import.cmapLayoutLabelCollision': 'Koncepcijas tagu dublikāti koplieto izkārtojuma enkurus, un dažas importēšanas pozīcijas var būt neprecīzas.',
+  'canvas.import.cmapLayoutFailed': 'Izkārtojuma parsēšanā radās izņēmums, un tā vietā tika automātiski ģenerētas koordinātas.',
+  'canvas.reset.confirmBody': 'Vai tiešām vēlaties atiestatīt? Pašreizējais attēlojums, mezglu palete un viss pārējais tiks zaudēts, un to nevarēs atjaunot.',
   'canvas.reset.confirmButton': 'atiestatīt',
   'canvas.reset.confirmTitle': 'Atiestatīt uz noklusējuma veidni',
   'canvas.reset.warnSelectType': 'Nevar atiestatīt: lūdzu, vispirms atlasiet ikonas veidu',
@@ -140,22 +121,17 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'īsinājumtaustiņš',
   'canvas.shortcutGuide.collapse': 'Sakļaut īsceļu ceļvedi',
   'canvas.shortcutGuide.addChild': 'Pievienojiet bērna mezglu',
-  'canvas.shortcutGuide.addChildDesc':
-    'Ātri pievienojiet pakārtotos mezglus pašreiz atlasītajam mezglam.',
+  'canvas.shortcutGuide.addChildDesc': 'Ātri pievienojiet pakārtotos mezglus pašreiz atlasītajam mezglam.',
   'canvas.shortcutGuide.addSibling': 'Pievienojiet brāļa un māsas mezglu',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'Ātri ievietojiet brāļu un māsu mezglus pašlaik atlasītajam mezglam.',
+  'canvas.shortcutGuide.addSiblingDesc': 'Ātri ievietojiet brāļu un māsu mezglus pašlaik atlasītajam mezglam.',
   'canvas.shortcutGuide.editText': 'Rediģēt tekstu',
-  'canvas.shortcutGuide.editTextDesc':
-    'Tieši izsauciet ievades lodziņu, lai mainītu tekstu, nospiediet taustiņu Enter vai zaudējiet fokusu, lai automātiski saglabātu un uzreiz aprēķinātu jauno izmēru.',
+  'canvas.shortcutGuide.editTextDesc': 'Tieši izsauciet ievades lodziņu, lai mainītu tekstu, nospiediet taustiņu Enter vai zaudējiet fokusu, lai automātiski saglabātu un uzreiz aprēķinātu jauno izmēru.',
   'canvas.shortcutGuide.doubleClick': 'Veiciet dubultklikšķi, lai mainītu tekstu',
   'canvas.shortcutGuide.deleteNode': 'Dzēst mezglu',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Ātri noņemiet atlasīto mezglu un tā apakšnozares (saknes mezgls ir aizsargāts pret nejaušu dzēšanu).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Ātri noņemiet atlasīto mezglu un tā apakšnozares (saknes mezgls ir aizsargāts pret nejaušu dzēšanu).',
   'canvas.shortcutGuide.arrowNav': 'Navigācija ar bulttaustiņu',
   'canvas.shortcutGuide.selectNav': 'Izvēlieties navigāciju',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Nozares vadošais Eiklīda ģeometrijas aprēķinu dzinējs. Neatkarīgi no salikšanas režīma bulttaustiņi automātiski pārlēks uz tuvāko labāko mezglu un atlasīs to, pamatojoties uz faktiskajām audekla mezgla fiziskajām divdimensiju koordinātām, radot nevainojamu pārvietošanās sajūtu, piemēram, darbvirsmā darbojoties ar vietējo programmatūru.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Nozares vadošais Eiklīda ģeometrijas aprēķinu dzinējs. Neatkarīgi no salikšanas režīma bulttaustiņi automātiski pārlēks uz tuvāko labāko mezglu un atlasīs to, pamatojoties uz faktiskajām audekla mezgla fiziskajām divdimensiju koordinātām, radot nevainojamu pārvietošanās sajūtu, piemēram, darbvirsmā darbojoties ar vietējo programmatūru.',
   'canvas.shortcutGuide.cancel': 'Noņemiet atzīmi/Rediģēt',
   'canvas.shortcutGuide.cancelDesc': 'Noņemiet atzīmi vai rediģējiet ar vienu klikšķi.',
   'canvas.shortcutGuide.undo': 'Atsaukt izmaiņas',
@@ -165,8 +141,7 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Rādīt/slēpt atsauces atbildes',
   'canvas.shortcutGuide.recalcLayout': 'Pārrēķināt izkārtojumu',
   'canvas.shortcutGuide.multiSelect': 'Vairāku mezglu atlase',
-  'canvas.shortcutGuide.multiSelectDesc':
-    'Turiet nospiestu taustiņu Ctrl un velciet, lai atlasītu vairākus mezglus.',
+  'canvas.shortcutGuide.multiSelectDesc': 'Turiet nospiestu taustiņu Ctrl un velciet, lai atlasītu vairākus mezglus.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl velciet',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Audekla vilkšana',
@@ -269,26 +244,21 @@ export default {
   'canvas.share.sendFileDocx': '(.docx)',
   'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'imports',
-  'canvas.toolbar.importMg': 'Import diagram file',
-  'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importExisting': 'Import existing diagram',
   'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
   'canvas.toolbar.importExistingMg': 'Import .mg',
   'canvas.toolbar.importExistingOther': 'Import from other software',
+  'canvas.toolbar.importMg': 'Import diagram file',
+  'canvas.toolbar.importHanddrawn': 'Image / hand-drawn',
   'canvas.toolbar.importHanddrawnInvalidType': 'Please choose a JPG, PNG, or WebP image.',
   'canvas.toolbar.importHanddrawnTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Hand-drawn map recognized and rebuilt as an editable mind map',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'No hand-drawn mind map detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnSuccess': 'Hand-drawn map recognized and rebuilt as an editable mind map',
+  'canvas.toolbar.importHanddrawnNotDetected': 'No hand-drawn mind map detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Manuāls apstiprinājums',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Apstipriniet atpazīto ikonas veidu un mezgla tekstu un pēc tam importējiet to audeklā.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Apstipriniet atpazīto ikonas veidu un mezgla tekstu un pēc tam importējiet to audeklā.',
   'canvas.toolbar.importHanddrawnManualType': 'Ilustrācijas veids',
   'canvas.toolbar.importHanddrawnManualImport': 'Importēt kanvas',
   'canvas.toolbar.importHanddrawnManualCancel': 'Atcelt',
@@ -308,8 +278,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'iemesls',
   'canvas.toolbar.importHanddrawnFieldEffects': 'rezultāts',
   'canvas.toolbar.importHanddrawnFieldOutline': 'filiāle',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Katrā rindā ir viens mezgls, un rindas pirmās divas atstarpes apzīmē nākamo līmeni.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Katrā rindā ir viens mezgls, un rindas pirmās divas atstarpes apzīmē nākamo līmeni.',
   'canvas.toolbar.importHanddrawnFieldStep': 'solis',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'apakšsolis',
   'canvas.toolbar.importHanddrawnAddStep': 'Pievienojiet soļus',
@@ -318,8 +287,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'analoģijas pāris',
   'canvas.toolbar.importHanddrawnPairsHint': 'Katra rinda ir rakstīta "pa kreisi | pa labi".',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'attiecības',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Katra rinda ir rakstīta kā "sākuma punkts | attiecības | beigu punkts".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Katra rinda ir rakstīta kā "sākuma punkts | attiecības | beigu punkts".',
   'canvas.toolbar.importSuccess': 'Ikona veiksmīgi importēta',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -355,20 +323,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Violeta',
   'canvas.toolbar.mindMapThemeRainbow': 'varavīksnes zars',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'klasika',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Taisnā leņķa centrs · Noapaļota stūra 1. līmenis · Pasvītrojuma 2. līmenis',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Taisnā leņķa centrs · Noapaļota stūra 1. līmenis · Pasvītrojuma 2. līmenis',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'taisns leņķis',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Taisnā leņķa centrs · Taisnā leņķa 1. līmenis · Taisnā leņķa 2. līmenis',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Taisnā leņķa centrs · Taisnā leņķa 1. līmenis · Taisnā leņķa 2. līmenis',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'burbulis',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Burbuļa centrs · Burbuļa 1. līmenis · Pasvītrot 2. līmeni',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Burbuļa centrs · Burbuļa 1. līmenis · Pasvītrot 2. līmeni',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Pasvītrot',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Taisnā leņķa centrs · 1. pasvītrojuma līmenis · 2. pasvītrojuma līmenis',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Taisnā leņķa centrs · 1. pasvītrojuma līmenis · 2. pasvītrojuma līmenis',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Mīksti noapaļoti stūri',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Filejas centrs · Elipses 1. līmenis · Pasvītrojums 3. līmenis',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Filejas centrs · Elipses 1. līmenis · Pasvītrojums 3. līmenis',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegants Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klasisks Ziemeļu zils',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -404,18 +367,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Ģenerēt, pamatojoties uz centrālo tēmu',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored':
-    'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Notiek ģenerēšana…',
   'canvas.toolbar.professionalContent.label': 'Profesionāls saturs',
-  'canvas.toolbar.professionalContent.tooltip':
-    'Izvēlieties auditorijas grūtības AI radītam saturam',
+  'canvas.toolbar.professionalContent.tooltip': 'Izvēlieties auditorijas grūtības AI radītam saturam',
   'canvas.toolbar.professionalContent.panelTitle': 'Vēlama AI radītā satura profesionalitāte',
   'canvas.toolbar.professionalContent.guideTitle': 'Vispirms atlasiet auditorijas grūtības pakāpi',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Noklikšķiniet šeit, lai atlasītu skatuvi vai ainu, un saturs, piemēram, AI ģenerēšana, dialoga izmaiņas utt., tiks sakārtots atbilstoši grūtības pakāpei. Pēc atlases poga saņems akadēmiskā posma etiķeti.',
+  'canvas.toolbar.professionalContent.guideBody': 'Noklikšķiniet šeit, lai atlasītu skatuvi vai ainu, un saturs, piemēram, AI ģenerēšana, dialoga izmaiņas utt., tiks sakārtots atbilstoši grūtības pakāpei. Pēc atlases poga saņems akadēmiskā posma etiķeti.',
   'canvas.toolbar.professionalContent.guideAction': 'izvēlēties',
   'canvas.toolbar.professionalContent.guideDismiss': 'zināja',
   'canvas.toolbar.professionalContent.level.general.title': 'Universāls',
@@ -432,17 +391,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Praktiski scenāriji',
   'canvas.toolbar.professionalContent.level.expert.title': 'eksperts',
   'canvas.toolbar.professionalContent.level.expert.description': 'Dziļi izsmalcināts',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'Turpmākais mākslīgā intelekta radītais saturs vairāk atbildīs "{level}" auditorijas informētības līmenim',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'Turpmākais mākslīgā intelekta radītais saturs būs "universālā" stilā bez papildu grūtībām.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Pašreizējais saturs ir "{current}" grūtības pakāpe; turpmāk es nospiedīšu "{next}", lai palīdzētu jums to ģenerēt.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Pašreizējā auditorija: {level} (no apakšas [Profesionāls saturs])',
+  'canvas.toolbar.professionalContent.notify.preference': 'Turpmākais mākslīgā intelekta radītais saturs vairāk atbildīs "{level}" auditorijas informētības līmenim',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Turpmākais mākslīgā intelekta radītais saturs būs "universālā" stilā bez papildu grūtībām.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Pašreizējais saturs ir "{current}" grūtības pakāpe; turpmāk es nospiedīšu "{next}", lai palīdzētu jums to ģenerēt.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Pašreizējā auditorija: {level} (no apakšas [Profesionāls saturs])',
   'canvas.toolbar.educationStage': 'akadēmiskais periods',
-  'canvas.toolbar.educationStageTooltip':
-    'Atlasiet akadēmisko posmu, lai ietekmētu mākslīgā intelekta radītā satura dziļumu.',
+  'canvas.toolbar.educationStageTooltip': 'Atlasiet akadēmisko posmu, lai ietekmētu mākslīgā intelekta radītā satura dziļumu.',
   'canvas.toolbar.educationStageClear': 'Universāls',
   'canvas.toolbar.educationStagePrimary': 'sākumskola',
   'canvas.toolbar.educationStageMiddle': 'jaunākā vidusskola',
@@ -468,15 +422,12 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Nevar izdzēst tēmas mezglu',
   'canvas.toolbar.keepOneDifference': 'Saglabājiet vismaz vienu atšķirību',
   'canvas.toolbar.keepOneSimilarity': 'Saglabājiet vismaz vienu līdzību',
-  'canvas.toolbar.keepOneSimilarityAndDifference':
-    'Saglabājiet vismaz vienu līdzību un vienu atšķirību',
+  'canvas.toolbar.keepOneSimilarityAndDifference': 'Saglabājiet vismaz vienu līdzību un vienu atšķirību',
   'canvas.toolbar.cannotGenerate': 'Nevar ģenerēt',
   'canvas.toolbar.causeAdded': 'Pievienots iemesla mezgls',
   'canvas.toolbar.childAdded': 'Bērns pievienots',
-  'canvas.toolbar.collabAiBlocked':
-    'Sadarbības režīmā AI ģenerēšanu var izmantot tikai ikonas īpašnieks',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Šī funkcija nav pieejama, pievienojoties kā sadarbības viesis.',
+  'canvas.toolbar.collabAiBlocked': 'Sadarbības režīmā AI ģenerēšanu var izmantot tikai ikonas īpašnieks',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Šī funkcija nav pieejama, pievienojoties kā sadarbības viesis.',
   'canvas.toolbar.colorLabel': 'krāsa',
   'canvas.toolbar.conceptGeneration': 'radīt koncepcijas',
   'canvas.toolbar.conceptMapModesDev': 'Tiek izstrādāta koncepcijas kartes režīma funkcija',
@@ -497,13 +448,11 @@ export default {
   'canvas.toolbar.exit': 'atmest',
   'canvas.toolbar.exitFullscreen': 'Iziet pilnekrāna režīmā',
   'canvas.toolbar.highlighter': 'marķiera pildspalva',
-  'canvas.toolbar.highlighterTooltip':
-    'Krāsojiet anotācijas uz audekla un automātiski notīriet tās, izejot no demonstrācijas',
+  'canvas.toolbar.highlighterTooltip': 'Krāsojiet anotācijas uz audekla un automātiski notīriet tās, izejot no demonstrācijas',
   'canvas.toolbar.highlighterChooseColor': 'marķiera krāsa',
   'canvas.toolbar.highlighterPaletteAria': 'Izvēlieties marķiera krāsu',
   'canvas.toolbar.insertEquation': 'Ievietojiet formulu',
-  'canvas.toolbar.insertEquationTooltip':
-    'Ievietojiet kursorā iekļauto formulu ($...$); ja nerediģējat, pievienojiet atlasītajam mezglam',
+  'canvas.toolbar.insertEquationTooltip': 'Ievietojiet kursorā iekļauto formulu ($...$); ja nerediģējat, pievienojiet atlasītajam mezglam',
   'canvas.toolbar.insertEquationSelectNode': 'Lūdzu, vispirms atlasiet mezglu',
   'canvas.toolbar.insertEquationDialogTitle': 'Ievietojiet formulu',
   'canvas.toolbar.insertEquationLoading': 'Notiek vienādojumu redaktora ielāde...',
@@ -537,7 +486,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'viduspunkts',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -558,7 +507,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Sinus teorēma',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Kosinuss (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Sinus(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Dubultais leņķis',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Aritmētiskās nokārtošanas termiņš',
@@ -624,12 +573,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'atmest',
   'canvas.presentationTimer.startPresenting': 'sākt runu',
   'canvas.presentationTimer.closeHud': 'Aizveriet taimeri',
-  'canvas.cachedResult.notice':
-    'Saglabājiet rezultātus kešatmiņā un vēlreiz izmantojiet funkciju, lai iegūtu jaunus rezultātus',
+  'canvas.cachedResult.notice': 'Saglabājiet rezultātus kešatmiņā un vēlreiz izmantojiet funkciju, lai iegūtu jaunus rezultātus',
   'canvas.classroomRemote.ariaLabel': 'Klases peldošais rīks',
   'canvas.classroomRemote.formatPainter': 'Formātu gleznotājs',
-  'canvas.classroomRemote.resetPosition':
-    'Veiciet dubultklikšķi uz virsrakstjoslas, lai atiestatītu pozīciju un izmēru',
+  'canvas.classroomRemote.resetPosition': 'Veiciet dubultklikšķi uz virsrakstjoslas, lai atiestatītu pozīciju un izmēru',
   'canvas.classroomRemote.resize': 'Velciet, lai mainītu izmēru',
   'canvas.classroomRemote.tabTopics': 'tēma',
   'canvas.classroomRemote.tabView': 'skats',
@@ -644,8 +591,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Atjaunot noklusējuma iestatījumus',
   'canvas.classroomRemote.topicsTitle': 'Iepriekš iestatīti motīvi',
   'canvas.presentation.learningSheetConfirmTitle': 'Piedalies seansā?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Jūs joprojām rediģējat izslēgšanas iekavu diagrammu. Iesaistoties izrādē, rediģēšana tiks pārtraukta, un izdobtais saturs tiks saglabāts. Vai turpināt?',
+  'canvas.presentation.learningSheetConfirmBody': 'Jūs joprojām rediģējat izslēgšanas iekavu diagrammu. Iesaistoties izrādē, rediģēšana tiks pārtraukta, un izdobtais saturs tiks saglabāts. Vai turpināt?',
   'canvas.presentation.learningSheetConfirmProceed': 'Iet uz izrādi',
   'canvas.presentationContextMenu.laserPointer': 'lāzera rādītājs',
   'canvas.presentationContextMenu.spotlight': 'uzmanības centrā',
@@ -694,44 +640,35 @@ export default {
   'canvas.subgraphPreview.hint': 'AI apakšgrafikas priekšskatījums',
   'canvas.subgraphPreview.accept': 'adopcija',
   'canvas.subgraphPreview.discard': 'Novecojis',
-  'canvas.subgraphPreview.previewReady':
-    'Apakšgrafiks ir izveidots. Lūdzu, pieņemiet vai atmetiet to',
+  'canvas.subgraphPreview.previewReady': 'Apakšgrafiks ir izveidots. Lūdzu, pieņemiet vai atmetiet to',
   'canvas.subgraphPreview.accepted': 'AI apakšgrafika pieņemta',
   'canvas.subgraphPreview.discarded': 'Novecojusi AI apakšgrafika',
   'canvas.subgraphPreview.generationFailed': 'Apakšgrāfu ģenerēšana neizdevās',
   'canvas.subgraphPreview.emptyResult': 'AI neatgrieza pieejamos pakārtotos mezglus',
   'canvas.subgraphPreview.mergeFailed': 'Nevar sapludināt apakšgrafu pašreizējā mezglā',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'Lūdzu, vispirms ievadiet derīgu tēmas tekstu mezglam',
-  'canvas.subgraphPreview.topicNodeNotSupported':
-    'Lūdzu, atlasiet zaru mezglus, lai ģenerētu apakšgrafikus',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'Lūdzu, vispirms ievadiet derīgu tēmas tekstu mezglam',
+  'canvas.subgraphPreview.topicNodeNotSupported': 'Lūdzu, atlasiet zaru mezglus, lai ģenerētu apakšgrafikus',
   'canvas.subgraphPreview.historyLabel': 'Saprātīga apakšgrāfu ģenerēšana',
-  'canvas.toolbar.formatBrushActivated':
-    'Stils ir nokopēts. Lai to lietotu, vienreiz noklikšķiniet uz mērķa mezgla. Veiciet dubultklikšķi uz Format Painter, lai to lietotu nepārtraukti (lai atceltu, nospiediet Esc vai noklikšķiniet uz tukšās vietas)',
+  'canvas.toolbar.formatBrushActivated': 'Stils ir nokopēts. Lai to lietotu, vienreiz noklikšķiniet uz mērķa mezgla. Veiciet dubultklikšķi uz Format Painter, lai to lietotu nepārtraukti (lai atceltu, nospiediet Esc vai noklikšķiniet uz tukšās vietas)',
   'canvas.toolbar.formatBrushApplied': 'Formāts lietots {count} mezgliem',
   'canvas.toolbar.formatBrushApplyFailed': 'Nevar piemērot formatējumu atlasītajiem mezgliem',
   'canvas.toolbar.formatBrushCancelled': 'Formāts ir atcelts',
   'canvas.toolbar.formatBrushSelectSource': 'Lūdzu, vispirms atlasiet mezglu kā stila avotu',
   'canvas.toolbar.formatBrushStyleEmpty': 'Nevar nolasīt atlasītā mezgla stilu',
   'canvas.toolbar.formatLabel': 'Formāts',
-  'canvas.toolbar.formatPainter':
-    'Format Painter (veiciet dubultklikšķi, lai lietotu nepārtraukti)',
+  'canvas.toolbar.formatPainter': 'Format Painter (veiciet dubultklikšķi, lai lietotu nepārtraukti)',
   'canvas.toolbar.layoutDirectionToggled': 'Mainīts izkārtojuma virziens',
   'canvas.toolbar.learningSheetRestored': 'Mācību lapa ir atjaunota',
   'canvas.toolbar.moreAppConceptMapModes': 'jēdzienu kartes modelis',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'Pašlaik standarta režīms, drīzumā tiks izlaisti vairāki režīmi',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'Pašlaik standarta režīms, drīzumā tiks izlaisti vairāki režīmi',
   'canvas.toolbar.moreAppLearningSheet': 'Dobu kronšteinu diagramma',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Atstājiet to tukšu nejauši, tas ir labs veids, kā pētīt un pārskatīt',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Atstājiet to tukšu nejauši, tas ir labs veids, kā pētīt un pārskatīt',
   'canvas.toolbar.moreAppWaterfall': 'AI prāta vētra',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Izvēlieties kādu no pakešu mezgliem, lai skaidri parādītu atšķirīgo un konverģento domāšanu',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Izvēlieties kādu no pakešu mezgliem, lai skaidri parādītu atšķirīgo un konverģento domāšanu',
   'canvas.toolbar.moreAppSnapshot': 'Momentuzņēmums',
   'canvas.toolbar.moreAppSnapshotDesc': 'Saglabājiet pašreizējās ikonas versiju (līdz 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'tulkot',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Izmantojiet AI, lai tulkotu visas diagrammas mezglu un savienojumu etiķetes atbilstoši pašreizējai saskarnes valodai',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Izmantojiet AI, lai tulkotu visas diagrammas mezglu un savienojumu etiķetes atbilstoši pašreizējai saskarnes valodai',
   'canvas.toolbar.translateLabelTitle': 'Tulkošanas ikona',
   'canvas.toolbar.translateLabelSource': 'Tulkojamie tagi ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'mērķa valoda',
@@ -743,35 +680,24 @@ export default {
   'canvas.toolbar.translateLabelAndMore': 'Nav parādīti {n} vienumi...',
   'canvas.toolbar.translateLabelInProgress': 'Notiek ikonas tulkošana…',
   'canvas.toolbar.translateLabelBannerTitle': 'Tulkošanas ikona',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'Pašreizējā saskarnes valoda netiek atbalstīta kā tulkošanas mērķis, un tiks izmantota izvade angļu valodā.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'Pašreizējā saskarnes valoda netiek atbalstīta kā tulkošanas mērķis, un tiks izmantota izvade angļu valodā.',
   'canvas.toolbar.translateLabelFailed': 'Tulkošana neizdevās. Lūdzu, vēlāk mēģiniet vēlreiz',
   'canvas.toolbar.translateLabelDone': 'Tulkojums pabeigts',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtuālā tastatūra',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'angļu valodas ekrāna tastatūra; ķīniešu un citām valodām, lūdzu, izmantojiet sistēmas ievades metodi',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'angļu valodas ekrāna tastatūra; ķīniešu un citām valodām, lūdzu, izmantojiet sistēmas ievades metodi',
   'canvas.toolbar.virtualKeyboardClose': 'Aizveriet tastatūru',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Atlasot mezglu un ievadot to tieši, sākotnējais saturs tiks notīrīts; varat arī veikt dubultklikšķi uz etiķetes, lai sāktu rediģēšanu.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Atlasot mezglu un ievadot to tieši, sākotnējais saturs tiks notīrīts; varat arī veikt dubultklikšķi uz etiķetes, lai sāktu rediģēšanu.',
   'canvas.toolbar.virtualKeyboardIme': 'Sistēmas ievades metode',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Lai ievadītu, lūdzu, izmantojiet fizisko tastatūru vai sistēmas tastatūru. Kandidātu logu nodrošina sistēmas ievades metode.',
-  'canvas.toolbar.snapshotSaveFirst':
-    'Lūdzu, vispirms saglabājiet ikonu un pēc tam uzņemiet momentuzņēmumu',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Lai ievadītu, lūdzu, izmantojiet fizisko tastatūru vai sistēmas tastatūru. Kandidātu logu nodrošina sistēmas ievades metode.',
+  'canvas.toolbar.snapshotSaveFirst': 'Lūdzu, vispirms saglabājiet ikonu un pēc tam uzņemiet momentuzņēmumu',
   'canvas.toolbar.snapshotTaken': 'Momentuzņēmums {n} saglabāts',
   'canvas.toolbar.snapshotFailed': 'Momentuzņēmuma saglabāšana neizdevās. Lūdzu, mēģiniet vēlreiz',
-  'canvas.toolbar.snapshotTooLarge':
-    'Momentuzņēmums ir pārāk liels (maksimums {max} KB). Lūdzu, vienkāršojiet attēla saturu un mēģiniet vēlreiz.',
-  'canvas.toolbar.snapshotRateLimited':
-    'Momentuzņēmuma darbība ir pārāk bieža, lūdzu, vēlāk mēģiniet vēlreiz.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Nav atrasta neviena ikona. Lūdzu, atsvaidziniet lapu vai atveriet to no bibliotēkas.',
-  'canvas.library.diagramNotFound':
-    'Ikona nav atrasta, iespējams, tā ir izdzēsta. Lūdzu, atveriet citas kartes no galerijas.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Pašreizējo karti nevar saglabāt pirms pārslēgšanās. Lūdzu, palieciet šeit un mēģiniet vēlreiz.',
-  'canvas.toolbar.snapshotConflict':
-    'Nevar saglabāt momentuzņēmumu (konflikts). Lūdzu, mēģiniet vēlreiz.',
+  'canvas.toolbar.snapshotTooLarge': 'Momentuzņēmums ir pārāk liels (maksimums {max} KB). Lūdzu, vienkāršojiet attēla saturu un mēģiniet vēlreiz.',
+  'canvas.toolbar.snapshotRateLimited': 'Momentuzņēmuma darbība ir pārāk bieža, lūdzu, vēlāk mēģiniet vēlreiz.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Nav atrasta neviena ikona. Lūdzu, atsvaidziniet lapu vai atveriet to no bibliotēkas.',
+  'canvas.library.diagramNotFound': 'Ikona nav atrasta, iespējams, tā ir izdzēsta. Lūdzu, atveriet citas kartes no galerijas.',
+  'canvas.library.saveBeforeSwitchFailed': 'Pašreizējo karti nevar saglabāt pirms pārslēgšanās. Lūdzu, palieciet šeit un mēģiniet vēlreiz.',
+  'canvas.toolbar.snapshotConflict': 'Nevar saglabāt momentuzņēmumu (konflikts). Lūdzu, mēģiniet vēlreiz.',
   'canvas.toolbar.newAssociation': 'Jauna asociācija',
   'canvas.toolbar.newAttribute': 'jauni īpašumi',
   'canvas.toolbar.newBranch': 'jauna filiāle',
@@ -797,28 +723,19 @@ export default {
   'canvas.toolbar.delete': 'dzēst',
   'canvas.toolbar.saveShortcut': 'Ctrl+S',
   'canvas.toolbar.selectBranchOrChild': 'Lūdzu, vispirms atlasiet filiāli vai apakšmezglu',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Lūdzu, atlasiet kategoriju vai apakšvienuma mezglu (tēmu mezglus nevar izdzēst)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Lūdzu, vispirms atlasiet cēloņa vai rezultāta mezglu (neatlasiet starpposma notikumu), pēc tam nospiediet taustiņu Enter, lai pievienotu tajā pašā kolonnā',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Lūdzu, atlasiet kategoriju vai ierakstu zem kategorijas, lai pievienotu apakšvienumus, vai atlasiet tēmu, lai pievienotu jaunu kategoriju',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Lūdzu, atlasiet kategoriju vai apakšvienuma mezglu (tēmu mezglus nevar izdzēst)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Lūdzu, vispirms atlasiet cēloņa vai rezultāta mezglu (neatlasiet starpposma notikumu), pēc tam nospiediet taustiņu Enter, lai pievienotu tajā pašā kolonnā',
+  'canvas.toolbar.selectTreeBranchForChild': 'Lūdzu, atlasiet kategoriju vai ierakstu zem kategorijas, lai pievienotu apakšvienumus, vai atlasiet tēmu, lai pievienotu jaunu kategoriju',
   'canvas.toolbar.selectNodesFirst': 'Lūdzu, atlasiet mezglu un rīkojieties',
   'canvas.toolbar.nodeStyleFollow': 'sekot mezglam',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Kad tas ir ieslēgts, mezgla stila josla seko atlasītajam mezglam; kad tas ir izslēgts, tas tiek paslēpts.',
+  'canvas.toolbar.nodeStyleFollowHint': 'Kad tas ir ieslēgts, mezgla stila josla seko atlasītajam mezglam; kad tas ir izslēgts, tas tiek paslēpts.',
   'canvas.toolbar.selectNodesToDelete': 'Lūdzu, vispirms atlasiet mezglu, kuru vēlaties dzēst',
-  'canvas.toolbar.selectPartForSubpart':
-    'Lūdzu, vispirms atlasiet mezglu, kuram vēlaties pievienot apakšsadaļu',
+  'canvas.toolbar.selectPartForSubpart': 'Lūdzu, vispirms atlasiet mezglu, kuram vēlaties pievienot apakšsadaļu',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
-  'canvas.toolbar.selectPartThenEnter':
-    'Lūdzu, atlasiet dažus mezglus un nospiediet taustiņu Enter, lai pievienotu apakšdaļas',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Lūdzu, atlasiet līdzības vai atšķirības mezglu (tēmas mezglus nevar izdzēst)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'Lūdzu, vispirms atlasiet līdzības vai atšķirības mezglu',
-  'canvas.toolbar.selectStepForSubstep':
-    'Lūdzu, vispirms atlasiet soļa mezglu, kuram vēlaties pievienot apakšsoļus',
+  'canvas.toolbar.selectPartThenEnter': 'Lūdzu, atlasiet dažus mezglus un nospiediet taustiņu Enter, lai pievienotu apakšdaļas',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Lūdzu, atlasiet līdzības vai atšķirības mezglu (tēmas mezglus nevar izdzēst)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Lūdzu, vispirms atlasiet līdzības vai atšķirības mezglu',
+  'canvas.toolbar.selectStepForSubstep': 'Lūdzu, vispirms atlasiet soļa mezglu, kuram vēlaties pievienot apakšsoļus',
   'canvas.toolbar.similarityWithIndex': 'Līdzības {n}',
   'canvas.toolbar.stepAdded': 'Pievienots solis',
   'canvas.toolbar.styleApplied': 'Piemērots stils',
@@ -876,36 +793,29 @@ export default {
   'canvas.subtitles.listening': 'Klausās…',
   'canvas.subtitles.micFailed': 'Nevar izmantot mikrofonu.',
   'canvas.subtitles.micUnavailable': 'Pašreizējā pārlūkprogramma nevar izmantot mikrofonu.',
-  'canvas.subtitles.wsError':
-    'Subtitru savienojums neizdevās. Lūdzu, pārbaudiet tīklu un pieteikšanās statusu.',
+  'canvas.subtitles.wsError': 'Subtitru savienojums neizdevās. Lūdzu, pārbaudiet tīklu un pieteikšanās statusu.',
   'canvas.subtitles.genericError': 'Subtitru kļūda',
   'canvas.translation.tooltip': 'Tiešraide (mikrofons)',
   'canvas.translation.aria': 'Pārslēgt reāllaika tulkošanu',
   'canvas.translation.listening': 'Notiek tulkošanas klausīšanās…',
   'canvas.translation.micFailed': 'Nevar izmantot mikrofonu.',
   'canvas.translation.micUnavailable': 'Pašreizējā pārlūkprogramma nevar izmantot mikrofonu.',
-  'canvas.translation.wsError':
-    'Tulkošanas savienojums neizdevās. Lūdzu, pārbaudiet tīklu un pieteikšanās statusu.',
+  'canvas.translation.wsError': 'Tulkošanas savienojums neizdevās. Lūdzu, pārbaudiet tīklu un pieteikšanās statusu.',
   'canvas.translation.genericError': 'Tulkošanas kļūda',
   'canvas.translation.start': 'Sāciet tulkošanu',
   'canvas.translation.stop': 'Pārtraukt tulkošanu',
   'canvas.topBar.snapshotRecallTooltip': 'Atjaunot momentuzņēmumu {n}',
   'canvas.topBar.snapshotRecallTitle': 'Atjaunot momentuzņēmumu',
-  'canvas.topBar.snapshotRecallConfirm':
-    'Vai atjaunot momentuzņēmumu {n}? Pašreizējās izmaiņas tiks aizstātas.',
+  'canvas.topBar.snapshotRecallConfirm': 'Vai atjaunot momentuzņēmumu {n}? Pašreizējās izmaiņas tiks aizstātas.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'atgūties',
   'canvas.topBar.snapshotRecallCancelBtn': 'Atcelt',
   'canvas.topBar.snapshotRecallHistory': 'Momentuzņēmums {n} pirms atjaunošanas',
-  'canvas.topBar.snapshotRecallFailed':
-    'Momentuzņēmuma atkopšana neizdevās. Lūdzu, mēģiniet vēlreiz',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'Lūdzu, vispirms saglabājiet ikonu galerijā un pēc tam atjaunojiet momentuzņēmumu.',
-  'canvas.topBar.snapshotRecallNoType':
-    'Ikonas veids vēl nav gatavs. Lūdzu, vēlāk mēģiniet vēlreiz.',
+  'canvas.topBar.snapshotRecallFailed': 'Momentuzņēmuma atkopšana neizdevās. Lūdzu, mēģiniet vēlreiz',
+  'canvas.topBar.snapshotRecallNoDiagram': 'Lūdzu, vispirms saglabājiet ikonu galerijā un pēc tam atjaunojiet momentuzņēmumu.',
+  'canvas.topBar.snapshotRecallNoType': 'Ikonas veids vēl nav gatavs. Lūdzu, vēlāk mēģiniet vēlreiz.',
   'canvas.topBar.snapshotDeleted': 'Izdzēsts momentuzņēmums {n}',
   'canvas.topBar.snapshotDeleteFailed': 'Neizdevās izdzēst momentuzņēmumu. Lūdzu, mēģiniet vēlreiz',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'Noklikšķiniet, lai atjaunotu momentuzņēmumu {n} · Ctrl+noklikšķiniet, lai dzēstu',
+  'canvas.topBar.snapshotBadgeTooltip': 'Noklikšķiniet, lai atjaunotu momentuzņēmumu {n} · Ctrl+noklikšķiniet, lai dzēstu',
   'canvas.topBar.snapshotRecallingTooltip': 'Notiek momentuzņēmuma atjaunošana {n}…',
   'canvas.zoomControls.exitFullscreen': 'Iziet pilnekrāna režīmā',
   'canvas.zoomControls.fitCanvas': 'Pielāgojiet audeklam',
@@ -959,8 +869,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'filiāle',
   'canvas.mindMapSlideOverlay.region': 'Slaidrādes vadība',
   'canvas.mindMapSlideOverlay.progress': 'Slaida norise, noklikšķiniet, lai pārietu',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Noklikšķiniet uz audekla vai nospiediet taustiņu Space/→ Nākamā lapa · ← Iepriekšējā lapa · Sākums/Beigt Sākums/Beigu lapa · Esc, lai izietu no slaidrādes',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Noklikšķiniet uz audekla vai nospiediet taustiņu Space/→ Nākamā lapa · ← Iepriekšējā lapa · Sākums/Beigt Sākums/Beigu lapa · Esc, lai izietu no slaidrādes',
   'canvas.mindMapSlideOverlay.exit': 'Iziet no slaidrādes',
   'canvas.mindMapSlideOverlay.collapse': 'Sakļaut vadības joslu',
   'canvas.mindMapSlideOverlay.expand': 'Izvērsiet vadības joslu',
@@ -973,19 +882,15 @@ export default {
   'canvasPage.collaborationFooterOwner': 'Tiešsaistes sadarbība ar {username}',
   'canvasPage.collaborationFooterOwnerDiagram': 'Sinerģijas ikona "{diagramTitle}" {username}',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Sadarbība tiešsaistē',
-  'canvasPage.collaborationFooterSchool':
-    'Notiek sadarbība universitātes pilsētiņā — kolēģi var pievienoties no sarunu saraksta.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'Notiek universitātes pilsētiņas sadarbība "{diagramTitle}" - kolēģi var pievienoties no sarunu saraksta.',
-  'canvasPage.collabRoomIdleEnding':
-    'Ikonu sadarbība tiks automātiski beigta pēc dīkstāves apmēram {seconds} sekundes — ikonu rediģēšana var aizkavēties',
+  'canvasPage.collaborationFooterSchool': 'Notiek sadarbība universitātes pilsētiņā — kolēģi var pievienoties no sarunu saraksta.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'Notiek universitātes pilsētiņas sadarbība "{diagramTitle}" - kolēģi var pievienoties no sarunu saraksta.',
+  'canvasPage.collabRoomIdleEnding': 'Ikonu sadarbība tiks automātiski beigta pēc dīkstāves apmēram {seconds} sekundes — ikonu rediģēšana var aizkavēties',
   'conceptMap.focus.noResult': 'Nav rezultātu',
   'conceptMap.focus.validationRequestFailed': 'Verifikācijas pieprasījums neizdevās',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'Citas iespējamās šīs tēmas dimensijas:',
   'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Citas iespējamās analoģijas šai tēmai:',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'Citas iespējamās šīs tēmas klasifikācijas dimensijas:',
+  'diagram.alternativeDimensions.treeMapTitle': 'Citas iespējamās šīs tēmas klasifikācijas dimensijas:',
   'diagram.bridgeMap.alternativesEmpty': '[Šeit tiks parādītas alternatīvas attiecības]',
   'diagram.conceptMap.focusQuestionPrefix': 'Fokusa jautājumi:',
   'diagram.conceptMap.focusQuestionSuffix': 'Lūdzu, ievadiet',
@@ -1010,8 +915,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'Tiek izstrādāta mezgla funkcijas pievienošana',
   'diagram.contextMenu.paste': 'Ielīmēt',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Lūdzu, vispirms izveidojiet ikonu',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'Lūdzu, vispirms atlasiet līdzības vai atšķirības mezglu',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Lūdzu, vispirms atlasiet līdzības vai atšķirības mezglu',
   'diagram.defaultNewConcept': 'jauna koncepcija',
   'diagram.dimension.classificationAz': 'Klasifikācijas pamats',
   'diagram.dimension.classificationEn': 'Klasifikācijas pamats',
@@ -1036,46 +940,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Sakļaut rīkjoslu',
   'canvas.mindMapSideToolbar.outline': 'hierarhiskā kontūra',
   'canvas.mindMapSideToolbar.waterfall': 'AI prāta vētra',
-  'canvas.mindMapWaterfall.panelHint':
-    'Atlasiet mezglu, lai ģenerētu zaru ieteikumus, un velciet tos uz audeklu, lai tos ievietotu.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Vēl nav ieteikumu. Lūdzu, vispirms atlasiet mezglu uz audekla vai noklikšķiniet, lai atjaunotu.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Noklikšķiniet uz vairāku atlases un velciet to uz kartes mezglu, lai ievietotu; velciet to uz tukšu vietu, lai pievienotu to kā pirmā līmeņa filiāli.',
+  'canvas.mindMapWaterfall.panelHint': 'Atlasiet mezglu, lai ģenerētu zaru ieteikumus, un velciet tos uz audeklu, lai tos ievietotu.',
+  'canvas.mindMapWaterfall.emptyHint': 'Vēl nav ieteikumu. Lūdzu, vispirms atlasiet mezglu uz audekla vai noklikšķiniet, lai atjaunotu.',
+  'canvas.mindMapWaterfall.dragHint': 'Noklikšķiniet uz vairāku atlases un velciet to uz kartes mezglu, lai ievietotu; velciet to uz tukšu vietu, lai pievienotu to kā pirmā līmeņa filiāli.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Ievelciet mezglus no AI prāta vētras',
-  'canvas.mindMapOneSentence.intro':
-    'Ievadiet tēmu vai aprakstiet strukturālās prasības, piemēram, zaru skaitu, klasifikācijas izmērus, pakāpienus utt.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Piemēram: Pekinas trīs dienu ceļojumu plāns, četras filiāles: apģērbs, pārtika, izmitināšana un transports',
+  'canvas.mindMapOneSentence.intro': 'Ievadiet tēmu vai aprakstiet strukturālās prasības, piemēram, zaru skaitu, klasifikācijas izmērus, pakāpienus utt.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Piemēram: Pekinas trīs dienu ceļojumu plāns, četras filiāles: apģērbs, pārtika, izmitināšana un transports',
   'canvas.mindMapOneSentence.examplesTitle': 'Ieteicamā iedvesma',
   'canvas.mindMapOneSentence.generateButton': 'Sāciet ģenerēšanu',
-  'canvas.mindMapOneSentence.example1':
-    'Pekinas trīs dienu ceļojuma plāns, četras filiāles: apģērbs, pārtika, izmitināšana un transports',
-  'canvas.mindMapOneSentence.example2':
-    'Izmantojiet SVID, lai analizētu "jaunu produktu palaišanu": stiprās, vājās puses, iespējas, draudus',
-  'canvas.mindMapOneSentence.example3':
-    'Sākumskolas dabaszinību stunda "Trīs ūdens stāvokļu izmaiņas", vienkārša valoda, ne vairāk kā 6 vārdi katrā līmenī',
+  'canvas.mindMapOneSentence.example1': 'Pekinas trīs dienu ceļojuma plāns, četras filiāles: apģērbs, pārtika, izmitināšana un transports',
+  'canvas.mindMapOneSentence.example2': 'Izmantojiet SVID, lai analizētu "jaunu produktu palaišanu": stiprās, vājās puses, iespējas, draudus',
+  'canvas.mindMapOneSentence.example3': 'Sākumskolas dabaszinību stunda "Trīs ūdens stāvokļu izmaiņas", vienkārša valoda, ne vairāk kā 6 vārdi katrā līmenī',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Pievienojiet Ķīnas filiāli',
-  'canvas.mindMapOneSentence.suggestion.update_node':
-    'Mainiet dzērienu analīzi uz dzērienu analīzi',
+  'canvas.mindMapOneSentence.suggestion.update_node': 'Mainiet dzērienu analīzi uz dzērienu analīzi',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Mainiet 2.1 uz zaļo tēju',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'Pēc numura aktivizēšanas varat teikt "Change 2.1 to..." "Change the 2nd to..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'Pēc numura aktivizēšanas varat teikt "Change 2.1 to..." "Change the 2nd to..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Tēma tiek mainīta uz tēju',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Dzēst dzērienu analīzes filiāli',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Pabeigt Ķīnas filiāli',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Palīdziet man aizpildīt karti',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Mainiet profesionālo saturu uz vispārīgu, pamatskolu, pamatskolu, vidusskolu, koledžu, pieaugušo vai ekspertu',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'Profesionāls saturs mainīts uz {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'Septītais līmenis atbilst “Profesionālajam saturam” apakšā',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Iespējot ciparus, ķīniešu valodu, apļus, burtus vai nodaļu numurus',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Mainiet profesionālo saturu uz vispārīgu, pamatskolu, pamatskolu, vidusskolu, koledžu, pieaugušo vai ekspertu',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Profesionāls saturs mainīts uz {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Septītais līmenis atbilst “Profesionālajam saturam” apakšā',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Iespējot ciparus, ķīniešu valodu, apļus, burtus vai nodaļu numurus',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Iespējot {style} numuru',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'Varat teikt "iespējot digitālo numerāciju" "iespējot ķīniešu numerāciju".',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Varat teikt "iespējot digitālo numerāciju" "iespējot ķīniešu numerāciju".',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'numuru',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'ķīniešu',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'aplis',
@@ -1085,8 +974,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Slēpts numurs',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Izskaidrojiet šo Ķīnas atzaru',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Iepazīstieties ar šo mezglu',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'Jūs varat teikt "Explain China" un "Introduce this node"; pēc mezgla atlasīšanas varat arī teikt "Iepazīstieties ar šo".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Jūs varat teikt "Explain China" un "Introduce this node"; pēc mezgla atlasīšanas varat arī teikt "Iepazīstieties ar šo".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Mezgla darbības rokasgrāmata',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Sakļaut mezgla darbības rokasgrāmatu',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'pēc vārda',
@@ -1097,89 +985,55 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Balss ievade',
   'canvas.mindMapOneSentence.photoButton': 'Augšupielādējiet attēlus',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Fotogrāfijas',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Pirms attēla augšupielādes, lūdzu, saglabājiet ikonu galerijā.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Pirms attēla augšupielādes, lūdzu, saglabājiet ikonu galerijā.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Lūdzu, atlasiet JPG, PNG vai WebP attēlu.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Attēls ir pārāk liels, maksimālais 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'domu karte',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Atklāta ar roku zīmēta domu karte "{topic}". Pārbūvēts uz audekla, struktūras kontūra saglabāta dokumenta kopsavilkumā.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Atklāta ar roku zīmēta domu karte "{topic}". Pārbūvēts vietējā audeklā, struktūras kontūra saglabāta dokumenta kopsavilkumā. Galerijas sinhronizācija nav pabeigta, lūdzu, saglabājiet vai mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Atpazītais attēla teksts:\n{excerpt}\n\nPilns teksts ir saglabāts dokumenta kopsavilkumā.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Atklāta ar roku zīmēta domu karte "{topic}". Pārbūvēts uz audekla, struktūras kontūra saglabāta dokumenta kopsavilkumā.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Atklāta ar roku zīmēta domu karte "{topic}". Pārbūvēts vietējā audeklā, struktūras kontūra saglabāta dokumenta kopsavilkumā. Galerijas sinhronizācija nav pabeigta, lūdzu, saglabājiet vai mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Atpazītais attēla teksts:\n{excerpt}\n\nPilns teksts ir saglabāts dokumenta kopsavilkumā.',
   'canvas.mindMapOneSentence.photoFailed': 'Attēlu nevar apstrādāt.',
-  'canvas.mindMapOneSentence.micDenied':
-    'Mikrofons nav pieejams. Lūdzu, pārbaudiet pārlūkprogrammas atļaujas',
+  'canvas.mindMapOneSentence.micDenied': 'Mikrofons nav pieejams. Lūdzu, pārbaudiet pārlūkprogrammas atļaujas',
   'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
   'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Labdien, pastāstiet man, kādu prāta diagrammu vēlaties uzzīmēt, vai ļaujiet man palīdzēt to vēlāk pārveidot.',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Labdien, pastāstiet man, kādu prāta diagrammu vēlaties uzzīmēt, vai ļaujiet man palīdzēt to vēlāk pārveidot.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Labi, pārejot uz {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'Labi, tiek ģenerēta karte...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'Karte ir izveidota. Turpiniet rakstīt, lai modificētu filiāli vai mezglu.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'Kartes ģenerēšana neizdevās. Lūdzu, mēģiniet vēlreiz vai pielāgojiet aprakstu.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Nevar pabeigt modifikāciju, lūdzu, mēģiniet vēlreiz ar citu vārdu.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Šī modifikācija uz audekla nestājās spēkā (iespējams, tam ir beidzies derīguma termiņš vai nav nekādu izmaiņu), lūdzu, mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'Canvas neizdevās apstiprināt šīs izmaiņas, un karte ir palikusi tāda, kāda tā ir.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'Vietējais fails ir modificēts, bet sinhronizācija neizdevās. Lūdzu, vēlāk mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'Kanvas sinhronizācija neizdevās. Lūdzu, vēlāk mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'Kanvas sinhronizācija neizdevās ({detail}), lūdzu, vēlāk mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'Karte tiek ģenerēta. Pirms izmaiņu veikšanas, lūdzu, uzgaidiet, līdz tā ir pabeigta.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    '{models} rezultāti joprojām tiek ģenerēti, un jūsu pieprasījums tiks automātiski izpildīts pēc pabeigšanas.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Citu modeļu rezultāti joprojām tiek ģenerēti, un pēc pabeigšanas jūsu pieprasījums tiks automātiski izpildīts.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Citi modeļi ir pabeigti un turpina izpildīt jūsu pieprasījumu...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'Karte ir izveidota. Turpiniet rakstīt, lai modificētu filiāli vai mezglu.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Kartes ģenerēšana neizdevās. Lūdzu, mēģiniet vēlreiz vai pielāgojiet aprakstu.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Nevar pabeigt modifikāciju, lūdzu, mēģiniet vēlreiz ar citu vārdu.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Šī modifikācija uz audekla nestājās spēkā (iespējams, tam ir beidzies derīguma termiņš vai nav nekādu izmaiņu), lūdzu, mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'Canvas neizdevās apstiprināt šīs izmaiņas, un karte ir palikusi tāda, kāda tā ir.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'Vietējais fails ir modificēts, bet sinhronizācija neizdevās. Lūdzu, vēlāk mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Kanvas sinhronizācija neizdevās. Lūdzu, vēlāk mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Kanvas sinhronizācija neizdevās ({detail}), lūdzu, vēlāk mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'Karte tiek ģenerēta. Pirms izmaiņu veikšanas, lūdzu, uzgaidiet, līdz tā ir pabeigta.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} rezultāti joprojām tiek ģenerēti, un jūsu pieprasījums tiks automātiski izpildīts pēc pabeigšanas.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Citu modeļu rezultāti joprojām tiek ģenerēti, un pēc pabeigšanas jūsu pieprasījums tiks automātiski izpildīts.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Citi modeļi ir pabeigti un turpina izpildīt jūsu pieprasījumu...',
   'canvas.mindMapOneSentence.requestQueued': 'Rindā',
   'canvas.mindMapOneSentence.requestFailed': 'Nav pabeigts',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'Jums pašlaik nav atļaujas modificēt šo karti.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'Karte ir tikko atjaunināta, un šīs modifikācijas derīguma termiņš ir beidzies. Lūdzu, vēlreiz norādiet savu modifikāciju.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Šīs modifikācijas noildze ir beigusies, un karte, iespējams, nav atjaunināta. Lūdzu, mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'Rediģējamais audekls pašlaik nav atrodams. Lūdzu, apstipriniet, ka kanva ir atvērta, un mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Atvainojiet, mezglu nevarēja pievienot. Lūdzu, apstipriniet nosaukumu un mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Atvainojiet, mezglu nevar modificēt. Lūdzu, apstipriniet nosaukumu un mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Atvainojiet, tēmu nevarēja atjaunināt. Lūdzu, mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Atvainojiet, mezglu nevarēja izdzēst. Lūdzu, apstipriniet nosaukumu un mēģiniet vēlreiz.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Diemžēl šai filiālei nav automātiskās pabeigšanas. Varat vēlreiz pateikt "automātiskā pabeigšana".',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Jums pašlaik nav atļaujas modificēt šo karti.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'Karte ir tikko atjaunināta, un šīs modifikācijas derīguma termiņš ir beidzies. Lūdzu, vēlreiz norādiet savu modifikāciju.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Šīs modifikācijas noildze ir beigusies, un karte, iespējams, nav atjaunināta. Lūdzu, mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'Rediģējamais audekls pašlaik nav atrodams. Lūdzu, apstipriniet, ka kanva ir atvērta, un mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Atvainojiet, mezglu nevarēja pievienot. Lūdzu, apstipriniet nosaukumu un mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Atvainojiet, mezglu nevar modificēt. Lūdzu, apstipriniet nosaukumu un mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Atvainojiet, tēmu nevarēja atjaunināt. Lūdzu, mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Atvainojiet, mezglu nevarēja izdzēst. Lūdzu, apstipriniet nosaukumu un mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Diemžēl šai filiālei nav automātiskās pabeigšanas. Varat vēlreiz pateikt "automātiskā pabeigšana".',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Šī filiāle ir pabeigta.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Šīs filiāles ir pabeigtas.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Dažas filiāles ir pabeigtas, bet citas nav. Varat vēlreiz pateikt "automātiskā pabeigšana".',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Dažas filiāles ir pabeigtas, bet citas nav. Varat vēlreiz pateikt "automātiskā pabeigšana".',
   'canvas.mindMapOneSentence.kittyWorking': 'Labi, apstrāde...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Pašlaik nevar izveidot savienojumu ar kanvas Kitiju. Lūdzu, apstipriniet, ka karte ir atvērta datorā, un mēģiniet vēlreiz.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Check that FEATURE_KITTY_AGENT is enabled on the server.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Pašlaik nevar izveidot savienojumu ar kanvas Kitiju. Lūdzu, apstipriniet, ka karte ir atvērta datorā, un mēģiniet vēlreiz.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Lūdzu, atlasiet vienu',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Mobilais tālrunis Kitija ir atrasts un veido savienojumu ar šo attēlu. Lūdzu, nospiediet un turiet, lai runātu vai rakstītu savā mobilajā tālrunī. Rakstīšana datorā ir apturēta.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitija savā mobilajā tālrunī atvēra citu karti. Lūdzu, sinhronizējiet to savā tālrunī vai atveriet karti šeit.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
-    'Lūdzu, ievadiet Kitty savā tālrunī…',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Mobilais tālrunis Kitija ir atrasts un veido savienojumu ar šo attēlu. Lūdzu, nospiediet un turiet, lai runātu vai rakstītu savā mobilajā tālrunī. Rakstīšana datorā ir apturēta.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitija savā mobilajā tālrunī atvēra citu karti. Lūdzu, sinhronizējiet to savā tālrunī vai atveriet karti šeit.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Lūdzu, ievadiet Kitty savā tālrunī…',
   'canvas.mindMapNodeExplain.titleFallback': 'Mezgla skaidrojums',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'Pašlaik nevar paskaidrot, lūdzu, vēlāk mēģiniet vēlreiz.',
+  'canvas.mindMapNodeExplain.requestFailed': 'Pašlaik nevar paskaidrot, lūdzu, vēlāk mēģiniet vēlreiz.',
   'canvas.mindMapNodeExplain.thinking': 'Domāšana',
   'canvas.mindMapNodeExplain.thinkingDone': 'Pabeigta domāšana',
   'canvas.mindMapNodeExplain.pageStats': 'Atrastas {found} lapas, izlasītas {fetched} lapas',
@@ -1196,22 +1050,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Tērzēšanas vēsture',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Failu augšupielāde',
   'canvas.mindMapDocumentSummary.tabPaste': 'Teksta ielīmēšana',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Ielīmējiet papīrus, piezīmes vai sanāksmes protokolus, un mēs uzlabosim struktūru un izveidosim domu karti.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Ielīmējiet papīrus, piezīmes vai sanāksmes protokolus, un mēs uzlabosim struktūru un izveidosim domu karti.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Tērzēšanas vēsture',
-  'canvas.mindMapDocumentSummary.intro':
-    'Pamatpunktu uzlabošana un precīzāku domu karšu ģenerēšana',
+  'canvas.mindMapDocumentSummary.intro': 'Pamatpunktu uzlabošana un precīzāku domu karšu ģenerēšana',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Noklikšķiniet, lai augšupielādētu failu',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Atbalsta PDF, Word, PPT, Excel, tekstu, attēlus, audio; tiek saglabāta tikai iegūtā atzīme',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Atbalsta PDF, Word, PPT, Excel, tekstu, attēlus, audio; tiek saglabāta tikai iegūtā atzīme',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Šis faila veids netiek atbalstīts',
   'canvas.mindMapDocumentSummary.saveContent': 'Saglabājiet saturu',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Paķer un saglabā',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Notiek tīmekļa satura pārmeklēšana...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Ielīmējiet publiskās tīmekļa lapas saiti, un mēs centīsimies visu iespējamo, lai tekstu pārmeklētu un saglabātu kā Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'Tieši ielīmējot saiti, serveris pārmeklēs, un jūsu pieteikšanās statusu nevarēs izmantot. Dažas lapas, kurām nepieciešama pieteikšanās vai atļaujas, var nebūt pilnībā tvertas. Lai iegūtu pilnu tīmekļa lapas momentuzņēmumu, lūdzu, izmantojiet Chrome paplašinājumu.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Ielīmējiet publiskās tīmekļa lapas saiti, un mēs centīsimies visu iespējamo, lai tekstu pārmeklētu un saglabātu kā Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Tieši ielīmējot saiti, serveris pārmeklēs, un jūsu pieteikšanās statusu nevarēs izmantot. Dažas lapas, kurām nepieciešama pieteikšanās vai atļaujas, var nebūt pilnībā tvertas. Lai iegūtu pilnu tīmekļa lapas momentuzņēmumu, lūdzu, izmantojiet Chrome paplašinājumu.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Lejupielādējiet Chrome paplašinājumu',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Notiek izvilkšana…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Gatavojoties…',
@@ -1220,26 +1069,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Notiek attēla teksta atpazīšana...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Notiek audio pārrakstīšana…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Notiek ieguves rezultātu saglabāšana…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Atkārtoti augšupielādējot, tiks aizstāts pašreizējais vienīgais šī attēla avots',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Atkārtoti augšupielādējot, tiks aizstāts pašreizējais vienīgais šī attēla avots',
   'canvas.mindMapDocumentSummary.fromSource': 'No {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Noņemt avotu',
-  'canvas.mindMapDocumentSummary.sourceDeleted':
-    'Avots ir izdzēsts, un to var augšupielādēt vēlreiz',
+  'canvas.mindMapDocumentSummary.sourceDeleted': 'Avots ir izdzēsts, un to var augšupielādēt vēlreiz',
   'canvas.mindMapDocumentSummary.extractStarted': 'Notiek satura izvilkšana...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Nevar izvilkt tekstu no šī faila',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'Markdown ir gatavs. Var ģenerēt domu kartes vai dzēst un atkārtoti augšupielādēt avotu.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Pirms tīmekļa saites augšupielādes, ielīmēšanas vai ielīmēšanas vēlreiz, lūdzu, izdzēsiet šo avotu.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Lejupielādējiet failu lasīšanas rīku, ievadiet savienojuma kodu un nosūtiet uz šo diagrammu WeChat vai DingTalk tērzēšanas vēsturi.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown ir gatavs. Var ģenerēt domu kartes vai dzēst un atkārtoti augšupielādēt avotu.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Pirms tīmekļa saites augšupielādes, ielīmēšanas vai ielīmēšanas vēlreiz, lūdzu, izdzēsiet šo avotu.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Lejupielādējiet failu lasīšanas rīku, ievadiet savienojuma kodu un nosūtiet uz šo diagrammu WeChat vai DingTalk tērzēšanas vēsturi.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Saņemta tērzēšanas vēsture',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'Tērzēšanas vēsture ir saglabāta, un to var ģenerēt, noklikšķinot',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'Tērzēšanas vēsture ir saglabāta, un to var ģenerēt, noklikšķinot',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indeksēti {completed}/{total} avoti',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Avota vēl nav, lūdzu, pievienojiet to tālāk esošajā cilnē.',
+  'canvas.mindMapDocumentSummary.noSources': 'Avota vēl nav, lūdzu, pievienojiet to tālāk esošajā cilnē.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Datubāze vēl nav izveidota',
   'canvas.mindMapDocumentSummary.addSource': 'pievienot avotu',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Pievienot datu bāzei',
@@ -1248,104 +1090,72 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Notiek indeksācija…',
   'canvas.mindMapDocumentSummary.statusFailed': 'neizdoties',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Zināšanu telpa nav iespējota',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'Dokumentu kopsavilkumi ir pieejami, kad ir iespējots zināšanu telpas līdzeklis.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Lūdzu, vispirms saglabājiet diagrammu, lai saistītu paketi un iespējotu RAG izguvi.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Lejupielādējiet failu lasīšanas rīku, ievadiet tālāk norādīto pārī savienošanas kodu un nosūtiet WeChat vai DingTalk tērzēšanas ierakstus uz šo datu bāzi.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Dokumentu kopsavilkumi ir pieejami, kad ir iespējots zināšanu telpas līdzeklis.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Lūdzu, vispirms saglabājiet diagrammu, lai saistītu paketi un iespējotu RAG izguvi.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Lejupielādējiet failu lasīšanas rīku, ievadiet tālāk norādīto pārī savienošanas kodu un nosūtiet WeChat vai DingTalk tērzēšanas ierakstus uz šo datu bāzi.',
   'canvas.mindMapDocumentSummary.pairingCode': 'savienošanas pārī kods',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Saņemiet kodu savienošanai pārī',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Derīgs {minutes} minūšu laikā',
   'canvas.mindMapDocumentSummary.downloadReader': 'Lejupielādēt failu lasīšanas rīku (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Gaida augšupielādi…',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'Tērzēšanas vēsture ir saņemta un pievienota datu bāzei',
+  'canvas.mindMapDocumentSummary.chatReceived': 'Tērzēšanas vēsture ir saņemta un pievienota datu bāzei',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Notiek tērzēšanas vēstures indeksēšana...',
   'canvas.mindMapDocumentSummary.chatDone': 'Tērzēšanas vēsture ir pievienota datu bāzei',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'Augšupielāde vai indeksēšana neizdevās. Lūdzu, atsvaidziniet kodu savienošanai pārī un mēģiniet vēlreiz',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Augšupielāde vai indeksēšana neizdevās. Lūdzu, atsvaidziniet kodu savienošanai pārī un mēģiniet vēlreiz',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Nevar izveidot savienošanas kodu pārī',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'Pārī savienošanas koda derīguma termiņš ir beidzies. Lūdzu, atsvaidziniet, lai iegūtu jaunu kodu',
+  'canvas.mindMapDocumentSummary.chatExpired': 'Pārī savienošanas koda derīguma termiņš ir beidzies. Lūdzu, atsvaidziniet, lai iegūtu jaunu kodu',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Atsvaidziniet savienošanas pārī kodu',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'Nevar sākt dokumentu kopsavilkuma sesiju',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'Attēls ir pārāk liels, lūdzu, augšupielādējiet failu 10 MB',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Lūdzu, vispirms pievienojiet vismaz vienu avotu un pēc tam noklikšķiniet uz Ģenerēt',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Lūdzu, vispirms augšupielādējiet, ielīmējiet vai pārmeklējiet tīmekļa saturu un pēc tam noklikšķiniet uz Ģenerēt',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'Attēls ir pārāk liels, lūdzu, augšupielādējiet failu 10 MB',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Lūdzu, vispirms pievienojiet vismaz vienu avotu un pēc tam noklikšķiniet uz Ģenerēt',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Lūdzu, vispirms augšupielādējiet, ielīmējiet vai pārmeklējiet tīmekļa saturu un pēc tam noklikšķiniet uz Ģenerēt',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Nav pieejams tiešraides sadarbības laikā',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Avots ir pievienots datu bāzei',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'Saturs ir saglabāts, varat noklikšķināt, lai izveidotu domu karti',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Saturs ir saglabāts, varat noklikšķināt, lai izveidotu domu karti',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Neizdevās pievienot avotu',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Vietējā dokumentācija:',
-  'canvas.mindMapDocumentSummary.uploadDocHint':
-    'Noklikšķiniet, lai augšupielādētu Word vai PDF dokumentus',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Mēs automātiski parsēsim dokumenta saturu un precizēsim struktūru',
+  'canvas.mindMapDocumentSummary.uploadDocHint': 'Noklikšķiniet, lai augšupielādētu Word vai PDF dokumentus',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Mēs automātiski parsēsim dokumenta saturu un precizēsim struktūru',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Vai ielīmējiet jebkuru garu teksta piezīmi tieši:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Šeit var brīvi ielīmēt eseju fragmentus, lasīšanas kopsavilkumus, darba diskusiju protokolus, prasību dokumentus u.c. Mēs jums to sakārtosim slāni pa slānim!',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Šeit var brīvi ielīmēt eseju fragmentus, lasīšanas kopsavilkumus, darba diskusiju protokolus, prasību dokumentus u.c. Mēs jums to sakārtosim slāni pa slānim!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Augšupielādēt attēlus:',
-  'canvas.mindMapDocumentSummary.uploadImageHint':
-    'Noklikšķiniet, lai augšupielādētu JPG, PNG attēlus',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'Ar roku zīmētas domu kartes tiks automātiski rekonstruētas uz audekla; parastie attēli izvilks tekstu.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Ar roku zīmētas domu kartes identificētas un rekonstruētas uz audekla',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'Ar roku zīmētu domu karšu atpazīšana...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Atbalsta tekstu saturošus attēlus, piemēram, piezīmju ekrānuzņēmumus, tāfeles fotoattēlus un skenētus dokumentus.',
+  'canvas.mindMapDocumentSummary.uploadImageHint': 'Noklikšķiniet, lai augšupielādētu JPG, PNG attēlus',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'Ar roku zīmētas domu kartes tiks automātiski rekonstruētas uz audekla; parastie attēli izvilks tekstu.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Ar roku zīmētas domu kartes identificētas un rekonstruētas uz audekla',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Ar roku zīmētu domu karšu atpazīšana...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Atbalsta tekstu saturošus attēlus, piemēram, piezīmju ekrānuzņēmumus, tāfeles fotoattēlus un skenētus dokumentus.',
   'canvas.mindMapDocumentSummary.removeImage': 'Noņemt attēlu',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Tīmekļa saite:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Ielīmējiet saiti uz rakstu, emuāru vai ziņu lapu',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Mēs pārmeklēsim tīmekļa lapas tekstu un pievienosim to datubāzei indeksēšanai.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Ielīmējiet saiti uz rakstu, emuāru vai ziņu lapu',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Mēs pārmeklēsim tīmekļa lapas tekstu un pievienosim to datubāzei indeksēšanai.',
   'canvas.mindMapDocumentSummary.generateButton': 'Ģenerējiet domu kartes',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Domu karte ir izveidota',
-  'canvas.mindMapDocumentSummary.generateFailed':
-    'Ģenerēšana neizdevās. Lūdzu, vēlāk mēģiniet vēlreiz',
+  'canvas.mindMapDocumentSummary.generateFailed': 'Ģenerēšana neizdevās. Lūdzu, vēlāk mēģiniet vēlreiz',
   'canvas.mindMapDocumentSummary.loadFailed': 'Nevar ielādēt ģenerēto karti',
-  'canvas.mindMapDocumentSummary.emptyDocument':
-    'Lūdzu, augšupielādējiet dokumentu vai ielīmējiet tekstu',
+  'canvas.mindMapDocumentSummary.emptyDocument': 'Lūdzu, augšupielādējiet dokumentu vai ielīmējiet tekstu',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Lūdzu, ievadiet tīmekļa saiti',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Atbalsta tikai Word (.docx) un PDF failus',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Atbalsta tikai JPG un PNG attēlus',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'Dokuments ir pārāk liels, lūdzu, augšupielādējiet failu 20 MB',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'Ielīmētais teksts pārsniedz modeļa ievades ierobežojumu (aptuveni 900 000 rakstzīmju), lūdzu, saīsiniet to un mēģiniet vēlreiz.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'Izvilktais teksts pārsniedz modeļa ievades ierobežojumu (apmēram 900 000 rakstzīmju), lūdzu, izmantojiet īsāku dokumentu.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'No šī faila izvilktais teksts ir pārāk garš, un to nevar nosūtīt modelim. Lūdzu, augšupielādējiet īsāku dokumentu (izvilktais teksts ir aptuveni 900 000 rakstzīmju)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'Saglabātā ekstrakta trūka vai tas nebija sinhronizēts ar krātuvi, un tas tika automātiski iztīrīts. Lūdzu, atkārtoti augšupielādējiet vai ielīmējiet dokumentu.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'Satura drošības pārbaude neizdevās. Lūdzu, mainiet tekstu un mēģiniet vēlreiz.',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'Dokuments ir pārāk liels, lūdzu, augšupielādējiet failu 20 MB',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'Ielīmētais teksts pārsniedz modeļa ievades ierobežojumu (aptuveni 900 000 rakstzīmju), lūdzu, saīsiniet to un mēģiniet vēlreiz.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Izvilktais teksts pārsniedz modeļa ievades ierobežojumu (apmēram 900 000 rakstzīmju), lūdzu, izmantojiet īsāku dokumentu.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'No šī faila izvilktais teksts ir pārāk garš, un to nevar nosūtīt modelim. Lūdzu, augšupielādējiet īsāku dokumentu (izvilktais teksts ir aptuveni 900 000 rakstzīmju)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'Saglabātā ekstrakta trūka vai tas nebija sinhronizēts ar krātuvi, un tas tika automātiski iztīrīts. Lūdzu, atkārtoti augšupielādējiet vai ielīmējiet dokumentu.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'Satura drošības pārbaude neizdevās. Lūdzu, mainiet tekstu un mēģiniet vēlreiz.',
   'canvas.mindMapSideToolbar.learningSheet': 'Dobu kronšteinu diagramma',
   'canvas.mobile.learningSheet': 'mācību lapa',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Noklikšķiniet uz mezgla, lai to izurbtu, un noklikšķiniet vēlreiz, lai to atjaunotu.',
+  'canvas.mobile.learningSheetCustomDesc': 'Noklikšķiniet uz mezgla, lai to izurbtu, un noklikšķiniet vēlreiz, lai to atjaunotu.',
   'canvas.mindMapSideToolbar.oneSentence': 'Sarunu modifikācija',
   'canvas.mindMapSideToolbar.mindClassroom': 'Domāšanas lekciju zāle',
   'canvas.mindClassroom.title': 'Domāšanas lekciju zāle',
-  'canvas.mindClassroom.intro':
-    'Izskaidrojiet karti: varat izvēlēties kanvas balss ceļvedi vai dubulto kolonnu slaida skaidrojumu.',
+  'canvas.mindClassroom.intro': 'Izskaidrojiet karti: varat izvēlēties kanvas balss ceļvedi vai dubulto kolonnu slaida skaidrojumu.',
   'canvas.mindClassroom.lead': 'Ļaujiet AI skolotājam runāt ar jums pa šo domu karti',
   'canvas.mindClassroom.mascotBubble': 'Domājošā lekciju zāle ir klāt!',
   'canvas.mindClassroom.mascotDismiss': 'Pievelciet apakšā',
-  'canvas.mindClassroom.audienceLine':
-    'Pašreizējā auditorija: {level} (no apakšas [Profesionāls saturs])',
+  'canvas.mindClassroom.audienceLine': 'Pašreizējā auditorija: {level} (no apakšas [Profesionāls saturs])',
   'canvas.mindClassroom.start': 'Sāciet skaidrot',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview':
-    'Atlasīts "{mastery}" · "{presentation}" · "{tone}" · Auditorija "{audience}". Pēc pieteikšanās stāties rindā, lai ģenerētu lekciju konspektus/mācību plānus; apmeklētāji izmanto vietējās veidnes.',
+  'canvas.mindClassroom.startPreview': 'Atlasīts "{mastery}" · "{presentation}" · "{tone}" · Auditorija "{audience}". Pēc pieteikšanās stāties rindā, lai ģenerētu lekciju konspektus/mācību plānus; apmeklētāji izmanto vietējās veidnes.',
   'canvas.mindClassroom.queue.queued': 'Jau pievienojies apmācību rindai…',
   'canvas.mindClassroom.queue.planning': 'Notiek lekciju piezīmju/mācību plānu ģenerēšana...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Nodarbību plānu rakstīšana filiālei {name}',
@@ -1354,39 +1164,29 @@ export default {
   'canvas.mindClassroom.queue.generating': 'Notiek slaidrādes ģenerēšana...',
   'canvas.mindClassroom.queue.loadingVoice': 'Notiek balsu ielāde…',
   'canvas.mindClassroom.queue.ready': 'Var sākt lekciju',
-  'canvas.mindClassroom.queue.readyHint':
-    'Lekciju konspekti/nodarbību plāni ir gatavi un lekcija var sākties.',
+  'canvas.mindClassroom.queue.readyHint': 'Lekciju konspekti/nodarbību plāni ir gatavi un lekcija var sākties.',
   'canvas.mindClassroom.queue.failed': 'Izskaidrojiet sagatavošanas neveiksmi',
   'canvas.mindClassroom.queue.cancel': 'Atcelt rindu',
   'canvas.mindClassroom.queue.restart': 'Pārrakstiet nodarbību plānus',
-  'canvas.mindClassroom.queue.restartHint':
-    'Atjaunojiet lekciju piezīmes/nodarbību plānus ar pašreizējām atlasēm',
-  'canvas.mindClassroom.queue.guestHint':
-    'Apmeklētāji paskaidrojumiem izmanto vietējās veidnes; pēc pieteikšanās dzinējs ģenerē lekciju konspektus/mācību plānus.',
-  'canvas.mindClassroom.queue.loginRequired':
-    'Pirms skaidrojuma sākšanas, lūdzu, vispirms piesakieties.',
+  'canvas.mindClassroom.queue.restartHint': 'Atjaunojiet lekciju piezīmes/nodarbību plānus ar pašreizējām atlasēm',
+  'canvas.mindClassroom.queue.guestHint': 'Apmeklētāji paskaidrojumiem izmanto vietējās veidnes; pēc pieteikšanās dzinējs ģenerē lekciju konspektus/mācību plānus.',
+  'canvas.mindClassroom.queue.loginRequired': 'Pirms skaidrojuma sākšanas, lūdzu, vispirms piesakieties.',
   'canvas.mindClassroom.queue.preparing': 'Gatavojas paskaidrot...',
   'canvas.mindClassroom.settings.masteryTitle': 'Cik es esmu pazīstams ar šo attēlu',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'Pirmā iepazīšanās',
   'canvas.mindClassroom.settings.mastery.review.title': 'Pārskatiet un konsolidējiet',
   'canvas.mindClassroom.settings.mastery.teach.title': 'Nodarbības sagatavošana un mācīšana',
-  'canvas.mindClassroom.settings.presentationTitle':
-    'Kā es vēlos, lai paskaidrojums tiktu pasniegts',
+  'canvas.mindClassroom.settings.presentationTitle': 'Kā es vēlos, lai paskaidrojums tiktu pasniegts',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Koncentrējieties uz audio skaidrojumu kartes audeklā, atlasiet galveno atzaru vai mezglu pēc mezgla.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Koncentrējieties uz audio skaidrojumu kartes audeklā, atlasiet galveno atzaru vai mezglu pēc mezgla.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Slaida skaidrojums',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'AI ģenerē slaidus ar karti salīdzināšanai kreisajā pusē un lappuses pāršķiršanas skaidrojumu labajā pusē.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'Tiek izstrādāts, drīzumā būs tiešsaistē',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI ģenerē slaidus ar karti salīdzināšanai kreisajā pusē un lappuses pāršķiršanas skaidrojumu labajā pusē.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Tiek izstrādāts, drīzumā būs tiešsaistē',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Ceļojuma precizitāte',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Pēc galvenās nozares',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Pirmā līmeņa nozares tiek apgūtas soli pa solim un ritms ir stabilāks.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Pirmā līmeņa nozares tiek apgūtas soli pa solim un ritms ir stabilāks.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Mezgls pēc mezgla',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Iedziļinieties katrā mezglā, kas ir piemērots intensīvai lasīšanai.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Iedziļinieties katrā mezglā, kas ir piemērots intensīvai lasīšanai.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Slaidrādes stils',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Universālie slaidi',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'tāfeles ziņojums',
@@ -1404,12 +1204,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intensīva lasīšana',
   'canvas.mindClassroom.settings.tone.examples': 'Bagātīgi piemēri',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Eksāmena izklāsts',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Pirms skaidrojuma sākšanas, lūdzu, uz audekla izveidojiet domu karti.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Pirms skaidrojuma sākšanas, lūdzu, uz audekla izveidojiet domu karti.',
   'canvas.mindClassroom.lecture.emptySteps': 'Pašreizējā kartē nav mezglu, ko izskaidrot.',
   'canvas.mindClassroom.lecture.cancelled': 'Mācību rinda ir atcelta.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Apmācības sagatavošana neizdevās. Lūdzu, vēlāk mēģiniet vēlreiz.',
+  'canvas.mindClassroom.lecture.queueFailed': 'Apmācības sagatavošana neizdevās. Lūdzu, vēlāk mēģiniet vēlreiz.',
   'canvas.mindClassroom.lecture.pause': 'pauze',
   'canvas.mindClassroom.lecture.resume': 'turpināt',
   'canvas.mindClassroom.lecture.prev': 'Iepriekšējā sadaļa',
@@ -1417,61 +1215,39 @@ export default {
   'canvas.mindClassroom.lecture.stop': 'Paskaidrojuma beigas',
   'canvas.mindClassroom.lecture.mute': 'Izslēdziet lasīšanu skaļi',
   'canvas.mindClassroom.lecture.unmute': 'Sāciet lasīt skaļi',
-  'canvas.mindClassroom.lecture.script.noBranches': 'Daži punkti',
-  'canvas.mindClassroom.lecture.script.leafNode':
-    'Sīkāka informācija par šo filiāli vēl nav pieejama.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Sveiki, klasesbiedri. Šodien mēs mācāmies ap "{topic}", stājoties pretī "{audience}" auditorijai un izvēršamies "{mastery}" tempā. Viss attēls galvenokārt ietver: {branches}. Vispirms apskatiet kopējo attēlu un pēc tam sakārtojiet to pa gabalam.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Vispirms domājiet par "{topic}" kā stāsta nosaukumu. Saskaroties ar "{audience}", mēs pāriesim no visa attēla uz detaļām: stāstā ir šīs nodaļas-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Vispirms kopā apskatīsim "{topic}". Ja jūs būtu "{audience}", kādas daļas jūs pamanītu vispirms? Viss attēls aptuveni ietver: {branches}. Mēs devāmies lejā, uzdodot jautājumus un atbildot uz jautājumiem.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Vēl nesteidzieties iegaumēt secinājumus. Saskaroties ar "{topic}", kāpēc, jūsuprāt, ir vērts uztaisīt attēlu? Mēs sekojam "{mastery}" dziļumam un prasām no šiem zariem: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Īsi apskatiet "{topic}" ({audience}). Bagāžnieks: {branches}. Tālāk pa vienam sasniedziet punktu.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Intensīva lasīšanas atklāšana: tēma ir "{topic}". Lūdzu, vispirms izprotiet vispārējo struktūru — {branches} - un pēc tam uzmanīgi izlasiet to katrā filiālē. Mērķauditorijas iestatījums: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Sāciet ar piemēru. Tēmu "{topic}" var uzskatīt par ainu dzīvē vai klasē; visa attēla zari ir kā dažādas ainas: {branches}. Auditorija: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'Pārbaudes punktu pārskats: "{topic}". Ierakstiet galvenos punktus saskaņā ar kontūru—{branches}. Grūtības līmenis ir saskaņots ar "{audience}", un ritms ir "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    'Filiāle {index}/{total}: skatiet "{title}". Arī zem tā: {children}. Lūdzu, skatiet kartes atrašanās vietu, lai saprastu šīs sadaļas lomu kopumā.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'Stāsts sasniedz {index} nodaļu "{title}". Parādījās šajā nodaļā: {children}. Padomājiet par to, kā tie veicina attēla kopējo sižetu.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Ļaujiet man jums pajautāt: kad jūs pieminat "{title}", par ko jūs domājat? Diagramma parāda: {children}. Salīdzināsim ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Papildu jautājums: kāpēc "{title}" ir jābūt atsevišķai filiālei? Kāda ir tā saistība ar apakšpunktu "{children}"? Lūdzu, vispirms atbildiet uz to pats un pēc tam skatiet karti ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Intensīvi lasiet "{title}". Pakārtoto informāciju lūdzu izlasiet pa vienam: {children}. Šī filiāle atrodas {index}/{total} punktā. Pievērsiet uzmanību formulējumam un līmenim.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Sniedziet piemēru, lai palīdzētu saprast "{title}": varat to uzskatīt par konkrētu ainu ar {children}. Mēs atrodamies filiālē {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Pārbaudes punkts {index}/{total}: "{title}". Pakārtotie punkti: {children}. Pārskatot, vispirms iegaumējiet nosaukumu un pēc tam ievadiet informāciju.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Kopējais pārskats: mēs tikko iepazināmies ar "{topic}" skeletu. Ieteicams vēlreiz skenēt visu attēlu, atzīmēt divus vai trīs punktus, kas jums joprojām nav pazīstami, un nākamreiz sākt no tā.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Pārskata secinājums: vai varat pārstāstīt galvenos punktus, aizverot grāmatu "{topic}"? Ja kāda sadaļa iestrēgst, vienkārši dodieties atpakaļ uz sadaļu kartē un izejiet to vēlreiz.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Nodarbības sagatavošana un slēgšana: Mācot "{topic}" uz "{audience}", var sekot kartes secībai: atvēršana - paplašināšana - aizvēršana. Varat arī sadalīt noteiktu nozari klases jautājumos.',
   'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
   'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
   'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
   'canvas.mindClassroom.lecture.captionShow': 'Show captions',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Izmantojiet vienu teikumu, lai aprakstītu tēmu vai modifikācijas prasības, un gudri ģenerējiet un pielāgojiet karti',
+  'canvas.mindClassroom.lecture.script.noBranches': 'Daži punkti',
+  'canvas.mindClassroom.lecture.script.leafNode': 'Sīkāka informācija par šo filiāli vēl nav pieejama.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Sveiki, klasesbiedri. Šodien mēs mācāmies ap "{topic}", stājoties pretī "{audience}" auditorijai un izvēršamies "{mastery}" tempā. Viss attēls galvenokārt ietver: {branches}. Vispirms apskatiet kopējo attēlu un pēc tam sakārtojiet to pa gabalam.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Vispirms domājiet par "{topic}" kā stāsta nosaukumu. Saskaroties ar "{audience}", mēs pāriesim no visa attēla uz detaļām: stāstā ir šīs nodaļas-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Vispirms kopā apskatīsim "{topic}". Ja jūs būtu "{audience}", kādas daļas jūs pamanītu vispirms? Viss attēls aptuveni ietver: {branches}. Mēs devāmies lejā, uzdodot jautājumus un atbildot uz jautājumiem.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Vēl nesteidzieties iegaumēt secinājumus. Saskaroties ar "{topic}", kāpēc, jūsuprāt, ir vērts uztaisīt attēlu? Mēs sekojam "{mastery}" dziļumam un prasām no šiem zariem: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Īsi apskatiet "{topic}" ({audience}). Bagāžnieks: {branches}. Tālāk pa vienam sasniedziet punktu.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Intensīva lasīšanas atklāšana: tēma ir "{topic}". Lūdzu, vispirms izprotiet vispārējo struktūru — {branches} - un pēc tam uzmanīgi izlasiet to katrā filiālē. Mērķauditorijas iestatījums: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Sāciet ar piemēru. Tēmu "{topic}" var uzskatīt par ainu dzīvē vai klasē; visa attēla zari ir kā dažādas ainas: {branches}. Auditorija: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Pārbaudes punktu pārskats: "{topic}". Ierakstiet galvenos punktus saskaņā ar kontūru—{branches}. Grūtības līmenis ir saskaņots ar "{audience}", un ritms ir "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom': 'Filiāle {index}/{total}: skatiet "{title}". Arī zem tā: {children}. Lūdzu, skatiet kartes atrašanās vietu, lai saprastu šīs sadaļas lomu kopumā.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'Stāsts sasniedz {index} nodaļu "{title}". Parādījās šajā nodaļā: {children}. Padomājiet par to, kā tie veicina attēla kopējo sižetu.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Ļaujiet man jums pajautāt: kad jūs pieminat "{title}", par ko jūs domājat? Diagramma parāda: {children}. Salīdzināsim ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Papildu jautājums: kāpēc "{title}" ir jābūt atsevišķai filiālei? Kāda ir tā saistība ar apakšpunktu "{children}"? Lūdzu, vispirms atbildiet uz to pats un pēc tam skatiet karti ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Intensīvi lasiet "{title}". Pakārtoto informāciju lūdzu izlasiet pa vienam: {children}. Šī filiāle atrodas {index}/{total} punktā. Pievērsiet uzmanību formulējumam un līmenim.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Sniedziet piemēru, lai palīdzētu saprast "{title}": varat to uzskatīt par konkrētu ainu ar {children}. Mēs atrodamies filiālē {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Pārbaudes punkts {index}/{total}: "{title}". Pakārtotie punkti: {children}. Pārskatot, vispirms iegaumējiet nosaukumu un pēc tam ievadiet informāciju.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Kopējais pārskats: mēs tikko iepazināmies ar "{topic}" skeletu. Ieteicams vēlreiz skenēt visu attēlu, atzīmēt divus vai trīs punktus, kas jums joprojām nav pazīstami, un nākamreiz sākt no tā.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Pārskata secinājums: vai varat pārstāstīt galvenos punktus, aizverot grāmatu "{topic}"? Ja kāda sadaļa iestrēgst, vienkārši dodieties atpakaļ uz sadaļu kartē un izejiet to vēlreiz.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Nodarbības sagatavošana un slēgšana: Mācot "{topic}" uz "{audience}", var sekot kartes secībai: atvēršana - paplašināšana - aizvēršana. Varat arī sadalīt noteiktu nozari klases jautājumos.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Izmantojiet vienu teikumu, lai aprakstītu tēmu vai modifikācijas prasības, un gudri ģenerējiet un pielāgojiet karti',
   'canvas.mindMapSideToolbar.documentSummary': 'Dokumenta kopsavilkums',
-  'fileCenter.intro':
-    'Pakete ir avotu kolekcija, kas sakārtota pašreizējai diagrammai. Kad pievienojat failus, piezīmes vai tīmekļa lapas, diagramma automātiski pabeidz filiāles, pamatojoties uz šiem avotiem.',
+  'fileCenter.intro': 'Pakete ir avotu kolekcija, kas sakārtota pašreizējai diagrammai. Kad pievienojat failus, piezīmes vai tīmekļa lapas, diagramma automātiski pabeidz filiāles, pamatojoties uz šiem avotiem.',
   'fileCenter.defaultPackageName': 'Datu pakotne bez nosaukuma',
   'fileCenter.packageNameLabel': 'Pakas nosaukums',
   'fileCenter.createPackage': 'Izveidojiet paketi',
   'fileCenter.deletePackage': 'Dzēst pakotni',
-  'fileCenter.confirmDeletePackage':
-    'Vai dzēst šo pakotni un visus tās avotus? Šo darbību nevar atsaukt.',
+  'fileCenter.confirmDeletePackage': 'Vai dzēst šo pakotni un visus tās avotus? Šo darbību nevar atsaukt.',
   'fileCenter.corpusStatus': 'Indeksēti {completed}/{total} avoti',
   'fileCenter.noSources': 'Avota vēl nav, lūdzu, pievienojiet tālāk.',
   'fileCenter.addSource': 'pievienot avotu',
@@ -1483,8 +1259,7 @@ export default {
   'fileCenter.pastePlaceholder': 'Ielīmējiet piezīmes vai tekstu kā avotu…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Ielīmējiet vai ievadiet tīmekļa lapas tekstu kā avotu…',
-  'fileCenter.saveDiagramForRag':
-    'Lūdzu, vispirms saglabājiet diagrammu, lai saistītu paketi un iespējotu RAG izguvi.',
+  'fileCenter.saveDiagramForRag': 'Lūdzu, vispirms saglabājiet diagrammu, lai saistītu paketi un iespējotu RAG izguvi.',
   'fileCenter.statusReady': 'Gatavs · RAG ir iespējots',
   'fileCenter.statusPending': 'Pievienots',
   'fileCenter.statusIndexing': 'Notiek indeksācija…',
@@ -1492,8 +1267,7 @@ export default {
   'fileCenter.statusFailed': 'neizdoties',
   'fileCenter.chunkingTooltip': 'Dzinēju un režīmu sadalīšana (H = hierarhija)',
   'fileCenter.featureDisabledTitle': 'Zināšanu telpa nav iespējota',
-  'fileCenter.featureDisabledHint':
-    'Dokumentu kopsavilkumi ir pieejami, kad ir iespējots zināšanu telpas līdzeklis.',
+  'fileCenter.featureDisabledHint': 'Dokumentu kopsavilkumi ir pieejami, kad ir iespējots zināšanu telpas līdzeklis.',
   'fileCenter.createFailed': 'Neizdevās izveidot pakotni',
   'fileCenter.updateFailed': 'Neizdevās atjaunināt pakotni',
   'fileCenter.deleteFailed': 'Dzēst neizdevās',
@@ -1502,14 +1276,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Aizvērt kontūru',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Vēl nav mezgla satura',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI viedā paaudze',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Veiciet dubultklikšķi uz mezgla teksta, lai to tieši mainītu reāllaikā.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Izmantojiet kontūru, lai rediģētu kartes struktūru, velciet un nometiet, lai pielāgotu secību, un ielīmējiet vairākas rindiņas, lai tās pievienotu grupās.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Velciet un nometiet, lai pielāgotu secību; ievietojiet to virs/zem mezgla, lai transponētu brāļus un māsas, un ievietojiet to vidū, lai iegūtu bērnu mezglu',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'Pēc mezgla atlasīšanas un vairāku teksta rindiņu ielīmēšanas viena līmeņa mezglus var pievienot partijās',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Veiciet dubultklikšķi uz mezgla teksta, lai to tieši mainītu reāllaikā.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Izmantojiet kontūru, lai rediģētu kartes struktūru, velciet un nometiet, lai pielāgotu secību, un ielīmējiet vairākas rindiņas, lai tās pievienotu grupās.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Velciet un nometiet, lai pielāgotu secību; ievietojiet to virs/zem mezgla, lai transponētu brāļus un māsas, un ievietojiet to vidū, lai iegūtu bērnu mezglu',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'Pēc mezgla atlasīšanas un vairāku teksta rindiņu ielīmēšanas viena līmeņa mezglus var pievienot partijās',
   'canvas.mindMapPaste.inserted': 'Ievietoti {count} brāļu un māsu mezgli',
   'canvas.mindMapPaste.truncated': 'Pārsniegts ierobežojums, ievietotas tikai pirmās 50 rindas',
   'canvas.mindMapSideToolbar.realtimeSync': 'Reāllaika sinhronizācija',
@@ -1519,53 +1289,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'dzēst filiāli',
   'canvas.mindMapSideToolbar.expandBranch': 'Paplašināt filiāli',
   'canvas.mindMapSideToolbar.collapseBranch': 'aizvērt filiāli',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Pamatojoties uz aktuālo tēmu, saprātīgi izvērsiet domu kartes struktūru vienā teikumā.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Pamatojoties uz aktuālo tēmu, saprātīgi izvērsiet domu kartes struktūru vienā teikumā.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Atveriet dobo kronšteinu diagrammu',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Izejiet no izdobto kronšteinu diagrammas',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Atjaunot uz pilnu attēlu',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'atjaunošanas ikona',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'Restore pārrakstīs pašreizējo attēlu ar attēlu pirms ievadīšanas dobumā. Izdobtie mezgli tiks aizpildīti, un jūsu mainītais teksts tiks aizsegts. Vai turpināt?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Izvēlieties metodi, lai izveidotu izdobtu sastatņu diagrammu, kas piemērota nodarbībām klasē un pārskatīšanai.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Restore pārrakstīs pašreizējo attēlu ar attēlu pirms ievadīšanas dobumā. Izdobtie mezgli tiks aizpildīti, un jūsu mainītais teksts tiks aizsegts. Vai turpināt?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Izvēlieties metodi, lai izveidotu izdobtu sastatņu diagrammu, kas piemērota nodarbībām klasē un pārskatīšanai.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Atstājiet visu tukšu',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'Izņemot centrālo tēmu, visi pārējie mezgli ir izdobti, un atsauces atbildes tiek parādītas zem diagrammas.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Izņemot centrālo tēmu, visi pārējie mezgli ir izdobti, un atsauces atbildes tiek parādītas zem diagrammas.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Izdobiet visus mezglus',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Nejauši atstāts tukšs',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'Sistēma automātiski nejauši izdobj apmēram 20% mezglu, un atsauces atbilde tiek parādīta zem diagrammas.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} mezgli ir izdobti · Esc, lai aizvērtu',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Sistēma automātiski nejauši izdobj apmēram 20% mezglu, un atsauces atbilde tiek parādīta zem diagrammas.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} mezgli ir izdobti · Esc, lai aizvērtu',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Pielāgota dobuma izgriešana',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Pele pārvēršas par āmuru, noklikšķiniet uz mezgla, lai to izdobtu; noklikšķiniet vēlreiz, lai atjaunotu.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Pele pārvēršas par āmuru, noklikšķiniet uz mezgla, lai to izdobtu; noklikšķiniet vēlreiz, lai atjaunotu.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Atvērts · Izdalīti {count} mezgli',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'Dobuma režīmā · Lūdzu, noklikšķiniet uz audekla mezgla',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Dobuma režīmā · Lūdzu, noklikšķiniet uz audekla mezgla',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Pielāgots izslēgšanas režīms',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Noklikšķiniet uz mezgla, lai izgrieztu, noklikšķiniet vēlreiz, lai atjaunotu · {count} ir izdobts · Esc, lai izietu',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Noklikšķiniet uz mezgla, lai izgrieztu, noklikšķiniet vēlreiz, lai atjaunotu · {count} ir izdobts · Esc, lai izietu',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Pabeigt',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'Centrālo mezglu un struktūras mezglu nevar izdobt',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Centrālo mezglu un struktūras mezglu nevar izdobt',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Dobi mezgli',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Nejauši izdobti mezgli',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Atjaunot mezgla tekstu',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Slēpt atsauces atbildes',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Saglabājiet atsauces atbildes',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Kad tas ir aizvērts, atbilde netiek parādīta uz audekla izslēgšanas zonā',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Kad tas ir aizvērts, atbilde netiek parādīta uz audekla izslēgšanas zonā',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Audekla atsauces atbildes',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'parādīt',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'paslēpties',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Īsinājumtaustiņš: Ctrl+Shift+H',
   'canvas.mindMapSideToolbar.openMindmate': 'Atveriet MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Izveidojiet mācību lapas ar vienu klikšķi, lai pārskatīšana būtu efektīvāka',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Eksportējiet attēlus vai PDF failus, lai tos izdrukātu un koplietotu ar studentiem praksei.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Izveidojiet mācību lapas ar vienu klikšķi, lai pārskatīšana būtu efektīvāka',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Eksportējiet attēlus vai PDF failus, lai tos izdrukātu un koplietotu ar studentiem praksei.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'zināja',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Neatgādināt vēlreiz',
   'diagram.flow.newCause': 'jauni iemesli',
@@ -1644,12 +1401,9 @@ export default {
   'editor.unsavedChanges': 'Ir nesaglabātas izmaiņas',
   'editor.savedSuccess': 'saglabāts',
   'editor.saveNeedsLogin': 'Lūdzu, piesakieties un saglabājiet',
-  'editor.saveWaitForGeneration':
-    'Pirms saglabāšanas, lūdzu, uzgaidiet, līdz AI ģenerēšana ir pabeigta.',
-  'editor.saveBlockedSubgraphPreview':
-    'Pirms saglabāšanas, lūdzu, pieņemiet vai atmetiet AI apakšattēla priekšskatījumu.',
-  'editor.saveBlockedCollabActive':
-    'Saglabājiet izmaiņas, izmantojot sadarbības sesiju tiešās sadarbības laikā',
+  'editor.saveWaitForGeneration': 'Pirms saglabāšanas, lūdzu, uzgaidiet, līdz AI ģenerēšana ir pabeigta.',
+  'editor.saveBlockedSubgraphPreview': 'Pirms saglabāšanas, lūdzu, pieņemiet vai atmetiet AI apakšattēla priekšskatījumu.',
+  'editor.saveBlockedCollabActive': 'Saglabājiet izmaiņas, izmantojot sadarbības sesiju tiešās sadarbības laikā',
   'editor.saveBlockedCollabGuest': 'Sadarbības laikā saglabāt var tikai saimnieks',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'Saglabāt neizdevās, lūdzu, mēģiniet vēlreiz',
@@ -1659,8 +1413,7 @@ export default {
   'editor.redo': 'Atkārtoti',
   'editor.saveDiagram': 'Saglabāt diagrammu',
   'editor.selectDiagramType': 'Izvēlieties diagrammas veidu',
-  'editor.slotsFull':
-    'Vieta ir pilna un automātiska saglabāšana nav iespējama. Lūdzu, izdzēsiet esošās ikonas, lai atbrīvotu vietu.',
+  'editor.slotsFull': 'Vieta ir pilna un automātiska saglabāšana nav iespējama. Lūdzu, izdzēsiet esošās ikonas, lai atbrīvotu vietu.',
   'editor.undo': 'Atcelt',
   'editor.zoomIn': 'palielināt',
   'editor.zoomOut': 'tālināt',
@@ -1701,8 +1454,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'koka diagramma',
   'landing.diagramGrid.voice_notes.desc': 'Tiek ierakstīta ģenerētā karte',
   'landing.diagramGrid.voice_notes.title': 'Balss piezīmes',
-  'landing.template.freePlaceholder':
-    'Aprakstiet tēmu vai strukturālās prasības, piemēram, filiāles, pakāpienus, kategorijas... vai izvēlieties ilustrācijas veidni no tālāk norādītās',
+  'landing.template.freePlaceholder': 'Aprakstiet tēmu vai strukturālās prasības, piemēram, filiāles, pakāpienus, kategorijas... vai izvēlieties ilustrācijas veidni no tālāk norādītās',
   'landing.template.slot.criterion': 'Klasifikācijas kritēriji',
   'landing.template.slot.event': 'notikumu',
   'landing.template.slot.itemA': 'Lieta A',
@@ -1725,8 +1477,7 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Sadarboties kopā',
   'mindgraphLanding.import': 'imports',
   'mindgraphLanding.languageMenuTitle': 'Valoda (interfeiss sinhronizēts ar AI izvadi)',
-  'mindgraphLanding.inputPlaceholder':
-    'Aprakstiet savu ikonu vai tālāk izvēlieties konkrētu ikonas veidni...',
+  'mindgraphLanding.inputPlaceholder': 'Aprakstiet savu ikonu vai tālāk izvēlieties konkrētu ikonas veidni...',
   'mindgraphLanding.join': 'pievienoties',
   'mindgraphLanding.joinFailed': 'Neizdevās pievienoties',
   'mindgraphLanding.joinPresentationFailed': 'Neizdevās pievienoties demonstrācijai',
@@ -1735,12 +1486,10 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Nevar ielādēt universitātes pilsētiņas sesiju',
   'mindgraphLanding.networkError': 'tīkla kļūda',
   'mindgraphLanding.networkErrorJoin': 'Tīkla kļūda, pievienošanās neizdevās',
-  'mindgraphLanding.orgSessionsEmpty':
-    'Pašlaik universitātes pilsētiņā nav nevienas sadarbības sesijas, kam pievienoties (kolēģiem ir jābūt ieslēgtai sadarbībai universitātes pilsētiņā).',
+  'mindgraphLanding.orgSessionsEmpty': 'Pašlaik universitātes pilsētiņā nav nevienas sadarbības sesijas, kam pievienoties (kolēģiem ir jābūt ieslēgtai sadarbībai universitātes pilsētiņā).',
   'mindgraphLanding.participantsOnline': '{n} cilvēki tiešsaistē',
   'mindgraphLanding.schoolCollab': 'Sadarbība universitātes pilsētiņā',
-  'mindgraphLanding.sharedCodeHint':
-    'Ievadiet uzaicinājuma kodu (xxx-xxx), lai pievienotos otras puses sadarbības sesijai.',
+  'mindgraphLanding.sharedCodeHint': 'Ievadiet uzaicinājuma kodu (xxx-xxx), lai pievienotos otras puses sadarbības sesijai.',
   'mindgraphLanding.sharedCollab': 'Sadarboties kopā',
   'mindgraphLanding.joinDiagramEdit': 'Pievienojiet ikonu redaktoru',
   'mindgraphLanding.welcome': '{username}Labdien! Es esmu MindGraph AI domāšanas diagrammas palīgs',
@@ -1801,8 +1550,7 @@ export default {
   'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
   'canvas.ribbon.saveToFolderNew': 'New folder and save',
   'canvas.ribbon.savedToFolder': 'Saved to {name}',
-  'canvas.ribbon.saveToFolderFailed':
-    'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderFailed': 'The diagram was saved, but it could not be placed in the folder',
   'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Notīriet audeklu un atgriezieties tukšajā kartē',
   'canvas.ribbon.tip.formatPainter': 'Kopējiet mezgla stilu un noklikšķiniet uz citiem mezgliem',
@@ -1810,8 +1558,7 @@ export default {
   'canvas.ribbon.tip.numbering': 'Rādīt vai paslēpt galvenā filiāles numuru',
   'canvas.ribbon.tip.insert': 'Pievienojiet attiecību līnijas, kopsavilkumus vai formulas',
   'canvas.ribbon.tip.topicGenerate': 'Ģenerējiet visu karti no centrālās tēmas',
-  'canvas.ribbon.tip.docGenerate':
-    'Augšupielādējiet failu vai ielīmējiet tekstu, lai ģenerētu karti',
+  'canvas.ribbon.tip.docGenerate': 'Augšupielādējiet failu vai ielīmējiet tekstu, lai ģenerētu karti',
   'canvas.ribbon.tip.webGenerate': 'Pārmeklējiet tīmekļa lapas un ģenerējiet kartes',
   'canvas.ribbon.tip.voiceSummary': 'Pēc ierakstīšanas ģenerējiet karti',
   'canvas.ribbon.tip.waterfall': 'Ieteikt zarus atlasītajam mezglam - var vilkt uz audeklu',
@@ -1834,8 +1581,7 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint':
-    'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1867,8 +1613,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'Momentuzņēmums ir pārdēvēts',
   'canvas.ribbon.historyRenameFailed': 'Pārdēvēšana neizdevās. Lūdzu, mēģiniet vēlreiz',
   'canvas.ribbon.historyDelete': 'Dzēst momentuzņēmumu',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Vai tiešām vēlaties dzēst "{name}"? Šo darbību nevar atsaukt.',
+  'canvas.ribbon.historyDeleteConfirm': 'Vai tiešām vēlaties dzēst "{name}"? Šo darbību nevar atsaukt.',
   'canvas.ribbon.historyEmpty': 'Pēc saglabāšanas šeit tiks parādīta vēsturiskā versija',
   'canvas.ribbon.historyRestoreUndo': 'Pirms pašreizējās versijas atjaunošanas',
   'canvas.ribbon.groupDanger': 'atiestatīt',
@@ -1901,14 +1646,12 @@ export default {
   'canvas.ribbon.docGenerate': 'Dokumentu ģenerēšana',
   'canvas.ribbon.webGenerate': 'Tīmekļa saišu ģenerēšana',
   'canvas.ribbon.voiceSummary': 'Ieraksta kopsavilkums',
-  'canvas.ribbon.sourceLocked':
-    'Pašreizējā kartē kā avots ir izmantots {source}. Lūdzu, izveidojiet jaunu karti, pirms pārejat uz citu ģenerēšanas metodi.',
+  'canvas.ribbon.sourceLocked': 'Pašreizējā kartē kā avots ir izmantots {source}. Lūdzu, izveidojiet jaunu karti, pirms pārejat uz citu ģenerēšanas metodi.',
   'canvas.ribbon.sourceKind.doc': 'dokumentu',
   'canvas.ribbon.sourceKind.web': 'Web saite',
   'canvas.ribbon.sourceKind.voice': 'ierakstu',
   'canvas.ribbon.assocLine': 'saistītā līnija',
-  'canvas.ribbon.assocLineHint':
-    'Noklikšķiniet uz cita mezgla, lai izveidotu savienojumu. Esc vai tukšs audekls, lai atceltu.',
+  'canvas.ribbon.assocLineHint': 'Noklikšķiniet uz cita mezgla, lai izveidotu savienojumu. Esc vai tukšs audekls, lai atceltu.',
   'canvas.ribbon.assocLineSameSide': 'Asociācijas līnijas var savienot tikai mezglus vienā pusē',
   'canvas.ribbon.assocLineDelete': 'Dzēst saistītās rindas',
   'canvas.ribbon.summary': 'kopsavilkums',
@@ -1916,20 +1659,15 @@ export default {
   'canvas.ribbon.insertIcon': 'ikonu',
   'canvas.ribbon.insertLink': 'Saite',
   'canvas.ribbon.makeLearningSheet': 'Izveidojiet mācību lapu',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Izveidojiet mācību lapas ar vienu klikšķi, lai pārskatīšana būtu efektīvāka',
+  'canvas.ribbon.makeLearningSheetHint': 'Izveidojiet mācību lapas ar vienu klikšķi, lai pārskatīšana būtu efektīvāka',
   'canvas.dragPractice.toolbar': 'Velciet un nometiet vingrinājumu',
-  'canvas.dragPractice.toolbarTip':
-    'Klases vilkšanas un nomešanas pabeigšana: neatkarīga izgriešana, vārdu gabalu ievilkšana atpakaļ attēlā apskatei',
+  'canvas.dragPractice.toolbarTip': 'Klases vilkšanas un nomešanas pabeigšana: neatkarīga izgriešana, vārdu gabalu ievilkšana atpakaļ attēlā apskatei',
   'canvas.dragPractice.title': 'Velciet un nometiet vingrinājumu',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Noklikšķiniet uz mezgla, lai tas būtu tukšs · {count} atlasīts · Noklikšķiniet tālāk, lai sāktu, kad esat pabeidzis',
-  'canvas.dragPractice.pickThenStart':
-    'Lūdzu, noklikšķiniet uz mezgla, lai iestatītu to kā tukšu vietu, un pēc tam labajā pusē noklikšķiniet uz "Sākt praksi"',
+  'canvas.dragPractice.pickHint': 'Noklikšķiniet uz mezgla, lai tas būtu tukšs · {count} atlasīts · Noklikšķiniet tālāk, lai sāktu, kad esat pabeidzis',
+  'canvas.dragPractice.pickThenStart': 'Lūdzu, noklikšķiniet uz mezgla, lai iestatītu to kā tukšu vietu, un pēc tam labajā pusē noklikšķiniet uz "Sākt praksi"',
   'canvas.dragPractice.start': 'Sāciet praktizēt',
   'canvas.dragPractice.restart': 'restartēt',
   'canvas.dragPractice.restarted': 'Prakse ir atsākta',
@@ -1937,13 +1675,11 @@ export default {
   'canvas.dragPractice.allDone': 'Viss darīts, lieliski!',
   'canvas.dragPractice.needBlanks': 'Lūdzu, vispirms atlasiet vismaz vienu treniņu vietu',
   'canvas.dragPractice.fullBlankTitle': 'izdobj visu',
-  'canvas.dragPractice.fullBlankDesc':
-    'Saglabājiet centrālo mezglu un pirms palaišanas iestatiet visu pārējo, lai tas būtu tukšs',
+  'canvas.dragPractice.fullBlankDesc': 'Saglabājiet centrālo mezglu un pirms palaišanas iestatiet visu pārējo, lai tas būtu tukšs',
   'canvas.dragPractice.randomTitle': 'izlases dobums',
   'canvas.dragPractice.randomDesc': 'Sāciet, nejauši atlasot dažus mezglus kā vakances.',
   'canvas.dragPractice.customTitle': 'Manuāls klikšķis',
-  'canvas.dragPractice.customDesc':
-    'Noklikšķiniet uz tukšas vietas uz audekla, lai sāktu vingrināties',
+  'canvas.dragPractice.customDesc': 'Noklikšķiniet uz tukšas vietas uz audekla, lai sāktu vingrināties',
   'canvas.dragPractice.protectedNode': 'Centra mezglus nevar izmantot kā prakses vietas',
   'canvas.dragPractice.emptyNode': 'Tukšus mezglus nevar izmantot kā prakses vietas',
   'canvas.ribbon.selectTwoNodes': 'Lūdzu, vispirms atlasiet divus mezglus',
@@ -1957,16 +1693,14 @@ export default {
   'canvas.ribbon.imageUrl': 'Attēla adrese',
   'canvas.ribbon.imagePick': 'Izvēlieties attēlu',
   'canvas.ribbon.imageInvalid': 'Lūdzu, ievadiet derīgu attēla adresi vai atlasiet failu',
-  'canvas.ribbon.imageTooLarge':
-    'Attēls ir pārāk liels, lūdzu, mainiet uz mazāku failu vai izmantojiet URL',
+  'canvas.ribbon.imageTooLarge': 'Attēls ir pārāk liels, lūdzu, mainiet uz mazāku failu vai izmantojiet URL',
   'canvas.ribbon.imageConfirm': 'pievienot attēlu',
   'canvas.ribbon.clearIcon': 'noņemt ikonu',
   'canvas.ribbon.openLink': 'atvērt saiti',
   'canvas.ribbon.enlargeImage': 'Noklikšķiniet, lai palielinātu attēlu',
   'canvas.ribbon.aiHero.doc.ribbon': 'Dokumentu precizēšana',
   'canvas.ribbon.aiHero.doc.title': 'Augšupielādējiet dokumentus',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Pārvērtiet dokumentus domu kartēs, lai gudri precizētu galvenos punktus',
+  'canvas.ribbon.aiHero.doc.line1': 'Pārvērtiet dokumentus domu kartēs, lai gudri precizētu galvenos punktus',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Kartes lasīšanas tīmekļa lapa',
   'canvas.ribbon.aiHero.web.title': 'Tīmekļa saišu transliterācija',
@@ -1975,8 +1709,7 @@ export default {
   'canvas.ribbon.aiHero.voice.ribbon': 'Tikšanās artefakts',
   'canvas.ribbon.aiHero.voice.title': 'Ieslēdziet reāllaika ierakstīšanu',
   'canvas.ribbon.aiHero.voice.line1': 'Reāllaika runa par tekstu',
-  'canvas.ribbon.aiHero.voice.line2':
-    'Sinhronā tulkošana un inteliģents galveno punktu kopsavilkums',
+  'canvas.ribbon.aiHero.voice.line2': 'Sinhronā tulkošana un inteliģents galveno punktu kopsavilkums',
   'canvas.ribbon.aiHero.chat.ribbon': 'Tērzēšanas importēšana',
   'canvas.ribbon.aiHero.chat.title': 'Importēt tērzēšanas vēsturi',
   'canvas.ribbon.aiHero.chat.line1': 'Pievienojiet lasītāju, izmantojot savienošanas kodu',
@@ -1987,23 +1720,19 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Izdobiet kronšteinu',
   'canvas.ribbon.aiHero.learningSheet.title': 'Dobu kronšteinu diagramma',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Izvēlieties nejaušu vai pielāgotu dobumu, kas piemērots nodarbībām klasē un pārskatīšanai',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Izvēlieties nejaušu vai pielāgotu dobumu, kas piemērots nodarbībām klasē un pārskatīšanai',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'prāta vētra',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI prāta vētra',
   'canvas.ribbon.aiHero.brainstorm.line1': 'Atlasiet mezglu, lai ģenerētu zaru ieteikumus',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'Atzīmējiet to un lietojiet to kartē vai velciet uz audekla.',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'Atzīmējiet to un lietojiet to kartē vai velciet uz audekla.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Mainiet dialogu',
   'canvas.ribbon.aiHero.oneSentence.title': 'Sarunu modifikācija',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'Vienā teikumā aprakstiet tēmu vai modifikācijas pieprasījumu',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'Vienā teikumā aprakstiet tēmu vai modifikācijas pieprasījumu',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Inteliģenti ģenerējiet un pielāgojiet kartes',
   'canvas.ribbon.aiHero.link.ribbon': 'ievietot',
   'canvas.ribbon.aiHero.link.title': 'Pievienot saiti',
-  'canvas.ribbon.aiHero.link.line1':
-    'Mezgla parādāmais nosaukums, pilna adrese ir paslēpta saites ikonā',
+  'canvas.ribbon.aiHero.link.line1': 'Mezgla parādāmais nosaukums, pilna adrese ir paslēpta saites ikonā',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'ievietot',
   'canvas.hero.image.title': 'pievienot attēlu',
@@ -2015,18 +1744,15 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'ievietot',
   'canvas.hero.math.title': 'Ievietojiet formulu',
-  'canvas.hero.math.line1':
-    'Izmantojiet formulas tastatūru, lai ievadītu LaTeX, un pēc apstiprināšanas ierakstiet mezglu.',
+  'canvas.hero.math.line1': 'Izmantojiet formulas tastatūru, lai ievadītu LaTeX, un pēc apstiprināšanas ierakstiet mezglu.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'sadarbību',
   'canvas.hero.collab.title': 'Tiešsaistes sadarbība',
-  'canvas.hero.collab.line1':
-    'Iespējojiet sadarbību starp skolu vai ielūguma kodu, lai uzaicinātu kolēģus kopā modificēt attēlus',
+  'canvas.hero.collab.line1': 'Iespējojiet sadarbību starp skolu vai ielūguma kodu, lai uzaicinātu kolēģus kopā modificēt attēlus',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Eksportēt',
   'canvas.hero.worksheet.title': 'Export as DOC/PDF',
-  'canvas.hero.worksheet.line1':
-    'Iestatiet pētījuma lapas galveni un papīra opcijas, priekšskatiet un eksportējiet',
+  'canvas.hero.worksheet.line1': 'Iestatiet pētījuma lapas galveni un papīra opcijas, priekšskatiet un eksportējiet',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galerija',
   'canvas.hero.slotFull.title': 'Galerija ir pilna',

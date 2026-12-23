@@ -196,7 +196,6 @@ export default {
   'sidebar.roleSuperMember': 'സൂപ്പർ അംഗം',
   'sidebar.logoSiteQrTitle': 'വെബ്സൈറ്റ് QR കോഡ്',
   'sidebar.logoSiteQrHint': 'QR കോഡ് സ്കാൻ ചെയ്യാൻ നിങ്ങളുടെ ഫോണിലെ ക്യാമറ/WeChat ഉപയോഗിക്കുക',
-  'sidebar.mindmateSeminarHistory.title': 'ഓൺലൈൻ സഹകരണം',
   'sidebar.mindmateSeminarHistory.stopConfirmTitle': 'സെമിനാർ അവസാനിപ്പിക്കുക',
   'sidebar.mindmateSeminarHistory.stopConfirm': 'ഈ വർക്ക്ഷോപ്പ് റൂം എല്ലാ പങ്കാളികൾക്കും അടച്ചിരിക്കും, എല്ലാവരും മുറിയിൽ നിന്ന് പുറത്തുകടക്കും.',
   'sidebar.mindmateSeminarHistory.leaveConfirmTitle': 'സെമിനാർ വിടുക',
