@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Хмарна мультимедійна бібліотека Tencent Cloud на панелі керування дозволяє адміністраторам шкіл переглядати та завантажувати відео.',
   'admin.feature.clipTeaching': 'Нарізане викладання',
   'admin.feature.clipTeachingHint': 'Нарізані уроки на бічній панелі: завантажуйте відео, встановлюйте інтервали відтворення та розділи, а також додавайте навчальний матеріал і коментарі. За замовчуванням вимкнено.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'навчальний простір',
   'admin.feature.studentLearningSpaceHint': 'Домашнє завдання для діаграми класу: пілотні вчителі, ознайомлення з побудовою класу, розстановка та корекція. Увімкнено за замовчуванням.',
   'admin.featureLoadFailed': 'Не вдалося завантажити прапорці функцій',

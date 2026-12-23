@@ -77,7 +77,6 @@ def _chromium_cli_version(executable_path: str) -> Optional[str]:
             capture_output=True,
             text=True,
             timeout=3,
-            stderr=subprocess.DEVNULL,
             check=False,
         )
         if result.returncode == 0 and result.stdout:

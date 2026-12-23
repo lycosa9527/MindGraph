@@ -63,5 +63,10 @@ describe("mind map video option", () => {
     const sharedSrc = fs.readFileSync(path.join(extensionRoot, "shared-mindgraph.js"), "utf8");
     expect(generate).toContain('source_kind: "video"');
     expect(sharedSrc).toContain('body.source_kind = "video"');
+    expect(generate).toContain("withServiceWorkerKeepAlive");
+    const popup = fs.readFileSync(path.join(extensionRoot, "popup.js"), "utf8");
+    expect(popup).toContain("errGeneratePortDisconnected");
+    expect(background).toContain("withServiceWorkerKeepAlive");
+    expect(lesson).toContain("withServiceWorkerKeepAlive");
   });
 });

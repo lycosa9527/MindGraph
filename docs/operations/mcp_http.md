@@ -60,10 +60,14 @@ Rotate any token that has been pasted into chat or logs.
 
 ## Tool surface
 
-One tool today:
+WorkBuddy live canvas and library tools (`open_diagram`, `create_diagram`,
+`read_diagram`, node ops, `canvas_command`, drag practice, learning sheet,
+folders) plus:
 
 - `mindgraph_prompt_to_diagram_image(prompt, language="zh")` → markdown
   `![](url)`, same as `POST /api/generate_dingtalk`.
+
+See [`docs/architecture/workbuddy_connector.md`](../architecture/workbuddy_connector.md).
 
 ## Operations notes
 

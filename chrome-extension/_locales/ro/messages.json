@@ -591,6 +591,10 @@
     "message": "Conexiunea s-a pierdut. Vă rugăm să faceți clic din nou pe „Extragere document”. Dacă tot eșuează, reîncărcați MindGraph la chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Generați o hartă mentală bazată pe pagina curentă",
     "description": "Keyboard command"

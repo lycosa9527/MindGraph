@@ -33,6 +33,7 @@ RESERVED_SCHOOL_SUBDOMAINS = frozenset(
         "neodify",
         "novdify",
         "media",
+        "course",
         "cosbucket",
         "ossbucket",
         "bucket",

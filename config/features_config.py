@@ -269,6 +269,14 @@ class FeaturesConfigMixin:
         return self._get_cached_value("FEATURE_AUTH_PIXEL_BATTLE", "False").lower() == "true"
 
     @property
+    def FEATURE_AI_COURSE_RESOURCE(self):
+        """Enable AI course resources (AI课程资源) in My library.
+
+        Disabled by default. Set FEATURE_AI_COURSE_RESOURCE=True in .env to enable.
+        """
+        return self._get_cached_value("FEATURE_AI_COURSE_RESOURCE", "False").lower() == "true"
+
+    @property
     def FEATURE_TEST_SERVER_BANNER(self):
         """Enable SwissWarningModal + diagonal watermark on the test deployment.
 

@@ -591,6 +591,10 @@
     "message": "இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் \"ஆவணத்தைப் பிரித்தெடுக்கவும்\" என்பதைக் கிளிக் செய்யவும். அது இன்னும் தோல்வியுற்றால், chrome://extensions இல் MindGraph ஐ மீண்டும் ஏற்றவும்.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "தற்போதைய பக்கத்தின் அடிப்படையில் மன வரைபடத்தை உருவாக்கவும்",
     "description": "Keyboard command"

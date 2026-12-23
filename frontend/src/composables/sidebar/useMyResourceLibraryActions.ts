@@ -30,6 +30,13 @@ import {
   libraryExportSuccessKey,
 } from '@/utils/exportSavedDiagram'
 import {
+  type LibraryCourseResource,
+  copyLibraryCourseResourceLink,
+  deleteLibraryCourseResource,
+  openLibraryCourseResource,
+  renameLibraryCourseResource,
+} from '@/utils/libraryCourseResources'
+import {
   type LibraryLearningSheet,
   deleteLibraryLearningSheet,
   downloadLibraryLearningSheet,
@@ -56,7 +63,10 @@ export function useMyResourceLibraryActions(options: {
   sheets: Ref<LibraryLearningSheet[]>
   itemTitle: (item: LibraryResource) => string
   sheetOf: (item: LibraryResource) => LibraryLearningSheet | undefined
+  courseOf: (item: LibraryResource) => LibraryCourseResource | undefined
   canCopyDiagram: (item: LibraryResource) => boolean
+  onCourseSaved: (row: LibraryCourseResource) => void
+  onCourseDeleted: (resourceId: string) => void
 }) {
   const { t } = useLanguage()
   const notify = useNotifications()
@@ -72,6 +82,7 @@ export function useMyResourceLibraryActions(options: {
   const viewerFormat = ref<'pdf' | 'docx'>('pdf')
   const viewerBlob = ref<Blob | null>(null)
   const openingSheetId = ref('')
+  const replaceCourseId = ref('')
 
   function conversationRoute(id: string): {
     difyUser?: string
@@ -404,7 +415,76 @@ export function useMyResourceLibraryActions(options: {
     }
   }
 
+  async function copyCourseLink(course: LibraryCourseResource): Promise<void> {
+    const ok = await copyLibraryCourseResourceLink(course.share_path)
+    if (!ok) {
+      notify.errorKey('sidebar.resource.courseResourceCopyFailed')
+      return
+    }
+    notify.successKey('sidebar.resource.courseResourceCopied')
+  }
+
+  async function renameCourse(course: LibraryCourseResource): Promise<void> {
+    const title = await promptLibraryName(
+      t,
+      t('sidebar.resource.courseResourceRenameTitle'),
+      t('sidebar.resource.courseResourceRenamePrompt'),
+      course.title
+    )
+    if (!title) {
+      return
+    }
+    const saved = await renameLibraryCourseResource(course.id, title)
+    if (!saved) {
+      notify.errorKey('sidebar.resource.courseResourceRenameFailed')
+      return
+    }
+    options.onCourseSaved(saved)
+  }
+
+  async function deleteCourse(course: LibraryCourseResource): Promise<void> {
+    try {
+      await ElMessageBox.confirm(
+        t('sidebar.resource.courseResourceDeleteConfirm'),
+        t('sidebar.resource.courseResourceDeleteTitle'),
+        {
+          confirmButtonText: t('common.ok'),
+          cancelButtonText: t('common.cancel'),
+          type: 'warning',
+        }
+      )
+    } catch {
+      return
+    }
+    const ok = await deleteLibraryCourseResource(course.id)
+    if (!ok) {
+      notify.errorKey('sidebar.resource.courseResourceDeleteFailed')
+      return
+    }
+    options.onCourseDeleted(course.id)
+    notify.successKey('sidebar.resource.courseResourceDeleted')
+  }
+
   function onCardCommand(item: LibraryResource, command: string): void {
+    const course = options.courseOf(item)
+    if (course) {
+      if (command === 'copy-link') {
+        void copyCourseLink(course)
+        return
+      }
+      if (command === 'rename') {
+        void renameCourse(course)
+        return
+      }
+      if (command === 'replace') {
+        replaceCourseId.value = course.id
+        return
+      }
+      if (command === 'delete') {
+        void deleteCourse(course)
+      }
+      return
+    }
     const sheet = options.sheetOf(item)
     if (sheet) {
       if (command === 'download') {
@@ -464,6 +544,11 @@ export function useMyResourceLibraryActions(options: {
       void openSheet(sheet)
       return
     }
+    const course = options.courseOf(item)
+    if (course) {
+      openLibraryCourseResource(course.share_path)
+      return
+    }
     if (item.kind === 'diagram') {
       void router.push({ path: '/canvas', query: { diagramId: item.id } })
       return
@@ -488,5 +573,6 @@ export function useMyResourceLibraryActions(options: {
     openItem,
     closeViewer,
     onViewerFailed,
+    replaceCourseId,
   }
 }

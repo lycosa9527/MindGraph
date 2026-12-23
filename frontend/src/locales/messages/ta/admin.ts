@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'மேலாண்மை குழுவில் உள்ள டென்சென்ட் கிளவுட் ஆன்-டிமாண்ட் மீடியா லைப்ரரி பள்ளி நிர்வாகிகளை வீடியோக்களை உலாவவும் பதிவேற்றவும் அனுமதிக்கிறது.',
   'admin.feature.clipTeaching': 'வெட்டப்பட்ட கற்பித்தல்',
   'admin.feature.clipTeachingHint': 'பக்கப்பட்டியில் வெட்டப்பட்ட பாடங்கள்: வீடியோக்களைப் பதிவேற்றவும், பின்னணி இடைவெளிகள் மற்றும் அத்தியாயங்களை அமைக்கவும், பாடப்பொருள் மற்றும் கருத்துகளைச் சேர்க்கவும். இயல்பாக ஆஃப்.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'கற்றல் இடம்',
   'admin.feature.studentLearningSpaceHint': 'வகுப்பு வரைபட வீட்டுப்பாடம்: பைலட் ஆசிரியர்கள், வகுப்பு கட்டுமானம், ஏற்பாடு மற்றும் திருத்தம் பற்றிய அறிமுகம். இயல்பாக இயக்கப்பட்டது.',
   'admin.featureLoadFailed': 'அம்ச சுவிட்சை ஏற்ற முடியவில்லை',

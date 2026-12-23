@@ -49,6 +49,8 @@ async def execute_diagram_update(
             target = normalize_edit_label(new_text) or new_text.strip()
     node_index = command.get("node_index")
     node_identifier = command.get("node_identifier")
+    if not (isinstance(node_identifier, str) and node_identifier.strip()):
+        node_identifier = target
 
     try:
         executed = False

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Online videotéka na panelu administrátora pro školní administrátory, kde mohou procházet a nahrávat videa.',
   'admin.feature.clipTeaching': 'Nakrájené vyučování',
   'admin.feature.clipTeachingHint': 'Rozdělené lekce na postranním panelu: nahrajte videa, nastavte intervaly přehrávání a kapitoly a přidejte výukový software a komentáře. Ve výchozím nastavení vypnuto.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'učební prostor',
   'admin.feature.studentLearningSpaceHint': 'Domácí úkol na schématu třídy: pilotní učitelé, úvod do konstrukce třídy, uspořádání a opravy. Ve výchozím nastavení povoleno.',
   'admin.featureLoadFailed': 'Nelze načíst přepínač funkcí',

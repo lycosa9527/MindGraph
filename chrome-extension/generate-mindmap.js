@@ -90,6 +90,18 @@
    * @param {{ progressPort?: chrome.runtime.Port, fromContextMenu?: boolean, fromPopup?: boolean, includeVideo?: boolean }} options
    */
   async function runGenerateMindmap(tabId, options) {
+    const jobs = global.MindGraphExtensionJobs;
+    if (jobs && typeof jobs.withServiceWorkerKeepAlive === "function") {
+      return jobs.withServiceWorkerKeepAlive(() => runGenerateMindmapBody(tabId, options));
+    }
+    return runGenerateMindmapBody(tabId, options);
+  }
+
+  /**
+   * @param {number} tabId
+   * @param {{ progressPort?: chrome.runtime.Port, fromContextMenu?: boolean, fromPopup?: boolean, includeVideo?: boolean }} options
+   */
+  async function runGenerateMindmapBody(tabId, options) {
     await MindGraphExtensionLocales.ensureLoaded();
     const { progressPort, fromContextMenu, fromPopup } = options;
     const includeVideo = options.includeVideo === true;

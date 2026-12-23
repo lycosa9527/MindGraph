@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Ang Tencent Cloud on-demand media library sa management panel ay nagbibigay-daan sa mga administrator ng paaralan na mag-browse at mag-upload ng mga video.',
   'admin.feature.clipTeaching': 'Hiniwang pagtuturo',
   'admin.feature.clipTeachingHint': 'Mga hiniwang aralin sa sidebar: mag-upload ng mga video, magtakda ng mga agwat ng pag-playback at mga kabanata, at magdagdag ng courseware at komento. Naka-off bilang default.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'espasyo sa pag-aaral',
   'admin.feature.studentLearningSpaceHint': 'Class diagram homework: mga guro ng piloto, panimula sa pagtatayo ng klase, pag-aayos at pagwawasto. Pinagana bilang default.',
   'admin.featureLoadFailed': 'Hindi ma-load ang mga feature na flag',

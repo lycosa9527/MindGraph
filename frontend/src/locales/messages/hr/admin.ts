@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Mrežna videoteka u administratorskoj ploči za školske administratore za pregledavanje i učitavanje videozapisa.',
   'admin.feature.clipTeaching': 'Isjeckana nastava',
   'admin.feature.clipTeachingHint': 'Isječene lekcije na bočnoj traci: učitajte videozapise, postavite intervale reprodukcije i poglavlja te dodajte sadržaje i komentare. Isključeno prema zadanim postavkama.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'prostor za učenje',
   'admin.feature.studentLearningSpaceHint': 'Domaća zadaća dijagrama razreda: pilot učitelji, uvod u konstrukciju razreda, raspored i ispravak. Omogućeno prema zadanim postavkama.',
   'admin.featureLoadFailed': 'Nije moguće učitati prekidač značajki',

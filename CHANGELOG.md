@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.289] - 2026-12-23
+
+> **WorkBuddy can open and edit the live canvas. Teachers can upload AI course sites into 我的成果库.**
+
+### Added
+
+- **AI课程资源** — 我的成果库 accepts a WorkBuddy `.zip` or a single `.html` / `.htm` site. The owner can rename, replace, delete, and copy a share link such as `https://yannan.mindspringedu.com/c/{token}`. Any signed-in account with the link can open it. Login hands the viewer to `course.mindspringedu.com` so uploaded JavaScript cannot read MindGraph cookies. `FEATURE_AI_COURSE_RESOURCE` stays off until that host points at this process.
+- **WorkBuddy 连接器** — The skill zip writes filled `account.json`, `.env`, and `mcp.json`. 账户信息 → **复制连接器** copies the paste instructions. With `FEATURE_MCP_HTTP` on, WorkBuddy opens or creates a diagram, then edits the live canvas, library, drag practice, and learning sheet through `/api/mcp`.
+- **管理开关** — 组织管理 lists **AI课程资源**. School resource space counts those uploaded sites.
+
+### Changed
+
+- **WorkBuddy技能包** — Voice now drives the open canvas. PNG spec-authoring stays for when the user asks for a picture. The in-app browser keeps desktop layout with `embed=workbuddy`. Embed handoff keeps `diagramId` and `type`, and allows `/my-library` and `/l/`.
+- **学校域名** — `course` is a reserved prefix and cannot become a school site.
+- **Blocklist** — The committed CrowdSec baseline is refreshed.
+
+### Fixed
+
+- **扩展生成** — Chrome 114+ can drop an idle MV3 worker after 30 seconds. Generate, extract, and video-lesson jobs now keep the worker alive. A lost generate connection asks to click **生成思维导图** again. Extension **0.4.41**.
+- **Chromium 版本** — Playwright `--version` no longer mixes `capture_output` with a separate `stderr` argument, so the CLI version probe can run.
+
+### Tests
+
+- [`tests/test_library_course_resource.py`](tests/test_library_course_resource.py), [`tests/test_library_course_resource_serve.py`](tests/test_library_course_resource_serve.py), and [`frontend/tests/libraryCourseResources.spec.ts`](frontend/tests/libraryCourseResources.spec.ts) cover course upload, share links, and the library pane.
+- [`tests/test_workbuddy_canvas_owner.py`](tests/test_workbuddy_canvas_owner.py), [`tests/test_workbuddy_platform_smoke.py`](tests/test_workbuddy_platform_smoke.py), [`tests/test_workbuddy_skill_bundle.py`](tests/test_workbuddy_skill_bundle.py), [`tests/test_embed_session_handoff.py`](tests/test_embed_session_handoff.py), and [`frontend/tests/workbuddyCanvasCommands.spec.ts`](frontend/tests/workbuddyCanvasCommands.spec.ts) cover the MCP connector, skill zip, and live-canvas commands.
+- [`chrome-extension/test/doc-extract.spec.js`](chrome-extension/test/doc-extract.spec.js) and [`chrome-extension/test/video-mindmap.spec.js`](chrome-extension/test/video-mindmap.spec.js) cover the service-worker keep-alive.
+
 ## [5.180.288] - 2026-12-23
 
 > **校外登录 uses OAuth 2.0, and live seminars stay in recent history instead of a separate sidebar list.**

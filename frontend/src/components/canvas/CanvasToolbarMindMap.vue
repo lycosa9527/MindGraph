@@ -436,7 +436,12 @@ function openShareToSeminar(): void {
   shareSeminarOpen.value = true
 }
 
+let stopShareSeminarRequest: (() => void) | null = null
+
 onMounted(() => {
+  stopShareSeminarRequest = eventBus.on('canvas:share_seminar_requested', () => {
+    openShareToSeminar()
+  })
   const openDocSummary = route.query.openDocSummary === '1' || route.query.openFileCenter === '1'
   if (openDocSummary && activeTool.value === null) {
     openTool('document_summary')
@@ -453,6 +458,8 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  stopShareSeminarRequest?.()
+  stopShareSeminarRequest = null
   trackResizeObserver?.disconnect()
   trackResizeObserver = null
 })

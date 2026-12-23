@@ -37,6 +37,26 @@ def _voice_node_text(node: object) -> str:
     return str(node).strip()
 
 
+def live_context_node_lists(session_context: dict[str, Any]) -> list[list[Any]]:
+    """Return populated children and Pinia node lists from a Kitty session."""
+    diagram_data = session_context.get("diagram_data")
+    if not isinstance(diagram_data, dict):
+        return []
+    lists: list[list[Any]] = []
+    for key in ("children", "nodes"):
+        raw = diagram_data.get(key)
+        if isinstance(raw, list) and raw:
+            lists.append(raw)
+    return lists
+
+
+def cleaned_node_id(raw: object) -> str | None:
+    """Return a non-empty node id, or None."""
+    if isinstance(raw, str) and raw.strip():
+        return raw.strip()
+    return None
+
+
 def is_mindmap_diagram_type(diagram_type: str | None) -> bool:
     """True when the session is a mind map (UUID identity, never invent branch_N)."""
     return diagram_type in {"mindmap", "mind_map"}

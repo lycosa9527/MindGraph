@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Медиатека Tencent Cloud по запросу на панели управления позволяет администраторам школы просматривать и загружать видео.',
   'admin.feature.clipTeaching': 'Нарезанное обучение',
   'admin.feature.clipTeachingHint': 'Нарезанные уроки на боковой панели: загружайте видео, устанавливайте интервалы воспроизведения и главы, а также добавляйте учебные материалы и комментарии. По умолчанию выключено.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'учебное пространство',
   'admin.feature.studentLearningSpaceHint': 'Домашнее задание по схеме класса: пилотные учителя, введение в построение класса, расстановка и коррекция. Включено по умолчанию.',
   'admin.featureLoadFailed': 'Не удалось загрузить переключатель функций.',

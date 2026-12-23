@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'మేనేజ్‌మెంట్ ప్యానెల్‌లోని టెన్సెంట్ క్లౌడ్ ఆన్-డిమాండ్ మీడియా లైబ్రరీ పాఠశాల నిర్వాహకులను వీడియోలను బ్రౌజ్ చేయడానికి మరియు అప్‌లోడ్ చేయడానికి అనుమతిస్తుంది.',
   'admin.feature.clipTeaching': 'ముక్కలు చేసిన బోధన',
   'admin.feature.clipTeachingHint': 'సైడ్‌బార్‌లో ముక్కలు చేసిన పాఠాలు: వీడియోలను అప్‌లోడ్ చేయండి, ప్లేబ్యాక్ విరామాలు మరియు అధ్యాయాలను సెట్ చేయండి మరియు కోర్స్‌వేర్ మరియు వ్యాఖ్యలను జోడించండి. డిఫాల్ట్‌గా ఆఫ్.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'నేర్చుకునే స్థలం',
   'admin.feature.studentLearningSpaceHint': 'తరగతి రేఖాచిత్రం హోంవర్క్: పైలట్ ఉపాధ్యాయులు, తరగతి నిర్మాణానికి పరిచయం, అమరిక మరియు దిద్దుబాటు. డిఫాల్ట్‌గా ప్రారంభించబడింది.',
   'admin.featureLoadFailed': 'ఫీచర్ స్విచ్‌ని లోడ్ చేయడం సాధ్యపడలేదు',

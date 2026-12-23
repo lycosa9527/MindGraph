@@ -591,6 +591,10 @@
     "message": "A kapcsolat megszakadt. Kérjük, kattintson ismét a „Dokumentum kibontása” gombra. Ha továbbra is sikertelen, töltse be újra az MindGraph fájlt a chrome://extensions címen.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Gondolattérkép létrehozása az aktuális oldal alapján",
     "description": "Keyboard command"

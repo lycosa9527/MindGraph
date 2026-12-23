@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'ไลบรารีสื่อตามความต้องการของ Tencent Cloud ในแผงการจัดการช่วยให้ผู้ดูแลระบบของโรงเรียนเรียกดูและอัปโหลดวิดีโอได้',
   'admin.feature.clipTeaching': 'การสอนแบบหั่นบาง ๆ',
   'admin.feature.clipTeachingHint': 'บทเรียนแบบแบ่งส่วนในแถบด้านข้าง: อัปโหลดวิดีโอ กำหนดช่วงเวลาและบทในการเล่น และเพิ่มบทเรียนและความคิดเห็น ปิดโดยค่าเริ่มต้น',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'พื้นที่การเรียนรู้',
   'admin.feature.studentLearningSpaceHint': 'การบ้านแผนภาพชั้นเรียน: ครูนำร่อง การสร้างชั้นเรียนเบื้องต้น การจัดการและการแก้ไข เปิดใช้งานตามค่าเริ่มต้น',
   'admin.featureLoadFailed': 'ไม่สามารถโหลดแฟล็กฟีเจอร์',

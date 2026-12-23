@@ -591,6 +591,10 @@
     "message": "Връзката е прекъсната. Моля, щракнете отново върху „Извличане на документ“. Ако все още не успее, моля, презаредете MindGraph на chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Генерирайте мисловна карта въз основа на текущата страница",
     "description": "Keyboard command"

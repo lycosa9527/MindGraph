@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Die Tencent Cloud-mediabiblioteek op aanvraag in die bestuurspaneel laat skooladministrateurs toe om deur video\'s te blaai en op te laai.',
   'admin.feature.clipTeaching': 'Gesnyde onderrig',
   'admin.feature.clipTeachingHint': 'Gesnyde lesse in die sybalk: laai video\'s op, stel afspeelintervalle en hoofstukke in, en voeg kursusware en opmerkings by. Af by verstek.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'leerruimte',
   'admin.feature.studentLearningSpaceHint': 'Klasdiagram huiswerk: loodsonderwysers, inleiding tot klaskonstruksie, rangskikking en regstelling. By verstek geaktiveer.',
   'admin.featureLoadFailed': 'Kon nie kenmerkvlagte laai nie',

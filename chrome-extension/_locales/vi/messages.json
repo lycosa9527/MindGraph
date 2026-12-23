@@ -591,6 +591,10 @@
     "message": "Kết nối đã bị mất. Vui lòng nhấp vào \"Trích xuất tài liệu\" một lần nữa. Nếu vẫn không thành công, vui lòng tải lại MindGraph tại chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Tạo bản đồ tư duy dựa trên trang hiện tại",
     "description": "Keyboard command"

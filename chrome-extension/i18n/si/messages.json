@@ -591,6 +591,10 @@
     "message": "සම්බන්ධතාවය නැති වී ඇත. කරුණාකර නැවත \"උපුටා ගැනීම ලේඛනය\" ක්ලික් කරන්න. එය තවමත් අසාර්ථක වුවහොත්, කරුණාකර chrome://extensions හිදී MindGraph නැවත පූරණය කරන්න.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "වත්මන් පිටුව මත පදනම්ව මනස සිතියමක් ජනනය කරන්න",
     "description": "Keyboard command"

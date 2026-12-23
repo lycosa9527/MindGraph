@@ -591,6 +591,10 @@
     "message": "Veza je prekinuta. Ponovno kliknite na \"Izdvoj dokument\". Ako i dalje ne uspije, ponovno učitajte MindGraph na chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Generirajte mentalnu mapu na temelju trenutne stranice",
     "description": "Keyboard command"

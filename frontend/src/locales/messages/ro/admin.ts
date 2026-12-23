@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'O bibliotecă video online în panoul de administrare pentru ca administratorii școlii să răsfoiască și să încarce videoclipuri.',
   'admin.feature.clipTeaching': 'Predare feliată',
   'admin.feature.clipTeachingHint': 'Lecții tăiate în bara laterală: încărcați videoclipuri, setați intervale de redare și capitole și adăugați cursuri și comentarii. Oprit implicit.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'spatiu de invatare',
   'admin.feature.studentLearningSpaceHint': 'Teme cu diagrama de clasă: profesori pilot, introducere în construcția clasei, aranjare și corectare. Activat implicit.',
   'admin.featureLoadFailed': 'Nu se poate încărca comutatorul de funcții',

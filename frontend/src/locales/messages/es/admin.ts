@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'La biblioteca multimedia bajo demanda de Tencent Cloud en el panel de administración permite a los administradores escolares buscar y cargar videos.',
   'admin.feature.clipTeaching': 'Enseñanza en rodajas',
   'admin.feature.clipTeachingHint': 'Lecciones divididas en la barra lateral: cargue videos, establezca intervalos de reproducción y capítulos, y agregue material didáctico y comentarios. Desactivado de forma predeterminada.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'espacio de aprendizaje',
   'admin.feature.studentLearningSpaceHint': 'Tarea de diagrama de clase: profesores piloto, introducción a la construcción, disposición y corrección de la clase. Habilitado de forma predeterminada.',
   'admin.featureLoadFailed': 'No se pudieron cargar los indicadores de funciones',

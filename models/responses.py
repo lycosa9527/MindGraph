@@ -281,6 +281,25 @@ class LibraryLearningSheetListResponse(BaseModel):
     sheets: List[LibraryLearningSheetItem] = Field(default_factory=list)
 
 
+class LibraryCourseResourceItem(BaseModel):
+    """Saved WorkBuddy HTML course site in My library."""
+
+    id: str = Field(..., description="Course resource UUID")
+    title: str = Field(..., description="Display title")
+    filename: str = Field(..., description="Upload filename")
+    byte_size: int = Field(..., description="Unpacked size in bytes")
+    share_token: str = Field(..., description="Share-link token")
+    share_path: str = Field(..., description="App-host path for the share link")
+    created_at: datetime = Field(..., description="Creation timestamp")
+    updated_at: datetime = Field(..., description="Last update timestamp")
+
+
+class LibraryCourseResourceListResponse(BaseModel):
+    """List of saved course resources."""
+
+    items: List[LibraryCourseResourceItem] = Field(default_factory=list)
+
+
 class DiagramFolderResponse(BaseModel):
     """Single diagram archive folder."""
 

@@ -46,6 +46,7 @@ const props = withDefaults(
     filed?: boolean
     draggable?: boolean
     sheetActions?: boolean
+    courseActions?: boolean
     diagramType?: string
     showCopy?: boolean
   }>(),
@@ -54,6 +55,7 @@ const props = withDefaults(
     filed: false,
     draggable: false,
     sheetActions: false,
+    courseActions: false,
     diagramType: '',
     showCopy: false,
   }
@@ -99,7 +101,7 @@ const previewType = computed((): DiagramType => {
         >{{ props.iconLabel }}</span
       >
       <FileText
-        v-else-if="props.kind === 'learning_sheet'"
+        v-else-if="props.kind === 'learning_sheet' || props.kind === 'course_resource'"
         :size="markSize"
         trigger="none"
       />
@@ -145,6 +147,20 @@ const previewType = computed((): DiagramType => {
               </ElDropdownItem>
               <ElDropdownItem command="delete">
                 <I18nText k="sidebar.resource.learningSheetDelete" />
+              </ElDropdownItem>
+            </template>
+            <template v-else-if="props.courseActions">
+              <ElDropdownItem command="copy-link">
+                <I18nText k="sidebar.resource.courseResourceCopyLink" />
+              </ElDropdownItem>
+              <ElDropdownItem command="rename">
+                <I18nText k="sidebar.actions.rename" />
+              </ElDropdownItem>
+              <ElDropdownItem command="replace">
+                <I18nText k="sidebar.resource.courseResourceReplace" />
+              </ElDropdownItem>
+              <ElDropdownItem command="delete">
+                <I18nText k="sidebar.actions.delete" />
               </ElDropdownItem>
             </template>
             <template v-else>
@@ -271,7 +287,8 @@ const previewType = computed((): DiagramType => {
 }
 
 .my-library-card-icon.is-diagram,
-.my-library-card-icon.is-learning_sheet {
+.my-library-card-icon.is-learning_sheet,
+.my-library-card-icon.is-course_resource {
   color: #2563eb;
 }
 

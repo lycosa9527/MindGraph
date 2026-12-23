@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Yönetim panelindeki Tencent Cloud isteğe bağlı medya kitaplığı, okul yöneticilerinin videolara göz atmasına ve yüklemesine olanak tanır.',
   'admin.feature.clipTeaching': 'Dilimlenmiş öğretim',
   'admin.feature.clipTeachingHint': 'Kenar çubuğunda dilimlenmiş dersler: videolar yükleyin, oynatma aralıklarını ve bölümleri ayarlayın, eğitim yazılımı ve yorumlar ekleyin. Varsayılan olarak kapalıdır.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'öğrenme alanı',
   'admin.feature.studentLearningSpaceHint': 'Sınıf diyagramı ödevi: pilot öğretmenler, sınıfın oluşturulmasına giriş, düzenleme ve düzeltme. Varsayılan olarak etkindir.',
   'admin.featureLoadFailed': 'Özellik bayrakları yüklenemedi',

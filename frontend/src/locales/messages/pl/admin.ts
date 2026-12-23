@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Biblioteka multimediów na żądanie Tencent Cloud w panelu zarządzania umożliwia administratorom szkół przeglądanie i przesyłanie filmów.',
   'admin.feature.clipTeaching': 'Pokrojone nauczanie',
   'admin.feature.clipTeachingHint': 'Pokrojone lekcje na pasku bocznym: przesyłaj filmy, ustawiaj interwały odtwarzania i rozdziały oraz dodawaj materiały szkoleniowe i komentarze. Domyślnie wyłączone.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'przestrzeń do nauki',
   'admin.feature.studentLearningSpaceHint': 'Zadania domowe ze schematem zajęć: nauczyciele pilotażowi, wprowadzenie do tworzenia, układania i poprawiania zajęć. Domyślnie włączone.',
   'admin.featureLoadFailed': 'Nie można załadować przełącznika funkcji',

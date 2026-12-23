@@ -282,6 +282,8 @@ run_backend() {
     tests/test_diagram_folder_style.py \
     tests/test_diagram_learning_sheet_flag.py \
     tests/test_library_learning_sheet.py \
+    tests/test_library_course_resource.py \
+    tests/test_library_course_resource_serve.py \
     tests/test_local_conversation_fallback.py \
     tests/test_mindmate_folder_style.py \
     tests/test_diagram_spec_size.py \
@@ -470,7 +472,7 @@ run_frontend() {
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
     tests/mindmateWelcomeLayout.spec.ts \
     tests/mindmateHomeModeSwitch.spec.ts tests/recentHistory.spec.ts tests/sidebarNavIconMotion.spec.ts \
-    tests/myResourceLibrary.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
+    tests/myResourceLibrary.spec.ts tests/libraryCourseResources.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
     tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \
     tests/libraryDiagramCopy.spec.ts tests/savedDiagramsDuplicate.spec.ts tests/displayedNodeFontSize.spec.ts \
     tests/mindMateActiveThread.spec.ts \

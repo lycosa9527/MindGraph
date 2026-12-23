@@ -591,6 +591,10 @@
     "message": "Соединение потеряно. Пожалуйста, нажмите «Извлечь документ» еще раз. Если это по-прежнему не удается, перезагрузите MindGraph по адресу chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Создайте интеллектуальную карту на основе текущей страницы.",
     "description": "Keyboard command"

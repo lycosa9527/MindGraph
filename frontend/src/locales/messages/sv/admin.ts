@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Ett onlinevideobibliotek i adminpanelen där skoladministratörer kan bläddra och ladda upp videor.',
   'admin.feature.clipTeaching': 'Skivad undervisning',
   'admin.feature.clipTeachingHint': 'Skivade lektioner i sidofältet: ladda upp videor, ställ in uppspelningsintervall och kapitel och lägg till kursmaterial och kommentarer. Av som standard.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'lärande utrymme',
   'admin.feature.studentLearningSpaceHint': 'Klassdiagram hemläxa: pilotlärare, introduktion till klasskonstruktion, arrangemang och korrigering. Aktiverad som standard.',
   'admin.featureLoadFailed': 'Det gick inte att ladda funktionsomkopplaren',

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Met de on-demand mediabibliotheek van Tencent Cloud in het beheerpaneel kunnen schoolbeheerders video\'s bekijken en uploaden.',
   'admin.feature.clipTeaching': 'Gesneden onderwijs',
   'admin.feature.clipTeachingHint': 'Gesplitste lessen in de zijbalk: upload video\'s, stel afspeelintervallen en hoofdstukken in en voeg cursusmateriaal en commentaar toe. Standaard uitgeschakeld.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'leer ruimte',
   'admin.feature.studentLearningSpaceHint': 'Huiswerk voor klassendiagrammen: pilotdocenten, inleiding tot klassenconstructie, rangschikking en correctie. Standaard ingeschakeld.',
   'admin.featureLoadFailed': 'Kan functievlaggen niet laden',

@@ -22,9 +22,11 @@ from models.domain.auth import User
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from routers.auth.helpers import issue_new_auth_cookies
 from services.auth.embed_session_handoff import (
+    EMBED_CLIENT_WORD,
     append_embed_query,
     consume_embed_handoff,
     create_embed_handoff,
+    sanitize_embed_client,
     sanitize_embed_next_path,
 )
 from services.auth.vpn_geo_enforcement import record_vpn_login_geo
@@ -45,8 +47,6 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["Authentication"])
 _bearer = HTTPBearer(auto_error=False)
-
-EMBED_CLIENT_WORD = "word-addin"
 
 
 async def _authenticate_embed_mgat(
@@ -119,6 +119,7 @@ async def complete_embed_session(
     request: Request,
     handoff: str = Query(..., min_length=8, max_length=128),
     next_path: str = Query("/mindgraph", alias="next"),
+    embed: str = Query(EMBED_CLIENT_WORD),
     db: AsyncSession = Depends(get_async_db, scope="function"),
     _system_rls: None = Depends(bind_system_bootstrap_rls_dependency),
 ) -> RedirectResponse:
@@ -174,8 +175,9 @@ async def complete_embed_session(
             detail="Session persistence failed",
         )
 
+    embed_client = sanitize_embed_client(embed)
     redirect = RedirectResponse(
-        url=append_embed_query(sanitize_embed_next_path(next_path), EMBED_CLIENT_WORD),
+        url=append_embed_query(sanitize_embed_next_path(next_path), embed_client),
         status_code=status.HTTP_302_FOUND,
     )
     await issue_new_auth_cookies(redirect, access_token, refresh_token_value, request, device_hash=device_hash)
@@ -185,7 +187,7 @@ async def complete_embed_session(
     logger.info(
         "[TokenAudit] Embed session complete: user=%s, client=%s, ip=%s",
         user.id,
-        EMBED_CLIENT_WORD,
+        embed_client,
         client_ip,
     )
     return redirect

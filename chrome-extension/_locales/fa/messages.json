@@ -591,6 +591,10 @@
     "message": "ارتباط قطع شده است. لطفاً دوباره روی \"Extract Document\" کلیک کنید. اگر باز هم مشکل داشت، لطفا MindGraph را در chrome://extensions دوباره بارگیری کنید.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "یک نقشه ذهنی بر اساس صفحه فعلی ایجاد کنید",
     "description": "Keyboard command"

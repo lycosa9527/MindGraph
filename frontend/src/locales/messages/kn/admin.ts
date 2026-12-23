@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'ಮ್ಯಾನೇಜ್‌ಮೆಂಟ್ ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿರುವ ಟೆನ್ಸೆಂಟ್ ಕ್ಲೌಡ್ ಆನ್-ಡಿಮಾಂಡ್ ಮೀಡಿಯಾ ಲೈಬ್ರರಿಯು ಶಾಲಾ ನಿರ್ವಾಹಕರಿಗೆ ವೀಡಿಯೊಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಲು ಮತ್ತು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಅನುಮತಿಸುತ್ತದೆ.',
   'admin.feature.clipTeaching': 'ಕತ್ತರಿಸಿದ ಬೋಧನೆ',
   'admin.feature.clipTeachingHint': 'ಸೈಡ್‌ಬಾರ್‌ನಲ್ಲಿ ಸ್ಲೈಸ್ ಮಾಡಿದ ಪಾಠಗಳು: ವೀಡಿಯೊಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ, ಪ್ಲೇಬ್ಯಾಕ್ ಮಧ್ಯಂತರಗಳು ಮತ್ತು ಅಧ್ಯಾಯಗಳನ್ನು ಹೊಂದಿಸಿ ಮತ್ತು ಕೋರ್ಸ್‌ವೇರ್ ಮತ್ತು ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ. ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'ಕಲಿಕೆಯ ಜಾಗ',
   'admin.feature.studentLearningSpaceHint': 'ವರ್ಗ ರೇಖಾಚಿತ್ರ ಹೋಮ್ವರ್ಕ್: ಪೈಲಟ್ ಶಿಕ್ಷಕರು, ವರ್ಗ ನಿರ್ಮಾಣ, ವ್ಯವಸ್ಥೆ ಮತ್ತು ತಿದ್ದುಪಡಿಗೆ ಪರಿಚಯ. ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ.',
   'admin.featureLoadFailed': 'ವೈಶಿಷ್ಟ್ಯ ಸ್ವಿಚ್ ಅನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ',

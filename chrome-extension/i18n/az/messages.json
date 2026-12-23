@@ -591,6 +591,10 @@
     "message": "Bağlantı itdi. Lütfən, yenidən \"Sənədi çıxarış\" düyməsini basın. Əgər hələ də uğursuz olarsa, lütfən, chrome://extensions ünvanında MindGraph yenidən yükləyin.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Cari səhifəyə əsasən ağıl xəritəsi yaradın",
     "description": "Keyboard command"

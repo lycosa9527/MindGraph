@@ -591,6 +591,10 @@
     "message": "Η σύνδεση έχει χαθεί. Κάντε κλικ ξανά στην \"Εξαγωγή εγγράφου\". Εάν εξακολουθεί να αποτύχει, φορτώστε ξανά το MindGraph στο chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Δημιουργήστε έναν νοητικό χάρτη με βάση την τρέχουσα σελίδα",
     "description": "Keyboard command"

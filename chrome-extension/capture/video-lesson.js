@@ -589,6 +589,10 @@
     }
     lessonRunning = true;
     try {
+      const jobs = global.MindGraphExtensionJobs;
+      if (jobs && typeof jobs.withServiceWorkerKeepAlive === "function") {
+        return await jobs.withServiceWorkerKeepAlive(() => beginVideoLesson(tabId));
+      }
       return await beginVideoLesson(tabId);
     } finally {
       lessonRunning = false;

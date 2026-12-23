@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Pustaka media on-demand Tencent Cloud di panel manajemen memungkinkan administrator sekolah menelusuri dan mengunggah video.',
   'admin.feature.clipTeaching': 'Irisan pengajaran',
   'admin.feature.clipTeachingHint': 'Irisan pelajaran di sidebar: unggah video, atur interval pemutaran dan bab, serta tambahkan perangkat kursus dan komentar. Mati secara default.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'ruang belajar',
   'admin.feature.studentLearningSpaceHint': 'Pekerjaan rumah diagram kelas: guru percontohan, pengenalan konstruksi kelas, pengaturan dan koreksi. Diaktifkan secara default.',
   'admin.featureLoadFailed': 'Tidak dapat memuat tanda fitur',

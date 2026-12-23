@@ -370,6 +370,19 @@ class LearningSpaceCosConfigMixin:
         return int(self._get_cached_value("COS_LEARNING_SPACE_PRESIGN_GET_TTL", "300"))
 
     @property
+    def COS_COURSE_RESOURCE_ENABLED(self) -> bool:
+        """Private-bucket WorkBuddy course sites. Default on; local if COS auth missing."""
+        return self._get_cached_value("COS_COURSE_RESOURCE_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_COURSE_RESOURCE_PREFIX(self) -> str:
+        """COS key prefix for AI course resources. Default ``{env}/course-resources``."""
+        return cos_feature_prefix(
+            "course-resources",
+            self._get_cached_value("COS_COURSE_RESOURCE_PREFIX", ""),
+        )
+
+    @property
     def COS_CLIP_TEACHING_PREFIX(self) -> str:
         """Shared COS folder for clip video and decks. The same objects on every server."""
         return "shared/clip-teaching"

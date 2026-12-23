@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Biblioteka e medias sipas kërkesës së Tencent Cloud në panelin e menaxhimit lejon administratorët e shkollave të shfletojnë dhe ngarkojnë video.',
   'admin.feature.clipTeaching': 'Mësimdhënie në feta',
   'admin.feature.clipTeachingHint': 'Mësime të prera në shiritin anësor: ngarkoni video, vendosni intervalet dhe kapitujt e riprodhimit dhe shtoni programe dhe komente. Joaktiv si parazgjedhje.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'hapësirë ​​mësimore',
   'admin.feature.studentLearningSpaceHint': 'Detyrë shtëpie në diagramin e klasës: mësuesit pilot, hyrje në ndërtimin e klasës, rregullim dhe korrigjim. Aktivizuar si parazgjedhje.',
   'admin.featureLoadFailed': 'Flamujt e funksioneve nuk u ngarkuan',

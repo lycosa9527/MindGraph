@@ -591,6 +591,10 @@
     "message": "Веза је изгубљена. Поново кликните на „Издвоји документ“. Ако и даље не успе, поново учитајте MindGraph на chrome://extensions",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Генеришите мапу ума на основу тренутне странице",
     "description": "Keyboard command"

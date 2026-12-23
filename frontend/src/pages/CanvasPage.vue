@@ -1246,6 +1246,13 @@ registerMindMapRibbonPageBridge({
   handleRestoreCurrentVersion,
   handleStartPresentationWithTier,
   handleStartSlidesWithTier,
+  handlePresentationNext: () => {
+    slidePresentation.nextSlide()
+  },
+  handlePresentationPrev: () => {
+    slidePresentation.prevSlide()
+  },
+  handlePresentationExit: handleMindMapPresentationExit,
   handleOpenCollab,
   handleHandToolToggle,
   handToolActive,

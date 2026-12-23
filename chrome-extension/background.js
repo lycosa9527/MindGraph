@@ -308,6 +308,14 @@ async function ensureContextMenu() {
  * @param {number} tabId
  */
 async function runExtractDocumentJob(tabId, options) {
+  return MindGraphExtensionJobs.withServiceWorkerKeepAlive(() => runExtractDocumentJobBody(tabId, options));
+}
+
+/**
+ * @param {{ progressPort?: chrome.runtime.Port, fromContextMenu?: boolean, smarteduAssets?: Array<object>, smarteduToken?: string }} options
+ * @param {number} tabId
+ */
+async function runExtractDocumentJobBody(tabId, options) {
   await MindGraphExtensionLocales.ensureLoaded();
   const { progressPort, fromContextMenu, smarteduAssets, smarteduToken } = options;
   const lockOutcome = await MindGraphExtensionJobs.withTabJobLock(tabId, async () => {

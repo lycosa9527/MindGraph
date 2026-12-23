@@ -1649,8 +1649,8 @@ async function startPopup() {
         setStatus(
           statusEl,
           reason
-            ? `${t("errPortDisconnected")} (${reason})`
-            : t("errPortDisconnected"),
+            ? `${t("errGeneratePortDisconnected")} (${reason})`
+            : t("errGeneratePortDisconnected"),
           "err",
         );
         setGenerateBusy(false);
@@ -1688,7 +1688,7 @@ async function startPopup() {
         setProgressVisible(false);
         setStatus(
           statusEl,
-          e?.message ? `${t("errPortDisconnected")} (${e.message})` : t("errPortDisconnected"),
+          e?.message ? `${t("errGeneratePortDisconnected")} (${e.message})` : t("errGeneratePortDisconnected"),
           "err",
         );
         setGenerateBusy(false);

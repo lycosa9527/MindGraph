@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'प्रबंधन पैनल में Tencent क्लाउड ऑन-डिमांड मीडिया लाइब्रेरी स्कूल प्रशासकों को वीडियो ब्राउज़ करने और अपलोड करने की अनुमति देती है।',
   'admin.feature.clipTeaching': 'कटा हुआ शिक्षण',
   'admin.feature.clipTeachingHint': 'साइडबार में कटे हुए पाठ: वीडियो अपलोड करें, प्लेबैक अंतराल और अध्याय सेट करें, और कोर्सवेयर और टिप्पणियाँ जोड़ें। डिफ़ॉल्ट रूप से बंद.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'सीखने की जगह',
   'admin.feature.studentLearningSpaceHint': 'कक्षा आरेख गृहकार्य: पायलट शिक्षक, कक्षा निर्माण का परिचय, व्यवस्था और सुधार। डिफ़ॉल्ट रूप से सक्षम.',
   'admin.featureLoadFailed': 'नहीं हो सका: load feature flags',

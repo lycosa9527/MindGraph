@@ -87,6 +87,7 @@ class FeatureFlagsResponse(BaseModel):
     feature_certification: bool = False
     feature_vod: bool = False
     feature_clip_teaching: bool = False
+    feature_ai_course_resource: bool = False
     feature_student_learning_space: bool = True
     feature_markets: bool
     feature_mindbot: bool
@@ -145,6 +146,7 @@ async def get_feature_flags(
         feature_certification=config.FEATURE_CERTIFICATION,
         feature_vod=config.FEATURE_VOD,
         feature_clip_teaching=config.FEATURE_CLIP_TEACHING,
+        feature_ai_course_resource=config.FEATURE_AI_COURSE_RESOURCE,
         feature_student_learning_space=config.FEATURE_STUDENT_LEARNING_SPACE,
         feature_markets=config.FEATURE_MARKETS,
         feature_mindbot=config.FEATURE_MINDBOT,

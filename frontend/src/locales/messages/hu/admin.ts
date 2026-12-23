@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Online videotár az adminisztrációs panelen, ahol az iskolai adminisztrátorok böngészhetnek és feltölthetnek videókat.',
   'admin.feature.clipTeaching': 'Szeletelt tanítás',
   'admin.feature.clipTeachingHint': 'Szeletelt leckék az oldalsávon: töltsön fel videókat, állítsa be a lejátszási időközöket és fejezeteket, és adjon hozzá tananyagot és megjegyzéseket. Alapértelmezés szerint ki.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'tanulási tér',
   'admin.feature.studentLearningSpaceHint': 'Osztálydiagram házi feladat: kísérleti tanárok, bevezetés az óraépítésbe, rendezés és javítás. Alapértelmezés szerint engedélyezve.',
   'admin.featureLoadFailed': 'Nem sikerült betölteni a funkciókapcsolót',

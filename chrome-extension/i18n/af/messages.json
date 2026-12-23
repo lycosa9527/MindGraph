@@ -591,6 +591,10 @@
     "message": "Die verbinding is verloor. Klik asseblief weer op \"Uittrek dokument\". As dit steeds misluk, herlaai asseblief MindGraph by chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Genereer 'n breinkaart gebaseer op die huidige bladsy",
     "description": "Keyboard command"

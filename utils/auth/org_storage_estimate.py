@@ -47,6 +47,7 @@ _COS_FIELDS = (
     "avatars_bytes",
     "org_avatars_bytes",
     "learning_space_bytes",
+    "course_resource_bytes",
     "seminar_cos_bytes",
     "workshop_cos_bytes",
     "training_cos_bytes",

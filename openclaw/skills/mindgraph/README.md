@@ -1,15 +1,16 @@
 # MindGraph WorkBuddy / OpenClaw skill
 
-This folder is versioned with the MindGraph app. It teaches WorkBuddy (OpenClaw) how to call MindGraph’s HTTP API.
+This folder is versioned with the MindGraph app. It teaches WorkBuddy (OpenClaw) how to open the live canvas and library through the MindGraph MCP connector.
 
-**Agent behavior (`SKILL.md`):** Pick the diagram type, author the semantic `spec`, then save and draw. MindGraph is the pen. Credentials come from **`account.json`** (filled when the user downloads the zip from 账户信息).
+**Agent behavior (`SKILL.md`):** Open the MindGraph tab, then edit the live canvas with MCP tools. PNG spec-authoring is only for when the user asks for a picture. Credentials come from **`account.json`** (filled when the user downloads the zip from 账户信息).
 
 ## Install (end users)
 
 1. In MindGraph: **账户信息 → WorkBuddy技能包** (downloads a zip).
 2. Unzip. **`account.json` and `.env`** already have your phone, `mgat_` token, and server URL.
 3. Copy the `mindgraph` folder to WorkBuddy `skills/` (e.g. `%USERPROFILE%\.workbuddy\skills\mindgraph`).
-4. Ready — no env UI, no pasting token in chat.
+4. Paste the filled `mcp.json` into WorkBuddy custom connectors (`timeout` ≥ 180s). Start a new WorkBuddy task so the tools load.
+5. Ready — no env UI, no pasting token in chat.
 
 If the user has **no token yet**, download **creates one** and writes it into `account.json`. If they already have a live token, download **reuses** it so the zip matches **账户信息**. Regenerating the token in the account modal invalidates old skill folders and the Chrome extension. Tokens last 90 days.
 
@@ -17,9 +18,10 @@ If the user has **no token yet**, download **creates one** and writes it into `a
 
 | File | Role |
 |------|------|
-| `SKILL.md` | Spec-only pen path, type picker, cookbook, auth, `account.json` |
+| `SKILL.md` | Live canvas + library playbook, PNG fallback cookbook, auth |
 | `account.json` | Credentials (JSON). Download zip is filled; the repo copy is placeholders |
 | `.env` | Same three keys, for hosts that load a skill-folder env file |
+| `mcp.json` | WorkBuddy connector snippet. Download zip is filled; the repo copy is placeholders |
 | `README.md` | Install notes |
 
 ## Manual / ClawHub

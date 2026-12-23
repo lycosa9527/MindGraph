@@ -195,3 +195,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
+
+.my-library-replace-file {
+  display: none;
+}

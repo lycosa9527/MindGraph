@@ -591,6 +591,10 @@
     "message": "Koneksi telah terputus. Silakan klik \"Ekstrak Dokumen\" lagi. Jika masih gagal, silakan muat ulang MindGraph di chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Hasilkan peta pikiran berdasarkan halaman saat ini",
     "description": "Keyboard command"

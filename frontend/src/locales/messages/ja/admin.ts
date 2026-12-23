@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': '管理パネルの Tencent Cloud オンデマンド メディア ライブラリを使用すると、学校管理者はビデオを閲覧してアップロードできます。',
   'admin.feature.clipTeaching': 'スライスした教え',
   'admin.feature.clipTeachingHint': 'サイドバーでスライスされたレッスン: ビデオをアップロードし、再生間隔とチャプターを設定し、コースウェアとコメントを追加します。 デフォルトではオフです。',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': '学習スペース',
   'admin.feature.studentLearningSpaceHint': 'クラス図の宿題: パイロット教師、クラス構築の紹介、配置と修正。 デフォルトで有効になっています。',
   'admin.featureLoadFailed': '読み込めません機能スイッチ',

@@ -30,6 +30,7 @@ interface FeatureFlagsResponse {
   feature_certification?: boolean
   feature_vod?: boolean
   feature_clip_teaching?: boolean
+  feature_ai_course_resource?: boolean
   feature_student_learning_space?: boolean
   feature_markets: boolean
   feature_mindbot: boolean
@@ -73,6 +74,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
       feature_certification: false,
       feature_vod: false,
       feature_clip_teaching: false,
+      feature_ai_course_resource: false,
       feature_student_learning_space: true,
       feature_markets: false,
       feature_mindbot: false,
@@ -239,6 +241,10 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
     return flags.value?.feature_clip_teaching ?? false
   }
 
+  function getFeatureAiCourseResource(): boolean {
+    return flags.value?.feature_ai_course_resource ?? false
+  }
+
   function getFeatureStudentLearningSpace(): boolean {
     return flags.value?.feature_student_learning_space ?? true
   }
@@ -302,6 +308,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
     getFeatureCertification,
     getFeatureVod,
     getFeatureClipTeaching,
+    getFeatureAiCourseResource,
     getFeatureStudentLearningSpace,
     hasLiveFeatureFlags,
     getFeatureMarkets,

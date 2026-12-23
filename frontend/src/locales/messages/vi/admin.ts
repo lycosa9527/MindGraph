@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Thư viện phương tiện theo yêu cầu của Tencent Cloud trong bảng quản lý cho phép quản trị viên trường học duyệt và tải video lên.',
   'admin.feature.clipTeaching': 'Dạy cắt lát',
   'admin.feature.clipTeachingHint': 'Các bài học được chia nhỏ trong thanh bên: tải video lên, đặt khoảng thời gian và chương phát lại cũng như thêm chương trình học và nhận xét. Tắt theo mặc định.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'không gian học tập',
   'admin.feature.studentLearningSpaceHint': 'Bài tập về sơ đồ lớp: giáo viên thí điểm, giới thiệu cách xây dựng, sắp xếp, chỉnh sửa lớp. Được bật theo mặc định.',
   'admin.featureLoadFailed': 'Không thể tải cờ tính năng',

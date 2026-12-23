@@ -10,7 +10,11 @@ from typing import Any, Dict, Optional
 from fastapi import WebSocket
 
 from services.kitty.context.messaging import send_kitty_diagram_update
-from services.kitty.diagram.diagram_utils import child_node_live_id
+from services.kitty.diagram.diagram_utils import (
+    child_node_live_id,
+    cleaned_node_id,
+    live_context_node_lists,
+)
 from services.kitty.routing.one_sentence_edit_heuristics import normalize_edit_label
 from services.kitty.session.agent_state import kitty_agent_manager
 from services.kitty.session.ops import get_agent_session_id
@@ -216,10 +220,11 @@ async def voice_apply_delete_node_action(
         return True
 
     # Resolve node by index or by target text
-    resolved_node_id = command.get("node_id")
+    resolved_node_id = cleaned_node_id(command.get("node_id"))
     resolved_node_index = node_index
 
-    nodes = session_context.get("diagram_data", {}).get("children", [])
+    node_lists = live_context_node_lists(session_context)
+    nodes = node_lists[0] if node_lists else []
 
     if not resolved_node_id and resolved_node_index is not None:
         diagram_type = str(voice_sessions[voice_session_id].get("diagram_type") or "circle_map")
@@ -234,24 +239,32 @@ async def voice_apply_delete_node_action(
     if not resolved_node_id and target:
         diagram_type = str(voice_sessions[voice_session_id].get("diagram_type") or "circle_map")
         want = normalize_edit_label(str(target))
-        for idx, node in enumerate(nodes):
-            node_text = node.get("text") if isinstance(node, dict) else str(node)
-            got = normalize_edit_label(str(node_text or ""))
-            if not want or not got:
-                continue
-            if got != want and want not in got and got not in want:
-                continue
-            resolved_node_id = child_node_live_id(node, idx, diagram_type)
-            if not resolved_node_id:
-                continue
-            resolved_node_index = idx
-            break
+        for candidate_nodes in node_lists:
+            for idx, node in enumerate(candidate_nodes):
+                node_text = node.get("text") or node.get("label") if isinstance(node, dict) else str(node)
+                got = normalize_edit_label(str(node_text or ""))
+                if not want or not got:
+                    continue
+                if got != want and want not in got and got not in want:
+                    continue
+                resolved_node_id = child_node_live_id(node, idx, diagram_type)
+                if not resolved_node_id:
+                    continue
+                nodes = candidate_nodes
+                resolved_node_index = idx
+                break
+            if resolved_node_id:
+                break
 
     if resolved_node_id and resolved_node_index is None:
         rid = str(resolved_node_id)
-        for idx, node in enumerate(nodes):
-            if isinstance(node, dict) and str(node.get("id") or "") == rid:
-                resolved_node_index = idx
+        for candidate_nodes in node_lists:
+            for idx, node in enumerate(candidate_nodes):
+                if isinstance(node, dict) and str(node.get("id") or "") == rid:
+                    nodes = candidate_nodes
+                    resolved_node_index = idx
+                    break
+            if resolved_node_index is not None:
                 break
 
     if resolved_node_id:

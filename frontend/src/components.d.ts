@@ -476,6 +476,7 @@ declare module 'vue' {
     MobileVoiceNotesSheet: typeof import('./components/voiceNotes/MobileVoiceNotesSheet.vue')['default']
     MyFavoriteCasesModal: typeof import('./components/showcase/MyFavoriteCasesModal.vue')['default']
     MyLibraryConversationPane: typeof import('./components/library/MyLibraryConversationPane.vue')['default']
+    MyLibraryCourseResourcePane: typeof import('./components/library/MyLibraryCourseResourcePane.vue')['default']
     MyLibraryDiagramPane: typeof import('./components/library/MyLibraryDiagramPane.vue')['default']
     MyLibraryLearningSheetPane: typeof import('./components/library/MyLibraryLearningSheetPane.vue')['default']
     MyLibraryResourceCard: typeof import('./components/library/MyLibraryResourceCard.vue')['default']

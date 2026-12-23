@@ -48,6 +48,7 @@ interface FeatureFlagsPayload extends AdminFeatureFlagsPayload {
   feature_certification: boolean
   feature_vod: boolean
   feature_clip_teaching: boolean
+  feature_ai_course_resource: boolean
   feature_student_learning_space: boolean
   feature_markets: boolean
   feature_mindbot: boolean
@@ -101,6 +102,12 @@ const ROWS: RowDef[] = [
     envKey: 'FEATURE_CLIP_TEACHING',
     labelKey: 'admin.feature.clipTeaching',
     hintKey: 'admin.feature.clipTeachingHint',
+  },
+  {
+    apiKey: 'feature_ai_course_resource',
+    envKey: 'FEATURE_AI_COURSE_RESOURCE',
+    labelKey: 'admin.feature.aiCourseResource',
+    hintKey: 'admin.feature.aiCourseResourceHint',
   },
   {
     apiKey: 'feature_student_learning_space',

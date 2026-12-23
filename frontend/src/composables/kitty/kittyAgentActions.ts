@@ -1,9 +1,11 @@
 import { eventBus } from '@/composables/core/useEventBus'
 import { applyKittySelectionTarget } from '@/composables/kitty/kittySelectionApply'
 import { traceKittyWorkflow } from '@/composables/kitty/kittyWorkflowTrace'
+import { executeWorkbuddyCanvasCommand } from '@/composables/workbuddy/workbuddyCanvasCommands'
 import { isAiContentLevelId } from '@/config/aiContentLevels'
 import { useDiagramStore } from '@/stores'
 import { useAiContentLevelStore } from '@/stores/aiContentLevel'
+import { useKittySessionStore } from '@/stores/kittySession'
 import { isMindMapNumberingGlyphStyle } from '@/utils/mindMapBranchNumbering'
 
 export function executeKittyAgentAction(action: string, params: Record<string, unknown>): void {
@@ -90,7 +92,40 @@ export function executeKittyAgentAction(action: string, params: Record<string, u
     }
 
     case 'start_inline_recommendations':
+      void executeWorkbuddyCanvasCommand('start_inline_recommendations', params)
       break
+
+    case 'workbuddy_canvas_command': {
+      const command = typeof params.command === 'string' ? params.command : ''
+      void executeWorkbuddyCanvasCommand(command, params)
+        .then((result) => {
+          const commandId = typeof params.command_id === 'string' ? params.command_id : ''
+          if (!commandId) return
+          const sender = useKittySessionStore().getMutationAckSender()
+          sender?.({
+            type: 'canvas_command_ack',
+            command_id: commandId,
+            ok: result.ok,
+            verified: result.ok,
+            error: result.error,
+            message: result.message,
+            result: result.result,
+          })
+        })
+        .catch(() => {
+          const commandId = typeof params.command_id === 'string' ? params.command_id : ''
+          if (!commandId) return
+          const sender = useKittySessionStore().getMutationAckSender()
+          sender?.({
+            type: 'canvas_command_ack',
+            command_id: commandId,
+            ok: false,
+            verified: false,
+            error: 'command_failed',
+          })
+        })
+      break
+    }
 
     case 'add_node_with_recommendations':
       eventBus.emit('kitty:add_node_with_recommendations_requested', {

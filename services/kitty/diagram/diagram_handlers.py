@@ -14,7 +14,11 @@ from services.kitty.context.messaging import (
     safe_websocket_send,
     send_kitty_diagram_update,
 )
-from services.kitty.diagram.diagram_utils import child_node_live_id
+from services.kitty.diagram.diagram_utils import (
+    child_node_live_id,
+    cleaned_node_id,
+    live_context_node_lists,
+)
 from services.kitty.routing.one_sentence_edit_heuristics import edit_labels_overlap
 from services.kitty.session.agent_state import kitty_agent_manager
 from services.kitty.session.ops import get_agent_session_id
@@ -220,11 +224,12 @@ async def _handle_update_node_action(
         True if update was executed successfully, False otherwise
     """
     # Resolve node by index or by target text (node_identifier)
-    resolved_node_id = command.get("node_id")
+    resolved_node_id = cleaned_node_id(command.get("node_id"))
     resolved_node_index = node_index
     diagram_type = str(voice_sessions[voice_session_id].get("diagram_type") or "circle_map")
 
-    nodes = session_context.get("diagram_data", {}).get("children", [])
+    node_lists = live_context_node_lists(session_context)
+    nodes = node_lists[0] if node_lists else []
 
     # If we have node_index, use it
     if resolved_node_index is not None:
@@ -238,33 +243,34 @@ async def _handle_update_node_action(
             return False
     # Otherwise, try to resolve by node_identifier (target text)
     elif node_identifier and not resolved_node_id:
-        for idx, node in enumerate(nodes):
-            node_text = node.get("text") if isinstance(node, dict) else str(node)
-            if node_text and edit_labels_overlap(str(node_identifier), str(node_text)):
-                live_id = child_node_live_id(node, idx, diagram_type)
-                if not live_id:
-                    continue
-                resolved_node_index = idx
-                resolved_node_id = live_id
-                logger.debug(
-                    "Resolved update_node by identifier '%s' to node_index=%d",
-                    node_identifier,
-                    idx,
-                )
+        for candidate_nodes in node_lists:
+            for idx, node in enumerate(candidate_nodes):
+                node_text = (node.get("text") or node.get("label")) if isinstance(node, dict) else str(node)
+                if node_text and edit_labels_overlap(str(node_identifier), str(node_text)):
+                    live_id = child_node_live_id(node, idx, diagram_type)
+                    if not live_id:
+                        continue
+                    nodes = candidate_nodes
+                    resolved_node_index = idx
+                    resolved_node_id = live_id
+                    logger.debug(
+                        "Resolved update_node by identifier '%s' to node_index=%d",
+                        node_identifier,
+                        idx,
+                    )
+                    break
+            if resolved_node_id:
                 break
 
     if resolved_node_id and resolved_node_index is None:
-        for idx, node in enumerate(nodes):
-            if isinstance(node, dict) and str(node.get("id") or "") == str(resolved_node_id):
-                resolved_node_index = idx
+        for candidate_nodes in node_lists:
+            for idx, node in enumerate(candidate_nodes):
+                if isinstance(node, dict) and str(node.get("id") or "") == str(resolved_node_id):
+                    nodes = candidate_nodes
+                    resolved_node_index = idx
+                    break
+            if resolved_node_index is not None:
                 break
-        if resolved_node_index is None:
-            vue_nodes = session_context.get("diagram_data", {}).get("nodes", [])
-            if isinstance(vue_nodes, list):
-                for idx, node in enumerate(vue_nodes):
-                    if isinstance(node, dict) and str(node.get("id") or "") == str(resolved_node_id):
-                        resolved_node_index = idx
-                        break
 
     if resolved_node_id:
         logger.info(

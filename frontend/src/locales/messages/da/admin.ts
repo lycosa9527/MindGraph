@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Et online videobibliotek i administrationspanelet, hvor skoleadministratorer kan gennemse og uploade videoer.',
   'admin.feature.clipTeaching': 'Skiveskåret undervisning',
   'admin.feature.clipTeachingHint': 'Udskårne lektioner i sidebjælken: upload videoer, indstil afspilningsintervaller og kapitler, og tilføj kursusmateriale og kommentarer. Fra som standard.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'læringsrum',
   'admin.feature.studentLearningSpaceHint': 'Klassediagram hjemmearbejde: pilotlærere, introduktion til klassekonstruktion, arrangement og rettelse. Aktiveret som standard.',
   'admin.featureLoadFailed': 'Funktionskontakten kunne ikke indlæses',

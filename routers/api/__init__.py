@@ -36,6 +36,7 @@ from . import (
     diagram_shares,
     diagram_share_links,
     library_learning_sheets,
+    library_course_resources,
     diagram_share_ws,
     mindmate_folders,
     mindmate_org_members,
@@ -142,6 +143,7 @@ router.include_router(mindmate_export_jobs.router)
 router.include_router(diagrams.router)
 router.include_router(diagram_folders.router)
 router.include_router(library_learning_sheets.router)
+router.include_router(library_course_resources.router)
 router.include_router(diagram_shares.router)
 router.include_router(diagram_share_links.router)
 router.include_router(diagram_share_ws.router)

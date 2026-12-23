@@ -591,6 +591,10 @@
     "message": "కనెక్షన్ పోయింది. దయచేసి \"ఎక్స్‌ట్రాక్ట్ డాక్యుమెంట్\"ని మళ్లీ క్లిక్ చేయండి. ఇది ఇప్పటికీ విఫలమైతే, దయచేసి chrome://extensions వద్ద MindGraphని రీలోడ్ చేయండి.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "ప్రస్తుత పేజీ ఆధారంగా మైండ్ మ్యాప్‌ను రూపొందించండి",
     "description": "Keyboard command"

@@ -212,6 +212,7 @@ export interface AdminFeatureFlagsPayload {
   feature_certification?: boolean
   feature_vod?: boolean
   feature_clip_teaching?: boolean
+  feature_ai_course_resource?: boolean
   feature_markets?: boolean
   feature_mindbot?: boolean
   feature_kitty_agent?: boolean

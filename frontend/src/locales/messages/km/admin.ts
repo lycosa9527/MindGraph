@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'បណ្ណាល័យវីដេអូអនឡាញនៅក្នុងផ្ទាំងគ្រប់គ្រងសម្រាប់អ្នកគ្រប់គ្រងសាលាដើម្បីរកមើល និងបង្ហោះវីដេអូ។',
   'admin.feature.clipTeaching': 'ការបង្រៀនកាត់',
   'admin.feature.clipTeachingHint': 'មេរៀនកាត់នៅក្នុងរបារចំហៀង៖ បង្ហោះវីដេអូ កំណត់ចន្លោះពេលចាក់សារថ្មី និងជំពូក ហើយបន្ថែមវគ្គសិក្សា និងមតិយោបល់។ បិទតាមលំនាំដើម។',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'កន្លែងរៀន',
   'admin.feature.studentLearningSpaceHint': 'កិច្ចការផ្ទះ ដ្យាក្រាមថ្នាក់៖ គ្រូសាកល្បង ការណែនាំអំពីការសាងសង់ថ្នាក់ ការរៀបចំ និងការកែតម្រូវ។ បានបើកដំណើរការតាមលំនាំដើម។',
   'admin.featureLoadFailed': 'មិនអាចផ្ទុកមុខងារប្តូរបានទេ។',

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Pustaka media atas permintaan Tencent Cloud dalam panel pengurusan membolehkan pentadbir sekolah menyemak imbas dan memuat naik video.',
   'admin.feature.clipTeaching': 'Ajaran yang dihiris',
   'admin.feature.clipTeachingHint': 'Pelajaran yang dihiris dalam bar sisi: muat naik video, tetapkan selang main balik dan bab, serta tambah perisian kursus dan ulasan. Mati secara lalai.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'ruang pembelajaran',
   'admin.feature.studentLearningSpaceHint': 'Kerja rumah rajah kelas: guru rintis, pengenalan kepada pembinaan kelas, penyusunan dan pembetulan. Didayakan secara lalai.',
   'admin.featureLoadFailed': 'Tidak boleh memuat tanda fitur',

@@ -213,6 +213,10 @@ class FeatureFlagSettings(BaseModel):
         default=False,
         description="Enable sidebar clip teaching (切片式教学)",
     )
+    FEATURE_AI_COURSE_RESOURCE: bool = Field(
+        default=False,
+        description="Enable AI course resources (AI课程资源) in My library",
+    )
     FEATURE_STUDENT_LEARNING_SPACE: bool = Field(
         default=True,
         description="Enable classroom Learning Space (student accounts / homework)",

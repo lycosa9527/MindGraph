@@ -385,6 +385,8 @@ def is_spa_route(path: str) -> bool:
     """
     if any(path.startswith(prefix) for prefix in _NON_SPA_PREFIXES):
         return False
+    if path == "/c" or path.startswith("/c/"):
+        return False
     if path in _NON_SPA_EXACT_PATHS:
         return False
     if _has_file_extension(path):

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Et online videobibliotek i administrasjonspanelet der skoleadministratorer kan bla gjennom og laste opp videoer.',
   'admin.feature.clipTeaching': 'Oppskåret undervisning',
   'admin.feature.clipTeachingHint': 'Oppskårne leksjoner i sidefeltet: last opp videoer, angi avspillingsintervaller og kapitler, og legg til kursmateriell og kommentarer. Av som standard.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'læringsrom',
   'admin.feature.studentLearningSpaceHint': 'Klasseskjema lekser: pilotlærere, introduksjon til klassekonstruksjon, opplegg og retting. Aktivert som standard.',
   'admin.featureLoadFailed': 'Kan ikke laste inn funksjonsbryteren',

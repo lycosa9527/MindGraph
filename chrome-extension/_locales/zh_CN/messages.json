@@ -591,6 +591,10 @@
     "message": "连接已断开。请再点一次「提取文档」。若仍失败，请在 chrome://extensions 重新加载 MindGraph。",
     "description": "后台连接关闭"
   },
+  "errGeneratePortDisconnected": {
+    "message": "连接已断开。请再点一次「生成思维导图」。若仍失败，请在 chrome://extensions 重新加载 MindGraph。",
+    "description": "生成过程中后台连接关闭"
+  },
   "commandGenerateDescription": {
     "message": "根据当前页面生成思维导图",
     "description": "Keyboard command"

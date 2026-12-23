@@ -24,7 +24,10 @@ export function useMyResourceLibraryPage() {
     sheets: catalog.sheets,
     itemTitle: catalog.itemTitle,
     sheetOf: catalog.sheetOf,
+    courseOf: catalog.courseOf,
     canCopyDiagram: catalog.canCopyDiagram,
+    onCourseSaved: catalog.upsertCourse,
+    onCourseDeleted: catalog.removeCourse,
   })
 
   onUnmounted(() => {
@@ -66,6 +69,12 @@ export function useMyResourceLibraryPage() {
     sheets: catalog.sheets,
     sheetsLoading: catalog.sheetsLoading,
     sheetsLoadFailed: catalog.sheetsLoadFailed,
+    courses: catalog.courses,
+    coursesLoading: catalog.coursesLoading,
+    coursesLoadFailed: catalog.coursesLoadFailed,
+    courseFeatureOn: catalog.courseFeatureOn,
+    upsertCourse: catalog.upsertCourse,
+    removeCourse: catalog.removeCourse,
     seminarsLoading: catalog.seminarsLoading,
     seminarsLoadFailed: catalog.seminarsLoadFailed,
     diagramsLoadFailed: catalog.diagramsLoadFailed,
@@ -80,5 +89,6 @@ export function useMyResourceLibraryPage() {
     openItem: actions.openItem,
     closeViewer: actions.closeViewer,
     onViewerFailed: actions.onViewerFailed,
+    replaceCourseId: actions.replaceCourseId,
   }
 }

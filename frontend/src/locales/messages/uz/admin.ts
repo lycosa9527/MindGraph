@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Boshqaruv panelidagi Tencent Cloud talab bo\'yicha media kutubxonasi maktab ma\'murlariga videolarni ko\'rib chiqish va yuklash imkonini beradi.',
   'admin.feature.clipTeaching': 'Kesilgan ta\'lim',
   'admin.feature.clipTeachingHint': 'Yon paneldagi kesilgan darslar: videolarni yuklang, ijro oraliqlari va bo\'limlarni o\'rnating, o\'quv dasturlari va sharhlar qo\'shing. Sukut boʻyicha oʻchirilgan.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'o\'quv maydoni',
   'admin.feature.studentLearningSpaceHint': 'Sinf diagrammasi uy vazifasi: uchuvchi o\'qituvchilar, sinf qurilishiga kirish, tartibga solish va tuzatish. Sukut bo\'yicha yoqilgan.',
   'admin.featureLoadFailed': 'Funksiya bayraqlari yuklanmadi',

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Μια ηλεκτρονική βιβλιοθήκη βίντεο στον πίνακα διαχείρισης για τους διαχειριστές του σχολείου για να περιηγηθούν και να ανεβάσουν βίντεο.',
   'admin.feature.clipTeaching': 'Διδασκαλία σε φέτες',
   'admin.feature.clipTeachingHint': 'Μαθήματα σε φέτες στην πλαϊνή γραμμή: ανεβάστε βίντεο, ορίστε διαστήματα αναπαραγωγής και κεφάλαια και προσθέστε προγράμματα μαθημάτων και σχόλια. Απενεργοποίηση από προεπιλογή.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'χώρο μάθησης',
   'admin.feature.studentLearningSpaceHint': 'Εργασία διαγράμματος τάξης: πιλοτικοί δάσκαλοι, εισαγωγή στην κατασκευή τάξης, διάταξη και διόρθωση. Ενεργοποιημένο από προεπιλογή.',
   'admin.featureLoadFailed': 'Δεν είναι δυνατή η φόρτωση του διακόπτη λειτουργιών',

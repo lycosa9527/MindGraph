@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Online videoknižnica v administračnom paneli pre školských administrátorov na prehliadanie a nahrávanie videí.',
   'admin.feature.clipTeaching': 'Rozrezané učenie',
   'admin.feature.clipTeachingHint': 'Rozdelené lekcie na bočnom paneli: nahrajte videá, nastavte intervaly prehrávania a kapitoly a pridajte výukový softvér a komentáre. Predvolene vypnuté.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'priestor na učenie',
   'admin.feature.studentLearningSpaceHint': 'Domáca úloha v diagrame tried: pilotní učitelia, úvod do konštrukcie triedy, usporiadanie a oprava. Predvolene povolené.',
   'admin.featureLoadFailed': 'Nie je možné načítať prepínač funkcií',

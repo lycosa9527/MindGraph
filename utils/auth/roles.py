@@ -51,6 +51,7 @@ FEATURE_KEY_TO_CONFIG_ATTR = {
     "feature_certification": "FEATURE_CERTIFICATION",
     "feature_vod": "FEATURE_VOD",
     "feature_clip_teaching": "FEATURE_CLIP_TEACHING",
+    "feature_ai_course_resource": "FEATURE_AI_COURSE_RESOURCE",
     "feature_student_learning_space": "FEATURE_STUDENT_LEARNING_SPACE",
 }
 

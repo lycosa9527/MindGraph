@@ -591,6 +591,10 @@
     "message": "ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ. ದಯವಿಟ್ಟು \"ಎಕ್ಸ್ಟ್ರಾಕ್ಟ್ ಡಾಕ್ಯುಮೆಂಟ್\" ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ಕ್ಲಿಕ್ ಮಾಡಿ. ಅದು ಇನ್ನೂ ವಿಫಲವಾದಲ್ಲಿ, chrome://extensions ನಲ್ಲಿ MindGraph ಅನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "ಪ್ರಸ್ತುತ ಪುಟವನ್ನು ಆಧರಿಸಿ ಮನಸ್ಸಿನ ನಕ್ಷೆಯನ್ನು ರಚಿಸಿ",
     "description": "Keyboard command"

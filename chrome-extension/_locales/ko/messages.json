@@ -591,6 +591,10 @@
     "message": "연결이 끊어졌습니다. \"문서 추출\"을 다시 클릭하십시오. 그래도 실패하면 chrome://extensions에서 MindGraph을(를) 다시 로드하세요.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "현재 페이지를 기반으로 마인드맵 생성",
     "description": "Keyboard command"

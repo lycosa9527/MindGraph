@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'İdarəetmə panelindəki Tencent Cloud on-demand media kitabxanası məktəb administratorlarına videolara baxmaq və yükləmək imkanı verir.',
   'admin.feature.clipTeaching': 'Dilimlənmiş tədris',
   'admin.feature.clipTeachingHint': 'Yan paneldə dilimlənmiş dərslər: videoları yükləyin, oxutma intervallarını və fəsilləri təyin edin, kurs proqramı və şərhlər əlavə edin. Defolt olaraq söndürülür.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'öyrənmə sahəsi',
   'admin.feature.studentLearningSpaceHint': 'Sinif diaqramı ev tapşırığı: pilot müəllimlər, sinfin qurulmasına giriş, yerləşdirmə və düzəliş. Defolt olaraq aktivləşdirilib.',
   'admin.featureLoadFailed': 'Funksiya bayraqları yüklənmədi',

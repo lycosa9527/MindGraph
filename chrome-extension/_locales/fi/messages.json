@@ -591,6 +591,10 @@
     "message": "Yhteys on katkennut. Napsauta \"Pura asiakirja\" uudelleen. Jos se ei edelleenkään epäonnistu, lataa MindGraph uudelleen osoitteessa chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Luo ajatuskartta nykyisen sivun perusteella",
     "description": "Keyboard command"

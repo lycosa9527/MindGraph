@@ -42,6 +42,8 @@ The shared `{env}/{module}` tree is **dev/** and **test/** only. Production stil
 | `COS_AUTH_LOGIN_ENABLED` | `true` (or omit). `/auth` 302s four silent MP4s. `DEBUG=true` on test is fine. Do **not** set `VITE_DEV_PORT` on test/prod (that skip is only for local Vite). |
 | `COURSE_BUILDER_LOAD_FROM_COS` | `true` (or omit) |
 | `FEATURE_TRAINING` | `False` until Course Builder is ready on prod |
+| `FEATURE_AI_COURSE_RESOURCE` | `False` until `course.mindspringedu.com` points at this process. See [AI course resources](ai_course_resources.md). |
+| `COS_COURSE_RESOURCE_PREFIX` | leave unset. Production then writes `course-resources/mindgraph`. Keep the bucket private. |
 
 On boot the main worker logs `[COS] layout=…`. Confirm `layout=live-production` and that every prefix matches the table. `layout=production-tree` means the host will write empty `production/` folders — revert `COS_ENV_PREFIX` before serving traffic.
 

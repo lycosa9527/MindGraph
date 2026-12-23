@@ -13,6 +13,9 @@ export function registerMindMapRibbonPageBridge(options: {
   handleRestoreCurrentVersion: () => void
   handleStartPresentationWithTier: () => void | Promise<void>
   handleStartSlidesWithTier: () => void | Promise<void>
+  handlePresentationNext: () => void
+  handlePresentationPrev: () => void
+  handlePresentationExit: () => void | Promise<void>
   handleOpenCollab: (mode: 'organization' | 'network' | 'stop') => void
   handleHandToolToggle: (active: boolean) => void
   handToolActive: Ref<boolean>
@@ -63,6 +66,27 @@ export function registerMindMapRibbonPageBridge(options: {
     'presentation:slides_requested',
     () => {
       void options.handleStartSlidesWithTier()
+    },
+    'CanvasPage'
+  )
+  eventBus.onWithOwner(
+    'presentation:next_requested',
+    () => {
+      options.handlePresentationNext()
+    },
+    'CanvasPage'
+  )
+  eventBus.onWithOwner(
+    'presentation:prev_requested',
+    () => {
+      options.handlePresentationPrev()
+    },
+    'CanvasPage'
+  )
+  eventBus.onWithOwner(
+    'presentation:exit_requested',
+    () => {
+      void options.handlePresentationExit()
     },
     'CanvasPage'
   )

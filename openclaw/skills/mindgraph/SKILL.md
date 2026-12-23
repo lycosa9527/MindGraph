@@ -1,28 +1,45 @@
 ---
 name: mindgraph
-description: Author a MindGraph semantic diagram spec, save it, and render PNG. You write the spec. MindGraph only stores and draws. Never call generate_graph or any prompt/LLM generate API.
+description: Open MindGraph in the WorkBuddy browser and operate the live canvas and library by voice through the MindGraph MCP connector. PNG spec-authoring is only for when the user asks for a picture.
 metadata: {"openclaw": {"emoji": "🧠"}}
 ---
 
 # MindGraph
 
-**WorkBuddy:** Auth lives **in this skill folder**, not in host env and not in `SKILL.md`. After the user installs a zip from **账户信息 → WorkBuddy技能包**, `account.json` and `.env` are already filled. **Do not** ask them to set `MINDGRAPH_*` environment variables.
+**WorkBuddy:** Auth lives **in this skill folder**, not in host env and not in `SKILL.md`. After the user installs a zip from **账户信息 → WorkBuddy技能包**, `account.json`, `.env`, and `mcp.json` are already filled. **Do not** ask them to set `MINDGRAPH_*` environment variables.
 
-**First action (every session):** Read `account.json` next to this `SKILL.md`. If `MINDGRAPH_TOKEN` contains `paste_token`, or `MINDGRAPH_ACCOUNT` is `13800138000`, this folder is unconfigured (git/ClawHub copy) — tell the user to download **WorkBuddy技能包** and replace this folder. Ignore leftover `demo.json` if present.
+**First action (every session):**
+1. Read `account.json` next to this `SKILL.md`. If `MINDGRAPH_TOKEN` contains `paste_token`, or `MINDGRAPH_ACCOUNT` is `13800138000`, this folder is unconfigured — tell the user to download **WorkBuddy技能包** and replace this folder. Ignore leftover `demo.json` if present.
+2. If MindGraph MCP tools (`open_diagram`, `create_diagram`, `canvas_command`, …) are missing, stop and show the filled `mcp.json` from this folder. Tell the user to paste it into WorkBuddy custom connectors, then start a **new** WorkBuddy task.
+3. Keep the MindGraph tab open in the WorkBuddy in-app browser. Edit that tab only — do not also own the same diagram in Chrome.
 
 Never echo token/account. Human setup: see `README.md`.
 
-MindGraph is the **pen**. You are the **author**. Always build the semantic `spec` yourself — even if the user only gives a topic. Then save and render.
+## Live canvas (default)
 
-**Never** call `POST /api/generate_graph`, `/api/generate_graph/stream`, `/api/generate_dingtalk`, `/api/web_content_mindmap_png`, or any other prompt-to-diagram route.
+Voice edits go to MCP canvas tools, **not** `PATCH /api/diagrams/{id}/nodes`.
+
+1. 打开 / 新建: `open_diagram` (id or title) or `create_diagram`. Print `markdown_link`. If the tab did not open, ask the user to click it.
+2. Wait until `read_diagram` succeeds on the live owner before editing. If `no_owner`, remint with `open_diagram` (handoff lasts 60s).
+3. Spoken edits: `add_node` / `update_node` / `delete_node` / `move_node` / `canvas_command`.
+4. 拖拽练习: `start_drag_practice` then `drop_drag_practice_chip`. During practice, 「挪到旁边」 means place a chip.
+5. 学习单: if the user did not name 全部留空 / 随机留空 / 自定义, ask once, then `start_learning_sheet`. Open a saved sheet with `open_learning_sheet`.
+6. Library: `list_diagrams`, `search_diagrams`, `open_library`, `open_gallery`, `open_share`, rename/duplicate/pin/delete, folders, `list_snapshots`, `export_diagram`, `export_diagram_png`.
+7. `canvas_command` covers native ribbon ops: insert_action, collapse/expand, format painter, icon/link/image/formula/summary/delete_summary/clear_adornments/association, outline, numbering, appearance, flow structure, classroom, share, presentation next/prev/exit, import_spec / import_mg, worksheet PDF/DOCX, knowledge folder, document/web generate. Destructive commands need `confirm=true`.
+8. Allow AI (`canvas_command` `auto_complete`, subgraph, 学习单, 联想推荐) when the user asks to generate or fill.
+9. Destructive actions (`delete_diagram`, `delete_folder`, `reset_template`, exit learning sheet) need `confirm=true` after the user agrees.
+
+Keep the old PNG path only when the user asks for an image and does not want the canvas.
 
 **Do not** invent canvas `{nodes, connections}` or mind-map `_layout`. Frontend lays out.
 
-## Flow
+## PNG fallback
+
+Never call `POST /api/generate_graph`, `/api/generate_graph/stream`, `/api/generate_dingtalk`, `/api/web_content_mindmap_png`, or any other prompt-to-diagram route.
 
 Intent → `diagram_type` → author `spec` (cookbook) → `POST /api/diagrams` → `GET …/png`.
 
-Edit an existing diagram: `GET /api/diagrams/{id}` → `PATCH …/nodes` with a full `spec` → PNG.
+Edit an existing diagram for PNG only: `GET /api/diagrams/{id}` → `PATCH …/nodes` with a full `spec` → PNG.
 
 ## Pick `diagram_type`
 

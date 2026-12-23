@@ -591,6 +591,10 @@
     "message": "Spojenie sa prerušilo. Znova kliknite na \"Extrahovať dokument\". Ak stále zlyhá, znova načítajte MindGraph na adrese chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Vytvorte myšlienkovú mapu na základe aktuálnej stránky",
     "description": "Keyboard command"

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'ကျောင်းစီမံခန့်ခွဲသူများအတွက် ဗီဒီယိုများကို ရှာဖွေကြည့်ရှုရန်နှင့် အပ်လုဒ်လုပ်ရန်အတွက် စီမံခန့်ခွဲရေးအဖွဲ့ရှိ အွန်လိုင်းဗီဒီယိုစာကြည့်တိုက်တစ်ခု။',
   'admin.feature.clipTeaching': 'လှီးဖြတ်သင်ကြားပေးခြင်း။',
   'admin.feature.clipTeachingHint': 'ဘေးဘားရှိ အပိုင်းပိုင်းဖြတ်ထားသော သင်ခန်းစာများ- ဗီဒီယိုများ အပ်လုဒ်လုပ်ခြင်း၊ ပြန်ဖွင့်သည့်ကာလနှင့် အခန်းများကို သတ်မှတ်ခြင်း၊ သင်တန်းဆော့ဖ်ဝဲနှင့် မှတ်ချက်များ ထည့်ပါ။ မူရင်းအတိုင်း ပိတ်ပါ။',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'သင်ယူမှုနေရာ',
   'admin.feature.studentLearningSpaceHint': 'အတန်းပုံကြမ်း အိမ်စာ- ရှေ့ပြေးဆရာ၊ အတန်းတည်ဆောက်မှုမိတ်ဆက်၊ စီစဉ်ခြင်းနှင့် ပြုပြင်ခြင်း။ မူရင်းအတိုင်း ဖွင့်ထားသည်။',
   'admin.featureLoadFailed': 'အင်္ဂါရပ်ခလုတ်ကို ဖွင့်၍မရပါ။',

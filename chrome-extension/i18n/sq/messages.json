@@ -591,6 +591,10 @@
     "message": "Lidhja ka humbur. Ju lutemi klikoni përsëri \"Nxjerrja e dokumentit\". Nëse ende dështon, ju lutemi ringarkoni MindGraph në chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Krijo një hartë mendore bazuar në faqen aktuale",
     "description": "Keyboard command"

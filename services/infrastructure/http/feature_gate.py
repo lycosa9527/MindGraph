@@ -22,6 +22,8 @@ _PATH_FLAG_ATTRS: tuple[tuple[str, str], ...] = (
     ("/api/auth/admin/showcase", "FEATURE_SHOWCASE"),
     ("/api/showcase", "FEATURE_SHOWCASE"),
     ("/api/library", "FEATURE_LIBRARY"),
+    ("/api/library-course-resources", "FEATURE_AI_COURSE_RESOURCE"),
+    ("/c", "FEATURE_AI_COURSE_RESOURCE"),
     ("/api/devices", "FEATURE_SMART_RESPONSE"),
     ("/api/chat", "FEATURE_WORKSHOP_CHAT"),
     ("/api/ws/chat", "FEATURE_WORKSHOP_CHAT"),

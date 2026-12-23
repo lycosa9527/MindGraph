@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'A biblioteca de mídia sob demanda Tencent Cloud no painel de gerenciamento permite que os administradores escolares naveguem e carreguem vídeos.',
   'admin.feature.clipTeaching': 'Ensino fatiado',
   'admin.feature.clipTeachingHint': 'Lições divididas na barra lateral: carregue vídeos, defina intervalos de reprodução e capítulos e adicione material didático e comentários. Desativado por padrão.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'espaço de aprendizagem',
   'admin.feature.studentLearningSpaceHint': 'Trabalho de casa do diagrama de aulas: professores piloto, introdução à construção, organização e correção das aulas. Habilitado por padrão.',
   'admin.featureLoadFailed': 'Não foi possível carregar os sinalizadores de recursos',

@@ -9,7 +9,8 @@ from pathlib import Path
 
 ACCOUNT_JSON_NAME = "account.json"
 DOTENV_NAME = ".env"
-_SKIP_ACCOUNT_NAMES = frozenset({ACCOUNT_JSON_NAME, "demo.json", DOTENV_NAME})
+MCP_JSON_NAME = "mcp.json"
+_SKIP_ACCOUNT_NAMES = frozenset({ACCOUNT_JSON_NAME, "demo.json", DOTENV_NAME, MCP_JSON_NAME})
 
 
 def _origin(base_url: str) -> str:
@@ -35,6 +36,26 @@ def build_account_json_text(base_url: str, account: str, token: str) -> str:
                 }
             }
         },
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+
+
+def build_mcp_json_text(base_url: str, account: str, token: str) -> str:
+    """Filled WorkBuddy custom-connector snippet."""
+    origin = _origin(base_url)
+    payload = {
+        "mcpServers": {
+            "mindgraph": {
+                "type": "streamableHttp",
+                "url": f"{origin}/api/mcp",
+                "timeout": 180000,
+                "headers": {
+                    "Authorization": f"Bearer {token}",
+                    "X-MG-Account": account,
+                    "X-MG-Client": "workbuddy",
+                },
+            }
+        }
     }
     return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
@@ -67,6 +88,7 @@ def zip_skill_directory(
         raise FileNotFoundError(str(source_dir))
     account_json_text = build_account_json_text(base_url, account, token)
     dotenv_text = build_skill_dotenv_text(base_url, account, token)
+    mcp_json_text = build_mcp_json_text(base_url, account, token)
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
         for path in source_dir.rglob("*"):
@@ -86,5 +108,9 @@ def zip_skill_directory(
         zf.writestr(
             f"{arc_root_name}/{DOTENV_NAME}",
             dotenv_text.encode("utf-8"),
+        )
+        zf.writestr(
+            f"{arc_root_name}/{MCP_JSON_NAME}",
+            mcp_json_text.encode("utf-8"),
         )
     return buffer.getvalue()

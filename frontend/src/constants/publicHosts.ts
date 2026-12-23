@@ -21,6 +21,7 @@ const RESERVED_SCHOOL_SUBDOMAINS = new Set<string>([
   'neodify',
   'novdify',
   'media',
+  'course',
   'cosbucket',
   'ossbucket',
   'bucket',

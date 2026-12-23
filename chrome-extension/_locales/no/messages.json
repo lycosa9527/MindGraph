@@ -591,6 +591,10 @@
     "message": "Forbindelsen har gått tapt. Vennligst klikk \"Pakk ut dokument\" igjen. Hvis det fortsatt mislykkes, last inn MindGraph på nytt på chrome://extensions.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Generer et tankekart basert på gjeldende side",
     "description": "Keyboard command"

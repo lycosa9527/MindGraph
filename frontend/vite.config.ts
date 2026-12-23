@@ -1,15 +1,15 @@
-import { defineConfig, type Plugin } from 'vite'
-import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
-import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
+import vue from '@vitejs/plugin-vue'
+import { existsSync, readFileSync, readdirSync, rmSync } from 'fs'
 import { homedir } from 'os'
-import { resolve, dirname, join } from 'path'
-import { existsSync, readdirSync, readFileSync, rmSync } from 'fs'
-import { fileURLToPath } from 'url'
-import { VitePWA } from 'vite-plugin-pwa'
+import { dirname, join, resolve } from 'path'
 import { visualizer } from 'rollup-plugin-visualizer'
+import AutoImport from 'unplugin-auto-import/vite'
+import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
+import Components from 'unplugin-vue-components/vite'
+import { fileURLToPath } from 'url'
+import { type Plugin, defineConfig } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
 
 import { pdfjsStaticAssetsPlugin } from './vite/pdfjsStaticAssetsPlugin.ts'
 
@@ -89,8 +89,7 @@ function resolveHmrConfig(host: string | boolean) {
       ...(explicitClientPort ? { clientPort: Number(explicitClientPort) } : {}),
     }
   }
-  const bindAll =
-    host === true || host === 'true' || host === '0.0.0.0' || host === '::'
+  const bindAll = host === true || host === 'true' || host === '0.0.0.0' || host === '::'
   if (!bindAll) {
     return undefined
   }
@@ -105,8 +104,7 @@ function resolveHmrConfig(host: string | boolean) {
 function resolveWatchConfig(projectRoot: string) {
   const flag = process.env.VITE_USE_POLLING?.trim().toLowerCase()
   const explicit = flag === '1' || flag === 'true'
-  const onWslWindowsMount =
-    process.platform === 'linux' && projectRoot.startsWith('/mnt/')
+  const onWslWindowsMount = process.platform === 'linux' && projectRoot.startsWith('/mnt/')
   if (!explicit && !onWslWindowsMount) {
     return undefined
   }
@@ -206,8 +204,7 @@ function tcplayerIndirectEvalPlugin(): Plugin {
 
 /** pdfjs-dist loads its worker via `import(this.workerSrc)`; Vite needs `@vite-ignore` on that call. */
 function pdfjsViteIgnoreDynamicImportPlugin(): Plugin {
-  const workerImportPattern =
-    /import\(\s*\/\*webpackIgnore:\s*true\*\/\s*this\.workerSrc\s*\)/g
+  const workerImportPattern = /import\(\s*\/\*webpackIgnore:\s*true\*\/\s*this\.workerSrc\s*\)/g
   const workerImportReplacement =
     'import(/* webpackIgnore: true */ /* @vite-ignore */ this.workerSrc)'
   const pdfEntryIdPattern = /pdfjs-dist[/\\].*[/\\]pdf\.mjs(?:$|\?)/
@@ -372,7 +369,12 @@ export default defineConfig({
       workbox: {
         globPatterns: isPwaDev ? [] : PWA_PRECACHE_GLOB_PATTERNS,
         // Sidebar quote pools are fetched on demand after login (locale-specific).
-        globIgnores: ['**/sidebar-quotes-*', '**/training/roles/**', '**/stats.html', '**/pdfjs/**'],
+        globIgnores: [
+          '**/sidebar-quotes-*',
+          '**/training/roles/**',
+          '**/stats.html',
+          '**/pdfjs/**',
+        ],
         // Plugin default is index.html, which calls createHandlerBoundToURL and
         // throws non-precached-url because the shell is not precached. Client
         // routes stay on the network so FastAPI can stamp a fresh CSP nonce.
@@ -488,6 +490,10 @@ export default defineConfig({
         changeOrigin: true,
       },
       '/loginByXz': {
+        target: backendHost,
+        changeOrigin: true,
+      },
+      '^/c/': {
         target: backendHost,
         changeOrigin: true,
       },

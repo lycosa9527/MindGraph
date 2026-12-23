@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'تتيح مكتبة الوسائط عند الطلب Tencent Cloud الموجودة في لوحة الإدارة لمسؤولي المدرسة تصفح مقاطع الفيديو وتحميلها.',
   'admin.feature.clipTeaching': 'تعليم مقطع',
   'admin.feature.clipTeachingHint': 'دروس مقسمة في الشريط الجانبي: تحميل مقاطع الفيديو، وتعيين فترات التشغيل والفصول، وإضافة البرامج التعليمية والتعليقات. إيقاف بشكل افتراضي.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'مساحة التعلم',
   'admin.feature.studentLearningSpaceHint': 'الواجبات المنزلية لمخطط الفصل: المعلمون التجريبيون، مقدمة لبناء الفصل، الترتيب والتصحيح ممكّن افتراضيًا.',
   'admin.featureLoadFailed': 'غير قادر على تحميل مفتاح الميزة',

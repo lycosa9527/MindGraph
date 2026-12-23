@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'മാനേജ്‌മെൻ്റ് പാനലിലെ ടെൻസെൻ്റ് ക്ലൗഡ് ഓൺ-ഡിമാൻഡ് മീഡിയ ലൈബ്രറി സ്‌കൂൾ അഡ്മിനിസ്ട്രേറ്റർമാരെ വീഡിയോകൾ ബ്രൗസ് ചെയ്യാനും അപ്‌ലോഡ് ചെയ്യാനും അനുവദിക്കുന്നു.',
   'admin.feature.clipTeaching': 'അരിഞ്ഞ പഠിപ്പിക്കൽ',
   'admin.feature.clipTeachingHint': 'സൈഡ്‌ബാറിലെ സ്‌ലൈസ് ചെയ്‌ത പാഠങ്ങൾ: വീഡിയോകൾ അപ്‌ലോഡ് ചെയ്യുക, പ്ലേബാക്ക് ഇടവേളകളും അധ്യായങ്ങളും സജ്ജമാക്കുക, കോഴ്‌സ് വെയറുകളും അഭിപ്രായങ്ങളും ചേർക്കുക. സ്ഥിരസ്ഥിതിയായി ഓഫ്.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'പഠന ഇടം',
   'admin.feature.studentLearningSpaceHint': 'ക്ലാസ് ഡയഗ്രം ഗൃഹപാഠം: പൈലറ്റ് അധ്യാപകർ, ക്ലാസ് നിർമ്മാണത്തിലേക്കുള്ള ആമുഖം, ക്രമീകരണം, തിരുത്തൽ. സ്ഥിരസ്ഥിതിയായി പ്രവർത്തനക്ഷമമാക്കി.',
   'admin.featureLoadFailed': 'ഫീച്ചർ സ്വിച്ച് ലോഡ് ചെയ്യാനാവുന്നില്ല',

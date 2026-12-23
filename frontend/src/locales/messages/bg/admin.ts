@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Онлайн видео библиотека в административния панел за училищни администратори, за да преглеждат и качват видеоклипове.',
   'admin.feature.clipTeaching': 'Нарязано обучение',
   'admin.feature.clipTeachingHint': 'Нарязани уроци в страничната лента: качвайте видеоклипове, задавайте интервали за възпроизвеждане и глави и добавяйте курсове и коментари. Изключено по подразбиране.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'учебно пространство',
   'admin.feature.studentLearningSpaceHint': 'Домашна работа по диаграма на клас: пилотни учители, въведение в изграждането на класа, подреждане и корекция. Активирано по подразбиране.',
   'admin.featureLoadFailed': 'Не може да се зареди превключвател на функции',

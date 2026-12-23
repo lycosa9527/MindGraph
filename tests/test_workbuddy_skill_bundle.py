@@ -10,7 +10,9 @@ from pathlib import Path
 from services.auth.workbuddy_skill_bundle import (
     ACCOUNT_JSON_NAME,
     DOTENV_NAME,
+    MCP_JSON_NAME,
     build_account_json_text,
+    build_mcp_json_text,
     build_skill_dotenv_text,
     zip_skill_directory,
 )
@@ -66,9 +68,23 @@ def test_zip_skill_writes_account_json_and_dotenv(tmp_path: Path) -> None:
         assert "mindgraph/SKILL.md" in names
         assert f"mindgraph/{ACCOUNT_JSON_NAME}" in names
         assert f"mindgraph/{DOTENV_NAME}" in names
+        assert f"mindgraph/{MCP_JSON_NAME}" in names
+        mcp = json.loads(zf.read("mindgraph/mcp.json"))
         assert "mindgraph/demo.json" not in names
         payload = json.loads(zf.read("mindgraph/account.json"))
         dotenv = zf.read("mindgraph/.env").decode("utf-8")
     assert payload["MINDGRAPH_TOKEN"] == "mgat_filled"
     assert payload["MINDGRAPH_ACCOUNT"] == "13800000000"
     assert "MINDGRAPH_TOKEN=mgat_filled" in dotenv
+    server = mcp["mcpServers"]["mindgraph"]
+    assert server["url"] == "https://example.test/api/mcp"
+    assert server["headers"]["Authorization"] == "Bearer mgat_filled"
+    assert server["timeout"] == 180000
+
+
+def test_build_mcp_json_uses_workbuddy_client() -> None:
+    """Connector snippet authenticates as WorkBuddy."""
+    payload = json.loads(build_mcp_json_text("https://example.test/", "13800000000", "mgat_filled"))
+    headers = payload["mcpServers"]["mindgraph"]["headers"]
+    assert headers["X-MG-Client"] == "workbuddy"
+    assert headers["X-MG-Account"] == "13800000000"

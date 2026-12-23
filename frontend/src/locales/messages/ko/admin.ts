@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': '관리 패널의 Tencent Cloud 주문형 미디어 라이브러리를 통해 학교 관리자는 비디오를 검색하고 업로드할 수 있습니다.',
   'admin.feature.clipTeaching': '슬라이스티칭',
   'admin.feature.clipTeachingHint': '사이드바의 슬라이스 레슨: 비디오 업로드, 재생 간격 및 챕터 설정, 코스웨어 및 댓글 추가. 기본적으로 꺼져 있습니다.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': '학습 공간',
   'admin.feature.studentLearningSpaceHint': '수업 다이어그램 숙제: 파일럿 교사, 수업 구성 소개, 정리 및 수정. 기본적으로 활성화되어 있습니다.',
   'admin.featureLoadFailed': '기능 플래그를 불러오지 못했습니다',

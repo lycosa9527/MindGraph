@@ -591,6 +591,10 @@
     "message": "Bağlantı kesildi. Lütfen tekrar \"Belgeyi Çıkart\"a tıklayın. Hâlâ başarısız olursa lütfen chrome://extensions adresinden MindGraph dosyasını yeniden yükleyin.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Geçerli sayfayı temel alarak bir zihin haritası oluşturun",
     "description": "Keyboard command"

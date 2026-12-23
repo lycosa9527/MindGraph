@@ -591,6 +591,10 @@
     "message": "Ulanish uzildi. Iltimos, yana \"Hujjatni chiqarish\" tugmasini bosing. Agar u hali ham muvaffaqiyatsiz bo'lsa, chrome://extensions orqali MindGraph ni qayta yuklang.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "Joriy sahifa asosida aql xaritasini yarating",
     "description": "Keyboard command"

@@ -181,6 +181,10 @@ export default {
   'auth.downloadOpenclawSkill': 'WorkBuddy技能包',
   'auth.downloadOpenclawSkillHint':
     '下載即含賬號與當前令牌。重新生成令牌後，舊技能包與擴展會失效。',
+  'auth.copyWorkbuddyConnector': '複製連接器',
+  'auth.copyWorkbuddyConnectorHint':
+    '技能包內的 mcp.json 已填好。粘貼到 WorkBuddy 自定義連接器後，請新開一個任務。',
+  'auth.copyWorkbuddyConnectorDone': '已複製連接器說明',
   'auth.changePhoneButton': '更換手機',
   'auth.passwordChangeSuccess': '密碼修改成功',
   'auth.passwordChangeFailed': '密碼修改失敗',

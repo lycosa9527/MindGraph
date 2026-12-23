@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'ຫ້ອງສະໝຸດວິດີໂອອອນໄລນ໌ຢູ່ໃນແຜງບໍລິຫານສຳລັບຜູ້ບໍລິຫານໂຮງຮຽນເພື່ອທ່ອງ ແລະອັບໂຫຼດວິດີໂອ.',
   'admin.feature.clipTeaching': 'ການສອນຕັດ',
   'admin.feature.clipTeachingHint': 'Sliced ​​​​ບົດຮຽນໃນ sidebar: ອັບໂຫລດວິດີໂອ, ກໍານົດໄລຍະການຫຼິ້ນແລະບົດ, ແລະເພີ່ມ courseware ແລະຄໍາເຫັນ. ປິດຕາມຄ່າເລີ່ມຕົ້ນ.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'ພື້ນທີ່ການຮຽນຮູ້',
   'admin.feature.studentLearningSpaceHint': 'ການ​ເຮັດ​ວຽກ​ບ້ານ​ແຜນ​ວາດ​ຫ້ອງ​ຮຽນ​: ຄູ​ອາ​ຈານ​ທົດ​ລອງ​, ການ​ແນະ​ນໍາ​ການ​ກໍ່​ສ້າງ​ຫ້ອງ​ຮຽນ​, ການ​ຈັດ​ແລະ​ການ​ແກ້​ໄຂ​. ເປີດໃຊ້ໂດຍຄ່າເລີ່ມຕົ້ນ.',
   'admin.featureLoadFailed': 'ບໍ່ສາມາດໂຫຼດປຸ່ມຄຸນສົມບັດໄດ້',

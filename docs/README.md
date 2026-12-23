@@ -38,6 +38,7 @@ Canvas workshop fan-out (Redis pub/sub, live spec, writer tasks): [ARCHITECTURE.
 | [OAuth QR login](architecture/oauth_qr_login.md) | WeChat and DingTalk |
 | [School public hosts](architecture/school_public_hosts.md) | `school.mindspringedu.com` from 组织管理 |
 | [Diagram share links](architecture/diagram_share_links.md) | Canvas 文件 → 分享 dedicated `/l/{token}` links |
+| [AI course resources](architecture/ai_course_resources.md) | 我的成果库 AI课程资源, `/c/{token}`, course host |
 | [School SSO portal](architecture/school_sso_portal.md) | 校外登录 adapters for Bayi and 雁南小学 |
 | [School SSO partner template](architecture/school_sso_partner_template.md) | Copy-paste 对接说明 for the next school |
 | [School SSO adapter template](architecture/school_sso_adapter_template.md) | Copy-paste adapter for an OAuth 2.0 school |
@@ -52,6 +53,7 @@ Canvas workshop fan-out (Redis pub/sub, live spec, writer tasks): [ARCHITECTURE.
 | [Tencent VOD](architecture/tencent_vod.md) | Admin video library |
 | [Slide remote](architecture/slide_remote.md) | Watch clicker |
 | [Word add-in embed auth](architecture/word_addin_embed_auth.md) | Login-free embed |
+| [WorkBuddy connector](architecture/workbuddy_connector.md) | Skill + MCP live canvas |
 | [Diagram edit tool](architecture/diagram_edit_tool.md) | Verified canvas edits |
 | [Mind map node identity](architecture/mindmap_node_identity.md) | UUID node ids |
 | [Thinking map node identity](architecture/thinking_map_node_identity.md) | Same contract for Thinking Maps |

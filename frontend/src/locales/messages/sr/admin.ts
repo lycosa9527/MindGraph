@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Онлајн видеотека у административној табли за администраторе школе да прегледају и отпремају видео снимке.',
   'admin.feature.clipTeaching': 'Исечена настава',
   'admin.feature.clipTeachingHint': 'Исечене лекције на бочној траци: отпремајте видео записе, подесите интервале репродукције и поглавља и додајте садржаје за курсеве и коментаре. Подразумевано искључено.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'простор за учење',
   'admin.feature.studentLearningSpaceHint': 'Дијаграм часа домаћи задатак: учитељи пилот, увод у изградњу часа, уређење и корекција. Омогућено подразумевано.',
   'admin.featureLoadFailed': 'Није могуће учитати прекидач функција',

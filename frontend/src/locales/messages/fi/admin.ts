@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Hallintapaneelissa oleva online-videokirjasto, jonka avulla koulun ylläpitäjät voivat selata ja ladata videoita.',
   'admin.feature.clipTeaching': 'Viipaloitu opetus',
   'admin.feature.clipTeachingHint': 'Viipaloidut oppitunnit sivupalkissa: lataa videoita, aseta toistovälit ja jaksot sekä lisää kurssimateriaalia ja kommentteja. Oletuksena pois päältä.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'oppimistilaa',
   'admin.feature.studentLearningSpaceHint': 'Luokkakaavion kotitehtävät: pilottiopettajat, johdatus luokan rakentamiseen, järjestelyyn ja korjaukseen. Oletuksena käytössä.',
   'admin.featureLoadFailed': 'Ominaisuuden kytkintä ei voi ladata',

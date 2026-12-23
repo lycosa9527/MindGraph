@@ -591,6 +591,10 @@
     "message": "ബന്ധം നഷ്ടപ്പെട്ടു. ദയവായി \"എക്‌സ്‌ട്രാക്റ്റ് ഡോക്യുമെൻ്റ്\" വീണ്ടും ക്ലിക്ക് ചെയ്യുക. ഇത് ഇപ്പോഴും പരാജയപ്പെടുകയാണെങ്കിൽ, chrome://extensions-ൽ MindGraph വീണ്ടും ലോഡുചെയ്യുക.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "നിലവിലെ പേജിനെ അടിസ്ഥാനമാക്കി ഒരു മൈൻഡ് മാപ്പ് സൃഷ്ടിക്കുക",
     "description": "Keyboard command"

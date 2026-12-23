@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Online video library in the management panel for school admins to browse and upload videos.',
   'admin.feature.clipTeaching': 'Thin Slices Technique',
   'admin.feature.clipTeachingHint': 'School admins upload recordings and arrange slices. Non-student members of the same organization can mark frames, tag moments and discuss them. Off by default.',
+  'admin.feature.aiCourseResource': 'AI course resources',
+  'admin.feature.aiCourseResourceHint': 'WorkBuddy course uploads and share links in My library. Off by default.',
   'admin.feature.studentLearningSpace': 'Learning Space',
   'admin.feature.studentLearningSpaceHint': 'Class diagram homework: pilots, classes, assignments, and review. On by default.',
   'admin.featureLoadFailed': 'Could not load feature flags',

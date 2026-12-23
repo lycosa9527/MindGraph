@@ -89,6 +89,8 @@ export default {
   'admin.feature.clipTeaching': '切片式教學',
   'admin.feature.clipTeachingHint':
     '學校管理員上傳課堂視頻並編排切片，同機構非學生成員可標記畫面、添加標籤和參與研討。默認關閉。',
+  'admin.feature.aiCourseResource': 'AI課程資源',
+  'admin.feature.aiCourseResourceHint': '我的成果庫中的 WorkBuddy 課件上傳與分享鏈接。默認關閉。',
   'admin.feature.studentLearningSpace': '學習空間',
   'admin.feature.studentLearningSpaceHint':
     '班級圖示作業：試點教師、建班導入、佈置與批改。默認開啟。',

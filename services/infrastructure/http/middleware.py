@@ -33,6 +33,7 @@ from services.admin.activity_record import record_admin_activity
 from services.auth.bearer_token import has_authorization_mgat_bearer
 from services.auth.security_logger import security_log
 from services.auth.vpn_geo_enforcement import maybe_enforce_vpn_cn_geo_async
+from services.infrastructure.http.course_resource_middleware import course_resource_host_gate
 from services.infrastructure.http.feature_gate import feature_flag_gate
 from services.infrastructure.security.abuseipdb_middleware import abuseipdb_middleware
 from services.infrastructure.utils.log_user_context import bind_log_user, reset_log_user
@@ -57,11 +58,13 @@ from services.features.vod.browser_csp import (
     vod_browser_script_sources,
 )
 from services.showcase.storage import cos_showcase_enabled
+from services.library.course_resource_serve import course_site_content_security_policy
 from services.utils.tencent_cos_client import (
     cos_browser_csp_sources,
     cos_credentials_configured,
 )
 from utils.auth.auth_resolution import AUTH_CONTEXT_USER_ATTR, resolve_authenticated_user_optional
+from utils.auth.course_resource_host import course_resource_hostname, is_course_resource_host_header
 from utils.auth.mg_client import REQUEST_STATE_MG_CLIENT
 from utils.auth.request_helpers import (
     CSRF_COOKIE_NAME,
@@ -97,6 +100,8 @@ DIFY_FILES_UPLOAD_PATH = "/api/dify/files/upload"
 # Seminar shared folder: 20MB file + multipart overhead (see MAX_BACKGROUND_BYTES)
 SEMINAR_BACKGROUND_UPLOAD_MAX_BODY_SIZE = 22 * 1024 * 1024
 SEMINAR_BACKGROUND_UPLOAD_PATH = "/api/mindmate/seminar/background-files"
+# WorkBuddy course zip: 50MB file + multipart overhead
+COURSE_RESOURCE_UPLOAD_MAX_BODY_SIZE = 52 * 1024 * 1024
 
 
 def _is_document_upload_path(path: str) -> bool:
@@ -187,6 +192,10 @@ def max_request_body_size_for_path(path: str) -> int:
         return DIFY_FILES_UPLOAD_MAX_BODY_SIZE
     if path == SEMINAR_BACKGROUND_UPLOAD_PATH:
         return SEMINAR_BACKGROUND_UPLOAD_MAX_BODY_SIZE
+    if path == "/api/library-course-resources" or (
+        path.startswith("/api/library-course-resources/") and path.endswith("/replace")
+    ):
+        return COURSE_RESOURCE_UPLOAD_MAX_BODY_SIZE
     if path.startswith("/api/knowledge-space/packages/") and path.endswith("/documents/upload"):
         return KNOWLEDGE_UPLOAD_MAX_BODY_SIZE
     if _is_document_upload_path(path):
@@ -489,6 +498,8 @@ async def add_security_headers(request: Request, call_next):
     media_src = f"media-src 'self' blob:{cos_connect_clause}{vod_media_clause}{course_cdn_clause}; "
     if content_type_is_json(response.headers.get("content-type")):
         response.headers["Content-Security-Policy"] = API_JSON_CONTENT_SECURITY_POLICY
+    elif is_course_resource_host_header(request.headers.get("host") or ""):
+        response.headers["Content-Security-Policy"] = course_site_content_security_policy()
     elif is_word_addin:
         response.headers["Content-Security-Policy"] = word_addin_content_security_policy()
     elif config.debug:
@@ -814,9 +825,12 @@ def _allowed_hosts() -> list[str]:
     hosts = [h.strip() for h in raw.split(",") if h.strip()]
     if not hosts:
         return ["*"]
-    for local in ("localhost", "127.0.0.1"):
+    for local in ("localhost", "127.0.0.1", "course.localhost"):
         if local not in hosts:
             hosts.append(local)
+    course_host = course_resource_hostname()
+    if course_host and course_host not in hosts and "*" not in hosts:
+        hosts.append(course_host)
     school_pattern = school_trusted_host_pattern()
     if school_pattern not in hosts and "*" not in hosts:
         hosts.append(school_pattern)
@@ -887,6 +901,7 @@ def setup_middleware(app: FastAPI):
     app.middleware("http")(enforce_streaming_body_limit)
     app.middleware("http")(limit_request_body_size)
     app.middleware("http")(abuseipdb_middleware)
+    app.middleware("http")(course_resource_host_gate)
     app.middleware("http")(csrf_protection)
     app.middleware("http")(add_security_headers)
     app.middleware("http")(add_cache_control_headers)
