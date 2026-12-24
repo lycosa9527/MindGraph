@@ -25,6 +25,8 @@ Limits: 50 MB zip, 80 MB unpacked, 400 files. Zip-slip paths, nested zips, and e
 - The course-host cookie `mg_course` is not the MindGraph `access_token`
 - Opening `/c/{token}` checks expiry and the viewer cap. The unique viewer is recorded when the course host first serves a file for that account
 - A signed-in open POSTs a one-time ticket to the course host. The ticket is not placed in the URL
+- The `/c/{token}` handoff uses `Referrer-Policy: strict-origin-when-cross-origin` so that form POST keeps a real `Origin`. `no-referrer` would send `Origin: null` and `/enter` would reject the ticket
+- After login, `/c/{token}` is a full document load so the backend handoff runs
 - Course-host `POST /enter` accepts that ticket only from an allowed MindGraph, school, or local app origin
 - Login and return URLs accept only MindGraph, school, or local app hosts
 - Course-host pages cannot use the microphone

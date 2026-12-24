@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Mind maps and exports** — Headless exports use the same V2 mind-map canvas as the editor without starting normal desktop polling. Removed the legacy canvas shell, unused frontend modules, and obsolete aliases.
 - **Chrome extension** — Video mind maps and lesson plans now share the same audio download, extraction, and caching code.
 
+### Fixed
+
+- **互动网页** — Opening a signed-in share link on the test host reaches the course site. The handoff form keeps a real `Origin`, and login returns through a full `/c/{token}` load.
+
 ### Security
 
 - **Interactive pages** — The app posts a one-time ticket to the course host instead of putting it in the URL. Course sessions are revoked on logout or refresh-token reuse. Test deployments use `course-test.mindspringedu.com`; see [deployment notes](docs/architecture/ai_course_resources.md).

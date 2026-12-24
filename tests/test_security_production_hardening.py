@@ -144,6 +144,34 @@ async def test_course_host_permissions_policy_blocks_microphone(
             result = await middleware_module.add_security_headers(request, _call_next)
 
     assert result.headers["Permissions-Policy"] == ("microphone=(), camera=(), geolocation=(), payment=()")
+    assert result.headers["Referrer-Policy"] == "no-referrer"
+
+
+@pytest.mark.asyncio
+async def test_course_handoff_keeps_origin_on_form_post(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The /c/ handoff must keep a real Origin on the cross-origin form POST."""
+    monkeypatch.setenv("ENVIRONMENT", "test")
+    monkeypatch.delenv("COURSE_RESOURCE_HOST", raising=False)
+    request = MagicMock()
+    request.url.scheme = "https"
+    request.url.path = "/c/abcdEFGH12345678"
+    request.url.port = 443
+    request.headers = {"host": "test.mindspringedu.com"}
+    request.state = SimpleNamespace()
+    response = MagicMock()
+    response.headers = {}
+
+    async def _call_next(_req):
+        return response
+
+    with patch.object(middleware_module, "is_https", return_value=True):
+        with patch.object(middleware_module, "config") as mock_config:
+            mock_config.debug = False
+            result = await middleware_module.add_security_headers(request, _call_next)
+
+    assert result.headers["Referrer-Policy"] == "strict-origin-when-cross-origin"
 
 
 @pytest.mark.asyncio

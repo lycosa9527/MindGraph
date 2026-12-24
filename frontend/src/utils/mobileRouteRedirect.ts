@@ -22,6 +22,7 @@ const MOBILE_REDIRECT_SKIP_PREFIXES = [
   '/clip-teaching',
   '/my-library',
   '/l',
+  '/c',
 ] as const
 
 export function resolveMobileRouteRedirect(

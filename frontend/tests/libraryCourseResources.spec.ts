@@ -10,6 +10,7 @@ import {
   courseShareExpiresAt,
   courseShareExpiresAtForCopy,
   courseShareHasExpired,
+  isCourseShareDocumentPath,
 } from '@/utils/libraryCourseResources'
 
 describe('RESOURCE_FILTERS', () => {
@@ -19,6 +20,14 @@ describe('RESOURCE_FILTERS', () => {
 
   it('hides the course tab when the feature is off', () => {
     expect(RESOURCE_FILTERS_WITHOUT_COURSES).toEqual(['all', 'diagram', 'conversation', 'seminar'])
+  })
+})
+
+describe('isCourseShareDocumentPath', () => {
+  it('treats /c/{token} as a backend document', () => {
+    expect(isCourseShareDocumentPath('/c/abcdEFGH12345678')).toBe(true)
+    expect(isCourseShareDocumentPath('/canvas')).toBe(false)
+    expect(isCourseShareDocumentPath('/my-library')).toBe(false)
   })
 })
 

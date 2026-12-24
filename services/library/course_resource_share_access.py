@@ -116,7 +116,7 @@ async def _share_access_reason(
         async with system_rls_session() as db:
             loaded = await _share_state(db, resource_id, viewer_id, lock=False)
             if loaded is None:
-                return SHARE_FULL
+                return None
             row, already_viewed, reason = loaded
             if reason is not None:
                 return reason
@@ -125,7 +125,7 @@ async def _share_access_reason(
         async with system_rls_session() as db:
             loaded = await _share_state(db, resource_id, viewer_id, lock=True)
             if loaded is None:
-                return SHARE_FULL
+                return None
             row, already_viewed, reason = loaded
             if reason is not None:
                 return reason

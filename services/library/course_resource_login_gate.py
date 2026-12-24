@@ -164,7 +164,7 @@ def course_handoff_form_response(
         content=html,
         headers={
             "Cache-Control": "no-cache, no-store, must-revalidate",
-            "Referrer-Policy": "no-referrer",
+            "Referrer-Policy": "strict-origin-when-cross-origin",
         },
     )
 

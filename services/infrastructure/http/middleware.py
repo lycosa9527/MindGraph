@@ -541,9 +541,10 @@ async def add_security_headers(request: Request, call_next):
         )
 
     # Referrer Policy (controls info sent in Referer header)
-    if is_course_resource_host_header(request.headers.get("host") or "") or (
-        isinstance(path, str) and path.startswith("/c/")
-    ):
+    # Course-host pages keep no-referrer so uploaded HTML cannot leak /{token}/.
+    # App-host /c/ uses the site default: no-referrer would turn the handoff
+    # form POST Origin into "null", and POST /enter would reject the ticket.
+    if is_course_resource_host_header(request.headers.get("host") or ""):
         response.headers["Referrer-Policy"] = "no-referrer"
     else:
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"

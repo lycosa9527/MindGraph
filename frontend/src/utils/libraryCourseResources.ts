@@ -19,6 +19,11 @@ export interface LibraryCourseResource {
   updated_at: string
 }
 
+/** Backend share documents. Vue must not handle these as SPA routes. */
+export function isCourseShareDocumentPath(path: string): boolean {
+  return path === '/c' || path.startsWith('/c/')
+}
+
 function isLocalShareHost(hostname: string): boolean {
   return (
     hostname === 'localhost' ||

@@ -12,6 +12,7 @@ import { useUIStore } from '@/stores/ui'
 import { canSeeMobileOrgManagement } from '@/utils/adminCapabilities'
 import { authPageBypassPath, siteRootPath } from '@/utils/authRedirect'
 import { CANVAS_ENTRY_PATH_KEY } from '@/utils/canvasBackNavigation'
+import { isCourseShareDocumentPath } from '@/utils/libraryCourseResources'
 import { certExamLock, isCertExamPath, setCertExamLock } from '@/utils/certificationLock'
 import { clientShellLock } from '@/utils/clientShellLock'
 import {
@@ -386,6 +387,10 @@ const router = createRouter({
 
 // Navigation guards
 router.beforeEach(async (to, from) => {
+  if (isCourseShareDocumentPath(to.path)) {
+    window.location.assign(to.fullPath)
+    return false
+  }
   if (certExamLock.value && !isCertExamPath(to.path)) {
     return { path: '/certification' }
   }

@@ -117,7 +117,14 @@ function isJunkPath(path: string): boolean {
 }
 
 export function coursePathDisposition(path: string): 'keep' | 'skip' | 'reject' {
-  if (!path || path.endsWith('/') || isJunkPath(path)) {
+  if (!path || path.endsWith('/')) {
+    return 'skip'
+  }
+  const parts = path.split('/')
+  if (parts.some((part) => part === '' || part === '.' || part === '..')) {
+    return 'reject'
+  }
+  if (isJunkPath(path)) {
     return 'skip'
   }
   const suffix = suffixOf(path)

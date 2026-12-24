@@ -23,6 +23,7 @@ describe('keepCourseFolderPath', () => {
     expect(keepCourseFolderPath('郑州省实验/项目记录.md')).toBe(false)
     expect(keepCourseFolderPath('郑州省实验/.DS_Store')).toBe(false)
     expect(keepCourseFolderPath('__MACOSX/index.html')).toBe(false)
+    expect(keepCourseFolderPath('lesson/../index.html')).toBe(false)
   })
 })
 
@@ -47,6 +48,15 @@ describe('packCourseFolderFiles', () => {
   it('rejects a folder without index.html', async () => {
     await expect(
       packCourseFolderFiles([folderFile('lesson/app.js', 'console.log(1)')])
+    ).rejects.toBeInstanceOf(CourseFolderPackError)
+  })
+
+  it('rejects a parent-segment path', async () => {
+    await expect(
+      packCourseFolderFiles([
+        folderFile('lesson/index.html', '<!DOCTYPE html><html><body>ok</body></html>'),
+        folderFile('lesson/../secret.js', 'console.log(1)'),
+      ])
     ).rejects.toBeInstanceOf(CourseFolderPackError)
   })
 })

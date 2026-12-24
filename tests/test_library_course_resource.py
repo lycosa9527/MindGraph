@@ -149,6 +149,7 @@ def test_test_server_course_host_omits_bind_port(monkeypatch: pytest.MonkeyPatch
     assert course_enter_caller_allowed(origin="https://yannan.mindspringedu.com", referer="") is True
     assert course_enter_caller_allowed(origin="https://evil.example", referer="") is False
     assert course_enter_caller_allowed(origin="", referer="") is False
+    assert course_enter_caller_allowed(origin="null", referer="") is False
 
 
 def test_local_course_host_keeps_bind_port(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -272,6 +273,7 @@ def test_signed_in_share_link_redirects_to_course_host(monkeypatch: pytest.Monke
     assert 'name="ticket" value="ticket-1"' in response.text
     assert 'name="token" value="abcdEFGH12345678"' in response.text
     assert "ticket=" not in response.text
+    assert response.headers["referrer-policy"] == "strict-origin-when-cross-origin"
 
 
 def test_test_server_share_link_redirects_without_bind_port(monkeypatch: pytest.MonkeyPatch) -> None:
