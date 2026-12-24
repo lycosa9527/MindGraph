@@ -63,6 +63,8 @@ from services.online_collab.redis import online_collab_redis_health as collab_re
 from services.redis.redis_async_client import get_async_redis
 from services.redis.redis_client import RedisStartupError, close_redis_sync, init_redis_sync
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, REDIS_ERRORS
+from services.workbuddy.command_ack import configure_command_ack_relay
+from services.workbuddy.command_ack_relay import publish_command_ack_relay
 
 logger = logging.getLogger(__name__)
 
@@ -130,6 +132,7 @@ async def lifespan_init_redis_phase(is_main_worker: bool) -> None:
                     "[LIFESPAN] WebSocket Redis fan-out listener: %s",
                     ws_fan_exc,
                 )
+        configure_command_ack_relay(publish=publish_command_ack_relay)
         try:
             start_kitty_control_listener(loop)
         except BACKGROUND_INFRA_ERRORS as kitty_fan_exc:

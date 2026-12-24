@@ -20,6 +20,7 @@ If the user has **no token yet**, download **creates one** and writes it into `a
 |------|------|
 | `SKILL.md` | Live canvas + library playbook, teacher-handout interactive diagrams, PNG fallback cookbook, auth |
 | `examples/mindgraph-canvas.html` | Canvas-only teacher handout. WorkBuddy copies this file and replaces the boot spec. Built by `npm run build:teacher-canvas-html`; the download zip includes it when that file exists |
+| `mindgraph-teacher.html` | Full teacher handout with gallery. Built by `npm run build:teacher-html`; the download zip includes it when that file exists |
 | `account.json` | Credentials (JSON). Download zip is filled; the repo copy is placeholders |
 | `.env` | Same three keys, for hosts that load a skill-folder env file |
 | `mcp.json` | WorkBuddy connector snippet. Download zip is filled; the repo copy is placeholders |

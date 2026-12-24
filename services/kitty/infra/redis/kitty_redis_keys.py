@@ -74,6 +74,11 @@ def kitty_canvas_owner_presence_key(user_id: int, scope: str) -> str:
     return f"kitty:canvas_owner_presence:{int(user_id)}:{tag}"
 
 
+def workbuddy_canvas_ack_key(command_id: str) -> str:
+    """Short-lived WorkBuddy canvas-command ack, readable by any Uvicorn worker."""
+    return f"workbuddy:canvas_ack:{str(command_id).strip()}"
+
+
 def kitty_session_journal_key(user_id: int, scope: str) -> str:
     """Hot action journal list for Session Manager (TTL-aligned with Kitty sessions)."""
     tag = str(scope).strip()

@@ -33,13 +33,18 @@ class CanvasOwnerBinding:
         self,
         voice_session_id: str,
         session: dict[str, Any],
-        websocket: WebSocket,
+        websocket: Optional[WebSocket],
         scope: str,
     ) -> None:
         self.voice_session_id = voice_session_id
         self.session = session
         self.websocket = websocket
         self.scope = scope
+
+    @property
+    def is_remote(self) -> bool:
+        """True when the owner tab lives on another Uvicorn worker."""
+        return self.websocket is None
 
     @property
     def session_context(self) -> dict[str, Any]:
@@ -69,26 +74,43 @@ def local_owner_binding(user_id: int, scope: str) -> Optional[CanvasOwnerBinding
     return CanvasOwnerBinding(voice_session_id, session, websocket, scope)
 
 
+async def remote_owner_binding(user_id: int, scope: str) -> CanvasOwnerBinding:
+    """Owner lease on another worker; live context comes from Redis."""
+    session: dict[str, Any] = {
+        "user_id": user_id,
+        "diagram_session_id": scope,
+        "context": {},
+    }
+    binding = CanvasOwnerBinding(
+        f"workbuddy-remote:{user_id}:{scope}",
+        session,
+        None,
+        scope,
+    )
+    await refresh_owner_live_context(binding)
+    return binding
+
+
 async def wait_for_canvas_owner(
     user_id: int,
     scope: str,
     *,
     timeout_sec: float = _OWNER_WAIT_SEC,
 ) -> Optional[CanvasOwnerBinding]:
-    """Poll until the desktop canvas owner is local, or timeout."""
+    """Poll until the desktop canvas owner is local or leased in Redis."""
     deadline = asyncio.get_running_loop().time() + timeout_sec
     while True:
         binding = local_owner_binding(user_id, scope)
         if binding is not None:
             return binding
+        if await canvas_owner_available(user_id, scope):
+            logger.info(
+                "[WorkBuddy] owner present elsewhere user=%s scope=%s",
+                user_id,
+                scope,
+            )
+            return await remote_owner_binding(user_id, scope)
         if asyncio.get_running_loop().time() >= deadline:
-            if await canvas_owner_available(user_id, scope):
-                logger.info(
-                    "[WorkBuddy] owner present elsewhere user=%s scope=%s",
-                    user_id,
-                    scope,
-                )
-                return local_owner_binding(user_id, scope)
             logger.warning("[WorkBuddy] no canvas owner user=%s scope=%s", user_id, scope)
             return None
         await asyncio.sleep(_OWNER_POLL_SEC)

@@ -110,3 +110,46 @@ def test_zip_skill_includes_canvas_html_example(tmp_path: Path) -> None:
     with zipfile.ZipFile(BytesIO(raw)) as zf:
         html = zf.read("mindgraph/examples/mindgraph-canvas.html").decode("utf-8")
     assert "mindgraph-teacher-boot" in html
+
+
+def test_zip_skill_includes_teacher_html_when_present(tmp_path: Path) -> None:
+    """Download zip ships the full teacher handout when the skill folder has it."""
+    (tmp_path / "SKILL.md").write_text("# skill\n", encoding="utf-8")
+    (tmp_path / "mindgraph-teacher.html").write_text(
+        "<html><body>teacher-handout</body></html>\n",
+        encoding="utf-8",
+    )
+    raw = zip_skill_directory(
+        tmp_path,
+        "mindgraph",
+        "https://example.test",
+        "13800000000",
+        "mgat_filled",
+    )
+    with zipfile.ZipFile(BytesIO(raw)) as zf:
+        html = zf.read("mindgraph/mindgraph-teacher.html").decode("utf-8")
+    assert "teacher-handout" in html
+
+
+def test_repo_skill_zip_packs_built_teacher_html_when_present() -> None:
+    """Account download includes built canvas/teacher HTML from this checkout."""
+    raw = zip_skill_directory(
+        _SKILL_DIR,
+        "mindgraph",
+        "https://example.test",
+        "13800000000",
+        "mgat_filled",
+    )
+    repo = Path(__file__).resolve().parents[1]
+    canvas_ready = (_SKILL_DIR / "examples" / "mindgraph-canvas.html").is_file() or (
+        repo / "frontend" / "dist-teacher-canvas" / "mindgraph-canvas.html"
+    ).is_file()
+    teacher_ready = (_SKILL_DIR / "mindgraph-teacher.html").is_file() or (
+        repo / "frontend" / "dist-teacher" / "mindgraph-teacher.html"
+    ).is_file()
+    with zipfile.ZipFile(BytesIO(raw)) as zf:
+        names = set(zf.namelist())
+    if canvas_ready:
+        assert "mindgraph/examples/mindgraph-canvas.html" in names
+    if teacher_ready:
+        assert "mindgraph/mindgraph-teacher.html" in names

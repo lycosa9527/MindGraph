@@ -60,6 +60,10 @@ from services.kitty.infra.redis.kitty_session_redis import kitty_sessionmeta_act
 from services.kitty.infra.scope.kitty_ws_scope import normalize_kitty_diagram_session_id
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.workbuddy.command_ack_relay import (
+    KITTY_CONTROL_ACTION_CANVAS_COMMAND_ACK,
+    handle_command_ack_relay,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -75,6 +79,7 @@ _KITTY_CONTROL_ACTIONS = frozenset(
     {
         KITTY_CONTROL_ACTION_CLOSE_SCOPE,
         KITTY_CONTROL_ACTION_MUTATION_ACK,
+        KITTY_CONTROL_ACTION_CANVAS_COMMAND_ACK,
         KITTY_CONTROL_ACTION_DESKTOP_FOCUS,
         *KITTY_EVENT_RELAY_ACTIONS,
     }
@@ -82,6 +87,7 @@ _KITTY_CONTROL_ACTIONS = frozenset(
 _KITTY_CONTROL_RELAY_ACTIONS = frozenset(
     {
         KITTY_CONTROL_ACTION_MUTATION_ACK,
+        KITTY_CONTROL_ACTION_CANVAS_COMMAND_ACK,
         KITTY_CONTROL_ACTION_DESKTOP_FOCUS,
         *KITTY_EVENT_RELAY_ACTIONS,
     }
@@ -303,6 +309,9 @@ async def handle_kitty_control_dispatch(raw: str, local_instance: str) -> None:
     parsed_action = envelope.get("_parsed_action")
     if parsed_action == KITTY_CONTROL_ACTION_MUTATION_ACK:
         await handle_mutation_ack_relay(envelope)
+        return
+    if parsed_action == KITTY_CONTROL_ACTION_CANVAS_COMMAND_ACK:
+        await handle_command_ack_relay(envelope)
         return
     if parsed_action == KITTY_CONTROL_ACTION_DESKTOP_FOCUS:
         await handle_desktop_focus_relay(envelope)

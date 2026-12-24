@@ -31,7 +31,7 @@ from services.kitty.session.manager import get_kitty_session_manager
 from services.kitty.session.ops import get_agent_session_id, update_panel_context
 from services.kitty.session.runtime_state import voice_sessions
 from services.kitty.ws.inbound_types import KittyInboundFlow, KittyWsInboundContext
-from services.workbuddy.command_ack import complete_command_ack
+from services.workbuddy.command_ack import complete_command_ack, persist_command_ack
 
 logger = logging.getLogger(__name__)
 
@@ -95,6 +95,7 @@ async def handle_canvas_command_ack(
     message: dict,
 ) -> KittyInboundFlow:
     """Complete a pending WorkBuddy canvas command."""
+    await persist_command_ack(message)
     complete_command_ack(message)
     return "continue"
 

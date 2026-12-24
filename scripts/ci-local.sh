@@ -251,7 +251,8 @@ run_backend() {
     tests/test_csrf_protection.py \
     tests/routers/test_health_status.py tests/routers/test_config_features_anonymous.py \
     tests/test_oauth_csp.py tests/test_embed_session_handoff.py tests/test_mcp_auth_middleware.py \
-    tests/test_workbuddy_canvas_owner.py tests/test_workbuddy_course_resource.py \
+    tests/test_workbuddy_canvas_owner.py tests/test_workbuddy_cross_worker_owner.py \
+    tests/test_workbuddy_course_resource.py \
     tests/test_teacher_handout_wrap.py tests/test_openclaw_skill_spec_only.py \
     tests/test_workbuddy_skill_bundle.py tests/test_workbuddy_platform_smoke.py \
     tests/test_org_storage_estimate.py \
@@ -484,6 +485,7 @@ run_frontend() {
     tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \
     tests/libraryDiagramCopy.spec.ts tests/savedDiagramsDuplicate.spec.ts tests/displayedNodeFontSize.spec.ts \
     tests/teacherBootPage.spec.ts tests/settingsWorkbuddyPlugin.spec.ts \
+    tests/workbuddyCanvasCommands.spec.ts tests/workbuddyCanvasAck.spec.ts \
     tests/mindMateActiveThread.spec.ts \
     tests/mindmateSeminarLibrarySave.spec.ts \
     tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts tests/seminarDemo.spec.ts tests/seminarFaceChatDocument.spec.ts tests/seminarFaceChatLive.spec.ts tests/seminarFaceChatReview.spec.ts \

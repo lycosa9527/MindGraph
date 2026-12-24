@@ -8,7 +8,6 @@ from pathlib import Path
 
 from services.auth.embed_session_handoff import sanitize_embed_next_path
 from services.workbuddy.library import sanitize_share_token
-from services.workbuddy.locks import command_blocked_during_practice
 
 _REPO = Path(__file__).resolve().parents[1]
 _TOOL_FILES = (
@@ -21,6 +20,7 @@ _COMMAND_FILES = (
     _REPO / "frontend" / "src" / "composables" / "workbuddy" / "workbuddyCanvasChrome.ts",
     _REPO / "frontend" / "src" / "composables" / "workbuddy" / "workbuddyCanvasTeaching.ts",
 )
+_GATES_FILE = _REPO / "frontend" / "src" / "composables" / "workbuddy" / "workbuddyCanvasGates.ts"
 
 _REQUIRED_TOOLS = frozenset(
     {
@@ -157,11 +157,28 @@ def test_share_token_and_embed_path_accept_library_share_links() -> None:
     assert sanitize_embed_next_path("/c/abcdEFGH12345678") == "/c/abcdEFGH12345678"
 
 
+def _tab_node_edit_commands() -> set[str]:
+    """Parse the owner-tab practice lock set from the canvas gates module."""
+    text = _GATES_FILE.read_text(encoding="utf-8")
+    match = re.search(
+        r"WORKBUDDY_NODE_EDIT_COMMANDS = new Set\(\[(.*?)\]\)",
+        text,
+        re.S,
+    )
+    assert match is not None
+    return set(re.findall(r"'([a-z0-9_]+)'", match.group(1)))
+
+
 def test_new_node_edits_stay_blocked_during_drag_practice() -> None:
-    """Summary delete, adornment clear, and .mg import wait until practice exits."""
-    assert command_blocked_during_practice("delete_summary") is True
-    assert command_blocked_during_practice("clear_adornments") is True
-    assert command_blocked_during_practice("import_mg") is True
-    assert command_blocked_during_practice("set_appearance") is True
-    assert command_blocked_during_practice("reset_template") is True
-    assert command_blocked_during_practice("read_live") is False
+    """The owner tab refuses node edits until drag practice exits."""
+    blocked = _tab_node_edit_commands()
+    assert "add_node" in blocked
+    assert "update_node" in blocked
+    assert "delete_node" in blocked
+    assert "delete_summary" in blocked
+    assert "clear_adornments" in blocked
+    assert "import_mg" in blocked
+    assert "set_appearance" in blocked
+    assert "reset_template" in blocked
+    assert "read_live" not in blocked
+    assert "save" not in blocked

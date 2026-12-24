@@ -12,11 +12,7 @@ from typing import Any, Optional
 
 from mcp.server.mcpserver import Context, MCPServer
 
-from services.workbuddy.canvas import (
-    apply_canvas_command,
-    apply_structural_edit,
-    require_owner,
-)
+from services.workbuddy.canvas import apply_canvas_command, require_owner
 from services.workbuddy.handoff import mint_workbuddy_open_url
 from services.workbuddy.http import rest_error, rest_json
 from services.workbuddy.library import (
@@ -30,7 +26,6 @@ from services.workbuddy.mcp_auth import mcp_tool_session
 from services.workbuddy.owner import live_diagram_snapshot
 from services.workbuddy.payload import parse_tool_payload
 
-_HARD_CANVAS_ERRORS = frozenset({"no_owner", "practice_locked", "ack_timeout", "missing_scope", "missing_command"})
 _LONG_COMMANDS = frozenset(
     {
         "auto_complete",
@@ -54,22 +49,6 @@ def _json(payload: dict[str, Any]) -> str:
 
 async def _session(ctx: Optional[Context]) -> tuple[Optional[dict[str, str]], Optional[int], str]:
     return await mcp_tool_session(ctx)
-
-
-async def _structural_or_canvas(
-    user_id: int,
-    diagram_id: str,
-    action: str,
-    command: dict[str, Any],
-    fallback: dict[str, Any],
-) -> str:
-    verified = await apply_structural_edit(user_id, diagram_id, action, command)
-    parsed = parse_tool_payload(verified)
-    if parsed.get("ok"):
-        return verified
-    if parsed.get("error") in _HARD_CANVAS_ERRORS:
-        return verified
-    return await apply_canvas_command(user_id, diagram_id, action, fallback)
 
 
 def register_workbuddy_tools(mcp: MCPServer) -> None:
@@ -204,13 +183,15 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
-        binding, owner_error = await require_owner(int(user_id or 0), diagram_id)
-        if binding is None:
-            return owner_error
         live = await apply_canvas_command(int(user_id or 0), diagram_id, "read_live")
         parsed = parse_tool_payload(live)
         if parsed.get("ok") and isinstance(parsed.get("result"), dict):
             return _json({"ok": True, "snapshot": parsed.get("result")})
+        if parsed.get("error") == "no_owner":
+            return live
+        binding, owner_error = await require_owner(int(user_id or 0), diagram_id)
+        if binding is None:
+            return owner_error or live
         snapshot = await live_diagram_snapshot(binding)
         return _json({"ok": True, "snapshot": snapshot, "live_fallback": True})
 
@@ -325,17 +306,10 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
-        command: dict[str, Any] = {"target": text, "text": text}
+        params: dict[str, Any] = {"text": text}
         if parent:
-            command["parent_ref"] = parent
-            command["node"] = parent
-        return await _structural_or_canvas(
-            int(user_id or 0),
-            diagram_id,
-            "add_node",
-            command,
-            {"text": text, "node": parent},
-        )
+            params["node"] = parent
+        return await apply_canvas_command(int(user_id or 0), diagram_id, "add_node", params)
 
     @mcp.tool()
     async def update_node(
@@ -349,17 +323,10 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
-        command = {
-            "new_text": new_text,
-            "target": node or node_id,
-            "node_id": node_id,
-            "node_identifier": node or node_id,
-        }
-        return await _structural_or_canvas(
+        return await apply_canvas_command(
             int(user_id or 0),
             diagram_id,
             "update_node",
-            command,
             {"new_text": new_text, "node": node, "node_id": node_id},
         )
 
@@ -374,16 +341,10 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
-        command = {
-            "target": node or node_id,
-            "node_id": node_id,
-            "node_identifier": node_id or node,
-        }
-        return await _structural_or_canvas(
+        return await apply_canvas_command(
             int(user_id or 0),
             diagram_id,
             "delete_node",
-            command,
             {"node": node, "node_id": node_id},
         )
 

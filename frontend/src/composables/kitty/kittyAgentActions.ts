@@ -1,6 +1,11 @@
 import { eventBus } from '@/composables/core/useEventBus'
 import { applyKittySelectionTarget } from '@/composables/kitty/kittySelectionApply'
 import { traceKittyWorkflow } from '@/composables/kitty/kittyWorkflowTrace'
+import {
+  claimWorkbuddyCommand,
+  recallWorkbuddyCommandAck,
+  rememberWorkbuddyCommandAck,
+} from '@/composables/workbuddy/workbuddyCanvasAck'
 import { executeWorkbuddyCanvasCommand } from '@/composables/workbuddy/workbuddyCanvasCommands'
 import { isAiContentLevelId } from '@/config/aiContentLevels'
 import { useDiagramStore } from '@/stores'
@@ -97,32 +102,44 @@ export function executeKittyAgentAction(action: string, params: Record<string, u
 
     case 'workbuddy_canvas_command': {
       const command = typeof params.command === 'string' ? params.command : ''
+      const commandId = typeof params.command_id === 'string' ? params.command_id : ''
+      const sendAck = (result: {
+        ok: boolean
+        error?: string
+        message?: string
+        result?: Record<string, unknown>
+      }): void => {
+        if (!commandId) return
+        const sender = useKittySessionStore().getMutationAckSender()
+        sender?.({
+          type: 'canvas_command_ack',
+          command_id: commandId,
+          ok: result.ok,
+          verified: result.ok,
+          error: result.error,
+          message: result.message,
+          result: result.result,
+        })
+      }
+      const prior = commandId ? recallWorkbuddyCommandAck(commandId) : null
+      if (prior) {
+        sendAck(prior)
+        break
+      }
+      if (commandId && !claimWorkbuddyCommand(commandId)) {
+        const raced = recallWorkbuddyCommandAck(commandId)
+        if (raced) sendAck(raced)
+        break
+      }
       void executeWorkbuddyCanvasCommand(command, params)
         .then((result) => {
-          const commandId = typeof params.command_id === 'string' ? params.command_id : ''
-          if (!commandId) return
-          const sender = useKittySessionStore().getMutationAckSender()
-          sender?.({
-            type: 'canvas_command_ack',
-            command_id: commandId,
-            ok: result.ok,
-            verified: result.ok,
-            error: result.error,
-            message: result.message,
-            result: result.result,
-          })
+          if (commandId) rememberWorkbuddyCommandAck(commandId, result)
+          sendAck(result)
         })
         .catch(() => {
-          const commandId = typeof params.command_id === 'string' ? params.command_id : ''
-          if (!commandId) return
-          const sender = useKittySessionStore().getMutationAckSender()
-          sender?.({
-            type: 'canvas_command_ack',
-            command_id: commandId,
-            ok: false,
-            verified: false,
-            error: 'command_failed',
-          })
+          const failed = { ok: false, error: 'command_failed' }
+          if (commandId) rememberWorkbuddyCommandAck(commandId, failed)
+          sendAck(failed)
         })
       break
     }

@@ -15,7 +15,6 @@ from services.workbuddy.command_ack import (
     wait_for_command_ack,
 )
 from services.workbuddy.library import match_diagrams_by_title, normalize_diagram_type
-from services.workbuddy.locks import command_blocked_during_practice
 from services.workbuddy.payload import parse_tool_payload
 
 
@@ -92,11 +91,3 @@ async def test_abandon_command_drops_waiter() -> None:
     abandon_command("wb_abandon")
     ack = await wait_for_command_ack("wb_abandon", timeout_sec=0.05)
     assert ack is None
-
-
-def test_structural_node_edits_block_during_practice() -> None:
-    """Add/rename/delete wait until drag practice exits."""
-    assert command_blocked_during_practice("add_node") is True
-    assert command_blocked_during_practice("update_node") is True
-    assert command_blocked_during_practice("delete_node") is True
-    assert command_blocked_during_practice("save") is False

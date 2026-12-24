@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 
-from sqlalchemy import distinct, func, select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.mindbot_usage import MindbotUsageEvent
@@ -135,10 +135,14 @@ class MindbotUsageRepository:
         staff = _clip(dingtalk_staff_id, 128)
         if not staff:
             return set()
-        stmt = select(distinct(MindbotUsageEvent.mindbot_config_id)).where(
-            MindbotUsageEvent.organization_id == int(organization_id),
-            MindbotUsageEvent.dingtalk_staff_id == staff,
-            MindbotUsageEvent.mindbot_config_id.is_not(None),
+        stmt = (
+            select(MindbotUsageEvent.mindbot_config_id)
+            .where(
+                MindbotUsageEvent.organization_id == int(organization_id),
+                MindbotUsageEvent.dingtalk_staff_id == staff,
+                MindbotUsageEvent.mindbot_config_id.is_not(None),
+            )
+            .distinct()
         )
         rows = (await self._session.execute(stmt)).scalars().all()
         return {int(value) for value in rows if value is not None}

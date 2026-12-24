@@ -117,7 +117,15 @@ def zip_skill_directory(
         canvas_html = _canvas_example_html(source_dir)
         if canvas_html is not None and canvas_arc not in zf.namelist():
             zf.writestr(canvas_arc, canvas_html)
+        teacher_arc = f"{arc_root_name}/mindgraph-teacher.html"
+        teacher_html = _teacher_handout_html(source_dir)
+        if teacher_html is not None and teacher_arc not in zf.namelist():
+            zf.writestr(teacher_arc, teacher_html)
     return buffer.getvalue()
+
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_SKILL_DIR = _REPO_ROOT / "openclaw" / "skills" / "mindgraph"
 
 
 def _canvas_example_html(source_dir: Path) -> bytes | None:
@@ -125,8 +133,22 @@ def _canvas_example_html(source_dir: Path) -> bytes | None:
     bundled = source_dir / "examples" / "mindgraph-canvas.html"
     if bundled.is_file():
         return bundled.read_bytes()
-    repo = source_dir.resolve().parents[2]
-    built = repo / "frontend" / "dist-teacher-canvas" / "mindgraph-canvas.html"
+    if source_dir.resolve() != _SKILL_DIR:
+        return None
+    built = _REPO_ROOT / "frontend" / "dist-teacher-canvas" / "mindgraph-canvas.html"
+    if built.is_file():
+        return built.read_bytes()
+    return None
+
+
+def _teacher_handout_html(source_dir: Path) -> bytes | None:
+    """Full teacher handout HTML, packed when the server has built it."""
+    bundled = source_dir / "mindgraph-teacher.html"
+    if bundled.is_file():
+        return bundled.read_bytes()
+    if source_dir.resolve() != _SKILL_DIR:
+        return None
+    built = _REPO_ROOT / "frontend" / "dist-teacher" / "mindgraph-teacher.html"
     if built.is_file():
         return built.read_bytes()
     return None

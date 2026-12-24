@@ -217,6 +217,7 @@ frontend/dist/
 frontend/dist-teacher/
 frontend/dist-teacher-canvas/
 openclaw/skills/mindgraph/examples/*.html
+openclaw/skills/mindgraph/mindgraph-teacher.html
 # vite-plugin-pwa dev service worker output (npm run dev:pwa)
 frontend/dev-dist/
 # vitest coverage reports (npm test -- --coverage)
