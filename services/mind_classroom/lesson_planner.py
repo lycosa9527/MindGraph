@@ -437,6 +437,7 @@ async def _chat_phase(
     parse_fn: Callable[[str], Any],
     phase_label: str,
     settings: Optional[dict[str, Any]] = None,
+    request_type: str = "mind_classroom_lesson_plan",
 ) -> tuple[Any, Optional[dict[str, Any]]]:
     response = ""
     usage: Optional[dict[str, Any]] = None
@@ -457,6 +458,7 @@ async def _chat_phase(
             temperature=temperature,
             user_id=user_id,
             organization_id=organization_id,
+            request_type=request_type,
         )
         parsed = parse_fn(response or "")
         tokens_in, tokens_out = _usage_token_pair(usage)
@@ -477,6 +479,7 @@ async def _chat_phase(
             time.monotonic() - started,
             first_exc,
         )
+        first_usage = usage
         try:
             repair_started = time.monotonic()
             response, usage = await llm_service.chat_with_usage(
@@ -487,6 +490,7 @@ async def _chat_phase(
                 temperature=0.2,
                 user_id=user_id,
                 organization_id=organization_id,
+                request_type=request_type,
             )
             parsed = parse_fn(response or "")
             tokens_in, tokens_out = _usage_token_pair(usage)
@@ -497,7 +501,7 @@ async def _chat_phase(
                 tokens_in,
                 tokens_out,
             )
-            return parsed, usage
+            return parsed, _merge_usage(first_usage, usage)
         except (json.JSONDecodeError, ValueError, TypeError, *BACKGROUND_INFRA_ERRORS) as exc:
             logger.error(
                 "[ZhiHui] Planning LLM failed phase=%s elapsed=%.1fs err=%s",
@@ -526,6 +530,7 @@ async def plan_lesson_from_outline(
     organization_id: Optional[int] = None,
     model: Optional[str] = None,
     on_progress: Optional[PlanningProgressCallback] = None,
+    request_type: str = "mind_classroom_lesson_plan",
 ) -> tuple[dict[str, Any], Optional[dict[str, Any]]]:
     """
     Run branch-scoped lesson planner: open → each branch → close.
@@ -570,6 +575,7 @@ async def plan_lesson_from_outline(
         parse_fn=parse_open_phase_json,
         phase_label="open",
         settings=settings,
+        request_type=request_type,
     )
     usage_total = _merge_usage(usage_total, open_usage)
     style_seed = str(open_plan.get("style_seed") or "").strip()
@@ -609,6 +615,7 @@ async def plan_lesson_from_outline(
             parse_fn=partial(parse_develop_phase_json, focus_branch=focus),
             phase_label=f"develop[{index + 1}/{branch_total}]",
             settings=settings,
+            request_type=request_type,
         )
         usage_total = _merge_usage(usage_total, branch_usage)
         batches.append(develop_batch)
@@ -638,6 +645,7 @@ async def plan_lesson_from_outline(
         parse_fn=parse_close_phase_json,
         phase_label="close",
         settings=settings,
+        request_type=request_type,
     )
     usage_total = _merge_usage(usage_total, close_usage)
     batches.append(close_batch)

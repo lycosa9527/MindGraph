@@ -8,12 +8,10 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 import { Delete } from '@element-plus/icons-vue'
 
-import { TrendingUp } from '@lucide/vue'
 import type { Chart as ChartInstance } from 'chart.js'
 
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
-import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
@@ -460,7 +458,7 @@ async function renderChart(data: {
     inputLabel: t('admin.inputTokens'),
     outputLabel: t('admin.outputTokens'),
     existingInstance: chartInstance,
-    colorScheme: props.type === 'org' ? 'dark' : 'light',
+    colorScheme: 'dark',
   })
   chartInstance = result.instance
   chartHasData.value = result.hasData
@@ -1118,76 +1116,97 @@ onBeforeUnmount(() => {
     </template>
   </el-dialog>
 
-  <SwissGlassDialog
+  <el-dialog
     v-else
     :model-value="visible"
-    :ribbon="t('swissGlass.hero.adminTrend.ribbon')"
-    ribbon-key="swissGlass.hero.adminTrend.ribbon"
-    :title="t('swissGlass.hero.adminTrend.title')"
-    title-key="swissGlass.hero.adminTrend.title"
-    :line1="t('swissGlass.hero.adminTrend.line1')"
-    line1-key="swissGlass.hero.adminTrend.line1"
-    :line2="userName"
-    :icon="TrendingUp"
+    class="school-settings-dialog mindbot-settings-dialog mindbot-swiss-dialog admin-geek-trend-dialog admin-user-trend-dialog"
     width="min(760px, 94vw)"
-    dialog-class="admin-user-trend-swiss school-settings-dialog"
+    destroy-on-close
+    append-to-body
+    align-center
+    modal-class="mindbot-swiss-backdrop"
+    :show-close="true"
     @update:model-value="(v: boolean) => emit('update:visible', v)"
     @close="handleClose"
   >
-    <div class="admin-user-trend-swiss__stack">
-      <div
-        class="admin-swiss-segmented admin-swiss-segmented--block"
-        role="radiogroup"
-        :aria-label="t('admin.trendUserTokens')"
-      >
-        <button
-          v-for="opt in userDialogTabOptions"
-          :key="opt.value"
-          type="button"
-          role="radio"
-          class="admin-swiss-segment"
-          :class="{ 'is-active': userDialogTab === opt.value }"
-          :aria-checked="userDialogTab === opt.value"
-          @click="userDialogTab = opt.value"
+    <template #header>
+      <div class="mindbot-swiss-header mindbot-config-header">
+        <span class="mindbot-swiss-header__glyph">◇</span>
+        <span class="mindbot-swiss-header__title"><I18nText k="admin.trendUserTokens" /></span>
+        <span
+          v-if="userName"
+          class="mindbot-swiss-header__divider"
+          aria-hidden="true"
+          >·</span
         >
-          <I18nText :k="opt.labelKey" />
-        </button>
+        <span
+          v-if="userName"
+          class="mindbot-swiss-header__note"
+          >{{ userName }}</span
+        >
       </div>
-      <AdminUserTokenUsageTab
-        v-show="userDialogTab === 'usage'"
-        ref="userTokenTabRef"
-        class="user-trend-dialog-pane"
-        :chart-loading="chartLoading"
-        :chart-has-data="chartHasData"
-        :period="period"
-        :period-cards="periodCards"
-        @switchPeriod="switchPeriod"
+    </template>
+    <div class="mindbot-config-body">
+      <div
+        class="mindbot-config-scanlines"
+        aria-hidden="true"
       />
-      <AdminUserActivityTab
-        v-if="userDialogTab === 'activity'"
-        class="user-trend-dialog-pane"
-        :user-id="userId"
-        :can-load="visible && userDialogTab === 'activity'"
-      />
+      <div class="mindbot-swiss-form-wrap admin-user-trend-stack">
+        <div
+          class="admin-swiss-segmented admin-swiss-segmented--block"
+          role="radiogroup"
+          :aria-label="t('admin.trendUserTokens')"
+        >
+          <button
+            v-for="opt in userDialogTabOptions"
+            :key="opt.value"
+            type="button"
+            role="radio"
+            class="admin-swiss-segment"
+            :class="{ 'is-active': userDialogTab === opt.value }"
+            :aria-checked="userDialogTab === opt.value"
+            @click="userDialogTab = opt.value"
+          >
+            <I18nText :k="opt.labelKey" />
+          </button>
+        </div>
+        <AdminUserTokenUsageTab
+          v-show="userDialogTab === 'usage'"
+          ref="userTokenTabRef"
+          class="user-trend-dialog-pane"
+          :chart-loading="chartLoading"
+          :chart-has-data="chartHasData"
+          :period="period"
+          :period-cards="periodCards"
+          @switchPeriod="switchPeriod"
+        />
+        <AdminUserActivityTab
+          v-if="userDialogTab === 'activity'"
+          class="user-trend-dialog-pane"
+          :user-id="userId"
+          :can-load="visible && userDialogTab === 'activity'"
+        />
+      </div>
     </div>
     <template #footer>
-      <div class="swiss-glass-footer">
+      <div class="mindbot-swiss-footer">
         <button
           type="button"
-          class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary min-w-22"
+          class="mindbot-swiss-footer__close"
           @click="close"
         >
           <I18nText k="common.close" />
         </button>
       </div>
     </template>
-  </SwissGlassDialog>
+  </el-dialog>
 </template>
 
 <style>
 @import '@/styles/admin-mindbot-swiss-dialog-chrome.css';
 @import '@/styles/admin-school-modal-content.css';
-@import '@/styles/admin-user-trend-swiss.css';
+@import '@/styles/admin-swiss-segmented.css';
+@import '@/styles/admin-geek-trend-dialog.css';
 
 @media (max-width: 640px) {
   .el-dialog.school-settings-dialog.mindbot-swiss-dialog {

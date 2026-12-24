@@ -30,6 +30,7 @@ _ACTION_TO_MODULE: dict[str, str] = {
     "export_diagram": "canvas",
     "canvas_translate": "canvas",
     "mindmap_node_explain": "canvas",
+    "mindmap_node_image": "canvas",
     "relationship_labels": "canvas",
     "autocomplete": "canvas",
     "chat_turn": "mindmate",
@@ -55,6 +56,7 @@ _TOKEN_TYPE_TO_MODULE: dict[str, str] = {
     "ai_brainstorm": "canvas",
     "inline_recommendations": "canvas",
     "mindmap_node_explain": "canvas",
+    "mindmap_node_image": "canvas",
     "mindmate": "mindmate",
     "kitty_agent_loop": "kitty",
     "one_sentence_chat": "kitty",
@@ -78,6 +80,21 @@ _TOKEN_TYPE_TO_MODULE: dict[str, str] = {
     "mind_classroom_wan_batch": "zhihui",
     "kitty_agent_loop_map_gen": "kitty",
     "kitty_agent_loop_audit": "kitty",
+    "diagram_optimize": "canvas",
+    "clip_lesson_analysis": "knowledge",
+    "clip_lesson_asr": "knowledge",
+    "reply_docx_title": "mindmate",
+    "extension_video_teaching_design": "knowledge",
+    "canvas_asr": "canvas",
+    "canvas_live_translate": "canvas",
+    "kitty_asr": "kitty",
+    "knowledge_ocr": "knowledge",
+    "knowledge_file_asr": "knowledge",
+    "knowledge_embed": "knowledge",
+    "kitty_tts": "kitty",
+    "zhihui_teacher_tts": "zhihui",
+    "course_voiceover": "knowledge",
+    "canvas_vision": "canvas",
 }
 
 DINGTALK_ENDPOINT_MARK = "generate_dingtalk"
@@ -127,7 +144,7 @@ def resolve_token_module(
 ) -> Optional[str]:
     """Map token_usage request_type and endpoint to a catalog module."""
     path_key = (endpoint_path or "").strip().lower()
-    if DINGTALK_ENDPOINT_MARK in path_key:
+    if DINGTALK_ENDPOINT_MARK in path_key or "mindbot" in path_key:
         return "dingtalk"
     type_key = (request_type or "").strip().lower()
     if type_key == "node_palette":

@@ -42,6 +42,8 @@ interface FeatureFlagsResponse {
   feature_dingtalk_login: boolean
   feature_word_addin: boolean
   feature_thinking_coins: boolean
+  feature_mcp_http?: boolean
+  feature_concept_map?: boolean
   captcha_provider?: 'legacy' | 'tsec'
   tencent_captcha_app_id?: string
   workshop_chat_preview_org_ids: number[]
@@ -86,6 +88,8 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
       feature_dingtalk_login: false,
       feature_word_addin: false,
       feature_thinking_coins: false,
+      feature_mcp_http: false,
+      feature_concept_map: false,
       captcha_provider: 'legacy',
       tencent_captcha_app_id: '',
       workshop_chat_preview_org_ids: [],
@@ -155,6 +159,8 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
           feature_dingtalk_login: raw.feature_dingtalk_login ?? false,
           feature_word_addin: raw.feature_word_addin ?? false,
           feature_thinking_coins: raw.feature_thinking_coins ?? false,
+          feature_mcp_http: raw.feature_mcp_http ?? false,
+          feature_concept_map: raw.feature_concept_map ?? false,
           captcha_provider: raw.captcha_provider === 'tsec' ? 'tsec' : 'legacy',
           tencent_captcha_app_id: raw.tencent_captcha_app_id ?? '',
           feature_mind_classroom_slide_deck: raw.feature_mind_classroom_slide_deck ?? false,
@@ -249,6 +255,10 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
     return flags.value?.feature_student_learning_space ?? true
   }
 
+  function getFeatureConceptMap(): boolean {
+    return flags.value?.feature_concept_map ?? false
+  }
+
   /** True after a successful /api/config/features response (not the all-off fallback). */
   function hasLiveFeatureFlags(): boolean {
     return lastFetchTime.value > 0
@@ -310,6 +320,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
     getFeatureClipTeaching,
     getFeatureAiCourseResource,
     getFeatureStudentLearningSpace,
+    getFeatureConceptMap,
     hasLiveFeatureFlags,
     getFeatureMarkets,
     getFeatureMindbot,

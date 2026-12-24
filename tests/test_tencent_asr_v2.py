@@ -193,7 +193,7 @@ def test_load_credentials_requires_explicit_app_id(monkeypatch: Any) -> None:
     monkeypatch.delenv("TENCENT_ASR_APP_ID", raising=False)
     monkeypatch.delenv("TENCENT_ASR_SECRET_ID", raising=False)
     monkeypatch.delenv("TENCENT_ASR_SECRET_KEY", raising=False)
-    monkeypatch.setenv("COS_BUCKET", "mindgraph-1356113246")
+    monkeypatch.setenv("COS_BUCKET", "mindgraph-1400000000")
     monkeypatch.setenv("TENCENT_SMS_SECRET_ID", "sms-id")
     monkeypatch.setenv("TENCENT_SMS_SECRET_KEY", "sms-key")
     try:
@@ -206,13 +206,13 @@ def test_load_credentials_requires_explicit_app_id(monkeypatch: Any) -> None:
 
 def test_load_credentials_reuses_sms_secret_pair(monkeypatch: Any) -> None:
     """SecretId/Key reuse the SMS CAM pair; AppID is only TENCENT_ASR_APP_ID."""
-    monkeypatch.setenv("TENCENT_ASR_APP_ID", "1356113246")
+    monkeypatch.setenv("TENCENT_ASR_APP_ID", "1400000000")
     monkeypatch.delenv("TENCENT_ASR_SECRET_ID", raising=False)
     monkeypatch.delenv("TENCENT_ASR_SECRET_KEY", raising=False)
     monkeypatch.setenv("TENCENT_SMS_SECRET_ID", "sms-id")
     monkeypatch.setenv("TENCENT_SMS_SECRET_KEY", "sms-key")
     loaded = load_tencent_asr_credentials()
-    assert loaded.app_id == "1356113246"
+    assert loaded.app_id == "1400000000"
     assert loaded.secret_id == "sms-id"
     assert loaded.secret_key == "sms-key"
 
@@ -356,7 +356,7 @@ def test_diarization_flag_parsing() -> None:
 
 
 def _unit_asr_credentials() -> TencentAsrCredentials:
-    return TencentAsrCredentials(app_id="1356113246", secret_id="id", secret_key="key")
+    return TencentAsrCredentials(app_id="1400000000", secret_id="id", secret_key="key")
 
 
 @pytest.mark.asyncio

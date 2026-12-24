@@ -6,6 +6,7 @@ import asyncio
 import hashlib
 import json
 import logging
+import time
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -23,13 +24,18 @@ from services.features.clip_lessons import storage
 from services.features.clip_lessons.analysis_media import AudioRanges, staged_audio
 from services.features.clip_lessons.catalog import org_lesson_id
 from services.features.clip_lessons.errors import ClipLessonError
+from services.features.media_usage import (
+    assert_user_media_budget,
+    audio_proxy_tokens,
+    settle_media_usage,
+)
 from services.features.clip_lessons.lessons import check_source, get_visible_lesson, lock_lesson
 from services.features.clip_lessons.sequence import load_slices
 from services.features.vod.catalog import VodCatalogError
 from services.features.vod.vod_api import TencentVodApiError
 from services.knowledge.audio_transcription import TranscriptionFailed
 from services.utils import tencent_cos_client as cos
-from services.utils.error_types import LLM_CALL_FAILURES, SQLAlchemyError
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS, LLM_CALL_FAILURES, SQLAlchemyError
 from utils.db.rls_context import RlsContext, scoped_rls_context
 from utils.db.session_open import system_rls_session
 
@@ -206,6 +212,10 @@ async def start_analysis(
     ranges = await _ranges(db, lesson.id)
     if not ranges:
         raise ClipLessonError("sequence_empty", 409)
+    org_id = getattr(user, "organization_id", None)
+    scoped_org = int(org_id) if org_id is not None else None
+    await assert_user_media_budget(int(user.id), scoped_org, "clip_lesson_asr")
+    await assert_user_media_budget(int(user.id), scoped_org, "clip_lesson_analysis")
     async with scoped_rls_context(db, RlsContext.system_bootstrap()):
         result = await _claim(db, user, lesson, ranges)
     await db.commit()
@@ -256,11 +266,38 @@ async def _transcribe(job: AnalysisJob) -> providers.Items:
         return await providers.collect_audio(task_id)
 
 
+async def _settle_clip_asr(job: AnalysisJob, cues: providers.Items, started: float) -> None:
+    """Record clip-lesson ASR from cue duration and transcript length."""
+    last_end_ms = 0
+    transcript_chars = 0
+    for cue in cues:
+        end_ms = cue.get("end_ms")
+        if isinstance(end_ms, int) and end_ms > last_end_ms:
+            last_end_ms = end_ms
+        transcript_chars += len(str(cue.get("text") or ""))
+    usage = audio_proxy_tokens(max(1.0, last_end_ms / 1000.0), transcript_chars)
+    try:
+        await settle_media_usage(
+            user_id=job.user_id,
+            organization_id=job.organization_id,
+            request_type="clip_lesson_asr",
+            model_alias="qwen-audio-3.1-asr-flash-filetrans",
+            usage_data=usage,
+            endpoint_path="/api/clip-lessons/{lesson_id}/analysis",
+            response_time=max(0.0, time.monotonic() - started),
+            bill_coins=True,
+        )
+    except (*BACKGROUND_INFRA_ERRORS, SQLAlchemyError) as exc:
+        logger.warning("Clip analysis ASR usage record failed lesson=%s: %s", job.lesson_id, exc)
+
+
 async def _generate(job: AnalysisJob) -> None:
     """Checkpoint paid results before publishing, so upload failures need only a retry."""
     cues = job.cues
     if not cues:
+        asr_started = time.monotonic()
         cues = await _transcribe(job)
+        await _settle_clip_asr(job, cues, asr_started)
         await _checkpoint(job, cues=cues, task_id=None)
     persist = not storage.uses_local_disk()
     if persist:

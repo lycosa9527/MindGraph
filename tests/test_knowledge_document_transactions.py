@@ -296,6 +296,7 @@ async def test_retry_only_follows_an_owned_failure(owned: bool) -> None:
     session.__aenter__.return_value = db
     with (
         patch("tasks.knowledge_space_tasks.rls_async_session", return_value=session),
+        patch("tasks.knowledge_space_tasks.assert_user_media_budget", new=AsyncMock()),
         patch.object(KnowledgeSpaceService, "process_document", side_effect=OSError("lost upload")) as process,
         patch("tasks.knowledge_space_tasks.release_attempt", return_value=owned) as release,
     ):

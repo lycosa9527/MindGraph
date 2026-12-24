@@ -211,7 +211,8 @@ export default {
   'canvas.optimize.title': '一键优化',
   'canvas.optimize.lead': '以当前图里的内容为修改起点，选择优化方式后再改这张图。',
   'canvas.optimize.policy.structure': '梳理结构',
-  'canvas.optimize.policy.structureDesc': '只在同一层调整顺序和分组，不改写文字，不增删或合并节点。',
+  'canvas.optimize.policy.structureDesc':
+    '只在同一层调整顺序和分组，不改写文字，不增删或合并节点。',
   'canvas.optimize.policy.content': '优化表述',
   'canvas.optimize.policy.contentDesc': '只对原句去重、合并、压缩、调序和改写长句，不新增知识点。',
   'canvas.optimize.constraintsTitle': '修改约束',
@@ -644,6 +645,8 @@ export default {
   'canvas.floatingToolbar.typography': '排版',
   'canvas.floatingToolbar.explain': '节点解释',
   'canvas.floatingToolbar.explainNeedsConfirm': '请先确认节点内容',
+  'canvas.floatingToolbar.generateImage': '生成图片',
+  'canvas.floatingToolbar.generateImageNeedsNode': '请先填写节点内容',
   'canvas.floatingToolbar.fontDefault': '默认字体',
   'canvas.floatingToolbar.fontSimSun': '宋体',
   'canvas.floatingToolbar.fontKaiTi': '楷体',
@@ -1089,6 +1092,13 @@ export default {
   'canvas.mindMapOneSentence.scopeDivergenceHint':
     '手机 Kitty 打开了另一张导图。请在手机上同步，或在此打开那张导图。',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': '请在手机 Kitty 中输入…',
+  'canvas.nodeGenerateImage.promptTemplate':
+    '用户正在绘制一张{diagram}，主题是「{topic}」，分支包括：{branches}。现在用户要为节点「{node}」生成一张配图。请生成一张适合作为该节点插图的教学图片，画面聚焦该节点含义，不要在图中出现文字。',
+  'canvas.nodeGenerateImage.promptNoBranches':
+    '用户正在绘制一张{diagram}，主题是「{topic}」。现在用户要为节点「{node}」生成一张配图。请生成一张适合作为该节点插图的教学图片，画面聚焦该节点含义，不要在图中出现文字。',
+  'canvas.nodeGenerateImage.generating': '正在生成图片…',
+  'canvas.nodeGenerateImage.failed': '暂时无法生成图片，请稍后再试。',
+  'canvas.nodeGenerateImage.applied': '已将图片添加到节点',
   'canvas.mindMapNodeExplain.titleFallback': '节点解释',
   'canvas.mindMapNodeExplain.requestFailed': '暂时无法解释，请稍后再试。',
   'canvas.mindMapNodeExplain.thinking': '思考中',

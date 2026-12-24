@@ -7,6 +7,7 @@ import { ref } from 'vue'
 import { Loading } from '@element-plus/icons-vue'
 
 import AdminSwissPeriodCard from '@/components/admin/swiss/AdminSwissPeriodCard.vue'
+import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage } from '@/composables'
 
 defineProps<{
@@ -28,13 +29,13 @@ defineExpose({ chartRef })
 </script>
 
 <template>
-  <div class="user-token-tab space-y-4">
+  <div class="user-token-tab school-token-tab space-y-4">
     <div
       v-if="chartLoading"
       class="flex justify-center items-center h-56"
     >
       <el-icon
-        class="is-loading text-[var(--swiss-muted)]"
+        class="is-loading admin-geek-trend-dialog__loading"
         :size="32"
       >
         <Loading />
@@ -43,48 +44,35 @@ defineExpose({ chartRef })
     <template v-else>
       <div
         v-if="!chartHasData"
-        class="flex justify-center items-center h-56 text-gray-500 dark:text-gray-400"
+        class="admin-geek-trend-dialog__empty flex justify-center items-center h-56"
       >
         <I18nText k="admin.trendChartNoData" />
       </div>
-      <template v-else>
-        <div class="relative h-56 min-h-[220px] w-full min-w-0">
-          <canvas
-            ref="chartRef"
-            class="block w-full h-full"
-          />
-        </div>
-        <div class="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3">
-          <AdminSwissPeriodCard
-            :label="t('admin.today')"
-            :value="periodCards.today"
-            :active="period === 'today'"
-            theme="storage"
-            @click="emit('switchPeriod', 'today')"
-          />
-          <AdminSwissPeriodCard
-            :label="t('admin.pastWeek')"
-            :value="periodCards.week"
-            :active="period === 'week'"
-            theme="storage"
-            @click="emit('switchPeriod', 'week')"
-          />
-          <AdminSwissPeriodCard
-            :label="t('admin.pastMonth')"
-            :value="periodCards.month"
-            :active="period === 'month'"
-            theme="storage"
-            @click="emit('switchPeriod', 'month')"
-          />
-          <AdminSwissPeriodCard
-            :label="t('admin.allTime')"
-            :value="periodCards.total"
-            :active="period === 'total'"
-            theme="storage"
-            @click="emit('switchPeriod', 'total')"
-          />
-        </div>
-      </template>
+      <div
+        v-else
+        class="school-modal-chart-panel relative h-56 min-h-[220px] w-full min-w-0"
+      >
+        <canvas
+          ref="chartRef"
+          class="block w-full h-full"
+        />
+      </div>
+      <div class="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-3">
+        <AdminSwissPeriodCard
+          v-for="item in [
+            { key: 'today' as const, label: t('admin.today'), value: periodCards.today },
+            { key: 'week' as const, label: t('admin.pastWeek'), value: periodCards.week },
+            { key: 'month' as const, label: t('admin.pastMonth'), value: periodCards.month },
+            { key: 'total' as const, label: t('admin.allTime'), value: periodCards.total },
+          ]"
+          :key="item.key"
+          :label="item.label"
+          :value="item.value"
+          :active="period === item.key"
+          theme="storage"
+          @click="emit('switchPeriod', item.key)"
+        />
+      </div>
     </template>
   </div>
 </template>

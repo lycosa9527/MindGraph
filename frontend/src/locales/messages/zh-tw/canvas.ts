@@ -645,6 +645,8 @@ export default {
   'canvas.floatingToolbar.typography': '排版',
   'canvas.floatingToolbar.explain': '節點解釋',
   'canvas.floatingToolbar.explainNeedsConfirm': '請先確認節點內容',
+  'canvas.floatingToolbar.generateImage': '生成圖片',
+  'canvas.floatingToolbar.generateImageNeedsNode': '請先填寫節點內容',
   'canvas.floatingToolbar.fontDefault': '默認字體',
   'canvas.floatingToolbar.fontSimSun': '宋體',
   'canvas.floatingToolbar.fontKaiTi': '楷體',
@@ -1091,6 +1093,13 @@ export default {
   'canvas.mindMapOneSentence.scopeDivergenceHint':
     '手機 Kitty 打開了另一張導圖。請在手機上同步，或在此打開那張導圖。',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': '請在手機 Kitty 中輸入…',
+  'canvas.nodeGenerateImage.promptTemplate':
+    '用戶正在繪製一張{diagram}，主題是「{topic}」，分支包括：{branches}。現在用戶要為節點「{node}」生成一張配圖。請生成一張適合作為該節點插圖的教學圖片，畫面聚焦該節點含義，不要在圖中出現文字。',
+  'canvas.nodeGenerateImage.promptNoBranches':
+    '用戶正在繪製一張{diagram}，主題是「{topic}」。現在用戶要為節點「{node}」生成一張配圖。請生成一張適合作為該節點插圖的教學圖片，畫面聚焦該節點含義，不要在圖中出現文字。',
+  'canvas.nodeGenerateImage.generating': '正在生成圖片…',
+  'canvas.nodeGenerateImage.failed': '暫時無法生成圖片，請稍後再試。',
+  'canvas.nodeGenerateImage.applied': '已將圖片添加到節點',
   'canvas.mindMapNodeExplain.titleFallback': '節點解釋',
   'canvas.mindMapNodeExplain.requestFailed': '暫時無法解釋，請稍後再試。',
   'canvas.mindMapNodeExplain.thinking': '思考中',

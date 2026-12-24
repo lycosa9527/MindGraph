@@ -32,12 +32,12 @@ def test_build_account_json_has_flat_and_env_keys() -> None:
     """Agent can read top-level keys or skills.entries.env."""
     text = build_account_json_text(
         "https://test.mindspringedu.com/",
-        "17801353751",
+        "13800000000",
         "mgat_unit_test_token",
     )
     payload = json.loads(text)
     assert payload["MINDGRAPH_BASE_URL"] == "https://test.mindspringedu.com"
-    assert payload["MINDGRAPH_ACCOUNT"] == "17801353751"
+    assert payload["MINDGRAPH_ACCOUNT"] == "13800000000"
     assert payload["MINDGRAPH_TOKEN"] == "mgat_unit_test_token"
     env = payload["skills"]["entries"]["mindgraph"]["env"]
     assert env["MINDGRAPH_TOKEN"] == "mgat_unit_test_token"

@@ -23,7 +23,7 @@ def test_sha256_hex() -> None:
 
 def test_cos_bucket_configured_rejects_env_example_placeholder() -> None:
     """Placeholder bucket names from env.example count as unset."""
-    assert tencent_cos_client.cos_bucket_configured("mindgraph-1356113246") is True
+    assert tencent_cos_client.cos_bucket_configured("mindgraph-1400000000") is True
     assert tencent_cos_client.cos_bucket_configured("your-bucket-name-appid") is False
     assert tencent_cos_client.cos_bucket_configured("") is False
 
@@ -41,13 +41,13 @@ def test_cos_custom_domain_normalizes_hostname() -> None:
 def test_cos_public_object_url_prefers_custom_domain_and_keeps_legacy_host() -> None:
     """Public links use the custom domain. The old virtual host still counts as ours."""
     with (
-        patch.object(tencent_cos_client, "COS_BUCKET", "mindgraph-1356113246"),
+        patch.object(tencent_cos_client, "COS_BUCKET", "mindgraph-1400000000"),
         patch.object(tencent_cos_client, "COS_REGION", "ap-beijing"),
         patch.object(tencent_cos_client, "COS_DOMAIN", "cosbucket.mindspringedu.com"),
     ):
         url = tencent_cos_client.cos_public_object_url("dev/avatars/users/7.png")
         assert url == "https://cosbucket.mindspringedu.com/dev/avatars/users/7.png"
-        legacy = "mindgraph-1356113246.cos.ap-beijing.myqcloud.com"
+        legacy = "mindgraph-1400000000.cos.ap-beijing.myqcloud.com"
         assert tencent_cos_client.cos_public_host_matches("cosbucket.mindspringedu.com") is True
         assert tencent_cos_client.cos_public_host_matches(legacy) is True
         assert tencent_cos_client.cos_public_host_matches("evil.example") is False
@@ -65,7 +65,7 @@ def test_build_cos_config_sets_custom_domain() -> None:
         patch.object(tencent_cos_client, "COS_SECRET_ID", "AKID"),
         patch.object(tencent_cos_client, "COS_SECRET_KEY", "secret"),
         patch.object(tencent_cos_client, "COS_REGION", "ap-beijing"),
-        patch.object(tencent_cos_client, "COS_BUCKET", "mindgraph-1356113246"),
+        patch.object(tencent_cos_client, "COS_BUCKET", "mindgraph-1400000000"),
         patch.object(tencent_cos_client, "COS_DOMAIN", "cosbucket.mindspringedu.com"),
         patch.object(tencent_cos_client, "CosConfig", side_effect=_capture),
     ):

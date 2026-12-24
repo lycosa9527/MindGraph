@@ -95,10 +95,10 @@ def test_workspace_mode_summary() -> None:
 def test_build_workspace_realtime_ws_url() -> None:
     """Realtime WebSocket uses the same workspace host as HTTP."""
     ws_base = build_realtime_ws_base(
-        workspace_id="llm-9b85qukeq1cjfa5l",
+        workspace_id="ws-test123",
         region="cn-beijing",
     )
-    assert ws_base == ("wss://llm-9b85qukeq1cjfa5l.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime")
+    assert ws_base == ("wss://ws-test123.cn-beijing.maas.aliyuncs.com/api-ws/v1/realtime")
 
 
 def test_explicit_realtime_ws_wins() -> None:
@@ -106,7 +106,7 @@ def test_explicit_realtime_ws_wins() -> None:
     explicit = "wss://custom.example/api-ws/v1/realtime"
     resolved = resolve_realtime_ws_base(
         explicit_url=explicit,
-        workspace_id="llm-9b85qukeq1cjfa5l",
+        workspace_id="ws-test123",
         region="cn-beijing",
     )
     assert resolved == explicit
@@ -123,10 +123,10 @@ def test_build_dashscope_inference_ws_url() -> None:
 
 def test_build_dashscope_headers_includes_workspace() -> None:
     """Model calls send X-DashScope-WorkSpace when workspace id is set."""
-    headers = build_dashscope_headers("sk-test", workspace_id="llm-9b85qukeq1cjfa5l")
+    headers = build_dashscope_headers("sk-test", workspace_id="ws-test123")
     assert headers["Authorization"] == "Bearer sk-test"
     assert headers["Content-Type"] == "application/json"
-    assert headers[WORKSPACE_HEADER] == "llm-9b85qukeq1cjfa5l"
+    assert headers[WORKSPACE_HEADER] == "ws-test123"
 
 
 def test_build_dashscope_headers_omits_workspace_when_unset() -> None:

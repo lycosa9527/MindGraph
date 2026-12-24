@@ -1,4 +1,5 @@
 import { eventBus } from '@/composables/core/useEventBus'
+import { abortCanvasNodeImageGeneration } from '@/composables/mindMap/canvasNodeImageGeneration'
 import {
   useConceptMapFocusReviewStore,
   useInlineRecommendationsStore,
@@ -18,6 +19,7 @@ export function applyCanvasHistoryNavigationSync(): void {
   useConceptMapFocusReviewStore().clear()
   useConceptMapRootConceptReviewStore().clear()
   useMindMapSubgraphPreviewStore().clear()
+  abortCanvasNodeImageGeneration()
   useDiagramTranslateUiStore().abortTranslate()
   eventBus.emit('diagram_brainstorm:streaming_stop_requested', {})
   eventBus.emit('ai_brainstorm:streaming_stop_requested', {})

@@ -65,8 +65,8 @@ def _effective_output_expr() -> ColumnElement:
     return sa_coalesce(MindbotUsageEvent.completion_tokens, 0)
 
 
-def _effective_total_expr() -> ColumnElement:
-    """Effective total expr."""
+def mindbot_effective_total_expr() -> ColumnElement:
+    """MindBot tokens, falling back to prompt + completion when total is empty."""
     return sa_coalesce(
         MindbotUsageEvent.total_tokens,
         sa_coalesce(MindbotUsageEvent.prompt_tokens, 0) + sa_coalesce(MindbotUsageEvent.completion_tokens, 0),
@@ -148,7 +148,7 @@ async def aggregate_mindbot_token_totals(
     stmt = select(
         sa_sum(_effective_input_expr()).label("input_tokens"),
         sa_sum(_effective_output_expr()).label("output_tokens"),
-        sa_sum(_effective_total_expr()).label("total_tokens"),
+        sa_sum(mindbot_effective_total_expr()).label("total_tokens"),
         sql_count(MindbotUsageEvent.id).label("request_count"),
     ).where(
         _mindbot_usage_filters(
@@ -176,7 +176,7 @@ async def mindbot_totals_for_org_ids(db: AsyncSession, org_ids: list[int]) -> di
             MindbotUsageEvent.organization_id,
             sa_sum(_effective_input_expr()).label("input_tokens"),
             sa_sum(_effective_output_expr()).label("output_tokens"),
-            sa_sum(_effective_total_expr()).label("total_tokens"),
+            sa_sum(mindbot_effective_total_expr()).label("total_tokens"),
             sql_count(MindbotUsageEvent.id).label("request_count"),
         )
         .where(_mindbot_usage_filters(), MindbotUsageEvent.organization_id.in_(org_ids))
@@ -206,7 +206,7 @@ async def aggregate_mindbot_tokens_by_org(
                 Organization.name,
                 sa_coalesce(sa_sum(_effective_input_expr()), 0).label("input_tokens"),
                 sa_coalesce(sa_sum(_effective_output_expr()), 0).label("output_tokens"),
-                sa_coalesce(sa_sum(_effective_total_expr()), 0).label("total_tokens"),
+                sa_coalesce(sa_sum(mindbot_effective_total_expr()), 0).label("total_tokens"),
                 sa_coalesce(sql_count(MindbotUsageEvent.id), 0).label("request_count"),
             )
             .select_from(MindbotUsageEvent)
@@ -253,7 +253,7 @@ async def aggregate_mindbot_tokens_by_linked_user(
             MindbotUsageEvent.linked_user_id,
             sa_sum(_effective_input_expr()).label("input_tokens"),
             sa_sum(_effective_output_expr()).label("output_tokens"),
-            sa_sum(_effective_total_expr()).label("total_tokens"),
+            sa_sum(mindbot_effective_total_expr()).label("total_tokens"),
             sql_count(MindbotUsageEvent.id).label("request_count"),
         )
         .where(filters, MindbotUsageEvent.linked_user_id.isnot(None))
@@ -380,7 +380,7 @@ async def aggregate_mindbot_tokens_by_date(
     stmt = (
         select(
             usage_day.label("date"),
-            sa_sum(_effective_total_expr()).label("total_tokens"),
+            sa_sum(mindbot_effective_total_expr()).label("total_tokens"),
             sa_sum(_effective_input_expr()).label("input_tokens"),
             sa_sum(_effective_output_expr()).label("output_tokens"),
         )
@@ -413,7 +413,7 @@ async def aggregate_mindbot_tokens_by_hour(
     stmt = (
         select(
             hour_bucket.label("datetime"),
-            sa_sum(_effective_total_expr()).label("total_tokens"),
+            sa_sum(mindbot_effective_total_expr()).label("total_tokens"),
             sa_sum(_effective_input_expr()).label("input_tokens"),
             sa_sum(_effective_output_expr()).label("output_tokens"),
         )

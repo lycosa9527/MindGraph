@@ -28,6 +28,7 @@ import {
 } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import { showsNodeFloatingAiSubgraph } from '@/canvas-ribbon/nodeFloatingAiSubgraph'
 import { CanvasNodeFloatingToolbar } from '@/components/canvas'
+import CanvasNodeImageGenerateRing from '@/components/canvas/CanvasNodeImageGenerateRing.vue'
 import CanvasWorksheetTextModal from '@/components/canvas/CanvasWorksheetTextModal.vue'
 import MindMapNodeExplainBubble from '@/components/canvas/MindMapNodeExplainBubble.vue'
 import MindMapNodeExplainResearchPanel from '@/components/canvas/MindMapNodeExplainResearchPanel.vue'
@@ -86,6 +87,10 @@ import {
   peekKittyPendingDesktopExplain,
   shouldFlushKittyPendingDesktopExplain,
 } from '@/composables/kitty/kittyPendingCanvasAction'
+import {
+  abortCanvasNodeImageGeneration,
+  useCanvasNodeImageGeneration,
+} from '@/composables/mindMap/canvasNodeImageGeneration'
 import { MIND_MAP_CANVAS_VARIANT_KEY } from '@/composables/mindMap/mindMapCanvasVariantKey'
 import {
   dragPracticeDropOnNode,
@@ -591,6 +596,8 @@ const {
   floatingToolbarAnchorId,
 })
 
+const { generatingNodeId: nodeImageGeneratingNodeId } = useCanvasNodeImageGeneration()
+
 const { isGenerating: subgraphGenerating, generateSubgraph } = useMindMapSubgraphSuggest()
 
 function runAiSubgraph(nodeId: string | null): void {
@@ -1055,6 +1062,7 @@ onUnmounted(() => {
   mobileTouchCleanup.value = null
   cleanupMouseSlash?.()
   cleanupMouseSlash = null
+  abortCanvasNodeImageGeneration()
 })
 
 defineExpose({
@@ -1242,6 +1250,11 @@ defineExpose({
       @close="closeContextMenu"
       @paste="handleContextMenuPaste"
       @add-concept="handleContextMenuAddConcept"
+    />
+
+    <CanvasNodeImageGenerateRing
+      :container-ref="canvasContainer"
+      :node-id="nodeImageGeneratingNodeId"
     />
 
     <MindMapNodeExplainBubble

@@ -13,7 +13,7 @@
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.13+-blue.svg" alt="Python"></a>
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-0.104+-green.svg" alt="FastAPI"></a>
   <a href="https://vuejs.org/"><img src="https://img.shields.io/badge/Vue-3.5+-42b883.svg" alt="Vue"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-5.180.292-brightgreen.svg" alt="Version"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Version-5.180.293-brightgreen.svg" alt="Version"></a>
 </p>
 
 ---
@@ -222,6 +222,7 @@ Notable feature flags (see `env.example` for full list):
 | `FEATURE_VOD` | `False` | Admin online video library |
 | `FEATURE_CLIP_TEACHING` | `False` | Sidebar clip teaching (切片式教学) |
 | `FEATURE_MARKETS` | `False` | Market catalog. Thinking-coin Alipay packs follow `FEATURE_THINKING_COINS`. |
+| `FEATURE_CONCEPT_MAP` | `False` | Concept maps (概念图). Off: gallery still shows the card; new blank canvases stay closed. |
 
 Kitty Agent stays on in every deployment. Full flag list: `config/features_config.py`.
 

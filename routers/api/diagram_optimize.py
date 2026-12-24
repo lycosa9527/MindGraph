@@ -7,6 +7,7 @@ Proprietary License
 """
 
 import logging
+import time
 from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -16,8 +17,12 @@ from config.database import get_async_db
 from models.domain.auth import User
 from models.requests.requests_diagram_optimize import DIAGRAM_OPTIMIZE_MODEL, OptimizeDiagramRequest
 from services.auth.thinking_coin.event_hub import mutation_to_footer
-from services.auth.thinking_coin.usage_wire import thinking_coin_post_llm_success_mutation
+from services.auth.thinking_coin.usage_wire import (
+    assert_llm_usage_budget,
+    thinking_coin_post_llm_success_mutation,
+)
 from services.diagram.optimize import DIAGRAM_OPTIMIZE_REQUEST_TYPE, optimize_diagram_spec
+from services.llm.manual_usage import record_manual_usage
 from services.infrastructure.http.error_handler import LLMServiceError
 from services.infrastructure.http.llm_http_errors import (
     is_passthrough_llm_error,
@@ -58,6 +63,8 @@ async def optimize_diagram(
     organization_id = (
         getattr(current_user, "organization_id", None) if current_user and hasattr(current_user, "id") else None
     )
+    if user_id is not None:
+        await assert_llm_usage_budget(user_id, organization_id, DIAGRAM_OPTIMIZE_REQUEST_TYPE)
 
     if current_user and hasattr(current_user, "id"):
         schedule_module_activity(
@@ -74,8 +81,9 @@ async def optimize_diagram(
             diagram_id=req.diagram_id,
         )
 
+    started = time.monotonic()
     try:
-        spec = await optimize_diagram_spec(
+        spec, usage_data = await optimize_diagram_spec(
             spec=req.spec,
             diagram_type=req.diagram_type,
             policy=req.policy,
@@ -102,12 +110,23 @@ async def optimize_diagram(
         "diagram_type": spec.get("type") or req.diagram_type,
         "model": DIAGRAM_OPTIMIZE_MODEL,
     }
+    snapshot = await record_manual_usage(
+        model_alias=DIAGRAM_OPTIMIZE_MODEL,
+        usage_data=usage_data,
+        request_type=DIAGRAM_OPTIMIZE_REQUEST_TYPE,
+        user_id=user_id,
+        organization_id=organization_id,
+        diagram_type=req.diagram_type,
+        endpoint_path="/api/canvas/optimize_diagram",
+        response_time=time.monotonic() - started,
+        success=True,
+    )
     if user_id is not None:
         mutation = await thinking_coin_post_llm_success_mutation(
             user_id,
             organization_id,
             DIAGRAM_OPTIMIZE_REQUEST_TYPE,
-            None,
+            snapshot,
         )
         footer = mutation_to_footer(mutation)
         if footer:

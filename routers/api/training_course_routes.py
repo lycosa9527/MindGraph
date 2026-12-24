@@ -11,6 +11,11 @@ from pydantic import BaseModel, Field
 
 from models.domain.auth import User
 from services.features.dashscope_tts import get_tts_service
+from services.features.media_usage import (
+    assert_media_usage_budget,
+    settle_media_usage,
+    tts_proxy_tokens,
+)
 from services.features.training.courses.constants import course_voice_id
 from services.features.training.courses.cover_image import generate_course_cover_png
 from services.features.training.courses.published import is_published, publish_course
@@ -305,6 +310,7 @@ async def synthesize_course_voiceover(
     tts = get_tts_service()
     if not tts.is_available():
         raise HTTPException(status_code=503, detail="TTS unavailable")
+    await assert_media_usage_budget(current_user, "course_voiceover")
     try:
         audio = await tts.synthesize_text(text, voice=found, rate=round(body.rate, 2))
     except BACKGROUND_INFRA_ERRORS as exc:
@@ -312,6 +318,16 @@ async def synthesize_course_voiceover(
         raise HTTPException(status_code=502, detail="TTS synthesis failed") from exc
     if not audio:
         raise HTTPException(status_code=502, detail="TTS returned no audio")
+    await settle_media_usage(
+        user_id=int(current_user.id),
+        organization_id=getattr(current_user, "organization_id", None),
+        request_type="course_voiceover",
+        model_alias="qwen3-tts-flash-realtime",
+        usage_data=tts_proxy_tokens(len(text)),
+        endpoint_path="/api/training/voiceover",
+        response_time=0.0,
+        bill_coins=True,
+    )
     return Response(
         content=audio,
         media_type="audio/mpeg",

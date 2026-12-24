@@ -120,7 +120,7 @@ def _mindmate_prefix_gap() -> StartupEnvGap | None:
         "MindMate user id",
         (
             error,
-            "  MINDMATE_DIFY_USER_PREFIX=dev_roy",
+            "  MINDMATE_DIFY_USER_PREFIX=dev_alice",
             "  A school install uses a stable name, such as bayi.",
             "  Leave the value unchanged after chats exist under it.",
         ),

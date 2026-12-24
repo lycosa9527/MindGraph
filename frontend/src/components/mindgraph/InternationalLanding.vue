@@ -522,7 +522,7 @@ onMounted(() => {
             :key="item.type"
           >
             <I18nTooltip
-              v-if="item.comingSoon"
+              v-if="isLandingDiagramComingSoon(item.type)"
               k="landing.diagramGrid.comingSoon"
               :trigger="['hover', 'click']"
             >

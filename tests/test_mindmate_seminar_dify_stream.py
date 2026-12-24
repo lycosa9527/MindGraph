@@ -41,6 +41,15 @@ def seminar_generation_session():
             new_callable=AsyncMock,
             return_value="zh",
         ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.seminar_mindmate_budget_error",
+            new_callable=AsyncMock,
+            return_value=None,
+        ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.record_seminar_mindmate_usage",
+            new_callable=AsyncMock,
+        ),
     ):
         yield register
 

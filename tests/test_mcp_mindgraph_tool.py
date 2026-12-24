@@ -45,7 +45,7 @@ def test_auth_headers_require_mgat() -> None:
     ctx = _ctx_with_headers(
         {
             "Authorization": "Bearer not-mgat",
-            "X-MG-Account": "17801353751",
+            "X-MG-Account": "13800000000",
         }
     )
     with pytest.raises(ValueError, match="mgat_"):
@@ -68,14 +68,14 @@ def test_auth_headers_forward_request_id_and_client() -> None:
     ctx = _ctx_with_headers(
         {
             "Authorization": "Bearer mgat_abc",
-            "X-MG-Account": "17801353751",
+            "X-MG-Account": "13800000000",
             "X-MG-Client": "openclaw",
             "X-Request-Id": "req-1",
         }
     )
     headers = cast(dict[str, Any], _auth_headers_from_context(ctx))
     assert headers["Authorization"] == "Bearer mgat_abc"
-    assert headers["X-MG-Account"] == "17801353751"
+    assert headers["X-MG-Account"] == "13800000000"
     assert headers["X-MG-Client"] == "openclaw"
     assert headers["X-Request-Id"] == "req-1"
     assert "X-Forwarded-For" not in headers
@@ -87,7 +87,7 @@ def test_auth_headers_default_mg_client_and_request_id() -> None:
     ctx = _ctx_with_headers(
         {
             "authorization": "Bearer mgat_abc",
-            "x-mg-account": "17801353751",
+            "x-mg-account": "13800000000",
         }
     )
     headers = cast(dict[str, Any], _auth_headers_from_context(ctx))

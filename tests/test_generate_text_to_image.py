@@ -142,10 +142,11 @@ def test_generate_text_to_image_success_markdown() -> None:
         ),
         patch.object(image_generation, "schedule_module_activity"),
         patch.object(image_generation, "schedule_user_usage_activity"),
+        patch.object(image_generation, "settle_media_usage", new=AsyncMock()),
         patch.object(
             image_generation,
-            "get_token_tracker",
-            return_value=MagicMock(track_usage=AsyncMock()),
+            "thinking_coins_apply_to_user",
+            new=AsyncMock(return_value=False),
         ),
         patch.object(
             image_generation,
@@ -304,10 +305,11 @@ async def test_generate_text_to_image_closes_rls_before_generation() -> None:
             "generate_and_store_image",
             new=AsyncMock(side_effect=_generate),
         ),
+        patch.object(image_generation, "settle_media_usage", new=AsyncMock()),
         patch.object(
             image_generation,
-            "get_token_tracker",
-            return_value=MagicMock(track_usage=AsyncMock()),
+            "thinking_coins_apply_to_user",
+            new=AsyncMock(return_value=False),
         ),
         patch.object(
             image_generation,

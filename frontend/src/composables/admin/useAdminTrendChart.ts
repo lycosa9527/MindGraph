@@ -92,6 +92,101 @@ export interface AdminTrendChartPoint {
   value: number
   input?: number
   output?: number
+  effective?: number
+  total?: number
+}
+
+export type PlatformActivityTrendMetric = 'dau' | 'tpd' | 'tokens_per_dau' | 'effective_tpd_ratio'
+
+export function isPlatformActivityTrendMetric(
+  metric: string
+): metric is PlatformActivityTrendMetric {
+  return (
+    metric === 'dau' ||
+    metric === 'tpd' ||
+    metric === 'tokens_per_dau' ||
+    metric === 'effective_tpd_ratio'
+  )
+}
+
+function meanRecentTrendPoints(points: Array<{ value?: number }>, count: number): number {
+  const slice = points.slice(-count)
+  if (slice.length === 0) {
+    return 0
+  }
+  return slice.reduce((sum, point) => sum + (point.value ?? 0), 0) / slice.length
+}
+
+function formatRatioCard(effective: number, total: number): string {
+  if (total <= 0) {
+    return '—'
+  }
+  return `${((effective / total) * 100).toLocaleString(undefined, {
+    maximumFractionDigits: 1,
+    minimumFractionDigits: 0,
+  })}%`
+}
+
+export function platformActivityPeriodCards(
+  metric: PlatformActivityTrendMetric,
+  points: AdminTrendChartPoint[]
+): { today: string; week: string; month: string; total: string } {
+  if (metric === 'tpd') {
+    const formatWindow = (count: number | null): string => {
+      const slice = count == null ? points : points.slice(-count)
+      const total = slice.reduce((sum, point) => sum + (point.value ?? 0), 0)
+      return formatAdminTrendNumber(total)
+    }
+    return {
+      today: formatWindow(ADMIN_TREND_CARD_POINTS.today),
+      week: formatWindow(ADMIN_TREND_CARD_POINTS.week),
+      month: formatWindow(ADMIN_TREND_CARD_POINTS.month),
+      total: formatWindow(null),
+    }
+  }
+
+  if (metric === 'effective_tpd_ratio') {
+    const formatWindow = (count: number | null): string => {
+      const slice = count == null ? points : points.slice(-count)
+      const effective = slice.reduce((sum, point) => sum + (point.effective ?? 0), 0)
+      const total = slice.reduce((sum, point) => sum + (point.total ?? 0), 0)
+      return formatRatioCard(effective, total)
+    }
+    return {
+      today: formatWindow(ADMIN_TREND_CARD_POINTS.today),
+      week: formatWindow(ADMIN_TREND_CARD_POINTS.week),
+      month: formatWindow(ADMIN_TREND_CARD_POINTS.month),
+      total: formatWindow(null),
+    }
+  }
+
+  const formatMean = (count: number | null, digits: number): string => {
+    const value =
+      count == null
+        ? meanRecentTrendPoints(points, points.length)
+        : meanRecentTrendPoints(points, count)
+    if (points.length === 0) {
+      return '—'
+    }
+    return value.toLocaleString(undefined, {
+      maximumFractionDigits: digits,
+      minimumFractionDigits: 0,
+    })
+  }
+  const digits = metric === 'tokens_per_dau' ? 1 : 0
+  const todayValue = points.length ? (points[points.length - 1]?.value ?? 0) : null
+  return {
+    today:
+      todayValue == null
+        ? '—'
+        : todayValue.toLocaleString(undefined, {
+            maximumFractionDigits: digits,
+            minimumFractionDigits: 0,
+          }),
+    week: formatMean(ADMIN_TREND_CARD_POINTS.week, digits),
+    month: formatMean(ADMIN_TREND_CARD_POINTS.month, digits),
+    total: formatMean(null, digits),
+  }
 }
 
 export function formatAdminTrendNumber(num: number): string {
@@ -132,6 +227,7 @@ export async function renderAdminTrendLineChart(options: {
   outputLabel: string
   existingInstance: ChartInstance<'line'> | null
   colorScheme?: AdminTrendChartColorScheme
+  valueSuffix?: string
 }): Promise<{ instance: ChartInstance<'line'> | null; hasData: boolean }> {
   const {
     canvas,
@@ -142,6 +238,7 @@ export async function renderAdminTrendLineChart(options: {
     outputLabel,
     existingInstance,
     colorScheme = 'light',
+    valueSuffix = '',
   } = options
   const palette = ADMIN_TREND_CHART_PALETTES[colorScheme]
   releaseChartInstance(existingInstance)
@@ -242,7 +339,7 @@ export async function renderAdminTrendLineChart(options: {
           padding: 10,
           callbacks: {
             label: (ctx: TooltipItem<'line'>) =>
-              `${ctx.dataset.label}: ${formatAdminTrendNumber(Number(ctx.raw))}`,
+              `${ctx.dataset.label}: ${formatAdminTrendNumber(Number(ctx.raw))}${valueSuffix}`,
           },
         },
       },

@@ -42,12 +42,22 @@ from services.dify.output_language_inputs import account_output_language_for_use
 from services.knowledge import package_wiki_store as store
 from services.knowledge.wiki_spine import BoundSection, plan_spine_sections
 from services.llm import llm_service
+from services.redis.cache.redis_user_cache import user_cache
 from services.utils.error_types import JSON_PARSE_ERRORS
 from utils.prompt_locale import output_language_instruction
 
 logger = logging.getLogger(__name__)
 
 WIKI_REQUEST_TYPE = "knowledge_wiki"
+
+
+async def _organization_id_for_user(user_id: int) -> Optional[int]:
+    """School id for wiki token rows. Missing cache rows stay unscoped."""
+    user = await user_cache.get_by_id(int(user_id))
+    org_id = getattr(user, "organization_id", None) if user is not None else None
+    return int(org_id) if org_id is not None else None
+
+
 MAX_SOURCE_CHARS = 8000
 MAX_SECTION_INPUT_CHARS = 4000
 MAX_WIKI_PAGES = 30
@@ -81,6 +91,7 @@ async def compile_package_wiki(
 
     existing_index = store.read_index(user_id, package_id)
     language = await account_output_language_for_user_id(user_id)
+    organization_id = await _organization_id_for_user(user_id)
     source_title = _document_title(document)
     file_name = document.file_name or source_title
 
@@ -91,6 +102,7 @@ async def compile_package_wiki(
             doc_title=source_title,
             language=language,
             user_id=user_id,
+            organization_id=organization_id,
         )
         if pages:
             written = _apply_page_actions(user_id, package_id, document_id, existing_index, pages)
@@ -112,6 +124,7 @@ async def compile_package_wiki(
         document=document,
         existing_index=existing_index,
         language=language,
+        organization_id=organization_id,
         source_title=source_title,
         source_text=source_text,
     )
@@ -126,6 +139,7 @@ async def _compile_legacy_wiki(
     document: KnowledgeDocument,
     existing_index: List[Dict[str, Any]],
     language: str,
+    organization_id: Optional[int],
     source_title: str,
     source_text: str,
 ) -> bool:
@@ -149,6 +163,7 @@ async def _compile_legacy_wiki(
             max_tokens=2000,
             use_knowledge_base=False,
             user_id=user_id,
+            organization_id=organization_id,
             request_type=WIKI_REQUEST_TYPE,
         )
     except JSON_PARSE_ERRORS as exc:
@@ -176,6 +191,7 @@ async def _compile_spine_wiki_pages(
     doc_title: str,
     language: str,
     user_id: int,
+    organization_id: Optional[int],
 ) -> List[Dict[str, Any]]:
     """Summarize spine-bound sections and build wiki page payloads."""
     section_notes: List[Dict[str, str]] = []
@@ -196,6 +212,7 @@ async def _compile_spine_wiki_pages(
                 max_tokens=SECTION_SUMMARY_MAX_TOKENS,
                 use_knowledge_base=False,
                 user_id=user_id,
+                organization_id=organization_id,
                 request_type=WIKI_REQUEST_TYPE,
             )
         except JSON_PARSE_ERRORS as exc:
@@ -225,6 +242,7 @@ async def _compile_spine_wiki_pages(
             max_tokens=OVERVIEW_MAX_TOKENS,
             use_knowledge_base=False,
             user_id=user_id,
+            organization_id=organization_id,
             request_type=WIKI_REQUEST_TYPE,
         )
     except JSON_PARSE_ERRORS as exc:

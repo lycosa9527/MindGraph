@@ -142,8 +142,8 @@ async def optimize_diagram_spec(
     user_id: Optional[int],
     organization_id: Optional[int],
     endpoint_path: str,
-) -> Dict[str, Any]:
-    """Call qwen3.8-flash and return a constrained native diagram spec."""
+) -> tuple[Dict[str, Any], Dict[str, Any]]:
+    """Call qwen3.8-flash and return a constrained native diagram spec plus usage."""
     _ensure_spec_size(spec)
     slug = normalize_diagram_type_slug(diagram_type)
     output_language = resolve_output_language(language, "zh")
@@ -157,7 +157,7 @@ async def optimize_diagram_spec(
     labels = collect_spec_labels(spec)
     max_tokens = min(8192, max(4000, 80 * max(len(labels), 1) + 2000))
     try:
-        raw = await llm_service.chat(
+        raw, usage = await llm_service.chat_with_usage(
             prompt=user_message,
             system_message=system_message,
             model=DIAGRAM_OPTIMIZE_MODEL,
@@ -174,6 +174,7 @@ async def optimize_diagram_spec(
             enable_thinking=False,
             thinking_coin_mode=THINKING_COIN_MODE_BATCH_INNER,
         )
+        usage_data = usage if isinstance(usage, dict) else {}
     except LLM_CALL_FAILURES:
         logger.exception("[DiagramOptimize] llm chat failed model=%s", DIAGRAM_OPTIMIZE_MODEL)
         raise
@@ -199,7 +200,7 @@ async def optimize_diagram_spec(
         visible = guard_user_visible(projected)
         if not isinstance(visible, dict):
             raise ValueError("invalid_optimized_spec")
-        return visible
+        return visible, usage_data
     guarded = guard_optimized_map(
         extracted,
         original_spec=spec,
@@ -224,4 +225,4 @@ async def optimize_diagram_spec(
     visible = guard_user_visible(constrained)
     if not isinstance(visible, dict):
         raise ValueError("invalid_optimized_spec")
-    return visible
+    return visible, usage_data

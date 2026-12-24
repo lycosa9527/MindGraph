@@ -21,6 +21,7 @@ from services.knowledge.package_rag_scope import PackageRagScope
 from services.knowledge.section_query import parse_section_hint
 from services.knowledge.vibeflow_rrf import reciprocal_rank_fusion
 from services.knowledge.vibeflow_store import load_package_manifest, read_object_text
+from services.features.media_usage import schedule_query_embed_usage
 from services.knowledge.vibeflow_vectors import embed_branch_query, query_similar_keys
 
 logger = logging.getLogger(__name__)
@@ -87,6 +88,7 @@ def vector_section_entries(
     vector = embed_branch_query(query)
     if not vector:
         return []
+    schedule_query_embed_usage(user_id)
     by_key = {str(entry.get("key") or ""): entry for entry in entries}
     found: List[Dict[str, Any]] = []
     for key in query_similar_keys(user_id, package_id, vector):

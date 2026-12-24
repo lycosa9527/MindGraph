@@ -19,13 +19,18 @@ from models.requests.requests_t2i import DEFAULT_IMAGE_MODEL, GenerateTextToImag
 from repositories.zhihui_repo import ZhihuiConversationRepository, ZhihuiGenerationRepository
 from routers.api.helpers import build_public_zhihui_asset_url, generate_signed_url
 from services.admin.user_usage_activity import schedule_user_usage_activity
+from services.auth.thinking_coin.usage_wire import thinking_coins_apply_to_user
 from services.diagram.dify_user_resolve import (
     conversation_id_from_request,
     resolve_diagram_save_identity,
 )
+from services.features.media_usage import (
+    image_batch_usage,
+    merge_enhance_and_image_usage,
+    settle_media_usage,
+)
 from services.monitoring.activity_stream import get_activity_stream_service
 from services.monitoring.module_activity import schedule_module_activity
-from services.redis.redis_token_buffer import get_token_tracker
 from services.infrastructure.http.error_handler import (
     LLMAccessDeniedError,
     LLMContentFilterError,
@@ -157,31 +162,21 @@ async def generate_text_to_image(
             api_key_id=api_key_id,
         )
 
-        # Always record a TokenUsage row so admin 外端API image counts stay accurate
-        # even when K12 prompt enhancement is skipped (zero LLM tokens).
-        usage_data = result.usage_data or {}
-        input_tokens = usage_data.get("prompt_tokens") or usage_data.get("input_tokens") or 0
-        output_tokens = usage_data.get("completion_tokens") or usage_data.get("output_tokens") or 0
-        total_tokens = usage_data.get("total_tokens")
-        if total_tokens is None:
-            total_tokens = int(input_tokens) + int(output_tokens)
-        total_tokens_int = int(total_tokens)
+        # Coin users already inserted prompt-enhance tokens in chat_with_usage.
+        # Paid users need enhance tokens plus the image-generation proxy.
         try:
-            token_tracker = get_token_tracker()
-            await token_tracker.track_usage(
-                model_alias="qwen",
-                input_tokens=int(input_tokens),
-                output_tokens=int(output_tokens),
-                total_tokens=total_tokens_int,
-                request_type="t2i_generation",
-                diagram_type=None,
+            coins_user = await thinking_coins_apply_to_user(user_id, organization_id)
+            usage_data = image_batch_usage(None, 1) if coins_user else merge_enhance_and_image_usage(result.usage_data)
+            await settle_media_usage(
                 user_id=user_id,
                 organization_id=organization_id,
-                api_key_id=api_key_id,
+                request_type="t2i_generation",
+                model_alias="qwen-image",
+                usage_data=usage_data,
                 endpoint_path="/api/generate-text-to-image",
-                conversation_id=conversation_id,
                 response_time=time.time() - start_time,
-                success=True,
+                conversation_id=conversation_id,
+                api_key_id=api_key_id,
             )
         except BACKGROUND_INFRA_ERRORS as exc:
             logger.warning("[T2I] Token tracking failed (non-critical): %s", exc)
@@ -249,7 +244,7 @@ async def generate_text_to_image(
                 title=(result.original_prompt[:50].strip() or "Image"),
                 prompt_preview=result.original_prompt,
                 conversation_id=conversation_id,
-                total_tokens=total_tokens_int,
+                total_tokens=merge_enhance_and_image_usage(result.usage_data)["total_tokens"],
             )
 
         logger.info(

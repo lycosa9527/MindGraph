@@ -7,18 +7,17 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { Connection, Document, Loading, TrendCharts, User } from '@element-plus/icons-vue'
 
-import { Settings2 } from '@lucide/vue'
 import type { Chart as ChartInstance } from 'chart.js'
 
+import AdminGeekTrendDialog from '@/components/admin/AdminGeekTrendDialog.vue'
+import AdminPlatformActivityKpiRow from '@/components/admin/AdminPlatformActivityKpiRow.vue'
 import AdminTokenOverviewRow from '@/components/admin/AdminTokenOverviewRow.vue'
 import AdminTokenUsageByServicePanel from '@/components/admin/AdminTokenUsageByServicePanel.vue'
 import AdminTrendChartModal from '@/components/admin/AdminTrendChartModal.vue'
 import AdminSwissKpiCard from '@/components/admin/swiss/AdminSwissKpiCard.vue'
-import AdminSwissPeriodCard from '@/components/admin/swiss/AdminSwissPeriodCard.vue'
 import AdminSwissSegmented from '@/components/admin/swiss/AdminSwissSegmented.vue'
 import AdminSwissServiceCard from '@/components/admin/swiss/AdminSwissServiceCard.vue'
 import I18nText from '@/components/common/I18nText.vue'
-import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
@@ -27,6 +26,9 @@ import {
   ADMIN_TREND_CHART_MOUNT_DELAY_MS,
   ADMIN_TREND_DAYS_MAP,
   type AdminTrendChartPoint,
+  type PlatformActivityTrendMetric,
+  isPlatformActivityTrendMetric,
+  platformActivityPeriodCards,
   renderAdminTrendLineChart,
   sumRecentTrendPoints,
 } from '@/composables/admin/useAdminTrendChart'
@@ -36,6 +38,7 @@ import {
 } from '@/composables/admin/useQueryErrorNotification'
 import { useScopedAbort } from '@/composables/core/useScopedAbort'
 import {
+  type AdminStatsResponse,
   fetchAdminStatsTrends,
   fetchAdminTokenStats,
   useAdminStats,
@@ -111,6 +114,10 @@ const stats = ref({
   totalOrganizations: 0,
   recentRegistrations: 0,
   totalTokens: 0,
+  dailyActiveUsers: 0,
+  dailyTokenConsumption: 0,
+  tokensPerDau: 0,
+  effectiveTpdRatio: 0,
 })
 interface OrgStats {
   total_tokens: number
@@ -199,7 +206,7 @@ const trendModalVisible = ref(false)
 const trendChartTitle = ref('')
 const trendChartLoading = ref(false)
 const trendChartHasData = ref(true)
-const trendChartRef = ref<HTMLCanvasElement | null>(null)
+const geekTrendDialogRef = ref<{ chartRef: HTMLCanvasElement | null } | null>(null)
 let trendChartInstance: ChartInstance<'line'> | null = null
 
 const periodCards = ref({
@@ -251,7 +258,7 @@ function parseTopUsers(raw: unknown): TopUserRow[] {
   }))
 }
 
-function applyRankingsPayload(data: Record<string, unknown>): void {
+function applyRankingsPayload(data: AdminStatsResponse): void {
   const nested = data.token_rankings as
     | Record<
         string,
@@ -296,12 +303,16 @@ function applyRankingsPayload(data: Record<string, unknown>): void {
   }
 }
 
-function applyStatsPayload(data: Record<string, unknown>): void {
+function applyStatsPayload(data: AdminStatsResponse): void {
   stats.value = {
-    totalUsers: (data.total_users as number | undefined) ?? 0,
-    totalOrganizations: (data.total_organizations as number | undefined) ?? 0,
-    recentRegistrations: (data.recent_registrations as number | undefined) ?? 0,
-    totalTokens: (data.token_stats as { total_tokens?: number } | undefined)?.total_tokens ?? 0,
+    totalUsers: data.total_users ?? 0,
+    totalOrganizations: data.total_organizations ?? 0,
+    recentRegistrations: data.recent_registrations ?? 0,
+    totalTokens: data.token_stats?.total_tokens ?? 0,
+    dailyActiveUsers: data.daily_active_users ?? 0,
+    dailyTokenConsumption: data.daily_token_consumption ?? 0,
+    tokensPerDau: data.tokens_per_dau ?? 0,
+    effectiveTpdRatio: data.effective_tpd_ratio ?? 0,
   }
   applyRankingsPayload(data)
 }
@@ -310,7 +321,7 @@ watch(
   () => statsQuery.data.value,
   (data) => {
     if (data) {
-      applyStatsPayload(data as Record<string, unknown>)
+      applyStatsPayload(data)
     }
   },
   { immediate: true }
@@ -357,21 +368,26 @@ function notifyTrendFetchError(err: unknown): void {
   trendChartLoading.value = false
 }
 
-type MetricKey = 'users' | 'organizations' | 'registrations' | 'tokens'
+type MetricKey =
+  'users' | 'organizations' | 'registrations' | 'tokens' | PlatformActivityTrendMetric
+
+function trendTitleForMetric(metric: MetricKey): string {
+  if (metric === 'users') return t('admin.trendUsers')
+  if (metric === 'organizations') return t('admin.trendOrganizations')
+  if (metric === 'registrations') return t('admin.trendRegistrations')
+  if (metric === 'tokens') return t('admin.trendTokens')
+  if (metric === 'dau') return t('admin.trendDailyActiveUsers')
+  if (metric === 'tpd') return t('admin.trendDailyTokenConsumption')
+  if (metric === 'tokens_per_dau') return t('admin.trendTokensPerDau')
+  return t('admin.trendEffectiveTpdRatio')
+}
 
 async function showTrendChart(
   metric: MetricKey,
   period: 'today' | 'week' | 'month' | 'total' = 'week'
 ) {
   trendContext.value = { type: 'metric', metric, period }
-  trendChartTitle.value =
-    metric === 'users'
-      ? t('admin.trendUsers')
-      : metric === 'organizations'
-        ? t('admin.trendOrganizations')
-        : metric === 'registrations'
-          ? t('admin.trendRegistrations')
-          : t('admin.trendTokens')
+  trendChartTitle.value = trendTitleForMetric(metric)
   trendModalVisible.value = true
   releaseChartInstance(trendChartInstance)
   trendChartInstance = null
@@ -397,7 +413,10 @@ async function showTrendChart(
     if (trendPoints.length > 0) {
       await renderTrendChart(trendPoints)
     }
-    if (metric === 'tokens') {
+    if (isPlatformActivityTrendMetric(metric)) {
+      const cardsResData = cardsData as { data?: AdminTrendChartPoint[] }
+      periodCards.value = platformActivityPeriodCards(metric, cardsResData.data ?? [])
+    } else if (metric === 'tokens') {
       const tokenData = cardsData as unknown as PlatformTokenStats
       const fmt = (p: { input_tokens?: number; output_tokens?: number }) => {
         const i = p?.input_tokens ?? 0
@@ -562,7 +581,7 @@ function showUserTokenTrend(
 }
 
 async function renderTrendChart(rawData: AdminTrendChartPoint[]): Promise<void> {
-  const canvas = trendChartRef.value
+  const canvas = geekTrendDialogRef.value?.chartRef
   if (!canvas) return
   const result = await renderAdminTrendLineChart({
     canvas,
@@ -572,6 +591,8 @@ async function renderTrendChart(rawData: AdminTrendChartPoint[]): Promise<void> 
     inputLabel: t('admin.inputTokens'),
     outputLabel: t('admin.outputTokens'),
     existingInstance: trendChartInstance,
+    colorScheme: 'dark',
+    valueSuffix: trendContext.value.metric === 'effective_tpd_ratio' ? '%' : '',
   })
   trendChartInstance = result.instance
   trendChartHasData.value = result.hasData
@@ -659,6 +680,15 @@ onBeforeUnmount(() => {
           </template>
         </AdminSwissKpiCard>
       </div>
+
+      <AdminPlatformActivityKpiRow
+        v-if="showOperations"
+        :daily-active-users="stats.dailyActiveUsers"
+        :daily-token-consumption="stats.dailyTokenConsumption"
+        :tokens-per-dau="stats.tokensPerDau"
+        :effective-tpd-ratio="stats.effectiveTpdRatio"
+        @select="showTrendChart"
+      />
 
       <AdminTokenUsageByServicePanel
         v-if="showUsageByService"
@@ -969,91 +999,17 @@ onBeforeUnmount(() => {
       </div>
     </template>
 
-    <SwissGlassDialog
-      v-model="trendModalVisible"
-      :ribbon="t('swissGlass.hero.adminInline.ribbon')"
-      ribbon-key="swissGlass.hero.adminInline.ribbon"
-      :title="t('swissGlass.hero.adminInline.title')"
-      title-key="swissGlass.hero.adminInline.title"
-      :line1="t('swissGlass.hero.adminInline.line1')"
-      line1-key="swissGlass.hero.adminInline.line1"
-      :line2="trendChartTitle"
-      :icon="Settings2"
-      width="640px"
+    <AdminGeekTrendDialog
+      ref="geekTrendDialogRef"
+      v-model:visible="trendModalVisible"
+      :title="trendChartTitle"
+      :loading="trendChartLoading"
+      :has-data="trendChartHasData"
+      :period="trendContext.period"
+      :period-cards="periodCards"
+      @switch-period="switchTrendPeriod"
       @close="closeTrendModal"
-    >
-      <div
-        v-if="trendChartLoading"
-        class="flex justify-center items-center h-64"
-      >
-        <el-icon
-          class="is-loading"
-          :size="32"
-        >
-          <Loading />
-        </el-icon>
-      </div>
-      <template v-else>
-        <div
-          v-if="!trendChartHasData"
-          class="flex justify-center items-center h-64 text-gray-500 dark:text-gray-400"
-        >
-          <I18nText k="admin.trendChartNoData" />
-        </div>
-        <div
-          v-else
-          class="relative h-64 min-h-[256px] w-full"
-        >
-          <canvas
-            ref="trendChartRef"
-            class="block w-full h-full"
-          />
-        </div>
-        <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <AdminSwissPeriodCard
-              label-key="admin.today"
-              :value="periodCards.today"
-              :active="trendContext.period === 'today'"
-              theme="storage"
-              @click="switchTrendPeriod('today')"
-            />
-            <AdminSwissPeriodCard
-              label-key="admin.pastWeek"
-              :value="periodCards.week"
-              :active="trendContext.period === 'week'"
-              theme="storage"
-              @click="switchTrendPeriod('week')"
-            />
-            <AdminSwissPeriodCard
-              label-key="admin.pastMonth"
-              :value="periodCards.month"
-              :active="trendContext.period === 'month'"
-              theme="storage"
-              @click="switchTrendPeriod('month')"
-            />
-            <AdminSwissPeriodCard
-              label-key="admin.allTime"
-              :value="periodCards.total"
-              :active="trendContext.period === 'total'"
-              theme="storage"
-              @click="switchTrendPeriod('total')"
-            />
-          </div>
-        </div>
-      </template>
-      <template #footer>
-        <div class="swiss-glass-footer">
-          <button
-            type="button"
-            class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary min-w-22"
-            @click="closeTrendModal"
-          >
-            <I18nText k="common.close" />
-          </button>
-        </div>
-      </template>
-    </SwissGlassDialog>
+    />
 
     <AdminTrendChartModal
       v-if="orgTrendOrgName"

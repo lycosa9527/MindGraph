@@ -2,6 +2,9 @@
  * Landing gallery cards and preset prompts shared by the MindGraph
  * landing page and the quick-access remote.
  */
+import { getActivePinia } from 'pinia'
+
+import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import type { DiagramType } from '@/types'
 
 export type LandingDiagramCard = {
@@ -66,7 +69,6 @@ export const advancedDiagramCards: readonly LandingDiagramCard[] = [
     titleKey: 'landing.diagramGrid.concept_map.title',
     descKey: 'landing.diagramGrid.concept_map.desc',
     type: 'concept_map',
-    comingSoon: true,
   },
 ]
 
@@ -76,8 +78,21 @@ export const quickAccessDiagramCards: readonly LandingDiagramCard[] = [
   ...advancedDiagramCards,
 ]
 
+function isConceptMapFeatureEnabled(): boolean {
+  if (!getActivePinia()) {
+    return false
+  }
+  return useFeatureFlagsStore().getFeatureConceptMap()
+}
+
 export function isLandingDiagramComingSoon(type: string): boolean {
-  return quickAccessDiagramCards.some((card) => card.type === type && card.comingSoon === true)
+  const normalized = type === 'mind_map' ? 'mindmap' : type
+  if (normalized === 'concept_map') {
+    return !isConceptMapFeatureEnabled()
+  }
+  return quickAccessDiagramCards.some(
+    (card) => card.type === normalized && card.comingSoon === true
+  )
 }
 
 export const LANDING_PROMPT_EXAMPLE_KEYS = [

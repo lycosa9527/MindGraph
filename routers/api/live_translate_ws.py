@@ -23,12 +23,18 @@ Proprietary License
 
 import json
 import logging
+import time
 
 from fastapi import APIRouter, WebSocket
 from starlette.websockets import WebSocketDisconnect
 
 from services.auth.vpn_geo_enforcement import maybe_close_websocket_for_vpn_cn_geo
 from services.features.live_translate_bridge import run_translate_relay, translate_error_json
+from services.features.media_usage import assert_media_usage_budget, settle_audio_session_usage
+from services.infrastructure.http.error_handler import (
+    ThinkingCoinInsufficientError,
+    UserDailyTokenCapExceededError,
+)
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth.roles import is_admin
 from utils.auth_ws import authenticate_websocket_user
@@ -126,6 +132,14 @@ async def _canvas_translate_session(websocket: WebSocket, user: object) -> None:
 
     source_lang, target_lang = _parse_start_options(start_msg)
 
+    try:
+        await assert_media_usage_budget(user, "canvas_live_translate")
+    except (ThinkingCoinInsufficientError, UserDailyTokenCapExceededError) as exc:
+        message = str(getattr(exc, "user_message", None) or exc)
+        await safe_websocket_send_text(websocket, translate_error_json("budget", message))
+        await close_websocket_quietly(websocket, 4403, message[:120])
+        return
+
     logger.info(
         "[CanvasTranslate] Relay start user_id=%s source=%s target=%s",
         getattr(user, "id", "?"),
@@ -133,17 +147,27 @@ async def _canvas_translate_session(websocket: WebSocket, user: object) -> None:
         target_lang,
     )
 
-    async with ws_managed_session(
-        websocket,
-        user_id=getattr(user, "id", 0),
-        endpoint="translate",
-        max_per_user_endpoint=1,
-        close_error_fn=translate_error_json,
-        source_language=source_lang,
-        target_language=target_lang,
-    ):
-        await run_translate_relay(
+    started_at = time.monotonic()
+    try:
+        async with ws_managed_session(
             websocket,
-            target_lang,
-            rate_limiter=rate_limiter,
+            user_id=getattr(user, "id", 0),
+            endpoint="translate",
+            max_per_user_endpoint=1,
+            close_error_fn=translate_error_json,
+            source_language=source_lang,
+            target_language=target_lang,
+        ):
+            await run_translate_relay(
+                websocket,
+                target_lang,
+                rate_limiter=rate_limiter,
+            )
+    finally:
+        await settle_audio_session_usage(
+            user=user,
+            request_type="canvas_live_translate",
+            model_alias="qwen3-livetranslate-flash-realtime",
+            started_at=started_at,
+            endpoint_path="/ws/canvas-translate",
         )

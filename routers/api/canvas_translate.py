@@ -32,11 +32,12 @@ from services.auth.thinking_coin.event_hub import (
     mutation_to_footer,
     track_client_event,
 )
-from services.auth.thinking_coin.token_usage_link import build_token_usage_snapshot
+from services.auth.thinking_coin.token_usage_link import merge_usage_dicts
 from services.auth.thinking_coin.usage_wire import (
     assert_llm_usage_budget,
     thinking_coin_post_llm_success_mutation,
 )
+from services.llm.manual_usage import record_manual_usage
 from services.infrastructure.http.error_handler import (
     LLMServiceError,
     ThinkingCoinInsufficientError,
@@ -160,6 +161,7 @@ async def _translate_unique_texts_chunk(
     extra_rules: str = "",
     endpoint_path: str = "/api/canvas/translate_diagram_labels",
     batch_billing: bool = False,
+    usage_parts: Optional[list[dict[str, Any]]] = None,
 ) -> list[str]:
     """Translate unique texts chunk, filling org cache hits first."""
     resolved: dict[str, str] = {}
@@ -196,21 +198,38 @@ async def _translate_unique_texts_chunk(
         llm_kwargs: dict[str, Any] = {}
         if batch_billing:
             llm_kwargs["thinking_coin_mode"] = THINKING_COIN_MODE_BATCH_INNER
-        raw = await llm_service.chat(
-            prompt=user_message,
-            system_message=system_message,
-            model=CANVAS_TRANSLATE_MODEL,
-            temperature=0.2,
-            max_tokens=max_tokens,
-            use_knowledge_base=False,
-            skip_load_balancing=False,
-            user_id=user_id,
-            organization_id=organization_id,
-            request_type=_CANVAS_TRANSLATE_REQUEST_TYPE,
-            diagram_type=diagram_type,
-            endpoint_path=endpoint_path,
-            **llm_kwargs,
-        )
+            raw, usage = await llm_service.chat_with_usage(
+                prompt=user_message,
+                system_message=system_message,
+                model=CANVAS_TRANSLATE_MODEL,
+                temperature=0.2,
+                max_tokens=max_tokens,
+                use_knowledge_base=False,
+                skip_load_balancing=False,
+                user_id=user_id,
+                organization_id=organization_id,
+                request_type=_CANVAS_TRANSLATE_REQUEST_TYPE,
+                diagram_type=diagram_type,
+                endpoint_path=endpoint_path,
+                **llm_kwargs,
+            )
+            if usage_parts is not None and isinstance(usage, dict) and usage:
+                usage_parts.append(usage)
+        else:
+            raw = await llm_service.chat(
+                prompt=user_message,
+                system_message=system_message,
+                model=CANVAS_TRANSLATE_MODEL,
+                temperature=0.2,
+                max_tokens=max_tokens,
+                use_knowledge_base=False,
+                skip_load_balancing=False,
+                user_id=user_id,
+                organization_id=organization_id,
+                request_type=_CANVAS_TRANSLATE_REQUEST_TYPE,
+                diagram_type=diagram_type,
+                endpoint_path=endpoint_path,
+            )
         generated = _parse_translations_json(_coerce_llm_text(raw), len(misses))
         for source, translated in zip(misses, generated, strict=True):
             resolved[source] = translated
@@ -258,17 +277,22 @@ async def _settle_batch_translate_coins(
     organization_id: Optional[int],
     endpoint_path: str,
     duration: float,
+    usage_parts: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Single debit after a multi-chunk translate action."""
+    """Record merged usage and debit once after a multi-chunk translate action."""
+    merged = merge_usage_dicts(usage_parts) if usage_parts else {}
+    snapshot = await record_manual_usage(
+        model_alias=CANVAS_TRANSLATE_MODEL,
+        usage_data=merged or None,
+        request_type=_CANVAS_TRANSLATE_REQUEST_TYPE,
+        user_id=user_id,
+        organization_id=organization_id,
+        endpoint_path=endpoint_path,
+        response_time=duration,
+        success=True,
+    )
     if user_id is None:
         return {}
-    metadata = {
-        "user_id": user_id,
-        "organization_id": organization_id,
-        "request_type": _CANVAS_TRANSLATE_REQUEST_TYPE,
-        "endpoint_path": endpoint_path,
-    }
-    snapshot = build_token_usage_snapshot({}, metadata, CANVAS_TRANSLATE_MODEL, duration)
     mutation = await thinking_coin_post_llm_success_mutation(
         user_id,
         organization_id,
@@ -298,6 +322,7 @@ async def _translate_diagram_labels_ndjson(
     yield _ndjson_line({"event": "start", "total_items": len(req.items)})
     ordered_texts = _diagram_ordered_unique_texts(req)
     translation_for_text: dict[str, str] = {}
+    usage_parts: list[dict[str, Any]] = []
     batch_started = time.time()
     try:
         for start in range(0, len(ordered_texts), _STREAM_CHUNK_SIZE):
@@ -311,6 +336,7 @@ async def _translate_diagram_labels_ndjson(
                 extra_rules=script_rules,
                 endpoint_path="/api/canvas/translate_diagram_labels_stream",
                 batch_billing=True,
+                usage_parts=usage_parts,
             )
             for original, translated in zip(chunk, translated_part, strict=True):
                 translation_for_text[original] = guard_user_visible(translated)
@@ -336,6 +362,7 @@ async def _translate_diagram_labels_ndjson(
             organization_id=organization_id,
             endpoint_path="/api/canvas/translate_diagram_labels_stream",
             duration=time.time() - batch_started,
+            usage_parts=usage_parts,
         )
         earn_footer = await _claim_diagram_translate_earn(current_user)
         done_payload: dict[str, Any] = {"event": "done"}
@@ -535,6 +562,7 @@ async def translate_diagram_labels(
 
     try:
         batch_started = time.time()
+        usage_parts: list[dict[str, Any]] = []
         if user_id is not None:
             await assert_llm_usage_budget(user_id, organization_id, _CANVAS_TRANSLATE_REQUEST_TYPE)
         for start in range(0, len(ordered_texts), _BATCH_CHUNK_SIZE):
@@ -547,6 +575,7 @@ async def translate_diagram_labels(
                 diagram_type=req.diagram_type,
                 extra_rules=script_rules,
                 batch_billing=True,
+                usage_parts=usage_parts,
             )
             for original, translated in zip(chunk, translated_part, strict=True):
                 translation_for_text[original] = guard_user_visible(translated)
@@ -587,6 +616,7 @@ async def translate_diagram_labels(
         organization_id=organization_id,
         endpoint_path="/api/canvas/translate_diagram_labels",
         duration=time.time() - batch_started,
+        usage_parts=usage_parts,
     )
     earn_footer = await _claim_diagram_translate_earn(current_user)
     response_payload: dict[str, Any] = {

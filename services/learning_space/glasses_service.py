@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import User
 from models.domain.learning_space import LearningSheetCapture, LearningSheetCopy, LearningSheetToken
+from services.features.media_usage import track_knowledge_media_usage
 from services.infrastructure.http.error_handler import LLMServiceError
 from services.learning_space.glasses_contract import (
     MAX_INGEST_BYTES,
@@ -228,6 +229,23 @@ async def run_sheet_ocr(capture_id: int) -> None:
         await _save_ocr(capture_id, "", "", None, "image_missing")
         return
     data, mime = stored
+    async with track_knowledge_media_usage(
+        user_id=owner_user_id,
+        organization_id=organization_id,
+        endpoint_path="/api/learning-space/glasses/ingest",
+    ):
+        await _run_sheet_ocr_vision(capture_id, data, mime, outline, owner_user_id, organization_id)
+
+
+async def _run_sheet_ocr_vision(
+    capture_id: int,
+    data: bytes,
+    mime: str,
+    outline: str,
+    owner_user_id: int,
+    organization_id: Optional[int],
+) -> None:
+    """Read one stored sheet photo and persist the OCR result."""
     try:
         raw = await channel_vision_text(
             system="",
@@ -236,6 +254,7 @@ async def run_sheet_ocr(capture_id: int) -> None:
             mime_type=mime,
             user_id=owner_user_id,
             organization_id=organization_id,
+            media_kind="ocr",
         )
         if raw is not None:
             read = parse_learning_sheet_read(raw)

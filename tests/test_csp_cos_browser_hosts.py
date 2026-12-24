@@ -14,24 +14,24 @@ from services.utils import tencent_cos_client as cos_mod
 
 def test_cos_browser_csp_sources_exact_when_bucket_region_set(monkeypatch) -> None:
     """Exact COS host-sources when bucket and region are configured."""
-    monkeypatch.setattr(cos_mod, "COS_BUCKET", "mindgraph-1356113246")
+    monkeypatch.setattr(cos_mod, "COS_BUCKET", "mindgraph-1400000000")
     monkeypatch.setattr(cos_mod, "COS_REGION", "ap-beijing")
     monkeypatch.setattr(cos_mod, "COS_DOMAIN", "")
     assert cos_mod.cos_browser_csp_sources() == (
-        "https://mindgraph-1356113246.cos.ap-beijing.myqcloud.com "
-        "https://mindgraph-1356113246.cos.ap-beijing.tencentcos.cn"
+        "https://mindgraph-1400000000.cos.ap-beijing.myqcloud.com "
+        "https://mindgraph-1400000000.cos.ap-beijing.tencentcos.cn"
     )
 
 
 def test_cos_browser_csp_sources_include_custom_domain(monkeypatch) -> None:
     """A bound custom domain is allowed beside the default virtual host."""
-    monkeypatch.setattr(cos_mod, "COS_BUCKET", "mindgraph-1356113246")
+    monkeypatch.setattr(cos_mod, "COS_BUCKET", "mindgraph-1400000000")
     monkeypatch.setattr(cos_mod, "COS_REGION", "ap-beijing")
     monkeypatch.setattr(cos_mod, "COS_DOMAIN", "https://cosbucket.mindspringedu.com/")
     assert cos_mod.cos_browser_csp_sources() == (
         "https://cosbucket.mindspringedu.com "
-        "https://mindgraph-1356113246.cos.ap-beijing.myqcloud.com "
-        "https://mindgraph-1356113246.cos.ap-beijing.tencentcos.cn"
+        "https://mindgraph-1400000000.cos.ap-beijing.myqcloud.com "
+        "https://mindgraph-1400000000.cos.ap-beijing.tencentcos.cn"
     )
 
 

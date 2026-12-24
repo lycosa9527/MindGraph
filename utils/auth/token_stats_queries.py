@@ -17,6 +17,7 @@ from sqlalchemy.sql.elements import ColumnElement
 from models.domain.token_usage import TokenUsage
 
 BEIJING_TIMEZONE = timezone(timedelta(hours=8))
+MINDBOT_TOKEN_ENDPOINT = "/internal/mindbot"
 
 
 def beijing_date_key(now: Optional[datetime] = None) -> str:
@@ -79,6 +80,14 @@ def apply_token_service_filter(stmt: Any, service: Optional[str]) -> Any:
     if service_filter is not None:
         return stmt.where(service_filter)
     return stmt
+
+
+def token_usage_excluding_mindbot_copy() -> ColumnElement:
+    """Drop MindBot rows that admin totals already add from ``mindbot_usage_events``."""
+    return or_(
+        TokenUsage.endpoint_path.is_(None),
+        TokenUsage.endpoint_path != MINDBOT_TOKEN_ENDPOINT,
+    )
 
 
 def beijing_calendar_day(column: Any) -> Any:

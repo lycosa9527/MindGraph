@@ -168,6 +168,8 @@ async def test_analysis_output_retries(monkeypatch: pytest.MonkeyPatch) -> None:
             setattr(row, name, value)
 
     monkeypatch.setattr(analysis, "_checkpoint", checkpoint)
+    monkeypatch.setattr(analysis, "settle_media_usage", AsyncMock())
+    monkeypatch.setattr(analysis, "assert_user_media_budget", AsyncMock())
     monkeypatch.setattr(storage, "cos_credentials_configured", lambda: True)
     monkeypatch.setattr(storage, "generate_presigned_get_url", Mock(return_value="https://cos.test/video"))
     monkeypatch.setattr(analysis_media, "_extract", AsyncMock())

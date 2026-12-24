@@ -221,6 +221,26 @@ class FeatureFlagSettings(BaseModel):
         default=True,
         description="Enable classroom Learning Space (student accounts / homework)",
     )
+    FEATURE_CONCEPT_MAP: bool = Field(
+        default=False,
+        description="Enable concept maps (概念图) for new canvases and generation",
+    )
+    FEATURE_THINKING_COINS: bool = Field(
+        default=False,
+        description="Enable thinking coin (思维币) wallet for trial-tier org members",
+    )
+    FEATURE_MCP_HTTP: bool = Field(
+        default=False,
+        description="Gate Model Context Protocol (Streamable HTTP) at /api/mcp",
+    )
+    FEATURE_KNOWLEDGE_SPACE: bool = Field(
+        default=False,
+        description="Enable Personal Knowledge Space (RAG)",
+    )
+    FEATURE_LIBRARY: bool = Field(
+        default=False,
+        description="Enable Library (图书馆) PDF viewing",
+    )
 
 
 class DifySettings(BaseModel):

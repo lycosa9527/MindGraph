@@ -53,6 +53,7 @@ VALID_ACTIVITY_ACTIONS = frozenset(
         "showcase_engage",
         "canvas_translate",
         "mindmap_node_explain",
+        "mindmap_node_image",
         "relationship_labels",
     }
 )

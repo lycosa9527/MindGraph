@@ -40,6 +40,7 @@ from services.diagram.content_diagram_generate import (
     generate_non_mindmap_from_content,
     resolve_content_diagram_slug,
 )
+from services.features.media_usage import track_knowledge_media_usage
 from services.features.voice_notes_markdown import strip_voice_notes_markdown_meta
 from services.knowledge.document_processor import DocumentProcessor
 from services.knowledge.doc_summary_ingest import DocSummaryIngestService
@@ -475,113 +476,119 @@ async def canvas_generate_mindmap_from_image(
     if len(raw) > _MAX_IMAGE_BYTES:
         raise HTTPException(status_code=413, detail="Image too large")
 
-    page_title = (file.filename or "Image").strip()[:500]
-    vision = None
-    try:
-        vision = await detect_and_rebuild_mindmap_from_image(
-            raw,
-            mime_type=mime,
-            language=language,
-        )
-    except VISION_MINDMAP_CALL_ERRORS as exc:
-        logger.warning(
-            "[VisionMindmap] detect failed user=%s: %s",
-            current_user.id,
-            exc,
-        )
-
-    if vision is not None and vision.is_mindmap and vision.spec is not None:
-        identifier = get_rate_limit_identifier(current_user, request)
-        await check_endpoint_rate_limit(
-            "canvas_generate_mindmap_from_image",
-            identifier,
-            max_requests=100,
-            window_seconds=60,
-        )
-        agent = MindMapAgent(model="qwen")
-        is_valid, validation_msg = agent.validate_output(vision.spec)
-        if not is_valid:
-            logger.warning(
-                "[VisionMindmap] rebuilt spec invalid user=%s: %s",
-                current_user.id,
-                validation_msg,
+    org_id = getattr(current_user, "organization_id", None)
+    async with track_knowledge_media_usage(
+        user_id=int(current_user.id),
+        organization_id=int(org_id) if org_id is not None else None,
+        endpoint_path="/api/canvas/generate_mindmap_from_image",
+    ):
+        page_title = (file.filename or "Image").strip()[:500]
+        vision = None
+        try:
+            vision = await detect_and_rebuild_mindmap_from_image(
+                raw,
+                mime_type=mime,
+                language=language,
             )
-        else:
-            enhanced = await agent.enhance_spec(vision.spec)
-            result: dict = {
-                "success": True,
-                "spec": enhanced,
-                "diagram_type": agent.diagram_type,
-                "is_mindmap": True,
-                "confidence": vision.confidence,
-                "reason": vision.reason,
-                "source": "vision_structure",
-            }
-            if apply_to_library and diagram_id:
-                org_id = getattr(current_user, "organization_id", None)
-                apply_status = await apply_rebuilt_mindmap_to_library(
-                    user_id=int(current_user.id),
-                    diagram_id=str(diagram_id),
-                    spec=enhanced,
-                    language=language,
-                    title=page_title,
-                    organization_id=int(org_id) if org_id is not None else None,
+        except VISION_MINDMAP_CALL_ERRORS as exc:
+            logger.warning(
+                "[VisionMindmap] detect failed user=%s: %s",
+                current_user.id,
+                exc,
+            )
+
+        if vision is not None and vision.is_mindmap and vision.spec is not None:
+            identifier = get_rate_limit_identifier(current_user, request)
+            await check_endpoint_rate_limit(
+                "canvas_generate_mindmap_from_image",
+                identifier,
+                max_requests=100,
+                window_seconds=60,
+            )
+            agent = MindMapAgent(model="qwen")
+            is_valid, validation_msg = agent.validate_output(vision.spec)
+            if not is_valid:
+                logger.warning(
+                    "[VisionMindmap] rebuilt spec invalid user=%s: %s",
+                    current_user.id,
+                    validation_msg,
                 )
-                result["library"] = apply_status
-            if current_user.id:
-                schedule_module_activity(
-                    user=current_user,
-                    module="canvas",
-                    redis_activity_type="diagram_generation",
-                    request=request,
-                    details={"endpoint": "generate_mindmap_from_image", "diagram_type": "mind_map"},
-                    detail=f"vision_mindmap {page_title or '-'}",
-                    usage_source="mindgraph",
-                    usage_action="diagram_generate",
-                    title=page_title,
-                    prompt_preview=page_title or "vision_mindmap",
-                    diagram_type="mind_map",
-                    diagram_id=str(diagram_id) if diagram_id else None,
-                )
-            return result
+            else:
+                enhanced = await agent.enhance_spec(vision.spec)
+                result: dict = {
+                    "success": True,
+                    "spec": enhanced,
+                    "diagram_type": agent.diagram_type,
+                    "is_mindmap": True,
+                    "confidence": vision.confidence,
+                    "reason": vision.reason,
+                    "source": "vision_structure",
+                }
+                if apply_to_library and diagram_id:
+                    org_id = getattr(current_user, "organization_id", None)
+                    apply_status = await apply_rebuilt_mindmap_to_library(
+                        user_id=int(current_user.id),
+                        diagram_id=str(diagram_id),
+                        spec=enhanced,
+                        language=language,
+                        title=page_title,
+                        organization_id=int(org_id) if org_id is not None else None,
+                    )
+                    result["library"] = apply_status
+                if current_user.id:
+                    schedule_module_activity(
+                        user=current_user,
+                        module="canvas",
+                        redis_activity_type="diagram_generation",
+                        request=request,
+                        details={"endpoint": "generate_mindmap_from_image", "diagram_type": "mind_map"},
+                        detail=f"vision_mindmap {page_title or '-'}",
+                        usage_source="mindgraph",
+                        usage_action="diagram_generate",
+                        title=page_title,
+                        prompt_preview=page_title or "vision_mindmap",
+                        diagram_type="mind_map",
+                        diagram_id=str(diagram_id) if diagram_id else None,
+                    )
+                return result
 
-    suffix = Path(file.filename or "upload.jpg").suffix or ".jpg"
-    temp_path: Optional[Path] = None
-    try:
-        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
-            tmp.write(raw)
-            temp_path = Path(tmp.name)
+        suffix = Path(file.filename or "upload.jpg").suffix or ".jpg"
+        temp_path: Optional[Path] = None
+        try:
+            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+                tmp.write(raw)
+                temp_path = Path(tmp.name)
 
-        processor = DocumentProcessor()
-        extracted = processor.extract_text(str(temp_path), mime or "image/jpeg")
-        if not extracted or not extracted.strip():
-            raise HTTPException(status_code=422, detail="No text extracted from image")
+            processor = DocumentProcessor()
+            extracted = processor.extract_text(str(temp_path), mime or "image/jpeg")
+            if not extracted or not extracted.strip():
+                raise HTTPException(status_code=422, detail="No text extracted from image")
 
-        generated = await _generate_mindmap_from_resolved_content(
-            page_content=_checked_extract_text(extracted),
-            language=language,
-            content_format="text/plain",
-            page_title=page_title,
-            page_url=None,
-            request=request,
-            current_user=current_user,
-            endpoint_path="/api/canvas/generate_mindmap_from_image",
-            rate_limit_key="canvas_generate_mindmap_from_image",
-            require_chrome_tier=False,
-            source_kind="document",
-            generation_instructions=generation_instructions,
-            diagram_type=diagram_type,
-        )
-        if isinstance(generated, dict):
-            generated["is_mindmap"] = False
-            generated["source"] = "ocr_generate"
-            if vision is not None:
-                generated["confidence"] = vision.confidence
-                generated["reason"] = vision.reason
-        return generated
-    finally:
-        if temp_path and temp_path.exists():
-            temp_path.unlink(missing_ok=True)
+            generated = await _generate_mindmap_from_resolved_content(
+                page_content=_checked_extract_text(extracted),
+                language=language,
+                content_format="text/plain",
+                page_title=page_title,
+                page_url=None,
+                request=request,
+                current_user=current_user,
+                endpoint_path="/api/canvas/generate_mindmap_from_image",
+                rate_limit_key="canvas_generate_mindmap_from_image",
+                require_chrome_tier=False,
+                source_kind="document",
+                generation_instructions=generation_instructions,
+                diagram_type=diagram_type,
+            )
+            if isinstance(generated, dict):
+                generated["is_mindmap"] = False
+                generated["source"] = "ocr_generate"
+                if vision is not None:
+                    generated["confidence"] = vision.confidence
+                    generated["reason"] = vision.reason
+            return generated
+        finally:
+            if temp_path and temp_path.exists():
+                temp_path.unlink(missing_ok=True)
 
 
 @router.post("/canvas/generate_mindmap_from_package")

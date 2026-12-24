@@ -277,6 +277,16 @@ class FeaturesConfigMixin:
         return self._get_cached_value("FEATURE_AI_COURSE_RESOURCE", "False").lower() == "true"
 
     @property
+    def FEATURE_CONCEPT_MAP(self):
+        """Enable concept maps (概念图) for new canvases and generation.
+
+        Disabled by default. The gallery still shows 概念图; a new blank canvas
+        stays closed until FEATURE_CONCEPT_MAP=True. Saved diagrams and file
+        import still open.
+        """
+        return self._get_cached_value("FEATURE_CONCEPT_MAP", "False").lower() == "true"
+
+    @property
     def FEATURE_TEST_SERVER_BANNER(self):
         """Enable SwissWarningModal + diagonal watermark on the test deployment.
 

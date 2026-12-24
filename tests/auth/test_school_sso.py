@@ -37,7 +37,7 @@ _YANNAN_SETTINGS = SchoolOAuthSettings(
     org_name="雁南小学",
 )
 
-_XIAOZHI_KEY = "v8IT7XujLPsM7FYuDPRhPtZk"
+_XIAOZHI_KEY = "unit-test-xiaozhi-token-key"
 
 
 def _encrypt_xiaozhi_token(body: dict, key: str) -> str:

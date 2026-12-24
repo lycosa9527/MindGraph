@@ -44,7 +44,7 @@ def validate_prompt(prompt: str) -> str:
     return cleaned
 
 
-async def _download_image_bytes(image_url: str) -> bytes:
+async def download_generated_image_bytes(image_url: str) -> bytes:
     """Download generated image bytes from DashScope temporary URL."""
     timeout = aiohttp.ClientTimeout(total=config.T2I_IMAGE_DOWNLOAD_TIMEOUT)
     async with aiohttp.ClientSession(timeout=timeout) as session:
@@ -120,7 +120,7 @@ async def generate_and_store_image(
         negative_prompt=negative_prompt or "",
         reference_images=refs or None,
     )
-    image_bytes = await _download_image_bytes(remote_url)
+    image_bytes = await download_generated_image_bytes(remote_url)
     generation_id = str(uuid.uuid4())
     logical_key = build_generation_key(generation_id=generation_id, suffix=".png")
     await put_bytes(logical_key, image_bytes, content_type="image/png")

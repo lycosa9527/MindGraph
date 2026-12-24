@@ -13,6 +13,7 @@ from typing import Any, Optional
 import httpx2
 
 from clients.llm.org_custom.factory import build_org_custom_llm_client
+from services.features.media_usage import note_knowledge_ocr_call, note_knowledge_vision_call
 from services.infrastructure.http.error_handler import LLMProviderError, LLMTimeoutError
 from services.llm.error_parsers.org_custom_llm_error_parser import (
     parse_error_json,
@@ -59,6 +60,7 @@ async def channel_vision_text(
     max_tokens: int = 4096,
     user_id: Optional[int] = None,
     organization_id: Optional[int] = None,
+    media_kind: str = "vision",
 ) -> Optional[str]:
     """Run an image prompt on the member or school model.
 
@@ -77,6 +79,10 @@ async def channel_vision_text(
         temperature=0,
         max_tokens=max_tokens,
     )
+    if media_kind == "ocr":
+        note_knowledge_ocr_call()
+    else:
+        note_knowledge_vision_call()
     return str(result.get("content") or "")
 
 

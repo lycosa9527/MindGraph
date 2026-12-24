@@ -227,8 +227,8 @@ async def test_production_csp_allows_exact_cos_hosts_when_showcase_cos_on() -> N
     response = MagicMock()
     response.headers = {}
     cos_hosts = (
-        "https://mindgraph-1356113246.cos.ap-beijing.myqcloud.com "
-        "https://mindgraph-1356113246.cos.ap-beijing.tencentcos.cn"
+        "https://mindgraph-1400000000.cos.ap-beijing.myqcloud.com "
+        "https://mindgraph-1400000000.cos.ap-beijing.tencentcos.cn"
     )
 
     async def _call_next(_req):
@@ -302,7 +302,7 @@ def test_production_guard_accepts_vendor_bayi_decryption_key() -> None:
                 with patch.object(
                     guard,
                     "BAYI_DECRYPTION_KEY",
-                    "v8IT7XujLPsM7FYuDPRhPtZk",
+                    "unit-test-bayi-vendor-key",
                 ):
                     with patch.dict("os.environ", {"CAPTCHA_PROVIDER": "legacy"}, clear=False):
                         guard.enforce_production_security_guards()
@@ -520,8 +520,8 @@ async def test_production_csp_allows_exact_cos_hosts_when_training_cos_on() -> N
     response = MagicMock()
     response.headers = {}
     cos_hosts = (
-        "https://mindgraph-1356113246.cos.ap-beijing.myqcloud.com "
-        "https://mindgraph-1356113246.cos.ap-beijing.tencentcos.cn"
+        "https://mindgraph-1400000000.cos.ap-beijing.myqcloud.com "
+        "https://mindgraph-1400000000.cos.ap-beijing.tencentcos.cn"
     )
 
     async def _call_next(_req):
@@ -554,8 +554,8 @@ async def test_production_csp_allows_exact_cos_hosts_when_auth_login_cos_on() ->
     response = MagicMock()
     response.headers = {}
     cos_hosts = (
-        "https://mindgraph-1356113246.cos.ap-beijing.myqcloud.com "
-        "https://mindgraph-1356113246.cos.ap-beijing.tencentcos.cn"
+        "https://mindgraph-1400000000.cos.ap-beijing.myqcloud.com "
+        "https://mindgraph-1400000000.cos.ap-beijing.tencentcos.cn"
     )
 
     async def _call_next(_req):

@@ -96,6 +96,8 @@ class FeatureFlagsResponse(BaseModel):
     feature_word_addin: bool
     feature_mindmate_export: bool
     feature_thinking_coins: bool
+    feature_mcp_http: bool = False
+    feature_concept_map: bool = False
     feature_kitty_agent: bool
     feature_auth_pixel_battle: bool
     feature_test_server_banner: bool
@@ -155,6 +157,8 @@ async def get_feature_flags(
         feature_word_addin=config.FEATURE_WORD_ADDIN,
         feature_mindmate_export=config.FEATURE_MINDMATE_EXPORT,
         feature_thinking_coins=config.FEATURE_THINKING_COINS,
+        feature_mcp_http=config.FEATURE_MCP_HTTP,
+        feature_concept_map=config.FEATURE_CONCEPT_MAP,
         feature_kitty_agent=True,
         feature_auth_pixel_battle=config.FEATURE_AUTH_PIXEL_BATTLE,
         feature_test_server_banner=config.FEATURE_TEST_SERVER_BANNER,

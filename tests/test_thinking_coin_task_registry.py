@@ -10,6 +10,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from services.auth.thinking_coin import task_registry as registry_mod
 from services.auth.thinking_coin.task_registry import EarnTaskSnapshot
 from utils.auth.thinking_coin_config import (
+    THINKING_COIN_COST_CANVAS_ASSIST_DEFAULT,
+    THINKING_COIN_COST_DIAGRAM_GEN_DEFAULT,
     THINKING_COIN_COST_MINDMATE_TURN_DEFAULT,
     THINKING_COIN_SIGNUP_GRANT_DEFAULT,
 )
@@ -26,6 +28,14 @@ async def test_get_cost_for_request_type_defaults(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(registry_mod, "load_settings_map", empty_settings)
     cost = await registry_mod.get_cost_for_request_type(cast(AsyncSession, None), "mindmate")
     assert cost == THINKING_COIN_COST_MINDMATE_TURN_DEFAULT
+    canvas = await registry_mod.get_cost_for_request_type(cast(AsyncSession, None), "autocomplete")
+    assert canvas == THINKING_COIN_COST_CANVAS_ASSIST_DEFAULT
+    kitty = await registry_mod.get_cost_for_request_type(cast(AsyncSession, None), "kitty_agent_loop")
+    assert kitty == THINKING_COIN_COST_MINDMATE_TURN_DEFAULT
+    wan = await registry_mod.get_cost_for_request_type(cast(AsyncSession, None), "mind_classroom_wan_batch")
+    assert wan == THINKING_COIN_COST_DIAGRAM_GEN_DEFAULT
+    unknown = await registry_mod.get_cost_for_request_type(cast(AsyncSession, None), "future_ai_feature")
+    assert unknown == THINKING_COIN_COST_MINDMATE_TURN_DEFAULT
 
 
 @pytest.mark.asyncio

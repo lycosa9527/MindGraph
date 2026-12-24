@@ -22,6 +22,7 @@ from agents.core.agent_utils import extract_json_from_response
 from config.dashscope_urls import build_dashscope_headers
 from config.settings import config
 from prompts import get_prompt
+from services.features.media_usage import note_knowledge_vision_call
 from services.knowledge.document_ocr import parse_dashscope_multimodal_text
 from services.llm.channel_media import channel_vision_text
 from services.utils.error_types import HTTP_CLIENT_ERRORS, JSON_PARSE_ERRORS
@@ -200,6 +201,7 @@ def dashscope_vision_mindmap(
         response.raise_for_status()
         result = response.json()
 
+    note_knowledge_vision_call()
     raw_text = parse_dashscope_multimodal_text(result)
     return parse_vision_mindmap_payload(raw_text)
 

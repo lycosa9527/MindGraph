@@ -95,7 +95,7 @@ export function useOrgTokenTrendModal() {
   const trendChartTitle = ref('')
   const trendChartLoading = ref(false)
   const trendChartHasData = ref(true)
-  const trendChartRef = ref<HTMLCanvasElement | null>(null)
+  const geekTrendDialogRef = ref<{ chartRef: HTMLCanvasElement | null } | null>(null)
   const periodCards = ref<PeriodCardValues>({ today: '-', week: '-', month: '-', total: '-' })
   const trendPeriod = ref<TokenTrendPeriod>('week')
   const trendService = ref<TokenTrendService>(null)
@@ -158,19 +158,21 @@ export function useOrgTokenTrendModal() {
   async function renderTrendChart(data: {
     data: Array<{ date: string; value: number; input?: number; output?: number }>
   }): Promise<void> {
-    if (!trendChartRef.value) {
+    const canvas = geekTrendDialogRef.value?.chartRef
+    if (!canvas) {
       return
     }
     const rawData = data?.data ?? []
     const intlLocale = intlLocaleForUiCode(uiStore.language)
     const result = await renderAdminTrendLineChart({
-      canvas: trendChartRef.value,
+      canvas,
       title: trendChartTitle.value,
       rawData,
       intlLocale,
       inputLabel: t('admin.inputTokens'),
       outputLabel: t('admin.outputTokens'),
       existingInstance: trendChartInstance,
+      colorScheme: 'dark',
     })
     trendChartInstance = result.instance
     trendChartHasData.value = result.hasData
@@ -261,7 +263,7 @@ export function useOrgTokenTrendModal() {
     trendChartTitle,
     trendChartLoading,
     trendChartHasData,
-    trendChartRef,
+    geekTrendDialogRef,
     periodCards,
     trendPeriod,
     showTrendChart,

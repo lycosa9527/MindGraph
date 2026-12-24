@@ -24,6 +24,10 @@ from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
 from models.domain.token_usage import TokenUsage
 from services.admin.org_public_subdomain import public_subdomain_list_field
+from services.admin.platform_activity_stats import (
+    empty_platform_activity_stats,
+    load_platform_activity_stats,
+)
 from services.auth.school_dashboard_logger import (
     get_school_dashboard_logger,
     school_dashboard_extra,
@@ -53,6 +57,7 @@ from utils.auth.api_key_usage_stats import (
     count_successful_endpoint_calls,
 )
 from utils.auth.school_tier import school_dashboard_quotas_payload
+from utils.auth.token_stats_queries import token_usage_excluding_mindbot_copy
 
 from ..dependencies import (
     get_language_dependency,
@@ -171,7 +176,7 @@ async def get_stats_admin(
                     sa_sum(TokenUsage.input_tokens).label("input_tokens"),
                     sa_sum(TokenUsage.output_tokens).label("output_tokens"),
                     sa_sum(TokenUsage.total_tokens).label("total_tokens"),
-                ).where(TokenUsage.created_at >= week_ago, TokenUsage.success)
+                ).where(TokenUsage.created_at >= week_ago, TokenUsage.success, token_usage_excluding_mindbot_copy())
             )
         ).first()
 
@@ -212,10 +217,23 @@ async def get_stats_admin(
     except DATABASE_ERRORS as e:
         logger.debug("TokenUsage dashboard stats not available: %s", e)
 
+    activity_stats = empty_platform_activity_stats()
+    try:
+        activity_stats = await load_platform_activity_stats(
+            db,
+            today_start_naive=today_start,
+        )
+    except DATABASE_ERRORS as e:
+        logger.debug("Platform activity dashboard stats not available: %s", e)
+
     return {
         "total_users": total_users,
         "total_organizations": total_orgs,
         "recent_registrations": recent_registrations,
+        "daily_active_users": activity_stats["daily_active_users"],
+        "daily_token_consumption": activity_stats["daily_token_consumption"],
+        "tokens_per_dau": activity_stats["tokens_per_dau"],
+        "effective_tpd_ratio": activity_stats["effective_tpd_ratio"],
         "token_stats": token_stats,  # Global token stats
         "token_stats_by_org": token_stats_by_org,
         "token_stats_by_org_mindgraph": token_stats_by_org_mindgraph,
@@ -294,6 +312,7 @@ async def get_school_stats(
                     TokenUsage.organization_id == effective_org_id,
                     TokenUsage.created_at >= week_ago,
                     TokenUsage.success,
+                    token_usage_excluding_mindbot_copy(),
                 )
             )
         ).first()
@@ -322,6 +341,7 @@ async def get_school_stats(
                 ).where(
                     TokenUsage.organization_id == effective_org_id,
                     TokenUsage.success,
+                    token_usage_excluding_mindbot_copy(),
                     TokenUsage.created_at >= today_start,
                 )
             )
@@ -504,7 +524,7 @@ async def get_token_stats_admin(
             sa_sum(TokenUsage.input_tokens).label("input_tokens"),
             sa_sum(TokenUsage.output_tokens).label("output_tokens"),
             sa_sum(TokenUsage.total_tokens).label("total_tokens"),
-        ).where(TokenUsage.created_at >= today_start, TokenUsage.success)
+        ).where(TokenUsage.created_at >= today_start, TokenUsage.success, token_usage_excluding_mindbot_copy())
         if org_filter:
             today_stmt = today_stmt.where(*org_filter)
         today_token_stats = (await db.execute(today_stmt)).first()
@@ -517,6 +537,7 @@ async def get_token_stats_admin(
         ).where(
             TokenUsage.created_at >= today_start,
             TokenUsage.success,
+            token_usage_excluding_mindbot_copy(),
             TokenUsage.user_id.isnot(None),
         )
         if org_filter:
@@ -552,7 +573,7 @@ async def get_token_stats_admin(
             sa_sum(TokenUsage.input_tokens).label("input_tokens"),
             sa_sum(TokenUsage.output_tokens).label("output_tokens"),
             sa_sum(TokenUsage.total_tokens).label("total_tokens"),
-        ).where(TokenUsage.created_at >= week_ago, TokenUsage.success)
+        ).where(TokenUsage.created_at >= week_ago, TokenUsage.success, token_usage_excluding_mindbot_copy())
         if org_filter:
             week_stmt = week_stmt.where(*org_filter)
         week_token_stats = (await db.execute(week_stmt)).first()
@@ -569,7 +590,7 @@ async def get_token_stats_admin(
             sa_sum(TokenUsage.input_tokens).label("input_tokens"),
             sa_sum(TokenUsage.output_tokens).label("output_tokens"),
             sa_sum(TokenUsage.total_tokens).label("total_tokens"),
-        ).where(TokenUsage.created_at >= month_ago, TokenUsage.success)
+        ).where(TokenUsage.created_at >= month_ago, TokenUsage.success, token_usage_excluding_mindbot_copy())
         if org_filter:
             month_stmt = month_stmt.where(*org_filter)
         month_token_stats = (await db.execute(month_stmt)).first()
@@ -586,7 +607,7 @@ async def get_token_stats_admin(
             sa_sum(TokenUsage.input_tokens).label("input_tokens"),
             sa_sum(TokenUsage.output_tokens).label("output_tokens"),
             sa_sum(TokenUsage.total_tokens).label("total_tokens"),
-        ).where(TokenUsage.success)
+        ).where(TokenUsage.success, token_usage_excluding_mindbot_copy())
         if org_filter:
             total_stmt = total_stmt.where(*org_filter)
         total_token_stats = (await db.execute(total_stmt)).first()
@@ -633,7 +654,7 @@ async def get_token_stats_admin(
                 sa_sum(TokenUsage.output_tokens).label("output_tokens"),
                 sa_sum(TokenUsage.total_tokens).label("total_tokens"),
                 _sql_count(TokenUsage.id).label("request_count"),
-            ).where(TokenUsage.success)
+            ).where(TokenUsage.success, token_usage_excluding_mindbot_copy())
 
             if date_filter is not None:
                 stmt = stmt.where(TokenUsage.created_at >= date_filter)

@@ -24,6 +24,7 @@ from fastapi import APIRouter
 from . import (
     activity,
     asr_realtime_ws,
+    canvas_node_image,
     canvas_translate,
     client_bundles,
     config,
@@ -122,6 +123,7 @@ router.include_router(desktop_pet_update.router)
 router.include_router(mindmate_seminar_unread.router)
 router.include_router(diagram_generation.router)
 router.include_router(canvas_translate.router)
+router.include_router(canvas_node_image.router)
 router.include_router(diagram_optimize.router)
 router.include_router(web_content_generation.router)
 router.include_router(extension_diagram_import.router)

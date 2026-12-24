@@ -34,11 +34,15 @@ flowchart LR
 
 ## 计费规则
 
-| 请求类型 | 默认费用 |
-|--------------|--------------|
-| mindmate | 6 |
-| diagram_generation | 15 |
-| autocomplete, ai_brainstorm, canvas_translate, voice_omni, mindmap_node_explain | 4 |
+费用按实际 token 用量分档。管理端仍只调整这三档公开价格。
+
+| 档位 | 默认费用 | 典型用量 | 请求类型 |
+|------|----------|----------|----------|
+| 画布 / 轻量 | 4 | 约 1.5k 以下 | autocomplete, ai_brainstorm, canvas_translate, canvas_asr, canvas_live_translate, canvas_vision, kitty_asr, kitty_tts, mindmap_node_image, relationship_labels, inline_recommendations, thinkguide, t2i_generation, knowledge_ocr, knowledge_embed, knowledge_wiki, reply_docx_title, course_voiceover, zhihui_teacher_tts |
+| 标准一轮 | 6 | 约 2k–7k | mindmate, kitty_agent_loop, one_sentence_chat, voice_omni, mindmap_node_explain, diagram_optimize, voice_notes_asr, 案例文案, teaching_design_export, 教案分镜, 课堂巡讲稿, clip_lesson_analysis |
+| 重度任务 | 15 | 约 7k 以上 | diagram_generation, mind_classroom_wan_batch, zhihui_wan_batch, clip_lesson_asr, knowledge_file_asr |
+
+未列出的请求类型按标准一轮（6）计费，不再回落到导图价格。
 
 多 LLM 批次（`stream_progressive`）按用户一次操作扣款**一次**，内部流使用 `thinking_coin_mode=batch_inner`。
 

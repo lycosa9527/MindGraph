@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.293] - 2026-12-25
+
+> **Canvas nodes can generate an illustration. Admin data center shows DAU and TPD. Concept maps stay behind a feature flag.**
+
+### Added
+
+- **生成图片** — The node floating toolbar can generate a teaching illustration for the selected node and attach it. The prompt uses the diagram type, topic, branches, and node text. Summary, boundary, and label nodes stay excluded. `POST /api/canvas/generate_node_image` uses `qwen-image-3.0`.
+- **平台活跃** — 数据中心 → 平台数据 shows **DAU**, **TPD**, **平均TPD**, and **TPD比率**, with 代表 / 为何看 / 怎么算 hints. Clicking a card opens the trend dialog. Classroom student accounts are excluded.
+- **学校看板导出** — Super admins can export the graphs on the active school-dashboard analysis tab as a ZIP of PNGs.
+- **管理开关** — 组织管理 lists **思维币**, **智绘**, **概念图**, **Word 插件**, and **MCP / WorkBuddy**.
+- **概念图** — `FEATURE_CONCEPT_MAP` defaults off. The gallery still shows **概念图**; a new blank canvas and new generation stay closed. Saved diagrams and file import still open.
+
+### Changed
+
+- **思维币** — Spend follows recorded token usage: canvas / light **4**, standard turn **6**, heavy job **15**. Unknown request types use the standard-turn price.
+- **Token 记账** — ASR, TTS, vision, image, seminar, and other calls that skip `LLMService.chat` now write usage so TPD and coin settle see them.
+- **概念图工具栏** — When a concept-map link handle is visible, the floating toolbar sits beside that icon.
+- **功能开关** — Admin feature rows align the toggle with the label.
+
+### Removed
+
+- Unused `clients/dashscope_rerank.py` and `services/features/websocket_llm_middleware.py`.
+
+### Tests
+
+- [`tests/test_canvas_node_image.py`](tests/test_canvas_node_image.py), [`frontend/tests/nodeGenerateImagePrompt.spec.ts`](frontend/tests/nodeGenerateImagePrompt.spec.ts), and [`frontend/tests/nodeImageGenerateRing.spec.ts`](frontend/tests/nodeImageGenerateRing.spec.ts) cover node image generation.
+- [`tests/test_platform_activity_stats.py`](tests/test_platform_activity_stats.py) and [`tests/test_platform_activity_trends.py`](tests/test_platform_activity_trends.py) cover DAU / TPD cards and trends.
+- [`tests/test_concept_map_feature_flag.py`](tests/test_concept_map_feature_flag.py) and [`frontend/tests/diagramAvailability.spec.ts`](frontend/tests/diagramAvailability.spec.ts) cover the concept-map flag.
+- [`frontend/tests/schoolDashboardGraphExport.spec.ts`](frontend/tests/schoolDashboardGraphExport.spec.ts) covers school-dashboard graph ZIP export.
+- [`tests/test_manual_usage.py`](tests/test_manual_usage.py) and [`tests/test_media_usage.py`](tests/test_media_usage.py) cover usage recording for calls outside `LLMService.chat`.
+
 ## [5.180.292] - 2026-12-24
 
 > **The extension audience dropdown is labeled 面向对象 and sits left of Generate.**

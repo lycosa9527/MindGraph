@@ -164,6 +164,7 @@ def _ocr_one_diagram_image(image_bytes: bytes, mime_type: str) -> str:
             user_text=_DIAGRAM_IMAGE_OCR_PROMPT,
             image_bytes=image_bytes,
             mime_type=resolved_mime,
+            media_kind="ocr",
         )
     )
     if channel_text is not None:

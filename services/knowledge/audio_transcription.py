@@ -27,6 +27,7 @@ import httpx2
 
 from config.dashscope_urls import build_dashscope_headers
 from config.settings import config
+from services.features.media_usage import note_knowledge_asr_chars
 from services.knowledge.audio_hosting import publish_audio, revoke_audio
 
 logger = logging.getLogger(__name__)
@@ -225,6 +226,7 @@ def transcribe_audio_url(
     if not text:
         raise ValueError("Audio transcription returned empty text")
     logger.info("[AudioASR] Transcribed %d characters from audio", len(text))
+    note_knowledge_asr_chars(len(text))
     return text
 
 

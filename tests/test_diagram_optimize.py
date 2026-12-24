@@ -15,7 +15,7 @@ from routers.api.diagram_optimize import router
 from services.diagram.optimize import build_optimize_prompts, optimize_diagram_spec
 from services.diagram.optimize_apply import apply_optimize_constraints
 from services.diagram.optimize_facts import collect_spec_labels, extract_framework_labels
-from utils.auth.thinking_coin_config import CANVAS_ASSIST_REQUEST_TYPES
+from utils.auth.thinking_coin_config import STANDARD_REQUEST_TYPES
 
 
 def _mind_map_spec() -> dict:
@@ -34,9 +34,9 @@ def test_optimize_uses_qwen38_flash() -> None:
     assert DIAGRAM_OPTIMIZE_MODEL == "qwen3.8-flash"
 
 
-def test_optimize_bills_canvas_assist_tier() -> None:
-    """Optimize spend uses the canvas-assist coin price."""
-    assert "diagram_optimize" in CANVAS_ASSIST_REQUEST_TYPES
+def test_optimize_bills_standard_tier() -> None:
+    """Optimize spend uses the standard-turn coin price."""
+    assert "diagram_optimize" in STANDARD_REQUEST_TYPES
 
 
 def test_content_policy_requires_a_constraint() -> None:
@@ -115,11 +115,12 @@ async def test_optimize_diagram_spec_calls_flash_and_clamps() -> None:
             '{"text":"原料","source_ids":["c0"],"children":['
             '{"text":"二氧化碳","source_ids":["c0.0"],"children":[]}]},'
             '{"text":"叶绿体","source_ids":["invented"],"children":[]}]},'
-            '"diff":[],"compliance_check":{},"warnings":[],"change_reasons":[]}'
+            '"diff":[],"compliance_check":{},"warnings":[],"change_reasons":[]}',
+            {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30},
         )
     )
-    with patch("services.diagram.optimize.llm_service.chat", chat):
-        result = await optimize_diagram_spec(
+    with patch("services.diagram.optimize.llm_service.chat_with_usage", chat):
+        result, _usage = await optimize_diagram_spec(
             spec=_mind_map_spec(),
             diagram_type="mind_map",
             policy="structure",
@@ -163,11 +164,12 @@ async def test_persist_optimize_keeps_ids_and_original_punctuation() -> None:
             '"children":['
             '{"text":"二、意象","source_ids":["branch-b"],"children":[]},'
             '{"text":"一、认知","source_ids":["branch-a"],"children":[]}'
-            ']},"diff":[],"compliance_check":{},"warnings":[],"change_reasons":[]}'
+            ']},"diff":[],"compliance_check":{},"warnings":[],"change_reasons":[]}',
+            {"prompt_tokens": 8, "completion_tokens": 12, "total_tokens": 20},
         )
     )
-    with patch("services.diagram.optimize.llm_service.chat", chat):
-        result = await optimize_diagram_spec(
+    with patch("services.diagram.optimize.llm_service.chat_with_usage", chat):
+        result, _usage = await optimize_diagram_spec(
             spec=original,
             diagram_type="mind_map",
             policy="structure",

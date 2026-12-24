@@ -28,7 +28,7 @@ def _app() -> TestClient:
 def test_mcp_auth_missing_bearer_returns_401() -> None:
     """POST without Authorization is rejected before the inner app."""
     client = _app()
-    response = client.post("/", headers={"X-MG-Account": "17801353751"})
+    response = client.post("/", headers={"X-MG-Account": "13800000000"})
     assert response.status_code == 401
     assert "mgat_" in response.json()["detail"]
 
@@ -40,7 +40,7 @@ def test_mcp_auth_non_mgat_bearer_returns_401() -> None:
         "/",
         headers={
             "Authorization": "Bearer jwt-not-mgat",
-            "X-MG-Account": "17801353751",
+            "X-MG-Account": "13800000000",
         },
     )
     assert response.status_code == 401
@@ -65,7 +65,7 @@ async def test_mcp_auth_valid_token_reaches_inner() -> None:
             "/",
             headers={
                 "Authorization": "Bearer mgat_testtoken",
-                "X-MG-Account": "17801353751",
+                "X-MG-Account": "13800000000",
             },
         )
     assert response.status_code == 200
@@ -84,7 +84,7 @@ def test_mcp_auth_invalid_token_maps_http_exception() -> None:
             "/",
             headers={
                 "Authorization": "Bearer mgat_bad",
-                "X-MG-Account": "17801353751",
+                "X-MG-Account": "13800000000",
             },
         )
     assert response.status_code == 401
@@ -109,7 +109,7 @@ def test_mcp_auth_rate_limit_returns_429() -> None:
             "/",
             headers={
                 "Authorization": "Bearer mgat_ok",
-                "X-MG-Account": "17801353751",
+                "X-MG-Account": "13800000000",
             },
         )
     assert response.status_code == 429

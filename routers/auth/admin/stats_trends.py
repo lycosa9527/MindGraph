@@ -23,6 +23,10 @@ from config.database import get_async_db
 from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
 from models.domain.token_usage import TokenUsage
+from services.admin.platform_activity_trends import (
+    PLATFORM_ACTIVITY_TREND_METRICS,
+    load_platform_activity_trend,
+)
 from services.auth.school_dashboard_logger import school_dashboard_extra
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
 from utils.auth.admin_scope import AdminScope, assert_panel_org_readable, assert_panel_user_readable
@@ -35,6 +39,7 @@ from utils.auth.mindbot_token_stats import (
 from utils.auth.token_stats_queries import (
     apply_token_service_filter,
     beijing_calendar_day,
+    token_usage_excluding_mindbot_copy,
     utc_hour_bucket,
     utc_naive_hour_to_beijing_key,
 )
@@ -100,7 +105,7 @@ def _daily_trend(date_list: list[Any], counts_by_date: Dict[str, int]) -> list[D
 @router.get("/admin/stats/trends")
 async def get_stats_trends_admin(
     _request: Request,
-    metric: str,  # 'users', 'organizations', 'registrations', 'tokens'
+    metric: str,  # users, organizations, registrations, tokens, dau, tpd, tokens_per_dau, effective_tpd_ratio
     days: Optional[int] = 30,  # Number of days to look back
     service: Optional[str] = None,  # For tokens: 'mindgraph' | 'mindmate' to filter by service
     _scope: AdminScope = Depends(require_admin_stats_read),
@@ -247,7 +252,7 @@ async def get_stats_trends_admin(
                 sa_sum(TokenUsage.total_tokens).label("total_tokens"),
                 sa_sum(TokenUsage.input_tokens).label("input_tokens"),
                 sa_sum(TokenUsage.output_tokens).label("output_tokens"),
-            ).where(TokenUsage.success)
+            ).where(TokenUsage.success, token_usage_excluding_mindbot_copy())
             token_counts_stmt = _apply_token_service_filter(token_counts_stmt, service_filter)
             token_counts_stmt = token_counts_stmt.where(TokenUsage.created_at >= trends_filter_start_utc)
             token_counts = (await db.execute(token_counts_stmt.group_by(usage_day))).all()
@@ -291,10 +296,26 @@ async def get_stats_trends_admin(
             for date in date_list:
                 trends_data.append({"date": str(date), "value": 0, "input": 0, "output": 0})
 
+    elif metric in PLATFORM_ACTIVITY_TREND_METRICS:
+        try:
+            trends_data = await load_platform_activity_trend(
+                db,
+                metric,
+                date_list,
+                trends_filter_start_utc,
+            )
+        except DATABASE_ERRORS as e:
+            logger.error("Error fetching platform activity trends: %s", e)
+            for date in date_list:
+                trends_data.append({"date": str(date), "value": 0})
+
     else:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid metric: {metric}. Must be one of: users, organizations, registrations, tokens",
+            detail=(
+                f"Invalid metric: {metric}. Must be one of: users, organizations, "
+                "registrations, tokens, dau, tpd, tokens_per_dau, effective_tpd_ratio"
+            ),
         )
 
     payload: Dict[str, Any] = {"metric": metric, "days": days, "data": trends_data}
@@ -433,7 +454,7 @@ async def get_organization_token_trends_admin(
                 sa_sum(TokenUsage.total_tokens).label("total_tokens"),
                 sa_sum(TokenUsage.input_tokens).label("input_tokens"),
                 sa_sum(TokenUsage.output_tokens).label("output_tokens"),
-            ).where(TokenUsage.organization_id == org.id, TokenUsage.success)
+            ).where(TokenUsage.organization_id == org.id, TokenUsage.success, token_usage_excluding_mindbot_copy())
             hourly_stmt = _apply_token_service_filter(hourly_stmt, service_filter)
             hourly_stmt = hourly_stmt.where(TokenUsage.created_at >= trends_filter_start_utc)
             hourly_stmt = hourly_stmt.group_by(hour_bucket)
@@ -498,7 +519,7 @@ async def get_organization_token_trends_admin(
                 sa_sum(TokenUsage.total_tokens).label("total_tokens"),
                 sa_sum(TokenUsage.input_tokens).label("input_tokens"),
                 sa_sum(TokenUsage.output_tokens).label("output_tokens"),
-            ).where(TokenUsage.organization_id == org.id, TokenUsage.success)
+            ).where(TokenUsage.organization_id == org.id, TokenUsage.success, token_usage_excluding_mindbot_copy())
             token_counts_stmt = _apply_token_service_filter(token_counts_stmt, service_filter)
             token_counts_stmt = token_counts_stmt.where(TokenUsage.created_at >= trends_filter_start_utc)
             token_counts = (await db.execute(token_counts_stmt.group_by(usage_day))).all()
@@ -621,7 +642,7 @@ async def get_user_token_trends_admin(
                 sa_sum(TokenUsage.total_tokens).label("total_tokens"),
                 sa_sum(TokenUsage.input_tokens).label("input_tokens"),
                 sa_sum(TokenUsage.output_tokens).label("output_tokens"),
-            ).where(TokenUsage.user_id == user.id, TokenUsage.success)
+            ).where(TokenUsage.user_id == user.id, TokenUsage.success, token_usage_excluding_mindbot_copy())
             hourly_stmt = _apply_token_service_filter(hourly_stmt, service_filter)
             hourly_stmt = hourly_stmt.where(TokenUsage.created_at >= trends_filter_start_utc)
             hourly_stmt = hourly_stmt.group_by(hour_bucket)
@@ -682,7 +703,7 @@ async def get_user_token_trends_admin(
                 sa_sum(TokenUsage.total_tokens).label("total_tokens"),
                 sa_sum(TokenUsage.input_tokens).label("input_tokens"),
                 sa_sum(TokenUsage.output_tokens).label("output_tokens"),
-            ).where(TokenUsage.user_id == user.id, TokenUsage.success)
+            ).where(TokenUsage.user_id == user.id, TokenUsage.success, token_usage_excluding_mindbot_copy())
             token_counts_stmt = _apply_token_service_filter(token_counts_stmt, service_filter)
             token_counts_stmt = token_counts_stmt.where(TokenUsage.created_at >= trends_filter_start_utc)
             token_counts = (await db.execute(token_counts_stmt.group_by(usage_day))).all()

@@ -66,16 +66,77 @@ SLUG_DAILY_DIAGRAM: Final[str] = "daily_diagram_ai"
 SLUG_PUBLISH_CASE: Final[str] = "publish_case"
 SLUG_REFERRAL: Final[str] = "referral_register"
 
+# Light calls: last-30-day or proxy usage is typically under ~1.5k tokens.
 CANVAS_ASSIST_REQUEST_TYPES: Final[frozenset[str]] = frozenset(
     {
         "ai_brainstorm",
         "autocomplete",
+        "canvas_asr",
+        "canvas_live_translate",
         "canvas_translate",
-        "diagram_optimize",
-        "voice_omni",
-        "mindmap_node_explain",
+        "canvas_vision",
+        "concept_map_focus_suggestions",
+        "concept_map_focus_validate",
+        "course_voiceover",
+        "doc_summary_live_audit",
+        "inline_recommendations",
+        "kitty_asr",
+        "kitty_tts",
+        "knowledge_embed",
+        "knowledge_ocr",
+        "knowledge_wiki",
+        "mindmap_node_image",
+        "relationship_labels",
+        "reply_docx_title",
+        "t2i_generation",
+        "thinkguide",
+        "zhihui_teacher_tts",
     }
 )
+
+# Mid-size turns: typically ~2k–7k tokens per billed call.
+STANDARD_REQUEST_TYPES: Final[frozenset[str]] = frozenset(
+    {
+        "askonce",
+        "clip_lesson_analysis",
+        "diagram_optimize",
+        "extension_video_teaching_design",
+        "kitty_agent_loop",
+        "kitty_agent_loop_audit",
+        "kitty_agent_loop_map_gen",
+        "maite_learning",
+        "mind_classroom_canvas_tour",
+        "mind_classroom_lesson_plan",
+        "mindmap_node_explain",
+        "node_action_agent",
+        "one_sentence_chat",
+        "showcase_ai_copy",
+        "showcase_ai_diagram_copy",
+        "teaching_design_export",
+        "voice_command_parsing",
+        "voice_command_tools",
+        "voice_notes_asr",
+        "voice_omni",
+        "zhihui_lesson_plan",
+    }
+)
+
+# Heavy jobs: image batches or long ASR, typically well above 7k tokens.
+HEAVY_REQUEST_TYPES: Final[frozenset[str]] = frozenset(
+    {
+        "clip_lesson_asr",
+        "knowledge_file_asr",
+        "mind_classroom_wan_batch",
+        "zhihui_wan_batch",
+    }
+)
+
+
+def _canonical_request_type(request_type: str) -> str:
+    """Map legacy stored types onto the current billing name."""
+    if request_type == "node_palette":
+        return "ai_brainstorm"
+    return request_type
 
 
 def is_canvas_assist_request(request_type: str) -> bool:
@@ -83,9 +144,13 @@ def is_canvas_assist_request(request_type: str) -> bool:
 
     Rows saved before the rename stored ``node_palette`` for AI brainstorm.
     """
-    if request_type == "node_palette":
-        request_type = "ai_brainstorm"
-    return request_type in CANVAS_ASSIST_REQUEST_TYPES
+    return _canonical_request_type(request_type) in CANVAS_ASSIST_REQUEST_TYPES
+
+
+def is_heavy_coin_request(request_type: str) -> bool:
+    """True when this call uses the diagram / heavy-job coin price."""
+    key = _canonical_request_type(request_type)
+    return key == "diagram_generation" or key in HEAVY_REQUEST_TYPES
 
 
 THINKING_COIN_MODE_NORMAL: Final[str] = "normal"

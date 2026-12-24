@@ -32,6 +32,7 @@ from pydantic import BaseModel, Field
 from models.domain.auth import User
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from services.dify.output_language_inputs import account_output_language
+from services.features.media_usage import track_knowledge_media_usage
 from services.infrastructure.http.error_handler import (
     LLMAccessDeniedError,
     LLMContentFilterError,
@@ -486,7 +487,13 @@ async def _prepare_diagram_copy_images_async(
         images.append((raw, mime_type))
 
     try:
-        return await asyncio.to_thread(extract_diagram_text_from_images, images)
+        async with track_knowledge_media_usage(
+            user_id=int(current_user.id),
+            organization_id=getattr(current_user, "organization_id", None),
+            endpoint_path=_DIAGRAM_IMAGES_ENDPOINT_PATH,
+            ocr_request_type="showcase_ai_diagram_copy",
+        ):
+            return await asyncio.to_thread(extract_diagram_text_from_images, images)
     except ValueError as exc:
         if str(exc) == "no_text_extracted":
             raise HTTPException(

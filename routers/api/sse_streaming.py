@@ -292,6 +292,7 @@ async def mindmate_stream_response(
                     user_id_for_tracking,
                     organization_id_for_tracking,
                     "mindmate",
+                    estimated_tokens=1,
                     lang=lang,
                 )
             except UserDailyTokenCapExceededError as cap_exc:

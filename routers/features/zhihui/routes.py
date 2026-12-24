@@ -29,6 +29,11 @@ from routers.auth.dependencies import (
     require_panel_capability_short_lived,
 )
 from services.features.dashscope_tts import get_tts_service
+from services.features.media_usage import (
+    assert_media_usage_budget,
+    settle_media_usage,
+    tts_proxy_tokens,
+)
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, FILE_IO_ERRORS
 from services.zhihui.lesson_deck import create_diagram_lesson_conversation
 from services.zhihui.storage import (
@@ -676,6 +681,9 @@ async def synthesize_teacher_script(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="TTS unavailable",
         )
+    actor = getattr(_scope, "actor", None)
+    if actor is not None:
+        await assert_media_usage_budget(actor, "zhihui_teacher_tts")
     try:
         audio = await tts.synthesize_text(text, voice="Cherry", model_id="qwen")
     except BACKGROUND_INFRA_ERRORS as exc:
@@ -689,6 +697,16 @@ async def synthesize_teacher_script(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="TTS returned no audio",
         )
+    await settle_media_usage(
+        user_id=getattr(actor, "id", None),
+        organization_id=getattr(actor, "organization_id", None),
+        request_type="zhihui_teacher_tts",
+        model_alias="qwen3-tts-flash-realtime",
+        usage_data=tts_proxy_tokens(len(text)),
+        endpoint_path="/api/zhihui/teacher-tts",
+        response_time=0.0,
+        bill_coins=True,
+    )
     return Response(
         content=audio,
         media_type="audio/mpeg",

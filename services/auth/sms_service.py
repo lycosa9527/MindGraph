@@ -289,9 +289,9 @@ class SMSService:
 
             # Build request payload
             # Different templates have different parameter counts:
-            # - register (2569002): 1 param [code]
-            # - login (2569001): 2 params [code, expiry_minutes]
-            # - reset_password (2569003): 1 param [code]
+            # - register: 1 param [code]
+            # - login: 2 params [code, expiry_minutes]
+            # - reset_password: 1 param [code]
             if purpose == "login":
                 template_params = [code, str(SMS_CODE_EXPIRY_MINUTES)]
             else:

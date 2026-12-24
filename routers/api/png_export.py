@@ -44,7 +44,7 @@ from models.domain.messages import Language
 from models.domain.auth import User
 from services.diagram.semantic_spec_validation import ensure_valid_semantic_spec
 from services.monitoring.activity_stream import get_activity_stream_service
-from services.redis.redis_token_buffer import get_token_tracker
+from services.llm.manual_usage import track_buffer_unless_coin_user
 from services.diagram.dify_user_resolve import (
     conversation_id_from_request,
     library_save_limit_notice,
@@ -387,24 +387,16 @@ async def generate_png_from_prompt(
         # Track tokens with correct diagram_type
         if usage_data:
             try:
-                input_tokens = usage_data.get("prompt_tokens") or usage_data.get("input_tokens") or 0
-                output_tokens = usage_data.get("completion_tokens") or usage_data.get("output_tokens") or 0
-                total_tokens = usage_data.get("total_tokens") or None
-                response_time = time.time() - start_time
-
-                token_tracker = get_token_tracker()
-                await token_tracker.track_usage(
+                await track_buffer_unless_coin_user(
                     model_alias="express",
-                    input_tokens=input_tokens,
-                    output_tokens=output_tokens,
-                    total_tokens=total_tokens,
+                    usage_data=usage_data,
                     request_type="diagram_generation",
                     diagram_type=diagram_type,
                     user_id=user_id,
                     organization_id=organization_id,
                     api_key_id=api_key_id,
                     endpoint_path="/api/generate_png",
-                    response_time=response_time,
+                    response_time=time.time() - start_time,
                     success=True,
                 )
             except BACKGROUND_INFRA_ERRORS as e:
@@ -584,24 +576,16 @@ async def generate_dingtalk_png(
         # Track tokens with correct diagram_type
         if usage_data:
             try:
-                input_tokens = usage_data.get("prompt_tokens") or usage_data.get("input_tokens") or 0
-                output_tokens = usage_data.get("completion_tokens") or usage_data.get("output_tokens") or 0
-                total_tokens = usage_data.get("total_tokens") or None
-                response_time = time.time() - start_time
-
-                token_tracker = get_token_tracker()
-                await token_tracker.track_usage(
+                await track_buffer_unless_coin_user(
                     model_alias="express",
-                    input_tokens=input_tokens,
-                    output_tokens=output_tokens,
-                    total_tokens=total_tokens,
+                    usage_data=usage_data,
                     request_type="diagram_generation",
                     diagram_type=diagram_type,
                     user_id=user_id,
                     organization_id=organization_id,
                     api_key_id=api_key_id,
                     endpoint_path="/api/generate_dingtalk",
-                    response_time=response_time,
+                    response_time=time.time() - start_time,
                     success=True,
                 )
             except BACKGROUND_INFRA_ERRORS as e:

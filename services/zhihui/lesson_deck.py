@@ -13,9 +13,13 @@ from sqlalchemy.exc import IntegrityError
 from models.domain.diagrams import Diagram
 from models.domain.zhihui import ZhihuiConversation
 from repositories.zhihui_repo import ZhihuiConversationRepository, ZhihuiGenerationRepository
+from services.features.media_usage import (
+    assert_user_media_budget,
+    settle_generated_image_usage,
+)
 from services.infrastructure.http.error_handler import LLMServiceError
+from services.llm.manual_usage import track_buffer_unless_coin_user
 from services.mind_classroom.outline import ClassroomJobRejected
-from services.redis.redis_token_buffer import get_token_tracker
 from services.t2i.wan_image_client import (
     DEFAULT_WAN_IMAGE_MODEL,
     DEFAULT_WAN_SIZE,
@@ -68,19 +72,10 @@ async def _track_usage(
     response_time: float,
     success: bool,
 ) -> None:
-    usage_data = usage or {}
-    input_tokens = int(usage_data.get("prompt_tokens") or usage_data.get("input_tokens") or 0)
-    output_tokens = int(usage_data.get("completion_tokens") or usage_data.get("output_tokens") or 0)
-    total_tokens = usage_data.get("total_tokens")
-    if total_tokens is None:
-        total_tokens = input_tokens + output_tokens
     try:
-        tracker = get_token_tracker()
-        await tracker.track_usage(
+        await track_buffer_unless_coin_user(
             model_alias=model_alias,
-            input_tokens=input_tokens,
-            output_tokens=output_tokens,
-            total_tokens=int(total_tokens),
+            usage_data=usage,
             request_type=request_type,
             user_id=user_id,
             organization_id=organization_id,
@@ -416,6 +411,7 @@ async def run_diagram_lesson_deck(
                 user_id=user_id,
                 organization_id=organization_id,
                 on_progress=_on_planning_progress,
+                request_type="zhihui_lesson_plan",
             )
             await _track_usage(
                 model_alias="qwen",
@@ -548,6 +544,7 @@ async def run_diagram_lesson_deck(
                 batch_end - 1,
                 frame_titles,
             )
+            await assert_user_media_budget(user_id, organization_id, "zhihui_wan_batch")
             wan_started = time.monotonic()
             wan_log_context = f"conversation={conversation_id} batch={batch_index + 1}/{len(jobs)}"
             batch = await generate_wan_image_batch(
@@ -560,15 +557,16 @@ async def run_diagram_lesson_deck(
                 log_context=wan_log_context,
             )
             wan_elapsed = time.monotonic() - wan_started
-            await _track_usage(
-                model_alias="wan",
-                usage=batch.usage,
-                request_type="zhihui_wan_batch",
+            await settle_generated_image_usage(
                 user_id=user_id,
                 organization_id=organization_id,
-                conversation_id=conversation_id,
+                request_type="zhihui_wan_batch",
+                model_alias="wan",
+                usage_data=batch.usage,
+                image_count=batch.image_count,
+                endpoint_path="/api/zhihui/diagram-lesson",
                 response_time=wan_elapsed,
-                success=True,
+                conversation_id=conversation_id,
             )
 
             image_urls = list(batch.image_urls or [])

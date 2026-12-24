@@ -94,6 +94,18 @@ export default {
   'admin.feature.studentLearningSpace': '學習空間',
   'admin.feature.studentLearningSpaceHint':
     '班級圖示作業：試點教師、建班導入、佈置與批改。默認開啟。',
+  'admin.feature.thinkingCoins': '思維幣',
+  'admin.feature.thinkingCoinsHint':
+    '試用機構成員的思維幣錢包與加油包。市場目錄仍由「市場」開關控制。默認關閉。',
+  'admin.feature.zhihui': '智繪',
+  'admin.feature.zhihuiHint': '文生圖與課時圖示。默認開啟。',
+  'admin.feature.conceptMap': '概念圖',
+  'admin.feature.conceptMapHint':
+    '關閉時圖庫仍顯示概念圖，新建空白畫布保持關閉。已保存的圖示和文件導入仍可打開。默認關閉。',
+  'admin.feature.wordAddin': 'Word 插件',
+  'admin.feature.wordAddinHint': '賬戶頁的插件下載與部署包。默認關閉。',
+  'admin.feature.mcpHttp': 'MCP / WorkBuddy',
+  'admin.feature.mcpHttpHint': '通過 /api/mcp 接入連接器。默認關閉。',
   'admin.featureLoadFailed': '無法加載功能開關',
   'admin.featureSaveFailed': '無法保存設置',
   'admin.featuresIntro':
@@ -794,6 +806,10 @@ export default {
   'admin.schoolActivity.otherUsers': '其他用戶',
   'admin.schoolActivity.countWithShare': '{count}（{share}%）',
   'admin.schoolActivity.loadError': '加載用戶活躍度失敗',
+  'admin.schoolDashboard.exportGraphsZip': '導出全部圖表為 ZIP',
+  'admin.schoolDashboard.exportGraphsZipSuccess': '圖表壓縮包已下載',
+  'admin.schoolDashboard.exportGraphsZipError': '導出圖表失敗',
+  'admin.schoolDashboard.exportGraphsZipEmpty': '當前頁沒有可導出的圖表',
   'admin.schoolFeatureUsage.tab': '系統功能使用情況分析',
   'admin.schoolFeatureUsage.sectionAccess': '（一）模塊訪問數據',
   'admin.schoolFeatureUsage.sectionProcess': '（二）業務流程數據',
@@ -1202,6 +1218,33 @@ export default {
   'admin.inviteUsersSelectSchool': '請選擇學校以查看並複製組織邀請碼。',
   'admin.today': '今日',
   'admin.todayRegistrations': '今日註冊',
+  'admin.dailyActiveUsers': 'DAU',
+  'admin.metricHintWhat': '代表：',
+  'admin.metricHintWhy': '為何看：',
+  'admin.metricHintHow': '怎麼算：',
+  'admin.dailyActiveUsersHintWhat': '當天至少啟動或使用過一次平臺的去重用戶數。',
+  'admin.dailyActiveUsersHintWhy':
+    '衡量平臺觸達了多少人，是規模底座。它說明有多少人來了，不說明這些人創造了多少價值。',
+  'admin.dailyActiveUsersHintHow':
+    '北京時間當天，登錄、產生使用記錄、發生 Token 調用，或釘釘機器人關聯到平臺賬號的用戶，按人去重。課堂學生賬號不計入。',
+  'admin.dailyTokenConsumption': 'TPD',
+  'admin.dailyTokenConsumptionHintWhat': '當天平臺消耗的 Token 總量，輸入與輸出合計。',
+  'admin.dailyTokenConsumptionHintWhy':
+    '衡量平臺驅動了多少算力去完成任務，是價值產出的總標尺。DAU 看有多少人來，TPD 看這些人實際消耗了多少算力。',
+  'admin.dailyTokenConsumptionHintHow':
+    '北京時間當天，全部模型調用的 Token 加總，含成功與失敗調用、接口密鑰用量和釘釘機器人用量。課堂學生賬號不計入。',
+  'admin.tokensPerDau': '平均TPD',
+  'admin.tokensPerDauHintWhat': '每個日活用戶平均消耗的 Token。',
+  'admin.tokensPerDauHintWhy':
+    '把規模和價值連在一起。DAU 漲而人均不漲，說明新增偏淺層使用；TPD 漲而 DAU 跌，說明價值向少數重度用戶集中。',
+  'admin.tokensPerDauHintHow':
+    '當天 TPD 除以當天 DAU。接口密鑰等無賬號用量計入 TPD。當天沒有日活時顯示為 —。',
+  'admin.effectiveTpdRatio': 'TPD比率',
+  'admin.effectiveTpdRatioHintWhat': '當天成功調用消耗的 Token 佔總 TPD 的比例。',
+  'admin.effectiveTpdRatioHintWhy':
+    'TPD 衡量投入而非產出。比率高說明消耗更多變成了有效結果；TPD 上漲而比率下降，說明增長裡有更多失敗或無效消耗。',
+  'admin.effectiveTpdRatioHintHow':
+    '成功調用的 Token ÷ 當天全部 Token。當前以調用成功標記為準。當天沒有 Token 消耗時顯示為 —。',
   'admin.tokenStatsLoadError': '加載 Token 統計失敗',
   'admin.tokenStatsNetworkError': '網絡錯誤，加載 Token 統計失敗',
   'admin.tokenUsageByService': '按服務統計 Token 使用量',
@@ -1304,6 +1347,10 @@ export default {
   'admin.orgActivityTab.loadMore': '加載更多',
   'admin.orgActivityTab.privacyNotice': '僅顯示截斷摘要；完整對話需單獨導出權限。',
   'admin.trendUsers': '總用戶數趨勢',
+  'admin.trendDailyActiveUsers': 'DAU 趨勢',
+  'admin.trendDailyTokenConsumption': 'TPD 趨勢',
+  'admin.trendTokensPerDau': '平均TPD 趨勢',
+  'admin.trendEffectiveTpdRatio': 'TPD比率 趨勢',
   'admin.unlockOrganization': '解鎖學校',
   'admin.usage': '使用量',
   'admin.userActivity': '用戶活躍度',

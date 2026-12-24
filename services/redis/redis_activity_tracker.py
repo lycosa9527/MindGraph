@@ -77,6 +77,7 @@ class RedisActivityTracker:
         "diagram_save": "Saving Diagram",
         "ai_brainstorm": "Using AI brainstorm",
         "mindmap_node_explain": "Node Explanation",
+        "mindmap_node_image": "Node Image",
         "autocomplete": "Auto-complete",
         "voice_conversation": "Voice Conversation",
         "voice_notes": "Voice Notes",

@@ -12,6 +12,7 @@ import logging
 import re
 from typing import Any, Optional
 
+from config.settings import config
 from services.learning_space.blank_spec import blank_spec_for_type, normalize_ls_diagram_type
 from services.workbuddy.handoff import mint_workbuddy_open_url
 from services.workbuddy.http import rest_error, rest_json
@@ -168,6 +169,8 @@ async def create_blank_diagram(
 ) -> tuple[Optional[dict[str, Any]], str]:
     """Save a blank native template and return the library row."""
     dtype = normalize_diagram_type(diagram_type) or "mind_map"
+    if dtype == "concept_map" and not config.FEATURE_CONCEPT_MAP:
+        return None, "Feature is disabled"
     spec = blank_spec_for_type(title, normalize_ls_diagram_type(dtype))
     body = {
         "title": title.strip() or "未命名",

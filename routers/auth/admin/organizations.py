@@ -78,6 +78,7 @@ from utils.auth.admin_scope import (
 )
 from utils.auth.datetime_compat import as_utc_naive
 from utils.auth.mindbot_token_stats import add_token_period, mindbot_totals_for_org_ids
+from utils.auth.token_stats_queries import token_usage_excluding_mindbot_copy
 from utils.auth.org_privatization import org_privatization_list_field
 from utils.auth.org_storage_estimate import storage_used_bytes_by_org_ids
 from utils.auth.role_constants import ROLE_TEACHER, SCHOOL_ADMIN_ROLES, normalize_role
@@ -200,6 +201,7 @@ async def list_organizations_admin(
                     and_(
                         Organization.id == TokenUsage.organization_id,
                         TokenUsage.success,
+                        token_usage_excluding_mindbot_copy(),
                     ),
                 )
                 .group_by(Organization.id, Organization.name)

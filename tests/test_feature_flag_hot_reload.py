@@ -318,6 +318,11 @@ def test_mindmate_seminar_is_not_a_feature_flag():
     assert "feature_mindmate_seminar" not in FEATURE_KEYS_WITH_ORG_ACCESS
 
 
+def test_concept_map_flag_maps_to_config_attr():
+    """Concept maps stay behind FEATURE_CONCEPT_MAP."""
+    assert FEATURE_KEY_TO_CONFIG_ATTR["feature_concept_map"] == "FEATURE_CONCEPT_MAP"
+
+
 def test_workshop_chat_is_grant_gated_to_preview_orgs():
     """School admins do not auto-pass Workshop Chat; preview orgs gate the module."""
     assert FEATURE_KEY_TO_CONFIG_ATTR["feature_workshop_chat"] == "FEATURE_WORKSHOP_CHAT"
