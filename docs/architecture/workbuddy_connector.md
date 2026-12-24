@@ -22,7 +22,7 @@ The download zip writes filled `account.json`, `.env`, and `mcp.json`. Paste `mc
 
 `/api/auth/embed/complete?handoff=…&next=/canvas?diagramId=…&embed=workbuddy`
 
-Complete keeps `diagramId` and `type`, allowlists `/my-library` and `/l/`, and sets `embed=workbuddy` so the in-app browser stays on desktop layout. `open_share` mints a handoff to `/l/:token`.
+Complete keeps `diagramId` and `type`, allowlists `/my-library`, `/l/`, and `/c/`, and sets `embed=workbuddy` so the in-app browser stays on desktop layout. `open_share` mints a handoff to `/l/:token`. `save_course_resource` stores an interactive HTML page in 我的成果库 and returns a `/c/{token}` link.
 
 ## Live edits
 

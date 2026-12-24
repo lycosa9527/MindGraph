@@ -120,6 +120,33 @@ async def test_add_security_headers_includes_hsts_on_https() -> None:
 
 
 @pytest.mark.asyncio
+async def test_course_host_permissions_policy_blocks_microphone(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Uploaded course pages cannot prompt for the microphone."""
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.delenv("COURSE_RESOURCE_HOST", raising=False)
+    request = MagicMock()
+    request.url.scheme = "https"
+    request.url.path = "/abcdEFGH12345678/"
+    request.url.port = 443
+    request.headers = {"host": "course.mindspringedu.com"}
+    request.state = SimpleNamespace()
+    response = MagicMock()
+    response.headers = {}
+
+    async def _call_next(_req):
+        return response
+
+    with patch.object(middleware_module, "is_https", return_value=True):
+        with patch.object(middleware_module, "config") as mock_config:
+            mock_config.debug = False
+            result = await middleware_module.add_security_headers(request, _call_next)
+
+    assert result.headers["Permissions-Policy"] == ("microphone=(), camera=(), geolocation=(), payment=()")
+
+
+@pytest.mark.asyncio
 async def test_production_csp_uses_nonce_when_request_state_has_nonce() -> None:
     """SPA shell responses with a nonce must drop 'unsafe-inline' from script-src."""
     request = MagicMock()
@@ -147,6 +174,7 @@ async def test_production_csp_uses_nonce_when_request_state_has_nonce() -> None:
     csp = result.headers["Content-Security-Policy"]
     assert "script-src 'self' 'nonce-testnonce123'" in csp
     assert "script-src 'self' 'unsafe-inline'" not in csp
+    assert "img-src 'self' data: https: blob:;" in csp
     assert "https://res.wx.qq.com" in csp
     assert "https://open.weixin.qq.com" in csp
     assert "https://long.open.weixin.qq.com" in csp
@@ -216,6 +244,7 @@ async def test_production_csp_falls_back_to_unsafe_inline_without_nonce() -> Non
 
     csp = result.headers["Content-Security-Policy"]
     assert "script-src 'self' 'unsafe-inline'" in csp
+    assert "img-src 'self' data: https: blob:;" in csp
     assert "worker-src 'self'" in csp
     assert "nonce-" not in csp
 
@@ -591,6 +620,7 @@ async def test_security_headers_allow_same_origin_frame_for_showcase_pdf() -> No
                 result = await middleware_module.add_security_headers(request, _call_next)
 
     assert result.headers["X-Frame-Options"] == "SAMEORIGIN"
+    assert "img-src 'self' data: http: https: blob:" in result.headers["Content-Security-Policy"]
     assert "frame-ancestors 'self'" in result.headers["Content-Security-Policy"]
     assert "frame-src 'self' blob: https://view.officeapps.live.com" in result.headers["Content-Security-Policy"]
 

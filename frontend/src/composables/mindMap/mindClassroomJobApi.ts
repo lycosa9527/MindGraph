@@ -4,13 +4,7 @@
 import { apiGet, apiPost } from '@/utils/apiClient'
 
 export type MindClassroomJobStatus =
-  | 'queued'
-  | 'planning'
-  | 'generating'
-  | 'ready'
-  | 'partial'
-  | 'failed'
-  | 'cancelled'
+  'queued' | 'planning' | 'generating' | 'ready' | 'partial' | 'failed' | 'cancelled'
 
 export interface MindClassroomRemoteStep {
   id?: string
@@ -258,44 +252,35 @@ export async function watchMindClassroomJob(
     onUpdate?: (detail: MindClassroomJobDetail) => void
   } = {}
 ): Promise<MindClassroomJobDetail> {
-  let lastError: Error = new Error('stream_unavailable')
   let snapshotMisses = 0
   while (!options.shouldStop?.()) {
+    let streamError: Error
     try {
       return await watchMindClassroomJobOnce(jobId, options)
     } catch (err) {
-      lastError = err instanceof Error ? err : new Error(String(err))
-      if (lastError.message === 'cancelled') {
-        throw lastError
+      streamError = err instanceof Error ? err : new Error(String(err))
+      if (streamError.message === 'cancelled') {
+        throw streamError
       }
-      let snapshot: MindClassroomJobDetail | null = null
-      try {
-        snapshot = await fetchMindClassroomJob(jobId)
-      } catch {
-        snapshot = null
+    }
+    const snapshot = await fetchMindClassroomJob(jobId).catch(() => null)
+    if (snapshot) {
+      snapshotMisses = 0
+      options.onUpdate?.(snapshot)
+      const resume = classroomWatchResume(snapshot.status)
+      if (resume === 'ready') {
+        return snapshot
       }
-      if (snapshot) {
-        snapshotMisses = 0
-        options.onUpdate?.(snapshot)
-        const resume = classroomWatchResume(snapshot.status)
-        if (resume === 'ready') {
-          return snapshot
-        }
-        if (resume === 'retry') {
-          await waitClassroomWatchRetry()
-          continue
-        }
+      if (resume === 'stop') {
         throw new Error(snapshot.error_message || snapshot.status)
       }
+    } else {
       snapshotMisses += 1
       if (snapshotMisses >= CLASSROOM_WATCH_SNAPSHOT_MISSES) {
-        throw lastError
+        throw streamError
       }
-      await waitClassroomWatchRetry()
     }
+    await waitClassroomWatchRetry()
   }
   throw new Error('cancelled')
 }
-
-/** @deprecated Use watchMindClassroomJob — kept for existing test spies. */
-export const pollMindClassroomJob = watchMindClassroomJob

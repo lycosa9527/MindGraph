@@ -2,7 +2,7 @@
  * Report frontend errors to the backend error collection pipeline.
  */
 import { isAbortError } from '@/composables/aiBrainstorm/errors'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { isStaleChunkLoadError } from '@/utils/staleChunkReload'
 
 type FrontendLogLevel = 'debug' | 'info' | 'warn' | 'error'
@@ -15,7 +15,7 @@ function shouldSkipReporting(): boolean {
   if (!import.meta.env.PROD) {
     return true
   }
-  return isMindgraphHeadlessExportSession()
+  return isMindgraphHeadlessExportSurface()
 }
 
 function hashMessage(message: string): string {

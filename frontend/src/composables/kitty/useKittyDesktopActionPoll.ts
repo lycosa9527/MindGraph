@@ -32,7 +32,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { apiRequest } from '@/utils/apiClient'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 
 type PollPhase = 'off' | 'watching'
 
@@ -93,7 +93,7 @@ export function useKittyDesktopActionPoll(): void {
   }
 
   function isHeadlessExportSurface(): boolean {
-    return route.path === '/export-render' || isMindgraphHeadlessExportSession()
+    return isMindgraphHeadlessExportSurface(route.path)
   }
 
   function kittyFeatureEnabled(): boolean {
@@ -455,7 +455,9 @@ export function useKittyDesktopActionPoll(): void {
   onMounted(() => {
     document.addEventListener('visibilitychange', onVisibilityChange)
     const flagsPromise =
-      featureFlagsStore.flags != null ? Promise.resolve() : featureFlagsStore.fetchFlags()
+      isHeadlessExportSurface() || featureFlagsStore.flags != null
+        ? Promise.resolve()
+        : featureFlagsStore.fetchFlags()
     void flagsPromise.finally(() => {
       syncPolling()
     })

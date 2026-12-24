@@ -140,7 +140,7 @@ import {
   canvasExportSuggestedFilename,
   clearPendingExportSave,
 } from '@/utils/exportSavePicker'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { isMindMapConnectorDebugEnabled } from '@/utils/mindMapConnectorDebugLevel'
 import { isMindMapSummaryNodeId } from '@/utils/mindMapSummary'
 
@@ -163,7 +163,7 @@ import './diagramCanvasExportOutline.css'
 import { diagramCanvasEdgeTypes, diagramCanvasNodeTypes } from './diagramCanvasVueFlowTypes'
 
 interface Props {
-  /** Locks mind map rendering when mounted via MindMapLegacyCanvas / MindMapV2Canvas. */
+  /** Locks mind map rendering when mounted via MindMapV2Canvas. */
   mindMapVariant?: MindMapCanvasMode
   showBackground?: boolean
   showMinimap?: boolean
@@ -845,7 +845,7 @@ function handleCanvasDrop(event: DragEvent): void {
 }
 
 const suppressPaneClearUntil = ref(0)
-const headlessExport = isMindgraphHeadlessExportSession()
+const headlessExport = isMindgraphHeadlessExportSurface()
 
 function followNodePaneDismissEnabled(): boolean {
   return (

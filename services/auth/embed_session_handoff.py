@@ -31,6 +31,7 @@ _ALLOWED_PATH_PREFIXES = (
     "/showcase",
     "/my-library",
     "/l",
+    "/c",
 )
 _ALLOWED_QUERY_KEYS = frozenset({"diagramId", "type", "embed"})
 EMBED_CLIENT_WORD = "word-addin"

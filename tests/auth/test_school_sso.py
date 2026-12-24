@@ -184,6 +184,39 @@ def test_xiaozhi_token_decrypts_with_the_vendor_contract() -> None:
     assert validate_bayi_token_body(decrypted) is True
 
 
+def test_bayi_versioned_token_round_trip() -> None:
+    """The versioned format uses the same object and timestamp contract."""
+    body = {"from": "bayi", "timestamp": str(int(time.time())), "userId": "test-subject"}
+    key = "unit-test-versioned-token"
+    nonce = b"test-nonce12"
+    cipher = AES.new(hashlib.sha256(key.encode()).digest(), AES.MODE_GCM, nonce=nonce)
+    ciphertext, tag = cipher.encrypt_and_digest(json.dumps(body).encode())
+    token = "gcm1." + base64.b64encode(nonce + ciphertext + tag).decode("ascii")
+
+    decoded = decrypt_bayi_token(quote(token), key)
+    assert decoded == body
+    assert validate_bayi_token_body(decoded) is True
+
+
+def test_bayi_decode_errors_keep_input_out_of_logs(caplog: pytest.LogCaptureFixture) -> None:
+    """Neither the decoder nor the error logged by the adapter may echo input."""
+    marker = "private-test-value"
+    key = "unit-test-log-redaction"
+    cipher = AES.new(hashlib.sha256(key.encode()).digest(), AES.MODE_ECB)
+    invalid_json = cipher.encrypt(pad(marker.encode(), AES.block_size))
+    for token in (f"{marker}!", base64.b64encode(invalid_json).decode("ascii")):
+        with pytest.raises(ValueError, match="^Invalid Bayi token$"):
+            decrypt_bayi_token(token, key)
+    assert marker not in caplog.text
+
+
+@pytest.mark.parametrize("timestamp", [10**30, "invalid-test-timestamp"])
+def test_bayi_invalid_timestamp_is_rejected(timestamp: int | str, caplog: pytest.LogCaptureFixture) -> None:
+    """Unrepresentable dates are invalid, and their values stay out of logs."""
+    assert not validate_bayi_token_body({"from": "bayi", "timestamp": timestamp, "userId": "test"})
+    assert str(timestamp) not in caplog.text
+
+
 def test_xiaozhi_token_rejects_stale_or_foreign_payload() -> None:
     """A token older than five minutes, or not from bayi, cannot open a session."""
     stale = {

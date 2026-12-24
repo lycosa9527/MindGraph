@@ -61,19 +61,43 @@ async def rest_json(
     except (httpx2.HTTPError, *BACKGROUND_INFRA_ERRORS) as exc:
         logger.warning("[WorkBuddy] REST %s %s failed: %s", method, path, exc)
         return 503, {"ok": False, "error": "rest_unavailable"}
-    text = response.text
+    return _parsed_rest_result(method, path, response.status_code, response.text)
+
+
+async def rest_multipart(
+    path: str,
+    headers: dict[str, str],
+    *,
+    data: dict[str, str],
+    files: dict[str, tuple[str, bytes, str]],
+    timeout_sec: float = 60.0,
+) -> tuple[int, Any]:
+    """POST multipart form data. Drops JSON Content-Type so the boundary can be set."""
+    url = f"{internal_base_url()}{path}"
+    timeout = httpx2.Timeout(timeout_sec, connect=15.0)
+    cleaned = {key: value for key, value in headers.items() if key.lower() != "content-type"}
+    try:
+        async with httpx2.AsyncClient(timeout=timeout) as client:
+            response = await client.post(
+                url,
+                headers=cleaned,
+                data=data,
+                files=files,
+            )
+    except (httpx2.HTTPError, *BACKGROUND_INFRA_ERRORS) as exc:
+        logger.warning("[WorkBuddy] REST POST %s failed: %s", path, exc)
+        return 503, {"ok": False, "error": "rest_unavailable"}
+    return _parsed_rest_result("POST", path, response.status_code, response.text)
+
+
+def _parsed_rest_result(method: str, path: str, status: int, text: str) -> tuple[int, Any]:
     try:
         payload: Any = json.loads(text) if text else None
     except json.JSONDecodeError:
         payload = text
-    if response.status_code >= 400:
-        logger.warning(
-            "[WorkBuddy] REST %s %s status=%s",
-            method,
-            path,
-            response.status_code,
-        )
-    return response.status_code, payload
+    if status >= 400:
+        logger.warning("[WorkBuddy] REST %s %s status=%s", method, path, status)
+    return status, payload
 
 
 def rest_error(status: int, payload: Any) -> str:

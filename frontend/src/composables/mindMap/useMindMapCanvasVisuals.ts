@@ -7,7 +7,7 @@ import { MIND_MAP_CANVAS_VARIANT_KEY } from './mindMapCanvasVariantKey'
 
 /**
  * True when the active mind map should use v2 visual design (themes, shapes, orthogonal edges).
- * Prefers the locked variant from MindMapLegacyCanvas / MindMapV2Canvas when provided.
+ * Prefers the locked variant from MindMapV2Canvas when provided.
  * Canvas mode comes from the injected DiagramSession (Showcase owns gallery policy).
  */
 export function useMindMapCanvasVisuals() {

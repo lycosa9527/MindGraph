@@ -8,9 +8,7 @@ import { findBraceMapWholeId } from '@/utils/braceMapIdentity'
 import { isMindMapL1, mindMapNodeDepth } from '@/utils/mindMapLocation'
 import { isTreeMapCategoryNode } from '@/utils/treeMapIdentity'
 
-import { DIMENSION_FIRST_TYPES, STAGED_DIAGRAM_TYPES } from './constants'
-
-export { STAGED_DIAGRAM_TYPES }
+import { DIMENSION_FIRST_TYPES } from './constants'
 
 export interface Stage2Parent {
   id: string

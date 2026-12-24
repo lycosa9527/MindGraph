@@ -11,7 +11,7 @@ from __future__ import annotations
 import uuid
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, ForeignKey, Index, Integer, String
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from models.domain.auth import Base
@@ -47,6 +47,8 @@ class LibraryCourseResource(Base):
     byte_size: Mapped[int] = mapped_column(Integer, nullable=False)
     cos_prefix: Mapped[str] = mapped_column(String(255), nullable=False)
     share_token: Mapped[str] = mapped_column(String(48), nullable=False)
+    share_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    share_max_viewers: Mapped[int | None] = mapped_column(Integer, nullable=True)
     entry_path: Mapped[str] = mapped_column(String(255), nullable=False, default="index.html")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=lambda: datetime.now(UTC))
     updated_at: Mapped[datetime] = mapped_column(
@@ -62,3 +64,37 @@ class LibraryCourseResource(Base):
 
     def __repr__(self) -> str:
         return f"<LibraryCourseResource {self.id}: {self.title}>"
+
+
+class LibraryCourseResourceViewer(Base):
+    """One signed-in account that has opened a course share link."""
+
+    __tablename__ = "library_course_resource_viewers"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    resource_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("library_course_resources.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    user_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    first_viewed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        default=lambda: datetime.now(UTC),
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "resource_id",
+            "user_id",
+            name="uq_library_course_resource_viewers_resource_user",
+        ),
+    )
+
+    def __repr__(self) -> str:
+        return f"<LibraryCourseResourceViewer {self.resource_id}:{self.user_id}>"

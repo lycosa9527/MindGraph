@@ -27,6 +27,7 @@ import './styles/training-stone-popper.css'
 import { setAppQueryClient } from './utils/appQueryClient'
 import { installArkWebDocumentClass, installVisualViewportCssVars } from './utils/arkWebClient'
 import { isGuestAuthPath } from './utils/authRedirect'
+import { isMindgraphHeadlessExportSurface } from './utils/headlessExportSession'
 import { installCsrfFetchInterceptor } from './utils/installCsrfFetchInterceptor'
 import { installFrontendErrorReporting } from './utils/installFrontendErrorReporting'
 import { installIteratorGlobalStub } from './utils/iteratorGlobalStub'
@@ -55,8 +56,9 @@ installCsrfFetchInterceptor()
 installModalTwoFingerScroll()
 
 const pwaDevEnabled = import.meta.env.VITE_PWA_DEV === '1'
+const headlessExportBoot = isMindgraphHeadlessExportSurface()
 
-if (import.meta.env.PROD || pwaDevEnabled) {
+if (!headlessExportBoot && (import.meta.env.PROD || pwaDevEnabled)) {
   registerSW({
     immediate: true,
     onNeedRefresh() {
@@ -64,7 +66,9 @@ if (import.meta.env.PROD || pwaDevEnabled) {
     },
   })
 }
-bindPwaInstallListeners()
+if (!headlessExportBoot) {
+  bindPwaInstallListeners()
+}
 
 async function bootstrap(): Promise<void> {
   const app = createApp(App)

@@ -48,6 +48,34 @@ ALLOWED_COURSE_SUFFIXES = frozenset(
     }
 )
 
+BLOCKED_COURSE_SUFFIXES = frozenset(
+    {
+        ".exe",
+        ".dll",
+        ".bat",
+        ".cmd",
+        ".sh",
+        ".bash",
+        ".ps1",
+        ".php",
+        ".py",
+        ".rb",
+        ".pl",
+        ".cgi",
+        ".asp",
+        ".aspx",
+        ".jsp",
+        ".jar",
+        ".apk",
+        ".msi",
+        ".com",
+        ".scr",
+        ".vbs",
+        ".wsf",
+        ".hta",
+    }
+)
+
 _SAFE_NAME = re.compile(r"[^\w\-.\u4e00-\u9fff]+", re.UNICODE)
 _HTML_HINT = re.compile(rb"<(?:!doctype\s+html|html|head|body|div|script)\b", re.IGNORECASE)
 
@@ -156,6 +184,28 @@ def unpack_course_html(payload: bytes, filename: str) -> dict[str, bytes]:
     return {"index.html": payload}
 
 
+_ZIP_READ_CHUNK = 1024 * 1024
+
+
+def _read_zip_member(archive: zipfile.ZipFile, info: zipfile.ZipInfo, remaining: int) -> bytes:
+    """Read one zip member without expanding past the remaining byte budget."""
+    declared = int(info.file_size)
+    if remaining <= 0 or declared < 0 or declared > remaining:
+        raise CoursePackError("Course zip is too large")
+    chunks: list[bytes] = []
+    total = 0
+    with archive.open(info, "r") as handle:
+        while True:
+            chunk = handle.read(_ZIP_READ_CHUNK)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > remaining:
+                raise CoursePackError("Course zip is too large")
+            chunks.append(chunk)
+    return b"".join(chunks)
+
+
 def unpack_course_zip(payload: bytes) -> dict[str, bytes]:
     """Unpack a course zip into relative paths mapped to file bytes."""
     if not payload:
@@ -175,8 +225,10 @@ def unpack_course_zip(payload: bytes) -> dict[str, bytes]:
             suffix = PurePosixPath(relative).suffix.lower()
             if suffix == ".zip":
                 raise CoursePackError("Course zip cannot contain another zip")
-            if suffix not in ALLOWED_COURSE_SUFFIXES:
+            if suffix in BLOCKED_COURSE_SUFFIXES:
                 raise CoursePackError("Course zip contains a blocked file type")
+            if suffix not in ALLOWED_COURSE_SUFFIXES:
+                continue
             members[relative] = info
         if not members:
             raise CoursePackError("Course zip is empty")
@@ -188,10 +240,11 @@ def unpack_course_zip(payload: bytes) -> dict[str, bytes]:
         for original, stored in mapping.items():
             if stored in files:
                 raise CoursePackError("Course zip has duplicate paths")
-            data = archive.read(members[original])
+            try:
+                data = _read_zip_member(archive, members[original], MAX_COURSE_UNPACKED_BYTES - total)
+            except (RuntimeError, NotImplementedError, zipfile.BadZipFile, OSError) as exc:
+                raise CoursePackError("Course zip is invalid") from exc
             total += len(data)
-            if total > MAX_COURSE_UNPACKED_BYTES:
-                raise CoursePackError("Course zip is too large")
             files[stored] = data
     if "index.html" not in files and "index.htm" not in files:
         raise CoursePackError("Course zip must contain index.html")

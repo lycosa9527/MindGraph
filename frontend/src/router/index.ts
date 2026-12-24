@@ -369,7 +369,7 @@ const routes: RouteRecordRaw[] = [
     path: '/export-render',
     name: 'ExportRender',
     component: () => import('@/pages/ExportRenderPage.vue'),
-    meta: { layout: 'canvas' },
+    meta: { layout: 'export' },
   },
   {
     path: '/:pathMatch(.*)*',
@@ -472,8 +472,8 @@ router.beforeEach(async (to, from) => {
   }
 
   // Fetch feature flags if needed (for router guard - doesn't use vue-query)
-  // Any `main` layout route needs flags for the sidebar; canvas routes need flags
-  // before mind-map hydrate so v2 vs legacy does not flash after first paint.
+  // Any `main` layout route needs flags for the sidebar. Canvas needs flags for
+  // gated chrome. `/export-render` uses the export layout and always paints v2.
   const needsFeatureFlags =
     Boolean(to.meta.requiresFeatureFlag) ||
     to.meta.layout === 'main' ||

@@ -42,7 +42,7 @@ The shared `{env}/{module}` tree is **dev/** and **test/** only. Production stil
 | `COS_AUTH_LOGIN_ENABLED` | `true` (or omit). `/auth` 302s four silent MP4s. `DEBUG=true` on test is fine. Do **not** set `VITE_DEV_PORT` on test/prod (that skip is only for local Vite). |
 | `COURSE_BUILDER_LOAD_FROM_COS` | `true` (or omit) |
 | `FEATURE_TRAINING` | `False` until Course Builder is ready on prod |
-| `FEATURE_AI_COURSE_RESOURCE` | `False` until `course.mindspringedu.com` points at this process. See [AI course resources](ai_course_resources.md). |
+| `FEATURE_AI_COURSE_RESOURCE` | `False` until the course host points at this process. Production uses `course.mindspringedu.com`. The test host uses `course-test.mindspringedu.com`. Public URLs omit `:9527`. See [AI course resources](ai_course_resources.md). |
 | `COS_COURSE_RESOURCE_PREFIX` | leave unset. Production then writes `course-resources/mindgraph`. Keep the bucket private. |
 
 On boot the main worker logs `[COS] layout=…`. Confirm `layout=live-production` and that every prefix matches the table. `layout=production-tree` means the host will write empty `production/` folders — revert `COS_ENV_PREFIX` before serving traffic.
@@ -186,18 +186,13 @@ This moves the current secret to `jwt:secret:previous` and generates a new activ
 - Reduce CSRF bootstrap allow-once path once `[Security] CSRF_BOOTSTRAP` logs are near zero.
 - Record security release notes in `CHANGELOG.md`.
 
-## Pre-production hardening (before mg prod)
+## Public response checks
 
-These are **optional hygiene** items for a public production cutover. They are **not required** on test/dev hosts during active development (`DEBUG=true` local dev and informational endpoints on test are acceptable).
+- Update any monitor expecting `running` before deployment. `GET /status` now returns only `{"status":"ok"}`. Use authenticated `/health/all` for diagnostics and `/health/ready` for readiness.
+- Anonymous `/api/config/features` responses must have `workshop_chat_preview_org_ids=[]`.
+- The production SPA `img-src` header allows `'self' data: https: blob:`. Move external image URLs to HTTPS before rollout. Debug mode still permits HTTP images.
 
-| Item | File | Change | Dev impact |
-|------|------|--------|------------|
-| Minimal public `/status` | `routers/core/health.py` | Return `{"status":"ok"}` only; drop version, uptime, memory | None — rich metrics remain on authenticated `/health/*` routes |
-| Anonymous preview org IDs | `routers/api/config.py` | Return `workshop_chat_preview_org_ids=[]` when `current_user is None` | None — server-side workshop access unchanged; list only needed after login |
-| Prod CSP `img-src` | `services/infrastructure/http/middleware.py` | In non-debug branch only: use `https:` instead of `http: https:` in `img-src` | None when gated on `config.debug` — local dev keeps `http:` for localhost temp images |
-| API docs | `docs/API_REFERENCE.md` | Update `/status` response shape if trimmed | — |
-
-Suggested tests when implementing the above in one PR:
+Regression tests:
 
 ```bash
 python -m pytest tests/routers/test_health_status.py \
@@ -213,4 +208,4 @@ curl -s https://www.mindspringedu.com/api/config/features | grep workshop_chat_p
 curl -sI https://www.mindspringedu.com/ | grep -i content-security
 ```
 
-**Explicitly deferred** (separate epics, not blockers for prod): CSP nonces to replace `'unsafe-inline'`, `Cross-Origin-Opener-Policy`, `/.well-known/security.txt`, hiding `server: openresty` at the proxy.
+**Explicitly deferred** (separate epics, not blockers for prod): CSP nonces for legacy pages without a nonce (SPA shells already use one), `Cross-Origin-Opener-Policy`, `/.well-known/security.txt`, hiding `server: openresty` at the proxy.

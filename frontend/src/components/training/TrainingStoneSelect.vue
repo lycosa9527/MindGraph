@@ -3,9 +3,13 @@ import { computed } from 'vue'
 
 import { ElOption, ElSelect } from 'element-plus'
 
+import I18nText from '@/components/common/I18nText.vue'
+
 export interface StoneSelectOption {
   value: string
   label: string
+  labelKey?: string
+  labelParams?: Record<string, unknown>
   /** Effect id. The open menu plays a small loop of that motion beside the name. */
   swatch?: string
 }
@@ -68,7 +72,12 @@ function onChange(value: unknown): void {
           :class="`anim-swatch--${item.swatch}`"
           aria-hidden="true"
         />
-        <span>{{ item.label }}</span>
+        <I18nText
+          v-if="item.labelKey"
+          :k="item.labelKey"
+          :params="item.labelParams"
+        />
+        <span v-else>{{ item.label }}</span>
       </span>
     </ElOption>
   </ElSelect>

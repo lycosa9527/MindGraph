@@ -1,8 +1,6 @@
 /**
  * Classic / thinking-map branch palette — 20 Material hues (baseline 7c7df0d3).
  */
-import type { MindMapCanvasMode } from '@/stores/ui'
-
 import type { MindmapBranchColor } from './mindmapColors'
 
 export const LEGACY_MINDMAP_BRANCH_COLORS: MindmapBranchColor[] = [
@@ -27,11 +25,3 @@ export const LEGACY_MINDMAP_BRANCH_COLORS: MindmapBranchColor[] = [
   { fill: '#cfd8dc', border: '#37474f' },
   { fill: '#ffccbc', border: '#bf360c' },
 ]
-
-export function getLegacyMindmapBranchColor(branchIndex: number): MindmapBranchColor {
-  return LEGACY_MINDMAP_BRANCH_COLORS[branchIndex % LEGACY_MINDMAP_BRANCH_COLORS.length]
-}
-
-export function isLegacyMindMapCanvasMode(mode?: MindMapCanvasMode): boolean {
-  return mode === 'legacy'
-}

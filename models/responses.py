@@ -290,6 +290,9 @@ class LibraryCourseResourceItem(BaseModel):
     byte_size: int = Field(..., description="Unpacked size in bytes")
     share_token: str = Field(..., description="Share-link token")
     share_path: str = Field(..., description="App-host path for the share link")
+    share_expires_at: Optional[datetime] = Field(None, description="Share-link expiry, if set")
+    share_max_viewers: Optional[int] = Field(None, description="Unique viewer cap, if set")
+    share_viewer_count: int = Field(0, description="Unique signed-in viewers so far")
     created_at: datetime = Field(..., description="Creation timestamp")
     updated_at: datetime = Field(..., description="Last update timestamp")
 

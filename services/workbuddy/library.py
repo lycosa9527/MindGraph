@@ -19,6 +19,7 @@ from services.workbuddy.http import rest_error, rest_json
 logger = logging.getLogger(__name__)
 
 _SHARE_TOKEN = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
+_COURSE_SHARE_TOKEN = re.compile(r"^[A-Za-z0-9_-]{16,48}$")
 _VALID_TYPES = frozenset(
     {
         "circle_map",
@@ -47,6 +48,17 @@ def sanitize_share_token(raw: str) -> Optional[str]:
         cleaned = cleaned.rsplit("/l/", 1)[-1]
     cleaned = cleaned.split("?", 1)[0].split("#", 1)[0].strip().strip("/")
     if _SHARE_TOKEN.fullmatch(cleaned):
+        return cleaned
+    return None
+
+
+def sanitize_course_share_token(raw: str) -> Optional[str]:
+    """Return a course share token from a raw token, /c/ path, or full URL."""
+    cleaned = (raw or "").strip()
+    if "/c/" in cleaned:
+        cleaned = cleaned.rsplit("/c/", 1)[-1]
+    cleaned = cleaned.split("?", 1)[0].split("#", 1)[0].strip().strip("/")
+    if _COURSE_SHARE_TOKEN.fullmatch(cleaned):
         return cleaned
     return None
 

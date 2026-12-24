@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Mind map v2 canvas shell — lazy-loaded; locks variant and mounts v2-only overlays.
+ * Mind map v2 canvas shell — locks variant and mounts v2-only overlays.
  */
 import DiagramCanvas from './DiagramCanvas.vue'
 import MindMapV2CanvasOverlays from './MindMapV2CanvasOverlays.vue'

@@ -31,7 +31,6 @@ import {
 } from '@/utils/exportSavedDiagram'
 import {
   type LibraryCourseResource,
-  copyLibraryCourseResourceLink,
   deleteLibraryCourseResource,
   openLibraryCourseResource,
   renameLibraryCourseResource,
@@ -83,6 +82,9 @@ export function useMyResourceLibraryActions(options: {
   const viewerBlob = ref<Blob | null>(null)
   const openingSheetId = ref('')
   const replaceCourseId = ref('')
+  const replaceCourseFolderId = ref('')
+  const shareCourse = ref<LibraryCourseResource | null>(null)
+  const shareOpen = ref(false)
 
   function conversationRoute(id: string): {
     difyUser?: string
@@ -415,13 +417,9 @@ export function useMyResourceLibraryActions(options: {
     }
   }
 
-  async function copyCourseLink(course: LibraryCourseResource): Promise<void> {
-    const ok = await copyLibraryCourseResourceLink(course.share_path)
-    if (!ok) {
-      notify.errorKey('sidebar.resource.courseResourceCopyFailed')
-      return
-    }
-    notify.successKey('sidebar.resource.courseResourceCopied')
+  function openCourseShare(course: LibraryCourseResource): void {
+    shareCourse.value = course
+    shareOpen.value = true
   }
 
   async function renameCourse(course: LibraryCourseResource): Promise<void> {
@@ -469,7 +467,7 @@ export function useMyResourceLibraryActions(options: {
     const course = options.courseOf(item)
     if (course) {
       if (command === 'copy-link') {
-        void copyCourseLink(course)
+        openCourseShare(course)
         return
       }
       if (command === 'rename') {
@@ -478,6 +476,10 @@ export function useMyResourceLibraryActions(options: {
       }
       if (command === 'replace') {
         replaceCourseId.value = course.id
+        return
+      }
+      if (command === 'replace-folder') {
+        replaceCourseFolderId.value = course.id
         return
       }
       if (command === 'delete') {
@@ -574,5 +576,8 @@ export function useMyResourceLibraryActions(options: {
     closeViewer,
     onViewerFailed,
     replaceCourseId,
+    replaceCourseFolderId,
+    shareCourse,
+    shareOpen,
   }
 }

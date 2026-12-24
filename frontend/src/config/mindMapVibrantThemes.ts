@@ -29,9 +29,6 @@ export const MIND_MAP_RAINBOW_FAMILIES = [
 /** Rainbow branch cycle — line token of each family. */
 export const MIND_MAP_RAINBOW_ACCENTS = MIND_MAP_RAINBOW_FAMILIES.map((family) => family.line)
 
-/** @deprecated Use MIND_MAP_THEME_ACCENTS or MIND_MAP_RAINBOW_ACCENTS. */
-export const MIND_MAP_VIBRANT_ACCENTS = MIND_MAP_RAINBOW_ACCENTS
-
 export const MIND_MAP_RAINBOW_THEME_ID = 'rainbow' as const
 
 export const MIND_MAP_RAINBOW_TOPIC_COLORS: Pick<

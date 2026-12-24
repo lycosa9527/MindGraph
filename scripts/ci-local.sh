@@ -249,6 +249,9 @@ run_backend() {
     tests/test_session_live_redis.py \
     tests/test_security_production_hardening.py \
     tests/test_csrf_protection.py \
+    tests/routers/test_health_status.py tests/routers/test_config_features_anonymous.py \
+    tests/test_oauth_csp.py tests/test_embed_session_handoff.py tests/test_mcp_auth_middleware.py \
+    tests/test_workbuddy_canvas_owner.py tests/test_workbuddy_course_resource.py \
     tests/services/test_client_abort_asgi.py \
     tests/test_kitty_lane_send.py \
     tests/test_slides_remote_wake.py \
@@ -284,6 +287,7 @@ run_backend() {
     tests/test_library_learning_sheet.py \
     tests/test_library_course_resource.py \
     tests/test_library_course_resource_serve.py \
+    tests/test_library_course_share_access.py \
     tests/test_local_conversation_fallback.py \
     tests/test_mindmate_folder_style.py \
     tests/test_diagram_spec_size.py \
@@ -415,6 +419,7 @@ run_frontend() {
     tests/multiFlowTopicHandles.spec.ts \
     tests/useDiagramCanvasVueFlowUi.spec.ts \
     tests/mindMapFitChromeInsets.spec.ts \
+    tests/headlessExportSession.spec.ts \
     tests/thinkingMapsAutocompleteLayout.spec.ts \
     tests/mindMapTextWrap.spec.ts \
     tests/bubbleMapAttributeWrap.spec.ts \
@@ -472,7 +477,7 @@ run_frontend() {
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
     tests/mindmateWelcomeLayout.spec.ts \
     tests/mindmateHomeModeSwitch.spec.ts tests/recentHistory.spec.ts tests/sidebarNavIconMotion.spec.ts \
-    tests/myResourceLibrary.spec.ts tests/libraryCourseResources.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
+    tests/myResourceLibrary.spec.ts tests/libraryCourseResources.spec.ts tests/courseResourceFolderPack.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
     tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \
     tests/libraryDiagramCopy.spec.ts tests/savedDiagramsDuplicate.spec.ts tests/displayedNodeFontSize.spec.ts \
     tests/mindMateActiveThread.spec.ts \

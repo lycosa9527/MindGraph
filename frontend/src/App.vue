@@ -43,7 +43,7 @@ import { useLiveTranslationStore } from '@/stores/liveTranslation'
 import { useUIStore } from '@/stores/ui'
 import { isGuestAuthPath, resolvePostAuthPath, signedInHomePath } from '@/utils/authRedirect'
 import { certExamLock } from '@/utils/certificationLock'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { privacyPageDocumentTitle, privacyPageHtmlLang } from '@/utils/privacyPageLocale'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
 import type { SchoolExpiredInfo } from '@/utils/schoolExpiredLockout'
@@ -190,7 +190,7 @@ watch(
   () =>
     authStore.isAuthSessionVerified &&
     authStore.user?.needsDisplayName === true &&
-    !isMindgraphHeadlessExportSession(),
+    !isMindgraphHeadlessExportSurface(route.path),
   (needsName) => {
     if (!needsName) {
       showAccountInfo.value = false
@@ -319,6 +319,7 @@ const layouts = {
   auth: defineAsyncComponent(() => import('@/layouts/AuthLayout.vue')),
   main: defineAsyncComponent(() => import('@/layouts/MainLayout.vue')),
   canvas: defineAsyncComponent(() => import('@/layouts/CanvasLayout.vue')),
+  export: defineAsyncComponent(() => import('@/layouts/ExportLayout.vue')),
   mobile: defineAsyncComponent(() => import('@/layouts/MobileLayout.vue')),
 }
 
@@ -326,6 +327,8 @@ const currentLayout = computed(() => {
   const layoutName = (route.meta.layout as keyof typeof layouts) || 'default'
   return layouts[layoutName] || layouts.default
 })
+
+const headlessExportSurface = computed(() => isMindgraphHeadlessExportSurface(route.path))
 
 const showQuickAccessRemote = computed(
   () =>
@@ -337,7 +340,7 @@ const showQuickAccessRemote = computed(
     route.path !== '/browser-plugin' &&
     route.name !== 'ClipTeachingLesson' &&
     route.name !== 'ClipTeachingEditor' &&
-    !isMindgraphHeadlessExportSession()
+    !isMindgraphHeadlessExportSurface(route.path)
 )
 
 /** Main sidebar is mounted. Collapse hides that whole group, including the account chip. */
@@ -351,7 +354,7 @@ const sidebarGroupMounted = computed(
 const showFloatingAccountMenu = computed(
   () =>
     authStore.isAuthenticated &&
-    !isMindgraphHeadlessExportSession() &&
+    !isMindgraphHeadlessExportSurface(route.path) &&
     route.path !== '/export-render' &&
     route.path !== '/privacy' &&
     route.meta.layout !== 'canvas' &&
@@ -431,9 +434,7 @@ function handleSessionExpiredLoginSuccess() {
 }
 
 onMounted(async () => {
-  const isExportRender = route.path === '/export-render' || isMindgraphHeadlessExportSession()
-
-  if (isExportRender) {
+  if (headlessExportSurface.value) {
     testServerFlagsReady.value = true
     return
   }
@@ -506,7 +507,7 @@ onUnmounted(() => {
     <component :is="currentLayout">
       <router-view v-slot="{ Component }">
         <transition
-          name="fade"
+          :name="headlessExportSurface ? undefined : 'fade'"
           mode="out-in"
         >
           <component
@@ -517,53 +518,55 @@ onUnmounted(() => {
       </router-view>
     </component>
 
-    <VersionNotification />
+    <template v-if="!headlessExportSurface">
+      <VersionNotification />
 
-    <GeoLiteNotification />
+      <GeoLiteNotification />
 
-    <ChatMessageToast />
-    <ThinkingCoinInsufficientHost />
-    <WorkshopChatWsHost />
+      <ChatMessageToast />
+      <ThinkingCoinInsufficientHost />
+      <WorkshopChatWsHost />
 
-    <SessionExpiredAuthCard
-      :visible="authStore.showSessionExpiredModal"
-      @success="handleSessionExpiredLoginSuccess"
-    />
+      <SessionExpiredAuthCard
+        :visible="authStore.showSessionExpiredModal"
+        @success="handleSessionExpiredLoginSuccess"
+      />
 
-    <UserSettingsModal
-      v-if="showAccountInfo"
-      v-model:visible="showAccountInfo"
-      initial-tab="account"
-    />
+      <UserSettingsModal
+        v-if="showAccountInfo"
+        v-model:visible="showAccountInfo"
+        initial-tab="account"
+      />
 
-    <BrowserLocaleHintDialog v-model="showBrowserLocaleHint" />
+      <BrowserLocaleHintDialog v-model="showBrowserLocaleHint" />
 
-    <!-- SwissWarningModal: reusable Swiss Design warning chrome; see component file header. -->
-    <SwissWarningModal v-model="showSwissWarning" />
-    <SwissWarningModal
-      v-model="showSchoolExpired"
-      :badge="t('app.schoolExpired.badge')"
-      :env-label="t('app.schoolExpired.env')"
-      :title="t('app.schoolExpired.title')"
-      :body="t('app.schoolExpired.body')"
-      :host="schoolExpiredHost"
-      :confirm-label="
-        authStore.user ? t('app.schoolExpired.signOut') : t('app.schoolExpired.acknowledge')
-      "
-      :show-jump="false"
-      :count-test-server-day="false"
-      @confirm="onSchoolExpiredConfirm"
-    />
+      <!-- SwissWarningModal: reusable Swiss Design warning chrome; see component file header. -->
+      <SwissWarningModal v-model="showSwissWarning" />
+      <SwissWarningModal
+        v-model="showSchoolExpired"
+        :badge="t('app.schoolExpired.badge')"
+        :env-label="t('app.schoolExpired.env')"
+        :title="t('app.schoolExpired.title')"
+        :body="t('app.schoolExpired.body')"
+        :host="schoolExpiredHost"
+        :confirm-label="
+          authStore.user ? t('app.schoolExpired.signOut') : t('app.schoolExpired.acknowledge')
+        "
+        :show-jump="false"
+        :count-test-server-day="false"
+        @confirm="onSchoolExpiredConfirm"
+      />
 
-    <TestServerWatermark v-if="showTestServerWatermarkOnPage" />
+      <TestServerWatermark v-if="showTestServerWatermarkOnPage" />
 
-    <CanvasLiveSubtitleOverlay
-      :visible="translationEnabled || translationConnecting"
-      :lines="translationDisplayLines"
-      :live="translationLive"
-    />
+      <CanvasLiveSubtitleOverlay
+        :visible="translationEnabled || translationConnecting"
+        :lines="translationDisplayLines"
+        :live="translationLive"
+      />
+    </template>
 
-    <template v-if="!certExamLock">
+    <template v-if="!certExamLock && !headlessExportSurface">
       <VoiceNotesFab />
       <QuickAccessRemote v-if="showQuickAccessRemote" />
       <FloatingAccountMenu v-if="showFloatingAccountMenu" />

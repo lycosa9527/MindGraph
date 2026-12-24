@@ -34,6 +34,8 @@ RESERVED_SCHOOL_SUBDOMAINS = frozenset(
         "novdify",
         "media",
         "course",
+        "course-test",
+        "course-staging",
         "cosbucket",
         "ossbucket",
         "bucket",

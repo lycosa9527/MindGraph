@@ -424,7 +424,7 @@ POST /api/export_png
 
 ### 7. Health Check
 
-Returns application status and version information.
+Use `/status` for liveness, `/health` for version information, and authenticated `/health/all` for diagnostics.
 
 ```http
 GET /health
@@ -441,15 +441,10 @@ GET /status
 }
 ```
 
-**`/status` Response (with metrics):**
+**`/status` Response:**
 ```json
 {
-  "status": "running",
-  "framework": "FastAPI",
-  "version": "4.12.0",
-  "uptime_seconds": 3600.5,
-  "memory_percent": 45.2,
-  "timestamp": 1642012345.678
+  "status": "ok"
 }
 ```
 
@@ -734,7 +729,7 @@ POST /api/export_png
 
 ### 8. Health Check
 
-Returns application status and version information.
+Use `/status` for liveness, `/health` for version information, and authenticated `/health/all` for diagnostics.
 
 ```http
 GET /health
@@ -751,15 +746,10 @@ GET /status
 }
 ```
 
-**`/status` Response (with metrics):**
+**`/status` Response:**
 ```json
 {
-  "status": "running",
-  "framework": "FastAPI",
-  "version": "4.12.0",
-  "uptime_seconds": 3600.5,
-  "memory_percent": 45.2,
-  "timestamp": 1642012345.678
+  "status": "ok"
 }
 ```
 

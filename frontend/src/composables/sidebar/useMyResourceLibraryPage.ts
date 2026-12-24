@@ -90,5 +90,8 @@ export function useMyResourceLibraryPage() {
     closeViewer: actions.closeViewer,
     onViewerFailed: actions.onViewerFailed,
     replaceCourseId: actions.replaceCourseId,
+    replaceCourseFolderId: actions.replaceCourseFolderId,
+    shareCourse: actions.shareCourse,
+    shareOpen: actions.shareOpen,
   }
 }

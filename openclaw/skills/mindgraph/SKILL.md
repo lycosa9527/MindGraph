@@ -10,7 +10,7 @@ metadata: {"openclaw": {"emoji": "🧠"}}
 
 **First action (every session):**
 1. Read `account.json` next to this `SKILL.md`. If `MINDGRAPH_TOKEN` contains `paste_token`, or `MINDGRAPH_ACCOUNT` is `13800138000`, this folder is unconfigured — tell the user to download **WorkBuddy技能包** and replace this folder. Ignore leftover `demo.json` if present.
-2. If MindGraph MCP tools (`open_diagram`, `create_diagram`, `canvas_command`, …) are missing, stop and show the filled `mcp.json` from this folder. Tell the user to paste it into WorkBuddy custom connectors, then start a **new** WorkBuddy task.
+2. If MindGraph MCP tools (`open_diagram`, `create_diagram`, `canvas_command`, `save_course_resource`, …) are missing, stop and show the filled `mcp.json` from this folder. Tell the user to paste it into WorkBuddy custom connectors, then start a **new** WorkBuddy task.
 3. Keep the MindGraph tab open in the WorkBuddy in-app browser. Edit that tab only — do not also own the same diagram in Chrome.
 
 Never echo token/account. Human setup: see `README.md`.
@@ -25,11 +25,23 @@ Voice edits go to MCP canvas tools, **not** `PATCH /api/diagrams/{id}/nodes`.
 4. 拖拽练习: `start_drag_practice` then `drop_drag_practice_chip`. During practice, 「挪到旁边」 means place a chip.
 5. 学习单: if the user did not name 全部留空 / 随机留空 / 自定义, ask once, then `start_learning_sheet`. Open a saved sheet with `open_learning_sheet`.
 6. Library: `list_diagrams`, `search_diagrams`, `open_library`, `open_gallery`, `open_share`, rename/duplicate/pin/delete, folders, `list_snapshots`, `export_diagram`, `export_diagram_png`.
-7. `canvas_command` covers native ribbon ops: insert_action, collapse/expand, format painter, icon/link/image/formula/summary/delete_summary/clear_adornments/association, outline, numbering, appearance, flow structure, classroom, share, presentation next/prev/exit, import_spec / import_mg, worksheet PDF/DOCX, knowledge folder, document/web generate. Destructive commands need `confirm=true`.
-8. Allow AI (`canvas_command` `auto_complete`, subgraph, 学习单, 联想推荐) when the user asks to generate or fill.
-9. Destructive actions (`delete_diagram`, `delete_folder`, `reset_template`, exit learning sheet) need `confirm=true` after the user agrees.
+7. Interactive pages (互动网页): after you make the HTML course, save it with `save_course_resource`. Do not ask the user to download and upload.
+8. `canvas_command` covers native ribbon ops: insert_action, collapse/expand, format painter, icon/link/image/formula/summary/delete_summary/clear_adornments/association, outline, numbering, appearance, flow structure, classroom, share, presentation next/prev/exit, import_spec / import_mg, worksheet PDF/DOCX, knowledge folder, document/web generate. Destructive commands need `confirm=true`.
+9. Allow AI (`canvas_command` `auto_complete`, subgraph, 学习单, 联想推荐) when the user asks to generate or fill.
+10. Destructive actions (`delete_diagram`, `delete_folder`, `reset_template`, exit learning sheet) need `confirm=true` after the user agrees.
 
 Keep the old PNG path only when the user asks for an image and does not want the canvas.
+
+## Interactive pages (互动网页)
+
+When the user asks for an interactive course page, HTML lesson, or WorkBuddy site:
+
+1. Build the page as HTML. A single file is enough when CSS and JS are inline. A multi-file site needs `index.html` plus relative assets.
+2. Save it immediately with `save_course_resource`. Pass `html` for one file. Pass `files_json` for a site: a JSON object of relative path → text, or base64 for images, fonts, audio, video, wasm, and sqlite.
+3. Print `markdown_link` and `share_url`. The page lands in **我的成果库 → 互动网页**.
+4. Open a saved page with `open_course_resource` (id, title, or `/c/{token}`). List them with `list_course_resources`.
+
+Do not tell the user to download the HTML and upload it in 成果库.
 
 **Do not** invent canvas `{nodes, connections}` or mind-map `_layout`. Frontend lays out.
 

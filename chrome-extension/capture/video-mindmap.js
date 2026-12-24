@@ -21,20 +21,6 @@
   }
 
   /**
-   * @param {unknown} err
-   * @returns {string}
-   */
-  function downloadError(err) {
-    if (err && err.name === "AbortError") {
-      return "errFetchTimeout";
-    }
-    if (err && err.code === "audio_too_large") {
-      return "videoLessonTooLarge";
-    }
-    return "videoLessonFailed";
-  }
-
-  /**
    * @param {object} settings
    * @param {string} jobId
    * @returns {Promise<{ ok: true, pending: true } | { ok: true, done: true, transcript: string, title: string } | { ok: false, error: string }>}
@@ -136,60 +122,23 @@
       return { ok: false, error: "videoLessonNoAudio" };
     }
     const title = probed.title || tab.title || "";
-    const store = global.MindGraphVideoStore;
-    let blob = null;
-    try {
-      const stored = store ? await store.readCurrent() : null;
-      if (stored && stored.audioUrl === probed.audioUrl && stored.blob) {
-        blob = stored.blob;
-      }
-    } catch (err) {
-      console.info("[MindGraph] video store read", err && err.message);
-    }
-    if (!blob) {
-      report("downloading");
-      try {
-        blob = await global.MindGraphVideoFetch.downloadAudio(
-          tab.url,
-          probed.audioUrl,
-          (received, total, speed) => {
-            report("downloading", { received, total, speed });
-          },
-        );
-      } catch (err) {
-        return { ok: false, error: downloadError(err) };
-      }
-    }
-    if (!blob) {
-      return { ok: false, error: "videoLessonNoAudio" };
-    }
-    report("extracting");
-    try {
-      blob = await global.MindGraphVideoFetch.keepSoundtrack(blob);
-    } catch (err) {
-      const key = err && err.code === "audio_too_large" ? "videoLessonTooLarge" : "videoLessonUnreadable";
-      return { ok: false, error: key };
-    }
-    if (store) {
-      try {
-        await store.saveCurrent({
-          title,
-          pageUrl: probed.pageUrl || tab.url,
-          audioUrl: probed.audioUrl,
-          blob,
-          mime: blob.type || "",
-          at: Date.now(),
-        });
-      } catch (err) {
-        console.info("[MindGraph] video store", err && err.message);
-      }
+    const soundtrack = await lesson.soundtrackForAudio(
+      tab.url,
+      probed.audioUrl,
+      title,
+      probed.pageUrl || tab.url,
+      report,
+    );
+    if (!soundtrack.ok || !soundtrack.blob) {
+      return { ok: false, error: soundtrack.error || "videoLessonNoAudio" };
     }
     report("uploading");
     const language = await lesson.promptLanguage();
-    const uploaded = await lesson.uploadAudio(blob, title, language, settings, "transcript");
+    const uploaded = await lesson.uploadAudio(soundtrack.blob, title, language, settings, "transcript");
     if (!uploaded.ok || !uploaded.jobId) {
       return { ok: false, error: uploaded.error || "videoLessonFailed" };
     }
+    const store = global.MindGraphVideoStore;
     if (store) {
       try {
         await store.forgetCurrent();

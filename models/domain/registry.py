@@ -33,7 +33,7 @@ from models.domain.diagrams import Diagram
 from models.domain.diagram_folders import DiagramFolder
 from models.domain.diagram_share_links import DiagramShareLink
 from models.domain.diagram_shares import DiagramShare
-from models.domain.library_course_resources import LibraryCourseResource
+from models.domain.library_course_resources import LibraryCourseResource, LibraryCourseResourceViewer
 from models.domain.library_learning_sheets import LibraryLearningSheet
 from models.domain.mindmate_folders import MindmateConversationFolder, MindmateFolder
 from models.domain.diagram_snapshots import DiagramSnapshot
@@ -179,6 +179,7 @@ __all__ = [
     "Diagram",
     "DiagramFolder",
     "LibraryCourseResource",
+    "LibraryCourseResourceViewer",
     "LibraryLearningSheet",
     "DiagramShare",
     "DiagramShareLink",

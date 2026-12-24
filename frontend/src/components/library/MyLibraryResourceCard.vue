@@ -127,7 +127,7 @@ const previewType = computed((): DiagramType => {
       <ElDropdown
         v-if="props.canManage"
         trigger="click"
-        popper-class="library-conversation-card-menu"
+        popper-class="user-dropdown-popper library-conversation-card-menu"
         @command="(command: string) => emit('command', command)"
         @click.stop
       >
@@ -156,8 +156,34 @@ const previewType = computed((): DiagramType => {
               <ElDropdownItem command="rename">
                 <I18nText k="sidebar.actions.rename" />
               </ElDropdownItem>
-              <ElDropdownItem command="replace">
-                <I18nText k="sidebar.resource.courseResourceReplace" />
+              <ElDropdownItem class="conversation-submenu-item">
+                <ElDropdown
+                  trigger="hover"
+                  placement="right-start"
+                  popper-class="user-dropdown-popper library-conversation-card-menu"
+                  @command="(command: string) => emit('command', command)"
+                >
+                  <span
+                    class="conversation-submenu-trigger"
+                    @click.stop
+                  >
+                    <span><I18nText k="sidebar.resource.courseResourceReplace" /></span>
+                    <ChevronRight
+                      :size="14"
+                      class="conversation-submenu-caret"
+                    />
+                  </span>
+                  <template #dropdown>
+                    <ElDropdownMenu>
+                      <ElDropdownItem command="replace">
+                        <I18nText k="sidebar.resource.courseResourcePickFile" />
+                      </ElDropdownItem>
+                      <ElDropdownItem command="replace-folder">
+                        <I18nText k="sidebar.resource.courseResourcePickFolder" />
+                      </ElDropdownItem>
+                    </ElDropdownMenu>
+                  </template>
+                </ElDropdown>
               </ElDropdownItem>
               <ElDropdownItem command="delete">
                 <I18nText k="sidebar.actions.delete" />
@@ -195,7 +221,7 @@ const previewType = computed((): DiagramType => {
                 <ElDropdown
                   trigger="hover"
                   placement="right-start"
-                  popper-class="library-conversation-card-menu"
+                  popper-class="user-dropdown-popper library-conversation-card-menu"
                   @command="(command: string) => emit('command', command)"
                 >
                   <span
@@ -341,14 +367,14 @@ const previewType = computed((): DiagramType => {
   flex-shrink: 0;
   border: 0;
   border-radius: 999px;
-  background: #f3f4f6;
-  color: #9ca3af;
+  background: #f5f5f4;
+  color: #78716c;
   cursor: pointer;
 }
 
 .my-library-card-more:hover {
-  background: #e5e7eb;
-  color: #4b5563;
+  background: #e7e5e4;
+  color: #1c1917;
 }
 
 .my-library-card.is-list {

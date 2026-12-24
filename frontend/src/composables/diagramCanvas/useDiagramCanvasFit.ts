@@ -29,6 +29,7 @@ import {
   measureDiagramExportFlowBounds,
   serpentineFitInkBounds,
 } from '@/utils/diagramExportContentBounds'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { computePanToKeepNodeInSafeFraction } from '@/utils/mindMapEnsureNodeVisible'
 import {
   type DiagramFitChromeInsets,
@@ -593,8 +594,11 @@ export function useDiagramCanvasFit(options: {
     if (getNodes().length === 0) return
     if (!fitViewOnInit.value) {
       if (isMindMapDiagramType(diagramStore.type)) {
-        // Primary fit path is diagram:loaded → scheduleMindMapFitAfterLoad.
-        // Fallback only when that path did not arm (e.g. emitLoaded: false).
+        // Headless export fits explicitly; skip the animated mind-map fallback.
+        if (isMindgraphHeadlessExportSurface()) {
+          return
+        }
+        // Fallback when diagram:loaded did not arm (e.g. emitLoaded: false).
         if (
           hasInitialFitDoneForDiagram.value ||
           pendingFitAfterMindMapBulk ||

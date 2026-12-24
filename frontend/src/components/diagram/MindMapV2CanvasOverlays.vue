@@ -12,7 +12,7 @@ import type {
   FloatingToolbarSize,
 } from '@/composables/canvasToolbar/useNodeFloatingToolbarPosition'
 import { useUIStore } from '@/stores'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 
 import MindMapCollapseToggleOverlay from './MindMapCollapseToggleOverlay.vue'
 import MindMapDirectionalAddOverlay from './MindMapDirectionalAddOverlay.vue'
@@ -33,7 +33,7 @@ const props = defineProps<{
 }>()
 
 const uiStore = useUIStore()
-const headlessExport = isMindgraphHeadlessExportSession()
+const headlessExport = isMindgraphHeadlessExportSurface()
 const overlayBlocksNodeChrome = useCanvasNodeChromeOverlayGate()
 
 const branchMove = inject<{ state: { value: { active: boolean } } } | null>('branchMove', null)

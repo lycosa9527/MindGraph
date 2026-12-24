@@ -46,7 +46,7 @@ import { hasPersistedAuthUser, parseApiErrorDetail } from '@/utils/apiClient'
 import { getAppQueryClient } from '@/utils/appQueryClient'
 import { getSafePostAuthPath } from '@/utils/authRedirect'
 import { clearAuthSessionHint, markAuthSessionHint } from '@/utils/authSessionHint'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { normalizeAuthUser } from '@/utils/normalizeAuthUser'
 import {
   SCHOOL_EXPIRED_CODE,
@@ -708,7 +708,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function checkAuth(forceRefresh: boolean = false): Promise<boolean> {
-    if (isMindgraphHeadlessExportSession()) {
+    if (isMindgraphHeadlessExportSurface()) {
       return false
     }
 
@@ -800,7 +800,7 @@ export const useAuthStore = defineStore('auth', () => {
    * Returns: { success: boolean, errorMessage?: string }
    */
   async function refreshAccessToken(): Promise<{ success: boolean; errorMessage?: string }> {
-    if (isMindgraphHeadlessExportSession()) {
+    if (isMindgraphHeadlessExportSurface()) {
       return { success: false, errorMessage: 'Headless export session' }
     }
     try {
@@ -880,7 +880,7 @@ export const useAuthStore = defineStore('auth', () => {
    * Tab-focus callers omit bypassThrottle so PROFILE_REFRESH_MIN_MS applies.
    */
   async function refreshUserProfile(options?: { bypassThrottle?: boolean }): Promise<boolean> {
-    if (isMindgraphHeadlessExportSession() || !user.value) {
+    if (isMindgraphHeadlessExportSurface() || !user.value) {
       return false
     }
     const now = Date.now()
@@ -1035,7 +1035,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function checkSessionStatus(): Promise<void> {
-    if (isMindgraphHeadlessExportSession()) {
+    if (isMindgraphHeadlessExportSurface()) {
       return
     }
     // Skip session check if no user in state

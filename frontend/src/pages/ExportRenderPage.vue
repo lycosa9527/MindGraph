@@ -12,11 +12,15 @@
  *
  * `fit-view-on-init` is off so DiagramCanvas does not schedule its own delayed fit
  * (e.g. FIT_VIEWPORT_DELAY) on top of this page’s explicit `forExport` fits.
+ *
+ * The canvas mounts only after the spec and markdown renderer are ready, so a
+ * mind map does not first paint as a generic DiagramCanvas and remount.
  */
-import { nextTick, onMounted, provide } from 'vue'
+import { nextTick, onMounted, provide, ref } from 'vue'
 
 import DiagramCanvasHost from '@/components/diagram/DiagramCanvasHost.vue'
 import { eventBus } from '@/composables/core/useEventBus'
+import { ensureMarkdownRenderer } from '@/composables/core/useMarkdown'
 import { DiagramSessionKey } from '@/composables/diagram/useDiagramSession'
 import { loadDiagramFontsForSpec } from '@/fonts/diagramSpecFonts'
 import { type DiagramSession, useDiagramStore } from '@/stores'
@@ -28,6 +32,8 @@ import { readEffectiveMindMapCanvasMode } from '@/utils/mindMapCanvasMode'
 const EXPORT_SPEC_KEY = 'mindgraph_export_spec'
 /** Fails if `view:fit_completed` never fires (e.g. zero nodes so fit is a no-op). Shorter than server poll window. */
 const EXPORT_FIT_SAFETY_TIMEOUT_MS = 19_000
+/** Canvas mounts after the spec loads; fit is a no-op until Vue Flow has nodes. */
+const EXPORT_NODES_SAFETY_TIMEOUT_MS = 8_000
 
 function waitForFitCompletedSafety(): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -50,7 +56,18 @@ function waitForFitCompletedSafety(): Promise<void> {
   })
 }
 
+async function waitForExportCanvasNodes(): Promise<void> {
+  const deadline = Date.now() + EXPORT_NODES_SAFETY_TIMEOUT_MS
+  while (!document.querySelector('.vue-flow__node')) {
+    if (Date.now() >= deadline) {
+      throw new Error('Timed out waiting for export canvas nodes')
+    }
+    await waitForNextPaint()
+  }
+}
+
 const diagramStore = useDiagramStore()
+const canvasReady = ref(false)
 // Headless init sets localStorage canvas mode before this page runs; keep session in sync.
 const exportCanvasMode = readEffectiveMindMapCanvasMode()
 if (diagramStore.mindMapCanvasMode !== exportCanvasMode) {
@@ -93,15 +110,22 @@ onMounted(async () => {
       return
     }
 
-    await loadDiagramFontsForSpec(spec)
-    const loaded = diagramStore.loadFromSpec(spec, diagramType)
+    await Promise.all([loadDiagramFontsForSpec(spec), ensureMarkdownRenderer()])
+    const loaded = diagramStore.loadFromSpec(spec, diagramType, { skipFit: true })
     if (!loaded) {
       window.__MINDGRAPH_RENDER_ERROR = 'loadFromSpec returned false'
       window.__MINDGRAPH_RENDER_COMPLETE = true
       return
     }
 
+    canvasReady.value = true
     await nextTick()
+    // Canvas mounts after loadFromSpec, so replay skipFit for listeners that missed it.
+    diagramStore.viewBus.emit('diagram:loaded', {
+      diagramType,
+      skipFit: true,
+    })
+    await waitForExportCanvasNodes()
 
     const firstFitDone = waitForFitCompletedSafety()
     eventBus.emit('view:fit_to_canvas_requested', { animate: false, forExport: true })
@@ -135,6 +159,7 @@ onMounted(async () => {
 <template>
   <div class="export-render-container">
     <DiagramCanvasHost
+      v-if="canvasReady"
       :show-background="false"
       :show-minimap="false"
       :fit-view-on-init="false"

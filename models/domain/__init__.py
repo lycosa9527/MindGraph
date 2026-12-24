@@ -18,7 +18,7 @@ from .diagrams import Diagram
 from .diagram_folders import DiagramFolder
 from .diagram_share_links import DiagramShareLink
 from .diagram_shares import DiagramShare
-from .library_course_resources import LibraryCourseResource
+from .library_course_resources import LibraryCourseResource, LibraryCourseResourceViewer
 from .library_learning_sheets import LibraryLearningSheet
 from .mindmate_folders import MindmateConversationFolder, MindmateFolder
 from .knowledge_space import (
@@ -61,6 +61,7 @@ __all__ = [
     "Diagram",
     "DiagramFolder",
     "LibraryCourseResource",
+    "LibraryCourseResourceViewer",
     "LibraryLearningSheet",
     "DiagramShare",
     "DiagramShareLink",

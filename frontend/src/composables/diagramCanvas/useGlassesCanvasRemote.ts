@@ -6,6 +6,7 @@ import { onUnmounted } from 'vue'
 
 import { eventBus } from '@/composables/core/useEventBus'
 import { apiRequest } from '@/utils/apiClient'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 
 import { type GlassesViewport, nextGlassesViewport } from './glassesCanvasRemote'
 
@@ -19,6 +20,10 @@ type GlassesRemoteHost = {
 }
 
 export function useGlassesCanvasRemote(host: GlassesRemoteHost): void {
+  if (isMindgraphHeadlessExportSurface()) {
+    return
+  }
+
   let pulling = false
   let pullAgain = false
 

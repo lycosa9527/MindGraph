@@ -1,8 +1,10 @@
 window.__mgPwaInstallEarly = null
-window.addEventListener('beforeinstallprompt', function (event) {
-  event.preventDefault()
-  window.__mgPwaInstallEarly = event
-})
+if (window.location.pathname !== '/export-render') {
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault()
+    window.__mgPwaInstallEarly = event
+  })
+}
 
 // pdfjs-dist evaluates `Iterator.prototype.join` at module load. Classic script
 // so the identifier exists before any ES module (WeChat / older WebViews).

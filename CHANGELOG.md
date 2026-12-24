@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.290] - 2026-12-24
+
+> **Teachers can share interactive pages with an expiry and a viewer limit. WorkBuddy can save pages directly to 我的成果库.**
+
+### Added
+
+- **互动网页** — The library accepts a folder, ZIP, or single HTML file. WorkBuddy's `save_course_resource` saves a page and returns its `/c/{token}` link.
+- **Share controls** — New links expire after one day by default. Owners can choose 1, 7, or 30 days or no expiry, and optionally cap unique signed-in viewers. Repeat visits and the owner do not consume extra places. Alembic `0215` adds the limits and viewer records.
+
+### Changed
+
+- **Mind maps and exports** — Headless exports use the same V2 mind-map canvas as the editor without starting normal desktop polling. Removed the legacy canvas shell, unused frontend modules, and obsolete aliases.
+- **Chrome extension** — Video mind maps and lesson plans now share the same audio download, extraction, and caching code.
+
+### Security
+
+- **Interactive pages** — The app posts a one-time ticket to the course host instead of putting it in the URL. Course sessions are revoked on logout or refresh-token reuse. Test deployments use `course-test.mindspringedu.com`; see [deployment notes](docs/architecture/ai_course_resources.md).
+- **Public responses** — `/status` now returns only `{"status":"ok"}`. Update monitors that expect `running`. The production SPA no longer allows arbitrary HTTP image sources. Debug mode still permits them.
+- **School sign-in** — Bayi errors no longer log token or plaintext previews. Invalid timestamps are rejected without logging their values.
+
+### Tests
+
+- Added regression coverage for [share limits](tests/test_library_course_share_access.py), [WorkBuddy uploads](tests/test_workbuddy_course_resource.py), [folder packing](frontend/tests/courseResourceFolderPack.spec.ts), [headless export](frontend/tests/headlessExportSession.spec.ts), [public status](tests/routers/test_health_status.py), and [school sign-in](tests/auth/test_school_sso.py).
+
 ## [5.180.289] - 2026-12-23
 
 > **WorkBuddy can open and edit the live canvas. Teachers can upload AI course sites into 我的成果库.**

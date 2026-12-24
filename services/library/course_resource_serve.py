@@ -8,13 +8,11 @@ Proprietary License
 from __future__ import annotations
 
 import logging
-import os
 import re
+from pathlib import PurePosixPath
 
 from fastapi import Request
 from fastapi.responses import RedirectResponse, Response
-from sqlalchemy import select
-from sqlalchemy.exc import SQLAlchemyError
 
 from config.settings import config
 from models.domain.library_course_resources import LibraryCourseResource
@@ -25,11 +23,27 @@ from services.library.course_resource_handoff import (
     course_session_payload,
     mint_course_session,
 )
-from services.library.course_resource_pack import mime_type_for_course_path
+from services.library.course_resource_login_gate import (
+    course_login_gate_response,
+    course_share_denied_response,
+)
+from services.library.course_resource_pack import (
+    ALLOWED_COURSE_SUFFIXES,
+    mime_type_for_course_path,
+)
+from services.library.course_resource_share_access import (
+    admit_course_viewer,
+    inspect_course_share,
+    load_course_resource_by_token,
+)
 from services.library.course_resource_storage import read_course_file
-from utils.auth.request_helpers import is_https
-from utils.db.session_open import system_rls_session
-from utils.public_https_url import normalize_external_base_url
+from services.redis.rate_limiting.redis_rate_limiter import RedisRateLimiter
+from utils.auth.course_resource_host import (
+    app_public_origin,
+    course_enter_caller_allowed,
+    sanitize_return_origin,
+)
+from utils.auth.request_helpers import get_client_ip, is_https
 
 logger = logging.getLogger(__name__)
 
@@ -58,18 +72,9 @@ def clean_course_relative_path(raw: str, entry_path: str) -> str | None:
     return text
 
 
-def default_app_open_origin() -> str:
-    """App origin used when a course-host cookie is missing."""
-    origin = normalize_external_base_url(os.getenv("EXTERNAL_BASE_URL", "")).rstrip("/")
-    if origin:
-        return origin
-    port = os.getenv("PORT", "9527") or "9527"
-    return f"http://localhost:{port}"
-
-
 def app_open_url(token: str, return_origin: str) -> str:
     """Absolute app-host URL that restarts the login handoff."""
-    origin = (return_origin or "").rstrip("/") or default_app_open_origin()
+    origin = sanitize_return_origin(return_origin) or app_public_origin()
     return f"{origin}/c/{token}"
 
 
@@ -79,20 +84,26 @@ def course_host_passthrough_path(path: str) -> bool:
 
 
 async def _resource_by_token(token: str) -> LibraryCourseResource | None:
-    try:
-        async with system_rls_session() as db:
-            return await db.scalar(select(LibraryCourseResource).where(LibraryCourseResource.share_token == token))
-    except SQLAlchemyError as exc:
-        logger.error("[CourseResource] token lookup failed: %s", exc)
-        return None
+    """Load a course resource by share token, raising when the lookup fails."""
+    return await load_course_resource_by_token(token)
 
 
 async def handle_course_host_request(request: Request) -> Response:
     """Handle every request that arrives on the course-site host."""
     if not config.FEATURE_AI_COURSE_RESOURCE:
         return Response(status_code=404, content=b"Not found")
+    allowed, _, _ = await RedisRateLimiter().check_and_record(
+        category="api_course_resource_host",
+        identifier=f"ip:{get_client_ip(request)}",
+        max_attempts=240,
+        window_seconds=60,
+    )
+    if not allowed:
+        return Response(status_code=429, content=b"Too many requests")
     path = request.url.path or "/"
     if path == "/enter":
+        if request.method != "POST":
+            return Response(status_code=405, content=b"Method not allowed")
         return await _enter(request)
     parts = [part for part in path.split("/") if part]
     if not parts:
@@ -105,25 +116,50 @@ async def handle_course_host_request(request: Request) -> Response:
 
 
 async def _enter(request: Request) -> Response:
-    ticket = (request.query_params.get("ticket") or "").strip()
-    token = clean_course_share_token(request.query_params.get("token") or "")
+    if not course_enter_caller_allowed(
+        origin=request.headers.get("origin") or "",
+        referer=request.headers.get("referer") or "",
+    ):
+        return Response(status_code=403, content=b"Course ticket is invalid")
+    form = await request.form()
+    ticket = str(form.get("ticket") or "").strip()
+    token = clean_course_share_token(str(form.get("token") or ""))
     if token is None:
         return Response(status_code=404, content=b"Not found")
     payload = await consume_course_handoff_ticket(ticket)
     if payload is None or payload.get("share_token") != token:
         return Response(status_code=403, content=b"Course ticket is invalid")
-    row = await _resource_by_token(token)
+    try:
+        row = await _resource_by_token(token)
+    except RuntimeError as exc:
+        logger.error("[CourseResource] token lookup failed: %s", exc)
+        return Response(status_code=503, content=b"Course share unavailable")
     if row is None:
         return Response(status_code=404, content=b"Not found")
+    try:
+        denied = await inspect_course_share(row.id, int(payload["user_id"]))
+    except (RuntimeError, KeyError, TypeError, ValueError) as exc:
+        logger.error("[CourseResource] share inspect failed: %s", exc)
+        return Response(status_code=503, content=b"Course share unavailable")
+    if denied:
+        return course_share_denied_response(request, denied)
     try:
         session_id = await mint_course_session(
             int(payload["user_id"]),
             return_origin=str(payload.get("return_origin") or ""),
+            share_token=token,
         )
     except RuntimeError as exc:
         logger.error("[CourseResource] session mint failed: %s", exc)
         return Response(status_code=503, content=b"Course session unavailable")
-    response = RedirectResponse(url=f"/{token}/", status_code=303)
+    response = RedirectResponse(
+        url=f"/{token}/",
+        status_code=303,
+        headers={
+            "Cache-Control": "no-cache, no-store, must-revalidate",
+            "Referrer-Policy": "no-referrer",
+        },
+    )
     response.set_cookie(
         key=COURSE_COOKIE_NAME,
         value=session_id,
@@ -138,13 +174,32 @@ async def _enter(request: Request) -> Response:
 
 async def _serve(request: Request, token: str, relative: str) -> Response:
     session = await course_session_payload(request.cookies.get(COURSE_COOKIE_NAME) or "")
-    if session is None:
-        return RedirectResponse(url=app_open_url(token, ""), status_code=303)
-    row = await _resource_by_token(token)
+    if session is None or str(session.get("share_token") or "") != token:
+        if not relative:
+            return course_login_gate_response(token, request)
+        origin = "" if session is None else str(session.get("return_origin") or "")
+        return RedirectResponse(url=app_open_url(token, origin), status_code=303)
+    try:
+        row = await _resource_by_token(token)
+    except RuntimeError as exc:
+        logger.error("[CourseResource] token lookup failed: %s", exc)
+        return Response(status_code=503, content=b"Course share unavailable")
     if row is None:
         return Response(status_code=404, content=b"Not found")
+    try:
+        denied = await admit_course_viewer(row.id, int(session["user_id"]))
+    except (RuntimeError, KeyError, TypeError, ValueError) as exc:
+        logger.error("[CourseResource] share admit failed: %s", exc)
+        return Response(status_code=503, content=b"Course share unavailable")
+    if denied:
+        if not relative:
+            return course_share_denied_response(request, denied)
+        origin = str(session.get("return_origin") or "")
+        return RedirectResponse(url=app_open_url(token, origin), status_code=303)
     path = clean_course_relative_path(relative, row.entry_path)
     if path is None:
+        return Response(status_code=404, content=b"Not found")
+    if PurePosixPath(path).suffix.lower() not in ALLOWED_COURSE_SUFFIXES:
         return Response(status_code=404, content=b"Not found")
     data = await read_course_file(row.cos_prefix, path)
     if data is None:

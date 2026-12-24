@@ -6,7 +6,7 @@ import { learningSheetPickActive } from '@/composables/mindMap/useLearningSheetC
 import { presentationDiagramEditLockedRef } from '@/composables/presentation/presentationDiagramEdit'
 import { type CanvasInputMode, canvasInputUsesSlash } from '@/config/canvasInputMode'
 import type { PresentationToolId } from '@/types'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 
 export interface UseDiagramCanvasVueFlowUiOptions {
   diagramStore: ReturnType<typeof useDiagramSession>
@@ -159,7 +159,7 @@ export function useDiagramCanvasVueFlowUi(
 
   const elementsSelectable = computed(() => {
     if (interactionHeld()) return false
-    if (isMindgraphHeadlessExportSession()) return false
+    if (isMindgraphHeadlessExportSurface()) return false
     if (learningSheetPickActive.value) return false
     if (browseMode.value) return true
     if (presentationStrokeToolActive.value) return false

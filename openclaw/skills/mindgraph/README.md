@@ -2,7 +2,7 @@
 
 This folder is versioned with the MindGraph app. It teaches WorkBuddy (OpenClaw) how to open the live canvas and library through the MindGraph MCP connector.
 
-**Agent behavior (`SKILL.md`):** Open the MindGraph tab, then edit the live canvas with MCP tools. PNG spec-authoring is only for when the user asks for a picture. Credentials come from **`account.json`** (filled when the user downloads the zip from 账户信息).
+**Agent behavior (`SKILL.md`):** Open the MindGraph tab, then edit the live canvas with MCP tools. After an interactive HTML course is made, `save_course_resource` writes it into 我的成果库. PNG spec-authoring is only for when the user asks for a picture. Credentials come from **`account.json`** (filled when the user downloads the zip from 账户信息).
 
 ## Install (end users)
 

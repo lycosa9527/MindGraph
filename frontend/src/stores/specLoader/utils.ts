@@ -27,9 +27,6 @@ export const LEARNING_SHEET_BLANK_TEXT = ''
 /** Legacy knocked-out placeholder from older specs (still recognized on load). */
 export const LEARNING_SHEET_LEGACY_PLACEHOLDER = '___'
 
-/** @deprecated Use LEARNING_SHEET_BLANK_TEXT */
-export const LEARNING_SHEET_PLACEHOLDER = LEARNING_SHEET_BLANK_TEXT
-
 export function isLearningSheetBlankDisplayText(text: string | undefined | null): boolean {
   const trimmed = String(text ?? '').trim()
   return trimmed === '' || trimmed === LEARNING_SHEET_LEGACY_PLACEHOLDER

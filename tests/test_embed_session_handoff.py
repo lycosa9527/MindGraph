@@ -46,6 +46,7 @@ def test_sanitize_embed_next_allows_library_and_share() -> None:
     """WorkBuddy may land on 图库 or a share link."""
     assert sanitize_embed_next_path("/my-library") == "/my-library"
     assert sanitize_embed_next_path("/l/share-token") == "/l/share-token"
+    assert sanitize_embed_next_path("/c/abcdEFGH12345678") == "/c/abcdEFGH12345678"
     assert sanitize_embed_next_path("/library") == "/mindgraph"
 
 

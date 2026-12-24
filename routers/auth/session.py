@@ -30,6 +30,7 @@ from models.requests.requests_auth import UpdateProfileNameRequest
 from services.auth.school_sso.cookie import clear_school_sso_cookie
 from services.auth.school_sso.display_name import is_placeholder_display_name
 from services.auth.vpn_geo_enforcement import record_vpn_refresh_last_ip
+from services.library.course_resource_handoff import revoke_course_sessions_for_user
 from services.monitoring.module_activity import touch_signed_in_presence
 from services.redis.cache.redis_org_cache import org_cache
 from services.redis.cache.redis_user_cache import user_cache
@@ -556,6 +557,15 @@ async def logout(
             "[TokenAudit] Logout refresh token revoke failed: user=%s, error=%s",
             current_user.id,
             revoke_error,
+        )
+
+    try:
+        await revoke_course_sessions_for_user(current_user.id)
+    except BACKGROUND_INFRA_ERRORS as course_error:
+        logger.info(
+            "[TokenAudit] Logout course session revoke failed: user=%s, error=%s",
+            current_user.id,
+            course_error,
         )
 
     clear_auth_cookies(response, request)

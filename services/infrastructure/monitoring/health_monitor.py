@@ -27,12 +27,11 @@ from dataclasses import dataclass
 from typing import Any, Dict, Optional
 
 from routers.core.health import (
-    _check_application_health,
     _check_database_health,
-    _check_processes_health,
     _check_redis_health,
     _update_overall_status,
 )
+from services.infrastructure.monitoring.health_checks import check_application_health, check_processes_health
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 
 try:
@@ -351,10 +350,10 @@ class HealthMonitor:
             errors: list[str] = []
 
             tasks = [
-                _check_application_health(),
+                check_application_health(),
                 _check_redis_health(),
                 _check_database_health(),
-                _check_processes_health(),
+                check_processes_health(),
             ]
             results = await asyncio.gather(*tasks, return_exceptions=True)
             check_names = ["application", "redis", "database", "processes"]

@@ -16,7 +16,7 @@ import type { LocaleCode } from '@/i18n/locales'
 import { AUTH_USER_STORAGE_KEY, useAuthStore } from '@/stores/auth'
 import { useUIStore } from '@/stores/ui'
 import { hasAuthSessionHint } from '@/utils/authSessionHint'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { emitSchoolExpiredFromPayload } from '@/utils/schoolExpiredLockout'
 import {
   ensureFreshSessionAfterAuthFailure,
@@ -177,7 +177,7 @@ export async function apiRequest(endpoint: string, options: RequestInit = {}): P
 
   // If unauthorized, attempt token refresh and retry
   if (response.status === 401) {
-    if (isMindgraphHeadlessExportSession()) {
+    if (isMindgraphHeadlessExportSurface()) {
       return response
     }
     // Don't retry refresh endpoint to avoid infinite loop
@@ -377,7 +377,7 @@ export async function apiUpload(
 
   // If unauthorized, attempt token refresh and retry
   if (response.status === 401) {
-    if (isMindgraphHeadlessExportSession()) {
+    if (isMindgraphHeadlessExportSurface()) {
       return response
     }
     if (!hasPersistedAuthUser()) {
@@ -437,7 +437,7 @@ export async function apiPutFormData(
   }
 
   if (response.status === 401) {
-    if (isMindgraphHeadlessExportSession()) {
+    if (isMindgraphHeadlessExportSurface()) {
       return response
     }
     if (!hasPersistedAuthUser()) {

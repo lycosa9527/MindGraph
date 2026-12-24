@@ -227,7 +227,7 @@ class RedisActivityTracker:
             await redis_client.srem(user_sessions_key, *dead_sids)
 
         if reused_sid:
-            logger.debug("Reusing session %s for user %s", reused_sid[:8], user_id)
+            logger.debug("Reusing session %s for user %s", reused_sid, user_id)
             if ip_address and ip_address != "unknown":
                 self._record_city_flag_async(ip_address)
 
@@ -275,7 +275,7 @@ class RedisActivityTracker:
         if ip_address and ip_address != "unknown":
             self._record_city_flag_async(ip_address)
 
-        logger.debug("Started session %s for user %s", session_id[:8], user_id)
+        logger.debug("Started session %s for user %s", session_id, user_id)
         return session_id
 
     def _record_city_flag_async(self, ip_address: str):
@@ -386,7 +386,7 @@ class RedisActivityTracker:
                     user_sessions_key = f"{USER_SESSIONS_PREFIX}{uid}"
                     await redis.srem(user_sessions_key, session_id)
 
-                    logger.debug("Ended session %s", session_id[:8])
+                    logger.debug("Ended session %s", session_id)
 
             elif user_id:
                 user_sessions_key = f"{USER_SESSIONS_PREFIX}{user_id}"

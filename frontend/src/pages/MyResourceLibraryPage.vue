@@ -14,6 +14,7 @@ import LibraryDiagramCardMenu from '@/components/library/LibraryDiagramCardMenu.
 import LibraryLearningSheetViewer from '@/components/library/LibraryLearningSheetViewer.vue'
 import MyLibraryConversationPane from '@/components/library/MyLibraryConversationPane.vue'
 import MyLibraryCourseResourcePane from '@/components/library/MyLibraryCourseResourcePane.vue'
+import MyLibraryCourseShareDialog from '@/components/library/MyLibraryCourseShareDialog.vue'
 import MyLibraryDiagramPane from '@/components/library/MyLibraryDiagramPane.vue'
 import MyLibraryLearningSheetPane from '@/components/library/MyLibraryLearningSheetPane.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
@@ -22,7 +23,8 @@ import { useNotifications } from '@/composables'
 import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
 import { provideMyLibraryViewMode } from '@/composables/sidebar/useMyLibraryViewMode'
 import { useMyResourceLibraryPage } from '@/composables/sidebar/useMyResourceLibraryPage'
-import { replaceLibraryCourseResource } from '@/utils/libraryCourseResources'
+import { CourseFolderPackError, coursePackEntriesFromFiles } from '@/utils/courseResourceFolderPack'
+import { replaceLibraryCourseUpload } from '@/utils/libraryCourseResources'
 import type { MyLibraryViewMode } from '@/utils/myLibraryViewMode'
 
 const VIEW_MODE_OPTIONS: Array<{
@@ -89,10 +91,14 @@ const {
   closeViewer,
   onViewerFailed,
   replaceCourseId,
+  replaceCourseFolderId,
+  shareCourse,
+  shareOpen,
 } = useMyResourceLibraryPage()
 
 const notify = useNotifications()
 const replaceInput = ref<HTMLInputElement | null>(null)
+const replaceFolderInput = ref<HTMLInputElement | null>(null)
 const pendingReplaceId = ref('')
 
 watch(replaceCourseId, (resourceId) => {
@@ -104,22 +110,47 @@ watch(replaceCourseId, (resourceId) => {
   replaceInput.value?.click()
 })
 
-async function onReplacePicked(event: Event): Promise<void> {
+watch(replaceCourseFolderId, (resourceId) => {
+  if (!resourceId) {
+    return
+  }
+  pendingReplaceId.value = resourceId
+  replaceCourseFolderId.value = ''
+  replaceFolderInput.value?.click()
+})
+
+async function replaceFromInput(event: Event): Promise<void> {
   const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
+  const files = Array.from(input.files ?? [])
   const resourceId = pendingReplaceId.value
   input.value = ''
   pendingReplaceId.value = ''
-  if (!file || !resourceId) {
+  if (files.length === 0 || !resourceId) {
     return
   }
-  const saved = await replaceLibraryCourseResource(resourceId, file)
-  if (!saved) {
+  try {
+    const saved = await replaceLibraryCourseUpload(resourceId, coursePackEntriesFromFiles(files))
+    if (!saved) {
+      notify.errorKey('sidebar.resource.courseResourceReplaceFailed')
+      return
+    }
+    upsertCourse(saved)
+    notify.successKey('sidebar.resource.courseResourceReplaced')
+  } catch (error) {
+    if (error instanceof CourseFolderPackError) {
+      notify.errorKey('sidebar.resource.courseResourceFolderInvalid')
+      return
+    }
     notify.errorKey('sidebar.resource.courseResourceReplaceFailed')
-    return
   }
-  upsertCourse(saved)
-  notify.successKey('sidebar.resource.courseResourceReplaced')
+}
+
+async function onReplacePicked(event: Event): Promise<void> {
+  await replaceFromInput(event)
+}
+
+async function onReplaceFolderPicked(event: Event): Promise<void> {
+  await replaceFromInput(event)
 }
 
 const listLoadFailed = computed(
@@ -483,6 +514,14 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
       accept=".zip,.html,.htm,application/zip,text/html"
       @change="onReplacePicked"
     />
+    <input
+      ref="replaceFolderInput"
+      class="my-library-replace-file"
+      type="file"
+      webkitdirectory
+      multiple
+      @change="onReplaceFolderPicked"
+    />
     <LibraryLearningSheetViewer
       v-if="viewerBlob"
       :title="viewerTitle"
@@ -490,6 +529,11 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
       :blob="viewerBlob"
       @close="closeViewer"
       @failed="onViewerFailed"
+    />
+    <MyLibraryCourseShareDialog
+      v-model="shareOpen"
+      :course="shareCourse"
+      @saved="upsertCourse"
     />
   </div>
 </template>

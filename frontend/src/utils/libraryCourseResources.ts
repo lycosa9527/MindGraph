@@ -1,8 +1,9 @@
 /**
- * My library AI course resources: WorkBuddy zip or HTML sites.
+ * My library AI course resources: WorkBuddy zip, folder, or HTML sites.
  */
 import { authFetch } from '@/utils/api'
 import { apiUpload } from '@/utils/apiClient'
+import { type CoursePackEntry, prepareCourseUpload } from '@/utils/courseResourceFolderPack'
 
 export interface LibraryCourseResource {
   id: string
@@ -11,8 +12,20 @@ export interface LibraryCourseResource {
   byte_size: number
   share_token: string
   share_path: string
+  share_expires_at?: string | null
+  share_max_viewers?: number | null
+  share_viewer_count?: number
   created_at: string
   updated_at: string
+}
+
+function isLocalShareHost(hostname: string): boolean {
+  return (
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname === '::1' ||
+    hostname.endsWith('.localhost')
+  )
 }
 
 export function courseResourceShareUrl(
@@ -20,7 +33,80 @@ export function courseResourceShareUrl(
   origin: string = window.location.origin
 ): string {
   const path = sharePath.startsWith('/') ? sharePath : `/${sharePath}`
-  return `${origin.replace(/\/$/, '')}${path}`
+  let cleaned = origin.replace(/\/$/, '')
+  try {
+    const url = new URL(cleaned)
+    if (!isLocalShareHost(url.hostname) && url.port === '9527') {
+      url.port = ''
+      cleaned = url.origin
+    }
+  } catch {
+    cleaned = origin.replace(/\/$/, '')
+  }
+  return `${cleaned}${path}`
+}
+
+export type CourseShareExpirePreset = '1d' | '7d' | '30d' | 'never'
+
+const COURSE_SHARE_EXPIRE_DAYS: Record<Exclude<CourseShareExpirePreset, 'never'>, number> = {
+  '1d': 1,
+  '7d': 7,
+  '30d': 30,
+}
+
+export function courseShareExpiresAt(
+  preset: CourseShareExpirePreset,
+  now: Date = new Date()
+): string | null {
+  if (preset === 'never') {
+    return null
+  }
+  const expires = new Date(now.getTime() + COURSE_SHARE_EXPIRE_DAYS[preset] * 24 * 60 * 60 * 1000)
+  return expires.toISOString()
+}
+
+export function courseShareHasExpired(
+  expiresAt: string | null | undefined,
+  now: Date = new Date()
+): boolean {
+  if (!expiresAt) {
+    return false
+  }
+  const remainingMs = new Date(expiresAt).getTime() - now.getTime()
+  return !Number.isFinite(remainingMs) || remainingMs <= 0
+}
+
+export function courseShareExpirePresetFromSaved(
+  expiresAt: string | null | undefined,
+  now: Date = new Date()
+): CourseShareExpirePreset {
+  if (!expiresAt) {
+    return 'never'
+  }
+  if (courseShareHasExpired(expiresAt, now)) {
+    return '1d'
+  }
+  const remainingMs = new Date(expiresAt).getTime() - now.getTime()
+  const remainingDays = remainingMs / (24 * 60 * 60 * 1000)
+  if (remainingDays <= 2) {
+    return '1d'
+  }
+  if (remainingDays <= 14) {
+    return '7d'
+  }
+  return '30d'
+}
+
+export function courseShareExpiresAtForCopy(
+  preset: CourseShareExpirePreset,
+  savedExpiresAt: string | null | undefined,
+  presetUnchanged: boolean,
+  now: Date = new Date()
+): string | null {
+  if (presetUnchanged && !courseShareHasExpired(savedExpiresAt, now)) {
+    return savedExpiresAt ?? null
+  }
+  return courseShareExpiresAt(preset, now)
 }
 
 export async function listLibraryCourseResources(): Promise<LibraryCourseResource[]> {
@@ -53,6 +139,13 @@ export async function saveLibraryCourseResource(input: {
   return (await response.json()) as LibraryCourseResource
 }
 
+export async function saveLibraryCourseUpload(
+  source: CoursePackEntry[]
+): Promise<LibraryCourseResource | null> {
+  const prepared = await prepareCourseUpload(source)
+  return saveLibraryCourseResource({ file: prepared.file, title: prepared.title })
+}
+
 export async function replaceLibraryCourseResource(
   resourceId: string,
   file: File
@@ -66,6 +159,14 @@ export async function replaceLibraryCourseResource(
   return (await response.json()) as LibraryCourseResource
 }
 
+export async function replaceLibraryCourseUpload(
+  resourceId: string,
+  source: CoursePackEntry[]
+): Promise<LibraryCourseResource | null> {
+  const prepared = await prepareCourseUpload(source)
+  return replaceLibraryCourseResource(resourceId, prepared.file)
+}
+
 export async function renameLibraryCourseResource(
   resourceId: string,
   title: string
@@ -74,6 +175,21 @@ export async function renameLibraryCourseResource(
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ title }),
+  })
+  if (!response.ok) {
+    return null
+  }
+  return (await response.json()) as LibraryCourseResource
+}
+
+export async function updateLibraryCourseResourceShare(
+  resourceId: string,
+  input: { share_expires_at: string | null; share_max_viewers: number | null }
+): Promise<LibraryCourseResource | null> {
+  const response = await authFetch(`/api/library-course-resources/${resourceId}/share`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(input),
   })
   if (!response.ok) {
     return null

@@ -179,10 +179,11 @@ def should_serve_vue_spa() -> bool:
 
 
 class PublicStaticFiles(StaticFiles):
-    """Local clip recordings and decks require the organization-scoped API."""
+    """Local clip recordings, decks, and course sites stay off the public /static tree."""
 
     def lookup_path(self, path: str) -> tuple[str, os.stat_result | None]:
-        if "clip-lessons" in Path(os.path.normpath(path)).parts:
+        parts = Path(os.path.normpath(path)).parts
+        if "clip-lessons" in parts or "course_resources" in parts:
             return "", None
         return super().lookup_path(path)
 

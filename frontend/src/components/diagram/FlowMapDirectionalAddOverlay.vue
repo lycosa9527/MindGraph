@@ -30,7 +30,7 @@ import {
   readFlowSubstepIndex,
 } from '@/utils/flowMapIdentity'
 import { resolveFlowMapSubstepArrangement } from '@/utils/flowMapSubstepArrangement'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { isMobileRoutePath } from '@/utils/mobileRouteRedirect'
 
 const props = defineProps<{
@@ -107,7 +107,7 @@ const overlayEnabled = computed(
     !isDragPracticeDiagramLocked() &&
     !overlayBlocksNodeChrome.value &&
     !uiStore.exportWireframeOutline &&
-    !isMindgraphHeadlessExportSession()
+    !isMindgraphHeadlessExportSurface()
 )
 
 const containerRef = computed(() => props.containerRef)

@@ -1,11 +1,12 @@
 <script setup lang="ts">
 /**
- * AI course resources uploaded as a WorkBuddy zip or a single HTML file.
+ * Interactive pages uploaded as a zip, a folder package, or a single HTML file.
  */
 import { computed, ref } from 'vue'
 
-import { ElMessageBox } from 'element-plus'
+import { ElDropdown, ElDropdownItem, ElDropdownMenu, ElMessageBox } from 'element-plus'
 
+import MyLibraryCourseShareDialog from '@/components/library/MyLibraryCourseShareDialog.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
 import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
 import { useLanguage, useNotifications } from '@/composables'
@@ -13,14 +14,15 @@ import { matchesSearchQuery } from '@/composables/sidebar/myResourceLibrary'
 import { promptLibraryName } from '@/composables/sidebar/promptLibraryName'
 import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
 import { useMyLibraryListView } from '@/composables/sidebar/useMyLibraryViewMode'
+import { coursePackEntriesFromDrop } from '@/utils/courseResourceDrop'
+import { CourseFolderPackError, coursePackEntriesFromFiles } from '@/utils/courseResourceFolderPack'
 import {
   type LibraryCourseResource,
-  copyLibraryCourseResourceLink,
   deleteLibraryCourseResource,
   openLibraryCourseResource,
   renameLibraryCourseResource,
-  replaceLibraryCourseResource,
-  saveLibraryCourseResource,
+  replaceLibraryCourseUpload,
+  saveLibraryCourseUpload,
 } from '@/utils/libraryCourseResources'
 
 const props = withDefaults(
@@ -42,9 +44,13 @@ const { t } = useLanguage()
 const notify = useNotifications()
 const isListView = useMyLibraryListView()
 const uploadInput = ref<HTMLInputElement | null>(null)
+const folderInput = ref<HTMLInputElement | null>(null)
 const replaceInput = ref<HTMLInputElement | null>(null)
+const replaceFolderInput = ref<HTMLInputElement | null>(null)
 const replaceId = ref('')
 const uploading = ref(false)
+const shareOpen = ref(false)
+const shareCourse = ref<LibraryCourseResource | null>(null)
 
 function formatStamp(iso: string): string {
   const date = new Date(iso)
@@ -84,57 +90,124 @@ function pickUpload(): void {
   uploadInput.value?.click()
 }
 
+function pickFolderUpload(): void {
+  folderInput.value?.click()
+}
+
+function onUploadCommand(command: string): void {
+  if (command === 'folder') {
+    pickFolderUpload()
+    return
+  }
+  pickUpload()
+}
+
 function pickReplace(resourceId: string): void {
   replaceId.value = resourceId
   replaceInput.value?.click()
 }
 
-async function onUploadPicked(event: Event): Promise<void> {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  input.value = ''
-  if (!file || uploading.value) {
+function pickReplaceFolder(resourceId: string): void {
+  replaceId.value = resourceId
+  replaceFolderInput.value?.click()
+}
+
+async function uploadEntries(
+  entries: ReturnType<typeof coursePackEntriesFromFiles>
+): Promise<void> {
+  if (entries.length === 0 || uploading.value) {
     return
   }
   uploading.value = true
   try {
-    const saved = await saveLibraryCourseResource({ file })
+    const saved = await saveLibraryCourseUpload(entries)
     if (!saved) {
       notify.errorKey('sidebar.resource.courseResourceUploadFailed')
       return
     }
     emit('saved', saved)
     notify.successKey('sidebar.resource.courseResourceUploaded')
+  } catch (error) {
+    if (error instanceof CourseFolderPackError) {
+      notify.errorKey('sidebar.resource.courseResourceFolderInvalid')
+      return
+    }
+    notify.errorKey('sidebar.resource.courseResourceUploadFailed')
   } finally {
     uploading.value = false
   }
 }
 
+async function onUploadPicked(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files ?? [])
+  input.value = ''
+  await uploadEntries(coursePackEntriesFromFiles(files))
+}
+
+async function onFolderPicked(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files ?? [])
+  input.value = ''
+  await uploadEntries(coursePackEntriesFromFiles(files))
+}
+
+async function onDrop(event: DragEvent): Promise<void> {
+  event.preventDefault()
+  const entries = await coursePackEntriesFromDrop(event)
+  await uploadEntries(entries)
+}
+
+async function replaceEntries(
+  resourceId: string,
+  entries: ReturnType<typeof coursePackEntriesFromFiles>
+): Promise<void> {
+  if (entries.length === 0 || !resourceId) {
+    return
+  }
+  try {
+    const saved = await replaceLibraryCourseUpload(resourceId, entries)
+    if (!saved) {
+      notify.errorKey('sidebar.resource.courseResourceReplaceFailed')
+      return
+    }
+    emit('saved', saved)
+    notify.successKey('sidebar.resource.courseResourceReplaced')
+  } catch (error) {
+    if (error instanceof CourseFolderPackError) {
+      notify.errorKey('sidebar.resource.courseResourceFolderInvalid')
+      return
+    }
+    notify.errorKey('sidebar.resource.courseResourceReplaceFailed')
+  }
+}
+
 async function onReplacePicked(event: Event): Promise<void> {
   const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
+  const files = Array.from(input.files ?? [])
   const resourceId = replaceId.value
   input.value = ''
   replaceId.value = ''
-  if (!file || !resourceId) {
-    return
-  }
-  const saved = await replaceLibraryCourseResource(resourceId, file)
-  if (!saved) {
-    notify.errorKey('sidebar.resource.courseResourceReplaceFailed')
-    return
-  }
-  emit('saved', saved)
-  notify.successKey('sidebar.resource.courseResourceReplaced')
+  await replaceEntries(resourceId, coursePackEntriesFromFiles(files))
 }
 
-async function copyLink(row: LibraryCourseResource): Promise<void> {
-  const ok = await copyLibraryCourseResourceLink(row.share_path)
-  if (!ok) {
-    notify.errorKey('sidebar.resource.courseResourceCopyFailed')
-    return
-  }
-  notify.successKey('sidebar.resource.courseResourceCopied')
+async function onReplaceFolderPicked(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files ?? [])
+  const resourceId = replaceId.value
+  input.value = ''
+  replaceId.value = ''
+  await replaceEntries(resourceId, coursePackEntriesFromFiles(files))
+}
+
+function openShareDialog(row: LibraryCourseResource): void {
+  shareCourse.value = row
+  shareOpen.value = true
+}
+
+function onShareSaved(row: LibraryCourseResource): void {
+  shareCourse.value = row
+  emit('saved', row)
 }
 
 async function renameCourse(row: LibraryCourseResource): Promise<void> {
@@ -180,7 +253,7 @@ async function deleteCourse(row: LibraryCourseResource): Promise<void> {
 
 function onCourseCommand(row: LibraryCourseResource, command: string): void {
   if (command === 'copy-link') {
-    void copyLink(row)
+    openShareDialog(row)
     return
   }
   if (command === 'rename') {
@@ -189,6 +262,10 @@ function onCourseCommand(row: LibraryCourseResource, command: string): void {
   }
   if (command === 'replace') {
     pickReplace(row.id)
+    return
+  }
+  if (command === 'replace-folder') {
+    pickReplaceFolder(row.id)
     return
   }
   if (command === 'delete') {
@@ -201,16 +278,35 @@ function onCourseCommand(row: LibraryCourseResource, command: string): void {
   <section
     class="course-pane"
     :class="{ 'is-list': isListView }"
+    @dragover.prevent
+    @drop.prevent="onDrop"
   >
     <div class="course-pane-toolbar">
-      <button
-        type="button"
-        class="course-pane-upload"
+      <ElDropdown
+        trigger="click"
+        placement="bottom-end"
+        popper-class="user-dropdown-popper"
         :disabled="uploading"
-        @click="pickUpload"
+        @command="onUploadCommand"
       >
-        <I18nText k="sidebar.resource.courseResourceUpload" />
-      </button>
+        <button
+          type="button"
+          class="course-pane-upload"
+          :disabled="uploading"
+        >
+          <I18nText k="sidebar.resource.courseResourceUpload" />
+        </button>
+        <template #dropdown>
+          <ElDropdownMenu>
+            <ElDropdownItem command="file">
+              <I18nText k="sidebar.resource.courseResourcePickFile" />
+            </ElDropdownItem>
+            <ElDropdownItem command="folder">
+              <I18nText k="sidebar.resource.courseResourcePickFolder" />
+            </ElDropdownItem>
+          </ElDropdownMenu>
+        </template>
+      </ElDropdown>
       <input
         ref="uploadInput"
         class="course-pane-file"
@@ -219,11 +315,27 @@ function onCourseCommand(row: LibraryCourseResource, command: string): void {
         @change="onUploadPicked"
       />
       <input
+        ref="folderInput"
+        class="course-pane-file"
+        type="file"
+        webkitdirectory
+        multiple
+        @change="onFolderPicked"
+      />
+      <input
         ref="replaceInput"
         class="course-pane-file"
         type="file"
         accept=".zip,.html,.htm,application/zip,text/html"
         @change="onReplacePicked"
+      />
+      <input
+        ref="replaceFolderInput"
+        class="course-pane-file"
+        type="file"
+        webkitdirectory
+        multiple
+        @change="onReplaceFolderPicked"
       />
     </div>
     <p
@@ -275,6 +387,11 @@ function onCourseCommand(row: LibraryCourseResource, command: string): void {
         @visible="revealCourses"
       />
     </div>
+    <MyLibraryCourseShareDialog
+      v-model="shareOpen"
+      :course="shareCourse"
+      @saved="onShareSaved"
+    />
   </section>
 </template>
 
@@ -286,17 +403,24 @@ function onCourseCommand(row: LibraryCourseResource, command: string): void {
 .course-pane-toolbar {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
   margin-bottom: 16px;
 }
 
 .course-pane-upload {
-  border: 1px solid #dbe3ee;
+  border: 1px solid #e7e5e4;
   background: #fff;
-  color: #1d4ed8;
+  color: #44403c;
   border-radius: 10px;
   padding: 8px 14px;
   font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
+}
+
+.course-pane-upload:hover:not(:disabled) {
+  background: #f5f5f4;
+  color: #1c1917;
 }
 
 .course-pane-upload:disabled {

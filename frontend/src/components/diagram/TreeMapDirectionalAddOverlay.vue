@@ -17,7 +17,7 @@ import { effectiveCanvasInputMode } from '@/config/canvasInputMode'
 import { mindMapControlScale } from '@/config/mindMapEBlackboard'
 import { diagramInsertLabel } from '@/diagramBilingual/insertLabel'
 import { useUIStore } from '@/stores/ui'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { isMobileRoutePath } from '@/utils/mobileRouteRedirect'
 import { type TreeMapAddAction, resolveTreeMapAddSelectionKind } from '@/utils/treeMapAddHandles'
 import {
@@ -85,7 +85,7 @@ const overlayEnabled = computed(
     !isDragPracticeDiagramLocked() &&
     !overlayBlocksNodeChrome.value &&
     !uiStore.exportWireframeOutline &&
-    !isMindgraphHeadlessExportSession()
+    !isMindgraphHeadlessExportSurface()
 )
 
 const containerRef = computed(() => props.containerRef)

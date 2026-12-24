@@ -58,13 +58,18 @@ from services.features.vod.browser_csp import (
     vod_browser_script_sources,
 )
 from services.showcase.storage import cos_showcase_enabled
+from services.library.course_resource_login_gate import course_handoff_content_security_policy
 from services.library.course_resource_serve import course_site_content_security_policy
 from services.utils.tencent_cos_client import (
     cos_browser_csp_sources,
     cos_credentials_configured,
 )
 from utils.auth.auth_resolution import AUTH_CONTEXT_USER_ATTR, resolve_authenticated_user_optional
-from utils.auth.course_resource_host import course_resource_hostname, is_course_resource_host_header
+from utils.auth.course_resource_host import (
+    course_resource_hostname,
+    course_resource_origin,
+    is_course_resource_host_header,
+)
 from utils.auth.mg_client import REQUEST_STATE_MG_CLIENT
 from utils.auth.request_helpers import (
     CSRF_COOKIE_NAME,
@@ -321,6 +326,13 @@ def _loopback_pair(origin_host: str, request_host: str) -> bool:
     return _host_name(origin_host) in loopback and _host_name(request_host) in loopback
 
 
+def _expected_cross_origin(origin: str, origin_host: str, request_host: str) -> bool:
+    """True for local Vite ports and Chrome/Edge extension callers."""
+    if _loopback_pair(origin_host, request_host):
+        return True
+    return urlparse(origin).scheme == "chrome-extension"
+
+
 async def csrf_protection(request: Request, call_next):
     """
     CSRF protection middleware for state-changing operations.
@@ -354,6 +366,11 @@ async def csrf_protection(request: Request, call_next):
 
         if any(request.url.path.startswith(path) for path in skip_paths):
             return await call_next(request)
+        course_enter = (
+            is_course_resource_host_header(request.headers.get("host") or "") and request.url.path == "/enter"
+        )
+        if course_enter:
+            return await call_next(request)
 
         # Validate Origin header for cross-origin requests
         origin = request.headers.get("Origin")
@@ -371,8 +388,8 @@ async def csrf_protection(request: Request, call_next):
                 else:
                     # Cross-origin: logged only — intentional SameSite-cookie CSRF tradeoff.
                     # Tighten with Origin allowlist or mandatory X-CSRF-Token if policy changes.
-                    # The Vite dev server is another localhost port; that is not a warning.
-                    log = logger.debug if _loopback_pair(origin_host, request_host) else logger.warning
+                    # Vite localhost ports and chrome-extension:// callers are expected.
+                    log = logger.debug if _expected_cross_origin(origin, origin_host, request_host) else logger.warning
                     log(
                         "Cross-origin request detected: Origin=%s, Host=%s",
                         origin_host,
@@ -500,6 +517,9 @@ async def add_security_headers(request: Request, call_next):
         response.headers["Content-Security-Policy"] = API_JSON_CONTENT_SECURITY_POLICY
     elif is_course_resource_host_header(request.headers.get("host") or ""):
         response.headers["Content-Security-Policy"] = course_site_content_security_policy()
+    elif isinstance(path, str) and path.startswith("/c/"):
+        origin = course_resource_origin(https=request_is_https(request), port=request.url.port)
+        response.headers["Content-Security-Policy"] = course_handoff_content_security_policy(origin)
     elif is_word_addin:
         response.headers["Content-Security-Policy"] = word_addin_content_security_policy()
     elif config.debug:
@@ -521,11 +541,22 @@ async def add_security_headers(request: Request, call_next):
         )
 
     # Referrer Policy (controls info sent in Referer header)
-    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    if is_course_resource_host_header(request.headers.get("host") or "") or (
+        isinstance(path, str) and path.startswith("/c/")
+    ):
+        response.headers["Referrer-Policy"] = "no-referrer"
+    else:
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
 
     # Permissions Policy (restrict access to browser features)
-    # Only allow microphone (for Kitty Agent), disable everything else
-    response.headers["Permissions-Policy"] = "microphone=(self), camera=(), geolocation=(), payment=()"
+    # Only allow microphone (for Kitty Agent), disable everything else.
+    # Uploaded course pages must not prompt for the microphone.
+    if is_course_resource_host_header(request.headers.get("host") or "") or (
+        isinstance(path, str) and path.startswith("/c/")
+    ):
+        response.headers["Permissions-Policy"] = "microphone=(), camera=(), geolocation=(), payment=()"
+    else:
+        response.headers["Permissions-Policy"] = "microphone=(self), camera=(), geolocation=(), payment=()"
 
     if is_https(request):
         response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"

@@ -38,7 +38,6 @@ import {
 import {
   clearMindMapPostEditSiblingAnchor,
   initInlineEditEnterGuard,
-  isMindMapCanvasEnterGuarded,
   shouldBlockCanvasEnterShortcut,
 } from '@/composables/mindMap/mindMapCanvasEnterGuard'
 import { toggleLearningSheetAnswersVisibility } from '@/composables/mindMap/useLearningSheetCustomMode'
@@ -177,7 +176,6 @@ export function useCanvasPageEditorShortcuts(options: {
   function handleEnterKey(event: KeyboardEvent) {
     if (event.repeat) return
     if (shouldBlockCanvasEnterShortcut(event)) return
-    if (isMindMapCanvasEnterGuarded()) return
     if (isTypingInInput()) return
     const routed = resolveEnterKeyEvent(diagramStore.type)
     if (routed) {

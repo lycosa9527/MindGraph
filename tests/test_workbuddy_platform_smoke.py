@@ -14,6 +14,7 @@ _REPO = Path(__file__).resolve().parents[1]
 _TOOL_FILES = (
     _REPO / "services" / "mcp" / "workbuddy_tools.py",
     _REPO / "services" / "mcp" / "workbuddy_library_tools.py",
+    _REPO / "services" / "mcp" / "workbuddy_course_tools.py",
 )
 _COMMAND_FILES = (
     _REPO / "frontend" / "src" / "composables" / "workbuddy" / "workbuddyCanvasCommands.ts",
@@ -55,6 +56,9 @@ _REQUIRED_TOOLS = frozenset(
         "export_diagram_png",
         "open_learning_sheet",
         "open_share",
+        "save_course_resource",
+        "list_course_resources",
+        "open_course_resource",
     }
 )
 
@@ -148,6 +152,7 @@ def test_share_token_and_embed_path_accept_library_share_links() -> None:
     assert sanitize_share_token("../etc") is None
     assert sanitize_embed_next_path("/l/tok_9") == "/l/tok_9"
     assert sanitize_embed_next_path("/my-library") == "/my-library"
+    assert sanitize_embed_next_path("/c/abcdEFGH12345678") == "/c/abcdEFGH12345678"
 
 
 def test_new_node_edits_stay_blocked_during_drag_practice() -> None:

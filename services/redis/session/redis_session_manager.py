@@ -32,6 +32,7 @@ import time
 from datetime import UTC, datetime
 from typing import Any, Dict, Optional
 
+from services.library.course_resource_handoff import revoke_course_sessions_for_user
 from services.redis import keys as _keys
 from services.redis.redis_async_client import get_async_redis
 from services.redis.redis_async_ops import AsyncRedisOps
@@ -991,6 +992,7 @@ class RefreshTokenManager:
         logger.warning("[TokenAudit] Refresh token reuse detected: user=%s", user_id)
         await get_session_manager().delete_session(user_id, token=None)
         await self.revoke_all_refresh_tokens(user_id, reason="refresh_token_reuse")
+        await revoke_course_sessions_for_user(user_id)
 
     async def find_user_id_from_token(self, token_hash: str) -> Optional[int]:
         """
