@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.292] - 2026-12-24
+
+> **The extension audience dropdown is labeled 面向对象 and sits left of Generate.**
+
+### Changed
+
+- **扩展专业程度** — The compact dropdown is labeled **面向对象：通用** and sits to the left of **生成思维导图**. The last popup choice is written before context-menu or keyboard generate can read it. Extension **0.4.43**.
+
 ## [5.180.291] - 2026-12-24
 
 > **Chrome extension generate can pick the same 专业程度 as canvas. Canvas can one-click optimize a map, and hand-drawn import accepts PDF.**

@@ -184,14 +184,15 @@ body {
 
 .generate-level {
   position: relative;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .generate-level-trigger {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  max-width: 176px;
+  max-width: min(196px, 100%);
   padding: 8px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line-strong);
@@ -232,7 +233,7 @@ body {
 .generate-level-list {
   position: absolute;
   top: calc(100% + 6px);
-  inset-inline-end: 0;
+  inset-inline-start: 0;
   z-index: 20;
   min-width: 168px;
   margin: 0;
@@ -266,6 +267,10 @@ body {
 .generate-level-option:hover,
 .generate-level-option.is-active {
   background: #f5f5f4;
+}
+
+.generate-actions #btn-generate {
+  flex: 0 0 auto;
 }
 
 .generate-video {

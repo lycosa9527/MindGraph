@@ -908,7 +908,7 @@
     "description": "Shown after the account language replaces the local picker"
   },
   "generateLevelTrigger": {
-    "message": "Level: $1",
+    "message": "Audience: $1",
     "description": "Audience-level dropdown beside Generate, showing the current choice"
   },
   "generateLevelAria": {

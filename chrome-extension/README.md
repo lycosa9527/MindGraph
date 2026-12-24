@@ -147,7 +147,7 @@ The extension sends **`X-MG-Client: chrome-extension`** or **`X-MG-Client: edge-
 
 **Generate progress** — The popup shows a short progress bar and stage labels from the service worker. The context menu and keyboard path use a **notification** on completion (no progress bar). The toolbar path uses the same notification if the port could not be reached (e.g. popup was closed after starting).
 
-**Audience level** — Next to **Generate**, a compact dropdown (`版本：通用` by default) uses the same 专业程度 catalog as canvas: 通用, 小学, 初中, 高中, 大学, 成人, 专家. The choice is stored locally and sent as `ai_content_level` on `POST /api/web_content_mindmap_png`. Context-menu and keyboard generate reuse the last popup choice.
+**Audience level** — Left of **Generate**, a compact dropdown (`面向对象：通用` by default) uses the same 专业程度 catalog as canvas: 通用, 小学, 初中, 高中, 大学, 成人, 专家. The choice is stored locally and sent as `ai_content_level` on `POST /api/web_content_mindmap_png`. Context-menu and keyboard generate reuse the last popup choice.
 
 **Keyboard** — Optional command **`generate-mindmap`** (suggested **Ctrl+Shift+Y** / **⌘Shift+Y**). Override under `chrome://extensions` → **Keyboard shortcuts** for MindGraph.
 

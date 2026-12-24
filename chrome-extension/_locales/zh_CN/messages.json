@@ -908,7 +908,7 @@
     "description": "账号语言覆盖本地选择后显示"
   },
   "generateLevelTrigger": {
-    "message": "版本：$1",
+    "message": "面向对象：$1",
     "description": "生成按钮旁的专业程度下拉，当前选项"
   },
   "generateLevelAria": {

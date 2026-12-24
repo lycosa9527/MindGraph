@@ -1,5 +1,5 @@
 /**
- * Mind map tab: compact 专业程度 picker next to Generate.
+ * Mind map tab: compact 专业程度 picker left of Generate.
  * Same catalog as canvas; default 通用. Choice is stored for the next generate.
  */
 (function (global) {
@@ -27,6 +27,17 @@
   function init(deps) {
     const t = deps && typeof deps.t === "function" ? deps.t : (key) => key;
     const shared = global.MindGraphShared;
+    if (!shared) {
+      const fallback = {
+        refreshLabels() {},
+        setBusy() {},
+        persistCurrent() {
+          return Promise.resolve("general");
+        },
+      };
+      activePicker = fallback;
+      return fallback;
+    }
     const root = document.getElementById("generate-level");
     const trigger = document.getElementById("generate-level-trigger");
     const label = document.getElementById("generate-level-label");
@@ -52,6 +63,7 @@
         resolve();
       });
     });
+    let writes = hydrated;
 
     function titleFor(level) {
       return t(LEVEL_I18N[level] || LEVEL_I18N.general);
@@ -107,7 +119,7 @@
      * @param {string} level
      * @returns {Promise<void>}
      */
-    function persist(level) {
+    function writeStorage(level) {
       return new Promise((resolve) => {
         if (typeof chrome === "undefined" || !chrome.storage || !chrome.storage.local) {
           resolve();
@@ -121,11 +133,20 @@
     }
 
     /**
+     * @param {string} level
+     * @returns {Promise<void>}
+     */
+    function persist(level) {
+      writes = writes.then(() => writeStorage(level));
+      return writes;
+    }
+
+    /**
      * Wait for the stored choice, then write the live value before generate.
      * @returns {Promise<string>}
      */
     function persistCurrent() {
-      return hydrated.then(() => persist(current).then(() => current));
+      return persist(current).then(() => current);
     }
 
     function choose(level) {
