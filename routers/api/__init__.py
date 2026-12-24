@@ -30,6 +30,7 @@ from . import (
     desktop_pet_update,
     mindmate_seminar_unread,
     diagram_generation,
+    diagram_optimize,
     diagram_node_ops,
     diagrams,
     diagram_folders,
@@ -121,6 +122,7 @@ router.include_router(desktop_pet_update.router)
 router.include_router(mindmate_seminar_unread.router)
 router.include_router(diagram_generation.router)
 router.include_router(canvas_translate.router)
+router.include_router(diagram_optimize.router)
 router.include_router(web_content_generation.router)
 router.include_router(extension_diagram_import.router)
 router.include_router(extension_pdf_text.router)

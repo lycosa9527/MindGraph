@@ -114,4 +114,6 @@ def test_expired_share_link_shows_gate(monkeypatch: pytest.MonkeyPatch) -> None:
         response = client.get("/c/abcdEFGH12345678", follow_redirects=False)
     assert response.status_code == 200
     assert "这份互动网页的分享链接已过期。" in response.text
-    assert "background:rgb(28 25 23 / 80%)" in response.text
+    assert "background:rgba(28,25,23,.8)" in response.text
+    assert "toast-jump" in response.text
+    assert "toast-ring-travel" in response.text

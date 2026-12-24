@@ -1,24 +1,30 @@
 /**
- * useDiagramImport - Import `.mg`, `.cmap`, XMind / MindManager / iMindMap / FreeMind / EdrawMind, or a hand-drawn photo.
- * Validates spec and stores in sessionStorage for CanvasPage to load.
+ * useDiagramImport - Import `.mg`, `.cmap`, XMind / MindManager / iMindMap / FreeMind / EdrawMind, or a hand-drawn photo / PDF.
+ * Loads the parsed spec onto the current canvas.
  */
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { VALID_DIAGRAM_TYPES } from '@/composables/canvasPage/diagramTypeMaps'
+import {
+  VALID_DIAGRAM_TYPES,
+  diagramTypeToChineseMap,
+} from '@/composables/canvasPage/diagramTypeMaps'
+import { resolveDiagramTypeFromQuery } from '@/composables/canvasPage/newCanvasBootstrap'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
-import { prepareConversationImageCapture } from '@/composables/kitty/prepareConversationImageCapture'
+import { prepareHanddrawnImportFile } from '@/composables/editor/prepareHanddrawnImportFile'
 import { processConversationImageUpload } from '@/composables/kitty/processConversationImageUpload'
-import { IMPORT_SPEC_KEY } from '@/config'
 import { useDiagramStore } from '@/stores/diagram'
 import { useLLMResultsStore } from '@/stores/llmResults'
 import { splitSavedLlmResultsFromSpec } from '@/stores/llmResultsPersist'
+import { useUIStore } from '@/stores/ui'
 import type { DiagramType } from '@/types'
-import { canvasPathForImportNavigation } from '@/utils/canvasBackNavigation'
 import { CMAP_PARSE_FAILED, decodeCmapToConceptMapSpec } from '@/utils/cmapImport'
-import { draftFromSpec, specFromDraft } from '@/utils/handdrawnImportManual'
-import type { HanddrawnManualDraft } from '@/utils/handdrawnImportManual'
+import {
+  type HanddrawnManualDraft,
+  draftFromSpec,
+  specFromDraft,
+} from '@/utils/handdrawnImportManual'
 import { MG_FILE_NOT_ENCRYPTED, decodeMgFileToJsonText } from '@/utils/mgInterchange'
 import {
   MINDMAP_FILE_PARSE_FAILED,
@@ -27,7 +33,8 @@ import {
 } from '@/utils/mindMapFileImport'
 import { mergeMindMapPresentationExtrasIntoSpec } from '@/utils/mindMapLiveSpecExtras'
 
-const HANDDRAWN_IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp'
+const HANDDRAWN_FILE_ACCEPT =
+  'image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf'
 /** Shared so the confirm dialog and every import button see the same draft. */
 const handdrawnImportBusy = ref(false)
 const handdrawnManual = ref<HanddrawnManualDraft | null>(null)
@@ -159,11 +166,25 @@ export function loadImportedDiagramSpec(spec: Record<string, unknown>): boolean 
   return true
 }
 
+function syncImportedDiagramChrome(
+  diagramType: DiagramType,
+  route: ReturnType<typeof useRoute>,
+  router: ReturnType<typeof useRouter>
+): void {
+  const chineseName = diagramTypeToChineseMap[diagramType]
+  if (chineseName) {
+    useUIStore().setSelectedChartType(chineseName)
+  }
+  if (resolveDiagramTypeFromQuery(route.query) === diagramType) return
+  const nextQuery = { ...route.query, type: diagramType }
+  void router.replace({ path: route.path, query: nextQuery }).catch(() => undefined)
+}
+
 export function useDiagramImport() {
-  const route = useRoute()
-  const router = useRouter()
   const notify = useNotifications()
   const { promptLanguage } = useLanguage()
+  const route = useRoute()
+  const router = useRouter()
 
   async function parseImportFile(
     file: File,
@@ -238,6 +259,10 @@ export function useDiagramImport() {
       const spec = await parseImportFile(file, allowedExtensions)
       if (!spec) return
       if (loadImportedDiagramSpec(spec)) {
+        const importedType = spec.type as DiagramType
+        if (VALID_DIAGRAM_TYPES.includes(importedType)) {
+          syncImportedDiagramChrome(importedType, route, router)
+        }
         notify.successKey('canvas.toolbar.importSuccess')
       } else {
         notify.errorKey('canvas.import.parseError')
@@ -265,7 +290,7 @@ export function useDiagramImport() {
    * Canvas-only: no library save or Document Summary required.
    */
   async function importHanddrawnFile(file: File): Promise<boolean> {
-    const prepared = prepareConversationImageCapture(file)
+    const prepared = prepareHanddrawnImportFile(file)
     if (!prepared.ok) {
       if (prepared.reason === 'invalid_type') {
         notify.errorKey('canvas.toolbar.importHanddrawnInvalidType')
@@ -307,6 +332,10 @@ export function useDiagramImport() {
         notify.infoKey('canvas.toolbar.importHanddrawnNotDetected')
       } else if (/unauthorized|QWEN_API_KEY|DashScope/i.test(message)) {
         notify.errorKey('canvas.toolbar.importHanddrawnApiUnauthorized')
+      } else if (/invalid pdf|pdf has no pages|unsupported image type/i.test(message)) {
+        notify.errorKey('canvas.toolbar.importHanddrawnInvalidType')
+      } else if (/image too large/i.test(message)) {
+        notify.errorKey('canvas.toolbar.importHanddrawnTooLarge')
       } else if (message && message !== 'Image processing failed') {
         notify.error(message)
       } else {
@@ -340,6 +369,7 @@ export function useDiagramImport() {
       return
     }
     useLLMResultsStore().reset()
+    syncImportedDiagramChrome(draft.diagramType, route, router)
     handdrawnManual.value = null
     notify.successKey('canvas.toolbar.importHanddrawnSuccess')
   }
@@ -352,34 +382,11 @@ export function useDiagramImport() {
     if (handdrawnImportBusy.value) return
     const input = document.createElement('input')
     input.type = 'file'
-    input.accept = HANDDRAWN_IMAGE_ACCEPT
+    input.accept = HANDDRAWN_FILE_ACCEPT
     input.onchange = () => {
       const file = input.files?.[0]
       if (!file) return
       void importHanddrawnFile(file)
-    }
-    input.click()
-  }
-
-  function triggerImport(): void {
-    const input = document.createElement('input')
-    input.type = 'file'
-    input.accept = extensionsToAcceptAttr(CONCEPT_MAP_IMPORT)
-    input.onchange = async () => {
-      const file = input.files?.[0]
-      if (!file) return
-      const spec = await parseImportFile(file, CONCEPT_MAP_IMPORT)
-      if (!spec) return
-      try {
-        sessionStorage.setItem(IMPORT_SPEC_KEY, JSON.stringify(spec))
-        router.push({
-          path: canvasPathForImportNavigation(route.path),
-          query: { import: '1' },
-        })
-      } catch (error) {
-        console.error('Import failed:', error)
-        notify.errorKey('canvas.import.parseError')
-      }
     }
     input.click()
   }
@@ -389,7 +396,6 @@ export function useDiagramImport() {
     handdrawnManual,
     confirmHanddrawnManual,
     cancelHanddrawnManual,
-    triggerImport,
     triggerImportInPlace,
     triggerConceptMapImportInPlace,
     triggerMgImportInPlace,

@@ -43,6 +43,7 @@ import {
 import { diagramRibbonCapabilities } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import type { MindMapRibbonTabId } from '@/canvas-ribbon/mindMapRibbonTypes'
 import { useMindMapRibbonActions } from '@/canvas-ribbon/useMindMapRibbonActions'
+import CanvasDiagramOptimizeButton from '@/components/canvas/CanvasDiagramOptimizeButton.vue'
 import CanvasFileShareButton from '@/components/canvas/CanvasFileShareButton.vue'
 import CanvasImportExistingDiagram from '@/components/canvas/CanvasImportExistingDiagram.vue'
 import CanvasKnowledgeModal from '@/components/canvas/CanvasKnowledgeModal.vue'
@@ -862,7 +863,6 @@ watch(
         <!-- Import / Export -->
         <div class="mm-btn-group">
           <CanvasImportExistingDiagram
-            label-key="canvas.toolbar.import"
             :compact="props.compact"
             :short-labels="shortLabels"
           />
@@ -965,6 +965,10 @@ watch(
               </span>
             </I18nTooltip>
           </div>
+          <CanvasDiagramOptimizeButton
+            :compact="props.compact"
+            :short-labels="shortLabels"
+          />
           <I18nTooltip
             k="canvas.share.button"
             placement="bottom"

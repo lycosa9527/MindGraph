@@ -1,5 +1,7 @@
 # Interactive pages
 
+**English** · [中文](../zh/architecture/ai_course_resources.md)
+
 Teachers upload a WorkBuddy site into **我的成果库 → 互动网页**. WorkBuddy can also save the page through `save_course_resource` after it is made. MindGraph unpacks the files onto private COS (or local disk when COS is off) and gives a share link on the host the teacher is using, such as `https://yannan.mindspringedu.com/c/{token}` or `https://test.mindspringedu.com/c/{token}`. Public share links omit the process bind port `:9527`.
 
 Any signed-in MindGraph account that has the link can open it. The app host requires login, then hands the viewer to the dedicated course host so uploaded JavaScript cannot read MindGraph login cookies. Production uses `course.mindspringedu.com`. The test server (`ENVIRONMENT=test`, `https://test.mindspringedu.com`) uses `course-test.mindspringedu.com`. Local development uses `course.localhost` and keeps `:9527`.
@@ -20,8 +22,8 @@ Limits: 50 MB zip, 80 MB unpacked, 400 files. Zip-slip paths, nested zips, and e
 - WorkBuddy: `save_course_resource` writes the same library row from the skill, so the teacher does not upload by hand
 - New uploads start with a 1-day share expiry. Copy link opens a modal for expiry and a unique-viewer cap. Expiry is 1 day, 7 days, 30 days, or never. Copying without changing those controls keeps the remaining expiry. The viewer cap defaults to no limit. The viewer cap counts signed-in accounts other than the owner
 - Open: any signed-in MindGraph account that has the link, until the link expires or the viewer cap is full
-- Unsigned visitors see a grey full-page gate and a toast that stays until they sign in. Login returns to `/c/{token}`, then the same handoff
-- An expired link or a full viewer cap shows the same grey gate with a matching toast
+- Unsigned visitors see a full-page gate with an 80% overlay and a toast that stays until they sign in. The toast jumps and a highlight travels around its border. Copy follows the `mg_ui_language` cookie from the app, and defaults to Simplified Chinese. Login returns to `/c/{token}`, then the same handoff
+- An expired link or a full viewer cap shows the same gate with a matching toast
 - The course-host cookie `mg_course` is not the MindGraph `access_token`
 - Opening `/c/{token}` checks expiry and the viewer cap. The unique viewer is recorded when the course host first serves a file for that account
 - A signed-in open POSTs a one-time ticket to the course host. The ticket is not placed in the URL

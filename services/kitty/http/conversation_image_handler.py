@@ -8,8 +8,13 @@ from typing import Optional
 from fastapi import File, Form, HTTPException, UploadFile
 
 from models.domain.auth import User
+from services.knowledge.conversation_diagram_pdf import (
+    PDF_CONTENT_TYPE,
+    rasterize_pdf_first_page_png,
+)
 from services.knowledge.conversation_image import process_conversation_image
 from services.knowledge.conversation_image_upload import (
+    ALLOWED_CONVERSATION_DIAGRAM_TYPES,
     ALLOWED_CONVERSATION_IMAGE_TYPES,
     normalize_conversation_image_content_type,
     validate_conversation_image_bytes,
@@ -34,31 +39,39 @@ async def kitty_rest_conversation_image(
     """Process a conversation image (hand-drawn rebuild or OCR extract).
 
     Empty ``diagram_id`` is canvas-only: return rebuilt mind-map spec without
-    Document Summary / library writes.
+    Document Summary / library writes. Canvas review also accepts a student
+    drawing PDF, which is rasterized to PNG before vision.
     """
     mime = normalize_conversation_image_content_type(
         content_type=file.content_type,
         filename=file.filename,
     )
-    if mime not in ALLOWED_CONVERSATION_IMAGE_TYPES:
+    allowed_types = ALLOWED_CONVERSATION_DIAGRAM_TYPES if canvas_review else ALLOWED_CONVERSATION_IMAGE_TYPES
+    if mime not in allowed_types:
         raise HTTPException(status_code=400, detail="Unsupported image type")
 
     raw = await file.read()
     try:
         validate_conversation_image_bytes(raw)
+        if mime == PDF_CONTENT_TYPE:
+            raw = rasterize_pdf_first_page_png(raw)
+            mime = "image/png"
     except ValueError as exc:
         detail = str(exc)
         status = 413 if detail == "Image too large" else 400
         raise HTTPException(status_code=status, detail=detail) from exc
 
     org_id = getattr(current_user, "organization_id", None)
+    upload_name = file.filename or "photo.jpg"
+    if mime == "image/png" and (file.filename or "").lower().endswith(".pdf"):
+        upload_name = f"{upload_name.rsplit('.', 1)[0]}.png"
     try:
         result = await process_conversation_image(
             user_id=int(current_user.id),
             organization_id=int(org_id) if org_id is not None else None,
             image_bytes=raw,
             mime_type=mime,
-            filename=(file.filename or "photo.jpg"),
+            filename=upload_name,
             language=language,
             diagram_id=diagram_id,
             diagram_title=diagram_title,

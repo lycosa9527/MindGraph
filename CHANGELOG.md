@@ -5,6 +5,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.291] - 2026-12-24
+
+> **Chrome extension generate can pick the same 专业程度 as canvas. Canvas can one-click optimize a map, and hand-drawn import accepts PDF.**
+
+### Added
+
+- **扩展专业程度** — Next to **生成思维导图**, a compact dropdown defaults to **版本：通用** and offers the same canvas levels: 通用, 小学, 初中, 高中, 大学, 成人, 专家. The choice is stored locally and sent as `ai_content_level` on `POST /api/web_content_mindmap_png`. Context-menu and keyboard generate reuse the last popup choice. Extension **0.4.42**.
+- **一键优化** — Mind-map ribbon can tidy structure or rewrite wording, with optional locks for theme, framework, existing nodes, and knowledge. `POST /api/canvas/optimize_diagram` applies the result to the open diagram.
+- **手绘导入 PDF** — Image/hand-drawn import accepts a PDF. The first page is rasterized and sent through the same vision reader as a photographed drawing.
+
+### Changed
+
+- **互动网页登录页** — The sign-in, expiry, and viewer-limit pages follow the MindGraph UI language cookie, including Traditional Chinese.
+- **文档** — Living docs now ship English and Chinese trees under `docs/en/` and `docs/zh/`.
+- **Blocklist** — The committed CrowdSec baseline is refreshed.
+
+### Fixed
+
+- **导入后空白画布** — Changing `?type=` after importing a mind map onto another diagram type no longer blanks the canvas when the session already holds that type.
+- **扩展专业程度** — Generate waits for the stored level before sending, so a saved 小学 choice is not overwritten by the default 通用. Audience instructions are rebuilt after the generation-language policy runs.
+
+### Tests
+
+- [`tests/test_web_content_generate_request.py`](tests/test_web_content_generate_request.py) and [`chrome-extension/test/generate-audience-level.spec.js`](chrome-extension/test/generate-audience-level.spec.js) cover the extension 专业程度 request field and popup dropdown.
+- [`tests/test_diagram_optimize.py`](tests/test_diagram_optimize.py) and [`frontend/tests/diagramOptimizeChrome.spec.ts`](frontend/tests/diagramOptimizeChrome.spec.ts) cover one-click optimize.
+- [`tests/test_conversation_diagram_pdf.py`](tests/test_conversation_diagram_pdf.py) and [`frontend/tests/prepareHanddrawnImportFile.spec.ts`](frontend/tests/prepareHanddrawnImportFile.spec.ts) cover PDF hand-drawn import.
+
 ## [5.180.290] - 2026-12-24
 
 > **Teachers can share interactive pages with an expiry and a viewer limit. WorkBuddy can save pages directly to 我的成果库.**

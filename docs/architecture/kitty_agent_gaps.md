@@ -1,5 +1,7 @@
 # Kitty agent gap-close plan
 
+**English** · [中文](../zh/architecture/kitty_agent_gaps.md)
+
 Status: **implemented** (2026-09-09). Typed loop is the only Kitty edit brain. Qwen-Omni realtime duplex is gone.
 
 Phased plan to close Kitty’s remaining agent-behavior gaps without adopting pi, LangGraph, or a hosted DashScope agent. Shipped work: typed-path discipline (smaller tools, shorter prompt, compact memory, clarify over heuristics), honest auto-complete observations, and thinking-edit FAB UX.

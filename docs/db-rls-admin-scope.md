@@ -1,5 +1,7 @@
 # AdminScope and PostgreSQL RLS
 
+**English** · [中文](zh/db-rls-admin-scope.md)
+
 This document describes how the management panel **AdminScope** maps to Postgres row-level security (RLS) session variables, which routes use which filters, and how to verify behavior.
 
 See also [`alembic/README.md`](../alembic/README.md) for migration roles and operator commands.

@@ -37,6 +37,7 @@ import { publishExtensionAccountLanguage } from '@/utils/extensionAccountLanguag
 import { computeIsMobileClient } from '@/utils/isMobileClient'
 import { isOfficeEmbedDesktop } from '@/utils/officeEmbed'
 import { notifySimplifiedChineseUnsupported } from '@/utils/simplifiedChineseNotice'
+import { persistUiLanguageCookie } from '@/utils/uiLanguageCookie'
 
 export type Theme = 'light' | 'dark' | 'system'
 export type Language = LocaleCode
@@ -276,13 +277,16 @@ export const useUIStore = defineStore('ui', () => {
       const matched = matchedPromptLanguageForUiLocale(loc)
       const pr: PromptLanguage = matched !== null ? matched : 'en'
       if (language.value === loc && promptLanguage.value === pr) {
+        persistUiLanguageCookie(language.value)
         return
       }
       if (language.value === loc) {
         setPromptLanguage(pr)
+        persistUiLanguageCookie(language.value)
         return
       }
     } else if (language.value === loc) {
+      persistUiLanguageCookie(language.value)
       return
     }
     setLanguage(loc)
@@ -358,6 +362,7 @@ export const useUIStore = defineStore('ui', () => {
 
     if (typeof document !== 'undefined') {
       document.documentElement.lang = htmlLangForLocale(language.value)
+      persistUiLanguageCookie(language.value)
     }
 
     // Check mobile
@@ -417,6 +422,7 @@ export const useUIStore = defineStore('ui', () => {
       languageSwitchSeq += 1
     }
     document.documentElement.lang = htmlLangForLocale(newLanguage)
+    persistUiLanguageCookie(newLanguage)
     if (authPageBilingual.value) {
       const secondary = authPageSecondaryLocale(newLanguage)
       if (secondary !== null) {

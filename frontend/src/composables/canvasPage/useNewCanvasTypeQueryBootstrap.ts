@@ -6,10 +6,11 @@
 import { watch } from 'vue'
 import type { LocationQuery, RouteLocationNormalizedLoaded } from 'vue-router'
 
+import { diagramTypeToChineseMap } from '@/composables/canvasPage/diagramTypeMaps'
 import {
-  isNewCanvasTypeQuery,
   loadBlankCanvasForType,
   resolveDiagramTypeFromQuery,
+  shouldBlankLoadOnTypeQueryChange,
 } from '@/composables/canvasPage/newCanvasBootstrap'
 import { shouldRejectComingSoonBlankCanvas } from '@/config/diagramAvailability'
 import type { DiagramType } from '@/types'
@@ -25,6 +26,7 @@ export type NewCanvasTypeQueryBootstrapOptions = {
   /** Optional post-blank hook (desktop kitty seed strip, etc.). */
   afterBlankLoad?: (diagramType: DiagramType, query: LocationQuery) => void
   currentDiagramType: () => string | null | undefined
+  currentDataType: () => string | null | undefined
   onComingSoonBlocked?: () => void
 }
 
@@ -32,8 +34,22 @@ export function useNewCanvasTypeQueryBootstrap(options: NewCanvasTypeQueryBootst
   watch(
     () => resolveDiagramTypeFromQuery(options.route.query),
     (type, prevType) => {
-      if (!type || type === prevType) return
-      if (!isNewCanvasTypeQuery(options.route.query)) return
+      if (
+        !shouldBlankLoadOnTypeQueryChange({
+          nextType: type,
+          prevType,
+          query: options.route.query,
+          currentDataType: options.currentDataType(),
+        })
+      ) {
+        if (type && type !== prevType) {
+          const chineseName = diagramTypeToChineseMap[type]
+          if (chineseName) options.setSelectedChartType(chineseName)
+          options.setDiagramType(type)
+        }
+        return
+      }
+      if (!type) return
       if (shouldRejectComingSoonBlankCanvas(options.route.query, options.currentDiagramType())) {
         options.onComingSoonBlocked?.()
         return

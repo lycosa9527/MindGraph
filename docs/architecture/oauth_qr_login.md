@@ -1,5 +1,7 @@
 # OAuth QR login (WeChat + DingTalk)
 
+**English** · [中文](../zh/architecture/oauth_qr_login.md)
+
 MindGraph supports **WeChat Open Platform 网站应用** and **DingTalk OAuth 2.0 扫码登录** for end-user sign-in. This is separate from Gewe (admin WeChat bot) and from MindBot pair-code binding.
 
 ## Feature flags

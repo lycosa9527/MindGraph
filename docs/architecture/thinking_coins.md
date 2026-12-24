@@ -1,5 +1,7 @@
 # Thinking Coins (思维币)
 
+**English** · [中文](../zh/architecture/thinking_coins.md)
+
 Production economy for **all members of trial-tier organizations** when `FEATURE_THINKING_COINS=true`.
 
 ## Eligibility

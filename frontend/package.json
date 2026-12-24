@@ -1,7 +1,7 @@
 {
   "name": "mindgraph-frontend",
   "private": true,
-  "version": "5.180.290",
+  "version": "5.180.291",
   "type": "module",
   "engines": {
     "node": ">=26.0.0"
@@ -119,8 +119,7 @@
     "vue": "^3.5.47",
     "vue-demi": "^0.14.10",
     "vue-i18n": "^11.4.25",
-    "vue-router": "^5.6.1",
-    "vue3-carousel-3d": "^1.0.4"
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

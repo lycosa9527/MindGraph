@@ -81,6 +81,7 @@ data/**
 /key
 enc.key
 !data/prompt_language_registry.json
+!data/kikobeats_free_email_domains.json
 !data/abuseipdb/
 !data/abuseipdb/README.md
 !data/abuseipdb/blacklist_baseline.txt
@@ -247,6 +248,8 @@ docs/*
 !docs/FAIL2BAN_SETUP.md
 !docs/NODE_NVM_SETUP.md
 !docs/VUE_SETUP.md
+!docs/PERSONAL_KNOWLEDGE.md
+!docs/connection_capacity_analysis.md
 !docs/db-*.md
 !docs/assets/
 docs/assets/*
@@ -260,6 +263,28 @@ docs/operations/*
 !docs/operations/online-collab-grafana-dashboard.json
 !docs/operations/UVICORN_RESOURCE_TRACKER.md
 !docs/operations/mcp_http.md
+!docs/operations/POSTGRES_ORPHAN_CLUSTER_RECOVERY.md
+!docs/ops/
+docs/ops/*
+!docs/ops/*.md
+!docs/zh/
+docs/zh/*
+!docs/zh/*.md
+!docs/zh/architecture/
+docs/zh/architecture/*
+!docs/zh/architecture/**/*.md
+!docs/zh/operations/
+docs/zh/operations/*
+!docs/zh/operations/**/*.md
+!docs/zh/ops/
+docs/zh/ops/*
+!docs/zh/ops/**/*.md
+!docs/en/
+docs/en/*
+!docs/en/*.md
+!docs/en/architecture/
+docs/en/architecture/*
+!docs/en/architecture/**/*.md
 # ruff
 .ruff_cache/
 
@@ -289,6 +314,7 @@ archive/
 
 # File-reader build artifacts and bundled ffmpeg (download before build; see tools/README.md)
 clients/file-reader/tools/ffmpeg.exe
+clients/file-reader/tools/wx_key.dll
 clients/file-reader/dist/
 clients/file-reader/dist/mindgraph-file-reader.exe
 clients/file-reader/build/

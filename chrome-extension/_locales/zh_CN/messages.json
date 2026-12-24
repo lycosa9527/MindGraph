@@ -906,5 +906,41 @@
   "languageFromAccountHint": {
     "message": "本面板跟随 MindGraph 的界面语言。导图和 MindMate 使用你在 MindGraph 里设置的输出语言。",
     "description": "账号语言覆盖本地选择后显示"
+  },
+  "generateLevelTrigger": {
+    "message": "版本：$1",
+    "description": "生成按钮旁的专业程度下拉，当前选项"
+  },
+  "generateLevelAria": {
+    "message": "选择生成内容的专业程度",
+    "description": "专业程度下拉的无障碍名称"
+  },
+  "generateLevelGeneral": {
+    "message": "通用",
+    "description": "专业程度：通用"
+  },
+  "generateLevelPrimary": {
+    "message": "小学",
+    "description": "专业程度：小学"
+  },
+  "generateLevelJunior": {
+    "message": "初中",
+    "description": "专业程度：初中"
+  },
+  "generateLevelSenior": {
+    "message": "高中",
+    "description": "专业程度：高中"
+  },
+  "generateLevelUniversity": {
+    "message": "大学",
+    "description": "专业程度：大学"
+  },
+  "generateLevelAdult": {
+    "message": "成人",
+    "description": "专业程度：成人"
+  },
+  "generateLevelExpert": {
+    "message": "专家",
+    "description": "专业程度：专家"
   }
 }

@@ -1,5 +1,7 @@
 # School SSO portal (校外登录)
 
+**English** · [中文](../zh/architecture/school_sso_portal.md)
+
 The `/auth` card has a **校外登录** tab next to student login. Each school is an adapter with its own jump contract, portal copy, and account policy. After the first successful jump, MindGraph stores `mg_school_sso` so a later visit can reopen the session without another school login.
 
 Existing 小致 links keep using `/loginByXz?token=`.

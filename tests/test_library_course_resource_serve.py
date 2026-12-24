@@ -73,7 +73,9 @@ async def test_course_index_without_cookie_shows_login_gate(monkeypatch: pytest.
     body = bytes(response.body).decode("utf-8")
     assert "请登录后查看这份互动网页。" in body
     assert "/auth?redirect=%2Fc%2FabcdEFGH12345678" in body
-    assert "background:rgb(28 25 23 / 80%)" in body
+    assert "background:rgba(28,25,23,.8)" in body
+    assert "toast-jump" in body
+    assert "toast-ring-travel" in body
 
 
 @pytest.mark.asyncio

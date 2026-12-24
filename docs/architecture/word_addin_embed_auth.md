@@ -1,5 +1,7 @@
 # Word add-in embed auth
 
+**English** · [中文](../zh/architecture/word_addin_embed_auth.md)
+
 MindGraph for Word (`word-addin/`) opens the live SPA in an Office.js task pane. Session cookies must be set on the **SPA origin**, not on `https://localhost` where the add-in shell runs.
 
 ## Feature flag

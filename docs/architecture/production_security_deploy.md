@@ -1,5 +1,7 @@
 # Production security deploy checklist
 
+**English** · [中文](../zh/architecture/production_security_deploy.md)
+
 Use this when rolling hardened MindGraph to **www.mindspringedu.com** (or any TLS-terminated reverse-proxy deployment). `mg.mindspringedu.com` is the legacy name for the same app and should redirect to `www`.
 
 ## Pre-deploy: server `.env`

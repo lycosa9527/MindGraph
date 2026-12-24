@@ -7,6 +7,7 @@ from typing import Optional
 
 MAX_CONVERSATION_IMAGE_BYTES = 10 * 1024 * 1024
 ALLOWED_CONVERSATION_IMAGE_TYPES = frozenset({"image/jpeg", "image/png", "image/webp"})
+ALLOWED_CONVERSATION_DIAGRAM_TYPES = ALLOWED_CONVERSATION_IMAGE_TYPES | frozenset({"application/pdf"})
 
 
 def normalize_conversation_image_content_type(
@@ -18,7 +19,7 @@ def normalize_conversation_image_content_type(
     raw_type = (content_type or "").strip().lower()
     if raw_type == "image/jpg":
         raw_type = "image/jpeg"
-    if raw_type in ALLOWED_CONVERSATION_IMAGE_TYPES:
+    if raw_type in ALLOWED_CONVERSATION_DIAGRAM_TYPES:
         return raw_type
     suffix = Path(filename or "").suffix.lower()
     by_suffix = {
@@ -26,6 +27,7 @@ def normalize_conversation_image_content_type(
         ".jpeg": "image/jpeg",
         ".png": "image/png",
         ".webp": "image/webp",
+        ".pdf": "application/pdf",
     }
     return by_suffix.get(suffix, "")
 

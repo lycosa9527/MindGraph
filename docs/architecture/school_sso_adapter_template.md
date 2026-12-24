@@ -1,5 +1,7 @@
 # School SSO adapter template
 
+**English** · [中文](../zh/architecture/school_sso_adapter_template.md)
+
 Copy this when the next school is an OAuth 2.0 authorization server. Bayi stays a special decrypt adapter; do not copy Bayi, and do not add a new opaque `?token=` school.
 
 Replace every `NEWSCHOOL` / `newschool` / `NEW SCHOOL` marker. Keep the adapter file under 80 lines. The authorize, token, userinfo, PKCE, and state steps live in the shared OAuth client.

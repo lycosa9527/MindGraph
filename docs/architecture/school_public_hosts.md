@@ -1,5 +1,7 @@
 # School public hosts
 
+**English** · [中文](../zh/architecture/school_public_hosts.md)
+
 Each school can have one hostname under `mindspringedu.com`, such as `yannan.mindspringedu.com`. The same production MindGraph process serves every school host. `www`, `mg`, and `dify` stay exact Nginx Proxy Manager hosts. `test` and `bayi` stay on their own servers.
 
 ## Operator setup (once)

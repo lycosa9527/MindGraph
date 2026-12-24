@@ -160,13 +160,7 @@
   font-weight: 800;
   font-style: italic;
   letter-spacing: -0.06em;
-  background: linear-gradient(
-    120deg,
-    #2563eb 0%,
-    #6366f1 38%,
-    #a855f7 68%,
-    #ec4899 100%
-  );
+  background: linear-gradient(120deg, #2563eb 0%, #6366f1 38%, #a855f7 68%, #ec4899 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -230,9 +224,24 @@
   color: #93c5fd;
 }
 
-.mm-export-anchor {
+.mm-export-anchor,
+:deep(.mm-import-anchor) {
   position: relative;
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
+  height: 28px;
+}
+
+.mm-toolbar :deep(.mm-import-anchor .el-dropdown),
+.mm-toolbar :deep(.mm-export-anchor .el-dropdown),
+.mm-toolbar :deep(.mm-import-anchor .el-tooltip__trigger),
+.mm-toolbar :deep(.mm-export-anchor .el-tooltip__trigger) {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  vertical-align: middle;
+  line-height: 0;
 }
 
 .mm-history-group {

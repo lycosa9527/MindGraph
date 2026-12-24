@@ -1,5 +1,7 @@
 # Uvicorn multi-worker and `resource_tracker` warnings
 
+**English** · [中文](../zh/operations/UVICORN_RESOURCE_TRACKER.md)
+
 ## Symptom
 
 Logs may show:

@@ -1,11 +1,13 @@
 # MindGraph API Reference
 
+**English** · [中文](zh/API_REFERENCE.md)
+
 ## Overview
 
 MindGraph provides a RESTful API for generating AI-powered data visualizations from natural language prompts. The API features intelligent LLM-based classification, supports 10 diagram types, and provides both interactive graph generation and direct PNG export.
 
 **Base URL**: `https://www.mindspringedu.com` (or your deployed server URL)  
-**App version**: 5.180.212
+**App version**: 5.180.291
 **Architecture**: FastAPI with LLM classification
 
 **Key Features**:

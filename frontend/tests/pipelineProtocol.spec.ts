@@ -12,7 +12,7 @@ import {
   getLastFail,
   getTurnStatus,
   recordPipelineEvent,
-} from '@/composables/kitty/pipeline'
+} from '@/composables/kitty/pipeline/trace'
 import { useKittyPipelineStore } from '@/stores/kittyPipeline'
 
 const { emitMock } = vi.hoisted(() => ({

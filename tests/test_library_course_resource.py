@@ -216,10 +216,25 @@ def test_anonymous_share_link_shows_login_gate(monkeypatch: pytest.MonkeyPatch) 
         client = TestClient(app)
         token = "abcdEFGH12345678"
         response = client.get(f"/c/{token}", follow_redirects=False)
+        english_browser = client.get(
+            f"/c/{token}",
+            headers={"Accept-Language": "en-US,en;q=0.9"},
+            follow_redirects=False,
+        )
+        client.cookies.set("mg_ui_language", "zh-tw")
+        chosen_tw = client.get(f"/c/{token}", follow_redirects=False)
+        client.cookies.set("mg_ui_language", "en")
+        chosen_en = client.get(f"/c/{token}", follow_redirects=False)
     assert response.status_code == 200
     assert "请登录后查看这份互动网页。" in response.text
     assert f"/auth?redirect=%2Fc%2F{token}" in response.text
-    assert "background:rgb(28 25 23 / 80%)" in response.text
+    assert "background:rgba(28,25,23,.8)" in response.text
+    assert "toast-jump" in response.text
+    assert "toast-ring-travel" in response.text
+    assert "transform:translateY(-10px)" in response.text
+    assert "请登录后查看这份互动网页。" in english_browser.text
+    assert "請登入後查看這份互動網頁。" in chosen_tw.text
+    assert "Sign in to view this interactive page." in chosen_en.text
 
 
 def test_signed_in_share_link_redirects_to_course_host(monkeypatch: pytest.MonkeyPatch) -> None:

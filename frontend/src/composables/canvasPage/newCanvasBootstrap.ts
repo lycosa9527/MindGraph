@@ -69,6 +69,23 @@ export function isNewCanvasTypeQuery(query: LocationQuery): boolean {
   return !hasDiagramId
 }
 
+/**
+ * In-place `?type=` changes blank the canvas, unless the session already holds
+ * that type (for example after importing a mind map onto a circle map).
+ */
+export function shouldBlankLoadOnTypeQueryChange(options: {
+  nextType: DiagramType | null
+  prevType: DiagramType | null | undefined
+  query: LocationQuery
+  currentDataType: string | null | undefined
+}): boolean {
+  if (!options.nextType || options.nextType === options.prevType) return false
+  if (!isNewCanvasTypeQuery(options.query)) return false
+  return (
+    normalizeDiagramTypeKey(options.currentDataType) !== normalizeDiagramTypeKey(options.nextType)
+  )
+}
+
 export function getDiagramDataType(data: { type?: unknown } | null | undefined): string | null {
   return typeof data?.type === 'string' ? data.type : null
 }

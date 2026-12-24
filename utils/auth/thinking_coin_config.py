@@ -71,6 +71,7 @@ CANVAS_ASSIST_REQUEST_TYPES: Final[frozenset[str]] = frozenset(
         "ai_brainstorm",
         "autocomplete",
         "canvas_translate",
+        "diagram_optimize",
         "voice_omni",
         "mindmap_node_explain",
     }

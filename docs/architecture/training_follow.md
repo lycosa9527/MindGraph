@@ -1,5 +1,7 @@
 # Org training follow
 
+**English** · [中文](../zh/architecture/training_follow.md)
+
 Visiting instructors (superadmin, `platform_bd`, expert with invited orgs) steer every teacher in a school org to the same canvas page. Teachers generate independently. Redis holds the session; SSE only whispers `{seq}`; clients `GET /api/training/command` for the snapshot.
 
 ## Flag

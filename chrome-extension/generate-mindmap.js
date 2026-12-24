@@ -152,7 +152,11 @@
           "saveAs",
           "pngWidth",
           "pngHeight",
+          MindGraphShared.AI_CONTENT_LEVEL_STORAGE_KEY,
         ]);
+        const aiContentLevel = MindGraphShared.normalizeAiContentLevel(
+          settings[MindGraphShared.AI_CONTENT_LEVEL_STORAGE_KEY],
+        );
         const resolvedServer = MindGraphShared.resolveMindGraphSettings(settings);
         const baseUrl = resolvedServer.baseUrl;
         const baseUrlPresetId = resolvedServer.presetId;
@@ -204,6 +208,7 @@
             return;
           }
         }
+        payload.ai_content_level = aiContentLevel;
 
         const pngApiUrl = `${baseUrl}/api/web_content_mindmap_png`;
         apiUrl = pngApiUrl;

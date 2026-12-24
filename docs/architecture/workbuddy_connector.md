@@ -1,5 +1,7 @@
 # WorkBuddy connector
 
+**English** · [中文](../zh/architecture/workbuddy_connector.md)
+
 WorkBuddy voice fills the chat box. MindGraph control goes through the skill pack plus the MCP connector at `/api/mcp`.
 
 ## Enable

@@ -1,5 +1,7 @@
 # 校外登录对接说明（发给学校技术）
 
+**中文** · [English](../en/architecture/school_sso_partner_template.md)
+
 把下面「发给对方」整段复制给学校技术即可。把【学校全称】【学校简称】换成实际值。学校简称用小写英文，例如 `yannan`。当前对外域名固定用 `www.mindspringedu.com`。
 
 北京八一学校继续走小致原有跳转，不要把这份说明发给八一。

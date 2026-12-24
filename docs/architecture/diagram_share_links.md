@@ -1,5 +1,7 @@
 # Diagram share links
 
+**English** · [中文](../zh/architecture/diagram_share_links.md)
+
 Canvas **文件 → 分享** creates a dedicated link for one saved diagram.
 
 The link stays on the host the teacher is using, so a school site such as `https://yannan.mindspringedu.com/l/{token}` opens the same app. Nginx Proxy Manager already serves those school hosts.

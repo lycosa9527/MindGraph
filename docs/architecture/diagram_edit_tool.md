@@ -1,5 +1,7 @@
 # Diagram Edit Tool
 
+**English** · [中文](../zh/architecture/diagram_edit_tool.md)
+
 Agent-driven structural diagram edits go through one verified tool surface. **`applied` means the owning canvas proved the effect** — not “WebSocket sent” and not “LLM said so.”
 
 Mind-map `node.id` is a stable UUID. Location is derived. See

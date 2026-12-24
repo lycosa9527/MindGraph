@@ -1,0 +1,41 @@
+# WorkBuddy 连接器
+
+**中文** · [English](../../architecture/workbuddy_connector.md)
+
+WorkBuddy 语音填入聊天框。MindGraph 控制通过技能包加上 `/api/mcp` 上的 MCP 连接器。
+
+## 启用
+
+```bash
+FEATURE_MCP_HTTP=True
+```
+
+默认是 `False`。连接器超时必须至少 180 秒。
+
+## 鉴权
+
+与技能 zip 相同：`Authorization: Bearer mgat_…`、`X-MG-Account`、`X-MG-Client: workbuddy`。
+
+下载 zip 写入已填好的 `account.json`、`.env` 和 `mcp.json`。把 `mcp.json` 粘贴到 WorkBuddy 自定义连接器，然后开始新任务。
+
+## 打开画布
+
+`open_diagram` / `create_diagram` 签发 60 秒嵌入交接：
+
+`/api/auth/embed/complete?handoff=…&next=/canvas?diagramId=…&embed=workbuddy`
+
+Complete 保留 `diagramId` 和 `type`，允许列表包含 `/my-library`、`/l/` 和 `/c/`，并设置 `embed=workbuddy`，使应用内浏览器保持桌面布局。`open_share` 签发到 `/l/:token` 的交接。`save_course_resource` 把互动 HTML 页面存入 我的成果库，并返回 `/c/{token}` 链接。
+
+## 实时编辑
+
+工具按 `user_id` + 成果库范围解析桌面画布所有者。结构性添加/重命名/删除复用 DiagramCommandBus，来源为 `workbuddy`。其他原生功能区、教学和 AI 命令作为 `workbuddy_canvas_command` 发到所有者标签页，并等待 `canvas_command_ack`。
+
+`read_diagram` 向所有者标签页请求实时快照：节点 UUID、类型、能力、选区、拖拽练习空白/芯片、学习单状态、生成来源和保存状态。拖拽练习、演示、作业、写锁或外来协作锁处于活动时，节点编辑会被拒绝。协作访客不能启动 AI。讲解等到节点文本确认之后。
+
+后端日志对所有者等待、练习锁、结构应用、画布 ack 超时、REST 失败和交接签发错误使用 `[WorkBuddy]` 前缀。令牌和账号手机号不会被记录。所有者标签页对 WorkBuddy 命令弹出原生成功和锁失败 toast。保存、导出和格式刷保留其现有画布 toast。
+
+画布已关闭 → `no_owner`。重新签发交接链接。不要在声称打开的画布已变化时 PATCH 成果库。
+
+## 范围之外
+
+管理端、培训构建器、智绘、公开 `/library` 图书、MindMate 聊天、文件选择器、MindGraph 麦克风、打印机。

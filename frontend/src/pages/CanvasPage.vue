@@ -1297,6 +1297,7 @@ useNewCanvasTypeQueryBootstrap({
   setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
   hasDiagramData: () => Boolean(diagramStore.data),
   currentDiagramType: () => diagramStore.type,
+  currentDataType: () => getDiagramDataType(diagramStore.data),
   onComingSoonBlocked: () => {
     void redirectComingSoonBlankCanvas({
       router,

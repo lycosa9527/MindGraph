@@ -1,5 +1,7 @@
 # Diagram Type Field Mapping Table
 
+**English** · [中文](zh/DIAGRAM_TYPE_TABLE.md)
+
 This table shows the field mappings between what `prompt_to_diagram` agent returns vs what each renderer expects.
 
 | Diagram Type | Prompt Returns | Renderer Expects | Normalization Status | Notes |

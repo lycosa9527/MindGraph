@@ -1,5 +1,7 @@
 # MindGraph MCP (Streamable HTTP)
 
+**English** · [中文](../zh/operations/mcp_http.md)
+
 MindGraph exposes a Model Context Protocol endpoint at `/api/mcp` for agent
 clients (Cursor, Claude Desktop, OpenClaw-style tools) to generate diagram
 images from natural-language prompts.

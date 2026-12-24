@@ -1,5 +1,7 @@
 # MindMate — Dify persona inputs
 
+**English** · [中文](../zh/architecture/mindmate_dify_persona_inputs.md)
+
 School persona lives on the organization row. One shared Dify chatflow receives the persona Start variables and the output-language pair on every chat. Conversation remap and API-key cutover stay parked.
 
 Dify Start-node variables sent by MindGraph: `mg_agent_name`, `mg_agent_alias`, `mg_school_name`, plus the output-language pair below. Do not send `mg_school_blurb`. The two school clones (`远二启慧星`, `八一思行者`) only differ by `env.name` (formal name plus 小名) and `env.school`. `env.strategictools` and `env.visualizationtools` stay on the workflow. Extra `inputs` keys are ignored by clone apps that have no Start vars.

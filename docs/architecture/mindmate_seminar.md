@@ -1,5 +1,7 @@
 # MindMate seminar
 
+**English** · [中文](../zh/architecture/mindmate_seminar.md)
+
 Shared MindMate AI chatroom for teachers: one room, one Dify conversation, all participants see the same user messages and streaming assistant replies.
 
 ## Overview

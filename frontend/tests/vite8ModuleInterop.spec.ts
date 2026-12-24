@@ -12,12 +12,6 @@
 import { describe, expect, it } from 'vitest'
 
 describe('Vite 8 module interop smoke', () => {
-  it('imports vue3-carousel-3d named exports', async () => {
-    const mod = await import('vue3-carousel-3d')
-    expect(mod.Carousel3d).toBeDefined()
-    expect(mod.Slide).toBeDefined()
-  })
-
   it('imports mathlive', async () => {
     const mod = await import('mathlive')
     expect(mod).toBeTruthy()

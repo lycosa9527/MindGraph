@@ -1,5 +1,7 @@
 # Mind map canvas — classic vs v2 separation
 
+**English** · [中文](../zh/architecture/mindmap_v2_separation.md)
+
 New (v2) mind map canvas is the only product canvas (`mindMapCanvasMode: v2`).
 There is no feature flag and no settings choice. A browser migration
 (`mindgraph_mindmap_canvas_legacy_archived`) moves every stored Classic preference

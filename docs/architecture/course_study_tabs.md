@@ -1,5 +1,7 @@
 # Course study tabs
 
+**English** · [中文](../zh/architecture/course_study_tabs.md)
+
 Shared lessons require **95% unique video coverage and a finished lesson quiz**.
 Map jumps do not earn credit and replays count only once. The green ring around
 each lesson number stops at 99% while the quiz is pending. Legacy VOD courses

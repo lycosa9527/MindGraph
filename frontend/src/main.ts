@@ -36,6 +36,7 @@ import { syncOfficeEmbedFromSearch } from './utils/officeEmbed'
 import { bindPwaInstallListeners } from './utils/pwaInstall'
 import { reloadForStaleChunk } from './utils/staleChunkReload'
 import { captureReferrerFromSearch } from './utils/thinkingCoinReferrer'
+import { persistUiLanguageCookie } from './utils/uiLanguageCookie'
 
 captureReferrerFromSearch()
 
@@ -97,6 +98,7 @@ async function bootstrap(): Promise<void> {
     uiStore.language = bootstrapLang
     document.documentElement.lang = htmlLangForLocale(bootstrapLang)
   }
+  persistUiLanguageCookie(bootstrapLang)
 
   app.use(i18n)
 

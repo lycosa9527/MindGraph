@@ -1,5 +1,7 @@
 # PostgreSQL Setup Guide for Ubuntu
 
+**English** · [中文](zh/POSTGRES_SETUP.md)
+
 MindGraph uses **PostgreSQL 18** with **row-level security (RLS)**. The recommended setup path is the migration CLI (`scripts/db/run_migrations.py`), which creates RLS roles, runs Alembic, patches `.env`, and can restore from `backup/`.
 
 For Alembic / RLS internals, see [`alembic/README.md`](../alembic/README.md).

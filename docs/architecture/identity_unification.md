@@ -1,5 +1,7 @@
 # Identity unification (MindGraph ↔ Dify ↔ DingTalk)
 
+**English** · [中文](../zh/architecture/identity_unification.md)
+
 How MindGraph tracks one teacher across web MindMate, Chrome extension, DingTalk MindBot, and diagram library saves.
 
 ## Canonical identity

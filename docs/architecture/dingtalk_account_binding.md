@@ -1,5 +1,7 @@
 # DingTalk account binding (rotating pair code)
 
+**English** · [中文](../zh/architecture/dingtalk_account_binding.md)
+
 Universal rules for MindGraph ↔ DingTalk identity. Apply to **all** current and future bind ingress channels.
 
 See also: [`mindbot_tool_ingress.md`](mindbot_tool_ingress.md) for the MindBot pre-Dify tool framework.

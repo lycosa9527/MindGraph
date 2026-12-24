@@ -195,19 +195,27 @@ describe('mind map ribbon chrome (V2 title row + status bar)', () => {
       mmToolbar.indexOf("ribbonTab === 'research'")
     )
     expect(fileTab).toContain('<CanvasImportExistingDiagram')
-    expect(fileTab).toContain('label-key="canvas.toolbar.import"')
+    expect(fileTab).not.toContain('label-key="canvas.toolbar.import"')
     expect(aiTab).toContain('<CanvasImportExistingDiagram')
+    expect(aiTab).not.toContain('label-key="canvas.toolbar.import"')
     expect(mmToolbar).not.toContain('canvas.toolbar.importMg')
     expect(mmToolbar).not.toContain('handleImportMgCommand')
+    expect(importMenu).not.toContain('labelKey')
+    expect(importMenu).toContain('canvas.toolbar.importExisting')
     expect(importMenu).toContain('canvas.toolbar.importExistingHanddrawn')
     expect(importMenu).toContain('canvas.toolbar.importExistingMg')
     expect(importMenu).toContain('canvas.toolbar.importExistingOther')
     expect(mmToolbar).toContain('<HanddrawnImportManualDialog')
+    expect(readSrc('src/components/canvas/HanddrawnImportManualDialog.vue')).toContain(
+      '<SwissGlassDialog'
+    )
     expect(importApi).toContain("const MG_FILE_IMPORT: readonly DiagramImportExtension[] = ['mg']")
     expect(importApi).toContain('canvas.import.invalidMgFile')
     expect(importApi).toContain('triggerMgImportInPlace')
     expect(importApi).toContain('triggerOtherSoftwareImportInPlace')
     expect(importApi).toContain("'cmap'")
+    expect(importApi).toContain('application/pdf')
+    expect(importApi).toContain('prepareHanddrawnImportFile')
   })
 
   it('puts share-to-seminar on the research tab', () => {

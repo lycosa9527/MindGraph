@@ -1,5 +1,7 @@
 # 演讲模式 watch remote
 
+**English** · [中文](../zh/architecture/slide_remote.md)
+
 Desktop 放映 → **演讲模式** walks the mind map (一级分支 or 深度遍历). The 1.85C Super tile **演讲模式** (`com.mindgraph.slides`) is a clicker for that HUD. Auth is the same flash-time `mgat_` + `X-MG-Account` as Kitty. There is no feature flag.
 
 ## Session

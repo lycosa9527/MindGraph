@@ -137,6 +137,7 @@ declare module 'vue' {
     CanvasChrome: typeof import('./components/canvas/CanvasChrome.vue')['default']
     CanvasCollabDrawIcon: typeof import('./components/canvas/CanvasCollabDrawIcon.vue')['default']
     CanvasCollabOverlay: typeof import('./components/canvas/CanvasCollabOverlay.vue')['default']
+    CanvasDiagramOptimizeButton: typeof import('./components/canvas/CanvasDiagramOptimizeButton.vue')['default']
     CanvasDiagramShareEmail: typeof import('./components/canvas/CanvasDiagramShareEmail.vue')['default']
     CanvasDiagramSharePanel: typeof import('./components/canvas/CanvasDiagramSharePanel.vue')['default']
     CanvasDiagramShareSendTab: typeof import('./components/canvas/CanvasDiagramShareSendTab.vue')['default']

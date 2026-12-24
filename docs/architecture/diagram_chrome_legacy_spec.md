@@ -1,5 +1,7 @@
 # Diagram chrome — legacy spec (pre rainbow alignment)
 
+**English** · [中文](../zh/architecture/diagram_chrome_legacy_spec.md)
+
 Snapshot of thinking-map and floating-toolbar appearance **before** thinking maps were aligned to mind map v2 rainbow chrome. Mind map v2 itself was already the reference and is not fully restated here.
 
 Use this when reverting that alignment. The mechanical revert is `git` history. This file is the value catalog those commits replaced.
