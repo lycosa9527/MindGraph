@@ -10,7 +10,7 @@ import AutoImport from 'unplugin-auto-import/vite'
 import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import Components from 'unplugin-vue-components/vite'
 import { fileURLToPath } from 'url'
-import { defineConfig, type Plugin } from 'vite'
+import { type Plugin, defineConfig } from 'vite'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const version = readFileSync(resolve(__dirname, '../VERSION'), 'utf-8').trim()
@@ -19,6 +19,7 @@ const elementPlusResolver = ElementPlusResolver({ importStyle: 'css' })
 const srcRoot = resolve(__dirname, 'src')
 const emptyMount = resolve(srcRoot, 'teacher/stubs/EmptyMount.vue')
 const tinyPng = resolve(srcRoot, 'teacher/stubs/tiny.png')
+const canvasOnly = process.env.TEACHER_CANVAS_ONLY === '1'
 
 /** Exact module ids. Must beat the `@` prefix and tsconfig paths. */
 const teacherModuleAliases: Record<string, string> = {
@@ -35,8 +36,14 @@ const teacherModuleAliases: Record<string, string> = {
  */
 const teacherCutStubs = new Map<string, string>([
   [resolve(srcRoot, 'router/index.ts'), resolve(srcRoot, 'teacher/router.ts')],
-  [resolve(srcRoot, 'utils/mindmateSeminarLibrarySave.ts'), resolve(srcRoot, 'teacher/stubs/seminarLibrarySave.ts')],
-  [resolve(srcRoot, 'utils/mindmateSeminarConsent.ts'), resolve(srcRoot, 'teacher/stubs/seminarConsent.ts')],
+  [
+    resolve(srcRoot, 'utils/mindmateSeminarLibrarySave.ts'),
+    resolve(srcRoot, 'teacher/stubs/seminarLibrarySave.ts'),
+  ],
+  [
+    resolve(srcRoot, 'utils/mindmateSeminarConsent.ts'),
+    resolve(srcRoot, 'teacher/stubs/seminarConsent.ts'),
+  ],
   [resolve(srcRoot, 'components/panels/MindmatePanel.vue'), emptyMount],
   [resolve(srcRoot, 'components/panels/DiagramBrainstormPanel.vue'), emptyMount],
   [resolve(srcRoot, 'components/panels/RootConceptModal.vue'), emptyMount],
@@ -53,6 +60,21 @@ const teacherCutStubs = new Map<string, string>([
   [resolve(srcRoot, 'assets/seminar/face-chat-hero.jpg'), tinyPng],
   [resolve(srcRoot, 'assets/contact/wecom-cs-qr.png'), tinyPng],
 ])
+
+if (canvasOnly) {
+  teacherCutStubs.set(resolve(srcRoot, 'pages/MindGraphPage.vue'), emptyMount)
+  teacherCutStubs.set(resolve(srcRoot, 'layouts/MainLayout.vue'), emptyMount)
+  teacherCutStubs.set(resolve(srcRoot, 'components/mindgraph/InternationalLanding.vue'), emptyMount)
+  teacherCutStubs.set(resolve(srcRoot, 'components/sidebar/AppSidebar.vue'), emptyMount)
+  teacherCutStubs.set(
+    resolve(srcRoot, 'teacher/TeacherApp.vue'),
+    resolve(srcRoot, 'teacher/CanvasOnlyApp.vue')
+  )
+  teacherCutStubs.set(
+    resolve(srcRoot, 'teacher/router.ts'),
+    resolve(srcRoot, 'teacher/canvasRouter.ts')
+  )
+}
 
 function teacherCutReplacement(source: string, importer: string | undefined): string | null {
   const aliased = teacherModuleAliases[source]
@@ -149,7 +171,7 @@ export default defineConfig({
     ],
   },
   build: {
-    outDir: 'dist-teacher',
+    outDir: canvasOnly ? 'dist-teacher-canvas' : 'dist-teacher',
     emptyOutDir: true,
     cssCodeSplit: false,
     assetsInlineLimit: 100_000_000,
@@ -159,7 +181,7 @@ export default defineConfig({
     target: ['es2020', 'chrome87', 'edge88', 'firefox78', 'safari14', 'ios14'],
     cssTarget: 'chrome61',
     rolldownOptions: {
-      input: resolve(__dirname, 'teacher.html'),
+      input: resolve(__dirname, canvasOnly ? 'teacher-canvas.html' : 'teacher.html'),
       output: {
         codeSplitting: false,
       },

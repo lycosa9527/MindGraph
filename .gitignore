@@ -215,6 +215,8 @@ browsers/
 # Ignore entire dist folder - build on server during deployment
 frontend/dist/
 frontend/dist-teacher/
+frontend/dist-teacher-canvas/
+openclaw/skills/mindgraph/examples/*.html
 # vite-plugin-pwa dev service worker output (npm run dev:pwa)
 frontend/dev-dist/
 # vitest coverage reports (npm test -- --coverage)

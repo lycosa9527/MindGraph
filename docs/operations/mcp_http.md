@@ -66,6 +66,15 @@ WorkBuddy live canvas and library tools (`open_diagram`, `create_diagram`,
 `read_diagram`, node ops, `canvas_command`, drag practice, learning sheet,
 folders) plus:
 
+- Interactive pages: `save_course_resource`, `save_interactive_diagram`,
+  `list_course_resources`, `open_course_resource`, `share_course_resource`.
+  `save_course_resource` writes the same 我的成果库 row as 上传 and returns
+  the same `/c/{token}` `share_url` as 复制链接. `save_interactive_diagram`
+  wraps the canvas-only teacher handout around a spec. Build that file with
+  `npm run build:teacher-canvas-html`. The full gallery handout is
+  `npm run build:teacher-html`.
+  `share_course_resource` keeps the remaining expiry and viewer cap unless
+  those fields are passed.
 - `mindgraph_prompt_to_diagram_image(prompt, language="zh")` → markdown
   `![](url)`, same as `POST /api/generate_dingtalk`.
 

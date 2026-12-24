@@ -12,3 +12,5 @@ export function enableTeacherOffline(): void {
 export function isTeacherOffline(): boolean {
   return enabled
 }
+
+export { isTeacherCanvasOnly } from './bootPage'

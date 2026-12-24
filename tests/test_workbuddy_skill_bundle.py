@@ -17,7 +17,8 @@ from services.auth.workbuddy_skill_bundle import (
     zip_skill_directory,
 )
 
-_REPO_ACCOUNT = Path(__file__).resolve().parents[1] / "openclaw" / "skills" / "mindgraph" / "account.json"
+_SKILL_DIR = Path(__file__).resolve().parents[1] / "openclaw" / "skills" / "mindgraph"
+_REPO_ACCOUNT = _SKILL_DIR / "account.json"
 
 
 def test_repo_account_json_is_placeholder() -> None:
@@ -88,3 +89,24 @@ def test_build_mcp_json_uses_workbuddy_client() -> None:
     headers = payload["mcpServers"]["mindgraph"]["headers"]
     assert headers["X-MG-Client"] == "workbuddy"
     assert headers["X-MG-Account"] == "13800000000"
+
+
+def test_zip_skill_includes_canvas_html_example(tmp_path: Path) -> None:
+    """Download zip ships the canvas-only teacher handout when it is present."""
+    (tmp_path / "SKILL.md").write_text("# skill\n", encoding="utf-8")
+    examples = tmp_path / "examples"
+    examples.mkdir()
+    (examples / "mindgraph-canvas.html").write_text(
+        '<script type="application/json" id="mindgraph-teacher-boot">{}</script>\n',
+        encoding="utf-8",
+    )
+    raw = zip_skill_directory(
+        tmp_path,
+        "mindgraph",
+        "https://example.test",
+        "13800000000",
+        "mgat_filled",
+    )
+    with zipfile.ZipFile(BytesIO(raw)) as zf:
+        html = zf.read("mindgraph/examples/mindgraph-canvas.html").decode("utf-8")
+    assert "mindgraph-teacher-boot" in html

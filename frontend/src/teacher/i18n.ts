@@ -75,6 +75,22 @@ export function invalidateLocaleMessages(locale: LocaleCode): void {
   }
 }
 
+export function lazyLocaleModuleKey(locale: LocaleCode): string {
+  return `./messages/${locale}.ts`
+}
+
+export async function reloadLocaleMessages(locale: LocaleCode): Promise<void> {
+  invalidateLocaleMessages(locale)
+  await loadLocaleMessages(locale)
+  localeCatalogRevision.value += 1
+}
+
+export function requestMissingKeyReload(locale: LocaleCode, key: string): void {
+  if (locale === 'en' || key.length === 0) {
+    return
+  }
+}
+
 export async function loadElementPlusLocale(code: string): Promise<Language> {
   if (code === 'zh') {
     return (await import('element-plus/es/locale/lang/zh-cn')).default

@@ -6,6 +6,7 @@
 import type { Router } from 'vue-router'
 
 import { discardCanvasTranslatePreview } from '@/composables/canvasPage/discardCanvasTranslatePreview'
+import { isTeacherCanvasOnly } from '@/teacher/runtime'
 
 export const CANVAS_ENTRY_PATH_KEY = 'mindgraph_canvas_entry'
 
@@ -50,6 +51,9 @@ export function defaultMindGraphLandingPath(routePath: string): '/mindgraph' | '
  * require multiple back clicks.
  */
 export function navigateBackFromCanvas(router: Router, currentRoutePath: string): void {
+  if (isTeacherCanvasOnly()) {
+    return
+  }
   discardCanvasTranslatePreview()
   const entry = sessionStorage.getItem(CANVAS_ENTRY_PATH_KEY)
   if (entry && isCanvasBackTargetPath(entry)) {

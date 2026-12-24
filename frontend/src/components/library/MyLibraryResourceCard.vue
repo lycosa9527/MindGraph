@@ -414,8 +414,9 @@ const previewType = computed((): DiagramType => {
 </style>
 
 <style>
-.library-conversation-card-menu .conversation-submenu-item {
-  padding: 0;
+.library-conversation-card-menu.user-dropdown-popper
+  .el-dropdown-menu__item.conversation-submenu-item {
+  padding: 0 !important;
 }
 
 .library-conversation-card-menu .conversation-submenu-item .el-dropdown,
@@ -430,8 +431,8 @@ const previewType = computed((): DiagramType => {
   gap: 8px;
   box-sizing: border-box;
   width: 100%;
-  padding: 5px 16px;
-  line-height: 22px;
+  padding: 8px 14px;
+  line-height: 1.4;
 }
 
 .library-conversation-card-menu .conversation-submenu-caret {

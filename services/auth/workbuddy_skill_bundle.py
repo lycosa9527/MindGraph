@@ -113,4 +113,20 @@ def zip_skill_directory(
             f"{arc_root_name}/{MCP_JSON_NAME}",
             mcp_json_text.encode("utf-8"),
         )
+        canvas_arc = f"{arc_root_name}/examples/mindgraph-canvas.html"
+        canvas_html = _canvas_example_html(source_dir)
+        if canvas_html is not None and canvas_arc not in zf.namelist():
+            zf.writestr(canvas_arc, canvas_html)
     return buffer.getvalue()
+
+
+def _canvas_example_html(source_dir: Path) -> bytes | None:
+    """Canvas-only teacher HTML for WorkBuddy to copy and edit."""
+    bundled = source_dir / "examples" / "mindgraph-canvas.html"
+    if bundled.is_file():
+        return bundled.read_bytes()
+    repo = source_dir.resolve().parents[2]
+    built = repo / "frontend" / "dist-teacher-canvas" / "mindgraph-canvas.html"
+    if built.is_file():
+        return built.read_bytes()
+    return None

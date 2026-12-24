@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.294] - 2026-12-25
+
+> **WorkBuddy can save interactive diagrams from the teacher handout. Interactive-page share links match 复制链接. School resource space counts 互动网页.**
+
+### Added
+
+- **互动图示** — When the user wants an interactive diagram instead of a PNG, WorkBuddy builds it from `mindgraph-teacher.html`. The skill zip ships `examples/mindgraph-canvas.html` (`npm run build:teacher-canvas-html`), the same canvas with gallery, sidebar, and landing stripped. WorkBuddy replaces `#mindgraph-teacher-boot`, may strip leftover unused chrome, and saves the page. `save_interactive_diagram` writes the same canvas-only file when the example is missing.
+- **教师版画布页** — Canvas-only boot JSON seeds one diagram, hides the back button, and namespaces IndexedDB by `storageId`. Boot `language` `en` switches the handout chrome to English.
+
+### Changed
+
+- **复制链接** — `save_course_resource` returns the same `/c/{token}` `share_url` as 复制链接. `share_expire` and `share_max_viewers` use the same 1d / 7d / 30d / never presets. Omitting those fields on `share_course_resource` keeps the remaining expiry and viewer cap.
+- **WorkBuddy技能包** — 账户信息 keeps one download. The hint says the zip already includes a filled `mcp.json`. The separate 复制连接器 card is gone.
+- **资源空间** — Unpacked 互动网页 count toward the school total. The total uses stored unpacked size, or COS object sizes when those are larger.
+- **成果库菜单** — Diagram and conversation overflow submenus use the same 8px 14px inset as the other rows.
+
+### Tests
+
+- [`tests/test_teacher_handout_wrap.py`](tests/test_teacher_handout_wrap.py), [`tests/test_openclaw_skill_spec_only.py`](tests/test_openclaw_skill_spec_only.py), [`tests/test_workbuddy_skill_bundle.py`](tests/test_workbuddy_skill_bundle.py), [`tests/test_workbuddy_course_resource.py`](tests/test_workbuddy_course_resource.py), and [`frontend/tests/teacherBootPage.spec.ts`](frontend/tests/teacherBootPage.spec.ts) cover teacher-handout wrap, skill playbook, zip packing, and share-link results.
+- [`tests/test_org_storage_estimate.py`](tests/test_org_storage_estimate.py) covers 互动网页 in school resource space.
+- [`frontend/tests/settingsWorkbuddyPlugin.spec.ts`](frontend/tests/settingsWorkbuddyPlugin.spec.ts) and [`frontend/tests/libraryDiagramCopy.spec.ts`](frontend/tests/libraryDiagramCopy.spec.ts) cover the single WorkBuddy download card and submenu inset.
+
 ## [5.180.293] - 2026-12-25
 
 > **Canvas nodes can generate an illustration. Admin data center shows DAU and TPD. Concept maps stay behind a feature flag.**

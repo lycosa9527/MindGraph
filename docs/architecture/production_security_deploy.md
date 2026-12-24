@@ -135,7 +135,7 @@ Deploy **backend and frontend build together**. CSRF double-submit is enforced o
 
 1. Apply `.env` + proxy headers.
 2. Deploy backend (Python).
-3. Deploy frontend production build (includes `/pwa-install-early.js`, CSRF interceptor, CSP meta without `unsafe-eval` or `frame-ancestors` — framing is enforced via the HTTP `Content-Security-Policy` header from the backend).
+3. Deploy frontend production build (includes `/pwa-install-early.js`, CSRF interceptor, CSP meta without `unsafe-eval` or `frame-ancestors` — framing is enforced via the HTTP `Content-Security-Policy` header from the backend). Also run `npm run build:teacher-html` and `npm run build:teacher-canvas-html` in `frontend/` so WorkBuddy skill zips and `save_interactive_diagram` can read the local teacher handout. Those folders are not committed.
 4. Run post-deploy verification (below).
 
 ## Post-deploy verification

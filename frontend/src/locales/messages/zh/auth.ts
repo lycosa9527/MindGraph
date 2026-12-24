@@ -180,11 +180,7 @@ export default {
   'auth.diagramLimitReached': '体验版每位教师最多保存 {max} 张导图，请删除后再保存。',
   'auth.downloadOpenclawSkill': 'WorkBuddy技能包',
   'auth.downloadOpenclawSkillHint':
-    '下载即含账号与当前令牌。重新生成令牌后，旧技能包与扩展会失效。',
-  'auth.copyWorkbuddyConnector': '复制连接器',
-  'auth.copyWorkbuddyConnectorHint':
-    '技能包内的 mcp.json 已填好。粘贴到 WorkBuddy 自定义连接器后，请新开一个任务。',
-  'auth.copyWorkbuddyConnectorDone': '已复制连接器说明',
+    '下载即含账号、当前令牌和已填好的 mcp.json。装好技能后，把 mcp.json 粘贴到 WorkBuddy 自定义连接器，再新开一个任务。重新生成令牌后，旧技能包与扩展会失效。',
   'auth.changePhoneButton': '更换手机',
   'auth.passwordChangeSuccess': '密码修改成功',
   'auth.passwordChangeFailed': '密码修改失败',

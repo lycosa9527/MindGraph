@@ -133,7 +133,7 @@ location /api {
 
 1. 应用 `.env` + 代理头。
 2. 发布后端（Python）。
-3. 发布前端生产构建（包含 `/pwa-install-early.js`、CSRF 拦截器、不含 `unsafe-eval` 或 `frame-ancestors` 的 CSP meta — 嵌入由后端 HTTP `Content-Security-Policy` 头强制）。
+3. 发布前端生产构建（包含 `/pwa-install-early.js`、CSRF 拦截器、不含 `unsafe-eval` 或 `frame-ancestors` 的 CSP meta — 嵌入由后端 HTTP `Content-Security-Policy` 头强制）。并在 `frontend/` 运行 `npm run build:teacher-html` 与 `npm run build:teacher-canvas-html`，以便 WorkBuddy 技能包和 `save_interactive_diagram` 能读到本地教师版页面。这些目录不入库。
 4. 运行发布后验证（见下）。
 
 ## 发布后验证

@@ -57,8 +57,10 @@ _REQUIRED_TOOLS = frozenset(
         "open_learning_sheet",
         "open_share",
         "save_course_resource",
+        "save_interactive_diagram",
         "list_course_resources",
         "open_course_resource",
+        "share_course_resource",
     }
 )
 

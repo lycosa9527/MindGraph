@@ -1,7 +1,9 @@
 /**
  * Diagram library for the teacher handout. One IndexedDB database in this
  * browser profile. The HTML file itself does not contain the diagrams.
+ * Canvas-only pages use a storage id so two shared files do not mix history.
  */
+import { readTeacherBootPage } from './bootPage'
 
 const DB_NAME = 'mindgraph-teacher'
 const DB_VERSION = 1
@@ -48,12 +50,17 @@ function transactionDone(tx: IDBTransaction): Promise<void> {
   })
 }
 
+function teacherDbName(): string {
+  const storageId = readTeacherBootPage()?.storageId
+  return storageId ? `${DB_NAME}-${storageId}` : DB_NAME
+}
+
 function openDb(): Promise<IDBDatabase> {
   if (opening) {
     return opening
   }
   opening = new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, DB_VERSION)
+    const request = indexedDB.open(teacherDbName(), DB_VERSION)
     request.onupgradeneeded = () => {
       const db = request.result
       if (!db.objectStoreNames.contains(DIAGRAMS)) {

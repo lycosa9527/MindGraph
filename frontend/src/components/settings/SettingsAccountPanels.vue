@@ -19,7 +19,6 @@ import LoginDevicesModal from '@/components/auth/LoginDevicesModal.vue'
 import OAuthQrLoginModal from '@/components/auth/OAuthQrLoginModal.vue'
 import SetPasswordWithSmsModal from '@/components/auth/SetPasswordWithSmsModal.vue'
 import I18nText from '@/components/common/I18nText.vue'
-import { useNotifications } from '@/composables'
 import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import GlassesBindModal from '@/components/settings/GlassesBindModal.vue'
 
@@ -41,7 +40,6 @@ const emit = defineEmits<{
 
 const router = useRouter()
 const form = useAccountSettings(toRef(props, 'open'), () => emit('success'))
-const notify = useNotifications()
 const showModels = ref(false)
 
 const personalModel = computed(() => {
@@ -66,15 +64,6 @@ const showChangePasswordForm = computed(() => !form.isBayiSsoSubject && !form.ne
 function openBrowserPluginPage(): void {
   emit('close')
   void router.push('/browser-plugin')
-}
-
-async function copyWorkbuddyConnectorHint(): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(form.t('auth.copyWorkbuddyConnectorHint'))
-    notify.success(form.t('auth.copyWorkbuddyConnectorDone'))
-  } catch {
-    notify.error(form.t('auth.apiTokenCopyFailed'))
-  }
 }
 </script>
 
@@ -258,25 +247,6 @@ async function copyWorkbuddyConnectorHint(): Promise<void> {
             align="center"
           />
         </a>
-        <button
-          v-if="form.canUseApiToken"
-          type="button"
-          class="plugin-card"
-          :title="form.t('auth.copyWorkbuddyConnectorHint')"
-          @click="copyWorkbuddyConnectorHint"
-        >
-          <span class="plugin-card__icon plugin-card__icon--logo">
-            <img
-              :src="workbuddyLogo"
-              alt=""
-            />
-          </span>
-          <I18nText
-            k="auth.copyWorkbuddyConnector"
-            dense
-            align="center"
-          />
-        </button>
         <button
           v-if="form.canUseChromeExtension"
           type="button"

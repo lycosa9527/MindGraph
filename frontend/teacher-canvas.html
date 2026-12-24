@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta
+      name="theme-color"
+      content="#1c1917"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:;"
+    />
+    <title>MindGraph</title>
+    <script
+      type="application/json"
+      id="mindgraph-teacher-boot"
+    >
+      {
+        "canvasOnly": true,
+        "storageId": "template",
+        "diagramId": "teacher-boot",
+        "title": "示意图",
+        "diagram_type": "mind_map",
+        "spec": { "topic": "示意图", "children": [] },
+        "language": "zh"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script
+      type="module"
+      src="/src/teacher/canvasMain.ts"
+    ></script>
+  </body>
+</html>

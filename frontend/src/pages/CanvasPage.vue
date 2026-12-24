@@ -216,7 +216,7 @@ import { splitSavedLlmResultsFromSpec } from '@/stores/llmResultsPersist'
 import { useOneSentenceStore } from '@/stores/oneSentence'
 import { usePresentationPointerStore } from '@/stores/presentationPointer'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
-import { isTeacherOffline } from '@/teacher/runtime'
+import { isTeacherCanvasOnly, isTeacherOffline } from '@/teacher/runtime'
 import type { DiagramType } from '@/types'
 import type { MindMapPresentationToolId } from '@/types/diagram'
 import { MIND_MAP_PRESENTATION_EXPANDABLE_TOOLS } from '@/types/diagram'
@@ -660,6 +660,7 @@ const showConceptMapRibbonPickers = computed(() => {
 
 const { showCanvasAiFeatures } = useLearningAiGate()
 const teacherOffline = isTeacherOffline()
+const teacherCanvasOnly = isTeacherCanvasOnly()
 
 function sideToolAllowed(tool: string | null): boolean {
   if (!tool) return false
@@ -1728,6 +1729,7 @@ onUnmounted(() => {
         :workshop-code="workshopCode"
         :is-collab-guest="isCollabGuest"
         :is-viewer="isViewer"
+        :hide-back="teacherCanvasOnly"
         @save-requested="() => handleSaveKey()"
       />
       <LearningAssignmentCanvasBar v-if="!teacherOffline" />
