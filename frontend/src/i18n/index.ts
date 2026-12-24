@@ -138,9 +138,21 @@ export function invalidateLocaleMessages(locale: LocaleCode): void {
 
 const staleLocaleReloads = new Set<LocaleCode>()
 
-async function reloadEnglishMessages(): Promise<void> {
-  const mod = await import('../locales/messages/en.ts')
-  i18n.global.setLocaleMessage('en', mod.default as Record<string, string>)
+function applyEnglishMessages(catalog: Record<string, string>): void {
+  i18n.global.setLocaleMessage('en', catalog)
+}
+
+function englishCatalogFromHotModule(mod: LocaleModule | undefined): Record<string, string> {
+  if (mod?.default) {
+    return mod.default
+  }
+  return enMessages as Record<string, string>
+}
+
+function reloadEnglishMessages(
+  catalog: Record<string, string> = enMessages as Record<string, string>
+): void {
+  applyEnglishMessages(catalog)
 }
 
 /**
@@ -149,7 +161,7 @@ async function reloadEnglishMessages(): Promise<void> {
  */
 export async function reloadLocaleMessages(locale: LocaleCode): Promise<void> {
   if (locale === 'en') {
-    await reloadEnglishMessages()
+    reloadEnglishMessages()
     localeCatalogRevision.value += 1
     notifyLocaleLoaded()
     return
@@ -180,9 +192,11 @@ async function reloadLoadedLazyLocales(): Promise<void> {
   }
 }
 
-async function reloadLocaleCatalogs(): Promise<void> {
+async function reloadLocaleCatalogs(
+  english: Record<string, string> = enMessages as Record<string, string>
+): Promise<void> {
   staleLocaleReloads.clear()
-  await reloadEnglishMessages()
+  reloadEnglishMessages(english)
   await reloadLoadedLazyLocales()
   localeCatalogRevision.value += 1
   notifyLocaleLoaded()
@@ -192,8 +206,10 @@ if (import.meta.hot) {
   // Vite only accepts string-literal deps. Nested `messages/<code>/canvas.ts`
   // edits bubble here through the lazy locale barrels; reload so new zh keys
   // do not keep falling back to English.
-  import.meta.hot.accept('../locales/messages/en.ts', () => {
-    void reloadLocaleCatalogs()
+  // English is already a static import, so HMR takes the updated module from
+  // this callback instead of a second `import()` that cannot split a chunk.
+  import.meta.hot.accept('../locales/messages/en.ts', (mod) => {
+    void reloadLocaleCatalogs(englishCatalogFromHotModule(mod as LocaleModule | undefined))
   })
   import.meta.hot.accept(() => {
     void reloadLocaleCatalogs()

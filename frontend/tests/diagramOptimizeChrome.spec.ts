@@ -61,6 +61,7 @@ describe('one-click diagram optimize chrome', () => {
     const i18n = readSrc('src/i18n/index.ts')
     expect(i18n).toContain("import.meta.hot.accept('../locales/messages/en.ts'")
     expect(i18n).toContain('import.meta.hot.accept(() => {')
+    expect(i18n).not.toContain("import('../locales/messages/en.ts')")
     expect(i18n).toContain('requestMissingKeyReload')
     const translate = readSrc('src/i18n/translateForUiLocale.ts')
     expect(translate).toContain('requestMissingKeyReload(locale, key)')
