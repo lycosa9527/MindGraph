@@ -1,6 +1,6 @@
 # MindGraph 文档
 
-应用版本 **5.180.294**。本文是现行文档的中文索引。英文索引见 [../README.md](../README.md)。历史行为见 [CHANGELOG.md](../../CHANGELOG.md)。
+应用版本 **5.180.295**。本文是现行文档的中文索引。英文索引见 [../README.md](../README.md)。历史行为见 [CHANGELOG.md](../../CHANGELOG.md)。
 
 每篇文档的中文镜像与英文原文路径对应：英文在 `docs/`，中文在 `docs/zh/`。两篇以中文撰写的文档仍在原路径，英文镜像在 [`docs/en/`](../en/)。
 

@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.295] - 2026-12-25
+
+> **MindMate history can read the backup Dify server when that host upgrades HTTP to HTTPS.**
+
+### Fixed
+
+- **Dify 备用服务器** — Conversation list, chat, file download, TTS, and the Dify health probe keep `Authorization: Bearer` when a same-host `http://` URL redirects to `https://`. Main Dify on a LAN `http://` address stays HTTP. HTTPS-to-HTTP and cross-host redirects are not followed.
+
+### Tests
+
+- [`tests/test_dify_http_redirect.py`](tests/test_dify_http_redirect.py) covers LAN HTTP without a redirect, same-host HTTPS upgrade with the Bearer token, and a refused cross-host hop.
+
 ## [5.180.294] - 2026-12-25
 
 > **WorkBuddy can save interactive diagrams from the teacher handout. Interactive-page share links match 复制链接. School resource space counts 互动网页.**

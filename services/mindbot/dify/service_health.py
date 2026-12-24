@@ -13,6 +13,7 @@ from typing import Optional
 
 import aiohttp
 
+from clients.dify_http_redirect import dify_http_request
 from services.dify.dify_health_logging import LOG_PREFIX
 from services.mindbot.infra.http_client import get_outbound_session
 
@@ -42,7 +43,7 @@ async def check_dify_app_api_reachable(
     timeout = aiohttp.ClientTimeout(total=timeout_s)
     try:
         session = get_outbound_session()
-        async with session.get(url, headers=headers, timeout=timeout, allow_redirects=False) as resp:
+        async with dify_http_request(session, "GET", url, headers=headers, timeout=timeout) as resp:
             status = resp.status
             if status == 200:
                 await resp.read()
