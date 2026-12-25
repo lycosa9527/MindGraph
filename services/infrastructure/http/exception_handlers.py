@@ -26,6 +26,7 @@ from clients.dify_exceptions import DifyAPIError
 from clients.dify_http_errors import dify_error_is_upstream_outage
 from config.settings import config
 from models import Messages, get_request_language
+from services.admin.db_restore_gate import DatabaseRestoreInProgress
 from services.infrastructure.http.client_abort import is_client_abort
 from services.infrastructure.http.error_handler import (
     ThinkingCoinInsufficientError,
@@ -261,6 +262,13 @@ async def general_exception_handler(request: Request, exc: Exception):
     if isinstance(exc, WebSocketDisconnect) or is_client_abort(exc):
         logger.debug("Client disconnected (request aborted): %s", request_path)
         return Response(status_code=204)
+
+    if isinstance(exc, DatabaseRestoreInProgress):
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Database restore is in progress"},
+            headers={"Retry-After": "5"},
+        )
 
     if is_transient_connect_error(exc):
         log_transient_failure(

@@ -34,6 +34,7 @@ from services.auth.bearer_token import has_authorization_mgat_bearer
 from services.auth.security_logger import security_log
 from services.auth.vpn_geo_enforcement import maybe_enforce_vpn_cn_geo_async
 from services.infrastructure.http.course_resource_middleware import course_resource_host_gate
+from services.infrastructure.http.db_restore_middleware import db_restore_gate_middleware
 from services.infrastructure.http.feature_gate import feature_flag_gate
 from services.infrastructure.security.abuseipdb_middleware import abuseipdb_middleware
 from services.infrastructure.utils.log_user_context import bind_log_user, reset_log_user
@@ -946,3 +947,5 @@ def setup_middleware(app: FastAPI):
     # auth_context resolves User/RLS, then vpn_cn_geo reuses request.state (see docstring).
     app.middleware("http")(vpn_cn_geo_middleware)
     app.middleware("http")(auth_context_middleware)
+    # Last registered runs first: pause API/health before auth opens a DB session.
+    app.middleware("http")(db_restore_gate_middleware)

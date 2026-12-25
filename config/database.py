@@ -43,6 +43,7 @@ from config.db_pool_budget import (
     validate_pool_limits,
 )
 from models.domain.registry import Base, Organization
+from services.admin.db_restore_gate import raise_if_db_restore_in_progress
 from services.diagram.postgres_text import pg_json_dumps
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth.auth_resolution import AUTH_CONTEXT_USER_ATTR
@@ -436,6 +437,7 @@ async def get_async_db(request: Request):
             result = await db.execute(select(User))
             ...
     """
+    raise_if_db_restore_in_progress()
     ctx = getattr(request.state, "rls_context", None)
     if ctx is None:
         user = getattr(request.state, AUTH_CONTEXT_USER_ATTR, None)

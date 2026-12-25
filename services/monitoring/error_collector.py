@@ -19,6 +19,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 
 from models.domain.error_event import ErrorEvent, ErrorGroup
+from services.admin.db_restore_gate import DatabaseRestoreInProgress, is_db_restore_in_progress
 from services.monitoring.alert_dispatcher import AlertDispatcher
 from services.monitoring.error_alert_config import error_collection_enabled
 from services.monitoring.error_record import ErrorRecord
@@ -180,9 +181,13 @@ async def record_error_async(record: ErrorRecord) -> int | None:
     """Persist one error event and update its group aggregate."""
     if not error_collection_enabled():
         return None
+    if is_db_restore_in_progress():
+        return None
     normalized = _normalize_record(record)
     try:
         event_id = await _persist_record(normalized)
+    except DatabaseRestoreInProgress:
+        return None
     except SQLAlchemyError as db_error:
         if is_transient_connect_error(db_error):
             log_transient_failure(

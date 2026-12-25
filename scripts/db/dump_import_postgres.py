@@ -41,6 +41,7 @@ from urllib.parse import urlparse
 import psycopg
 
 from config.database import DATABASE_URL, init_db, libpq_database_url
+from services.admin.db_restore_gate import DatabaseRestoreBusy, begin_db_restore, end_db_restore
 from services.utils.error_types import (
     BACKGROUND_INFRA_ERRORS,
     DATABASE_ERRORS,
@@ -894,6 +895,7 @@ def _import_command_body(
     if owns_stats_engine:
         stats_engine = resolve_stats_engine(bootstrap_rls=False)
 
+    gate_held = False
     try:
         current_counts = collect_table_row_counts(stats_engine)
         manifest_tables_set = set(expected_counts.keys())
@@ -913,6 +915,13 @@ def _import_command_body(
         logger.info(
             "Manifest row counts use migrate-role stats; pre-RLS-fix manifests may fail verification",
         )
+
+        try:
+            begin_db_restore()
+        except DatabaseRestoreBusy as exc:
+            logger.error("%s", exc)
+            return 1
+        gate_held = True
 
         import_stages = {
             0: "Checking manifest",
@@ -985,6 +994,8 @@ def _import_command_body(
             _write_last_import_timestamp(bdir, dump_ts)
         return 0
     finally:
+        if gate_held:
+            end_db_restore()
         if owns_stats_engine and stats_engine is not None:
             stats_engine.dispose()
 

@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional
 from sqlalchemy.engine import Engine
 
 from config.database import init_db
+from services.admin.db_restore_gate import DatabaseRestoreBusy, db_restore_gate
 from services.utils.error_types import DATABASE_ERRORS
 from services.utils.pg_backup_manifest import (
     build_pg_dump_manifest,
@@ -207,38 +208,42 @@ def import_postgres_dump(
         restore_engine = resolve_stats_engine(bootstrap_rls=False)
 
     try:
-        restored, restore_error = restore_dump_replacing_database(
-            db_url,
-            dump_path,
-            restore_engine,
-        )
-        if not restored:
-            return {"success": False, "error": restore_error}
-
-        manifest_error = _verify_restore_against_manifest(dump_path, restore_engine)
-        if manifest_error:
-            return {"success": False, "error": manifest_error}
-
         try:
-            logger.info("[DBImport] Applying Alembic migrations after restore (schema may predate current ORM)")
-            _run_alembic_after_pg_restore()
-        except DATABASE_ERRORS as exc:
-            logger.error("[DBImport] Post-restore migration failed: %s", exc, exc_info=True)
-            return {
-                "success": False,
-                "error": (
-                    "pg_restore finished but upgrading schema to current revision failed. "
-                    f"Database may be inconsistent. Details: {exc}"
-                )[:2000],
-            }
+            with db_restore_gate():
+                restored, restore_error = restore_dump_replacing_database(
+                    db_url,
+                    dump_path,
+                    restore_engine,
+                )
+                if not restored:
+                    return {"success": False, "error": restore_error}
 
-        try:
-            reset_postgresql_sequences(restore_engine)
-        except DATABASE_ERRORS as exc:
-            logger.debug("[DBImport] Sequence reset failed: %s", exc)
+                manifest_error = _verify_restore_against_manifest(dump_path, restore_engine)
+                if manifest_error:
+                    return {"success": False, "error": manifest_error}
 
-        logger.info("[DBImport] Restored %s successfully", filename)
-        return {"success": True, "filename": filename}
+                try:
+                    logger.info("[DBImport] Applying Alembic migrations after restore (schema may predate current ORM)")
+                    _run_alembic_after_pg_restore()
+                except DATABASE_ERRORS as exc:
+                    logger.error("[DBImport] Post-restore migration failed: %s", exc, exc_info=True)
+                    return {
+                        "success": False,
+                        "error": (
+                            "pg_restore finished but upgrading schema to current revision failed. "
+                            f"Database may be inconsistent. Details: {exc}"
+                        )[:2000],
+                    }
+
+                try:
+                    reset_postgresql_sequences(restore_engine)
+                except DATABASE_ERRORS as exc:
+                    logger.debug("[DBImport] Sequence reset failed: %s", exc)
+
+                logger.info("[DBImport] Restored %s successfully", filename)
+                return {"success": True, "filename": filename}
+        except DatabaseRestoreBusy as exc:
+            return {"success": False, "error": str(exc)}
     finally:
         if owns_stats_engine:
             restore_engine.dispose()

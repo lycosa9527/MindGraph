@@ -217,3 +217,9 @@ TTL_GEN_RESULT = int(os.getenv("GEN_RESULT_CACHE_TTL", "7200"))  # 2 h; 0 disabl
 TTL_GEN_RESULT_LOCK = int(os.getenv("GEN_RESULT_CACHE_LOCK_TTL", "180"))
 GEN_RESULT_WAIT_TIMEOUT = float(os.getenv("GEN_RESULT_CACHE_WAIT_TIMEOUT", "150"))
 GEN_RESULT_POLL_INTERVAL = float(os.getenv("GEN_RESULT_CACHE_POLL_INTERVAL", "0.25"))
+
+# ---------------------------------------------------------------------------
+# Live PostgreSQL restore gate  (db_restore_gate.py)
+# ---------------------------------------------------------------------------
+DB_RESTORE_IN_PROGRESS = "db:restore:in_progress"
+TTL_DB_RESTORE_IN_PROGRESS = 7_200  # 2 h; covers pg_restore timeout plus Alembic

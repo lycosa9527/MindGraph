@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.settings import config
 from models.domain.markets import MarketOrder
+from services.admin.db_restore_gate import DatabaseRestoreInProgress, is_db_restore_in_progress
 from services.markets.alipay_common import utc_now_naive
 from services.markets.alipay_settings import load_alipay_config
 from services.markets.alipay_trade_query import query_trade_by_out_trade_no
@@ -98,8 +99,12 @@ async def run_payment_reconciliation() -> None:
         await asyncio.sleep(30)
         if not (config.FEATURE_MARKETS or config.FEATURE_THINKING_COINS):
             continue
+        if is_db_restore_in_progress():
+            continue
         try:
             await reconcile_batch()
+        except DatabaseRestoreInProgress:
+            continue
         except DATABASE_ERRORS as exc:
             log_database_loop_failure(
                 logger,
