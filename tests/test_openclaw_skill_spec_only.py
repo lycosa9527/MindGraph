@@ -134,6 +134,9 @@ def test_skill_prefers_self_contained_course_html() -> None:
     assert "Interactive diagram HTML" in pages
     live = text.split("## Live canvas")[1].split("## Interactive diagram HTML")[0]
     assert "{nodes, connections}" in live
+    assert "insert=difference" in live
+    assert "left_difference" in live
+    assert "node_id" in live
 
 
 def test_skill_starts_interactive_diagrams_from_teacher_handout() -> None:

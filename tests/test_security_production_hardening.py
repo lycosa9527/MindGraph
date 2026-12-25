@@ -9,6 +9,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import pytest
 from fastapi import HTTPException
 from jose import jwt
+from starlette.responses import Response
 
 from routers.auth.admin.api_keys import mask_api_key_for_display
 from services.infrastructure.http import middleware as middleware_module
@@ -660,8 +661,8 @@ async def test_word_addin_csp_allows_office_js_cdn() -> None:
     request.url.scheme = "https"
     request.url.path = "/word-addin/src/taskpane/mindgraph.html"
     request.state = SimpleNamespace()
-    response = MagicMock()
-    response.headers = {}
+    response = Response()
+    response.headers["X-Frame-Options"] = "DENY"
 
     async def _call_next(_req):
         return response

@@ -1904,4 +1904,6 @@ export default {
   'canvas.workbuddy.aiBlocked': '当前账号或作业不允许使用 AI',
   'canvas.workbuddy.explainLocked': '请先确认节点文字再讲解',
   'canvas.workbuddy.unknownCommand': '不支持该画布操作',
+  'canvas.workbuddy.needInsert': '请指定该图示的插入位置，例如相同点或不同点',
+  'canvas.workbuddy.deleteRejected': '这个节点不能删除',
 } as const

@@ -12,6 +12,7 @@ import { takeCircleMapStableId } from '@/utils/circleMapIdentity'
 import { takeMultiFlowMapStableId } from '@/utils/multiFlowMapIdentity'
 
 import { resolveWorkbuddyNode } from './workbuddyCanvasLookup'
+import { listWorkbuddyNodeViews } from './workbuddyCanvasNodeMeta'
 import type { WorkbuddyCommandResult } from './workbuddyCanvasTeaching'
 
 type MultiFlowInsertNode = DiagramNode & { category?: 'causes' | 'effects' }
@@ -60,10 +61,82 @@ function nextConceptId(): string {
   return `concept-${max + 1}`
 }
 
-function defaultInsertId(type: string | null | undefined, requested: string): string {
-  if (requested && requested !== 'child') return requested
-  const first = diagramInsertActions(type)[0]?.id
-  return first || requested || 'child'
+const INSERT_ALIASES: Record<string, string> = {
+  child: 'child',
+  sibling: 'sibling',
+  similarity: 'similarity',
+  similarities: 'similarity',
+  相同点: 'similarity',
+  difference: 'difference',
+  differences: 'difference',
+  不同点: 'difference',
+  left_difference: 'left_difference',
+  left_diff: 'left_difference',
+  左不同点: 'left_difference',
+  right_difference: 'right_difference',
+  right_diff: 'right_difference',
+  右不同点: 'right_difference',
+  cause: 'cause',
+  causes: 'cause',
+  原因: 'cause',
+  effect: 'effect',
+  effects: 'effect',
+  结果: 'effect',
+  step: 'step',
+  substep: 'substep',
+  branch: 'branch',
+  leaf: 'leaf',
+  part: 'part',
+  subpart: 'subpart',
+  pair: 'pair',
+  node: 'node',
+}
+
+function requestedInsertId(insertId: string, params: Record<string, unknown>): string {
+  const raw =
+    insertId ||
+    (typeof params.insert === 'string' ? params.insert : '') ||
+    (typeof params.insert_id === 'string' ? params.insert_id : '') ||
+    (typeof params.category === 'string' ? params.category : '') ||
+    (typeof params.role === 'string' ? params.role : '')
+  const trimmed = raw.trim()
+  if (!trimmed) return ''
+  return INSERT_ALIASES[trimmed] ?? INSERT_ALIASES[trimmed.toLowerCase()] ?? trimmed
+}
+
+function inferInsertId(
+  type: string | null | undefined,
+  requested: string,
+  params: Record<string, unknown>
+): string {
+  if (requested) return requested
+  if (type === 'double_bubble_map') {
+    const hasLeft = typeof params.left === 'string' && params.left.trim()
+    const hasRight = typeof params.right === 'string' && params.right.trim()
+    if (hasLeft || hasRight) return 'difference'
+  }
+  if (isMindMapDiagramType(type)) return 'child'
+  const actions = diagramInsertActions(type)
+  if (actions.length === 1) return actions[0]?.id ?? ''
+  return ''
+}
+
+function claimedNodeIds(): Set<string> {
+  const store = useDiagramSession()
+  return new Set((store.data?.nodes ?? []).map((node) => node.id).filter(Boolean))
+}
+
+function createdNodes(before: Set<string>): Record<string, unknown> {
+  const created = listWorkbuddyNodeViews().filter((node) => !before.has(node.id))
+  return {
+    created,
+    node_id: created[0]?.id ?? null,
+    node_ids: created.map((node) => node.id),
+  }
+}
+
+function insertOk(before: Set<string>, extra?: Record<string, unknown>): WorkbuddyCommandResult {
+  return ok({ ...createdNodes(before), ...extra })
 }
 
 export function runWorkbuddyInsert(
@@ -73,26 +146,43 @@ export function runWorkbuddyInsert(
   const store = useDiagramSession()
   const parent = resolveWorkbuddyNode(params)
   if (parent) store.selectNodes([parent.id])
-  const action = defaultInsertId(store.type, insertId)
-  const allowed = diagramInsertActions(store.type).some((row) => row.id === action)
-  if (!allowed && action !== 'child' && action !== 'sibling') {
+  const requested = requestedInsertId(insertId, params)
+  const action = inferInsertId(store.type, requested, params)
+  if (!action) {
+    const allowed = diagramInsertActions(store.type).map((row) => row.id)
+    return fail(
+      'need_insert',
+      `Pass insert as one of: ${allowed.join(', ')}. Double bubble also accepts left_difference / right_difference.`
+    )
+  }
+  const ribbonAction =
+    action === 'left_difference' || action === 'right_difference' ? 'difference' : action
+  const allowed = diagramInsertActions(store.type).some((row) => row.id === ribbonAction)
+  if (!allowed && ribbonAction !== 'child' && ribbonAction !== 'sibling') {
     return fail('unsupported_for_type')
   }
+  const before = claimedNodeIds()
 
   if (isMindMapDiagramType(store.type)) {
     if (action === 'sibling') {
       const siblingId = parent?.id || store.selectedNodes[0]
       if (!siblingId) return fail('need_selection')
       const added = store.addMindMapSibling(siblingId, spokenText(params, '') || undefined)
-      return added ? ok({ selected: store.selectedNodes[0] ?? null }) : fail('insert_rejected')
+      return added
+        ? insertOk(before, { selected: store.selectedNodes[0] ?? null })
+        : fail('insert_rejected')
     }
     const parentId = parent?.id || store.selectedNodes[0]
     if (!parentId || parentId === 'topic') {
       const added = store.addMindMapBranch(undefined, spokenText(params, '') || undefined)
-      return added ? ok({ selected: store.selectedNodes[0] ?? null }) : fail('insert_rejected')
+      return added
+        ? insertOk(before, { selected: store.selectedNodes[0] ?? null })
+        : fail('insert_rejected')
     }
     const added = store.addMindMapChild(parentId, spokenText(params, '') || undefined)
-    return added ? ok({ selected: store.selectedNodes[0] ?? null }) : fail('insert_rejected')
+    return added
+      ? insertOk(before, { selected: store.selectedNodes[0] ?? null })
+      : fail('insert_rejected')
   }
 
   if (store.type === 'tree_map') {
@@ -100,10 +190,10 @@ export function runWorkbuddyInsert(
       const categoryId = parent?.id || store.selectedNodes[0]
       if (!categoryId) return fail('need_selection')
       const added = store.addTreeMapChild(categoryId, spokenText(params, '新项目'))
-      return added ? ok() : fail('insert_rejected')
+      return added ? insertOk(before) : fail('insert_rejected')
     }
     const added = store.addTreeMapCategory(spokenText(params, '新分类'))
-    return added ? ok() : fail('insert_rejected')
+    return added ? insertOk(before) : fail('insert_rejected')
   }
 
   if (store.type === 'brace_map') {
@@ -113,20 +203,37 @@ export function runWorkbuddyInsert(
     const parentId = parent?.id || store.selectedNodes[0] || rootId
     if (action === 'subpart') {
       const added = store.addBraceMapChildren(parentId, [spokenText(params, '子部分')])
-      return added ? ok() : fail('insert_rejected')
+      return added ? insertOk(before) : fail('insert_rejected')
     }
     const added = store.addBraceMapPart(parentId, spokenText(params, '部分'))
-    return added ? ok() : fail('insert_rejected')
+    return added ? insertOk(before) : fail('insert_rejected')
   }
 
   if (store.type === 'double_bubble_map') {
-    if (action === 'difference') {
-      const [left, right] = pairTexts(params, '不同点', '不同点')
+    if (action === 'difference' || action === 'left_difference' || action === 'right_difference') {
+      const spoken = spokenText(params, '')
+      let left: string
+      let right: string
+      if (action === 'left_difference') {
+        left = spoken || (typeof params.left === 'string' ? params.left.trim() : '') || '不同点'
+        right =
+          (typeof params.right === 'string' && params.right.trim()) ||
+          (typeof params.pair_text === 'string' && params.pair_text.trim()) ||
+          '不同点'
+      } else if (action === 'right_difference') {
+        right = spoken || (typeof params.right === 'string' ? params.right.trim() : '') || '不同点'
+        left =
+          (typeof params.left === 'string' && params.left.trim()) ||
+          (typeof params.pair_text === 'string' && params.pair_text.trim()) ||
+          '不同点'
+      } else {
+        ;[left, right] = pairTexts(params, '不同点', '不同点')
+      }
       const added = store.addDoubleBubbleMapNode('leftDiff', left, right)
-      return added ? ok() : fail('insert_rejected')
+      return added ? insertOk(before) : fail('insert_rejected')
     }
     const added = store.addDoubleBubbleMapNode('similarity', spokenText(params, '相同点'))
-    return added ? ok() : fail('insert_rejected')
+    return added ? insertOk(before) : fail('insert_rejected')
   }
 
   if (store.type === 'flow_map') {
@@ -135,10 +242,10 @@ export function runWorkbuddyInsert(
         parent?.text || store.data?.nodes?.find((node) => node.id === store.selectedNodes[0])?.text
       if (!step) return fail('need_selection')
       const added = store.addFlowMapSubstep(step, spokenText(params, '子步骤'))
-      return added ? ok() : fail('insert_rejected')
+      return added ? insertOk(before) : fail('insert_rejected')
     }
     const added = store.addFlowMapStep(spokenText(params, '步骤'))
-    return added ? ok() : fail('insert_rejected')
+    return added ? insertOk(before) : fail('insert_rejected')
   }
 
   if (store.type === 'multi_flow_map') {
@@ -151,7 +258,7 @@ export function runWorkbuddyInsert(
       category,
     }
     store.addNode(node)
-    return ok({ node_id: node.id })
+    return insertOk(before, { node_id: node.id })
   }
 
   if (store.type === 'circle_map' || store.type === 'bubble_map') {
@@ -165,7 +272,7 @@ export function runWorkbuddyInsert(
       type: 'bubble',
       position: { x: 0, y: 0 },
     })
-    return ok({ node_id: id })
+    return insertOk(before, { node_id: id })
   }
 
   if (store.type === 'bridge_map') {
@@ -196,7 +303,7 @@ export function runWorkbuddyInsert(
       position: { x: 0, y: 0 },
       data: { pairIndex, position: 'right', diagramType: 'bridge_map' },
     })
-    return ok({ left_id: leftId, right_id: rightId })
+    return insertOk(before, { left_id: leftId, right_id: rightId })
   }
 
   if (store.type === 'concept_map') {
@@ -207,7 +314,7 @@ export function runWorkbuddyInsert(
       type: 'branch',
       position: { x: 0, y: 0 },
     })
-    return ok({ node_id: id })
+    return insertOk(before, { node_id: id })
   }
 
   return fail('unsupported_for_type')

@@ -33,6 +33,7 @@ from services.infrastructure.http.error_handler import (
 )
 from services.infrastructure.http.llm_http_errors import should_record_http_exception
 from services.monitoring.error_reporting import record_exception, record_failure
+from services.utils.infra_outage_log import is_transient_connect_error, log_transient_failure
 from utils.auth.user_daily_token_quota import daily_token_limit_message
 
 logger = logging.getLogger(__name__)
@@ -107,12 +108,22 @@ async def http_exception_handler(request: Request, exc: HTTPException):
     #    Frontend checks for bookmarks and may request pages that don't exist if total_pages is incorrect
     if exc.status_code == 403 and path.startswith("/api/auth/admin/"):
         logger.debug("HTTP %s: %s (expected admin check)", exc.status_code, exc.detail)
-    elif exc.status_code == 401 and "Invalid or expired token" in detail:
-        logger.debug("HTTP %s: %s (expected token expiration check)", exc.status_code, exc.detail)
+    elif exc.status_code == 401 and (
+        "Invalid or expired token" in detail
+        or "JWT token required" in detail
+        or "No refresh token provided" in detail
+        or "Authentication required" in detail
+        or "Cannot determine user identity" in detail
+        or "Session expired or invalidated" in detail
+    ):
+        logger.debug("HTTP %s: %s (expected auth check)", exc.status_code, exc.detail)
     elif exc.status_code == 400:
         # 400 Bad Request - usually client errors (invalid parameters, malformed requests)
         # Log at DEBUG level to reduce noise (these are expected client errors)
         logger.debug("HTTP %s on %s: %s", exc.status_code, path, exc.detail)
+    elif exc.status_code == 429:
+        # The limiter already logged the first rejection for this identifier.
+        logger.debug("HTTP %s: %s", exc.status_code, exc.detail)
     elif exc.status_code == 402:
         # Thinking-coin balance is expected user state. The typed handler logs the same at info.
         logger.info("HTTP %s: %s", exc.status_code, exc.detail)
@@ -124,6 +135,11 @@ async def http_exception_handler(request: Request, exc: HTTPException):
         elif path.startswith("/api/library/documents/") and "/bookmarks/" in path:
             # Missing bookmark - expected when checking if bookmark exists
             logger.debug("HTTP %s: %s (bookmark check)", exc.status_code, exc.detail)
+        elif isinstance(detail, str) and detail in {
+            "Client shell not set",
+            "Canvas input mode not set",
+        }:
+            logger.debug("HTTP %s: %s (client bootstrap)", exc.status_code, exc.detail)
         else:
             # Other 404s - log at warning level
             logger.warning("HTTP %s: %s", exc.status_code, exc.detail)
@@ -245,6 +261,18 @@ async def general_exception_handler(request: Request, exc: Exception):
     if isinstance(exc, WebSocketDisconnect) or is_client_abort(exc):
         logger.debug("Client disconnected (request aborted): %s", request_path)
         return Response(status_code=204)
+
+    if is_transient_connect_error(exc):
+        log_transient_failure(
+            logger,
+            "http.infra",
+            f"Request deferred; infrastructure unreachable on {request_path}",
+            exc,
+        )
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "Service temporarily unavailable. Please try again."},
+        )
 
     logger.error("Unhandled exception: %s: %s", exception_type, exception_message, exc_info=True)
 

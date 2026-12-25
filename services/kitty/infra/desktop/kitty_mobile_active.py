@@ -18,8 +18,14 @@ from redis.exceptions import RedisError, WatchError
 from services.kitty.infra.desktop.kitty_desktop_wake_fanout import publish_kitty_desktop_wake
 from services.kitty.infra.redis.kitty_redis_keys import kitty_mobile_active_key, kitty_redis_ttl_seconds
 from services.redis.redis_async_client import get_async_redis
+from services.utils.infra_outage_log import (
+    is_transient_connect_error,
+    log_transient_failure,
+    log_transient_recovery,
+)
 
 logger = logging.getLogger(__name__)
+_OUTAGE_KEY = "kitty.mobile_active"
 
 _WATCH_MAX_ATTEMPTS = 5
 _WATCH_RETRY_DELAY_SEC = 0.02
@@ -207,6 +213,11 @@ async def read_kitty_mobile_active(user_id: int) -> Dict[str, Any]:
     key = kitty_mobile_active_key(int(user_id))
     try:
         raw = await redis.get(key)
+        log_transient_recovery(
+            logger,
+            _OUTAGE_KEY,
+            "[KittyMobileActive] Redis recovered",
+        )
         data = _decode_payload(raw)
         if not data:
             return dict(_INACTIVE_BODY)
@@ -223,5 +234,13 @@ async def read_kitty_mobile_active(user_id: int) -> Dict[str, Any]:
             "primary_scope": primary_norm,
         }
     except (RedisError, TypeError, ValueError) as exc:
-        logger.warning("[KittyMobileActive] read failed user=%s: %s", user_id, exc)
+        if is_transient_connect_error(exc):
+            log_transient_failure(
+                logger,
+                _OUTAGE_KEY,
+                "[KittyMobileActive] read deferred; Redis unreachable",
+                exc,
+            )
+        else:
+            logger.warning("[KittyMobileActive] read failed user=%s: %s", user_id, exc)
         return dict(_INACTIVE_BODY)

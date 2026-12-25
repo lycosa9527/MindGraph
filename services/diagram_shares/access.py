@@ -21,10 +21,12 @@ from models.domain.diagram_shares import DiagramShare
 from models.domain.diagrams import Diagram
 from services.diagram_shares.lease import drop_user_lease, lease_head
 from services.utils.error_types import DATABASE_ERRORS
+from services.utils.infra_outage_log import log_retryable_infra_warning, log_transient_recovery
 from services.utils.typing_helpers import result_rowcount
 from utils.db.session_open import user_rls_session
 
 logger = logging.getLogger(__name__)
+_OUTAGE_KEY = "diagram_share.access"
 
 
 @dataclass
@@ -59,26 +61,38 @@ async def library_access(user_id: int, diagram_id: str) -> LibraryAccess:
             )
             owner_id = result.scalar_one_or_none()
             if owner_id is None:
-                return LibraryAccess(role="none", owner_user_id=None)
-            if int(owner_id) == user_id:
-                return LibraryAccess(role="owner", owner_user_id=int(owner_id))
-            grant = await db.execute(
-                select(DiagramShare.can_edit).where(
-                    DiagramShare.diagram_id == diagram_id,
-                    DiagramShare.grantee_user_id == user_id,
+                access = LibraryAccess(role="none", owner_user_id=None)
+            elif int(owner_id) == user_id:
+                access = LibraryAccess(role="owner", owner_user_id=int(owner_id))
+            else:
+                grant = await db.execute(
+                    select(DiagramShare.can_edit).where(
+                        DiagramShare.diagram_id == diagram_id,
+                        DiagramShare.grantee_user_id == user_id,
+                    )
                 )
-            )
-            can_edit = grant.scalar_one_or_none()
-            if can_edit is None:
-                return LibraryAccess(role="none", owner_user_id=None)
-            return LibraryAccess(
-                role="recipient",
-                owner_user_id=int(owner_id),
-                can_edit=bool(can_edit),
-            )
+                can_edit = grant.scalar_one_or_none()
+                if can_edit is None:
+                    access = LibraryAccess(role="none", owner_user_id=None)
+                else:
+                    access = LibraryAccess(
+                        role="recipient",
+                        owner_user_id=int(owner_id),
+                        can_edit=bool(can_edit),
+                    )
         except DATABASE_ERRORS as exc:
-            logger.warning("[DiagramShare] access lookup failed diagram=%s: %s", diagram_id, exc)
+            log_retryable_infra_warning(
+                logger,
+                _OUTAGE_KEY,
+                "[DiagramShare] access lookup deferred; database unreachable",
+                "[DiagramShare] access lookup failed diagram=%s: %s",
+                exc,
+                diagram_id,
+                exc,
+            )
             return LibraryAccess(role="none", owner_user_id=None, uncertain=True)
+        log_transient_recovery(logger, _OUTAGE_KEY, "[DiagramShare] access lookup recovered")
+        return access
 
 
 async def diagram_has_grants(user_id: int, diagram_id: str) -> bool:

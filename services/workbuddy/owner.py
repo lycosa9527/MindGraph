@@ -149,15 +149,25 @@ async def live_diagram_snapshot(binding: CanvasOwnerBinding) -> dict[str, Any]:
     diagram_data = ctx.get("diagram_data")
     nodes = diagram_data.get("nodes") if isinstance(diagram_data, dict) else None
     if isinstance(nodes, list):
-        payload["nodes"] = [
-            {
+        slim_nodes: list[dict[str, Any]] = []
+        for node in nodes:
+            if not isinstance(node, dict) or not node.get("id"):
+                continue
+            row: dict[str, Any] = {
                 "id": node.get("id"),
                 "text": node.get("text") or node.get("label") or "",
                 "type": node.get("type"),
             }
-            for node in nodes
-            if isinstance(node, dict) and node.get("id")
-        ]
+            data = node.get("data")
+            if isinstance(data, dict):
+                role = data.get("doubleBubbleRole") or data.get("multiFlowRole") or data.get("nodeType")
+                if isinstance(role, str) and role.strip():
+                    row["role"] = role.strip()
+                group_index = data.get("groupIndex")
+                if isinstance(group_index, int):
+                    row["index"] = group_index
+            slim_nodes.append(row)
+        payload["nodes"] = slim_nodes
     payload["scope"] = binding.scope
     payload["selected_nodes"] = ctx.get("selected_nodes") or []
     learning_sheet = ctx.get("is_learning_sheet") or (

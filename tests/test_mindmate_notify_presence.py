@@ -9,6 +9,8 @@ import pytest
 from fastapi import WebSocket
 from fastapi.websockets import WebSocketState
 
+from redis.exceptions import TimeoutError as RedisTimeoutError
+
 from services.features.mindmate_notify_ws_manager import mindmate_notify_ws_manager
 from services.features.workshop_chat_presence_store import user_ids_from_presence_members
 
@@ -37,7 +39,7 @@ async def test_broadcast_publishes_presence_when_fanout_is_on(monkeypatch) -> No
         lambda: True,
     )
     monkeypatch.setattr(
-        "services.features.mindmate_notify_ws_manager.publish_chat_fanout_async",
+        "services.features.ws_redis_fanout_safe.publish_chat_fanout_async",
         fake_publish,
     )
     monkeypatch.setattr(mindmate_notify_ws_manager, "deliver_local_presence_org", fake_local)
@@ -123,6 +125,25 @@ async def test_notify_disconnect_keeps_a_workshop_presence(monkeypatch) -> None:
     gone = await mindmate_notify_ws_manager.disconnect(user_id, socket)
     assert gone == []
     assert not broadcasts
+
+
+@pytest.mark.asyncio
+async def test_notify_presence_survives_redis_connect_timeout(monkeypatch) -> None:
+    """A Redis connect timeout must not escape the notify presence broadcast."""
+
+    async def flaky(_envelope):
+        raise RedisTimeoutError("Timeout connecting to server")
+
+    monkeypatch.setattr(
+        "services.features.mindmate_notify_ws_manager.is_ws_fanout_enabled",
+        lambda: True,
+    )
+    monkeypatch.setattr(
+        "services.features.ws_redis_fanout_safe.publish_chat_fanout_async",
+        flaky,
+    )
+
+    await mindmate_notify_ws_manager.broadcast_org_presence(4, "offline", 9, exclude_user=4)
 
 
 def test_presence_members_collapse_sources_to_user_ids() -> None:

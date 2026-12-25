@@ -1,8 +1,8 @@
 # MindGraph documentation / MindGraph 文档
 
-App version **5.180.295**. Living docs are listed here. Historical behavior stays in [CHANGELOG.md](../CHANGELOG.md).
+App version **5.180.296**. Living docs are listed here. Historical behavior stays in [CHANGELOG.md](../CHANGELOG.md).
 
-应用版本 **5.180.295**。本文是现行文档索引。历史行为见 [CHANGELOG.md](../CHANGELOG.md)。
+应用版本 **5.180.296**。本文是现行文档索引。历史行为见 [CHANGELOG.md](../CHANGELOG.md)。
 
 **Language / 语言:** each living doc is English at the path below, with a Chinese mirror under [`zh/`](zh/README.md). Two partner/product docs are authored in Chinese; their English mirrors live under [`en/`](en/).
 

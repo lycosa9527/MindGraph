@@ -144,6 +144,7 @@ run_backend() {
     tests/test_rls_catalog_reapply.py tests/test_cache_session_closes_before_redis.py \
     tests/test_entity_cache_consistency.py tests/test_user_cache_hash_refresh.py \
     tests/test_redis_retry.py tests/test_redis_circuit_breaker.py \
+    tests/test_infra_outage_log.py \
     tests/test_redis_async_loop_reuse.py tests/test_redis_startup_config.py \
     tests/test_diagram_cache_durability.py tests/test_diagram_cache_postgres.py \
     tests/test_redis_token_buffer_flush.py tests/auth/test_api_key_usage_stats.py \
@@ -485,7 +486,7 @@ run_frontend() {
     tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \
     tests/libraryDiagramCopy.spec.ts tests/savedDiagramsDuplicate.spec.ts tests/displayedNodeFontSize.spec.ts \
     tests/teacherBootPage.spec.ts tests/settingsWorkbuddyPlugin.spec.ts \
-    tests/workbuddyCanvasCommands.spec.ts tests/workbuddyCanvasAck.spec.ts \
+    tests/workbuddyCanvasCommands.spec.ts tests/workbuddyCanvasAck.spec.ts tests/workbuddyDiagramSpecific.spec.ts \
     tests/mindMateActiveThread.spec.ts \
     tests/mindmateSeminarLibrarySave.spec.ts \
     tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts tests/seminarDemo.spec.ts tests/seminarFaceChatDocument.spec.ts tests/seminarFaceChatLive.spec.ts tests/seminarFaceChatReview.spec.ts \

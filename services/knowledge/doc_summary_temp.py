@@ -25,6 +25,11 @@ from typing import Iterable, List, Optional
 from config.settings import config
 from services.knowledge.doc_summary_recovery import expire_abandoned_extracts, expire_abandoned_indexing
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
+from services.utils.infra_outage_log import (
+    is_transient_connect_error,
+    log_transient_failure,
+    log_transient_recovery,
+)
 from services.utils.safe_upload import safe_upload_basename
 from utils.db.session_open import system_rls_session
 
@@ -33,6 +38,7 @@ logger = logging.getLogger(__name__)
 DOC_SUMMARY_TMP_DIRNAME = "doc_summary_tmp"
 DEFAULT_TMP_MAX_AGE_SECONDS = 3600
 _SWEEP_INTERVAL_SECONDS = 300
+_OUTAGE_KEY = "doc_summary.reservation_recovery"
 
 
 def doc_summary_tmp_root() -> Path:
@@ -139,7 +145,21 @@ async def start_doc_summary_tmp_cleanup_scheduler(
                 await expire_abandoned_extracts(db)
                 await expire_abandoned_indexing(db)
         except DATABASE_ERRORS as exc:
-            logger.warning("[DocSummaryTemp] Reservation recovery failed: %s", exc)
+            if is_transient_connect_error(exc):
+                log_transient_failure(
+                    logger,
+                    _OUTAGE_KEY,
+                    "[DocSummaryTemp] Reservation recovery deferred; database unreachable",
+                    exc,
+                )
+            else:
+                logger.warning("[DocSummaryTemp] Reservation recovery failed: %s", exc)
+        else:
+            log_transient_recovery(
+                logger,
+                _OUTAGE_KEY,
+                "[DocSummaryTemp] Reservation recovery recovered",
+            )
         try:
             await asyncio.to_thread(sweep_stale_doc_summary_temps)
         except BACKGROUND_INFRA_ERRORS as exc:

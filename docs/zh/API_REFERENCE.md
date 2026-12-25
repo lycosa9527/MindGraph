@@ -7,7 +7,7 @@
 MindGraph 提供 RESTful API，可根据自然语言提示生成由 AI 驱动的数据可视化。该 API 具备基于 LLM 的智能分类，支持 10 种图示类型，并同时提供交互式图形生成与直接 PNG 导出。
 
 **基础 URL**：`https://www.mindspringedu.com`（或你部署的服务器 URL）  
-**应用版本**：5.180.295
+**应用版本**：5.180.296
 **架构**：FastAPI，配合 LLM 分类
 
 **主要特性**：

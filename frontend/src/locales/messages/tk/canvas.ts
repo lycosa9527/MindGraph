@@ -1817,4 +1817,6 @@ export default {
   'canvas.workbuddy.aiBlocked': 'AI is not allowed for this account or homework',
   'canvas.workbuddy.explainLocked': 'Confirm the node text before explaining it',
   'canvas.workbuddy.unknownCommand': 'That canvas action is not supported',
+  'canvas.workbuddy.needInsert': 'Name the insert slot for this diagram, such as similarity or difference',
+  'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
 } as const

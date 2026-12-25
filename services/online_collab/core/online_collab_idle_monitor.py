@@ -32,8 +32,14 @@ from services.online_collab.redis.online_collab_redis_keys import (
     session_meta_key,
 )
 from services.redis.redis_async_client import get_async_redis
+from services.utils.infra_outage_log import (
+    is_transient_connect_error,
+    log_transient_failure,
+    log_transient_recovery,
+)
 
 logger = logging.getLogger(__name__)
+_OUTAGE_KEY = "online_collab.idle_monitor"
 
 
 def _int_env(var: str, default: int) -> int:
@@ -271,11 +277,15 @@ async def idle_monitor_loop(manager: _IdleKickTarget) -> None:
 
             redis = get_async_redis()
             if not redis:
-                logger.warning("[OnlineCollabMgr] idle monitor: redis_unavailable_fallback")
+                log_transient_failure(
+                    logger,
+                    _OUTAGE_KEY,
+                    "[OnlineCollabMgr] idle monitor deferred; Redis unavailable",
+                    RuntimeError("redis unavailable"),
+                )
                 backoff = min(backoff + 1, 5)
                 await asyncio.sleep(MONITOR_INTERVAL * backoff)
                 continue
-            backoff = 0
 
             now = int(time.time())
             stale_cutoff = float(now - ZOMBIE_GRACE_SEC)
@@ -283,8 +293,24 @@ async def idle_monitor_loop(manager: _IdleKickTarget) -> None:
             try:
                 stale_raw = await redis.zrangebyscore(idle_scores_key(), 0, stale_cutoff)
             except (RedisError, OSError, TypeError, RuntimeError) as exc:
-                logger.warning("[OnlineCollabMgr] idle monitor: zrangebyscore error: %s", exc)
+                if is_transient_connect_error(exc):
+                    log_transient_failure(
+                        logger,
+                        _OUTAGE_KEY,
+                        "[OnlineCollabMgr] idle monitor deferred; Redis unreachable",
+                        exc,
+                    )
+                    backoff = min(backoff + 1, 5)
+                    await asyncio.sleep(MONITOR_INTERVAL * backoff)
+                else:
+                    logger.warning("[OnlineCollabMgr] idle monitor: zrangebyscore error: %s", exc)
                 continue
+            log_transient_recovery(
+                logger,
+                _OUTAGE_KEY,
+                "[OnlineCollabMgr] idle monitor recovered",
+            )
+            backoff = 0
 
             if not stale_raw:
                 continue

@@ -606,7 +606,7 @@ class MindGraphAgentHub:
         result = await kitty_scope_refcount_detach(scope, user_id)
         if result is None:
             record_kitty_refcount_detach_failed()
-            logger.warning(
+            logger.debug(
                 "[AgentHub] refcount detach failed scope=%s user_id=%s (no Redis or script error)",
                 scope,
                 user_id,

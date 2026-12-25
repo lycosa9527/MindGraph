@@ -45,6 +45,8 @@ const SILENT_SUCCESS = new Set([
 const ERROR_KEYS: Record<string, string> = {
   needs_confirm: 'canvas.workbuddy.needsConfirm',
   node_not_found: 'canvas.workbuddy.nodeNotFound',
+  need_insert: 'canvas.workbuddy.needInsert',
+  delete_rejected: 'canvas.workbuddy.deleteRejected',
   need_selection: 'canvas.toolbar.selectNodesFirst',
   practice_locked: 'canvas.workbuddy.practiceLocked',
   homework_locked: 'canvas.workbuddy.homeworkLocked',

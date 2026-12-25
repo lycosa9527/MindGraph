@@ -486,7 +486,9 @@ async def add_security_headers(request: Request, call_next):
     # Prevent clickjacking (stops site being embedded in iframes).
     # Office Word hosts the add-in shell in a runtime frame/WebView — do not DENY.
     if is_word_addin:
-        response.headers.pop("X-Frame-Options", None)
+        # Starlette MutableHeaders has no pop(); Office hosts the task pane in a frame.
+        if "X-Frame-Options" in response.headers:
+            del response.headers["X-Frame-Options"]
     else:
         response.headers["X-Frame-Options"] = "SAMEORIGIN" if same_origin_frame else "DENY"
 

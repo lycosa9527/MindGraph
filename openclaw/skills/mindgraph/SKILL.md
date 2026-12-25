@@ -21,7 +21,14 @@ Voice edits go to MCP canvas tools, **not** `PATCH /api/diagrams/{id}/nodes`.
 
 1. 打开 / 新建: `open_diagram` (id or title) or `create_diagram`. Print `markdown_link`. If the tab did not open, ask the user to click it.
 2. Wait until `read_diagram` succeeds on the live owner before editing. Keep that canvas tab open. If `no_owner`, remint with `open_diagram` (handoff lasts 60s) and retry. Do not PATCH `/api/diagrams/{id}/nodes` while the live canvas is the target.
-3. Spoken edits: `add_node` / `update_node` / `delete_node` / `move_node` / `canvas_command`.
+3. Spoken edits: `add_node` / `update_node` / `delete_node` / `move_node` / `canvas_command`. After `read_diagram`, target nodes by `node_id`. Each snapshot node has `role` (and `groups` on compare / cause-effect / analogy maps). Fill blank template slots with `update_node`. Add a new slot with `insert` for that diagram type — do not reuse mind-map `child` on a thinking map.
+   - `double_bubble_map`: `left-topic` / `right-topic`; `insert=similarity` for 相同点; `insert=difference` with `left` and `right` for a 不同点 pair; `insert=left_difference` or `right_difference` when only one side is new. Library title is `rename_diagram`, not the left topic.
+   - `multi_flow_map`: `insert=cause` or `insert=effect`.
+   - `tree_map`: `insert=branch` (category) or `insert=leaf` with `parent`.
+   - `brace_map`: `insert=part` or `insert=subpart` with `parent`.
+   - `flow_map`: `insert=step` or `insert=substep` with the step as `parent`.
+   - `bridge_map`: `insert=pair` with `left` and `right`.
+   - `mind_map`: `insert=child` or `insert=sibling` with `parent` / `node_id`.
 4. 拖拽练习: `start_drag_practice` then `drop_drag_practice_chip`. During practice, 「挪到旁边」 means place a chip.
 5. 学习单: if the user did not name 全部留空 / 随机留空 / 自定义, ask once, then `start_learning_sheet`. Open a saved sheet with `open_learning_sheet`.
 6. Library: `list_diagrams`, `search_diagrams`, `open_library`, `open_gallery`, `open_share`, rename/duplicate/pin/delete, folders, `list_snapshots`, `export_diagram`, `export_diagram_png`.

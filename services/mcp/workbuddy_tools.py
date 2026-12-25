@@ -179,7 +179,7 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     async def read_diagram(diagram_id: str, ctx: Context | None = None) -> str:
-        """Read the live canvas snapshot, including node UUIDs."""
+        """Read the live canvas snapshot: node UUIDs, roles, and diagram groups."""
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
@@ -300,15 +300,30 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         diagram_id: str,
         text: str,
         parent: str = "",
+        insert: str = "",
+        left: str = "",
+        right: str = "",
         ctx: Context | None = None,
     ) -> str:
-        """Add a child node on the open canvas."""
+        """
+        Add a node on the open canvas.
+
+        Pass insert for the diagram slot: child/sibling, similarity/difference,
+        left_difference/right_difference, cause/effect, step/substep, branch/leaf,
+        part/subpart. Double-bubble difference needs left and right texts.
+        """
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
         params: dict[str, Any] = {"text": text}
         if parent:
             params["node"] = parent
+        if insert:
+            params["insert"] = insert
+        if left:
+            params["left"] = left
+        if right:
+            params["right"] = right
         return await apply_canvas_command(int(user_id or 0), diagram_id, "add_node", params)
 
     @mcp.tool()
@@ -319,7 +334,7 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         node_id: str = "",
         ctx: Context | None = None,
     ) -> str:
-        """Rename a node on the open canvas."""
+        """Rename a node on the open canvas. Prefer node_id from read_diagram."""
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
@@ -379,6 +394,8 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
 
         Commands include node ops, AI, chrome, drag practice, and learning sheet.
         params_json is a JSON object. Destructive commands need confirm=true.
+        insert_action needs insert matching the diagram type, e.g. similarity or
+        difference. read_diagram lists insert_actions and node roles.
         """
         _headers, user_id, error = await _session(ctx)
         if error:

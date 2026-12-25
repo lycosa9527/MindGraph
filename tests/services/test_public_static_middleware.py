@@ -12,7 +12,11 @@ from starlette.responses import PlainTextResponse, Response
 from starlette.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-from services.infrastructure.http.exception_handlers import general_exception_handler
+from services.infrastructure.http.exception_handlers import (
+    general_exception_handler,
+    http_exception_handler,
+)
+from services.utils.infra_outage_log import reset_infra_outage_log
 from services.infrastructure.http.middleware import (
     SelectiveGZipMiddleware,
     auth_context_middleware,
@@ -230,6 +234,75 @@ async def test_general_exception_handler_reroutes_http_exception() -> None:
 
     assert response.status_code == 401
     assert response.body == b'{"detail":"Invalid or expired token"}'
+
+
+@pytest.mark.asyncio
+async def test_general_exception_handler_turns_connect_timeout_into_503(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """A Redis/Postgres connect timeout is an outage, not an unhandled crash."""
+    reset_infra_outage_log()
+    request = MagicMock()
+    request.url = SimpleNamespace(path="/api/auth/me")
+    request.state = SimpleNamespace(request_id=None)
+
+    with caplog.at_level("WARNING"):
+        response = await general_exception_handler(
+            request,
+            TimeoutError("Timeout connecting to server"),
+        )
+        again = await general_exception_handler(
+            request,
+            TimeoutError("Timeout connecting to server"),
+        )
+
+    assert response.status_code == 503
+    assert again.status_code == 503
+    warnings = [record.getMessage() for record in caplog.records if record.levelno >= 30]
+    assert len(warnings) == 1
+    assert "infrastructure unreachable" in warnings[0]
+    assert all(record.exc_info is None for record in caplog.records if record.levelno >= 30)
+
+
+@pytest.mark.asyncio
+async def test_http_exception_handler_debugs_expected_bootstrap_404(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Missing client-shell state is expected and should not warn."""
+    request = MagicMock()
+    request.url = SimpleNamespace(path="/api/auth/client-shell")
+    request.state = SimpleNamespace(request_id=None)
+    request.headers = {}
+
+    with caplog.at_level("DEBUG"):
+        response = await http_exception_handler(
+            request,
+            HTTPException(status_code=404, detail="Client shell not set"),
+        )
+
+    assert response.status_code == 404
+    assert any("client bootstrap" in record.getMessage() for record in caplog.records)
+    assert not any(record.levelno >= 30 and "Client shell not set" in record.getMessage() for record in caplog.records)
+
+
+@pytest.mark.asyncio
+async def test_http_exception_handler_debugs_rate_limit_429(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """A 429 is already logged by the limiter and should not warn again."""
+    request = MagicMock()
+    request.url = SimpleNamespace(path="/api/mindmate/seminar/unread-summary")
+    request.state = SimpleNamespace(request_id=None)
+    request.headers = {}
+
+    with caplog.at_level("DEBUG"):
+        response = await http_exception_handler(
+            request,
+            HTTPException(status_code=429, detail="Too many requests."),
+        )
+
+    assert response.status_code == 429
+    assert not any(record.levelno >= 30 and "Too many requests" in record.getMessage() for record in caplog.records)
 
 
 def _app_with_selective_gzip() -> FastAPI:

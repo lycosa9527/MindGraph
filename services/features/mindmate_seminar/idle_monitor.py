@@ -32,8 +32,14 @@ from services.features.mindmate_seminar.redis_keys import (
 from services.infrastructure.monitoring.ws_metrics import record_ws_idle_monitor_cycle
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, REDIS_ERRORS
+from services.utils.infra_outage_log import (
+    is_transient_connect_error,
+    log_transient_failure,
+    log_transient_recovery,
+)
 
 logger = logging.getLogger(__name__)
+_OUTAGE_KEY = "mindmate.seminar_idle"
 
 
 class _IdleMonitorState:
@@ -59,9 +65,22 @@ async def drop_orphan_mindmate_seminar_idle_score(code: str) -> None:
                 return
             await redis.delete(meta_key)
         await redis.zrem(idle_scores_key(), norm)
+        log_transient_recovery(
+            logger,
+            _OUTAGE_KEY,
+            "[MindmateSeminarIdle] Redis recovered",
+        )
         logger.info("[MindmateSeminarIdle] dropped orphan score code=%s", norm)
     except REDIS_ERRORS as exc:
-        logger.warning("[MindmateSeminarIdle] orphan score drop failed code=%s: %s", norm, exc)
+        if is_transient_connect_error(exc):
+            log_transient_failure(
+                logger,
+                _OUTAGE_KEY,
+                "[MindmateSeminarIdle] orphan score drop deferred; Redis unreachable",
+                exc,
+            )
+        else:
+            logger.warning("[MindmateSeminarIdle] orphan score drop failed code=%s: %s", norm, exc)
 
 
 async def _evaluate_code(code: str) -> None:

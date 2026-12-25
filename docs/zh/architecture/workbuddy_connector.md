@@ -30,7 +30,7 @@ Complete 保留 `diagramId` 和 `type`，允许列表包含 `/my-library`、`/l/
 
 工具按 `user_id` + 成果库范围解析桌面画布所有者。所有者 WebSocket 可以在另一个 Uvicorn worker 上：Redis 在线标记即可。每次只向所有者标签页发一条 `workbuddy_canvas_command`（本 worker 走 Kitty WS，否则走 desktop-wake SSE），标签页立刻应用，旁边打开的画布马上能看到变化。ack 写入 Redis，并经 Kitty 控制通道回传。标签页按 `command_id` 去重，重试不会应用两次。练习等锁由标签页执行。
 
-`read_diagram` 向所有者标签页请求实时快照：节点 UUID、类型、能力、选区、拖拽练习空白/芯片、学习单状态、生成来源和保存状态。拖拽练习、演示、作业、写锁或外来协作锁处于活动时，节点编辑会被拒绝。协作访客不能启动 AI。讲解等到节点文本确认之后。
+`read_diagram` 向所有者标签页请求实时快照：节点 UUID、按图示类型标注的角色（如 `similarity`、`left_difference`、`cause`）、双气泡 / 复流程 / 桥形图的 `groups`、类型、能力、选区、拖拽练习空白/芯片、学习单状态、生成来源和保存状态。`add_node` / `insert_action` 需要传入该类型的 `insert`（`similarity`、`difference`、`left_difference`、`cause`、`leaf` 等）。拖拽练习、演示、作业、写锁或外来协作锁处于活动时，节点编辑会被拒绝。协作访客不能启动 AI。讲解等到节点文本确认之后。
 
 后端日志对所有者等待、画布命令结果、画布 ack 超时、REST 失败和交接签发错误使用 `[WorkBuddy]` 前缀。令牌和账号手机号不会被记录。所有者标签页对 WorkBuddy 命令弹出原生成功和锁失败 toast。保存、导出和格式刷保留其现有画布 toast。
 

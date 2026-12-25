@@ -100,10 +100,15 @@ from services.online_collab.redis.online_collab_redis_scripts import (
 )
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import REDIS_ERRORS
+from services.utils.infra_outage_log import (
+    log_retryable_infra_warning,
+    log_transient_recovery,
+)
 from services.utils.typing_helpers import redis_hset_mapping
 from utils.db.session_open import system_rls_session, user_rls_session
 
 logger = logging.getLogger(__name__)
+_SESSION_META_OUTAGE_KEY = "mindmate.session_meta"
 
 # Host End and a school-dashboard close both tell the room the seminar ended.
 _SESSION_ENDED_BY_ACTOR_REASONS = frozenset({"owner", "single_host", "school_admin"})
@@ -1053,8 +1058,21 @@ class MindmateSeminarManager:
         try:
             raw = await redis.hgetall(session_meta_key(normalize_collab_code(code)))
         except REDIS_ERRORS as exc:
-            logger.warning("[MindmateSeminar] session meta read failed code=%s: %s", code, exc)
+            log_retryable_infra_warning(
+                logger,
+                _SESSION_META_OUTAGE_KEY,
+                "[MindmateSeminar] session meta read deferred; Redis unreachable",
+                "[MindmateSeminar] session meta read failed code=%s: %s",
+                exc,
+                code,
+                exc,
+            )
             return {}
+        log_transient_recovery(
+            logger,
+            _SESSION_META_OUTAGE_KEY,
+            "[MindmateSeminar] session meta read recovered",
+        )
         if not raw:
             return {}
         out: Dict[str, str] = {}

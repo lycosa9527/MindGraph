@@ -17,6 +17,7 @@ import { getMindMapCollapsedPaths, isMindMapPathCollapsed } from '@/stores/diagr
 import type { DiagramType } from '@/types'
 
 import { runWorkbuddyChromeCommand } from './workbuddyCanvasChrome'
+import { runWorkbuddyDelete } from './workbuddyCanvasDelete'
 import { WORKBUDDY_NODE_EDIT_COMMANDS, refuseWorkbuddyCanvasGate } from './workbuddyCanvasGates'
 import { runWorkbuddyInsert } from './workbuddyCanvasInsert'
 import { resolveWorkbuddyNode, resolveWorkbuddyNodes } from './workbuddyCanvasLookup'
@@ -91,15 +92,30 @@ async function dispatchWorkbuddyCanvasCommand(
   }
 
   if (name === 'insert_action' || name === 'add_node') {
-    const insertId = str(params, 'insert', 'insert_id') || 'child'
+    const insertId = str(params, 'insert', 'insert_id', 'category', 'role')
     return runWorkbuddyInsert(insertId, params)
   }
 
   if (name === 'update_node' || name === 'update_center' || name === 'set_secondary_text') {
+    const side = str(params, 'side', 'node_id')
+    const spokenCenter = str(params, 'node')
+    let centerTarget: Record<string, unknown> = {
+      node_id: 'topic',
+      node: spokenCenter || undefined,
+    }
+    if (store.type === 'double_bubble_map') {
+      if (side === 'right' || side === 'right-topic' || side === 'right_topic') {
+        centerTarget = { node_id: 'right-topic' }
+      } else if (side === 'left' || side === 'left-topic' || side === 'left_topic') {
+        centerTarget = { node_id: 'left-topic' }
+      } else if (spokenCenter) {
+        centerTarget = { node: spokenCenter }
+      } else {
+        centerTarget = { node_id: 'left-topic' }
+      }
+    }
     const hit =
-      name === 'update_center'
-        ? resolveWorkbuddyNode({ node_id: 'topic', node: str(params, 'node') || undefined })
-        : resolveWorkbuddyNode(params)
+      name === 'update_center' ? resolveWorkbuddyNode(centerTarget) : resolveWorkbuddyNode(params)
     const text = str(params, 'new_text', 'text', 'secondary')
     if (!hit) return fail('node_not_found')
     if (!text) return fail('missing_text')
@@ -111,8 +127,7 @@ async function dispatchWorkbuddyCanvasCommand(
   if (name === 'delete_node') {
     const hit = resolveWorkbuddyNode(params)
     if (!hit) return fail('node_not_found')
-    store.removeNode(hit.id)
-    return ok({ node_id: hit.id })
+    return runWorkbuddyDelete(hit.id)
   }
 
   if (name === 'empty_node') {

@@ -32,11 +32,19 @@ from services.redis import keys as _keys
 from services.redis.redis_async_client import get_async_redis
 from services.redis.redis_client import _RedisCapabilities, is_redis_available
 from services.teacher_usage_stats import compute_and_upsert_user_usage_stats_async
-from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from services.redis.cache.redis_user_daily_token import record_tracked_daily_tokens
+from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
+from services.utils.infra_outage_log import (
+    log_database_loop_failure,
+    log_retryable_infra_warning,
+    log_transient_recovery,
+)
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
+_FLUSH_OUTAGE_KEY = "token_buffer.flush"
+_STREAM_OUTAGE_KEY = "token_buffer.stream_read"
+_DB_OUTAGE_KEY = "token_buffer.database"
 
 # Redis keys sourced from central registry.
 STREAM_KEY = _keys.TOKENS_STREAM
@@ -229,8 +237,16 @@ class RedisTokenBuffer:
                 logger.debug("[TokenBuffer] Flush worker cancelled")
                 break
             except REDIS_ERRORS + DATABASE_ERRORS as e:
-                logger.error("[TokenBuffer] Flush worker error: %s", e, exc_info=True)
+                log_database_loop_failure(
+                    logger,
+                    _FLUSH_OUTAGE_KEY,
+                    "[TokenBuffer] Flush deferred; infrastructure unreachable",
+                    "[TokenBuffer] Flush worker error",
+                    e,
+                )
                 await asyncio.sleep(5)
+            else:
+                log_transient_recovery(logger, _FLUSH_OUTAGE_KEY, "[TokenBuffer] Flush recovered")
 
         logger.debug("[TokenBuffer] Flush worker stopped")
 
@@ -306,9 +322,18 @@ class RedisTokenBuffer:
                 user_ids = {uid for r in written for uid in (r.get("user_id"),) if isinstance(uid, int)}
                 for uid in user_ids:
                     await compute_and_upsert_user_usage_stats_async(uid, db)
+                log_transient_recovery(logger, _DB_OUTAGE_KEY, "[TokenBuffer] Database recovered")
         except DATABASE_ERRORS as exc:
             if not committed:
-                logger.error("[TokenBuffer] Database unavailable, batch left pending: %s", exc)
+                log_retryable_infra_warning(
+                    logger,
+                    _DB_OUTAGE_KEY,
+                    "[TokenBuffer] Database unreachable, batch left pending",
+                    "[TokenBuffer] Database unavailable, batch left pending: %s",
+                    exc,
+                    exc,
+                    unexpected_level=logging.ERROR,
+                )
                 return 0
             logger.warning("[TokenBuffer] Post-commit processing failed: %s", exc)
         finally:
@@ -395,8 +420,18 @@ class RedisTokenBuffer:
                     raise
                 raw_entries = await self._read_stream_batch(count)
         except REDIS_ERRORS as exc:
-            logger.error("[TokenBuffer] Redis stream read failed: %s: %s", type(exc).__name__, exc)
+            log_retryable_infra_warning(
+                logger,
+                _STREAM_OUTAGE_KEY,
+                "[TokenBuffer] Redis stream read deferred; Redis unreachable",
+                "[TokenBuffer] Redis stream read failed: %s: %s",
+                exc,
+                type(exc).__name__,
+                exc,
+                unexpected_level=logging.ERROR,
+            )
             return []
+        log_transient_recovery(logger, _STREAM_OUTAGE_KEY, "[TokenBuffer] Redis stream recovered")
 
         records = []
         poison: List[Tuple[Any, str]] = []

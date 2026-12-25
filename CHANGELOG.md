@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.296] - 2026-12-25
+
+> **A Redis or Postgres stall logs once and returns 503. WorkBuddy can insert and delete nodes by diagram type on the live canvas.**
+
+### Added
+
+- **WorkBuddy 图示插入** — `add_node` / `insert_action` take `insert` for the open diagram: `similarity` / `difference`, `cause` / `effect`, `branch` / `leaf`, `part` / `subpart`, `step` / `substep`, `pair`, or mind-map `child` / `sibling`. `read_diagram` returns node `role` and compare/cause/analogy `groups`.
+
+### Fixed
+
+- **基础设施中断** — Redis and Postgres connect timeouts no longer dump a traceback on every retry. Background loops, notify/chat fan-out, LiveSpec flush, and request handlers log the first failure, remind every 5 minutes, and emit one recovery line. An unhandled connect timeout returns 503.
+- **429 日志** — Rate-limit rejections warn once per identifier. The HTTP 429 handler no longer repeats that warning.
+- **Word 加载项** — `/word-addin/` no longer crashes on Starlette `MutableHeaders` when clearing `X-Frame-Options`.
+- **WorkBuddy 画布** — Live node edits stay on one owner-tab command across workers. Delete follows the canvas toolbar for thinking maps. Double-bubble library titles use both topic nodes.
+
+### Tests
+
+- [`tests/test_infra_outage_log.py`](tests/test_infra_outage_log.py), [`tests/services/test_public_static_middleware.py`](tests/services/test_public_static_middleware.py), [`tests/test_security_production_hardening.py`](tests/test_security_production_hardening.py), and [`frontend/tests/workbuddyDiagramSpecific.spec.ts`](frontend/tests/workbuddyDiagramSpecific.spec.ts) cover outage throttling, Word add-in headers, and diagram-specific WorkBuddy insert/delete.
+
 ## [5.180.295] - 2026-12-25
 
 > **MindMate history can read the backup Dify server when that host upgrades HTTP to HTTPS.**

@@ -172,7 +172,7 @@ async def check_endpoint_rate_limit(
     Check rate limit for expensive endpoints.
 
     Args:
-        endpoint_name: Name of the endpoint (for logging)
+        endpoint_name: Name of the endpoint (for the limiter category)
         identifier: Rate limit identifier (user ID or IP)
         max_requests: Maximum requests allowed in window
         window_seconds: Time window in seconds
@@ -180,10 +180,9 @@ async def check_endpoint_rate_limit(
     Raises:
         HTTPException: If rate limit exceeded
     """
-    logger = logging.getLogger(__name__)
     rate_limiter = RedisRateLimiter()
 
-    is_allowed, count, error_msg = await rate_limiter.check_and_record(
+    is_allowed, _count, error_msg = await rate_limiter.check_and_record(
         category=f"api_{endpoint_name}",
         identifier=identifier,
         max_attempts=max_requests,
@@ -191,13 +190,6 @@ async def check_endpoint_rate_limit(
     )
 
     if not is_allowed:
-        logger.warning(
-            "Rate limit exceeded for %s: %s (%s/%s requests)",
-            endpoint_name,
-            identifier,
-            count,
-            max_requests,
-        )
         raise HTTPException(status_code=429, detail=f"Too many requests. {error_msg}")
 
 
