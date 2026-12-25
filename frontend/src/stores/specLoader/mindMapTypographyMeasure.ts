@@ -2,11 +2,11 @@
  * Mind-map DOM measurements when node style overrides font size/family/weight.
  * Used by learning-sheet hidden nodes and custom-styled branches.
  */
+import { MIND_MAP_GEOMETRY, mindMapBranchFontSize } from '@/config/mindMapGeometry'
 import {
-  MIND_MAP_GEOMETRY,
-  mindMapBranchFontSize,
-  mindMapNodeHorizontalExtra,
-} from '@/config/mindMapGeometry'
+  mindMapLayoutHorizontalExtra,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import type { NodeStyle } from '@/types'
 import { measureMindMapBranchPaintedBlockPx } from '@/utils/mindMapTextWrap'
 import type { NodeShape } from '@/utils/nodeShapeStyle'
@@ -62,7 +62,6 @@ function measureOpts(typography?: MindMapMeasureTypography, fontWeight = 'normal
 
 const TOPIC_CJK_REGEX =
   /[\u4E00-\u9FFF\u3400-\u4DBF\uF900-\uFAFF\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF]/g
-const TOPIC_BASE_MAX_TEXT_WIDTH = 300
 
 export function hasCustomMindMapTypography(typography?: MindMapMeasureTypography): boolean {
   return Boolean(typography?.fontSize ?? typography?.fontFamily ?? typography?.fontWeight)
@@ -81,12 +80,14 @@ export function estimateNodeWidthWithTypography(
   typography?: MindMapMeasureTypography,
   shape?: NodeShape | null
 ): number {
-  if (!text) return MIND_MAP_GEOMETRY.minWidth
+  const layout = readMindMapLayoutForMeasure()
+  if (!text) return layout.minWidth
   const branchFontSize = resolveBranchFontSize(nodeId, typography)
-  const nodeHorizontalExtra = mindMapNodeHorizontalExtra(
-    resolveShapeFromMeasureStyle(typography, shape)
+  const nodeHorizontalExtra = mindMapLayoutHorizontalExtra(
+    resolveShapeFromMeasureStyle(typography, shape),
+    layout
   )
-  const minNodeWidth = MIND_MAP_GEOMETRY.minWidth
+  const minNodeWidth = layout.minWidth
   const weight = resolveMeasureFontWeight(typography, 'normal')
 
   const block = measureMindMapBranchPaintedBlockPx(text, branchFontSize, {
@@ -101,31 +102,30 @@ export function estimateTopicNodeWidthWithTypography(
   typography?: MindMapMeasureTypography,
   shape?: NodeShape | null
 ): number {
-  if (!text) return MIND_MAP_GEOMETRY.minWidth
+  const layout = readMindMapLayoutForMeasure()
+  if (!text) return layout.minWidth
   const topicFontSize = resolveTopicFontSize(typography)
-  const topicHorizontalExtra = mindMapNodeHorizontalExtra(
-    resolveShapeFromMeasureStyle(typography, shape)
+  const topicHorizontalExtra = mindMapLayoutHorizontalExtra(
+    resolveShapeFromMeasureStyle(typography, shape),
+    layout
   )
-  const minTopicWidth = MIND_MAP_GEOMETRY.minWidth
+  const minTopicWidth = layout.minWidth
   const fontWeight = resolveMeasureFontWeight(typography, 'bold')
+  const topicWrap = layout.topicWrap
 
   if (typeof document === 'undefined') {
     const cjkMatches = text.match(TOPIC_CJK_REGEX)
     const cjkCount = cjkMatches ? cjkMatches.length : 0
     const otherCount = text.length - cjkCount
     const rawWidth = cjkCount * 19 + otherCount * 11
-    return Math.max(
-      minTopicWidth,
-      Math.min(rawWidth, TOPIC_BASE_MAX_TEXT_WIDTH) + topicHorizontalExtra
-    )
+    return Math.max(minTopicWidth, Math.min(rawWidth, topicWrap) + topicHorizontalExtra)
   }
 
   const painted = measurePaintedTopicBlock(text, topicFontSize, fontWeight, typography?.fontFamily)
   if (painted) return Math.max(minTopicWidth, painted.width + topicHorizontalExtra)
 
   const fullWidth = measureTextWidth(text, topicFontSize, measureOpts(typography, fontWeight))
-  const effectiveTextWidth =
-    fullWidth > TOPIC_BASE_MAX_TEXT_WIDTH ? TOPIC_BASE_MAX_TEXT_WIDTH : fullWidth
+  const effectiveTextWidth = fullWidth > topicWrap ? topicWrap : fullWidth
 
   return Math.max(minTopicWidth, effectiveTextWidth + topicHorizontalExtra)
 }
@@ -134,38 +134,34 @@ export function estimateTopicNodeHeightWithTypography(
   text: string,
   typography?: MindMapMeasureTypography
 ): number {
-  if (!text) return MIND_MAP_GEOMETRY.minHeight
+  const layout = readMindMapLayoutForMeasure()
+  if (!text) return layout.minHeight
   const topicFontSize = resolveTopicFontSize(typography)
   const fontWeight = resolveMeasureFontWeight(typography, 'bold')
-  const paddingY = MIND_MAP_GEOMETRY.paddingY * 2
+  const paddingY = layout.paddingY * 2
   const borderY = MIND_MAP_GEOMETRY.borderWidth * 2
   const painted = diagramLabelLikelyNeedsRenderedMeasure(text)
     ? null
     : measurePaintedTopicBlock(text, topicFontSize, fontWeight, typography?.fontFamily)
   if (painted) {
-    return Math.max(MIND_MAP_GEOMETRY.minHeight, Math.round(painted.height + paddingY + borderY))
+    return Math.max(layout.minHeight, Math.round(painted.height + paddingY + borderY))
   }
   if (diagramLabelLikelyNeedsRenderedMeasure(text)) {
-    const contentH = measureRenderedDiagramLabelHeight(
-      text,
-      topicFontSize,
-      TOPIC_BASE_MAX_TEXT_WIDTH,
-      {
-        fontWeight,
-        fontFamily: typography?.fontFamily,
-      }
-    )
-    return Math.max(MIND_MAP_GEOMETRY.minHeight, Math.ceil(contentH + paddingY + borderY))
+    const contentH = measureRenderedDiagramLabelHeight(text, topicFontSize, layout.topicWrap, {
+      fontWeight,
+      fontFamily: typography?.fontFamily,
+    })
+    return Math.max(layout.minHeight, Math.ceil(contentH + paddingY + borderY))
   }
 
   const { height: textHeight } = measureTextDimensions(text, topicFontSize, {
     fontWeight,
     fontFamily: typography?.fontFamily,
-    maxWidth: TOPIC_BASE_MAX_TEXT_WIDTH,
+    maxWidth: layout.topicWrap,
     paddingX: 0,
     paddingY: 0,
   })
   const lineHeight = Math.ceil(topicFontSize * 1.25)
   const numLines = Math.max(1, Math.ceil(textHeight / lineHeight))
-  return Math.max(MIND_MAP_GEOMETRY.minHeight, numLines * lineHeight + paddingY + borderY)
+  return Math.max(layout.minHeight, numLines * lineHeight + paddingY + borderY)
 }

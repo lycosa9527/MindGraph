@@ -5,7 +5,7 @@
  * Fixed font size; circles grown from text. Topics wrap at the shared column width.
  * Uses mindmap branch color palette for each context (like double bubble map).
  */
-import { DEFAULT_CONTEXT_RADIUS } from '@/composables/diagrams/layoutConfig'
+import { circleMapMinContextRadius } from '@/config/thinkingMapLayoutOverrides'
 import { mirrorString, mirrorStringList, readSecondaryMirror } from '@/diagramBilingual/mirror'
 import type { Connection, DiagramNode, MindMapAdornmentsByPath } from '@/types'
 import {
@@ -77,7 +77,7 @@ export function recalculateCircleMapLayout(
   const circleContexts = contextNodes.filter((node) => node.style?.nodeShape !== 'underline')
   let uniformContextROverride: number | undefined
   if (circleContexts.length > 0) {
-    let maxR = DEFAULT_CONTEXT_RADIUS
+    let maxR = circleMapMinContextRadius()
     for (const node of circleContexts) {
       const nodeStyle = node.style
       const textR =

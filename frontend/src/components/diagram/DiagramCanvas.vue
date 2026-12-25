@@ -39,6 +39,7 @@ import {
   WorksheetCompareSourcesMissingError,
   captureWorksheetComparePair,
 } from '@/composables/canvas/worksheetCompareCapture'
+import { useCanvasClipboardEvents } from '@/composables/canvasPage/useCanvasClipboardEvents'
 import {
   type FloatingToolbarSize,
   formatBrushActive,
@@ -105,7 +106,6 @@ import {
 } from '@/composables/mindMap/useLearningSheetCustomMode'
 import { useMindMapCanvasVisuals } from '@/composables/mindMap/useMindMapCanvasVisuals'
 import { useMindMapConnectorDebugLog } from '@/composables/mindMap/useMindMapConnectorDebugLog'
-import { useMindMapMultiLinePaste } from '@/composables/mindMap/useMindMapMultiLinePaste'
 import {
   diagramPresentationReadOnlyRef,
   resolvePresentationTeleportTarget,
@@ -132,7 +132,6 @@ import {
 import { LEARNING_SHEET_HAMMER_CURSOR } from '@/config/learningSheetCursor'
 import { DEFAULT_PRESENTATION_HIGHLIGHTER_COLOR } from '@/config/presentationHighlighter'
 import { useCanvasExportStore } from '@/stores/canvasExport'
-import { isDiagramPresentationReadOnly } from '@/stores/diagram/presentationReadOnlyGuard'
 import { usePanelsStore } from '@/stores/panels'
 import { usePresentationPointerStore } from '@/stores/presentationPointer'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
@@ -453,19 +452,11 @@ useMindMapConnectorDebugLog({
   screenToFlowCoordinate,
 })
 
-const { handlePaste: handleMindMapMultiLinePaste } = useMindMapMultiLinePaste()
-
-function onCanvasPaste(event: ClipboardEvent): void {
-  if (isDiagramPresentationReadOnly(diagramStore)) return
-  if (diagramStore.canPaste) {
-    event.preventDefault()
-    const anchor = diagramStore.selectedNodes[0]
-    diagramStore.pasteClipboardAt({ anchorNodeId: anchor })
-    return
-  }
-  if (!useMindMapV2.value) return
-  handleMindMapMultiLinePaste(event)
-}
+useCanvasClipboardEvents({
+  ownsClipboard: () => !props.browseMode && !toValue(diagramStore.isReadonly),
+  enabled: () =>
+    !props.browseMode && !toValue(diagramStore.isReadonly) && !presentationDiagramEditLocked.value,
+})
 
 const { isPickActive: isLearningSheetPickActive } = useLearningSheetCustomMode()
 const hammerPickCursor = LEARNING_SHEET_HAMMER_CURSOR
@@ -1091,7 +1082,6 @@ defineExpose({
     @pointerdown="rememberFollowNodePointer"
     @pointerup="dismissFollowNodeSelection"
     @contextmenu.capture="handleContextMenuEvent"
-    @paste.capture="onCanvasPaste"
   >
     <div
       ref="vueFlowWrapper"

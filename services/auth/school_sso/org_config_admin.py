@@ -9,17 +9,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import Organization
 from models.domain.school_sso import OrganizationSchoolSsoConfig
+from services.auth.school_sso.oauth_pkce import oauth_redirect_uri
 from services.auth.school_sso.org_config import (
     https_oauth_url,
     load_org_sso_row,
     load_org_sso_row_by_slug,
     normalize_school_sso_slug,
 )
-from services.auth.school_sso.portal import (
-    school_callback_url,
-    school_jump_url,
-    school_sso_public_origin,
-)
+from services.auth.school_sso.portal import school_jump_url, school_sso_public_origin
 
 
 class SchoolSsoConfigError(ValueError):
@@ -41,7 +38,7 @@ def admin_sso_payload(
     slug = normalize_school_sso_slug(current.slug)
     origin = school_sso_public_origin(request_base)
     login_url = school_jump_url(origin, f"/sso/{slug}", oauth_start=True) if slug else ""
-    callback_url = school_callback_url(origin, slug) if slug else ""
+    callback_url = oauth_redirect_uri(origin, slug) if slug else ""
     return {
         "organization_id": int(organization_id),
         "enabled": bool(current.enabled),
@@ -82,7 +79,7 @@ async def save_org_sso_config(
 
     enabled = bool(payload.get("enabled"))
     slug = normalize_school_sso_slug(str(payload.get("slug") or ""))
-    if enabled and not slug:
+    if (enabled or str(payload.get("slug") or "").strip()) and not slug:
         raise SchoolSsoConfigError("slug_invalid")
     if slug:
         taken = await load_org_sso_row_by_slug(db, slug)

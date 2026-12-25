@@ -137,6 +137,12 @@ def test_skill_prefers_self_contained_course_html() -> None:
     assert "insert=difference" in live
     assert "left_difference" in live
     assert "node_id" in live
+    assert "node_ids" in live
+    assert "parent_id" in live
+    assert "node_ambiguous" in live
+    assert "expected_rev" in live
+    assert "stale_snapshot" in live
+    assert "read-your-writes" in live
 
 
 def test_skill_starts_interactive_diagrams_from_teacher_handout() -> None:

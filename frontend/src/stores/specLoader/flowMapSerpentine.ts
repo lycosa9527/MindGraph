@@ -3,13 +3,8 @@
  * After five steps the next step sits under the last one and the row
  * runs back the other way. The following row turns again.
  */
-import {
-  FLOW_MAP_ROW_GAP,
-  FLOW_MAP_STEPS_PER_ROW,
-  FLOW_MIN_STEP_SPACING,
-  FLOW_SUBSTEP_OFFSET_X,
-  FLOW_SUBSTEP_SPACING,
-} from '@/composables/diagrams/layoutConfig'
+import { FLOW_SUBSTEP_OFFSET_X, FLOW_SUBSTEP_SPACING } from '@/composables/diagrams/layoutConfig'
+import { readFlowMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import type { Connection, DiagramNode } from '@/types'
 import { FLOW_TOPIC_NODE_ID } from '@/utils/flowMapIdentity'
 import { type SerpentineSlot, placeSerpentine, serpentineSlot } from '@/utils/layout/serpentine'
@@ -44,7 +39,10 @@ const TOPIC_TO_FIRST_STEP: FlowEdgePorts = {
   targetHandle: 'left',
 }
 
-export function flowStepSlot(index: number, perRow = FLOW_MAP_STEPS_PER_ROW): SerpentineSlot {
+export function flowStepSlot(
+  index: number,
+  perRow = readFlowMapLayout().stepsPerRow
+): SerpentineSlot {
   return serpentineSlot(index, perRow)
 }
 
@@ -87,8 +85,8 @@ export function placeFlowSerpentine(
   groups: readonly FlowSerpentineBox[],
   originX: number,
   firstRowCenterY: number,
-  columnGap = FLOW_MIN_STEP_SPACING,
-  rowGap = FLOW_MAP_ROW_GAP
+  columnGap = readFlowMapLayout().stepGap,
+  rowGap = readFlowMapLayout().rowGap
 ): FlowSerpentinePlacement[] {
   const cells = groups.map((group) => ({
     width: group.footprintWidth,
@@ -97,7 +95,7 @@ export function placeFlowSerpentine(
   }))
   return placeSerpentine(
     cells,
-    FLOW_MAP_STEPS_PER_ROW,
+    readFlowMapLayout().stepsPerRow,
     originX,
     firstRowCenterY,
     columnGap,
@@ -117,9 +115,13 @@ export function placeFlowSerpentine(
 }
 
 /** Ports for the arrow that joins two consecutive steps on a horizontal flow. */
-export function flowSerpentineStepPorts(sourceIndex: number, targetIndex: number): FlowEdgePorts {
-  const from = flowStepSlot(sourceIndex)
-  const to = flowStepSlot(targetIndex)
+export function flowSerpentineStepPorts(
+  sourceIndex: number,
+  targetIndex: number,
+  perRow = readFlowMapLayout().stepsPerRow
+): FlowEdgePorts {
+  const from = flowStepSlot(sourceIndex, perRow)
+  const to = flowStepSlot(targetIndex, perRow)
   if (from.row !== to.row) {
     // Step out past the outer side, drop, then come back into the next step.
     if (from.direction === 'ltr') {
@@ -157,7 +159,10 @@ export function flowSerpentineStepPorts(sourceIndex: number, targetIndex: number
  * Point main-flow arrows along the serpentine. Substep branches are left alone.
  * Vertical flows stay top-to-bottom.
  */
-export function createFlowHandleResolver(nodes: DiagramNode[]): (edge: Connection) => Connection {
+export function createFlowHandleResolver(
+  nodes: DiagramNode[],
+  perRow = readFlowMapLayout().stepsPerRow
+): (edge: Connection) => Connection {
   const topic = nodes.find((node) => node.id === FLOW_TOPIC_NODE_ID || node.type === 'topic')
   const steps = orderFlowStepNodes(nodes)
   if (resolveFlowMapOrientation(topic, steps) === 'vertical') return (edge) => edge
@@ -170,6 +175,6 @@ export function createFlowHandleResolver(nodes: DiagramNode[]): (edge: Connectio
     if (edge.source === topic?.id) return { ...edge, ...TOPIC_TO_FIRST_STEP }
     const source = slots.get(edge.source)
     if (source === undefined) return edge
-    return { ...edge, ...flowSerpentineStepPorts(source, target) }
+    return { ...edge, ...flowSerpentineStepPorts(source, target, perRow) }
   }
 }

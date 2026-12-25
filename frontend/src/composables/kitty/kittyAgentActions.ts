@@ -7,6 +7,7 @@ import {
   rememberWorkbuddyCommandAck,
 } from '@/composables/workbuddy/workbuddyCanvasAck'
 import { executeWorkbuddyCanvasCommand } from '@/composables/workbuddy/workbuddyCanvasCommands'
+import { workbuddyLiveSnapshot } from '@/composables/workbuddy/workbuddyCanvasSnapshot'
 import { isAiContentLevelId } from '@/config/aiContentLevels'
 import { useDiagramStore } from '@/stores'
 import { useAiContentLevelStore } from '@/stores/aiContentLevel'
@@ -108,6 +109,7 @@ export function executeKittyAgentAction(action: string, params: Record<string, u
         error?: string
         message?: string
         result?: Record<string, unknown>
+        snapshot?: Record<string, unknown>
       }): void => {
         if (!commandId) return
         const sender = useKittySessionStore().getMutationAckSender()
@@ -119,6 +121,7 @@ export function executeKittyAgentAction(action: string, params: Record<string, u
           error: result.error,
           message: result.message,
           result: result.result,
+          snapshot: result.snapshot,
         })
       }
       const prior = commandId ? recallWorkbuddyCommandAck(commandId) : null
@@ -137,7 +140,13 @@ export function executeKittyAgentAction(action: string, params: Record<string, u
           sendAck(result)
         })
         .catch(() => {
-          const failed = { ok: false, error: 'command_failed' }
+          let snapshot: Record<string, unknown> | undefined
+          try {
+            snapshot = workbuddyLiveSnapshot()
+          } catch {
+            snapshot = undefined
+          }
+          const failed = { ok: false, error: 'command_failed', snapshot }
           if (commandId) rememberWorkbuddyCommandAck(commandId, failed)
           sendAck(failed)
         })

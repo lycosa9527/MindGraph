@@ -2,11 +2,16 @@
  * Showcase preview sessions must not touch the editor Pinia diagram store.
  * Also covers new-canvas: leftover editor data must yield to loadDefaultTemplate.
  */
+import { createApp, h } from 'vue'
+
 import { createPinia, setActivePinia } from 'pinia'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { eventBus } from '@/composables/core/useEventBus'
+import { DiagramSessionKey } from '@/composables/diagram/useDiagramSession'
+import { readMindMapLayoutForMeasure } from '@/config/mindMapLayoutOverrides'
+import { readFlowMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import {
   asDiagramSession,
   createDiagramSession,
@@ -68,6 +73,42 @@ describe('diagram session isolation (Showcase vs editor)', () => {
     expect(JSON.stringify(editor.data)).toBe(editorSnapshot)
     expect(editor.isReadonly).toBe(false)
 
+    preview.dispose()
+  })
+
+  it('keeps preview flow rows and turning arrows independent of the editor', () => {
+    const spec = { title: 'Flow', steps: ['One', 'Two', 'Three', 'Four'] }
+    const editor = useDiagramStore()
+    editor.loadFromSpec(spec, 'flow_map')
+    const preview = asDiagramSession(createDiagramSession({ mode: 'readonly' }))
+    preview.loadFromSpec({ ...spec, _diagram_layout: { stepsPerRow: 2 } }, 'flow_map')
+
+    const steps = preview.vueFlowNodes.filter((node) => node.type === 'flow')
+    expect(steps).toHaveLength(4)
+    expect(steps[1].position.y).toBe(steps[0].position.y)
+    expect(steps[2].position.y).toBeGreaterThan(steps[1].position.y)
+    const turn = preview.vueFlowEdges.find((edge) => edge.target === steps[2].id)
+    expect(turn?.targetHandle).toBe('right-target')
+    expect(readFlowMapLayout().stepsPerRow).toBe(5)
+    preview.dispose()
+  })
+
+  it('reads the injected layout when painting preview nodes', () => {
+    const preview = asDiagramSession(
+      createDiagramSession({ mode: 'readonly', mindMapCanvasMode: 'v2' })
+    )
+    const app = createApp(() => h('span'))
+    app.provide(DiagramSessionKey, preview)
+    preview.loadFromSpec(
+      { title: 'Flow', steps: ['One'], _diagram_layout: { stepWrap: 150 } },
+      'flow_map'
+    )
+    expect(app.runWithContext(readFlowMapLayout).stepWrap).toBe(150)
+    preview.loadFromSpec(
+      { topic: 'Topic', branches: [], _mindmap_layout: { branchWrap: 90 } },
+      'mindmap'
+    )
+    expect(app.runWithContext(readMindMapLayoutForMeasure).branchWrap).toBe(90)
     preview.dispose()
   })
 

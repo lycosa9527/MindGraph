@@ -88,7 +88,7 @@ export const MIND_MAP_SHORTCUT_GUIDE_ROWS: MindMapShortcutGuideRow[] = [
   },
 ]
 
-/** Row ids that must have matching keyboard handlers in useCanvasPageEditorShortcuts. */
+/** Row ids that must have matching keyboard or clipboard handlers on the canvas editor. */
 export const MIND_MAP_SHORTCUT_GUIDE_WIRED_ROW_IDS = [
   'tab',
   'enter',

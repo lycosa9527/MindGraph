@@ -935,7 +935,7 @@ class LanguagePreferencesUpdate(BaseModel):
         return stripped
 
 
-_V3_RIBBON_TABS = frozenset(("file", "edit", "ai", "teaching", "research"))
+_V3_RIBBON_TABS = frozenset(("file", "edit", "ai", "teaching", "research", "advanced"))
 _V3_RIBBON_TAB_ALIASES = {
     "home": "edit",
     "draw": "edit",
@@ -971,7 +971,7 @@ class DiagramPreferencesUpdate(BaseModel):
     v3_ribbon_tab: Optional[str] = Field(
         None,
         max_length=16,
-        description="Last V3 ribbon tab (file|edit|ai|teaching|research)",
+        description="Last V3 ribbon tab (file|edit|ai|teaching|research|advanced)",
     )
     classroom_remote_visible: Optional[bool] = Field(
         None,
@@ -1017,7 +1017,7 @@ class DiagramPreferencesUpdate(BaseModel):
         stripped = value.strip().lower()
         stripped = _V3_RIBBON_TAB_ALIASES.get(stripped, stripped)
         if stripped not in _V3_RIBBON_TABS:
-            raise ValueError("v3_ribbon_tab must be file, edit, ai, teaching, or research")
+            raise ValueError("v3_ribbon_tab must be file, edit, ai, teaching, research, or advanced")
         return stripped
 
     @field_validator("quick_access_prompt_overrides")

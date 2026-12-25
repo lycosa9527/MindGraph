@@ -15,14 +15,18 @@ import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useThinkingMapImageFit } from '@/composables/diagram/useThinkingMapImageFit'
 import { useThinkingMapTypographyRemeasure } from '@/composables/diagram/useThinkingMapTypographyRemeasure'
 import {
-  BRACE_NODE_CONTENT_MAX_WIDTH,
-  BRACE_NODE_MAX_WIDTH,
   FLOW_TOPIC_NODE_MAX_WIDTH,
   MULTI_FLOW_TOPIC_LABEL_MAX_WIDTH,
 } from '@/composables/diagrams/layoutConfig'
 import { useNodeDimensions } from '@/composables/editor/useNodeDimensions'
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
 import { MIND_MAP_RAINBOW_TOPIC_COLORS } from '@/config/mindMapVibrantThemes'
+import {
+  braceMapContentMaxWidth,
+  braceMapWholeWrap,
+  readBraceMapLayout,
+  readMultiFlowMapLayout,
+} from '@/config/thinkingMapLayoutOverrides'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import { useLLMResultsStore } from '@/stores'
 import { isDiagramPresentationReadOnly } from '@/stores/diagram/presentationReadOnlyGuard'
@@ -166,7 +170,9 @@ const nodeStyle = computed(() => {
     fontWeight: style.fontWeight || defaultStyle.value.fontWeight || 'bold',
     fontStyle: style.fontStyle || 'normal',
     textDecoration: style.textDecoration || 'none',
-    padding: thinkingMapBoxPadding(true),
+    padding: isBraceMap.value
+      ? `${MIND_MAP_GEOMETRY.paddingY}px ${readBraceMapLayout().padX}px`
+      : thinkingMapBoxPadding(true),
     boxShadow: MIND_MAP_GEOMETRY.topicShadow,
     ...getBorderStyleProps(borderColor, borderWidth, borderStyle, {
       backgroundColor,
@@ -237,7 +243,7 @@ const nodeStyle = computed(() => {
     return {
       ...shapedStyle,
       width: 'fit-content',
-      maxWidth: `${BRACE_NODE_MAX_WIDTH}px`,
+      maxWidth: `${readBraceMapLayout().pillMaxWidth}px`,
     }
   }
 
@@ -271,9 +277,14 @@ const topicMaxWidth = computed(() => {
   const columnCeiling = isFlowMap.value
     ? flowPillContentMaxPx(FLOW_TOPIC_NODE_MAX_WIDTH)
     : isBraceMap.value
-      ? BRACE_NODE_CONTENT_MAX_WIDTH
+      ? braceMapContentMaxWidth()
       : undefined
-  return `${resolveThinkingMapDisplayMaxWidthPx(label, fontSize, MULTI_FLOW_TOPIC_LABEL_MAX_WIDTH, {
+  const wrapCap = isBraceMap.value
+    ? braceMapWholeWrap()
+    : diagramStore.type === 'multi_flow_map'
+      ? readMultiFlowMapLayout().eventWrap
+      : MULTI_FLOW_TOPIC_LABEL_MAX_WIDTH
+  return `${resolveThinkingMapDisplayMaxWidthPx(label, fontSize, wrapCap, {
     fontWeight,
     fontFamily,
     ...(columnCeiling != null ? { columnCeiling } : {}),

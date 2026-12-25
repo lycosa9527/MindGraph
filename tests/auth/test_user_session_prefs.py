@@ -154,6 +154,8 @@ def test_diagram_preferences_accepts_v3_ribbon_fields() -> None:
     assert learn.v3_ribbon_tab == "teaching"
     ai = DiagramPreferencesUpdate.model_validate({"v3_ribbon_tab": "ai"})
     assert ai.v3_ribbon_tab == "ai"
+    advanced = DiagramPreferencesUpdate.model_validate({"v3_ribbon_tab": "advanced"})
+    assert advanced.v3_ribbon_tab == "advanced"
 
 
 def test_diagram_preferences_accepts_classroom_remote_visible() -> None:

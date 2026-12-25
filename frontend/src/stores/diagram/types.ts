@@ -81,7 +81,6 @@ export interface DiagramContext {
   historyIndex: Ref<number>
   title: Ref<string>
   isUserEditedTitle: Ref<boolean>
-  copiedNodes: Ref<DiagramNode[]>
   mindMapCurveExtentBaseline: Ref<MindMapCurveExtents | null>
   mindMapTopicActualWidth: Ref<number | null>
 

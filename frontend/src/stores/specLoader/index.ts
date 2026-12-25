@@ -6,6 +6,10 @@
  * This separates the spec-to-data conversion logic from the store,
  * making it easier to maintain and test each diagram type independently.
  */
+import {
+  isThinkingMapLayoutType,
+  withThinkingMapLayoutScope,
+} from '@/config/thinkingMapLayoutOverrides'
 import { attachRemainingSecondary } from '@/diagramBilingual/attachRest'
 import type { MindMapCanvasMode } from '@/stores/ui'
 import type { DiagramType, NodeStyle } from '@/types'
@@ -119,6 +123,19 @@ export function loadSpecForDiagramType(
   diagramType: DiagramType,
   options?: LoadSpecForDiagramTypeOptions
 ): SpecLoaderResult {
+  if (isThinkingMapLayoutType(diagramType)) {
+    return withThinkingMapLayoutScope(diagramType, spec._diagram_layout, () =>
+      loadSpecForDiagramTypeInScope(spec, diagramType, options)
+    )
+  }
+  return loadSpecForDiagramTypeInScope(spec, diagramType, options)
+}
+
+function loadSpecForDiagramTypeInScope(
+  spec: Record<string, unknown>,
+  diagramType: DiagramType,
+  options?: LoadSpecForDiagramTypeOptions
+): SpecLoaderResult {
   let result: SpecLoaderResult
 
   // Check if this is a saved diagram (has nodes array)
@@ -149,7 +166,13 @@ export function loadSpecForDiagramType(
         // [...left, ...right] + distributeBranchesClockwise is not idempotent and
         // reshuffles branches on every library reload / first autosave URL sync.
         const laidOut = loadMindMapSpec(
-          { ...mindSpec, preserveLeftRight: true },
+          {
+            ...mindSpec,
+            preserveLeftRight: true,
+            _mindmap_layout: spec._mindmap_layout,
+            _mindmap_canvas: spec._mindmap_canvas,
+            _mindmap_diagram_style: spec._mindmap_diagram_style,
+          },
           { canvasMode: options?.mindMapCanvasMode }
         )
         result = {

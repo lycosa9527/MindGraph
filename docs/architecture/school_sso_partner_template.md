@@ -179,7 +179,7 @@ Authorization: Bearer 【access_token】
 
 成功时请返回 JSON，至少包含：
 
-- **稳定用户 id**：同一个人每次都一样。OpenID Connect 请用 `sub`。也可以用 `userId`、`user_id`、`userid`、`uid`、`id`、`accountId`、`account_id`。
+- **稳定用户 id**：同一个人每次都一样，不得重复分配，最长 128 个字符。OpenID Connect 请用 `sub`。也可以用 `userId`、`user_id`、`userid`、`uid`、`id`、`accountId`、`account_id`。
 - **姓名或昵称**：用于显示。我们只保存一个显示名，按这个顺序取第一个非空值：`name`、`nickname`、`preferred_username`、`realName`、`real_name`、`displayName`、`display_name`、`userName`、`username`、`nickName`。如果同时返回姓名和昵称，会优先使用 `name`。
 
 推荐示例：

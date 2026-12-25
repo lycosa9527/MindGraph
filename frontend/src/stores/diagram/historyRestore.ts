@@ -13,7 +13,6 @@ export function reconcileAfterHistoryRestore(ctx: DiagramContext): void {
     type,
     selectedNodes,
     selectedConnectionId,
-    copiedNodes,
     nodeDimensions,
     layoutRecalcTrigger,
     mindMapNodeWidths,
@@ -45,8 +44,6 @@ export function reconcileAfterHistoryRestore(ctx: DiagramContext): void {
   ) {
     selectedConnectionId.value = null
   }
-
-  copiedNodes.value = []
 
   nodeDimensions.value = {}
   for (const node of snapshot.nodes) {

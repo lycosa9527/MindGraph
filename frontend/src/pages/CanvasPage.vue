@@ -140,6 +140,7 @@ import { handleKittyAddNodeWithRecommendationsRequest } from '@/composables/kitt
 import { KITTY_CANVAS_OWNER_KEY } from '@/composables/kitty/kittyCanvasOwnerKey'
 import { registerKittyDiagramMutationBus } from '@/composables/kitty/registerKittyDiagramMutationBus'
 import { useKittyCanvasOwnerAgent } from '@/composables/kitty/useKittyCanvasOwnerAgent'
+import { useKittyDesktopCanvasWakeStream } from '@/composables/kitty/useKittyDesktopCanvasWakeStream'
 import { useKittyDesktopLiveSpecPublish } from '@/composables/kitty/useKittyDesktopLiveSpecPublish'
 import { useKittyDesktopLlmModelPublish } from '@/composables/kitty/useKittyDesktopLlmModelPublish'
 import { useKittyDesktopSelectionPublish } from '@/composables/kitty/useKittyDesktopSelectionPublish'
@@ -843,6 +844,10 @@ useKittyDesktopRemoteSync({
       }),
     updateContext: (ctx) => kittyCanvasOwner.kitty.updateContext(ctx),
   },
+})
+
+useKittyDesktopCanvasWakeStream({
+  enabled: kittyRemoteSyncEnabled,
 })
 
 useCanvasMouseButtonGuard()

@@ -3,6 +3,7 @@
  */
 import { computed, reactive } from 'vue'
 
+import { pasteCanvasClipboardFromSystem } from '@/composables/canvasPage/canvasClipboardEvents'
 import { useCanvasReset } from '@/composables/canvasPage/useCanvasReset'
 import { useCanvasToolbarApps } from '@/composables/canvasToolbar/useCanvasToolbarApps'
 import { useMindMapSideToolbarState } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
@@ -112,10 +113,9 @@ export function useMindMapRibbonActions() {
     diagramStore.cutSelectedNodes()
   }
 
-  function pasteAtSelection(): void {
-    if (!diagramStore.canPaste) return
+  async function pasteAtSelection(): Promise<void> {
     const anchor = diagramStore.selectedNodes[0]
-    diagramStore.pasteClipboardAt({ anchorNodeId: anchor })
+    await pasteCanvasClipboardFromSystem(diagramStore, { anchorNodeId: anchor })
   }
 
   function requestSave(folderId?: string): void {

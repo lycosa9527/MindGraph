@@ -88,7 +88,8 @@ export function bubbleMapChildrenRadius(
   halfWidth: number,
   halfHeight: number,
   topicToRingGap: number = BUBBLE_TOPIC_TO_RING_GAP,
-  pack?: BubbleRingPack
+  pack?: BubbleRingPack,
+  ringGap: number = RADIAL_NODE_GAP
 ): number {
   const packAsBox = pack?.packAsBox === true
   const circleLike = !packAsBox && halfWidth === halfHeight
@@ -97,7 +98,7 @@ export function bubbleMapChildrenRadius(
   const towardCenter = packAsBox ? effectiveR : Math.max(halfWidth, halfHeight)
   const topicPack = pack?.topicPackR ?? topicR
   const targetDistance = topicPack + towardCenter + topicToRingGap
-  const noOverlap = minRadiusForNoOverlap(nodeCount, effectiveR)
+  const noOverlap = minRadiusForNoOverlap(nodeCount, effectiveR, ringGap)
   return Math.max(targetDistance, noOverlap, RADIAL_MIN_RADIUS)
 }
 

@@ -1,6 +1,6 @@
 import { type Ref, nextTick, onUnmounted, ref, watch } from 'vue'
 
-import { MINDMAP_UNDERLINE_STROKE_WIDTH } from '@/config/mindMapGeometry'
+import { mindMapUnderlineStrokeWidth } from '@/config/mindMapLayoutOverrides'
 
 /** Match `.mind-map-add-overlay__btn` base size. */
 const ADD_HANDLE_SIZE = 16
@@ -63,7 +63,7 @@ export function useMindMapDirectionalAddPosition(options: {
     const anchorY = lineRect
       ? lineRect.top + lineRect.height / 2
       : isUnderline
-        ? rect.bottom - MINDMAP_UNDERLINE_STROKE_WIDTH / 2
+        ? rect.bottom - mindMapUnderlineStrokeWidth() / 2
         : cy
     const bottomTop =
       lineRect != null ? lineRect.bottom + UNDERLINE_BOTTOM_HANDLE_GAP + addHandleHalf : rect.bottom

@@ -27,13 +27,13 @@ export function parseVideoDuration(text: string): number | null {
   return ms > 0 && ms <= 8 * 3600_000 ? ms : null
 }
 
-export function editLectures(lessons: CenterLesson[]): EditableLecture[] {
+export function editLectures(lessons: CenterLesson[], firstSection = ''): EditableLecture[] {
   const groups: EditableLecture[] = []
   for (const lesson of lessons) {
-    if (!lesson.lecture_title) continue
     let group = groups[groups.length - 1]
-    if (!group || group.title !== lesson.lecture_title) {
-      group = { key: lesson.id, title: lesson.lecture_title, videos: [] }
+    const title = lesson.lecture_title?.trim() || group?.title || firstSection
+    if (!group || group.title !== title) {
+      group = { key: lesson.id, title, videos: [] }
       groups.push(group)
     }
     group.videos.push({

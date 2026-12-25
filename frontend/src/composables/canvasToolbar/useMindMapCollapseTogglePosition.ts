@@ -1,10 +1,12 @@
 import { type Ref, nextTick, onUnmounted, ref, watch } from 'vue'
 
 import { DEFAULT_NODE_WIDTH } from '@/composables/diagrams/layoutConfig'
-import { DEFAULT_MINDMAP_RANK_SEPARATION } from '@/composables/diagrams/layoutConfig'
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
-import { MINDMAP_UNDERLINE_STROKE_WIDTH } from '@/config/mindMapGeometry'
-import { mindMapConnectionAnchorY } from '@/config/mindMapGeometry'
+import {
+  mindMapLayoutConnectionAnchorY,
+  mindMapUnderlineStrokeWidth,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import { getMindMapVisibleCollapsedNodeIds } from '@/stores/diagram/mindMapCollapse'
 import type { Connection, DiagramNode, NodeStyle } from '@/types'
 import { mindMapNodeSide } from '@/utils/mindMapLocation'
@@ -147,7 +149,7 @@ function resolveToggleFlowPoint(
     diagramStyleId
   )
   const { w: pw, h: ph } = nodeFlowSize(parentId, parent, widths, heights)
-  const anchorY = mindMapConnectionAnchorY(parent.position.y, ph, parentShape)
+  const anchorY = mindMapLayoutConnectionAnchorY(parent.position.y, ph, parentShape)
   const parentOutX = isLeftBranch ? parent.position.x : parent.position.x + pw
 
   const childId = nearestChildId(parentId, connections, nodes, widths, heights, isLeftBranch)
@@ -160,9 +162,8 @@ function resolveToggleFlowPoint(
     const childInX = isLeftBranch ? child.position.x + cw : child.position.x
     toggleX = (parentOutX + childInX) / 2
   } else {
-    toggleX = isLeftBranch
-      ? parentOutX - DEFAULT_MINDMAP_RANK_SEPARATION / 2
-      : parentOutX + DEFAULT_MINDMAP_RANK_SEPARATION / 2
+    const rank = readMindMapLayoutForMeasure().rankSeparation
+    toggleX = isLeftBranch ? parentOutX - rank / 2 : parentOutX + rank / 2
   }
 
   return { toggleX, anchorY, parentOutX }
@@ -174,7 +175,7 @@ function domAnchorY(container: HTMLElement, nodeId: string, rect: DOMRect): numb
   const lineEl = isUnderline ? nodeEl?.querySelector('.mind-map-underline-line') : null
   const lineRect = lineEl?.getBoundingClientRect()
   if (lineRect) return lineRect.top + lineRect.height / 2
-  if (isUnderline) return rect.bottom - MINDMAP_UNDERLINE_STROKE_WIDTH / 2
+  if (isUnderline) return rect.bottom - mindMapUnderlineStrokeWidth() / 2
   return rect.top + rect.height / 2
 }
 
@@ -229,7 +230,7 @@ function resolveToggleHandle(
       toggleLeft = (parentEdge + childEdge) / 2
     } else {
       const vp = readViewport(container)
-      const halfStub = (DEFAULT_MINDMAP_RANK_SEPARATION * vp.zoom) / 2
+      const halfStub = (readMindMapLayoutForMeasure().rankSeparation * vp.zoom) / 2
       toggleLeft = isLeftBranch ? parentRect.left - halfStub : parentRect.right + halfStub
     }
 

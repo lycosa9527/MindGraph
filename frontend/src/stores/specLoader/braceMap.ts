@@ -10,15 +10,17 @@
  *    parents vertically center on their children.
  */
 import {
-  BRACE_MAP_LEVEL_WIDTH,
-  BRACE_MAP_NODE_SPACING,
-  BRACE_NODE_CONTENT_MAX_WIDTH,
-  BRACE_NODE_MAX_WIDTH,
   DEFAULT_NODE_HEIGHT,
   DEFAULT_NODE_WIDTH,
   DEFAULT_PADDING,
   NODE_MIN_DIMENSIONS,
 } from '@/composables/diagrams/layoutConfig'
+import {
+  braceMapContentMaxWidth,
+  braceMapPillPaddingX,
+  braceMapWholeWrap,
+  readBraceMapLayout,
+} from '@/config/thinkingMapLayoutOverrides'
 import { heightWithSecondaryLine } from '@/diagramBilingual/measure'
 import type { Connection, DiagramNode, MindMapAdornmentsByPath } from '@/types'
 import {
@@ -50,10 +52,6 @@ interface BraceNode {
 const BRACE_TOPIC_FONT_SIZE = 18
 const BRACE_PART_FONT_SIZE = 16
 const BRACE_SUBPART_FONT_SIZE = 14
-const BRACE_TOPIC_PADDING_X = 36 + 3 // 18px each side + 1.5px border
-const BRACE_PILL_PADDING_X = 36 + 3 // 18px each side + 1.5px border
-const BRACE_NODE_BASE_MAX_TEXT_WIDTH = 350
-const BRACE_TOPIC_BASE_MAX_TEXT_WIDTH = 300
 /** Gap between the topic's bottom edge and the dimension label under it. */
 const BRACE_DIMENSION_LABEL_GAP = 20
 
@@ -100,17 +98,20 @@ function estimateBraceNodeWidth(text: string, depth: number, typo?: BraceTypogra
   const fontSize = typo?.fontSize ?? getBraceFontSize(depth)
   const fontWeight = typo?.fontWeight ?? (depth === 0 ? 'bold' : 'normal')
   const fontFamily = typo?.fontFamily
-  const paddingX = depth === 0 ? BRACE_TOPIC_PADDING_X : BRACE_PILL_PADDING_X
-  const maxTextW = depth === 0 ? BRACE_TOPIC_BASE_MAX_TEXT_WIDTH : BRACE_NODE_BASE_MAX_TEXT_WIDTH
+  const paddingX = braceMapPillPaddingX()
+  const maxTextW = depth === 0 ? braceMapWholeWrap() : readBraceMapLayout().partWrap
   const block = measureThinkingMapLabelBlockPx(trimmed || ' ', fontSize, maxTextW, {
     fontWeight,
     fontFamily,
-    columnCeiling: BRACE_NODE_CONTENT_MAX_WIDTH,
+    columnCeiling: braceMapContentMaxWidth(),
   })
   const width = Math.ceil(block.width + paddingX)
   const minWidth =
     depth === 0 ? NODE_MIN_DIMENSIONS.topic.minWidth : NODE_MIN_DIMENSIONS.brace.minWidth
-  return Math.max(minWidth, Math.min(BRACE_NODE_MAX_WIDTH, width || DEFAULT_NODE_WIDTH))
+  return Math.max(
+    minWidth,
+    Math.min(readBraceMapLayout().pillMaxWidth, width || DEFAULT_NODE_WIDTH)
+  )
 }
 
 /**
@@ -127,15 +128,14 @@ function estimateBraceNodeHeight(text: string, depth: number, typo?: BraceTypogr
   const fontSize = typo?.fontSize ?? getBraceFontSize(depth)
   const fontWeight = typo?.fontWeight ?? (depth === 0 ? 'bold' : 'normal')
   const fontFamily = typo?.fontFamily
-  const maxTextWidth =
-    depth === 0 ? BRACE_TOPIC_BASE_MAX_TEXT_WIDTH : BRACE_NODE_BASE_MAX_TEXT_WIDTH
+  const maxTextWidth = depth === 0 ? braceMapWholeWrap() : readBraceMapLayout().partWrap
   const paddingY = 18
 
   if (diagramLabelLikelyNeedsRenderedMeasure(trimmed)) {
     const contentH = measureRenderedDiagramLabelHeight(
       trimmed,
       fontSize,
-      Math.min(maxTextWidth, BRACE_NODE_CONTENT_MAX_WIDTH),
+      Math.min(maxTextWidth, braceMapContentMaxWidth()),
       {
         fontWeight,
         fontFamily,
@@ -147,7 +147,7 @@ function estimateBraceNodeHeight(text: string, depth: number, typo?: BraceTypogr
   const block = measureThinkingMapLabelBlockPx(trimmed, fontSize, maxTextWidth, {
     fontWeight,
     fontFamily,
-    columnCeiling: BRACE_NODE_CONTENT_MAX_WIDTH,
+    columnCeiling: braceMapContentMaxWidth(),
   })
   if (block.lineCount <= 1) return DEFAULT_NODE_HEIGHT
   return Math.max(DEFAULT_NODE_HEIGHT, Math.ceil(block.height + paddingY))
@@ -312,7 +312,7 @@ function computeColumnLayout(
   let x = DEFAULT_PADDING
   for (let d = 0; d <= maxDepth; d++) {
     columnX.set(d, x)
-    x += (maxWidthByDepth.get(d) ?? DEFAULT_NODE_WIDTH) + BRACE_MAP_LEVEL_WIDTH
+    x += (maxWidthByDepth.get(d) ?? DEFAULT_NODE_WIDTH) + readBraceMapLayout().columnGap
   }
 
   // --- Y: bottom-up recursive stacking ---
@@ -325,7 +325,7 @@ function computeColumnLayout(
     if (!kids || kids.length === 0) return h
     const childrenTotal =
       kids.reduce((sum, kid) => sum + computeSubtreeSpan(kid), 0) +
-      (kids.length - 1) * BRACE_MAP_NODE_SPACING
+      (kids.length - 1) * readBraceMapLayout().siblingGap
     childrenTotals.set(nodeId, childrenTotal)
     return Math.max(h, childrenTotal)
   }
@@ -344,7 +344,7 @@ function computeColumnLayout(
     if (childrenTotal >= h) {
       let y = startY
       for (let i = 0; i < kids.length; i++) {
-        if (i > 0) y += BRACE_MAP_NODE_SPACING
+        if (i > 0) y += readBraceMapLayout().siblingGap
         y = assignSubtreeY(kids[i], y)
       }
       // Center on the subtree block. Child node boxes sit in the middle of
@@ -359,7 +359,7 @@ function computeColumnLayout(
     const shift = (h - childrenTotal) / 2
     let y = startY + shift
     for (let i = 0; i < kids.length; i++) {
-      if (i > 0) y += BRACE_MAP_NODE_SPACING
+      if (i > 0) y += readBraceMapLayout().siblingGap
       y = assignSubtreeY(kids[i], y)
     }
     return startY + h

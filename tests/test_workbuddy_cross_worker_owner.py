@@ -179,6 +179,68 @@ async def test_remote_add_node_uses_canvas_command() -> None:
 
 
 @pytest.mark.asyncio
+async def test_canvas_command_prefers_owner_snapshot() -> None:
+    """Mutation replies keep the owner tab snapshot with node ids and roles."""
+    remote = MagicMock(
+        is_remote=True,
+        websocket=None,
+        scope="diag-tea",
+        session_context={"diagram_type": "tree_map"},
+        diagram_type="tree_map",
+        voice_session_id="workbuddy-remote:3:diag-tea",
+        session={"context": {"diagram_type": "tree_map"}, "diagram_type": "tree_map"},
+    )
+    owner_snapshot = {
+        "diagram_type": "tree_map",
+        "node_ids": ["tree-topic", "leaf-1"],
+        "nodes": [
+            {"id": "tree-topic", "text": "水果", "role": "topic"},
+            {"id": "leaf-1", "text": "草莓", "role": "leaf", "parent_id": "cat-1"},
+        ],
+    }
+
+    async def _publish(_user_id: int, _scope: str, outbound: dict[str, Any]) -> bool:
+        params = outbound.get("params")
+        command_id = params.get("command_id") if isinstance(params, dict) else ""
+        complete_command_ack(
+            {
+                "command_id": command_id,
+                "ok": True,
+                "result": {"node_id": "leaf-1"},
+                "snapshot": owner_snapshot,
+            }
+        )
+        return True
+
+    with (
+        patch(
+            "services.workbuddy.canvas.require_owner",
+            AsyncMock(return_value=(remote, "")),
+        ),
+        patch(
+            "services.workbuddy.canvas.publish_kitty_canvas_action",
+            AsyncMock(side_effect=_publish),
+        ),
+        patch(
+            "services.workbuddy.canvas.live_diagram_snapshot",
+            AsyncMock(return_value={"nodes": [{"id": "hub-only"}]}),
+        ) as hub,
+    ):
+        raw = await apply_canvas_command(
+            3,
+            "diag-tea",
+            "update_node",
+            {"node_id": "leaf-1", "new_text": "草莓"},
+        )
+
+    parsed = parse_tool_payload(raw)
+    assert parsed["ok"] is True
+    assert parsed["snapshot"]["node_ids"] == ["tree-topic", "leaf-1"]
+    assert parsed["snapshot"]["nodes"][1]["role"] == "leaf"
+    hub.assert_not_awaited()
+
+
+@pytest.mark.asyncio
 async def test_canvas_command_ack_relays_across_workers() -> None:
     """Owner WS worker relays canvas_command_ack to the MCP waiter."""
     published: list[dict[str, Any]] = []

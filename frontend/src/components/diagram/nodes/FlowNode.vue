@@ -18,15 +18,12 @@ import { useDiagramNodeTextReadonly } from '@/composables/diagram/useDiagramNode
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useThinkingMapImageFit } from '@/composables/diagram/useThinkingMapImageFit'
 import { useThinkingMapTypographyRemeasure } from '@/composables/diagram/useThinkingMapTypographyRemeasure'
-import {
-  FLOW_STEP_NODE_MAX_WIDTH,
-  MULTI_FLOW_FLOW_NODE_LABEL_MAX_WIDTH,
-} from '@/composables/diagrams/layoutConfig'
 import { useNodeDimensions } from '@/composables/editor/useNodeDimensions'
 import { useLearningSheetBlankFrame } from '@/composables/mindMap/useLearningSheetBlankFrame'
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
 import { MIND_MAP_RAINBOW_TOPIC_COLORS } from '@/config/mindMapVibrantThemes'
 import { getMindmapBranchColor } from '@/config/mindmapColors'
+import { readFlowMapLayout, readMultiFlowMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import type { MindGraphNodeProps } from '@/types'
 import { getBorderStyleProps } from '@/utils/borderStyleUtils'
@@ -175,7 +172,7 @@ const nodeStyle = computed(() => {
         minWidth: `${layoutWidth.value}px`,
         minHeight:
           props.data.style?.nodeShape === 'underline' ? 0 : `${MIND_MAP_GEOMETRY.minHeight}px`,
-        maxWidth: `${Math.max(FLOW_STEP_NODE_MAX_WIDTH, layoutWidth.value)}px`,
+        maxWidth: `${readFlowMapLayout().stepMaxWidth}px`,
       }
     }
     return {
@@ -184,7 +181,7 @@ const nodeStyle = computed(() => {
       minWidth: '120px',
       minHeight:
         props.data.style?.nodeShape === 'underline' ? 0 : `${MIND_MAP_GEOMETRY.minHeight}px`,
-      maxWidth: `${FLOW_STEP_NODE_MAX_WIDTH}px`,
+      maxWidth: `${readFlowMapLayout().stepMaxWidth}px`,
     }
   }
 
@@ -227,11 +224,13 @@ const flowMaxWidth = computed(() => {
   return `${resolveThinkingMapDisplayMaxWidthPx(
     label,
     fontSize,
-    MULTI_FLOW_FLOW_NODE_LABEL_MAX_WIDTH,
+    isFlowMap.value ? readFlowMapLayout().stepWrap : readMultiFlowMapLayout().causeEffectWrap,
     {
       fontWeight,
       fontFamily,
-      ...(isFlowMap.value ? { columnCeiling: flowPillContentMaxPx(FLOW_STEP_NODE_MAX_WIDTH) } : {}),
+      ...(isFlowMap.value
+        ? { columnCeiling: flowPillContentMaxPx(readFlowMapLayout().stepMaxWidth) }
+        : {}),
     }
   )}px`
 })

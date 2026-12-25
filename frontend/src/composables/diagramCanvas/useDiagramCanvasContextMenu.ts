@@ -1,22 +1,20 @@
 import type { Ref } from 'vue'
 import { ref } from 'vue'
 
+import {
+  type CanvasClipboardStore,
+  pasteCanvasClipboardFromSystem,
+} from '@/composables/canvasPage/canvasClipboardEvents'
 import { eventBus } from '@/composables/core/useEventBus'
 import { diagramInsertLabel, insertLabelFields } from '@/diagramBilingual/insertLabel'
 import type { DiagramNode, MindGraphNode } from '@/types'
 
 /** Narrow store surface for this composable (avoids Pinia `Store` deep instantiation). */
-export interface DiagramCanvasContextMenuStore {
+export interface DiagramCanvasContextMenuStore extends CanvasClipboardStore {
   clearSelection: () => void
-  type: string | null
   data?: { languages?: unknown } | null
   addNode: (node: DiagramNode) => void
   pushHistory: (label: string) => void
-  pasteClipboardAt: (options: {
-    anchorNodeId?: string
-    flowPosition?: { x: number; y: number }
-  }) => boolean
-  canPaste: boolean
 }
 
 export function useDiagramCanvasContextMenu(options: {
@@ -181,7 +179,7 @@ export function useDiagramCanvasContextMenu(options: {
 
   function handleContextMenuPaste(position: { x: number; y: number; anchorNodeId?: string }) {
     const flowPos = screenToFlowCoordinate({ x: position.x, y: position.y })
-    diagramStore.pasteClipboardAt({
+    void pasteCanvasClipboardFromSystem(diagramStore, {
       anchorNodeId: position.anchorNodeId,
       flowPosition: flowPos,
     })

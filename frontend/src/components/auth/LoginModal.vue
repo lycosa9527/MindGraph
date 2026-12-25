@@ -142,6 +142,9 @@ watch(
 )
 
 onMounted(() => {
+  if (props.authPage && route.query.school_sso === 'failed') {
+    switchLoginAudience('school')
+  }
   if (registerForm.value.invitationCode) {
     return
   }

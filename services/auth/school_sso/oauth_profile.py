@@ -48,7 +48,7 @@ def _unwrap(data: Any) -> dict[str, Any]:
 def _first_text(payload: dict[str, Any], keys: tuple[str, ...]) -> str:
     for key in keys:
         raw = payload.get(key)
-        if raw is None:
+        if isinstance(raw, bool) or not isinstance(raw, (str, int)):
             continue
         text = str(raw).strip()
         if text:
@@ -60,13 +60,13 @@ def profile_from_userinfo(settings: SchoolOAuthSettings, data: Any) -> SchoolSso
     """Read a stable subject and display name from the school's userinfo JSON."""
     payload = _unwrap(data)
     subject = _first_text(payload, _SUBJECT_KEYS)
-    if not subject:
-        logger.warning("School OAuth userinfo missing subject school=%s keys=%s", settings.slug, sorted(payload))
+    if not subject or len(subject) > 128 or "\x00" in subject:
+        logger.warning("School OAuth userinfo invalid subject school=%s", settings.slug)
         return None
     display_name = _first_text(payload, _NAME_KEYS) or settings.org_name
     return SchoolSsoProfile(
         school=settings.slug,
-        subject=subject[:128],
+        subject=subject,
         display_name=display_name[:100],
         org_code=settings.org_code,
         org_name=settings.org_name,

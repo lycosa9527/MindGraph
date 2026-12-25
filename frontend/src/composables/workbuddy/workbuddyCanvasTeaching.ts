@@ -30,6 +30,7 @@ export type WorkbuddyCommandResult = {
   error?: string
   message?: string
   result?: Record<string, unknown>
+  snapshot?: Record<string, unknown>
 }
 
 function fail(error: string, message?: string): WorkbuddyCommandResult {

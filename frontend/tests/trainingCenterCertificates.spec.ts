@@ -25,7 +25,7 @@ vi.mock('@/utils/apiClient', () => ({
 }))
 vi.mock('@/composables/core/useNotifications', () => ({ useNotifications: () => api }))
 vi.mock('@/composables/core/useLanguage', () => ({
-  useLanguage: () => ({ t: (key: string) => key }),
+  useLanguage: () => ({ t: (key: string) => key, currentLanguage: { value: 'zh' } }),
 }))
 vi.mock('@/components/common/I18nText.vue', () => ({
   default: { props: ['k', 'params'], template: '<span>{{ k }} {{ params }}</span>' },
@@ -47,6 +47,8 @@ describe('training center access', () => {
             ? [...learner, 'TrainingCenterManage']
             : learner
       expect(items.map((item) => item.name)).toEqual(expected)
+      if (user.isSuperAdmin || user.isExpert)
+        expect(items.at(-1)?.path).toBe('/certification/courses/manage')
       expect(items.filter((item) => item.active).map((item) => item.name)).toEqual([
         'TrainingCenterCourses',
       ])
@@ -137,22 +139,29 @@ afterEach(() => {
 })
 
 describe('MindSchool administration', () => {
-  it('keeps course-only authoring free of the administrator switcher', async () => {
+  it('opens the workbench for authors and hides administrator destinations', async () => {
     api.json.mockResolvedValueOnce({ author: true, courses: [] })
     const root = await mount('/certification/courses/manage')
-    await vi.waitFor(() => expect(root.querySelector('.details')).toBeTruthy())
-    expect(root.querySelector('[role=radiogroup]')).toBeNull()
+    await vi.waitFor(() => expect(root.querySelector('.metrics')).toBeTruthy())
+    expect(root.querySelectorAll('nav a')).toHaveLength(4)
+    expect(root.querySelector('nav [aria-current]')?.textContent).toContain(
+      'trainingCenter.desk.home'
+    )
+    expect(root.textContent).toContain('trainingCenter.desk.start')
     expect(api.json).toHaveBeenCalledTimes(1)
   })
 
-  it('keeps the current segment on cancelled navigation and switches by click and keyboard', async () => {
+  it('keeps the current destination on cancelled navigation and preserves admin URLs', async () => {
     auth.isSuperAdmin = true
     api.json.mockResolvedValueOnce(settings).mockResolvedValueOnce({ total: 0, items: [] })
     const root = await mount('/certification/certificate/manage')
-    const segments = root.querySelectorAll<HTMLButtonElement>('[role=radio]')
+    const segments = root.querySelectorAll<HTMLAnchorElement>('nav a')
     expect(Array.from(segments, (button) => button.textContent?.trim())).toEqual([
+      'trainingCenter.desk.home',
+      'trainingCenter.desk.courses',
+      'trainingCenter.desk.media',
+      'trainingCenter.desk.reports',
       'certification.manageTitle',
-      'sidebar.trainingCenterManage',
       'trainingCenter.certificateManage',
     ])
     const percent = root.querySelector<HTMLInputElement>('input[type=number]')
@@ -162,19 +171,70 @@ describe('MindSchool administration', () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
     segments[1].click()
     await vi.waitFor(() => expect(confirm).toHaveBeenCalledOnce())
-    expect(segments[2].getAttribute('aria-checked')).toBe('true')
+    expect(segments[5].getAttribute('aria-current')).toBe('page')
     expect(percent.value).toBe('95')
     expect(api.json).toHaveBeenCalledTimes(2)
 
     api.json.mockResolvedValueOnce({ author: true, courses: [] })
     segments[1].click()
-    await vi.waitFor(() => expect(root.querySelector('.details')).toBeTruthy())
-    expect(segments[1].getAttribute('aria-checked')).toBe('true')
+    await vi.waitFor(() => expect(root.querySelector('.catalog')).toBeTruthy())
+    expect(segments[1].getAttribute('aria-current')).toBe('page')
     api.json.mockRejectedValueOnce(new Error('offline'))
-    segments[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }))
-    await vi.waitFor(() => expect(segments[0].getAttribute('aria-checked')).toBe('true'))
+    expect(segments[4].getAttribute('href')).toBe('/certification/manage')
+    segments[4].click()
+    await vi.waitFor(() => expect(segments[4].getAttribute('aria-current')).toBe('page'))
     expect(root.querySelector('h1')?.textContent).toContain('certification.manageTitle')
     expect(api.json).toHaveBeenLastCalledWith('/api/certification/library')
+  })
+
+  it('routes cross-course jobs to the correct workspace and guards unsaved changes', async () => {
+    const courses = ['Writing', 'Geometry'].map((title, index) => ({
+      title,
+      id: `course-${index}`,
+      summary: '',
+      status: 'draft',
+      lessons: [],
+    }))
+    const items = ['ready', 'failed'].map((state, index) => ({
+      id: `job-${index}`,
+      title: `Lesson ${index}`,
+      course_id: courses[index].id,
+      state,
+    }))
+    api.json.mockResolvedValueOnce({ author: true, courses }).mockResolvedValue({ items })
+    const root = await mount('/certification/courses/manage')
+    await vi.waitFor(() => expect(root.querySelectorAll('.task')).toHaveLength(2))
+    expect(root.querySelector('.task')?.textContent).toContain('Geometry')
+    root.querySelector<HTMLButtonElement>('[data-metric=review]')?.click()
+    await vi.waitFor(() => expect(root.querySelectorAll('.task')).toHaveLength(1))
+    expect(root.querySelector('.task')?.textContent).toContain('Writing')
+    root.querySelector<HTMLButtonElement>('.task')?.click()
+    await vi.waitFor(() => expect(root.querySelector('.studio')).toBeTruthy())
+    expect(root.querySelector('h1')?.textContent).toContain('Writing')
+    root.querySelector<HTMLButtonElement>('[data-panel=details]')?.click()
+    await vi.waitFor(() =>
+      expect(root.querySelector('[data-panel=details]')?.getAttribute('aria-pressed')).toBe('true')
+    )
+    const input = root.querySelector<HTMLInputElement>('.details input')
+    if (!input) throw new Error('Missing course title field')
+    input.value = 'Unfinished'
+    input.dispatchEvent(new Event('input'))
+    await nextTick()
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
+    const links = root.querySelectorAll<HTMLAnchorElement>('nav a')
+    links[1].click()
+    await vi.waitFor(() => expect(confirm).toHaveBeenCalledOnce())
+    expect(input.value).toBe('Unfinished')
+    links[1].click()
+    await vi.waitFor(() => expect(root.querySelectorAll('.card')).toHaveLength(2))
+    const search = root.querySelector<HTMLInputElement>('.catalog input')
+    if (!search) throw new Error('Missing catalog search')
+    search.value = 'geom'
+    search.dispatchEvent(new Event('input'))
+    await nextTick()
+    expect(root.querySelectorAll('.card')).toHaveLength(1)
+    expect(root.querySelector('.card')?.textContent).toContain('Geometry')
+    expect(api.json).toHaveBeenCalledTimes(2)
   })
 })
 

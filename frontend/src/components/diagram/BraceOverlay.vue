@@ -21,6 +21,7 @@ import { useLanguage } from '@/composables/core/useLanguage'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { DEFAULT_NODE_HEIGHT, DEFAULT_NODE_WIDTH } from '@/composables/diagrams/layoutConfig'
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
+import { readBraceMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import {
   DIAGRAM_FOOTER_SEPARATOR_OFFSET_Y,
   diagramFooterChipY,
@@ -59,7 +60,6 @@ interface NodeWithDimensions {
 }
 
 // Brace styling (per-group colors from mindmap palette, same as double bubble map)
-const BRACE_STROKE_WIDTH = 2
 const BRACE_TIP_SIZE = 2 // How far the pointy tip extends horizontally (compact)
 const END_CURVE_SIZE = 5 // Size of curves at top/bottom ends (compact)
 
@@ -227,6 +227,11 @@ function generateBracePath(group: BraceGroup): {
 /**
  * Generate SVG paths for each brace group with per-group colors
  */
+const braceStrokeWidth = computed(() => {
+  void diagramStore.data?._diagram_layout
+  return readBraceMapLayout().braceStroke
+})
+
 const braceElements = computed(() => {
   const nodes = getNodes.value
   const targetIds = new Set(diagramStore.vueFlowEdges.map((e) => e.target))
@@ -329,7 +334,7 @@ const braceMapAlternativePosition = computed(() => {
         <path
           :d="element.bracePath"
           :stroke="element.strokeColor"
-          :stroke-width="BRACE_STROKE_WIDTH"
+          :stroke-width="braceStrokeWidth"
           :stroke-opacity="MIND_MAP_GEOMETRY.edgeStrokeOpacity"
           fill="none"
           stroke-linecap="round"

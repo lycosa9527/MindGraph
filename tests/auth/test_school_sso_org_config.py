@@ -33,6 +33,9 @@ def test_https_oauth_url_requires_https() -> None:
     )
     assert https_oauth_url("http://apitest.iclass30.com/oauth/authorize") == ""
     assert https_oauth_url("/oauth/authorize") == ""
+    assert https_oauth_url("https:///school.example/authorize") == ""
+    assert https_oauth_url("https://school.example:bad/authorize") == ""
+    assert https_oauth_url("https://school.example/authorize#part") == ""
 
 
 def test_settings_from_org_row_joins_the_organization() -> None:

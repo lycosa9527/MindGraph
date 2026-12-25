@@ -120,6 +120,7 @@ _SYSTEM_TABLES = (
     "cert_certificates",
     "training_center_settings",
     "training_center_courses",
+    "training_center_jobs",
     "training_center_lessons",
     "training_center_chapters",
     "training_center_watches",

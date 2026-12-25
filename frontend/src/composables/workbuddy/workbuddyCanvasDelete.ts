@@ -40,6 +40,9 @@ export function runWorkbuddyDelete(nodeId: string): WorkbuddyCommandResult {
   }
 
   if (store.type === 'brace_map') {
+    if (nodeId === 'brace-whole' || nodeId === 'dimension-label') {
+      return fail('delete_rejected', 'The brace whole stays on the canvas.')
+    }
     const deleted = store.removeBraceMapNodes([nodeId])
     return deleted > 0 ? ok({ node_id: nodeId, deleted }) : fail('delete_rejected')
   }
@@ -61,7 +64,24 @@ export function runWorkbuddyDelete(nodeId: string): WorkbuddyCommandResult {
     return store.removeNode(nodeId) ? ok({ node_id: nodeId }) : fail('delete_rejected')
   }
 
+  if (store.type === 'flow_map') {
+    if (nodeId === 'flow-topic') {
+      return fail('delete_rejected', 'The flow topic stays on the canvas.')
+    }
+    return store.removeNode(nodeId) ? ok({ node_id: nodeId }) : fail('delete_rejected')
+  }
+
+  if (store.type === 'concept_map') {
+    if (nodeId === 'topic') {
+      return fail('delete_rejected', 'The concept-map topic stays on the canvas.')
+    }
+    return store.removeNode(nodeId) ? ok({ node_id: nodeId }) : fail('delete_rejected')
+  }
+
   if (store.type === 'mindmap' || store.type === 'mind_map') {
+    if (nodeId === 'topic') {
+      return fail('delete_rejected', 'The mind-map topic stays on the canvas.')
+    }
     const deleted = store.removeMindMapNodes([nodeId])
     return deleted > 0 ? ok({ node_id: nodeId, deleted }) : fail('delete_rejected')
   }

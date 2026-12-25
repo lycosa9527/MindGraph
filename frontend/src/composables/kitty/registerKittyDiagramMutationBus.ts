@@ -196,4 +196,5 @@ async function applyKittyDiagramMutationRequest(
   })
   traceKittyWorkflow(lane, 'diagram_ws', summary, { action: diagramAction })
   applyKittyDiagramUpdate(diagramAction, diagramUpdates)
+  eventBus.emit('kitty:hub_flush_requested', {})
 }

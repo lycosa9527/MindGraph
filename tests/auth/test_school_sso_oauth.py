@@ -74,6 +74,12 @@ def test_userinfo_requires_a_stable_subject() -> None:
     assert profile_from_userinfo(_SETTINGS, {"name": "李老师"}) is None
 
 
+@pytest.mark.parametrize("subject", ["a" * 129, "a\x00b", False, ["teacher"], {"id": 42}])
+def test_userinfo_rejects_lossy_subjects(subject: object) -> None:
+    """Do not collapse long IDs or stringify non-scalar userinfo values."""
+    assert profile_from_userinfo(_SETTINGS, {"sub": subject}) is None
+
+
 def test_userinfo_prefers_name_over_nickname() -> None:
     """Display name is one field. When both exist, name wins over nickname."""
     profile = profile_from_userinfo(

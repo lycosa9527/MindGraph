@@ -34,14 +34,14 @@ The third portal option is **加入我们**. It is not a school adapter. Clickin
 | 北京八一学校 | `/sso/bayi?token=` or `/loginByXz?token=` | Decrypt the 小致 AES payload (`from`, `timestamp`, `userId`) with `BAYI_DECRYPTION_KEY`. Portal click shows a DingTalk toast. Missing names use `八一用户` and the teacher is asked to save a real name. Legacy UUID phones still map to the old Bayi accounts. |
 | 雁南小学 | `/sso/gxzh` | OAuth 2.0 authorization code + PKCE. Public slug `gxzh` is 雁南小学 (yannan); the school registered that path. Callback `/sso/gxzh/callback`. The school appears on 校外登录 after 组织管理 → SSO设置 is saved with the toggle on, under the organization display name. When the client is complete, **前往该校授权页** starts the authorize redirect. |
 
-`GET /api/auth/school-sso/schools` lists the schools, including each adapter's `pick_toast_key`, `pick_hint_key`, and `login_mode`. `GET /api/auth/school-sso/resume` restores login from the cookie.
+`GET /api/auth/school-sso/schools` lists the schools, including each adapter's `pick_toast_key`, `pick_hint_key`, and `login_mode`. `POST /api/auth/school-sso/resume` restores login from the cookie. A failed school login returns to 校外登录 without starting a resume attempt.
 
 ## OAuth 2.0 school contract
 
 MindGraph is the confidential client. The school is the authorization server.
 
 1. Browser opens `https://www.mindspringedu.com/sso/{slug}` from our portal or the school platform.
-2. MindGraph stores a one-time `state` and PKCE verifier in Redis (`school_sso:oauth:`, 10 minutes) and redirects to the school's authorize URL with `response_type=code`, `client_id`, exact `redirect_uri`, `scope`, `state`, `code_challenge`, and `code_challenge_method=S256`.
+2. MindGraph stores a one-time `state`, organization, client ID, optional local return path and PKCE verifier in Redis (`school_sso:oauth:`, 10 minutes) and redirects to the school's authorize URL with `response_type=code`, `client_id`, exact `redirect_uri`, `scope`, `state`, `code_challenge`, and `code_challenge_method=S256`. The return path never changes the registered callback.
 3. The school redirects back to `https://www.mindspringedu.com/sso/{slug}/callback?code=&state=`.
 4. MindGraph consumes `state`, POSTs the token endpoint with `grant_type=authorization_code`, `code`, `redirect_uri`, `client_id`, `client_secret`, and `code_verifier`.
 5. MindGraph GETs userinfo with `Authorization: Bearer <access_token>`. The access token is not stored.
@@ -61,8 +61,10 @@ Paste the school-issued values in 组织管理 → **SSO设置** for that organi
 
 ## Cookies
 
-Successful SSO writes the usual access/refresh cookies plus `mg_school_sso` (`SCHOOL_SSO_COOKIE_DAYS`, default 30). Logout and session kick clear that cookie.
+Successful SSO writes the usual access/refresh cookies plus `mg_school_sso` (`SCHOOL_SSO_COOKIE_DAYS`, default 30 days from interactive login). A resume checks the original device, current identity, membership, active subscription and school configuration. It does not renew the remembered-login deadline or replace other devices. Logout and a kicked refresh clear the cookie. Older cookies without a device ID require one fresh school login.
 
 ## Accounts
 
-Each school subject maps through `school_sso_identities`. The school user id is stored as `subject`. The chosen display name is stored on `users.name` and `school_sso_identities.display_name`. New users join the organization that owns the saved SSO row, or `BAYI_DEFAULT_ORG_CODE` for Bayi, and store a synthetic `sso.<school>.<subject>` value in `users.phone`. The school access token is not stored.
+Each organization has one OAuth identity namespace (`org_<organization_id>`), independent of its public slug. Bayi uses `bayi`. The school user ID is `subject` (at most 128 characters, never truncated). New accounts use a synthetic `sso.<namespace>.<subject>` phone; existing phones and user IDs stay unchanged. The school access token is not stored.
+
+For the `yannan` → `gxzh` transition, save the OAuth client on the **original organization**. The first login updates a unique legacy binding for the same organization and subject in place. Conflicting bindings require manual reconciliation. Never repoint an organization to a different identity provider without first reconciling its subject IDs.

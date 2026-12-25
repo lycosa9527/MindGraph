@@ -179,7 +179,7 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     async def read_diagram(diagram_id: str, ctx: Context | None = None) -> str:
-        """Read the live canvas snapshot: node UUIDs, roles, and diagram groups."""
+        """Read the live canvas: every node id, role, parent_id, and diagram groups."""
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
@@ -300,9 +300,11 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         diagram_id: str,
         text: str,
         parent: str = "",
+        parent_id: str = "",
         insert: str = "",
         left: str = "",
         right: str = "",
+        expected_rev: str = "",
         ctx: Context | None = None,
     ) -> str:
         """
@@ -310,13 +312,16 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
 
         Pass insert for the diagram slot: child/sibling, similarity/difference,
         left_difference/right_difference, cause/effect, step/substep, branch/leaf,
-        part/subpart. Double-bubble difference needs left and right texts.
+        part/subpart. Prefer parent_id from read_diagram. Pass expected_rev from
+        the latest snapshot. Double-bubble difference needs left and right texts.
         """
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
         params: dict[str, Any] = {"text": text}
-        if parent:
+        if parent_id:
+            params["parent_id"] = parent_id
+        elif parent:
             params["node"] = parent
         if insert:
             params["insert"] = insert
@@ -324,6 +329,8 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
             params["left"] = left
         if right:
             params["right"] = right
+        if expected_rev:
+            params["expected_rev"] = expected_rev
         return await apply_canvas_command(int(user_id or 0), diagram_id, "add_node", params)
 
     @mcp.tool()
@@ -332,17 +339,21 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         new_text: str,
         node: str = "",
         node_id: str = "",
+        expected_rev: str = "",
         ctx: Context | None = None,
     ) -> str:
-        """Rename a node on the open canvas. Prefer node_id from read_diagram."""
+        """Rename a node on the open canvas. Always pass node_id from read_diagram."""
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
+        params: dict[str, Any] = {"new_text": new_text, "node": node, "node_id": node_id}
+        if expected_rev:
+            params["expected_rev"] = expected_rev
         return await apply_canvas_command(
             int(user_id or 0),
             diagram_id,
             "update_node",
-            {"new_text": new_text, "node": node, "node_id": node_id},
+            params,
         )
 
     @mcp.tool()
@@ -350,36 +361,52 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         diagram_id: str,
         node: str = "",
         node_id: str = "",
+        expected_rev: str = "",
         ctx: Context | None = None,
     ) -> str:
-        """Delete a node on the open canvas."""
+        """Delete a node on the open canvas. Always pass node_id from read_diagram."""
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
+        params: dict[str, Any] = {"node": node, "node_id": node_id}
+        if expected_rev:
+            params["expected_rev"] = expected_rev
         return await apply_canvas_command(
             int(user_id or 0),
             diagram_id,
             "delete_node",
-            {"node": node, "node_id": node_id},
+            params,
         )
 
     @mcp.tool()
     async def move_node(
         diagram_id: str,
-        node: str,
+        node: str = "",
         target: str = "",
         relation: str = "child",
+        node_id: str = "",
+        target_id: str = "",
+        expected_rev: str = "",
         ctx: Context | None = None,
     ) -> str:
-        """Move or reparent a branch on the open canvas."""
+        """Move or reparent a branch. Prefer node_id and target_id from read_diagram."""
         _headers, user_id, error = await _session(ctx)
         if error:
             return error
+        params: dict[str, Any] = {
+            "node": node,
+            "target_node": target,
+            "relation": relation,
+            "node_id": node_id,
+            "target_id": target_id,
+        }
+        if expected_rev:
+            params["expected_rev"] = expected_rev
         return await apply_canvas_command(
             int(user_id or 0),
             diagram_id,
             "move_node",
-            {"node": node, "target_node": target, "relation": relation},
+            params,
         )
 
     @mcp.tool()
@@ -395,7 +422,8 @@ def register_workbuddy_tools(mcp: MCPServer) -> None:
         Commands include node ops, AI, chrome, drag practice, and learning sheet.
         params_json is a JSON object. Destructive commands need confirm=true.
         insert_action needs insert matching the diagram type, e.g. similarity or
-        difference. read_diagram lists insert_actions and node roles.
+        difference. Pass expected_rev from the latest snapshot. read_diagram
+        lists insert_actions, node roles, and rev.
         """
         _headers, user_id, error = await _session(ctx)
         if error:

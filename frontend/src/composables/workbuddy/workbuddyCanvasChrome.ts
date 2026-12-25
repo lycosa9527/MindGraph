@@ -40,7 +40,11 @@ import { MIND_MAP_ASSOCIATION_EDGE_TYPE } from '@/utils/mindMapLocation'
 import { isMindMapSummaryNode, isMindMapSummaryNodeId } from '@/utils/mindMapSummary'
 import type { NodeShape } from '@/utils/nodeShapeStyle'
 
-import { resolveWorkbuddyNode, resolveWorkbuddyNodes } from './workbuddyCanvasLookup'
+import {
+  hitOrLookupError,
+  resolveWorkbuddyNode,
+  resolveWorkbuddyNodes,
+} from './workbuddyCanvasLookup'
 import { workbuddyLiveSnapshot } from './workbuddyCanvasSnapshot'
 import type { WorkbuddyCommandResult } from './workbuddyCanvasTeaching'
 
@@ -94,16 +98,17 @@ export async function runWorkbuddyChromeCommand(
     return ok({ source: store.selectedNodes[0] })
   }
   if (command === 'format_painter_apply') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
-    const applied = applyFormatBrushToNode(hit.id)
-    return applied ? ok({ node_id: hit.id }) : fail('format_brush_inactive')
+    const looked = hitOrLookupError(params)
+    if (!looked.ok) return fail(looked.error, looked.message)
+    const applied = applyFormatBrushToNode(looked.hit.id)
+    return applied ? ok({ node_id: looked.hit.id }) : fail('format_brush_inactive')
   }
 
   if (command === 'insert_icon' || command === 'insert_link' || command === 'insert_image') {
     if (!caps.mindMapV2) return fail('unsupported_for_type')
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
+    const looked = hitOrLookupError(params)
+    if (!looked.ok) return fail(looked.error, looked.message)
+    const hit = looked.hit
     if (command === 'insert_icon') {
       const icon = str(params, 'icon', 'text')
       store.setMindMapNodeIcon(hit.id, icon)
@@ -122,10 +127,11 @@ export async function runWorkbuddyChromeCommand(
   }
 
   if (command === 'insert_formula') {
-    const hit = resolveWorkbuddyNode(params)
+    const looked = hitOrLookupError(params)
     const latex = str(params, 'latex', 'text')
-    if (!hit) return fail('node_not_found')
+    if (!looked.ok) return fail(looked.error, looked.message)
     if (!latex) return fail('missing_text')
+    const hit = looked.hit
     const snippet = latex.startsWith('$') ? latex : `$${latex}$`
     const node = store.data?.nodes?.find((item) => item.id === hit.id)
     const base = String(node?.text ?? '')
@@ -147,8 +153,9 @@ export async function runWorkbuddyChromeCommand(
 
   if (command === 'delete_summary') {
     if (!caps.mindMapV2) return fail('unsupported_for_type')
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
+    const looked = hitOrLookupError(params)
+    if (!looked.ok) return fail(looked.error, looked.message)
+    const hit = looked.hit
     const node = store.data?.nodes?.find((item) => item.id === hit.id)
     if (!isMindMapSummaryNodeId(hit.id) && !isMindMapSummaryNode(node)) {
       return fail('not_a_summary')
@@ -167,12 +174,17 @@ export async function runWorkbuddyChromeCommand(
 
   if (command === 'insert_association') {
     if (!isMindMapDiagramType(store.type)) return fail('unsupported_for_type')
-    const from = resolveWorkbuddyNode({ node: params.from ?? params.node, node_id: params.from_id })
-    const to = resolveWorkbuddyNode({
+    const fromLooked = hitOrLookupError({
+      node: params.from ?? params.node,
+      node_id: params.from_id,
+    })
+    const toLooked = hitOrLookupError({
       node: params.to ?? params.target,
       node_id: params.to_id ?? params.target_id,
     })
-    if (!from || !to) return fail('need_two_nodes')
+    if (!fromLooked.ok || !toLooked.ok) return fail('need_two_nodes')
+    const from = fromLooked.hit
+    const to = toLooked.hit
     const nodes = store.data?.nodes ?? []
     const connections = store.data?.connections ?? []
     const sourceNode = nodes.find((node) => node.id === from.id)
@@ -194,10 +206,14 @@ export async function runWorkbuddyChromeCommand(
   ) {
     if (store.type !== 'concept_map') return fail('unsupported_for_type')
     if (command === 'add_relationship') {
-      const from = resolveWorkbuddyNode({ node: params.from, node_id: params.from_id })
-      const to = resolveWorkbuddyNode({ node: params.to, node_id: params.to_id })
-      if (!from || !to) return fail('need_two_nodes')
-      const created = store.addConnection(from.id, to.id, str(params, 'label', 'text'))
+      const fromLooked = hitOrLookupError({ node: params.from, node_id: params.from_id })
+      const toLooked = hitOrLookupError({ node: params.to, node_id: params.to_id })
+      if (!fromLooked.ok || !toLooked.ok) return fail('need_two_nodes')
+      const created = store.addConnection(
+        fromLooked.hit.id,
+        toLooked.hit.id,
+        str(params, 'label', 'text')
+      )
       return created ? ok({ connection_id: created }) : fail('relationship_rejected')
     }
     const connectionId = str(params, 'connection_id', 'id')
@@ -221,13 +237,13 @@ export async function runWorkbuddyChromeCommand(
   }
 
   if (command === 'outline_edit') {
-    const hit = resolveWorkbuddyNode(params)
+    const looked = hitOrLookupError(params)
     const text = str(params, 'new_text', 'text')
-    if (!hit) return fail('node_not_found')
+    if (!looked.ok) return fail(looked.error, looked.message)
     if (!text) return fail('missing_text')
     if (!caps.outline) return fail('unsupported_for_type')
-    store.updateNode(hit.id, { text })
-    return ok({ node_id: hit.id })
+    store.updateNode(looked.hit.id, { text })
+    return ok({ node_id: looked.hit.id })
   }
 
   if (command === 'set_numbering_prefix' || command === 'set_numbering_nested') {
@@ -265,8 +281,9 @@ export async function runWorkbuddyChromeCommand(
       setFollowNodeStyleToolbar(params.enabled !== false)
       return ok({ follow: params.enabled !== false })
     }
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
+    const looked = hitOrLookupError(params)
+    if (!looked.ok) return fail(looked.error, looked.message)
+    const hit = looked.hit
     const node = store.data?.nodes?.find((item) => item.id === hit.id)
     if (!node) return fail('node_not_found')
     if (command === 'set_node_shape') {
@@ -287,11 +304,11 @@ export async function runWorkbuddyChromeCommand(
   }
 
   if (command === 'insert_line_break') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
-    store.selectNodes([hit.id])
-    eventBus.emit('node_editor:insert_line_break', { nodeId: hit.id })
-    return ok({ node_id: hit.id })
+    const looked = hitOrLookupError(params)
+    if (!looked.ok) return fail(looked.error, looked.message)
+    store.selectNodes([looked.hit.id])
+    eventBus.emit('node_editor:insert_line_break', { nodeId: looked.hit.id })
+    return ok({ node_id: looked.hit.id })
   }
 
   if (command === 'classroom_start') {

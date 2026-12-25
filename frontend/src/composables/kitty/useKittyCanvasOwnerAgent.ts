@@ -199,44 +199,54 @@ export function useKittyCanvasOwnerAgent(options: {
     return ensureInFlight
   }
 
-  function scheduleBackgroundHubSync(): void {
-    if (translateUi.viewingTranslated) {
+  function ownerHubSyncReady(): boolean {
+    return (
+      !translateUi.viewingTranslated &&
+      options.enabled.value &&
+      kittySession.ownsKittySession &&
+      kitty.isConnected.value
+    )
+  }
+
+  function flushOwnerHubSync(reason: 'background' | 'post_mutation'): void {
+    if (!ownerHubSyncReady()) {
       return
     }
-    if (!options.enabled.value || !kittySession.ownsKittySession || !kitty.isConnected.value) {
+    const fingerprint = getKittyDiagramContentFingerprint(diagramStore.data)
+    if (!fingerprint || fingerprint === lastHubFingerprint) {
+      return
+    }
+    const hubScope = options.libraryDiagramId.value?.trim() ?? ''
+    void runKittyHubSync({
+      deps: {
+        buildContext,
+        updateContext: kitty.updateContext,
+        getScope: () => options.libraryDiagramId.value,
+        isConnected: () => kitty.isConnected.value,
+        lane: 'desktop',
+      },
+      ctx: {
+        requestId: `owner-${reason}-${Date.now()}`,
+        scope: hubScope || 'scope',
+        lane: 'desktop',
+      },
+      reason,
+      timeoutMs: KITTY_HUB_BACKGROUND_SYNC_TIMEOUT_MS,
+    }).then((result) => {
+      if (result.ok) {
+        lastHubFingerprint = fingerprint
+      }
+    })
+  }
+
+  function scheduleBackgroundHubSync(): void {
+    if (!ownerHubSyncReady()) {
       return
     }
     clearHubSyncTimer()
     hubSyncTimer = setTimeout(() => {
       hubSyncTimer = null
-      if (!options.enabled.value || !kittySession.ownsKittySession || !kitty.isConnected.value) {
-        return
-      }
-      const fingerprint = getKittyDiagramContentFingerprint(diagramStore.data)
-      if (!fingerprint || fingerprint === lastHubFingerprint) {
-        return
-      }
-      const hubScope = options.libraryDiagramId.value?.trim() ?? ''
-      void runKittyHubSync({
-        deps: {
-          buildContext,
-          updateContext: kitty.updateContext,
-          getScope: () => options.libraryDiagramId.value,
-          isConnected: () => kitty.isConnected.value,
-          lane: 'desktop',
-        },
-        ctx: {
-          requestId: `owner-bg-${Date.now()}`,
-          scope: hubScope || 'scope',
-          lane: 'desktop',
-        },
-        reason: 'background',
-        timeoutMs: KITTY_HUB_BACKGROUND_SYNC_TIMEOUT_MS,
-      }).then((result) => {
-        if (result.ok) {
-          lastHubFingerprint = fingerprint
-        }
-      })
+      flushOwnerHubSync('background')
     }, HUB_BACKGROUND_DEBOUNCE_MS)
   }
 
@@ -314,6 +324,15 @@ export function useKittyCanvasOwnerAgent(options: {
     () => {
       scheduleBackgroundHubSync()
     }
+  )
+
+  eventBus.onWithOwner(
+    'kitty:hub_flush_requested',
+    () => {
+      clearHubSyncTimer()
+      flushOwnerHubSync('post_mutation')
+    },
+    'KittyCanvasOwnerAgent'
   )
 
   eventBus.onWithOwner(

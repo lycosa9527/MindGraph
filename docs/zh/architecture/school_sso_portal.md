@@ -34,14 +34,14 @@
 | 北京八一学校 | `/sso/bayi?token=` 或 `/loginByXz?token=` | 用 `BAYI_DECRYPTION_KEY` 解密小致 AES 载荷（`from`、`timestamp`、`userId`）。门户点击显示钉钉 toast。缺失姓名使用 `八一用户`，并请教师保存真实姓名。旧的 UUID 手机号仍映射到旧的八一账号。 |
 | 雁南小学 | `/sso/gxzh` | OAuth 2.0 授权码 + PKCE。公开 slug `gxzh` 即雁南小学（yannan），学校按该路径登记。回调 `/sso/gxzh/callback`。在组织管理 → SSO设置 保存并打开开关后，校外登录按该组织显示名列出这所学校。客户端配齐后，**前往该校授权页** 开始授权重定向。 |
 
-`GET /api/auth/school-sso/schools` 列出学校，包括每个适配器的 `pick_toast_key`、`pick_hint_key` 和 `login_mode`。`GET /api/auth/school-sso/resume` 从 Cookie 恢复登录。
+`GET /api/auth/school-sso/schools` 列出学校，包括每个适配器的 `pick_toast_key`、`pick_hint_key` 和 `login_mode`。`POST /api/auth/school-sso/resume` 从 Cookie 恢复登录。校外登录失败时返回校外登录页签，不自动恢复旧账号。
 
 ## OAuth 2.0 学校约定
 
 MindGraph 是机密客户端。学校是授权服务器。
 
 1. 浏览器从我们的门户或学校平台打开 `https://www.mindspringedu.com/sso/{slug}`。
-2. MindGraph 在 Redis 中存储一次性 `state` 和 PKCE verifier（`school_sso:oauth:`，10 分钟），并重定向到学校授权 URL，带上 `response_type=code`、`client_id`、精确 `redirect_uri`、`scope`、`state`、`code_challenge` 和 `code_challenge_method=S256`。
+2. MindGraph 在 Redis 中存储一次性 `state`、组织、客户端编号、可选的站内返回路径和 PKCE verifier（`school_sso:oauth:`，10 分钟），并重定向到学校授权 URL，带上 `response_type=code`、`client_id`、精确 `redirect_uri`、`scope`、`state`、`code_challenge` 和 `code_challenge_method=S256`。站内返回路径不改变登记的回调地址。
 3. 学校重定向回 `https://www.mindspringedu.com/sso/{slug}/callback?code=&state=`。
 4. MindGraph 消费 `state`，向 token 端点 POST `grant_type=authorization_code`、`code`、`redirect_uri`、`client_id`、`client_secret` 和 `code_verifier`。
 5. MindGraph 用 `Authorization: Bearer <access_token>` GET userinfo。access token 不存储。
@@ -61,8 +61,10 @@ Userinfo 必须包含稳定的用户 id。优先 OpenID Connect `sub`；也接�
 
 ## Cookie
 
-成功的 SSO 写入通常的 access/refresh Cookie，外加 `mg_school_sso`（`SCHOOL_SSO_COOKIE_DAYS`，默认 30）。登出和会话踢出会清除该 Cookie。
+成功的 SSO 写入通常的 access/refresh Cookie，外加 `mg_school_sso`（`SCHOOL_SSO_COOKIE_DAYS`，默认从主动登录起 30 天）。恢复登录时核对原设备、身份绑定、组织归属、组织状态、订阅和学校配置，不延长记住登录的期限，也不替换其他设备的会话。登出和被踢后的刷新请求会清除该 Cookie。不含设备编号的旧 Cookie 需要重新登录一次。
 
 ## 账号
 
-每个学校主体通过 `school_sso_identities` 映射。学校用户 id 存储为 `subject`。选定的显示名存储在 `users.name` 和 `school_sso_identities.display_name`。新用户加入保存了该 SSO 记录的组织；八一仍使用 `BAYI_DEFAULT_ORG_CODE`。账号在 `users.phone` 中存储合成值 `sso.<school>.<subject>`。学校 access token 不存储。
+每个组织的 OAuth 身份使用固定的 `org_<组织编号>` 标识，不依赖公开 slug。八一仍使用 `bayi`。学校用户编号存为 `subject`（最长 128 个字符，不截断）。新账号在 `users.phone` 中存储合成值 `sso.<标识>.<subject>`，已有账号保留原手机号字段和用户编号。学校 access token 不存储。
+
+雁南小学从 `yannan` 改为 `gxzh` 时，请将 OAuth 客户端保存到**原组织**。首次登录时，系统原地更新该组织内同一用户编号唯一对应的旧绑定；多个绑定冲突时需要人工核对。更换身份提供方前，必须先核对用户编号映射。

@@ -7,6 +7,7 @@ import logging
 import secrets
 from dataclasses import dataclass
 
+from services.auth.school_sso.oauth_config import SchoolOAuthSettings
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import JSON_PARSE_ERRORS, REDIS_ERRORS
 
@@ -28,23 +29,37 @@ return val
 class SchoolOAuthState:
     """Stored PKCE verifier for one authorize round trip."""
 
-    school: str
     code_verifier: str
     redirect_uri: str
+    return_path: str
 
 
 def _key(state: str) -> str:
     return f"{_PREFIX}{state}"
 
 
-async def mint_school_oauth_state(school: str, code_verifier: str, redirect_uri: str) -> str:
+def _return_path(value: str) -> str:
+    """Only allow local application paths, never an absolute or network-path URL."""
+    if not value.startswith("/") or value.startswith("//") or "\\" in value or len(value) > 2048:
+        return "/"
+    if any(ord(char) < 32 or ord(char) == 127 for char in value):
+        return "/"
+    return value
+
+
+async def mint_school_oauth_state(
+    settings: SchoolOAuthSettings, code_verifier: str, redirect_uri: str, return_path: str
+) -> str:
     """Store a one-time state token. Raises when Redis is unavailable."""
     redis = get_async_redis()
     if redis is None:
         raise RuntimeError("redis_unavailable")
     payload = json.dumps(
         {
-            "school": school,
+            "school": settings.slug,
+            "org_id": settings.org_id,
+            "client_id": settings.client_id,
+            "return_path": _return_path(return_path),
             "code_verifier": code_verifier,
             "redirect_uri": redirect_uri,
         }
@@ -61,11 +76,10 @@ async def mint_school_oauth_state(school: str, code_verifier: str, redirect_uri:
     raise RuntimeError("school_oauth_state_failed")
 
 
-async def consume_school_oauth_state(state: str, school: str) -> SchoolOAuthState | None:
+async def consume_school_oauth_state(state: str, settings: SchoolOAuthSettings) -> SchoolOAuthState | None:
     """Return the verifier once, and only for the school in the callback path."""
     token = (state or "").strip()
-    expected_school = (school or "").strip().lower()
-    if not token or not expected_school:
+    if not token:
         return None
     redis = get_async_redis()
     if redis is None:
@@ -85,9 +99,12 @@ async def consume_school_oauth_state(state: str, school: str) -> SchoolOAuthStat
         return None
     if not isinstance(data, dict):
         return None
-    found_school = str(data.get("school") or "").strip().lower()
+    if data.get("school") != settings.slug or data.get("org_id") != settings.org_id:
+        return None
+    if data.get("client_id") != settings.client_id:
+        return None
     verifier = str(data.get("code_verifier") or "").strip()
     redirect_uri = str(data.get("redirect_uri") or "").strip()
-    if found_school != expected_school or not verifier or not redirect_uri:
+    if not verifier or not redirect_uri:
         return None
-    return SchoolOAuthState(school=found_school, code_verifier=verifier, redirect_uri=redirect_uri)
+    return SchoolOAuthState(verifier, redirect_uri, _return_path(str(data.get("return_path") or "/")))

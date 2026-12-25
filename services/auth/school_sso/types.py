@@ -7,7 +7,7 @@ from dataclasses import dataclass
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.domain.auth import User
+from models.domain.auth import Organization, User
 
 
 @dataclass(frozen=True)
@@ -29,10 +29,8 @@ class SchoolSsoSchool:
     slug: str
     name_key: str
     ready: bool
-    jump_path: str
     pick_toast_key: str | None
     pick_hint_key: str
-    oauth_start: bool = False
 
 
 LegacyUserFinder = Callable[[AsyncSession, str], Awaitable[User | None]]
@@ -49,11 +47,11 @@ class SchoolSsoAdapter:
     name_key: str
     pick_hint_key: str
     ready: SchoolReadyCheck
-    resolve: SchoolProfileResolver | None = None
+    resolve: SchoolProfileResolver
+    matches_org: Callable[[Organization], bool]
     pick_toast_key: str | None = None
     jump_aliases: tuple[str, ...] = ()
     find_legacy_user: LegacyUserFinder | None = None
     is_legacy_phone: LegacyPhoneCheck | None = None
     prompt_missing_name: bool = False
     placeholder_display_name: str = ""
-    oauth_start: bool = False

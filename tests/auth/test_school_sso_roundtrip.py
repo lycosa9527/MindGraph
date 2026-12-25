@@ -203,14 +203,6 @@ def fixture_client(
 
     monkeypatch.setattr(_PAGES, "resolve_school_oauth_settings", _resolve)
     monkeypatch.setattr(
-        "services.auth.school_sso.org_config.resolve_school_oauth_settings",
-        _resolve,
-    )
-    monkeypatch.setattr(
-        "services.auth.school_sso.oauth_flow.resolve_school_oauth_settings",
-        _resolve,
-    )
-    monkeypatch.setattr(
         "services.auth.school_sso.oauth_state.get_async_redis",
         lambda: redis,
     )
@@ -269,7 +261,8 @@ def test_oauth_round_trip_reaches_school_profile(
         return SimpleNamespace(id=42)
 
     monkeypatch.setattr(_PAGES, "login_with_school_profile", _login)
-    start = client.get("/sso/gxzh", follow_redirects=False)
+    destination = "/mindgraph?diagram=42#node"
+    start = client.get("/sso/gxzh", params={"redirect": destination}, follow_redirects=False)
     assert start.status_code == 303
     authorize_url = start.headers["location"]
     parsed = urlparse(authorize_url)
@@ -277,15 +270,37 @@ def test_oauth_round_trip_reaches_school_profile(
     assert parsed.path == "/oauth/authorize"
     assert query["code_challenge_method"] == ["S256"]
     assert "client_secret" not in query
+    assert "redirect" not in query
 
     callback_query = _authorize_and_callback_query(authorize_url)
     callback = client.get(f"/sso/gxzh/callback?{callback_query}", follow_redirects=False)
     assert callback.status_code == 303
-    assert callback.headers["location"] == "/"
+    assert callback.headers["location"] == destination
     profile = seen["profile"]
     assert profile.school == "gxzh"
     assert profile.subject == "yn-42"
     assert profile.display_name == "Li Teacher"
+
+
+@pytest.mark.parametrize("destination", ["//other.example", "https://other.example", "/\\other.example"])
+def test_oauth_round_trip_only_returns_to_local_paths(client: TestClient, destination: str) -> None:
+    """The registered callback is constant and a nonlocal destination falls back to home."""
+    start = client.get("/sso/gxzh", params={"redirect": destination}, follow_redirects=False)
+    query = _authorize_and_callback_query(start.headers["location"])
+    callback = client.get(f"/sso/gxzh/callback?{query}", follow_redirects=False)
+    assert callback.headers["location"] == "/"
+
+
+def test_oauth_denial_preserves_destination_for_retry(client: TestClient) -> None:
+    """A denial consumes the pending request and keeps the teacher on the sign-in page."""
+    start = client.get("/sso/gxzh", params={"redirect": "/mindgraph?diagram=42"}, follow_redirects=False)
+    state = parse_qs(urlparse(start.headers["location"]).query)["state"][0]
+    denied = client.get("/sso/gxzh/callback", params={"state": state, "error": "access_denied"}, follow_redirects=False)
+    query = parse_qs(urlparse(denied.headers["location"]).query)
+    assert query["redirect"] == ["/mindgraph?diagram=42"]
+    assert query["school_sso"] == ["failed"]
+    retry = client.get("/sso/gxzh/callback", params={"state": state, "code": "unused"}, follow_redirects=False)
+    assert "reason=invalid_token" in retry.headers["location"]
 
 
 def test_oauth_round_trip_rejects_replayed_state(client: TestClient) -> None:

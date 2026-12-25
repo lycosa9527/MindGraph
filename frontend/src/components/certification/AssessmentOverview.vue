@@ -9,7 +9,7 @@ import { formatInBeijing } from '@/utils/beijingClock'
 import type { CertHome } from '@/utils/certificationApi'
 
 defineProps<{ home: CertHome; quizOpen: boolean }>()
-const emit = defineEmits<{ begin: [id: string] }>()
+const emit = defineEmits<{ begin: [id: string]; retry: [] }>()
 const { currentLanguage } = useLanguage()
 </script>
 
@@ -44,7 +44,9 @@ const { currentLanguage } = useLanguage()
       </div>
       <h3>{{ exam.title }}</h3>
       <p v-if="exam.lesson_count">
+        <I18nText k="trainingCenter.desk.examSource" />
         <I18nText
+          v-if="exam.ready"
           k="certification.lessonDraw"
           :params="{ lessons: exam.lesson_count, pool: exam.pool_size, n: exam.question_count }"
         />
@@ -59,14 +61,23 @@ const { currentLanguage } = useLanguage()
       >
         <I18nText k="certification.start" /><ArrowRight :size="18" />
       </button>
-      <p
+      <div
         v-else
         class="blocked"
+        role="alert"
       >
         <I18nText
           :k="exam.lesson_count ? 'certification.lessonBankUnavailable' : 'certification.poolShort'"
         />
-      </p>
+        <button
+          class="outline-action"
+          type="button"
+          :disabled="quizOpen"
+          @click="emit('retry')"
+        >
+          <I18nText k="trainingCenter.retry" />
+        </button>
+      </div>
     </div>
     <div
       class="art"

@@ -2,7 +2,8 @@
 /**
  * 校外登录: pick a connected school, or 加入我们.
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { useRoute } from 'vue-router'
 
 import { Building2, Handshake, Loader2 } from '@lucide/vue'
 
@@ -18,11 +19,11 @@ import {
   schoolSsoPickHintKey,
   schoolSsoPickToastKey,
   schoolSsoSchoolName,
+  schoolSsoStartUrl,
   schoolSsoStartsOAuth,
 } from '@/utils/schoolSsoPortal'
 
-const JOIN_SLUG = 'join'
-
+const route = useRoute()
 const notify = useNotifications()
 const schools = ref<SchoolSsoSchool[]>([])
 const origin = ref('')
@@ -39,7 +40,6 @@ const joinModalOpen = ref(false)
 const selectedSchool = computed(
   () => schools.value.find((row) => row.slug === selectedSlug.value) || null
 )
-const joinSelected = computed(() => selectedSlug.value === JOIN_SLUG)
 const selectedOauth = computed(() =>
   selectedSchool.value ? schoolSsoStartsOAuth(selectedSchool.value) : false
 )
@@ -75,15 +75,9 @@ function pickSchool(school: SchoolSsoSchool): void {
 }
 
 function pickJoin(): void {
-  selectedSlug.value = JOIN_SLUG
+  selectedSlug.value = null
   joinModalOpen.value = true
 }
-
-watch(joinModalOpen, (open) => {
-  if (!open && selectedSlug.value === JOIN_SLUG) {
-    selectedSlug.value = null
-  }
-})
 
 async function copyUrl(value: string): Promise<void> {
   if (!value) {
@@ -102,9 +96,9 @@ function continueOauth(): void {
   if (!school || !school.ready || !schoolSsoStartsOAuth(school)) {
     return
   }
-  const startUrl = schoolSsoJumpUrl(school, origin.value)
+  const startUrl = selectedJumpUrl.value
   if (startUrl) {
-    window.location.assign(startUrl)
+    window.location.assign(schoolSsoStartUrl(startUrl, route))
   }
 }
 </script>
@@ -152,7 +146,7 @@ function continueOauth(): void {
         <button
           type="button"
           class="school-sso-panel__school"
-          :class="{ 'school-sso-panel__school--active': joinSelected }"
+          :class="{ 'school-sso-panel__school--active': joinModalOpen }"
           @click="pickJoin"
         >
           <Handshake

@@ -2,6 +2,7 @@
  * Desktop Kitty leader tab: SSE wake on ``GET /api/kitty/desktop_wake/stream``,
  * instant ``desktop_pairing?wait_sec=0`` drain on ``desktop_action_pending``,
  * and one REST hydrate when SSE opens or drops (no interval).
+ * Canvas diagram_update / canvas_action apply lives on the open canvas wake stream.
  *
  * Actions stay in Redis FIFO (multi-worker safe via LPOP). Long-poll BLPOP chains
  * are no longer used — SSE carries the wake; REST only pops.
@@ -263,40 +264,6 @@ export function useKittyDesktopActionPoll(): void {
       onMobileActive: handleWakeMobileActive,
       onDesktopActionPending: () => {
         void drainPendingDesktopAction()
-      },
-      onDiagramUpdate: (payload) => {
-        const scope = typeof payload.scope === 'string' ? payload.scope : undefined
-        const action = typeof payload.action === 'string' ? payload.action : undefined
-        traceKittyWorkflow('hub', 'sse_diagram', String(action ?? 'diagram_update'), {
-          scope,
-          action,
-        })
-        eventBus.emit('kitty:desktop_diagram_update', {
-          scope,
-          action,
-          updates: payload.updates,
-          mutation_id: typeof payload.mutation_id === 'string' ? payload.mutation_id : undefined,
-          expected_effect: payload.expected_effect,
-          before_fingerprint: payload.before_fingerprint,
-        })
-      },
-      onCanvasAction: (payload) => {
-        const scope = typeof payload.scope === 'string' ? payload.scope : undefined
-        const action = typeof payload.action === 'string' ? payload.action : undefined
-        const paramsRaw = payload.params
-        const params =
-          paramsRaw && typeof paramsRaw === 'object' && !Array.isArray(paramsRaw)
-            ? (paramsRaw as Record<string, unknown>)
-            : {}
-        traceKittyWorkflow('hub', 'sse_canvas_action', String(action ?? 'canvas_action'), {
-          scope,
-          action,
-        })
-        eventBus.emit('kitty:desktop_canvas_action', {
-          scope,
-          action,
-          params,
-        })
       },
       onSelectionUpdate: (payload) => {
         const scope = typeof payload.scope === 'string' ? payload.scope : undefined

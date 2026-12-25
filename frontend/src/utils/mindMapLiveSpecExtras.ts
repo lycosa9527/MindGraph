@@ -12,6 +12,7 @@ const MINDMAP_LIVE_SPEC_EXTRA_KEYS = [
   '_mindmap_branch_numbering_prefix',
   '_mindmap_branch_numbering_nested',
   '_mindmap_canvas',
+  '_mindmap_layout',
   '_collapsed_paths',
   '_mindmap_summaries',
   '_mindmap_adornments',
@@ -68,6 +69,7 @@ const MINDMAP_PRESENTATION_EXTRA_KEYS = [
   '_mindmap_branch_numbering_prefix',
   '_mindmap_branch_numbering_nested',
   '_mindmap_canvas',
+  '_mindmap_layout',
 ] as const
 
 /**

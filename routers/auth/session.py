@@ -58,7 +58,7 @@ from utils.auth.request_helpers import CSRF_COOKIE_NAME
 
 from .dependencies import get_language_dependency
 from .helpers import auth_session_json_metadata, clear_auth_cookies, set_auth_cookies
-from .session_kick import find_session_kick, kick_http_detail, raise_refresh_kicked
+from .session_kick import find_session_kick, kick_http_detail, refresh_kicked_response
 from .session_user_payload import build_session_user_payload
 
 _record_vpn_refresh_last_ip = record_vpn_refresh_last_ip
@@ -166,7 +166,7 @@ async def refresh_token(request: Request, response: Response):
     session_manager = get_session_manager()
     kick_notice = await find_session_kick(user_id, access_token, current_device_hash, session_manager)
     if kick_notice:
-        raise_refresh_kicked(request, response, user_id, client_ip, kick_notice)
+        return refresh_kicked_response(request, user_id, client_ip, kick_notice)
 
     # DEBUG: Log device fingerprint headers used for hash
     user_agent = request.headers.get("User-Agent", "")
@@ -229,7 +229,7 @@ async def refresh_token(request: Request, response: Response):
 
     kick_notice = await find_session_kick(user_id, access_token, current_device_hash, session_manager)
     if kick_notice:
-        raise_refresh_kicked(request, response, user_id, client_ip, kick_notice)
+        return refresh_kicked_response(request, user_id, client_ip, kick_notice)
 
     # Create new access token
     new_access_token = create_access_token(user)
@@ -250,7 +250,7 @@ async def refresh_token(request: Request, response: Response):
     if not stored:
         late_kick = await find_session_kick(user_id, access_token, current_device_hash, session_manager)
         if late_kick:
-            raise_refresh_kicked(request, response, user_id, client_ip, late_kick)
+            return refresh_kicked_response(request, user_id, client_ip, late_kick)
         logger.error(
             "[TokenAudit] Refresh FAILED - could not store session: user=%s, ip=%s",
             user_id,
@@ -275,7 +275,7 @@ async def refresh_token(request: Request, response: Response):
     if not rotated:
         late_kick = await find_session_kick(user_id, access_token, current_device_hash, session_manager)
         if late_kick:
-            raise_refresh_kicked(request, response, user_id, client_ip, late_kick)
+            return refresh_kicked_response(request, user_id, client_ip, late_kick)
         logger.error(
             "[TokenAudit] Refresh FAILED - could not rotate refresh token: user=%s, ip=%s",
             user_id,

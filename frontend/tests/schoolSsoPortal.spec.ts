@@ -12,9 +12,25 @@ import {
   schoolSsoPickHintKey,
   schoolSsoPickToastKey,
   schoolSsoSchoolName,
+  schoolSsoStartUrl,
 } from '@/utils/schoolSsoPortal'
 
 describe('school SSO portal helpers', () => {
+  it('carries the requested page only on the OAuth start URL', () => {
+    const start = 'https://www.mindspringedu.com/sso/gxzh'
+    const target = '/mindgraph?diagram=42#node'
+    const auth = { path: '/auth', fullPath: '/auth', query: { redirect: target } }
+    const overlay = { path: '/mindgraph', fullPath: target, query: {} }
+    for (const route of [auth, overlay]) {
+      const url = new URL(schoolSsoStartUrl(start, route))
+      expect(url.searchParams.get('redirect')).toBe(target)
+      expect(url.pathname).toBe('/sso/gxzh')
+    }
+    for (const redirect of ['//other.example', '/\\other.example', 'https://other.example']) {
+      expect(schoolSsoStartUrl(start, { ...auth, query: { redirect } })).toBe(start)
+    }
+  })
+
   it('treats synthetic school phones as school accounts', () => {
     expect(isSchoolSsoPhone('sso.yannan.stu-1')).toBe(true)
     expect(resolveAccountLoginIdentity({ phone: 'sso.yannan.stu-1' })).toEqual({
@@ -167,6 +183,10 @@ describe('school SSO portal helpers', () => {
       })
     )
     await expect(resumeSchoolSsoSession()).resolves.toBe(true)
+    expect(fetch).toHaveBeenCalledWith('/api/auth/school-sso/resume', {
+      method: 'POST',
+      credentials: 'same-origin',
+    })
     vi.unstubAllGlobals()
   })
 })

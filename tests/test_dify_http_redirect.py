@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
-from typing import Any, Optional
+import asyncio
+from contextlib import aclosing
+from unittest.mock import AsyncMock, MagicMock
 
+import aiohttp
 import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
 
 from clients.dify import AsyncDifyClient, close_async_dify_shared_sessions
+from clients.dify_exceptions import DifyAPIError
 from clients.dify_http_redirect import dify_http_request, dify_redirect_allowed
 
 
@@ -32,103 +36,127 @@ def test_redirect_allowed_rejects_https_downgrade_and_other_host() -> None:
     )
 
 
-class _StubResponse:
-    """Minimal aiohttp response stand-in."""
-
-    def __init__(self, status: int, url: str, headers: dict[str, str], body: bytes) -> None:
-        """Store status, URL, headers, and body."""
-        self.status = status
-        self.url = url
-        self.headers = headers
-        self._body = body
-
-    async def read(self) -> bytes:
-        """Return the stub body."""
-        return self._body
-
-    async def json(self) -> Any:
-        """Decode the stub JSON body."""
-        return {"ok": True}
+def _request_context(status: int, url: str, location: str = "") -> MagicMock:
+    """Model one aiohttp request and track its response lifetime."""
+    context = MagicMock()
+    response = MagicMock(spec=aiohttp.ClientResponse)
+    response.status = status
+    response.url = url
+    response.headers = {"Location": location} if location else {}
+    context.__aenter__.return_value = response
+    return context
 
 
-class _StubRequest:
-    """Async context manager for one stubbed request."""
+@pytest.mark.asyncio
+async def test_conversation_connection_failure_preserves_cause(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A real aiohttp request failing before entry must reach Dify outage handling."""
+    error = aiohttp.ClientConnectionError("connection failed")
+    monkeypatch.setattr(aiohttp.TCPConnector, "connect", AsyncMock(side_effect=error))
+    client = AsyncDifyClient(api_key="test", api_url="https://dify.invalid/v1")
+    try:
+        with pytest.raises(DifyAPIError) as caught:
+            await client.get_conversations(user_id="prod_mg_user_3")
+        api_error = caught.value
+        assert api_error.status_code == 502
+        assert api_error.__cause__ is error
+    finally:
+        await close_async_dify_shared_sessions()
 
-    def __init__(self, response: _StubResponse) -> None:
-        """Keep the stub response for the context manager."""
-        self._response = response
 
-    async def __aenter__(self) -> _StubResponse:
-        """Return the stub response."""
-        return self._response
+@pytest.mark.asyncio
+async def test_stream_close_releases_final_response(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A consumer stopping after one event releases both sides of the redirect."""
+    base = "https://dify.invalid/v1"
+    first = _request_context(307, f"{base}/chat-messages", "/v1/stream")
+    final = _request_context(200, f"{base}/stream")
+    chunks = final.__aenter__.return_value.content.iter_chunked.return_value
+    chunks.__aiter__.return_value = [b'data: {"event":"message"}\n', b"data: [DONE]\n"]
+    monkeypatch.setattr(aiohttp.ClientSession, "request", MagicMock(side_effect=[first, final]))
+    client = AsyncDifyClient(api_key="test", api_url=base)
+    try:
+        async with aclosing(client.stream_chat("Hello", "user")) as stream:
+            assert (await anext(stream))["event"] == "message"
+            first.__aexit__.assert_awaited_once()
+            final.__aexit__.assert_not_awaited()
+        final.__aexit__.assert_awaited_once()
+    finally:
+        await close_async_dify_shared_sessions()
 
-    async def __aexit__(self, *_exc: object) -> None:
-        """Close the stub request."""
-        return None
 
-
-class _StubSession:
-    """Records each hop and upgrades HTTP conversation URLs to HTTPS."""
-
-    def __init__(self) -> None:
-        """Start with an empty hop log."""
-        self.calls: list[tuple[str, str, Optional[dict[str, str]]]] = []
-
-    def request(self, method: str, url: str, **kwargs: Any) -> _StubRequest:
-        """Record the hop and upgrade HTTP conversation URLs to HTTPS."""
-        headers = kwargs.get("headers")
-        recorded = dict(headers) if isinstance(headers, dict) else None
-        self.calls.append((method, url, recorded))
-        if url.startswith("http://"):
-            https_url = "https://" + url[len("http://") :]
-            return _StubRequest(
-                _StubResponse(301, url, {"Location": https_url}, b""),
-            )
-        return _StubRequest(_StubResponse(200, url, {}, b'{"ok": true}'))
+@pytest.mark.asyncio
+@pytest.mark.parametrize("error", [TimeoutError(), asyncio.CancelledError()])
+async def test_failed_redirect_entry_only_closes_previous_hop(error: BaseException) -> None:
+    """Never exit a failed request or mask its timeout or cancellation."""
+    url = "https://dify.example/v1/conversations"
+    first = _request_context(307, url, "/v1/next")
+    failed = MagicMock()
+    failed.__aenter__.side_effect = error
+    session = MagicMock(spec=aiohttp.ClientSession)
+    session.request.side_effect = [first, failed]
+    with pytest.raises(type(error)) as caught:
+        async with dify_http_request(session, "GET", url):
+            pytest.fail("unexpected response")
+    assert caught.value is error
+    first.__aexit__.assert_awaited_once()
+    failed.__aexit__.assert_not_awaited()
 
 
 @pytest.mark.asyncio
 async def test_http_request_resends_authorization_after_https_upgrade() -> None:
     """A 301 from HTTP to HTTPS must carry the original Bearer token."""
-    session = _StubSession()
+    url = "http://dify.example/v1/conversations"
+    location = "https://dify.example/v1/conversations"
+    query = "?user=prod_mg_user_3&limit=1"
+    target = location + query
+    first = _request_context(301, url + query, location)
+    final = _request_context(200, target)
+    session = MagicMock(spec=aiohttp.ClientSession)
+    session.request.side_effect = [first, final]
     headers = {"Authorization": "Bearer slot-2-key"}
     async with dify_http_request(
         session,
         "GET",
-        "http://dify.example/v1/conversations",
+        url,
         headers=headers,
         params={"user": "prod_mg_user_3", "limit": 1},
     ) as response:
         assert response.status == 200
-    assert len(session.calls) == 2
-    assert session.calls[0][1].startswith("http://")
-    assert session.calls[1][1].startswith("https://")
-    assert session.calls[1][2] == headers
+        first.__aexit__.assert_awaited_once()
+        final.__aexit__.assert_not_awaited()
+    final.__aexit__.assert_awaited_once()
+    session.request.assert_called_with("GET", target, headers=headers, allow_redirects=False)
+
+
+@pytest.mark.asyncio
+async def test_post_redirect_drops_body_without_mutating_headers() -> None:
+    """A same-scheme 302 becomes GET with no body or caller header changes."""
+    url = "https://dify.example/v1/chat-messages"
+    target = "https://dify.example/v1/result"
+    headers = {"Authorization": "Bearer test", "Content-Type": "application/json"}
+    session = MagicMock(spec=aiohttp.ClientSession)
+    session.request.side_effect = [_request_context(302, url, target), _request_context(200, target)]
+    async with dify_http_request(session, "POST", url, headers=headers, json={"query": "test"}):
+        session.request.assert_called_with(
+            "GET", target, headers={"Authorization": "Bearer test"}, allow_redirects=False
+        )
+    assert headers["Content-Type"] == "application/json"
 
 
 @pytest.mark.asyncio
 async def test_cross_host_redirect_is_not_followed() -> None:
     """A hop to another host stays on the 301 so the API key is not leaked."""
 
-    class _CrossHostSession(_StubSession):
-        def request(self, method: str, url: str, **kwargs: Any) -> _StubRequest:
-            """Record the hop and redirect onto another host."""
-            headers = kwargs.get("headers")
-            recorded = dict(headers) if isinstance(headers, dict) else None
-            self.calls.append((method, url, recorded))
-            return _StubRequest(
-                _StubResponse(301, url, {"Location": "https://evil.example/steal"}, b""),
-            )
-
-    session = _CrossHostSession()
+    url = "https://dify.example/v1/conversations"
+    session = MagicMock(spec=aiohttp.ClientSession)
+    session.request.return_value = _request_context(301, url, "https://evil.example/steal")
     async with dify_http_request(
         session,
         "GET",
-        "https://dify.example/v1/conversations",
+        url,
         headers={"Authorization": "Bearer slot-2-key"},
     ) as response:
         assert response.status == 301
-    assert len(session.calls) == 1
+    session.request.assert_called_once()
 
 
 @pytest.mark.asyncio

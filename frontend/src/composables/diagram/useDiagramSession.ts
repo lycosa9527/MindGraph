@@ -2,9 +2,11 @@
  * Injectable diagram session — canvas/nodes use this instead of assuming a single Pinia store.
  * Editor provides the Pinia diagram store; Showcase provides a readonly createDiagramSession().
  */
-import { type InjectionKey, type Ref, inject, toRef } from 'vue'
+import { type InjectionKey, type Ref, hasInjectionContext, inject, toRef } from 'vue'
 
 import { builderDiagramSession } from '@/composables/training/builderDiagramBridge'
+import { bindMindMapLayoutReader } from '@/config/mindMapLayoutOverrides'
+import { bindThinkingMapLayoutReader } from '@/config/thinkingMapLayoutOverrides'
 import { type DiagramSession, useDiagramStore } from '@/stores/diagram'
 
 export const DiagramSessionKey: InjectionKey<DiagramSession> = Symbol('DiagramSession')
@@ -50,6 +52,36 @@ export function useDiagramSession(): DiagramSession {
 export function resolvePaintDiagramSession(): DiagramSession {
   return builderDiagramSession.value ?? (useDiagramStore() as unknown as DiagramSession)
 }
+
+function resolveLayoutSession(): DiagramSession {
+  const injected = hasInjectionContext() ? inject(DiagramSessionKey, null) : null
+  return injected ?? resolvePaintDiagramSession()
+}
+
+bindMindMapLayoutReader(() => {
+  try {
+    const session = resolveLayoutSession()
+    return {
+      type: session.type ?? null,
+      mindMapCanvasMode: String(session.mindMapCanvasMode ?? 'v2'),
+      layout: session.data?._mindmap_layout,
+    }
+  } catch {
+    return null
+  }
+})
+
+bindThinkingMapLayoutReader(() => {
+  try {
+    const session = resolveLayoutSession()
+    return {
+      type: session.type ?? null,
+      layout: session.data?._diagram_layout,
+    }
+  } catch {
+    return null
+  }
+})
 
 /**
  * Ref to a session field — works for Pinia stores and reactive preview sessions.

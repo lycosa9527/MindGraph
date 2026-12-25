@@ -18,10 +18,21 @@ import type { DiagramType } from '@/types'
 
 import { runWorkbuddyChromeCommand } from './workbuddyCanvasChrome'
 import { runWorkbuddyDelete } from './workbuddyCanvasDelete'
-import { WORKBUDDY_NODE_EDIT_COMMANDS, refuseWorkbuddyCanvasGate } from './workbuddyCanvasGates'
+import {
+  WORKBUDDY_NODE_EDIT_COMMANDS,
+  WORKBUDDY_VIEW_COMMANDS,
+  refuseWorkbuddyCanvasGate,
+} from './workbuddyCanvasGates'
 import { runWorkbuddyInsert } from './workbuddyCanvasInsert'
-import { resolveWorkbuddyNode, resolveWorkbuddyNodes } from './workbuddyCanvasLookup'
+import {
+  type WorkbuddyNodeHit,
+  ambiguousNodeMessage,
+  lookupWorkbuddyNode,
+  resolveWorkbuddyNodes,
+} from './workbuddyCanvasLookup'
 import { notifyWorkbuddyCanvasResult } from './workbuddyCanvasNotify'
+import { readExpectedRev, workbuddyCanvasRev } from './workbuddyCanvasRev'
+import { workbuddyLiveSnapshot } from './workbuddyCanvasSnapshot'
 import {
   type WorkbuddyCommandResult,
   dragPracticeSnapshot,
@@ -58,6 +69,69 @@ function selectHit(nodeId: string): void {
   store.selectNodes([nodeId])
 }
 
+function requireHit(
+  params: Record<string, unknown>
+): { hit: WorkbuddyNodeHit } | WorkbuddyCommandResult {
+  const lookup = lookupWorkbuddyNode(params)
+  if (lookup.status === 'hit') return { hit: lookup.hit }
+  if (lookup.status === 'ambiguous') {
+    return fail('node_ambiguous', ambiguousNodeMessage(lookup.candidates))
+  }
+  return fail('node_not_found')
+}
+
+function isHit(
+  value: { hit: WorkbuddyNodeHit } | WorkbuddyCommandResult
+): value is { hit: WorkbuddyNodeHit } {
+  return 'hit' in value
+}
+
+function centerTargetParams(
+  type: string | null | undefined,
+  params: Record<string, unknown>
+): Record<string, unknown> {
+  const side = str(params, 'side', 'node_id')
+  const spokenCenter = str(params, 'node')
+  if (type === 'double_bubble_map') {
+    if (side === 'right' || side === 'right-topic' || side === 'right_topic') {
+      return { node_id: 'right-topic' }
+    }
+    if (side === 'left' || side === 'left-topic' || side === 'left_topic') {
+      return { node_id: 'left-topic' }
+    }
+    if (spokenCenter) return { node: spokenCenter }
+    return { node_id: 'left-topic' }
+  }
+  if (type === 'brace_map') return { node_id: 'brace-whole' }
+  if (type === 'tree_map') return { node_id: 'tree-topic' }
+  if (type === 'flow_map') return { node_id: 'flow-topic' }
+  if (type === 'multi_flow_map') return { node_id: 'event' }
+  if (type === 'bridge_map') return { node_id: 'dimension-label' }
+  return { node_id: 'topic' }
+}
+
+function withLiveSnapshot(result: WorkbuddyCommandResult): WorkbuddyCommandResult {
+  try {
+    return { ...result, snapshot: workbuddyLiveSnapshot() }
+  } catch {
+    return result
+  }
+}
+
+function refuseStaleRev(
+  command: string,
+  params: Record<string, unknown>
+): WorkbuddyCommandResult | null {
+  if (WORKBUDDY_VIEW_COMMANDS.has(command)) return null
+  const expected = readExpectedRev(params)
+  if (!expected) return null
+  if (expected === workbuddyCanvasRev()) return null
+  return fail(
+    'stale_snapshot',
+    'The canvas changed. Use the returned snapshot ids and retry with the new rev.'
+  )
+}
+
 async function dispatchWorkbuddyCanvasCommand(
   command: string,
   params: Record<string, unknown>
@@ -85,6 +159,12 @@ async function dispatchWorkbuddyCanvasCommand(
   if (name === 'read_practice') return ok(dragPracticeSnapshot())
 
   if (name === 'select_node' || name === 'select_nodes') {
+    if (!Array.isArray(params.node_ids)) {
+      const required = requireHit(params)
+      if (!isHit(required)) return required
+      store.selectNodes([required.hit.id])
+      return ok({ selected: [required.hit.id] })
+    }
     const hits = resolveWorkbuddyNodes(params)
     if (!hits.length) return fail('node_not_found')
     store.selectNodes(hits.map((hit) => hit.id))
@@ -97,27 +177,13 @@ async function dispatchWorkbuddyCanvasCommand(
   }
 
   if (name === 'update_node' || name === 'update_center' || name === 'set_secondary_text') {
-    const side = str(params, 'side', 'node_id')
-    const spokenCenter = str(params, 'node')
-    let centerTarget: Record<string, unknown> = {
-      node_id: 'topic',
-      node: spokenCenter || undefined,
-    }
-    if (store.type === 'double_bubble_map') {
-      if (side === 'right' || side === 'right-topic' || side === 'right_topic') {
-        centerTarget = { node_id: 'right-topic' }
-      } else if (side === 'left' || side === 'left-topic' || side === 'left_topic') {
-        centerTarget = { node_id: 'left-topic' }
-      } else if (spokenCenter) {
-        centerTarget = { node: spokenCenter }
-      } else {
-        centerTarget = { node_id: 'left-topic' }
-      }
-    }
-    const hit =
-      name === 'update_center' ? resolveWorkbuddyNode(centerTarget) : resolveWorkbuddyNode(params)
+    const required =
+      name === 'update_center'
+        ? requireHit(centerTargetParams(store.type, params))
+        : requireHit(params)
+    if (!isHit(required)) return required
+    const hit = required.hit
     const text = str(params, 'new_text', 'text', 'secondary')
-    if (!hit) return fail('node_not_found')
     if (!text) return fail('missing_text')
     if (name === 'set_secondary_text') store.updateNode(hit.id, { textSecondary: text })
     else store.updateNode(hit.id, { text })
@@ -125,32 +191,44 @@ async function dispatchWorkbuddyCanvasCommand(
   }
 
   if (name === 'delete_node') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
-    return runWorkbuddyDelete(hit.id)
+    const required = requireHit(params)
+    if (!isHit(required)) return required
+    return runWorkbuddyDelete(required.hit.id)
   }
 
   if (name === 'empty_node') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
-    store.emptyNode(hit.id)
-    return ok({ node_id: hit.id })
+    const required = requireHit(params)
+    if (!isHit(required)) return required
+    store.emptyNode(required.hit.id)
+    return ok({ node_id: required.hit.id })
   }
 
   if (name === 'move_node') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
+    const required = requireHit(params)
+    if (!isHit(required)) return required
     const targetType = (str(params, 'target_type', 'relation') || 'child') as
       'topic' | 'child' | 'before' | 'after' | 'sibling'
-    const target = resolveWorkbuddyNode({
+    const targetLookup = lookupWorkbuddyNode({
       node_id: params.target_id,
       node: params.target_node ?? params.parent,
     })
-    const moved = store.moveMindMapBranch(hit.id, targetType, target?.id)
-    return moved ? ok({ node_id: hit.id }) : fail('move_rejected')
+    if (targetLookup.status === 'ambiguous') {
+      return fail('node_ambiguous', ambiguousNodeMessage(targetLookup.candidates))
+    }
+    const targetId = targetLookup.status === 'hit' ? targetLookup.hit.id : undefined
+    const moved = store.moveMindMapBranch(required.hit.id, targetType, targetId)
+    return moved ? ok({ node_id: required.hit.id }) : fail('move_rejected')
   }
 
   if (name === 'copy_nodes' || name === 'cut_nodes') {
+    if (!Array.isArray(params.node_ids)) {
+      const required = requireHit(params)
+      if (!isHit(required)) return required
+      store.selectNodes([required.hit.id])
+      if (name === 'cut_nodes') store.cutSelectedNodes()
+      else store.copySelectedNodes()
+      return ok({ copied: [required.hit.id] })
+    }
     const hits = resolveWorkbuddyNodes(params)
     if (!hits.length) return fail('node_not_found')
     store.selectNodes(hits.map((hit) => hit.id))
@@ -166,8 +244,9 @@ async function dispatchWorkbuddyCanvasCommand(
   }
 
   if (name === 'collapse_node' || name === 'expand_node') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
+    const required = requireHit(params)
+    if (!isHit(required)) return required
+    const hit = required.hit
     const collapsed = isMindMapPathCollapsed(
       hit.id,
       store.data?.connections ?? [],
@@ -310,25 +389,30 @@ async function dispatchWorkbuddyCanvasCommand(
     return ok()
   }
   if (name === 'auto_complete_branch' || name === 'ai_subgraph') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
+    const required = requireHit(params)
+    if (!isHit(required)) return required
+    const hit = required.hit
     if (name === 'ai_subgraph' && !caps.subgraph) return fail('unsupported_for_type')
     eventBus.emit('mindmap:ai_subgraph_requested', { nodeId: hit.id })
     executeKittyAgentAction('auto_complete_branch', { node_id: hit.id, node_label: hit.text })
     return ok({ node_id: hit.id })
   }
   if (name === 'explain_node') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
-    executeKittyAgentAction('explain_node', { node_id: hit.id })
-    return ok({ node_id: hit.id })
+    const required = requireHit(params)
+    if (!isHit(required)) return required
+    executeKittyAgentAction('explain_node', { node_id: required.hit.id })
+    return ok({ node_id: required.hit.id })
   }
   if (name === 'open_mindmate' || name === 'close_mindmate' || name === 'ask_mindmate') {
     executeKittyAgentAction(name, params)
     return ok()
   }
   if (name === 'open_brainstorm' || name === 'start_inline_recommendations') {
-    const hit = resolveWorkbuddyNode(params)
+    const lookup = lookupWorkbuddyNode(params)
+    if (lookup.status === 'ambiguous') {
+      return fail('node_ambiguous', ambiguousNodeMessage(lookup.candidates))
+    }
+    const hit = lookup.status === 'hit' ? lookup.hit : null
     if (hit) selectHit(hit.id)
     useMindMapSideToolbarState().openTool('waterfall')
     executeKittyAgentAction('open_ai_brainstorm', params)
@@ -345,16 +429,16 @@ async function dispatchWorkbuddyCanvasCommand(
     return ok()
   }
   if (name === 'set_node_style') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
-    store.updateNode(hit.id, { style: params.style ?? params })
-    return ok({ node_id: hit.id })
+    const required = requireHit(params)
+    if (!isHit(required)) return required
+    store.updateNode(required.hit.id, { style: params.style ?? params })
+    return ok({ node_id: required.hit.id })
   }
   if (name === 'reset_node_style') {
-    const hit = resolveWorkbuddyNode(params)
-    if (!hit) return fail('node_not_found')
-    store.clearNodeStyle(hit.id)
-    return ok({ node_id: hit.id })
+    const required = requireHit(params)
+    if (!isHit(required)) return required
+    store.clearNodeStyle(required.hit.id)
+    return ok({ node_id: required.hit.id })
   }
   if (name === 'recalc_layout') {
     store.recalculateDiagramLayout()
@@ -389,18 +473,29 @@ async function dispatchWorkbuddyCanvasCommand(
   return fail('unknown_command', name)
 }
 
+function flushHubAfterPaint(command: string, result: WorkbuddyCommandResult): void {
+  if (!result.ok) return
+  if (WORKBUDDY_VIEW_COMMANDS.has(command)) return
+  eventBus.emit('kitty:hub_flush_requested', {})
+}
+
 export async function executeWorkbuddyCanvasCommand(
   command: string,
   params: Record<string, unknown>
 ): Promise<WorkbuddyCommandResult> {
+  const name = command.trim()
   try {
-    const result = await dispatchWorkbuddyCanvasCommand(command, params)
-    notifyWorkbuddyCanvasResult(command.trim(), result)
+    const stale = refuseStaleRev(name, params)
+    const result = withLiveSnapshot(
+      stale ?? (await dispatchWorkbuddyCanvasCommand(command, params))
+    )
+    notifyWorkbuddyCanvasResult(name, result)
+    flushHubAfterPaint(name, result)
     return result
   } catch (err) {
     const message = err instanceof Error ? err.message : 'command_failed'
-    const result = fail('command_failed', message)
-    notifyWorkbuddyCanvasResult(command.trim(), result)
+    const result = withLiveSnapshot(fail('command_failed', message))
+    notifyWorkbuddyCanvasResult(name, result)
     return result
   }
 }

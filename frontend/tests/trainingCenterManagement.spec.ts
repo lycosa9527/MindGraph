@@ -18,6 +18,7 @@ const mocks = vi.hoisted(() => ({
   chapters: vi.fn(),
   notify: vi.fn(),
   leave: vi.fn(),
+  courseId: 'shared',
 }))
 vi.mock('@/utils/trainingCenterApi', () => ({
   fetchTrainingProgram: mocks.fetch,
@@ -30,11 +31,23 @@ vi.mock('@/utils/trainingCenterApi', () => ({
   saveTrainingChapters: mocks.chapters,
   saveTrainingOutline: vi.fn(),
 }))
-vi.mock('vue-router', () => ({
-  useRouter: () => ({ replace: vi.fn() }),
-  onBeforeRouteLeave: mocks.leave,
-  RouterLink: { template: '<a><slot /></a>' },
-}))
+vi.mock('vue-router', async () => {
+  const { reactive } = await import('vue')
+  const route = reactive({ query: {} as Record<string, string> })
+  const push = ({ query }: { query: Record<string, string> }) => {
+    route.query = query
+  }
+  return {
+    useRouter: () => ({ replace: push, push }),
+    useRoute: () => {
+      route.query = { course: mocks.courseId, tab: 'details' }
+      return route
+    },
+    onBeforeRouteUpdate: vi.fn(),
+    onBeforeRouteLeave: mocks.leave,
+    RouterLink: { template: '<a><slot /></a>' },
+  }
+})
 vi.mock('@/composables/core/useLanguage', () => ({
   useLanguage: () => ({ currentLanguage: { value: 'en' }, t: (key: string) => key }),
 }))
@@ -76,7 +89,12 @@ function course(id: string, shared = false): CenterCourse {
 let app: App
 let root: HTMLElement
 async function mount(courses = [course('shared', true), course('local')]) {
-  mocks.fetch.mockImplementation(async () => ({ author: true, courses: structuredClone(courses) }))
+  mocks.courseId = courses[0].id
+  mocks.fetch.mockImplementation(async () => ({
+    author: true,
+    watch_percent: 90,
+    courses: structuredClone(courses),
+  }))
   root = document.createElement('div')
   document.body.appendChild(root)
   app = createApp(TrainingCenterManagePage)
@@ -126,19 +144,29 @@ describe('course management', () => {
     expect(root.textContent).not.toContain('trainingCenter.settingsTitle')
   })
 
-  it('uses one course selection for details, video list and persisted lesson controls', async () => {
+  it('mounts only the active course tool and keeps planned lessons out of markers', async () => {
     await mount()
-    expect(root.querySelectorAll('.publish')).toHaveLength(1)
+    expect(root.querySelector('.publish, .video, .chapters, .danger')).toBeNull()
+    await click('[data-panel=outline]')
     expect(root.querySelectorAll('.video')).toHaveLength(2)
+    expect(root.querySelector('.details, .chapters')).toBeNull()
+    await click('[data-panel=markers]')
     expect(root.querySelectorAll('.chapters option')).toHaveLength(1)
     expect(root.querySelector('.danger, .add-lesson')).toBeNull()
     await change('header select', 'local')
+    await click('[data-panel=details]')
     expect(field('.details input').value).toBe('Course local')
-    expect(root.querySelector('.outline-editor')).toBeNull()
+    expect(root.querySelector('.details .danger')).not.toBeNull()
+    expect(root.querySelector('[data-panel=outline]')).toBeNull()
+    await click('[data-panel=media]')
     expect(root.querySelector('.add-lesson')).not.toBeNull()
     expect(root.querySelectorAll('.chapters option')).toHaveLength(2)
-    expect(root.querySelectorAll('.danger')).toHaveLength(2)
+    expect(root.querySelector('.chapters .danger')).not.toBeNull()
+    await click('[data-panel=publish]')
+    expect(root.querySelector('.details, .chapters, .add-lesson')).toBeNull()
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
     await click('.publish')
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining('trainingCenter.desk.impact'))
     expect(mocks.update).toHaveBeenCalledExactlyOnceWith('local', {
       title: 'Course local',
       summary: '',
@@ -147,16 +175,34 @@ describe('course management', () => {
     })
   })
 
+  it('keeps stale course edits until the author explicitly reloads', async () => {
+    const current = { ...course('local'), edit_revision: 'initial' }
+    await mount([current])
+    await change('.details input', 'My title')
+    current.title = 'New team title'
+    mocks.update.mockRejectedValueOnce(new Error('conflict'))
+    await click('.details .course-action')
+    await vi.waitFor(() => expect(root.textContent).toContain('trainingCenter.desk.conflict'))
+    expect(mocks.update).toHaveBeenCalledWith(
+      'local',
+      expect.objectContaining({ edit_revision: 'initial' })
+    )
+    expect(field('.details input').value).toBe('My title')
+    await click('.details [role=alert] button')
+    await vi.waitFor(() => expect(field('.details input').value).toBe('New team title'))
+  })
+
   it('guards unsaved edits and does not publish stale metadata over them', async () => {
     await mount()
     await change('.details input', '  Updated title  ')
     expect(field('header select').disabled).toBe(true)
-    expect(field('.chapters select').matches(':disabled')).toBe(true)
-    expect(field('.video-title').matches(':disabled')).toBe(true)
+    expect(field('[data-panel=markers]').disabled).toBe(true)
+    expect(field('[data-panel=outline]').disabled).toBe(true)
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false)
     expect(mocks.leave.mock.calls[0][0]()).toBe(false)
     expect(confirm).toHaveBeenCalledWith('trainingCenter.leaveCourse')
-    await click('.publish')
+    await click('[data-panel=publish]')
+    expect(root.querySelector('.publish')).toBeNull()
     expect(mocks.update).not.toHaveBeenCalled()
     mocks.update.mockRejectedValueOnce(new Error('offline'))
     await click('.details .course-action')
@@ -218,6 +264,7 @@ describe('course management', () => {
   it('resets successful lesson input and never reuses a deleted chapter target', async () => {
     const local = course('local')
     await mount([local])
+    await click('[data-panel=media]')
     await change('.add-lesson input', 'Third lesson')
     const media = '.add-lesson input[maxlength="128"]'
     expect(field(media).required).toBe(true)
@@ -246,6 +293,7 @@ describe('course management', () => {
 
   it('keeps invalid chapter drafts local and saves the selected lesson with millisecond precision', async () => {
     await mount([course('local')])
+    await click('[data-panel=media]')
     await change('.chapters select', 'local-2')
     expect(field('.chapters textarea').value).toBe('0.500 Intro 2')
     await change('.chapters textarea', '1:99 Test')

@@ -2,7 +2,12 @@
  * Course-level watch figures for the training center landing and catalog.
  */
 import { parseApiInstant } from '@/utils/beijingClock'
-import type { BeatResult, CenterCourse, CenterLesson } from '@/utils/trainingCenterApi'
+import type {
+  BeatResult,
+  CenterCourse,
+  CenterLesson,
+  CenterProgram,
+} from '@/utils/trainingCenterApi'
 
 export const LESSON_QUIZ_SIZE = 20
 
@@ -48,29 +53,62 @@ export function courseMinutes(course: CenterCourse): number {
   return Math.round(ms / 60000)
 }
 
+/** Authors can still open a draft lesson directly, without making it a normal next lesson. */
+export function learnerLessons(course: CenterCourse, previewId?: string): CenterLesson[] {
+  if (course.status === 'draft') return course.lessons
+  return course.lessons.filter(
+    (lesson) =>
+      lesson.status === 'published' || lesson.status === 'planned' || lesson.id === previewId
+  )
+}
+
+export function learnerCourses(program: CenterProgram, requested: unknown): CenterCourse[] {
+  const hasPublished = program.courses.some((course) => course.status === 'published')
+  return program.courses
+    .filter(
+      (course) =>
+        course.status === 'published' ||
+        (program.author && (!hasPublished || course.id === requested))
+    )
+    .map((course) => ({ ...course, lessons: learnerLessons(course) }))
+}
+
 export function courseStarted(course: CenterCourse): boolean {
-  return course.lessons.some((lesson) => videoComplete(lesson) || lesson.credited_ms > 0)
+  return course.lessons.some((lesson) => lesson.has_video && recency(lesson) >= 0)
 }
 
 function recency(lesson: CenterLesson): number {
-  return parseApiInstant(lesson.last_activity_at)?.getTime() ?? (lesson.credited_ms > 0 ? 0 : -1)
+  const started = videoComplete(lesson) || lesson.credited_ms > 0 || bookmark(lesson) > 0
+  return parseApiInstant(lesson.last_activity_at)?.getTime() ?? (started ? 0 : -1)
 }
 
-function latestUnfinished(lessons: CenterLesson[]): CenterLesson | null {
+function unfinished(lesson: CenterLesson): boolean {
+  return lesson.has_video && !lesson.complete
+}
+
+function latest(lessons: CenterLesson[]): CenterLesson | null {
   return lessons.reduce<CenterLesson | null>((best, item) => {
-    if (item.complete || !item.has_video) return best
+    if (!item.has_video) return best
     return !best || recency(item) > recency(best) ? item : best
   }, null)
 }
 
 export function resumeLesson(course: CenterCourse): CenterLesson | null {
-  return latestUnfinished(course.lessons) ?? course.lessons.find((item) => item.has_video) ?? null
+  return (
+    latest(course.lessons.filter(unfinished)) ??
+    course.lessons.find((item) => item.has_video) ??
+    null
+  )
 }
 
 export function selectCourse(courses: CenterCourse[], id: unknown): CenterCourse | null {
   const selected = courses.find((course) => course.id === id)
   if (selected) return selected
-  const recent = latestUnfinished(courses.flatMap((course) => course.lessons))
+  const pending = courses.filter((course) => course.lessons.some(unfinished))
+  const lessons = (pending.length ? pending : courses).flatMap((course) => course.lessons)
+  const active = latest(lessons.filter(unfinished))
+  // Between lessons, continue the last active course. With no work left, prefer playable review.
+  const recent = active && recency(active) >= 0 ? active : latest(lessons)
   return (recent && courses.find((course) => course.lessons.includes(recent))) ?? courses[0] ?? null
 }
 

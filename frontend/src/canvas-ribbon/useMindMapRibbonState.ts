@@ -4,7 +4,7 @@
  * Tools start collapsed; click a tab to expand, click the active tab again
  * to collapse. `classic` is the expanded tools row.
  */
-import { onUnmounted, ref, watch } from 'vue'
+import { type MaybeRefOrGetter, onUnmounted, ref, toValue, watch } from 'vue'
 
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useAuthStore } from '@/stores'
@@ -20,11 +20,12 @@ import {
 const API_PATH = '/api/auth/diagram-preferences'
 const PERSIST_DEBOUNCE_MS = 400
 
-export function useMindMapRibbonState() {
+export function useMindMapRibbonState(options?: { advancedLayout?: MaybeRefOrGetter<boolean> }) {
   const authStore = useAuthStore()
   const { showCanvasAiFeatures } = useLearningAiGate()
   const classic = ref(false)
   const activeTab = ref<MindMapRibbonTabId>(DEFAULT_MIND_MAP_RIBBON_TAB)
+  const advancedLayoutOn = () => toValue(options?.advancedLayout) === true
   let persistTimer = 0
   let persistInFlight = false
 
@@ -56,8 +57,24 @@ export function useMindMapRibbonState() {
     if (!showCanvasAiFeatures.value && tab === 'ai') {
       return DEFAULT_MIND_MAP_RIBBON_TAB
     }
+    if (tab === 'advanced' && !advancedLayoutOn()) {
+      return DEFAULT_MIND_MAP_RIBBON_TAB
+    }
     return tab
   }
+
+  watch(
+    () => advancedLayoutOn(),
+    (on) => {
+      if (!on && activeTab.value === 'advanced') {
+        activeTab.value = DEFAULT_MIND_MAP_RIBBON_TAB
+        return
+      }
+      if (on && resolveLandingMindMapRibbonTab(authStore.user?.v3RibbonTab) === 'advanced') {
+        activeTab.value = 'advanced'
+      }
+    }
+  )
 
   watch(showCanvasAiFeatures, (on) => {
     if (!on && activeTab.value === 'ai') {

@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import re
 from typing import Any
+from urllib.parse import urlsplit
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -16,6 +17,7 @@ from services.auth.school_sso.oauth_config import (
     oauth_settings_ready,
 )
 from services.utils.error_types import DATABASE_ERRORS
+from utils.auth.org_subscription import is_org_subscription_expired
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -35,9 +37,22 @@ def normalize_school_sso_slug(raw: str | None) -> str:
 def https_oauth_url(raw: str | None) -> str:
     """Return an absolute HTTPS URL, or empty."""
     text = (raw or "").strip()
-    if text.startswith("https://") and "." in text[8:]:
-        return text
-    return ""
+    if not text or any(char.isspace() for char in text) or "\\" in text or "#" in text:
+        return ""
+    try:
+        parsed = urlsplit(text)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None:
+            return ""
+        if parsed.port == 0:
+            return ""
+    except ValueError:
+        return ""
+    return text
+
+
+def school_org_available(org: Organization) -> bool:
+    """Apply the same organization policy at discovery, login and resume."""
+    return org.is_active is not False and not is_org_subscription_expired(org)
 
 
 def org_portal_name(org: Organization | None, fallback: str = "") -> str:
@@ -53,12 +68,10 @@ def settings_from_org_row(
 ) -> SchoolOAuthSettings | None:
     """Map one enabled org row onto the shared OAuth client settings."""
     slug = normalize_school_sso_slug(row.slug)
-    if not slug or not row.enabled:
+    if not slug or not row.enabled or org is None or not school_org_available(org):
         return None
     org_name = org_portal_name(org)
-    org_code = ""
-    if org is not None:
-        org_code = (org.code or "").strip()
+    org_code = (org.code or "").strip()
     return SchoolOAuthSettings(
         slug=slug,
         client_id=(row.client_id or "").strip(),
@@ -114,7 +127,7 @@ async def list_enabled_org_sso_rows(
 
 async def resolve_school_oauth_settings(slug: str) -> SchoolOAuthSettings | None:
     """Load the admin-saved org client for this slug."""
-    key = (slug or "").strip().lower()
+    key = normalize_school_sso_slug(slug)
     if not key:
         return None
     try:
@@ -126,12 +139,6 @@ async def resolve_school_oauth_settings(slug: str) -> SchoolOAuthSettings | None
     except DATABASE_ERRORS as exc:
         logger.warning("School SSO org config lookup failed slug=%s: %s", key, exc)
     return None
-
-
-async def school_oauth_login_ready(slug: str) -> bool:
-    """True when this slug has a complete OAuth client saved on the organization."""
-    settings = await resolve_school_oauth_settings(slug)
-    return settings is not None and oauth_settings_ready(settings)
 
 
 async def list_portal_oauth_schools() -> list[dict[str, Any]]:
@@ -149,7 +156,6 @@ async def list_portal_oauth_schools() -> list[dict[str, Any]]:
                         "name": org_portal_name(org, settings.org_name),
                         "name_key": "",
                         "ready": oauth_settings_ready(settings),
-                        "oauth_start": True,
                     }
                 )
     except DATABASE_ERRORS as exc:

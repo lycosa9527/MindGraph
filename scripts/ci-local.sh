@@ -234,11 +234,9 @@ run_backend() {
     tests/test_user_daily_token_quota.py \
     tests/auth/test_user_session_prefs.py \
     tests/auth/test_auth_me_presence.py \
-    tests/auth/test_school_sso.py \
-    tests/auth/test_school_sso_oauth.py \
-    tests/auth/test_school_sso_http.py \
-    tests/auth/test_school_sso_roundtrip.py \
+    tests/auth/test_school_sso*.py \
     tests/test_module_activity.py \
+    tests/test_dify_http_redirect.py tests/test_dify_conversations_http.py \
     tests/test_national_dashboard.py \
     tests/test_china_geo.py \
     tests/test_ip_geolocation_national_map.py \
@@ -403,7 +401,13 @@ run_frontend() {
   npm run check:types
 
   log "Vitest (MindSchool)"
-  npx vitest run tests/trainingCenter*.spec.ts tests/certification*.spec.ts
+  npx vitest run tests/trainingCenter*.spec.ts tests/certification*.spec.ts tests/studioReports.spec.ts
+
+  log "Vitest (diagram layout and live canvas editing)"
+  npx vitest run tests/mindMapBranchAsDiagramSpec.spec.ts tests/mindMapLayoutOverrides.spec.ts \
+    tests/thinkingMapLayoutKnobs.spec.ts tests/thinkingMapLayoutOverrides.spec.ts \
+    tests/useKittyDesktopCanvasWakeStream.spec.ts tests/workbuddyAllMaps.spec.ts \
+    tests/commitVerifiedLocalDiagramMutation.spec.ts tests/diagramEditApply.spec.ts tests/diagramSessionIsolation.spec.ts
 
   log "Vitest (workshop reconnect + diagram meta + classroom)"
   npx vitest run tests/useWorkshopReconnect.spec.ts tests/mindmateDiagramMeta.spec.ts \
@@ -413,6 +417,8 @@ run_frontend() {
     tests/mindClassroomJobApi.spec.ts tests/warmupLectureTts.spec.ts \
     tests/classroomDiagramJob.spec.ts tests/zhihuiDiagramProgress.spec.ts \
     tests/unloadCanvasForLibrarySwitch.spec.ts \
+    tests/hierarchicalClipboard.spec.ts tests/hierarchicalClipboardCodec.spec.ts \
+    tests/canvasClipboardPaste.spec.ts \
     tests/llmResultsPersist.spec.ts tests/llmResultsPersistAudit.spec.ts \
     tests/llmResultsTeardown.spec.ts tests/diagramImportLlmSlots.spec.ts \
     tests/handdrawnImportManual.spec.ts tests/mindMapFileImport.spec.ts \

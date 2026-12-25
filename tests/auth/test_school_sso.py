@@ -82,12 +82,13 @@ def test_school_sso_cookie_round_trip(monkeypatch: pytest.MonkeyPatch) -> None:
         "services.auth.school_sso.cookie.get_jwt_secret",
         lambda: "unit-test-school-sso-secret",
     )
-    raw = mint_school_sso_cookie_value(17, "gxzh", now=1_700_000_000)
+    device = "ab" * 16
+    raw = mint_school_sso_cookie_value(17, "gxzh", device, now=1_700_000_000)
     parsed = parse_school_sso_cookie_value(raw, now=1_700_000_000)
-    assert parsed == (17, "gxzh")
-    bayi = mint_school_sso_cookie_value(17, "bayi", now=1_700_000_000)
-    assert parse_school_sso_cookie_value(bayi, now=1_700_000_000) == (17, "bayi")
-    unknown = mint_school_sso_cookie_value(17, "Not A Slug", now=1_700_000_000)
+    assert parsed == (17, "gxzh", device)
+    bayi = mint_school_sso_cookie_value(17, "bayi", device, now=1_700_000_000)
+    assert parse_school_sso_cookie_value(bayi, now=1_700_000_000) == (17, "bayi", device)
+    unknown = mint_school_sso_cookie_value(17, "Not A Slug", device, now=1_700_000_000)
     assert parse_school_sso_cookie_value(unknown, now=1_700_000_000) is None
 
 
@@ -97,7 +98,7 @@ def test_school_sso_cookie_rejects_tamper_and_expiry(monkeypatch: pytest.MonkeyP
         "services.auth.school_sso.cookie.get_jwt_secret",
         lambda: "unit-test-school-sso-secret",
     )
-    raw = mint_school_sso_cookie_value(17, "bayi", now=1_700_000_000)
+    raw = mint_school_sso_cookie_value(17, "bayi", "ab" * 16, now=1_700_000_000)
     tampered = raw[:-1] + ("0" if raw[-1] != "0" else "1")
     assert parse_school_sso_cookie_value(tampered, now=1_700_000_000) is None
     assert parse_school_sso_cookie_value(raw, now=1_700_000_000 + 40 * 24 * 3600) is None
@@ -109,7 +110,6 @@ def test_portal_lists_bayi_adapter() -> None:
     assert list(rows) == ["bayi"]
     assert rows["bayi"].pick_toast_key == "auth.schoolSso.bayiDingTalkHint"
     assert rows["bayi"].pick_hint_key == "auth.schoolSso.bayiDingTalkHint"
-    assert rows["bayi"].oauth_start is False
 
 
 def test_login_by_xz_alias_resolves_to_bayi() -> None:
@@ -152,7 +152,6 @@ async def test_portal_payload_loads_jump_urls_and_join_option(monkeypatch: pytes
                 "name": "雁南小学实操培训",
                 "name_key": "",
                 "ready": True,
-                "oauth_start": True,
             }
         ]
 
@@ -185,7 +184,6 @@ async def test_portal_lists_enabled_org_sso_with_display_name(monkeypatch: pytes
                 "name": "雁南小学实操培训",
                 "name_key": "",
                 "ready": True,
-                "oauth_start": True,
             }
         ]
 

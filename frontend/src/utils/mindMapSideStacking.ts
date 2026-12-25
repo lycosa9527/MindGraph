@@ -13,7 +13,7 @@ import {
   normalizeMindMapPackGaps,
 } from '@/config/mindMapAdaptiveGaps'
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
-import { mindMapConnectionAnchorY } from '@/config/mindMapGeometry'
+import { mindMapLayoutConnectionAnchorY } from '@/config/mindMapLayoutOverrides'
 import type { Connection, DiagramNode } from '@/types'
 import {
   buildMindMapTreeChildrenMap,
@@ -386,7 +386,7 @@ function nodeConnectionAnchorY(
   if (!node.position) return null
   const height = nodeHeightForLayout(node, nodeHeights)
   const shape = resolveMindMapNodeShape(node, diagramStyleId)
-  return mindMapConnectionAnchorY(node.position.y, height, shape)
+  return mindMapLayoutConnectionAnchorY(node.position.y, height, shape)
 }
 
 function centerOneParentChildrenGroup(

@@ -8,6 +8,7 @@
  * such as ``AI`` or ``77%`` stays on the same line as the text that follows.
  */
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
+import { readMindMapLayoutForMeasure } from '@/config/mindMapLayoutOverrides'
 import { onTextMeasureCacheClear } from '@/stores/specLoader/textMeasureCache'
 import { measureCssWrappedBlockPx, measureTextWidth } from '@/stores/specLoader/textMeasurement'
 import {
@@ -15,11 +16,10 @@ import {
   estimateTextWidthFallbackPx,
 } from '@/stores/specLoader/textMeasurementFallback'
 
-/** Branch InlineEditableText base maxWidth (px). */
-export const MIND_MAP_BRANCH_MAX_TEXT_WIDTH = 200
-
-/** Topic InlineEditableText maxWidth (px). */
-export const MIND_MAP_TOPIC_MAX_TEXT_WIDTH = 300
+export {
+  MIND_MAP_BRANCH_MAX_TEXT_WIDTH,
+  MIND_MAP_TOPIC_MAX_TEXT_WIDTH,
+} from '@/utils/mindMapTextWrapDefaults'
 
 /** Match ``.inline-edit-display`` / measure element. */
 export const MIND_MAP_TEXT_LINE_HEIGHT = 1.4
@@ -248,7 +248,12 @@ export function resolveMindMapBranchTextMaxWidthPx(
   fontSize: number,
   options: MindMapTextMeasureOptions = {}
 ): number {
-  return resolveThinkingMapTextColumnPx(label, fontSize, MIND_MAP_BRANCH_MAX_TEXT_WIDTH, options)
+  return resolveThinkingMapTextColumnPx(
+    label,
+    fontSize,
+    readMindMapLayoutForMeasure().branchWrap,
+    options
+  )
 }
 
 /**
@@ -275,7 +280,7 @@ export function measureMindMapBranchPaintedBlockPx(
   const block = measureThinkingMapLabelBlockPx(
     label,
     fontSize,
-    MIND_MAP_BRANCH_MAX_TEXT_WIDTH,
+    readMindMapLayoutForMeasure().branchWrap,
     options
   )
   return block.lineCount > 1 ? { ...block, width: column } : block
@@ -331,7 +336,7 @@ export function resolveMindMapBranchBodyMaxWidthPx(
 
 /** Canvas topic ``:max-width`` in px. */
 export function resolveMindMapTopicTextMaxWidthPx(): number {
-  return MIND_MAP_TOPIC_MAX_TEXT_WIDTH
+  return readMindMapLayoutForMeasure().topicWrap
 }
 
 /**

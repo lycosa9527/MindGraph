@@ -11,7 +11,8 @@ import hashlib
 import logging
 from typing import Optional
 
-from fastapi import HTTPException, Request, Response, status
+from fastapi import Request, status
+from fastapi.responses import JSONResponse
 
 from routers.auth.helpers import clear_auth_cookies
 from services.auth.school_sso.cookie import clear_school_sso_cookie
@@ -74,13 +75,12 @@ async def find_session_kick(
     return None
 
 
-def raise_refresh_kicked(
+def refresh_kicked_response(
     request: Request,
-    response: Response,
     user_id: int,
     client_ip: str,
     notice: dict[str, str],
-) -> None:
+) -> JSONResponse:
     """Clear cookies and 401 a kicked refresh attempt."""
     kick_reason = notice.get("reason") or FIFO_KICK_REASON
     logger.info(
@@ -89,9 +89,10 @@ def raise_refresh_kicked(
         user_id,
         client_ip,
     )
+    response = JSONResponse(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        content={"detail": kick_http_detail(kick_reason)},
+    )
     clear_auth_cookies(response, request)
     clear_school_sso_cookie(response, request)
-    raise HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED,
-        detail=kick_http_detail(kick_reason),
-    )
+    return response

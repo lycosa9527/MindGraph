@@ -4,6 +4,10 @@ import { bridgeMapEditIds } from '@/utils/bridgeMapIdentity'
 import { isMindMapBranchId } from '@/utils/mindMapLocation'
 import type { MindMapBranchSpec } from '@/utils/mindMapSubgraphMerge'
 
+import {
+  publishHierarchicalClipboard,
+  resolveCanvasPasteIntent,
+} from './hierarchicalClipboardCodec'
 import { extractHierarchicalClipboard } from './hierarchicalClipboardExtract'
 import {
   type HierarchicalClipboardPasteDeps,
@@ -25,7 +29,7 @@ export type CopyPasteDeleteDeps = {
 }
 
 export function useCopyPasteSlice(ctx: DiagramContext, deps: CopyPasteDeleteDeps) {
-  const { data, selectedNodes, copiedNodes } = ctx
+  const { data, selectedNodes } = ctx
   const hierarchicalClipboard = ref<HierarchicalClipboard | null>(null)
 
   const canPaste = computed(() => hierarchicalClipboard.value !== null)
@@ -39,6 +43,15 @@ export function useCopyPasteSlice(ctx: DiagramContext, deps: CopyPasteDeleteDeps
       return explicitNodeIds
     }
     return [...selectedNodes.value]
+  }
+
+  function rememberClipboard(clip: HierarchicalClipboard): void {
+    hierarchicalClipboard.value = clip
+    publishHierarchicalClipboard(clip)
+  }
+
+  function readHierarchicalClipboard(): HierarchicalClipboard | null {
+    return hierarchicalClipboard.value
   }
 
   function copySelectedNodes(explicitNodeIds?: string[]): boolean {
@@ -55,12 +68,7 @@ export function useCopyPasteSlice(ctx: DiagramContext, deps: CopyPasteDeleteDeps
     })
     if (!clip) return false
 
-    hierarchicalClipboard.value = clip
-    if (clip.payload.kind === 'flat_nodes') {
-      copiedNodes.value = clip.payload.nodes
-    } else {
-      copiedNodes.value = []
-    }
+    rememberClipboard(clip)
     return true
   }
 
@@ -109,22 +117,30 @@ export function useCopyPasteSlice(ctx: DiagramContext, deps: CopyPasteDeleteDeps
     return pasteHierarchicalClipboard(ctx, pasteDeps, clip, options)
   }
 
-  function pasteNodesAt(flowPosition: { x: number; y: number }): void {
-    pasteClipboardAt({ flowPosition })
+  function pasteFromClipboardText(
+    clipboardText: string,
+    options: {
+      anchorNodeId?: string
+      flowPosition?: { x: number; y: number }
+    }
+  ): boolean {
+    const intent = resolveCanvasPasteIntent(clipboardText, hierarchicalClipboard.value !== null)
+    if (intent.kind !== 'nodes') return false
+    if (intent.clip) hierarchicalClipboard.value = intent.clip
+    return pasteClipboardAt(options)
   }
 
   function clearCopiedNodes(): void {
     hierarchicalClipboard.value = null
-    copiedNodes.value = []
   }
 
   return {
-    hierarchicalClipboard,
     canPaste,
     copySelectedNodes,
     cutSelectedNodes,
     pasteClipboardAt,
-    pasteNodesAt,
+    pasteFromClipboardText,
     clearCopiedNodes,
+    readHierarchicalClipboard,
   }
 }

@@ -179,7 +179,7 @@ Please verify the access_token. If it is invalid, expired, or does not belong to
 
 On success, please return JSON that includes at least:
 
-- **Stable user id**: the same for the same person every time. For OpenID Connect, please use `sub`. `userId`, `user_id`, `userid`, `uid`, `id`, `accountId`, and `account_id` are also accepted.
+- **Stable user id**: at most 128 characters, constant for each person and never reassigned. For OpenID Connect, please use `sub`. `userId`, `user_id`, `userid`, `uid`, `id`, `accountId`, and `account_id` are also accepted.
 - **Name or nickname**: used for display. We store only one display name, taking the first non-empty value in this order: `name`, `nickname`, `preferred_username`, `realName`, `real_name`, `displayName`, `display_name`, `userName`, `username`, `nickName`. If both a name and a nickname are returned, `name` is preferred.
 
 Recommended example:

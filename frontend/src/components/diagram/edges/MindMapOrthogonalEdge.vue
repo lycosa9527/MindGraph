@@ -10,12 +10,15 @@ import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useMindMapExportOutlineWireframeActive } from '@/composables/mindMap/useMindMapExportOutlineWireframe'
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
 import {
-  MINDMAP_UNDERLINE_STROKE_WIDTH,
   MIND_MAP_GEOMETRY,
-  mindMapConnectionAnchorY,
   resolveMindMapTopicBorderColor,
   resolveMindMapTopicStemWidth,
 } from '@/config/mindMapGeometry'
+import {
+  mindMapLayoutConnectionAnchorY,
+  mindMapUnderlineStrokeWidth,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import type { MindGraphEdgeData, MindGraphNodeData, NodeStyle } from '@/types'
 import { resolveMindMapEdgeEndpoint, resolveMindMapNodeStyle } from '@/utils/mindMapEdgeEndpoints'
 import { mindMapNodeSide } from '@/utils/mindMapLocation'
@@ -150,7 +153,7 @@ const topicAnchor = computed(() => {
 
   return edgeEndpoint(topicNode, 'source', {
     x: baseX,
-    y: mindMapConnectionAnchorY(topicNode.position.y, h, shape),
+    y: mindMapLayoutConnectionAnchorY(topicNode.position.y, h, shape),
   })
 })
 
@@ -258,7 +261,7 @@ const edgeStrokeColor = computed(() =>
 const edgeStyle = computed(() => ({
   fill: 'none',
   stroke: edgeStrokeColor.value,
-  strokeWidth: props.data?.style?.strokeWidth ?? MIND_MAP_GEOMETRY.edgeStrokeWidth,
+  strokeWidth: props.data?.style?.strokeWidth ?? readMindMapLayoutForMeasure().edgeStrokeWidth,
   strokeOpacity: exportOutlineActive.value ? 1 : MIND_MAP_GEOMETRY.edgeStrokeOpacity,
   strokeDasharray: props.data?.style?.strokeDasharray || 'none',
   strokeLinecap: 'butt' as const,
@@ -281,7 +284,7 @@ const underlineBar = computed(() => {
     size?.width ??
     node.dimensions?.width ??
     (node.data?.estimatedWidth as number | undefined) ??
-    MIND_MAP_GEOMETRY.minWidth
+    readMindMapLayoutForMeasure().minWidth
   const y = targetPoint.value.y
   return { d: `M ${node.position.x} ${y} L ${node.position.x + w} ${y}` }
 })
@@ -289,7 +292,7 @@ const underlineBar = computed(() => {
 const underlineBarStyle = computed(() => ({
   fill: 'none',
   stroke: edgeStrokeColor.value,
-  strokeWidth: MINDMAP_UNDERLINE_STROKE_WIDTH,
+  strokeWidth: mindMapUnderlineStrokeWidth(),
   strokeOpacity: exportOutlineActive.value ? 1 : MIND_MAP_GEOMETRY.edgeStrokeOpacity,
   strokeLinecap: 'butt' as const,
 }))

@@ -25,6 +25,8 @@ vi.mock('@/utils/trainingCenterApi', () => ({
   saveTrainingOutline: mocks.save,
 }))
 vi.mock('vue-router', () => ({
+  useRoute: () => ({ query: { course: 'course' } }),
+  onBeforeRouteUpdate: vi.fn(),
   useRouter: () => ({ replace: mocks.redirect }),
   onBeforeRouteLeave: mocks.leave,
 }))
@@ -36,15 +38,6 @@ vi.mock('@/composables/core/useNotifications', () => ({
 }))
 vi.mock('@/components/common/I18nText.vue', () => ({
   default: { props: ['k'], template: '<span>{{ k }}</span>' },
-}))
-vi.mock('@/components/trainingCenter/CourseDetailsForm.vue', () => ({
-  default: { template: '<div />' },
-}))
-vi.mock('@/components/trainingCenter/TrainingCenterAuthor.vue', () => ({
-  default: {
-    props: ['program'],
-    template: '<div class="real-lessons">{{ program.courses[0].lessons.length }}</div>',
-  },
 }))
 
 function course(): CenterCourse {
@@ -76,6 +69,15 @@ function course(): CenterCourse {
 }
 
 describe('outline drafts', () => {
+  it('retains newly released lessons without section titles', () => {
+    const lessons = course().lessons.slice(0, 3)
+    lessons[0].lecture_title = ''
+    lessons[1].lecture_title = 'Basics'
+    lessons[2].lecture_title = undefined
+    const rows = serializeOutline(editLectures(lessons, 'First section'))
+    expect(rows?.map((row) => row.id)).toEqual(['v0', 'v1', 'v2'])
+    expect(rows?.map((row) => row.lecture_title)).toEqual(['First section', 'Basics', 'Basics'])
+  })
   it('round-trips milliseconds and rejects invalid or out-of-range durations', () => {
     for (const ms of [1, 794_240, 3_676_124, 28_800_000]) {
       expect(parseVideoDuration(durationText(ms))).toBe(ms)
@@ -138,10 +140,10 @@ afterEach(() => {
 })
 
 describe('course management video list', () => {
-  it('edits all 30 rows in one save while only real lessons enter the chapter form', async () => {
+  it('edits all 30 rows in one save without mounting the chapter form', async () => {
     const root = await mount()
     expect(root.querySelectorAll('.lecture')).toHaveLength(10)
-    expect(root.querySelector('.real-lessons')?.textContent).toBe('1')
+    expect(root.querySelector('.chapters')).toBeNull()
     expect(root.querySelector('.primary:disabled')).not.toBeNull()
     await change(root, '.heading input', 'Introduction')
     await change(root, '.video-title', 'New title')

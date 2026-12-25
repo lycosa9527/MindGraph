@@ -82,7 +82,7 @@ const watched: BeatResult = {
 
 let app: ReturnType<typeof createApp>
 
-async function mount(initial = progress) {
+async function mount(initial = progress, between: Partial<CenterLesson>[] = []) {
   const lesson: CenterLesson = {
     ...initial,
     id: 'first',
@@ -96,7 +96,14 @@ async function mount(initial = progress) {
   }
   const other = { ...lesson, id: 'second', title: 'Second', quiz_required: false }
   mocks.program.mockImplementation(async () => ({
-    courses: [{ lessons: [{ ...lesson }, { ...other }] }],
+    author: true,
+    courses: [
+      {
+        id: 'course-a',
+        status: 'published',
+        lessons: [{ ...lesson }, ...between.map((item) => ({ ...lesson, ...item })), { ...other }],
+      },
+    ],
   }))
   mocks.lesson.mockImplementation(async (id: string) => ({ ...(id === 'first' ? lesson : other) }))
   mocks.beat.mockResolvedValue(initial)
@@ -115,7 +122,7 @@ async function mount(initial = progress) {
     history: createMemoryHistory(),
     routes: trainingCenterRoutes,
   })
-  await router.push(lessonLocation('first'))
+  await router.push(lessonLocation('first', 'course-a'))
   const root = document.createElement('div')
   document.body.appendChild(root)
   app = createApp({
@@ -146,6 +153,31 @@ afterEach(() => {
 })
 
 describe('lesson quiz player integration', () => {
+  it('skips drafts and planned sections in classroom navigation for authors', async () => {
+    const { root, router } = await mount(progress, [
+      { id: 'draft', title: 'Draft', status: 'draft' },
+      { id: 'planned', title: 'Planned', status: 'planned', has_video: false, playback: '' },
+    ])
+    expect(root.querySelectorAll('.lesson')).toHaveLength(3)
+    expect(root.querySelector<HTMLButtonElement>('.lesson.planned')?.disabled).toBe(true)
+    root.querySelector<HTMLButtonElement>('.actions .course-action')?.click()
+    await vi.waitFor(() => expect(router.currentRoute.value.params.lessonId).toBe('second'))
+    expect(router.options.history.state.courseId).toBe('course-a')
+    await vi.waitFor(() => expect(mocks.attach).toHaveBeenCalledTimes(2))
+    root.querySelector<HTMLButtonElement>('.actions .back')?.click()
+    await vi.waitFor(() => expect(router.currentRoute.value.params.lessonId).toBe('first'))
+    expect(mocks.program).toHaveBeenCalledOnce()
+  })
+
+  it('returns to the originating course if only the lesson detail loaded', async () => {
+    mocks.program.mockRejectedValueOnce(new Error('offline'))
+    const { root, router } = await mount()
+    mocks.program.mockResolvedValueOnce({ courses: [] })
+    root.querySelector<HTMLButtonElement>('.classroom-head .back')?.click()
+    await vi.waitFor(() => expect(router.currentRoute.value.name).toBe('TrainingCenterCourses'))
+    expect(router.currentRoute.value.query.course).toBe('course-a')
+  })
+
   it('restores a released player with fresh progress but no second autoplay', async () => {
     const { root, video, fire, play, lesson, other } = await mount()
     window.dispatchEvent(new PageTransitionEvent('pageshow'))

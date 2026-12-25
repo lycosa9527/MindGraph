@@ -14,7 +14,7 @@ Features:
 Key Schema:
 - session:user:set:{user_id} -> SET of "timestamp:device_hash:token_hash"
 - session_invalidated:{user_id}:{token_hash} -> kick notice (access-token TTL)
-- session:evicted_device:{user_id}:{device_hash} -> fence (refresh-token TTL)
+- session:evicted_device:{user_id}:{device_hash} -> fence (longest automatic login lifetime)
 
 Author: lycosa9527
 Made by: MindSpring Team
@@ -46,6 +46,7 @@ from services.redis.session.session_store_lua import (
 )
 from services.utils.error_types import REDIS_ERRORS
 from services.utils.typing_helpers import redis_decode_required
+from utils.auth.config import SCHOOL_SSO_COOKIE_DAYS
 from utils.auth.tokens import device_binding_matches
 
 logger = logging.getLogger(__name__)
@@ -58,6 +59,7 @@ SESSION_TTL_SECONDS = _keys.TTL_ACCESS_SESSION
 
 REFRESH_TOKEN_EXPIRY_DAYS = int(os.getenv("REFRESH_TOKEN_EXPIRY_DAYS", "7"))
 REFRESH_TOKEN_TTL_SECONDS = _keys.TTL_REFRESH_TOKEN
+DEVICE_FENCE_TTL_SECONDS = max(REFRESH_TOKEN_TTL_SECONDS, SCHOOL_SSO_COOKIE_DAYS * 86400)
 
 # Maximum concurrent sessions per user (default: 5 devices)
 MAX_CONCURRENT_SESSIONS = int(os.getenv("MAX_CONCURRENT_SESSIONS", "5"))
@@ -303,7 +305,7 @@ class RedisSessionManager:
                         invalidation_notice_key_prefix(user_id),
                         notice_json,
                         admit_evicted,
-                        str(REFRESH_TOKEN_TTL_SECONDS),
+                        str(DEVICE_FENCE_TTL_SECONDS),
                     )
                 except REDIS_ERRORS as lua_exc:
                     logger.error(
@@ -839,8 +841,7 @@ class RedisSessionManager:
     ) -> bool:
         """Fence a device so /refresh cannot rotate back in after a kick.
 
-        The fence lasts for the refresh-token lifetime. An access-session TTL
-        would expire first and let a still-valid refresh token back in.
+        The fence covers both refresh and the longer school resume lifetime.
         """
         if not device_hash or not self._use_redis():
             return False
@@ -848,7 +849,7 @@ class RedisSessionManager:
             return await AsyncRedisOps.set_with_ttl(
                 self._evicted_device_key(user_id, device_hash),
                 reason,
-                REFRESH_TOKEN_TTL_SECONDS,
+                DEVICE_FENCE_TTL_SECONDS,
             )
         except REDIS_ERRORS as fence_error:
             logger.error(

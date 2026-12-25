@@ -6,6 +6,7 @@
 import type { CSSProperties } from 'vue'
 
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
+import { readMindMapLayoutForMeasure } from '@/config/mindMapLayoutOverrides'
 import type { Connection, DiagramData, DiagramNode } from '@/types'
 import { readMindMapAdornments, readNodeAdornment } from '@/utils/mindMapAdornments'
 
@@ -44,7 +45,8 @@ export function nodeIdsWithImage(
  * Oval uses the wider inset so the picture stays inside the curve.
  */
 export function mindMapImageFrameWidth(): number {
-  const padX = Math.max(MIND_MAP_GEOMETRY.paddingX, MIND_MAP_GEOMETRY.paddingXOval)
+  const layout = readMindMapLayoutForMeasure()
+  const padX = Math.max(layout.paddingX, layout.paddingXOval)
   return NODE_IMAGE_THUMB_WIDTH + padX * 2 + MIND_MAP_GEOMETRY.borderWidth * 2
 }
 
@@ -75,7 +77,7 @@ export function expandMindMapLayoutSizesForImages(
   const widths = { ...nodeWidths }
   const heights = { ...nodeHeights }
   const frameWidth = mindMapImageFrameWidth()
-  const textFallback = MIND_MAP_GEOMETRY.minHeight
+  const textFallback = readMindMapLayoutForMeasure().minHeight
   for (const node of nodes) {
     if (!imageNodeIds.has(node.id)) continue
     const textWidth = positiveSize(node.data?.estimatedWidth)

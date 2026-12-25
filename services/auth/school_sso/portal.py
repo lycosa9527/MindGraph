@@ -6,6 +6,7 @@ import os
 from typing import Any
 from urllib.parse import urlparse
 
+from services.auth.school_sso.oauth_pkce import oauth_redirect_uri
 from services.auth.school_sso.org_config import list_portal_oauth_schools
 from services.auth.school_sso.registry import list_school_sso_schools
 from utils.auth.config import SCHOOL_SSO_JOIN_MP_QR_URL, SCHOOL_SSO_JOIN_WECOM_QR_URL
@@ -45,19 +46,13 @@ def school_jump_url(origin: str, jump_path: str, *, oauth_start: bool = False) -
     return f"{base}{path}{JUMP_TOKEN_QUERY}"
 
 
-def school_callback_url(origin: str, slug: str) -> str:
-    """Exact OAuth redirect URI registered with the school."""
-    base = (origin or "").rstrip("/")
-    return f"{base}/sso/{slug}/callback"
-
-
 def school_sso_join_payload(origin: str) -> dict[str, str]:
     """加入我们 copy keys and optional contact QR URLs."""
     return {
         "name_key": JOIN_NAME_KEY,
         "hint_key": JOIN_HINT_KEY,
         "jump_url_template": school_jump_url(origin, "/sso/{slug}", oauth_start=True),
-        "callback_url_template": school_callback_url(origin, "{slug}"),
+        "callback_url_template": oauth_redirect_uri(origin, "{slug}"),
         "wecom_qr_url": public_http_url(SCHOOL_SSO_JOIN_WECOM_QR_URL),
         "mp_qr_url": public_http_url(SCHOOL_SSO_JOIN_MP_QR_URL),
     }
@@ -83,7 +78,7 @@ def _portal_school_row(
         "ready": ready,
         "jump_path": jump_path,
         "jump_url": school_jump_url(origin, jump_path, oauth_start=oauth_start),
-        "callback_url": school_callback_url(origin, slug) if oauth_start else "",
+        "callback_url": oauth_redirect_uri(origin, slug) if oauth_start else "",
         "pick_toast_key": pick_toast_key,
         "pick_hint_key": pick_hint_key,
         "login_mode": "oauth" if oauth_start else "token",
@@ -102,7 +97,7 @@ async def school_sso_portal_payload(request_base: str) -> dict[str, Any]:
                 slug=row.slug,
                 name_key=row.name_key,
                 ready=row.ready,
-                oauth_start=row.oauth_start,
+                oauth_start=False,
                 pick_toast_key=row.pick_toast_key,
                 pick_hint_key=row.pick_hint_key,
             )

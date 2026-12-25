@@ -18,6 +18,7 @@ import { cancelScheduledLearningSheetPick } from '@/composables/mindMap/useLearn
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
 import { MIND_MAP_RAINBOW_TOPIC_COLORS } from '@/config/mindMapVibrantThemes'
 import { getMindmapBranchColor } from '@/config/mindmapColors'
+import { readTreeMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { secondaryFontSize } from '@/diagramBilingual/measure'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import { isDiagramPresentationReadOnly } from '@/stores/diagram/presentationReadOnlyGuard'
@@ -42,7 +43,6 @@ import {
   isTreeMapLeafNode,
   readTreeCategoryIndex,
 } from '@/utils/treeMapIdentity'
-import { TREE_MAP_BRANCH_TEXT_CAP_PX, TREE_MAP_LEAF_TEXT_CAP_PX } from '@/utils/treeMapNodeBox'
 
 import InlineEditableText from './InlineEditableText.vue'
 import NodeShapeUnderline from './NodeShapeUnderline.vue'
@@ -202,6 +202,14 @@ const nodeStyle = computed((): CSSProperties => {
     result.paddingLeft = `${pad}px`
   }
 
+  if (isTreeMap.value && shape !== 'underline') {
+    const side = readTreeMapLayout().padX / 2
+    result.paddingTop = `${MIND_MAP_GEOMETRY.paddingY}px`
+    result.paddingBottom = `${MIND_MAP_GEOMETRY.paddingY}px`
+    result.paddingRight = `${side}px`
+    result.paddingLeft = accentWidth > 0 ? `${side + accentWidth + 4}px` : `${side}px`
+  }
+
   if (isTreeMap.value && props.data.style?.width != null) {
     result.width = `${props.data.style.width}px`
     result.minWidth = `${props.data.style.width}px`
@@ -259,9 +267,7 @@ const textMaxWidth = computed(() => {
   const fontFamily = String(nodeStyle.value.fontFamily || DIAGRAM_NODE_FONT_STACK)
   let cap = BRANCH_MAX_TEXT_WIDTH
   if (isTreeMap.value) {
-    cap = isTreeMapLeafNode({ id: props.id, data: props.data })
-      ? TREE_MAP_LEAF_TEXT_CAP_PX
-      : TREE_MAP_BRANCH_TEXT_CAP_PX
+    cap = readTreeMapLayout().wrap
   }
   return `${resolveThinkingMapDisplayMaxWidthPx(label, fontSize, cap, {
     fontWeight,

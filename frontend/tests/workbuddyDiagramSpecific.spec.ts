@@ -85,8 +85,9 @@ describe('workbuddy diagram-specific canvas ops', () => {
     expect(groups.left_topic.text).toBe('咖啡')
     expect(groups.similarities.map((row) => row.text)).toEqual(['都是提神饮品', '都含咖啡因'])
     expect(groups.left_differences.map((row) => row.text)).toContain('咖啡豆烘焙')
-    const nodes = snapshot.nodes as { role: string }[]
+    const nodes = snapshot.nodes as { id: string; role: string }[]
     expect(nodes.some((node) => node.role === 'left_difference')).toBe(true)
+    expect(snapshot.node_ids).toEqual(nodes.map((node) => node.id))
   })
 
   it('keeps the compare title when the left topic is renamed', () => {

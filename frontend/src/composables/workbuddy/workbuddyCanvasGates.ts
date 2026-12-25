@@ -79,7 +79,7 @@ const AI_COMMANDS = new Set([
   'classroom_start',
 ])
 
-const VIEW_COMMANDS = new Set([
+export const WORKBUDDY_VIEW_COMMANDS = new Set([
   'read_live',
   'read_outline',
   'read_practice',
@@ -150,7 +150,7 @@ export function refuseWorkbuddyCanvasGate(
   command: string,
   params: Record<string, unknown>
 ): WorkbuddyCommandResult | null {
-  if (VIEW_COMMANDS.has(command)) return null
+  if (WORKBUDDY_VIEW_COMMANDS.has(command)) return null
 
   const store = useDiagramSession()
   const homework = useLearningAssignmentCanvasStore()

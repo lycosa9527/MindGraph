@@ -150,11 +150,14 @@ async def live_diagram_snapshot(binding: CanvasOwnerBinding) -> dict[str, Any]:
     nodes = diagram_data.get("nodes") if isinstance(diagram_data, dict) else None
     if isinstance(nodes, list):
         slim_nodes: list[dict[str, Any]] = []
+        node_ids: list[str] = []
         for node in nodes:
             if not isinstance(node, dict) or not node.get("id"):
                 continue
+            node_id = str(node.get("id"))
+            node_ids.append(node_id)
             row: dict[str, Any] = {
-                "id": node.get("id"),
+                "id": node_id,
                 "text": node.get("text") or node.get("label") or "",
                 "type": node.get("type"),
             }
@@ -166,8 +169,31 @@ async def live_diagram_snapshot(binding: CanvasOwnerBinding) -> dict[str, Any]:
                 group_index = data.get("groupIndex")
                 if isinstance(group_index, int):
                     row["index"] = group_index
+                parent_id = data.get("parentCategoryId") or data.get("parentStepId")
+                if isinstance(parent_id, str) and parent_id.strip():
+                    row["parent_id"] = parent_id.strip()
             slim_nodes.append(row)
         payload["nodes"] = slim_nodes
+        payload["node_ids"] = node_ids
+    connections = diagram_data.get("connections") if isinstance(diagram_data, dict) else None
+    if isinstance(connections, list):
+        slim_edges: list[dict[str, Any]] = []
+        for edge in connections:
+            if not isinstance(edge, dict):
+                continue
+            source = edge.get("source")
+            target = edge.get("target")
+            if not source or not target:
+                continue
+            slim_edges.append(
+                {
+                    "id": edge.get("id"),
+                    "source": source,
+                    "target": target,
+                    "label": edge.get("label") or "",
+                }
+            )
+        payload["connections"] = slim_edges
     payload["scope"] = binding.scope
     payload["selected_nodes"] = ctx.get("selected_nodes") or []
     learning_sheet = ctx.get("is_learning_sheet") or (

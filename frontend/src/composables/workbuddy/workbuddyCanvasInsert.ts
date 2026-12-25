@@ -11,7 +11,11 @@ import { takeBubbleMapStableId } from '@/utils/bubbleMapIdentity'
 import { takeCircleMapStableId } from '@/utils/circleMapIdentity'
 import { takeMultiFlowMapStableId } from '@/utils/multiFlowMapIdentity'
 
-import { resolveWorkbuddyNode } from './workbuddyCanvasLookup'
+import {
+  ambiguousNodeMessage,
+  lookupWorkbuddyNode,
+  resolveWorkbuddyNode,
+} from './workbuddyCanvasLookup'
 import { listWorkbuddyNodeViews } from './workbuddyCanvasNodeMeta'
 import type { WorkbuddyCommandResult } from './workbuddyCanvasTeaching'
 
@@ -139,11 +143,33 @@ function insertOk(before: Set<string>, extra?: Record<string, unknown>): Workbud
   return ok({ ...createdNodes(before), ...extra })
 }
 
+function parentLookup(params: Record<string, unknown>): WorkbuddyCommandResult | null {
+  const hasParentHint =
+    typeof params.parent_id === 'string' ||
+    typeof params.parentId === 'string' ||
+    typeof params.parent === 'string' ||
+    typeof params.node_id === 'string' ||
+    typeof params.node === 'string'
+  if (!hasParentHint) return null
+  const lookup = lookupWorkbuddyNode(params)
+  if (lookup.status === 'ambiguous') {
+    return fail('node_ambiguous', ambiguousNodeMessage(lookup.candidates))
+  }
+  return null
+}
+
+function viewById(nodeId: string | undefined) {
+  if (!nodeId) return undefined
+  return listWorkbuddyNodeViews().find((node) => node.id === nodeId)
+}
+
 export function runWorkbuddyInsert(
   insertId: string,
   params: Record<string, unknown>
 ): WorkbuddyCommandResult {
   const store = useDiagramSession()
+  const ambiguous = parentLookup(params)
+  if (ambiguous) return ambiguous
   const parent = resolveWorkbuddyNode(params)
   if (parent) store.selectNodes([parent.id])
   const requested = requestedInsertId(insertId, params)
@@ -187,8 +213,14 @@ export function runWorkbuddyInsert(
 
   if (store.type === 'tree_map') {
     if (action === 'leaf') {
-      const categoryId = parent?.id || store.selectedNodes[0]
-      if (!categoryId) return fail('need_selection')
+      const hinted = parent?.id || store.selectedNodes[0]
+      if (!hinted) return fail('need_selection')
+      const hintedView = viewById(hinted)
+      const categoryId =
+        hintedView?.role === 'leaf' && hintedView.parent_id ? hintedView.parent_id : hinted
+      if (viewById(categoryId)?.role !== 'category') {
+        return fail('need_selection', 'Pass the category node_id as parent when inserting a leaf.')
+      }
       const added = store.addTreeMapChild(categoryId, spokenText(params, '新项目'))
       return added ? insertOk(before) : fail('insert_rejected')
     }
@@ -199,9 +231,13 @@ export function runWorkbuddyInsert(
   if (store.type === 'brace_map') {
     const nodes = store.data?.nodes ?? []
     const connections = store.data?.connections ?? []
-    const rootId = braceMapRootId(nodes, connections) || 'topic'
+    const rootId = braceMapRootId(nodes, connections) || 'brace-whole'
     const parentId = parent?.id || store.selectedNodes[0] || rootId
     if (action === 'subpart') {
+      const parentView = viewById(parentId)
+      if (!parentView || parentView.role === 'whole' || parentView.role === 'dimension') {
+        return fail('need_selection', 'Pass the part node_id as parent when inserting a subpart.')
+      }
       const added = store.addBraceMapChildren(parentId, [spokenText(params, '子部分')])
       return added ? insertOk(before) : fail('insert_rejected')
     }
@@ -238,10 +274,21 @@ export function runWorkbuddyInsert(
 
   if (store.type === 'flow_map') {
     if (action === 'substep') {
-      const step =
-        parent?.text || store.data?.nodes?.find((node) => node.id === store.selectedNodes[0])?.text
-      if (!step) return fail('need_selection')
-      const added = store.addFlowMapSubstep(step, spokenText(params, '子步骤'))
+      const hinted = parent?.id || store.selectedNodes[0]
+      if (!hinted) return fail('need_selection')
+      const hintedView = viewById(hinted)
+      const stepId =
+        hintedView?.role === 'substep' && hintedView.parent_id ? hintedView.parent_id : hinted
+      const stepView = viewById(stepId)
+      if (!stepView || stepView.role !== 'step') {
+        return fail('need_selection', 'Pass the step node_id as parent when inserting a substep.')
+      }
+      const added = store.addFlowMapSubstep(
+        stepView.text,
+        spokenText(params, '子步骤'),
+        stepView.index,
+        stepView.id
+      )
       return added ? insertOk(before) : fail('insert_rejected')
     }
     const added = store.addFlowMapStep(spokenText(params, '步骤'))

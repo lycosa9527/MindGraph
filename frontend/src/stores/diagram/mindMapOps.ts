@@ -118,7 +118,16 @@ function loadCtxMindMapSpec(ctx: DiagramContext, spec: Record<string, unknown>) 
   const sameTopic = (topicNode?.text ?? '') === (typeof spec.topic === 'string' ? spec.topic : '')
   const withTopic =
     sameTopic && topicSecondary && spec.topicSecondary == null ? { ...spec, topicSecondary } : spec
-  return loadMindMapSpec(withTopic, { canvasMode: ctxCanvasMode(ctx) })
+  const layout = ctx.data.value?._mindmap_layout
+  const canvas = ctx.data.value?._mindmap_canvas
+  return loadMindMapSpec(
+    {
+      ...withTopic,
+      ...(layout != null ? { _mindmap_layout: layout } : {}),
+      ...(canvas != null ? { _mindmap_canvas: canvas } : {}),
+    },
+    { canvasMode: ctxCanvasMode(ctx) }
+  )
 }
 
 function defaultNewNodeLabel(languages: unknown): InsertLabel {

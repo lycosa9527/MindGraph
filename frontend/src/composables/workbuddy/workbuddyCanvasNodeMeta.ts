@@ -44,6 +44,13 @@ import {
   readFlowSubstepIndex,
 } from '@/utils/flowMapIdentity'
 import {
+  MINDMAP_TOPIC_ID,
+  isMindMapTopicId,
+  mindMapNodeDepthFromConnections,
+  mindMapTreeParentId,
+  readMindMapSide,
+} from '@/utils/mindMapLocation'
+import {
   MULTI_FLOW_EVENT_NODE_ID,
   isMultiFlowEventId,
   readMultiFlowIndex,
@@ -83,6 +90,7 @@ export type WorkbuddyNodeRole =
   | 'pair_right'
   | 'dimension'
   | 'branch'
+  | 'child'
   | 'concept'
   | 'summary'
   | 'node'
@@ -94,7 +102,9 @@ export type WorkbuddyNodeView = {
   role: WorkbuddyNodeRole
   index?: number
   parent_id?: string
+  depth?: number
   side?: 'left' | 'right'
+  text_secondary?: string
 }
 
 function nodeText(node: { text?: string; label?: string; data?: { label?: string } }): string {
@@ -280,20 +290,38 @@ function describeMindOrConcept(
     type: node.type,
     role: 'node',
   }
-  if (node.type === 'summary') return { ...base, role: 'summary' }
+  if (node.type === 'summary' || node.id.startsWith('smry:')) return { ...base, role: 'summary' }
+  if (node.type === 'label') return { ...base, role: 'dimension' }
   if (
     node.type === 'topic' ||
     node.type === 'center' ||
+    isMindMapTopicId(node.id) ||
     node.id === 'topic' ||
     node.id === 'root'
   ) {
     return { ...base, role: 'topic' }
   }
-  const parent = parentFromConnections(node.id, connections)
   if (diagramType === 'concept_map') {
-    return { ...base, role: 'concept', ...(parent ? { parent_id: parent } : {}) }
+    return { ...base, role: 'concept' }
   }
-  return { ...base, role: 'branch', ...(parent ? { parent_id: parent } : {}) }
+  const parent = mindMapTreeParentId(connections, node.id) ?? undefined
+  const depth = mindMapNodeDepthFromConnections(node.id, connections)
+  const side = readMindMapSide(node.data)
+  const role: WorkbuddyNodeRole =
+    parent === MINDMAP_TOPIC_ID || depth === 1 ? 'branch' : parent ? 'child' : 'branch'
+  return {
+    ...base,
+    role,
+    ...(parent ? { parent_id: parent } : {}),
+    ...(typeof depth === 'number' ? { depth } : {}),
+    ...(side ? { side } : {}),
+  }
+}
+
+function withSecondary(view: WorkbuddyNodeView, node: DiagramNode): WorkbuddyNodeView {
+  const secondary = typeof node.textSecondary === 'string' ? node.textSecondary.trim() : ''
+  if (secondary) view.text_secondary = secondary
+  return view
 }
 
 export function describeWorkbuddyNode(
@@ -301,15 +329,17 @@ export function describeWorkbuddyNode(
   diagramType: string | null | undefined,
   connections: readonly Connection[]
 ): WorkbuddyNodeView {
-  if (diagramType === 'double_bubble_map') return describeDoubleBubble(node)
-  if (diagramType === 'tree_map') return describeTree(node)
-  if (diagramType === 'brace_map') return describeBrace(node, connections)
-  if (diagramType === 'flow_map') return describeFlow(node)
-  if (diagramType === 'multi_flow_map') return describeMultiFlow(node)
-  if (diagramType === 'bridge_map') return describeBridge(node)
-  if (diagramType === 'circle_map') return describeCircle(node)
-  if (diagramType === 'bubble_map') return describeBubble(node)
-  return describeMindOrConcept(node, connections, diagramType)
+  let view: WorkbuddyNodeView
+  if (diagramType === 'double_bubble_map') view = describeDoubleBubble(node)
+  else if (diagramType === 'tree_map') view = describeTree(node)
+  else if (diagramType === 'brace_map') view = describeBrace(node, connections)
+  else if (diagramType === 'flow_map') view = describeFlow(node)
+  else if (diagramType === 'multi_flow_map') view = describeMultiFlow(node)
+  else if (diagramType === 'bridge_map') view = describeBridge(node)
+  else if (diagramType === 'circle_map') view = describeCircle(node)
+  else if (diagramType === 'bubble_map') view = describeBubble(node)
+  else view = describeMindOrConcept(node, connections, diagramType)
+  return withSecondary(view, node)
 }
 
 export function listWorkbuddyNodeViews(): WorkbuddyNodeView[] {
@@ -317,45 +347,6 @@ export function listWorkbuddyNodeViews(): WorkbuddyNodeView[] {
   const nodes = store.data?.nodes ?? []
   const connections = store.data?.connections ?? []
   return nodes
-    .filter((node) => typeof node.id === 'string' && node.id)
+    .filter((node) => typeof node.id === 'string' && node.id.trim() !== '')
     .map((node) => describeWorkbuddyNode(node, store.type, connections))
-}
-
-function slim(view: WorkbuddyNodeView | undefined): { id: string; text: string } | null {
-  if (!view) return null
-  return { id: view.id, text: view.text }
-}
-
-export function workbuddyDiagramGroups(
-  views: readonly WorkbuddyNodeView[]
-): Record<string, unknown> | null {
-  const store = useDiagramSession()
-  if (store.type === 'double_bubble_map') {
-    const byRole = (role: WorkbuddyNodeRole) =>
-      views
-        .filter((view) => view.role === role)
-        .sort((a, b) => (a.index ?? 0) - (b.index ?? 0))
-        .map((view) => ({ id: view.id, text: view.text, index: view.index ?? 0 }))
-    return {
-      left_topic: slim(views.find((view) => view.role === 'left_topic')),
-      right_topic: slim(views.find((view) => view.role === 'right_topic')),
-      similarities: byRole('similarity'),
-      left_differences: byRole('left_difference'),
-      right_differences: byRole('right_difference'),
-    }
-  }
-  if (store.type === 'multi_flow_map') {
-    return {
-      event: slim(views.find((view) => view.role === 'event')),
-      causes: views.filter((view) => view.role === 'cause'),
-      effects: views.filter((view) => view.role === 'effect'),
-    }
-  }
-  if (store.type === 'bridge_map') {
-    return {
-      dimension: slim(views.find((view) => view.role === 'dimension')),
-      pairs: views.filter((view) => view.role === 'pair_left' || view.role === 'pair_right'),
-    }
-  }
-  return null
 }

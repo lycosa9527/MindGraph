@@ -59,6 +59,7 @@ watch(
     <div
       ref="space"
       class="course-space"
+      data-theme="Udacity"
       tabindex="0"
     >
       <div
@@ -271,6 +272,7 @@ watch(
                 :home="home"
                 :quiz-open="quizOpen"
                 @begin="begin"
+                @retry="load"
               />
             </section>
           </template>

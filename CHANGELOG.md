@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.298] - 2026-12-25
+
+> **迈特学院 teams can prepare multiple courses together. 媒体库 opens course folders, including existing COS courses, while 处理任务 tracks uploads and reviews.**
+
+### Added
+
+- **迈特学院工作台** — Create drafts, upload batches of MP4s to private COS, review generated thumbnails, captions and lesson quizzes, organize sections and preview publication. The upload queue continues across courses in the same tab. 学习数据 reports participation and completions by course and lesson.
+- **媒体中心** — Browse folders by course, search across courses or open 全部视频. Check subtitle and quiz coverage, preview videos without recording learning progress, jump from captions to timestamps and download VTT files. Existing courses need no re-upload.
+- **画布高级布局** — Adjust wrapping, padding, spacing and diagram-specific layout settings. Save a mind-map branch as a separate diagram and copy or paste hierarchical selections across canvases.
+
+### Changed
+
+- **WorkBuddy / Kitty** — Live canvas snapshots include node IDs, parents, groups, connections and a revision. Edits can reject a stale revision or ambiguous label and return the current canvas. The owner tab receives updates even when another tab leads desktop polling.
+- **学校 SSO** — Remembered sign-in now uses `POST /api/auth/school-sso/resume`, checks the original device and current school membership, and keeps the original expiry. Older cookies require one fresh login. OAuth identities follow the organization across school slug changes.
+
+### Fixed
+
+- **学习与评测** — Resume and Back retain the selected course. Planned lessons no longer inflate completion totals. New assessment papers use the ZGQ bank; existing attempts and issued credentials are preserved. Issued records remain accessible if certificate settings fail to load.
+- **课程上传** — Retrying after a lost reservation response reuses the original COS upload. Empty published courses no longer offer an unsupported upload action.
+- **画布** — Pasting copied branches into the outline preserves the hierarchy without exposing clipboard metadata. Read-only previews use their own layout and arrow settings.
+- **Dify** — Release intermediate HTTP responses during redirects and remove body headers without mutating the caller's headers when switching to GET.
+
+### Deployment
+
+- Apply Alembic through `0218` for the authoring queue and upload retries. Configure private COS, FFmpeg and DashScope on processing hosts. Set `MINDSCHOOL_STUDIO_WORKERS=0` on reader-only hosts. See [course authoring and deployment](docs/architecture/course_study_tabs.md).
+
 ## [5.180.297] - 2026-12-25
 
 > **School OAuth clients are saved in 组织管理 → SSO设置. 校外登录 lists each enabled school under the organization display name.**

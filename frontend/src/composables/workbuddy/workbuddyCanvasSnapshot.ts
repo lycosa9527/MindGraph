@@ -8,7 +8,9 @@ import { isDragPracticeDiagramLocked } from '@/composables/mindMap/dragPracticeM
 import { peekDiagramSourceLock } from '@/composables/mindMap/useDiagramSourceLock'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 
-import { listWorkbuddyNodeViews, workbuddyDiagramGroups } from './workbuddyCanvasNodeMeta'
+import { workbuddyDiagramGroups } from './workbuddyCanvasGroups'
+import { listWorkbuddyNodeViews } from './workbuddyCanvasNodeMeta'
+import { workbuddyCanvasRev } from './workbuddyCanvasRev'
 import { dragPracticeSnapshot } from './workbuddyCanvasTeaching'
 
 export function workbuddyLiveSnapshot(): Record<string, unknown> {
@@ -18,12 +20,22 @@ export function workbuddyLiveSnapshot(): Record<string, unknown> {
   const mindMapV2 = store.mindMapCanvasMode !== 'legacy'
   const nodes = listWorkbuddyNodeViews()
   const groups = workbuddyDiagramGroups(nodes)
+  const connections = (store.data?.connections ?? []).map((edge) => ({
+    id: edge.id,
+    source: edge.source,
+    target: edge.target,
+    label: edge.label ?? '',
+    ...(edge.edgeType ? { edge_type: edge.edgeType } : {}),
+  }))
   return {
     diagram_type: store.type,
     title: store.effectiveTitle ?? store.title ?? '',
     library_id: saved.activeDiagramId,
+    rev: workbuddyCanvasRev(),
+    node_ids: nodes.map((node) => node.id),
     nodes,
-    ...(groups ? { groups } : {}),
+    groups,
+    connections,
     selected_nodes: [...store.selectedNodes],
     is_learning_sheet: Boolean(store.isLearningSheet),
     learning_sheet_show_answers: store.learningSheetShowAnswers !== false,

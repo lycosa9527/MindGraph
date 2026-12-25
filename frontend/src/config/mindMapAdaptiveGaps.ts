@@ -3,51 +3,24 @@
  * Legacy canvas keeps fixed MINDMAP_SIBLING_GAP / DEFAULT_MINDMAP_BRANCH_GAP.
  */
 import {
-  DEFAULT_MINDMAP_BRANCH_GAP,
-  MINDMAP_MIXED_BRANCH_GAP,
-  MINDMAP_MIXED_SIBLING_GAP,
-  MINDMAP_SIBLING_GAP,
-  MINDMAP_UNDERLINE_BRANCH_GAP,
-  MINDMAP_UNDERLINE_SIBLING_GAP,
-} from '@/composables/diagrams/layoutConfig'
+  mindMapLayoutBranchGap,
+  mindMapLayoutSiblingGap,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import type { NodeShape } from '@/utils/nodeShapeStyle'
 
 export function isMindMapBoxShape(shape: NodeShape): boolean {
   return shape !== 'underline'
 }
 
-function pairRegime(upper: NodeShape, lower: NodeShape): 'underline' | 'mixed' | 'box' {
-  const upperLine = !isMindMapBoxShape(upper)
-  const lowerLine = !isMindMapBoxShape(lower)
-  if (upperLine && lowerLine) return 'underline'
-  if (upperLine || lowerLine) return 'mixed'
-  return 'box'
-}
-
 /** Edge-to-edge gap between consecutive siblings under the same parent. */
 export function mindMapAdaptiveSiblingGap(upperShape: NodeShape, lowerShape: NodeShape): number {
-  switch (pairRegime(upperShape, lowerShape)) {
-    case 'underline':
-      return MINDMAP_UNDERLINE_SIBLING_GAP
-    case 'mixed':
-      return MINDMAP_MIXED_SIBLING_GAP
-    case 'box':
-    default:
-      return MINDMAP_SIBLING_GAP
-  }
+  return mindMapLayoutSiblingGap(upperShape, lowerShape)
 }
 
 /** Edge-to-edge gap between adjacent L1 fans (or top-level packs). */
 export function mindMapAdaptiveBranchGap(upperShape: NodeShape, lowerShape: NodeShape): number {
-  switch (pairRegime(upperShape, lowerShape)) {
-    case 'underline':
-      return MINDMAP_UNDERLINE_BRANCH_GAP
-    case 'mixed':
-      return MINDMAP_MIXED_BRANCH_GAP
-    case 'box':
-    default:
-      return DEFAULT_MINDMAP_BRANCH_GAP
-  }
+  return mindMapLayoutBranchGap(upperShape, lowerShape)
 }
 
 /** Sum of pairwise gaps between consecutive shapes (length shapes-1). */
@@ -73,7 +46,7 @@ export function sumMindMapPairGaps(
 export function normalizeMindMapPackGaps(
   spanCount: number,
   crossBranchGap: number | readonly number[],
-  fallback = DEFAULT_MINDMAP_BRANCH_GAP
+  fallback = readMindMapLayoutForMeasure().branchGap
 ): number[] {
   if (spanCount <= 1) return []
   const needed = spanCount - 1

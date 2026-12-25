@@ -40,6 +40,7 @@ export function getKittyDiagramContentFingerprint(data: DiagramDataLike): string
     conns: conns.map(connContent).sort(),
     // Style/collapse-only edits must republish live_spec for mobile hydrate.
     mindMapExtras: mindMapLiveSpecExtrasFingerprint(data as Record<string, unknown>),
+    diagramLayout: (data as { _diagram_layout?: unknown })._diagram_layout ?? null,
   })
 }
 

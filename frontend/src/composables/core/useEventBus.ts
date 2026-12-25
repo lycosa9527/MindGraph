@@ -360,6 +360,8 @@ export type EventTypes = {
     ctx: import('@/composables/kitty/pipeline/types').KittyTurnContext
     reason: 'edit_gate' | 'background' | 'post_mutation'
   }
+  /** Owner tab should persist Pinia to Hub immediately after a painted edit. */
+  'kitty:hub_flush_requested': Record<string, never>
   'kitty:library_persist_requested': {
     ctx?: import('@/composables/kitty/pipeline/types').KittyTurnContext
     scope: string

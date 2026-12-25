@@ -1,4 +1,11 @@
-export const MIND_MAP_RIBBON_TABS = ['file', 'edit', 'ai', 'teaching', 'research'] as const
+export const MIND_MAP_RIBBON_TABS = [
+  'file',
+  'edit',
+  'ai',
+  'teaching',
+  'research',
+  'advanced',
+] as const
 
 export type MindMapRibbonTabId = (typeof MIND_MAP_RIBBON_TABS)[number]
 
@@ -32,6 +39,7 @@ export function normalizeMindMapRibbonTabId(
 export const MIND_MAP_RIBBON_TAB_LABEL_KEYS: Record<MindMapRibbonTabId, string> = {
   file: 'canvas.ribbon.tabFile',
   edit: 'canvas.ribbon.tabEdit',
+  advanced: 'canvas.ribbon.tabAdvanced',
   ai: 'canvas.ribbon.tabDraw',
   teaching: 'canvas.ribbon.tabTeaching',
   research: 'canvas.ribbon.tabResearch',

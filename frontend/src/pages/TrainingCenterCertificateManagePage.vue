@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeMount, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 
 import { useEventListener } from '@vueuse/core'
@@ -101,12 +101,15 @@ onBeforeRouteLeave(
 useEventListener(window, 'beforeunload', (event) => {
   if (dirty.value || saving.value) event.preventDefault()
 })
-onMounted(load)
+onBeforeMount(load)
 </script>
 
 <template>
   <div class="min-h-0 flex-1">
-    <div class="course-space">
+    <div
+      class="course-space"
+      data-theme="Udacity"
+    >
       <div class="course-shell">
         <header class="course-heading">
           <h1><I18nText k="trainingCenter.certificateManage" /></h1>
@@ -200,7 +203,7 @@ onMounted(load)
                     %
                   </span>
                 </label>
-                <p id="percent-hint"><I18nText k="trainingCenter.certificateThresholdHint" /></p>
+                <p id="percent-hint"><I18nText k="trainingCenter.desk.threshold" /></p>
               </fieldset>
               <button
                 type="submit"
@@ -214,8 +217,8 @@ onMounted(load)
             </form>
             <CertificatePreview :design="design" />
           </section>
-          <IssuedCertificates />
         </template>
+        <IssuedCertificates />
       </div>
     </div>
   </div>

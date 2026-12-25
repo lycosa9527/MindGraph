@@ -20,8 +20,9 @@ Proprietary License
 
 from __future__ import annotations
 
-from collections.abc import Mapping
-from typing import Any, Optional, Protocol
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Any, Optional
 from urllib.parse import urljoin, urlparse, urlunparse
 
 import aiohttp
@@ -29,13 +30,6 @@ import aiohttp
 _REDIRECT_STATUSES = frozenset({301, 302, 303, 307, 308})
 _MAX_REDIRECTS = 5
 _SAFE_METHODS = frozenset({"GET", "HEAD"})
-
-
-class DifyHttpSession(Protocol):
-    """Session that can issue one HTTP request."""
-
-    def request(self, method: str, url: str, **kwargs: Any) -> Any:
-        """Return an async context manager for the response."""
 
 
 def dify_redirect_allowed(current_url: str, next_url: str) -> bool:
@@ -77,11 +71,7 @@ def _safe_redirect_target(response: aiohttp.ClientResponse, hops: int) -> Option
     """Return the next URL when this response is a safe same-host redirect."""
     if response.status not in _REDIRECT_STATUSES or hops >= _MAX_REDIRECTS:
         return None
-    location = ""
-    raw_headers = response.headers
-    if isinstance(raw_headers, Mapping):
-        location = str(raw_headers.get("Location") or "")
-    resolved = _next_redirect_url(str(response.url), location)
+    resolved = _next_redirect_url(str(response.url), response.headers.get("Location", ""))
     if resolved and dify_redirect_allowed(str(response.url), resolved):
         return resolved
     return None
@@ -93,73 +83,37 @@ def _drop_request_body(kwargs: dict[str, Any]) -> None:
     kwargs.pop("data", None)
     headers = kwargs.get("headers")
     if isinstance(headers, dict):
-        headers.pop("Content-Type", None)
+        kwargs["headers"] = {key: value for key, value in headers.items() if key.lower() != "content-type"}
 
 
-class DifyHttpRequest:
-    """One Dify request that follows safe same-host redirects."""
-
-    def __init__(
-        self,
-        session: DifyHttpSession,
-        method: str,
-        url: str,
-        kwargs: dict[str, Any],
-    ) -> None:
-        """Store the session, method, URL, and request options."""
-        self._session = session
-        self._method = method.upper()
-        self._url = url
-        self._kwargs = dict(kwargs)
-        self._kwargs["allow_redirects"] = False
-        self._pending: Any = None
-
-    async def __aenter__(self) -> aiohttp.ClientResponse:
-        """Send the request, follow safe redirects, and return the final response."""
-        hops = 0
-        handed_off = False
-        try:
-            while True:
-                self._pending = self._session.request(self._method, self._url, **self._kwargs)
-                response = await self._pending.__aenter__()
-                next_url = _safe_redirect_target(response, hops)
-                if next_url is None:
-                    handed_off = True
-                    return response
-                status = response.status
-                hop_url = str(response.url)
-                await response.read()
-                await self._pending.__aexit__(None, None, None)
-                self._pending = None
-                hops += 1
-                if not _redirect_keeps_method(status, hop_url, next_url):
-                    if self._method not in _SAFE_METHODS:
-                        self._method = "GET"
-                        _drop_request_body(self._kwargs)
-                self._kwargs.pop("params", None)
-                self._url = next_url
-        finally:
-            if not handed_off and self._pending is not None:
-                await self._pending.__aexit__(None, None, None)
-                self._pending = None
-
-    async def __aexit__(self, *exc: object) -> None:
-        """Close the final response context."""
-        if self._pending is not None:
-            await self._pending.__aexit__(*exc)
-            self._pending = None
-
-
-def dify_http_request(
-    session: DifyHttpSession,
+@asynccontextmanager
+async def dify_http_request(
+    session: aiohttp.ClientSession,
     method: str,
     url: str,
     **kwargs: Any,
-) -> DifyHttpRequest:
+) -> AsyncIterator[aiohttp.ClientResponse]:
     """
     Issue one Dify request and follow safe same-host redirects.
 
     ``Authorization`` is sent again on every followed hop. The caller reads
     the final response inside ``async with``.
     """
-    return DifyHttpRequest(session, method, url, kwargs)
+    method = method.upper()
+    kwargs["allow_redirects"] = False
+    hops = 0
+    next_url: str | None = url
+    while next_url is not None:
+        async with session.request(method, next_url, **kwargs) as response:
+            next_url = _safe_redirect_target(response, hops)
+            if next_url is not None:
+                await response.read()
+                if method not in _SAFE_METHODS and not _redirect_keeps_method(
+                    response.status, str(response.url), next_url
+                ):
+                    method = "GET"
+                    _drop_request_body(kwargs)
+                kwargs.pop("params", None)
+                hops += 1
+                continue
+            yield response

@@ -48,11 +48,13 @@ import CanvasFileShareButton from '@/components/canvas/CanvasFileShareButton.vue
 import CanvasImportExistingDiagram from '@/components/canvas/CanvasImportExistingDiagram.vue'
 import CanvasKnowledgeModal from '@/components/canvas/CanvasKnowledgeModal.vue'
 import CanvasShareToSeminarDialog from '@/components/canvas/CanvasShareToSeminarDialog.vue'
+import CanvasToolbarMindMapAdvanced from '@/components/canvas/CanvasToolbarMindMapAdvanced.vue'
 import CanvasToolbarMindMapFormat from '@/components/canvas/CanvasToolbarMindMapFormat.vue'
 import CanvasToolbarMindMapHistoryVersions from '@/components/canvas/CanvasToolbarMindMapHistoryVersions.vue'
 import CanvasToolbarMindMapInsert from '@/components/canvas/CanvasToolbarMindMapInsert.vue'
 import CanvasToolbarMindMapNodeStyle from '@/components/canvas/CanvasToolbarMindMapNodeStyle.vue'
 import CanvasToolbarMindMapSave from '@/components/canvas/CanvasToolbarMindMapSave.vue'
+import CanvasToolbarThinkingMapAdvanced from '@/components/canvas/CanvasToolbarThinkingMapAdvanced.vue'
 import HanddrawnImportManualDialog from '@/components/canvas/HanddrawnImportManualDialog.vue'
 import MindMapAppearanceDropdown from '@/components/canvas/MindMapAppearanceDropdown.vue'
 import MindMapExportOptionsPanel from '@/components/canvas/MindMapExportOptionsPanel.vue'
@@ -1565,6 +1567,11 @@ watch(
             </button>
           </I18nTooltip>
         </div>
+      </template>
+
+      <template v-if="ribbonTab === 'advanced' && caps.advancedLayout">
+        <CanvasToolbarMindMapAdvanced v-if="caps.mindMapV2" />
+        <CanvasToolbarThinkingMapAdvanced v-else />
       </template>
     </div>
     <button

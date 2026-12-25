@@ -22,6 +22,7 @@ SKIP_TABLES: FrozenSet[str] = frozenset(
         "client_shell_devices",
         "admin_activity_log",
         "case_square_cover_jobs",
+        "training_center_jobs",  # Multipart sessions and worker leases belong to one deployment.
         "thinking_coin_settings",
     }
 )

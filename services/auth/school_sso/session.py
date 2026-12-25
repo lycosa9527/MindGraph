@@ -7,10 +7,14 @@ import logging
 from fastapi import Request, Response
 from sqlalchemy import select
 
-from models.domain.auth import User
+from models.domain.auth import Organization, User
+from models.domain.school_sso import SchoolSsoIdentity
 from routers.auth.helpers import issue_access_token_with_vpn_geo, issue_new_auth_cookies
-from services.auth.school_sso.cookie import set_school_sso_cookie
-from services.auth.school_sso.identity import provision_school_sso_user
+from services.auth.school_sso.cookie import SchoolResume, set_school_sso_cookie
+from services.auth.school_sso.identity import oauth_identity_key, provision_school_sso_user
+from services.auth.school_sso.oauth_config import oauth_settings_ready
+from services.auth.school_sso.org_config import load_org_sso_row, school_org_available, settings_from_org_row
+from services.auth.school_sso.registry import get_school_sso_adapter
 from services.auth.school_sso.types import SchoolSsoProfile
 from services.redis.session.redis_session_manager import get_refresh_token_manager, get_session_manager
 from utils.auth import assign_device_id, create_refresh_token, get_client_ip
@@ -24,27 +28,34 @@ async def issue_school_sso_session(
     request: Request,
     user: User,
     school: str,
+    *,
+    resume_device: str | None = None,
 ) -> None:
-    """Write JWT cookies plus the longer-lived school resume cookie."""
+    """Only fresh authorization may replace sessions and extend remembered login."""
     client_ip = get_client_ip(request)
     session_manager = get_session_manager()
-    old_token_hash = await session_manager.get_session_token(user.id)
-    await session_manager.invalidate_user_sessions(
-        user.id,
-        old_token_hash=old_token_hash,
-        ip_address=client_ip,
-    )
+    resuming = resume_device is not None
+    if not resuming and not await session_manager.invalidate_user_sessions(user.id, ip_address=client_ip):
+        raise RuntimeError("school_session_replacement_failed")
     jwt_token = await issue_access_token_with_vpn_geo(user, request)
-    device_hash = assign_device_id(request)
-    await session_manager.store_session(user.id, jwt_token, device_hash=device_hash)
+    device_hash = resume_device or assign_device_id(request)
+    stored = await session_manager.store_session(
+        user.id, jwt_token, device_hash=device_hash, reject_if_evicted=resuming
+    )
+    if not stored:
+        raise RuntimeError("school_session_not_stored")
     refresh_token_value, refresh_token_hash = create_refresh_token(user.id)
-    await get_refresh_token_manager().store_refresh_token(
+    refresh_stored = await get_refresh_token_manager().store_refresh_token(
         user_id=user.id,
         token_hash=refresh_token_hash,
         ip_address=client_ip,
         user_agent=request.headers.get("User-Agent", ""),
         device_hash=device_hash,
+        reject_if_evicted=resuming,
     )
+    if not refresh_stored:
+        await session_manager.delete_session(user.id, token=jwt_token)
+        raise RuntimeError("school_refresh_not_stored")
     await issue_new_auth_cookies(
         response,
         jwt_token,
@@ -52,7 +63,8 @@ async def issue_school_sso_session(
         request,
         device_hash=device_hash,
     )
-    set_school_sso_cookie(response, request, int(user.id), school)
+    if not resuming:
+        set_school_sso_cookie(response, request, user.id, school, device_hash)
     logger.info("School SSO session issued user=%s school=%s", user.id, school)
 
 
@@ -66,18 +78,41 @@ async def login_with_school_profile(
         user = await provision_school_sso_user(db, profile)
         if user is None:
             return None
-        user_id = int(user.id)
-    async with system_rls_session() as db:
-        result = await db.execute(select(User).where(User.id == user_id))
-        fresh = result.scalar_one_or_none()
-    if fresh is None:
+        db.expunge(user)
+    await issue_school_sso_session(response, request, user, profile.school)
+    return user
+
+
+async def resume_school_sso_user(resume: SchoolResume) -> User | None:
+    """Recheck enrollment, organization and current school configuration."""
+    if await get_session_manager().is_device_evicted(resume.user_id, resume.device_id):
         return None
-    await issue_school_sso_session(response, request, fresh, profile.school)
-    return fresh
-
-
-async def resume_school_sso_user(user_id: int) -> User | None:
-    """Load the account named by a valid resume cookie."""
     async with system_rls_session() as db:
-        result = await db.execute(select(User).where(User.id == user_id))
-        return result.scalar_one_or_none()
+        user = await db.get(User, resume.user_id)
+        if user is None or user.organization_id is None:
+            return None
+        org = await db.get(Organization, user.organization_id)
+        if org is None or not school_org_available(org):
+            return None
+        adapter = get_school_sso_adapter(resume.school)
+        if adapter:
+            if not adapter.ready() or not adapter.matches_org(org):
+                return None
+            provider = adapter.slug
+        else:
+            row = await load_org_sso_row(db, org.id)
+            settings = settings_from_org_row(row, org) if row else None
+            if settings is None or settings.slug != resume.school or not oauth_settings_ready(settings):
+                return None
+            provider = oauth_identity_key(org.id)
+        binding = await db.scalar(
+            select(SchoolSsoIdentity.id).where(
+                SchoolSsoIdentity.user_id == user.id,
+                SchoolSsoIdentity.organization_id == org.id,
+                SchoolSsoIdentity.school == provider,
+            )
+        )
+        if binding is None:
+            return None
+        db.expunge(user)
+        return user

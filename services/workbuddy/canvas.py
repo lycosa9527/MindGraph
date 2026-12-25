@@ -33,6 +33,17 @@ def _json(payload: dict[str, Any]) -> str:
     return json.dumps(payload, ensure_ascii=False)
 
 
+def _ack_live_snapshot(ack: dict[str, Any]) -> Optional[dict[str, Any]]:
+    """Prefer the owner tab snapshot so mutation replies keep node ids and roles."""
+    raw = ack.get("snapshot")
+    if isinstance(raw, dict) and isinstance(raw.get("nodes"), list):
+        return raw
+    result = ack.get("result")
+    if isinstance(result, dict) and isinstance(result.get("nodes"), list):
+        return result
+    return None
+
+
 async def require_owner(user_id: int, scope: str) -> tuple[Optional[CanvasOwnerBinding], str]:
     """Wait for the canvas owner or return a no_owner error payload."""
     cleaned = (scope or "").strip()
@@ -105,7 +116,9 @@ async def apply_canvas_command(
             name,
         )
     ack = await wait_for_command_ack(command_id, timeout_sec=timeout_sec)
-    snapshot = await live_diagram_snapshot(binding)
+    snapshot = _ack_live_snapshot(ack) if ack is not None else None
+    if snapshot is None:
+        snapshot = await live_diagram_snapshot(binding)
     if ack is None:
         logger.warning(
             "[WorkBuddy] ack_timeout user=%s scope=%s command=%s command_id=%s",

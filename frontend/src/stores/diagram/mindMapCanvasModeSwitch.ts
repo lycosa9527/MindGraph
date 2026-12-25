@@ -1,6 +1,12 @@
 import { DEFAULT_CENTER_X } from '@/composables/diagrams/layoutConfig'
 import { syncMindMapConnectionStrokeColorsForCanvasMode } from '@/config/mindMapGeometry'
 import {
+  compactMindMapLayoutOverrides,
+  mindMapLayoutFromSpec,
+  resolveMindMapLayout,
+  sanitizeMindMapLayoutOverrides,
+} from '@/config/mindMapLayoutOverrides'
+import {
   isRainbowMindMapTheme,
   syncRainbowMindMapConnectionColors,
 } from '@/config/mindMapVibrantThemes'
@@ -108,6 +114,7 @@ export function snapshotMindMapCanvasBucket(data: DiagramData, mode: MindMapCanv
     branch_numbering: data._mindmap_branch_numbering === true,
     branch_numbering_prefix: data._mindmap_branch_numbering_prefix,
     branch_numbering_nested: data._mindmap_branch_numbering_nested,
+    layout: sanitizeMindMapLayoutOverrides(data._mindmap_layout),
   }
 }
 
@@ -207,9 +214,18 @@ export function hydrateMindMapCanvasStylesOnLoad(data: DiagramData, mode: MindMa
     if (data._mindmap_canvas?.v2) {
       data._mindmap_canvas.v2.branch_numbering = data._mindmap_branch_numbering === true
     }
+    const layout = compactMindMapLayoutOverrides(
+      resolveMindMapLayout(mindMapLayoutFromSpec(data as Record<string, unknown>))
+    )
+    if (layout) {
+      data._mindmap_layout = layout
+    } else {
+      delete data._mindmap_layout
+    }
   } else {
     delete data._mindmap_theme
     delete data._mindmap_diagram_style
+    delete data._mindmap_layout
     deleteMindMapNumberingLiveFields(data)
     setMindMapCollapsedPaths(data as Record<string, unknown>, [])
   }
@@ -255,6 +271,8 @@ export function reconcileMindMapCanvasModeSwitch(
       leftBranches: spec.leftBranches,
       rightBranches: spec.rightBranches,
       preserveLeftRight: true,
+      _mindmap_layout: data._mindmap_layout ?? data._mindmap_canvas?.v2?.layout,
+      _mindmap_canvas: data._mindmap_canvas,
     },
     { canvasMode: layoutMindMapCanvasMode(newMode) }
   )
@@ -273,10 +291,19 @@ export function reconcileMindMapCanvasModeSwitch(
     if (diagramStyleId) {
       data._mindmap_diagram_style = diagramStyleId
     }
+    const layout = compactMindMapLayoutOverrides(
+      resolveMindMapLayout(v2Bucket?.layout ?? data._mindmap_layout)
+    )
+    if (layout) {
+      data._mindmap_layout = layout
+    } else {
+      delete data._mindmap_layout
+    }
     writeMindMapNumberingLiveFields(data, v2Bucket, data)
   } else {
     delete data._mindmap_theme
     delete data._mindmap_diagram_style
+    delete data._mindmap_layout
     deleteMindMapNumberingLiveFields(data)
     diagramStyleId = undefined
   }

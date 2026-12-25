@@ -5,9 +5,9 @@
 import {
   DEFAULT_CENTER_X,
   DEFAULT_CENTER_Y,
-  DEFAULT_CONTEXT_RADIUS,
   DEFAULT_TOPIC_RADIUS,
 } from '@/composables/diagrams/layoutConfig'
+import { circleMapMinContextRadius, readCircleMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import type { DiagramNode, DiagramType } from '@/types'
 import { minRadiusForNoOverlap } from '@/utils/layout/radial'
 import { nodesInLearningSheetReadingOrder } from '@/utils/learningSheetAnswerOrder'
@@ -268,8 +268,6 @@ export const CONTEXT_MAX_TEXT_WIDTH = 140
 const CONTEXT_PADDING_X = 16
 const CONTEXT_PADDING_Y = 8
 const CONTEXT_BORDER_SLACK = 24
-const MIN_CONTEXT_DIAMETER = 70
-
 /**
  * Estimate circle diameter for a context node, accounting for text wrapping.
  * Mirrors the brace-map pattern: fixed max text width → balanced lines →
@@ -297,24 +295,30 @@ export function estimateContextCircleDiameter(
     return growRadiusForSecondary(diameter / 2, secondary, fontSize, fontFamily) * 2
   }
   const trimmed = (text || '').trim()
-  if (!trimmed) return finish(MIN_CONTEXT_DIAMETER)
+  const minDiameter = readCircleMapLayout().minContextDiameter
+  if (!trimmed) return finish(minDiameter)
 
-  const block = measureThinkingMapLabelBlockPx(trimmed, fontSize, CONTEXT_MAX_TEXT_WIDTH, {
-    fontWeight,
-    fontFamily,
-  })
+  const block = measureThinkingMapLabelBlockPx(
+    trimmed,
+    fontSize,
+    readCircleMapLayout().contextWrap,
+    {
+      fontWeight,
+      fontFamily,
+    }
+  )
   const contentW = block.width + CONTEXT_PADDING_X
   const contentH = block.height + CONTEXT_PADDING_Y
 
   const diagonal = Math.ceil(Math.sqrt(contentW * contentW + contentH * contentH))
-  return finish(Math.max(MIN_CONTEXT_DIAMETER, diagonal + CONTEXT_BORDER_SLACK))
+  return finish(Math.max(minDiameter, diagonal + CONTEXT_BORDER_SLACK))
 }
 
 export function calculateAdaptiveCircleSize(text: string, isTopic: boolean = false): number {
   const MIN_TOPIC = 120
 
   if (!text || !text.trim()) {
-    return isTopic ? MIN_TOPIC : MIN_CONTEXT_DIAMETER
+    return isTopic ? MIN_TOPIC : readCircleMapLayout().minContextDiameter
   }
 
   if (isTopic) {
@@ -323,15 +327,6 @@ export function calculateAdaptiveCircleSize(text: string, isTopic: boolean = fal
 
   return estimateContextCircleDiameter(text)
 }
-
-/** Gap between topic and context ring (px). Larger = more space between center and middle layer. */
-const CIRCLE_MAP_TOPIC_CONTEXT_GAP = 65
-/** Extra edge-to-edge gap between adjacent context circles (px). Second-layer spacing. */
-const CIRCLE_MAP_CONTEXT_GAP = 8
-/** Margin outside context ring for outer boundary (px). Keeps boundary clear of context circles. */
-const CIRCLE_MAP_OUTER_MARGIN = 18
-/** Minimum childrenRadius (px). */
-const CIRCLE_MAP_MIN_CHILDREN_RADIUS = 130
 
 /** Snap grid size (px) - must match Vue Flow snap grid so boundary position lands on grid. */
 const CIRCLE_MAP_SNAP_GRID = 10
@@ -392,15 +387,15 @@ export function resolveCircleMapRadii(
   // (b) Uniform context R: overrides win; else min diameter per text → max → radius
   let uniformContextR: number
   if (contextTexts.length === 0) {
-    uniformContextR = DEFAULT_CONTEXT_RADIUS
+    uniformContextR = circleMapMinContextRadius()
   } else if (
     overrides?.uniformContextR != null &&
     Number.isFinite(overrides.uniformContextR) &&
     overrides.uniformContextR > 0
   ) {
-    uniformContextR = Math.max(DEFAULT_CONTEXT_RADIUS, overrides.uniformContextR)
+    uniformContextR = Math.max(circleMapMinContextRadius(), overrides.uniformContextR)
   } else {
-    let maxRadius = DEFAULT_CONTEXT_RADIUS
+    let maxRadius = circleMapMinContextRadius()
     for (let index = 0; index < contextTexts.length; index += 1) {
       const t = contextTexts[index]
       const d = estimateContextCircleDiameter(t || ' ', overrides?.contextSecondary?.[index])
@@ -421,14 +416,15 @@ export function circleMapRingGeometry(
   contextPack: number
 ): Pick<CircleMapLayoutResult, 'centerX' | 'centerY' | 'childrenRadius' | 'outerCircleR'> {
   // (c) Ring radius: no-overlap context–context (with small gap), no-overlap context–topic, minimum.
-  const noOverlapContext = minRadiusForNoOverlap(nodeCount, contextPack, CIRCLE_MAP_CONTEXT_GAP)
-  const noOverlapTopic = topicPack + contextPack + CIRCLE_MAP_TOPIC_CONTEXT_GAP
-  const childrenRadius = Math.max(noOverlapContext, noOverlapTopic, CIRCLE_MAP_MIN_CHILDREN_RADIUS)
+  const layout = readCircleMapLayout()
+  const noOverlapContext = minRadiusForNoOverlap(nodeCount, contextPack, layout.contextGap)
+  const noOverlapTopic = topicPack + contextPack + layout.topicContextGap
+  const childrenRadius = Math.max(noOverlapContext, noOverlapTopic, layout.minRing)
 
   // (d) Outer circle: just enclose context ring; margin avoids overlap with boundary stroke.
   // Round to the snap grid so the boundary's top-left (center - R) lands on grid and
   // Vue Flow snap-to-grid does not shift the outer circle off-center.
-  const rawOuterR = childrenRadius + contextPack + CIRCLE_MAP_OUTER_MARGIN
+  const rawOuterR = childrenRadius + contextPack + layout.outerMargin
   const outerCircleR = Math.round(rawOuterR / CIRCLE_MAP_SNAP_GRID) * CIRCLE_MAP_SNAP_GRID
 
   return { centerX: DEFAULT_CENTER_X, centerY: DEFAULT_CENTER_Y, childrenRadius, outerCircleR }

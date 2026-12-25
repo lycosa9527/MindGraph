@@ -17,6 +17,7 @@ import { ArrowLeft } from '@lucide/vue'
 
 import MindMapRibbonTabs from '@/canvas-ribbon/MindMapRibbonTabs.vue'
 import { isCanvasEditorRibbonFamily } from '@/canvas-ribbon/canvasEditorRibbon'
+import { diagramRibbonCapabilities } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import { MIND_MAP_RIBBON_TOOLS_ID } from '@/canvas-ribbon/mindMapRibbonTypes'
 import { useMindMapRibbonState } from '@/canvas-ribbon/useMindMapRibbonState'
 import CanvasOnlineCollabMenu from '@/components/canvas/CanvasOnlineCollabMenu.vue'
@@ -41,6 +42,7 @@ import { useAuthStore } from '@/stores'
 import { useLearningAssignmentCanvasStore } from '@/stores/learningAssignmentCanvas'
 import { isTeacherOffline } from '@/teacher/runtime'
 import { navigateBackFromCanvas } from '@/utils/canvasBackNavigation'
+import { isSessionMindMapV2VisualDesignActive } from '@/utils/mindMapCanvasMode'
 
 const topBarRootRef = ref<HTMLElement | null>(null)
 const titleRowRef = ref<HTMLElement | null>(null)
@@ -101,8 +103,17 @@ const diagramTypeForName = computed(
 const isMindMapEditor = computed(() =>
   isCanvasEditorRibbonFamily(diagramTypeForName.value, diagramStore.mindMapCanvasMode)
 )
+const advancedLayout = computed(
+  () =>
+    diagramRibbonCapabilities(
+      diagramTypeForName.value,
+      isSessionMindMapV2VisualDesignActive(diagramStore.mindMapCanvasMode)
+    ).advancedLayout
+)
 const teacherOffline = isTeacherOffline()
-const { activeTab, classic, selectTab, setActiveTab, setClassic } = useMindMapRibbonState()
+const { activeTab, classic, selectTab, setActiveTab, setClassic } = useMindMapRibbonState({
+  advancedLayout,
+})
 const { inBuilder, quietCanvasTabs, onRibbonTab } = useBuilderCanvasRibbonMerge({
   classic,
   selectTab,
@@ -428,6 +439,7 @@ function handleSlotModalCancel(): void {
             :text-only="titleRowTight"
             :short-labels="titleRowShortLabels"
             :quiet="ribbonMerged && quietCanvasTabs"
+            :advanced-layout="advancedLayout"
             @update:active-tab="onRibbonTab"
           />
         </div>

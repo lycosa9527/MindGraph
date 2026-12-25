@@ -4,6 +4,7 @@
  * A longer label wraps at that column and the box grows with the lines.
  */
 import { NODE_MIN_DIMENSIONS } from '@/composables/diagrams/layoutConfig'
+import { readTreeMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { secondaryFontSize, secondaryLineBoxHeight } from '@/diagramBilingual/measure'
 import {
   measureThinkingMapLabelBlockPx,
@@ -54,13 +55,13 @@ export function measureTreeMapNodeBox(
   const underline = options.underline === true
   const border = treeMapNodeBorder(leaf, underline)
   const accent = !underline && leaf ? TREE_MAP_LEAF_ACCENT_INSET_PX : 0
-  const cap = leaf ? TREE_MAP_LEAF_TEXT_CAP_PX : TREE_MAP_BRANCH_TEXT_CAP_PX
+  const cap = readTreeMapLayout().wrap
   const font = { fontWeight: options.fontWeight ?? 'normal', fontFamily: options.fontFamily }
   const block = measureThinkingMapLabelBlockPx(text, options.fontSize, cap, font)
   const padY = underline ? 2 : TREE_MAP_NODE_PADDING_Y
   const width = Math.max(
     Math.ceil(block.width) +
-      TREE_MAP_NODE_PADDING_X +
+      readTreeMapLayout().padX +
       accent +
       TREE_MAP_TEXT_FIT_SLACK_PX +
       border * 2,
@@ -72,7 +73,7 @@ export function measureTreeMapNodeBox(
   const column = resolveThinkingMapDisplayMaxWidthPx(text, options.fontSize, cap, font)
   const gloss = treeMapGlossBox(options.secondary, column, options.fontSize, options.fontFamily)
   return {
-    width: Math.max(width, gloss.width + TREE_MAP_NODE_PADDING_X + accent + border * 2),
+    width: Math.max(width, gloss.width + readTreeMapLayout().padX + accent + border * 2),
     height: height + gloss.height,
   }
 }

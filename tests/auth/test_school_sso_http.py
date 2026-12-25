@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
+from unittest.mock import AsyncMock
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -12,6 +14,7 @@ from fastapi.testclient import TestClient
 from routers.auth.school_sso import router as portal_router
 from routers.core.school_sso_pages import router as pages_router
 from services.auth.school_sso.oauth_config import SchoolOAuthSettings
+from services.auth.school_sso.bayi_adapter import BAYI_ADAPTER
 
 _PAGES = sys.modules["routers.core.school_sso_pages"]
 
@@ -51,8 +54,10 @@ def _app() -> FastAPI:
 
 
 @pytest.fixture(name="client")
-def fixture_client() -> TestClient:
+def fixture_client(monkeypatch: pytest.MonkeyPatch) -> TestClient:
     """TestClient for the school SSO routes."""
+    _patch_gxzh_settings(monkeypatch, None)
+    monkeypatch.setattr(_PAGES, "consume_school_oauth_state", AsyncMock(return_value=None))
     return TestClient(_app())
 
 
@@ -68,14 +73,6 @@ def _patch_gxzh_settings(
         return None
 
     monkeypatch.setattr(_PAGES, "resolve_school_oauth_settings", _resolve)
-    monkeypatch.setattr(
-        "services.auth.school_sso.org_config.resolve_school_oauth_settings",
-        _resolve,
-    )
-    monkeypatch.setattr(
-        "services.auth.school_sso.oauth_flow.resolve_school_oauth_settings",
-        _resolve,
-    )
 
 
 def test_portal_lists_oauth_and_token_schools(
@@ -92,7 +89,6 @@ def test_portal_lists_oauth_and_token_schools(
                 "name": "雁南小学实操培训",
                 "name_key": "",
                 "ready": True,
-                "oauth_start": True,
             }
         ]
 
@@ -118,7 +114,8 @@ def test_portal_lists_oauth_and_token_schools(
 
 def test_resume_without_cookie_is_unauthenticated(client: TestClient) -> None:
     """A visit with no school resume cookie stays signed out."""
-    response = client.get("/api/auth/school-sso/resume")
+    assert client.get("/api/auth/school-sso/resume").status_code == 405
+    response = client.post("/api/auth/school-sso/resume")
     assert response.status_code == 200
     assert response.json() == {"resumed": False, "authenticated": False}
 
@@ -149,8 +146,9 @@ def test_yannan_start_redirects_to_authorize_with_pkce(
     monkeypatch.setenv("EXTERNAL_BASE_URL", _WWW)
     _patch_gxzh_settings(monkeypatch, _GXZH_SETTINGS)
 
-    async def _mint(school: str, code_verifier: str, redirect_uri: str) -> str:
-        assert school == "gxzh"
+    async def _mint(settings: SchoolOAuthSettings, code_verifier: str, redirect_uri: str, return_path: str) -> str:
+        assert settings.slug == "gxzh"
+        assert return_path == "/"
         assert code_verifier
         assert redirect_uri == f"{_WWW}/sso/gxzh/callback"
         return "state-1"
@@ -219,7 +217,7 @@ def test_bayi_jump_without_token_fails(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """A Bayi jump with no token cannot open a session."""
-    monkeypatch.setattr(_PAGES, "school_adapter_ready", lambda slug: slug == "bayi")
+    monkeypatch.setattr(_PAGES, "get_school_sso_adapter", lambda slug: replace(BAYI_ADAPTER, ready=lambda: True))
     response = client.get("/sso/bayi", follow_redirects=False)
     assert response.status_code == 303
     assert "reason=missing_token" in response.headers["location"]
@@ -230,7 +228,7 @@ def test_login_by_xz_without_token_fails(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Existing 小致 links still require the encrypted jump token."""
-    monkeypatch.setattr(_PAGES, "school_adapter_ready", lambda slug: slug == "bayi")
+    monkeypatch.setattr(_PAGES, "get_school_sso_adapter", lambda slug: replace(BAYI_ADAPTER, ready=lambda: True))
     response = client.get("/loginByXz", follow_redirects=False)
     assert response.status_code == 303
     assert "reason=missing_token" in response.headers["location"]

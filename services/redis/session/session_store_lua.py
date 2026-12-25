@@ -26,7 +26,7 @@ FIFO_KICK_REASON = "max_devices_exceeded"
 # ARGV[7]  kick-notice key prefix     "session_invalidated:{user_id}:"
 # ARGV[8]  kick-notice JSON
 # ARGV[9]  admit evicted device ("1" login, "0" refresh)
-# ARGV[10] eviction-fence TTL (refresh lifetime; access TTL is ARGV[2])
+# ARGV[10] eviction-fence TTL (longest automatic login lifetime; access TTL is ARGV[2])
 # Returns  evicted session entries, or {DEVICE_KICKED_SENTINEL}
 STORE_SESSION_LUA = """
 local key           = KEYS[1]

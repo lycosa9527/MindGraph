@@ -9,6 +9,7 @@ import { useRoute } from 'vue-router'
 import { useLanguage, useNotifications } from '@/composables'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
+import { useSaveMindMapBranchAsDiagram } from '@/composables/diagram/useSaveMindMapBranchAsDiagram'
 import { nodeAnimKey } from '@/config/trainingElementAnims'
 import {
   type InsertLabel,
@@ -29,12 +30,11 @@ import { readDoubleBubbleRole } from '@/utils/doubleBubbleMapIdentity'
 import { isMultiFlowCauseNode, isMultiFlowEffectNode } from '@/utils/multiFlowMapIdentity'
 import { takeMultiFlowMapStableId } from '@/utils/multiFlowMapIdentity'
 import { isTrainingBuilderPath } from '@/utils/trainingClient'
+
 import {
-  TREE_TOPIC_NODE_ID,
-  isTreeMapCategoryNode,
-  isTreeMapLeafNode,
-  readTreeParentCategoryId,
-} from '@/utils/treeMapIdentity'
+  appendMindMapNodeContextMenuItems,
+  appendTreeMapNodeContextMenuItems,
+} from './contextMenuNodeTypeItems'
 
 interface MenuItem {
   label?: string
@@ -71,6 +71,7 @@ const route = useRoute()
 const uiStore = useUIStore()
 const { t } = useLanguage()
 const notify = useNotifications()
+const { saveMindMapBranchAsDiagram } = useSaveMindMapBranchAsDiagram()
 const menuRef = ref<HTMLElement | null>(null)
 
 function nodeLabel(key: string, named?: Record<string, unknown>): InsertLabel {
@@ -268,66 +269,30 @@ const menuItems = computed<MenuItem[]>(() => {
     }
 
     if (diagramStore.type === 'mindmap' || diagramStore.type === 'mind_map') {
-      if (node.id !== 'topic') {
-        items.push({
-          label: t('diagram.contextMenu.addChild'),
-          labelKey: 'diagram.contextMenu.addChild',
-          action: () => {
-            if (diagramStore.addMindMapChild(node.id, nodeLabel('diagram.newChild'))) {
-              diagramStore.pushHistory(t('diagram.history.addChild'))
-            }
-            emit('close')
-          },
-        })
-      }
-      items.push({
-        label: t('diagram.contextMenu.addBranch'),
-        labelKey: 'diagram.contextMenu.addBranch',
-        action: () => {
-          const childText = nodeLabel('diagram.newChild')
-          if (diagramStore.addMindMapBranch(undefined, nodeLabel('diagram.newBranch'), childText)) {
-            diagramStore.pushHistory(t('diagram.history.addBranch'))
-          }
-          emit('close')
+      appendMindMapNodeContextMenuItems({
+        items,
+        node,
+        diagramStore,
+        t,
+        nodeLabel,
+        close: () => emit('close'),
+        saveBranchAsDiagram: (nodeId) => {
+          void saveMindMapBranchAsDiagram(nodeId)
         },
       })
-      items.push({ divider: true })
     }
 
     if (diagramStore.type === 'tree_map') {
-      const canAddItem =
-        node.id !== TREE_TOPIC_NODE_ID && (isTreeMapCategoryNode(node) || isTreeMapLeafNode(node))
-      if (canAddItem) {
-        items.push({
-          label: t('canvas.toolbar.addTreeItem'),
-          labelKey: 'canvas.toolbar.addTreeItem',
-          action: () => {
-            const categoryId = isTreeMapCategoryNode(node)
-              ? node.id
-              : readTreeParentCategoryId(node)
-            if (
-              categoryId &&
-              diagramStore.addTreeMapChild(categoryId, nodeLabel('diagram.newItem'))
-            ) {
-              notify.successKey('canvas.toolbar.childAdded')
-            } else {
-              notify.warningKey('canvas.toolbar.selectTreeBranchForChild')
-            }
-            emit('close')
-          },
-        })
-      }
-      items.push({
-        label: t('canvas.toolbar.addBranch'),
-        labelKey: 'canvas.toolbar.addBranch',
-        action: () => {
-          if (diagramStore.addTreeMapCategory(nodeLabel('diagram.newCategory'))) {
-            notify.successKey('canvas.toolbar.branchAdded')
-          }
-          emit('close')
-        },
+      appendTreeMapNodeContextMenuItems({
+        items,
+        node,
+        diagramStore,
+        t,
+        nodeLabel,
+        close: () => emit('close'),
+        notifySuccess: (key) => notify.successKey(key),
+        notifyWarning: (key) => notify.warningKey(key),
       })
-      items.push({ divider: true })
     }
 
     items.push({
@@ -380,7 +345,6 @@ const menuItems = computed<MenuItem[]>(() => {
         })
         emit('close')
       },
-      disabled: !diagramStore.canPaste,
     })
   } else if (props.target === 'pane') {
     const diagramType = diagramStore.type
@@ -542,7 +506,6 @@ const menuItems = computed<MenuItem[]>(() => {
         emit('paste', { x: props.x, y: props.y })
         emit('close')
       },
-      disabled: !diagramStore.canPaste,
     })
   }
 

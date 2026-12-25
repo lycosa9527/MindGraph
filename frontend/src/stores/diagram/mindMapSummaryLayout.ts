@@ -7,6 +7,7 @@ import {
   sanitizePersistedNodeStylesRecord,
 } from '@/composables/canvasToolbar/formatBrushStyle'
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
+import { readMindMapLayoutForMeasure } from '@/config/mindMapLayoutOverrides'
 import { getMindMapThemeForDiagram } from '@/config/mindMapThemes'
 import type {
   Connection,
@@ -57,13 +58,13 @@ function nodeBox(
   const liveW = live?.width
   const liveH = live?.height
   const width =
-    liveW != null && liveW >= MIND_MAP_GEOMETRY.minWidth
+    liveW != null && liveW >= readMindMapLayoutForMeasure().minWidth
       ? liveW
-      : (widths[node.id] ?? MIND_MAP_GEOMETRY.minWidth)
+      : (widths[node.id] ?? readMindMapLayoutForMeasure().minWidth)
   const height =
-    liveH != null && liveH >= MIND_MAP_GEOMETRY.minHeight
+    liveH != null && liveH >= readMindMapLayoutForMeasure().minHeight
       ? liveH
-      : (heights[node.id] ?? MIND_MAP_GEOMETRY.minHeight)
+      : (heights[node.id] ?? readMindMapLayoutForMeasure().minHeight)
   return { x, y, width, height }
 }
 
@@ -216,7 +217,7 @@ function measureSummaryBranches(
   return children.map((child, index) => {
     const path = [...prefix, index]
     const id = mindMapSummaryChildNodeId(summaryId, path)
-    const height = heights[id] ?? MIND_MAP_GEOMETRY.minHeight
+    const height = heights[id] ?? readMindMapLayoutForMeasure().minHeight
     const nested = measureSummaryBranches(summaryId, child.children, heights, path)
     return { id, path, child, height, span: Math.max(height, columnSpan(nested)), children: nested }
   })
@@ -234,7 +235,7 @@ function placeChildColumn(
 ): void {
   let top = originY - columnSpan(branches) / 2
   for (const { id, path, child, height, span, children } of branches) {
-    const width = widths[id] ?? MIND_MAP_GEOMETRY.minWidth
+    const width = widths[id] ?? readMindMapLayoutForMeasure().minWidth
     const center = top + span / 2
     const x = outward === 1 ? originX : originX - width
     nodes.push(
@@ -297,8 +298,8 @@ export function placeMindMapSummaryNodes(
     const side = coveredSide(summary.coveredPaths)
     const outward: 1 | -1 = side === 'left' ? -1 : 1
     const rootId = mindMapSummaryRootNodeId(summary.id)
-    const rootW = widths[rootId] ?? MIND_MAP_GEOMETRY.minWidth
-    const rootH = heights[rootId] ?? MIND_MAP_GEOMETRY.minHeight
+    const rootW = widths[rootId] ?? readMindMapLayoutForMeasure().minWidth
+    const rootH = heights[rootId] ?? readMindMapLayoutForMeasure().minHeight
     const rangeRect = mindMapSummaryOutwardRangeRect(siblingBoxes, extentBoxes, side)
     const brace = mindMapSummaryBracePath(siblingBoxes, side, {
       kind: summary.kind ?? 'brace',

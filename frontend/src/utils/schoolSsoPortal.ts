@@ -1,6 +1,9 @@
 /**
  * School SSO portal helpers for the 校外登录 tab.
  */
+import type { RouteLocationNormalizedLoaded } from 'vue-router'
+
+import { getSafePostAuthPath, isGuestAuthPath } from '@/utils/authRedirect'
 
 export type SchoolSsoSchool = {
   slug: string
@@ -74,6 +77,23 @@ export function schoolSsoJumpUrl(school: SchoolSsoSchool, origin: string): strin
   return schoolSsoStartsOAuth(school) ? start : `${start}?token=`
 }
 
+/** Keep the registered URLs unchanged. Only the actual login start carries the destination. */
+export function schoolSsoStartUrl(
+  startUrl: string,
+  route: Pick<RouteLocationNormalizedLoaded, 'path' | 'query' | 'fullPath'>
+): string {
+  const target = getSafePostAuthPath(
+    isGuestAuthPath(route.path) ? route.query.redirect : route.fullPath,
+    '/'
+  )
+  if (target === '/' || target.includes('\\')) {
+    return startUrl
+  }
+  const url = new URL(startUrl, window.location.origin)
+  url.searchParams.set('redirect', target)
+  return url.href
+}
+
 export function schoolSsoJoinJumpUrl(join: SchoolSsoJoin, origin: string): string {
   const loaded = (join.jump_url_template || '').trim()
   if (loaded) {
@@ -145,7 +165,7 @@ export async function fetchSchoolSsoPortal(): Promise<SchoolSsoPortal> {
 export async function resumeSchoolSsoSession(): Promise<boolean> {
   try {
     const response = await fetch('/api/auth/school-sso/resume', {
-      method: 'GET',
+      method: 'POST',
       credentials: 'same-origin',
     })
     if (!response.ok) {

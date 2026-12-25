@@ -8,9 +8,9 @@
 import {
   DEFAULT_CENTER_X,
   DEFAULT_CENTER_Y,
-  DEFAULT_CONTEXT_RADIUS,
   DEFAULT_TOPIC_RADIUS,
 } from '@/composables/diagrams/layoutConfig'
+import { readBubbleMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { mirrorString, mirrorStringList, readSecondaryMirror } from '@/diagramBilingual/mirror'
 import type { Connection, DiagramNode, MindMapAdornmentsByPath } from '@/types'
 import {
@@ -23,18 +23,13 @@ import {
 } from '@/utils/bubbleMapIdentity'
 import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
 import {
-  BUBBLE_TOPIC_TO_RING_GAP,
   bubbleMapChildrenRadius,
   polarToPosition,
   ringNodeDiskRadius,
   ringNodePlacement,
 } from '@/utils/layout/radial'
 import { textWithIconAdornment } from '@/utils/mindMapAdornments'
-import {
-  MIND_MAP_BRANCH_MAX_TEXT_WIDTH,
-  MIND_MAP_TEXT_LINE_HEIGHT,
-  measureThinkingMapLabelBlockPx,
-} from '@/utils/mindMapTextWrap'
+import { MIND_MAP_TEXT_LINE_HEIGHT, measureThinkingMapLabelBlockPx } from '@/utils/mindMapTextWrap'
 import { thinkingMapStampedBranchColor } from '@/utils/thinkingMapChrome'
 
 import { learningSheetLayoutSecondary, learningSheetLayoutText } from './mindMapLearningSheet'
@@ -78,7 +73,7 @@ function attributeBubbleRadius(
   const block = measureThinkingMapLabelBlockPx(
     trimmed,
     fontSize,
-    MIND_MAP_BRANCH_MAX_TEXT_WIDTH,
+    readBubbleMapLayout().attributeWrap,
     measureOpts
   )
   const staysOneLine = !trimmed.includes('\n') && block.lineCount <= 1
@@ -98,7 +93,7 @@ function attributeBubbleRadius(
         trimmed,
         fontSize,
         ATTRIBUTE_RADIUS_PADDING,
-        DEFAULT_CONTEXT_RADIUS,
+        readBubbleMapLayout().minAttributeRadius,
         false,
         measureBold,
         fontFamily
@@ -123,7 +118,7 @@ function attributeBubbleRadius(
     )
   }
   return growRadiusForSecondary(
-    Math.max(DEFAULT_CONTEXT_RADIUS, radius),
+    Math.max(readBubbleMapLayout().minAttributeRadius, radius),
     secondary,
     fontSize,
     fontFamily
@@ -192,7 +187,9 @@ export function recalculateBubbleMapLayout(
 
   const radii = bubbleNodes.map((n) => bubbleContextRadiusFromNode(n, adornments))
   const uniformRadius =
-    bubbleNodes.length > 0 ? Math.max(DEFAULT_CONTEXT_RADIUS, ...radii) : DEFAULT_CONTEXT_RADIUS
+    bubbleNodes.length > 0
+      ? Math.max(readBubbleMapLayout().minAttributeRadius, ...radii)
+      : readBubbleMapLayout().minAttributeRadius
 
   const topicPlacement = ringNodePlacement(
     topicStyle?.nodeShape,
@@ -214,8 +211,9 @@ export function recalculateBubbleMapLayout(
     topicR,
     uniformRadius,
     uniformRadius,
-    BUBBLE_TOPIC_TO_RING_GAP,
-    { packAsBox: true, topicPackR: topicPlacement.packR, childPackR }
+    readBubbleMapLayout().topicRingGap,
+    { packAsBox: true, topicPackR: topicPlacement.packR, childPackR },
+    readBubbleMapLayout().ringGap
   )
 
   const result: DiagramNode[] = []
@@ -308,9 +306,19 @@ export function loadBubbleMapSpec(spec: Record<string, unknown>): SpecLoaderResu
     defaultContextBubbleRadiusFromText(attr, attributeSecondary[index])
   )
   const uniformRadius =
-    nodeCount > 0 ? Math.max(DEFAULT_CONTEXT_RADIUS, ...radii) : DEFAULT_CONTEXT_RADIUS
+    nodeCount > 0
+      ? Math.max(readBubbleMapLayout().minAttributeRadius, ...radii)
+      : readBubbleMapLayout().minAttributeRadius
 
-  const childrenRadius = bubbleMapChildrenRadius(nodeCount, topicR, uniformRadius, uniformRadius)
+  const childrenRadius = bubbleMapChildrenRadius(
+    nodeCount,
+    topicR,
+    uniformRadius,
+    uniformRadius,
+    readBubbleMapLayout().topicRingGap,
+    undefined,
+    readBubbleMapLayout().ringGap
+  )
 
   const nodes: DiagramNode[] = []
   const connections: Connection[] = []
