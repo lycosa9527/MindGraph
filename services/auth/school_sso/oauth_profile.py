@@ -70,4 +70,5 @@ def profile_from_userinfo(settings: SchoolOAuthSettings, data: Any) -> SchoolSso
         display_name=display_name[:100],
         org_code=settings.org_code,
         org_name=settings.org_name,
+        org_id=settings.org_id,
     )

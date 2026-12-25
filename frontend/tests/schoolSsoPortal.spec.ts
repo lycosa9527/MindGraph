@@ -11,6 +11,7 @@ import {
   schoolSsoJumpUrl,
   schoolSsoPickHintKey,
   schoolSsoPickToastKey,
+  schoolSsoSchoolName,
 } from '@/utils/schoolSsoPortal'
 
 describe('school SSO portal helpers', () => {
@@ -21,6 +22,26 @@ describe('school SSO portal helpers', () => {
       labelKey: 'auth.accountIdSchoolSso',
       value: 'sso.yannan.stu-1',
     })
+  })
+
+  it('prefers the organization display name on the portal row', () => {
+    expect(
+      schoolSsoSchoolName({
+        slug: 'gxzh',
+        name: ' 雁南小学实操培训 ',
+        name_key: '',
+        ready: true,
+        jump_path: '/sso/gxzh',
+      })
+    ).toBe('雁南小学实操培训')
+    expect(
+      schoolSsoSchoolName({
+        slug: 'gxzh',
+        name_key: '',
+        ready: false,
+        jump_path: '/sso/gxzh',
+      })
+    ).toBe('')
   })
 
   it('uses the toast and hint declared by each school adapter', () => {
@@ -36,10 +57,10 @@ describe('school SSO portal helpers', () => {
     ).toBe('auth.schoolSso.bayiDingTalkHint')
     expect(
       schoolSsoPickToastKey({
-        slug: 'yannan',
-        name_key: 'auth.schoolSso.yannanName',
+        slug: 'gxzh',
+        name_key: '',
         ready: false,
-        jump_path: '/sso/yannan',
+        jump_path: '/sso/gxzh',
         pick_toast_key: null,
         pick_hint_key: 'auth.schoolSso.oauthHint',
         login_mode: 'oauth',
@@ -47,10 +68,10 @@ describe('school SSO portal helpers', () => {
     ).toBeNull()
     expect(
       schoolSsoPickHintKey({
-        slug: 'yannan',
-        name_key: 'auth.schoolSso.yannanName',
+        slug: 'gxzh',
+        name_key: '',
         ready: false,
-        jump_path: '/sso/yannan',
+        jump_path: '/sso/gxzh',
         login_mode: 'oauth',
       })
     ).toBe('auth.schoolSso.jumpHint')
@@ -93,27 +114,27 @@ describe('school SSO portal helpers', () => {
     expect(
       schoolSsoJumpUrl(
         {
-          slug: 'yannan',
-          name_key: 'auth.schoolSso.yannanName',
+          slug: 'gxzh',
+          name_key: '',
           ready: false,
-          jump_path: '/sso/yannan',
+          jump_path: '/sso/gxzh',
           login_mode: 'oauth',
         },
         'https://www.mindspringedu.com'
       )
-    ).toBe('https://www.mindspringedu.com/sso/yannan')
+    ).toBe('https://www.mindspringedu.com/sso/gxzh')
     expect(
       schoolSsoCallbackUrl(
         {
-          slug: 'yannan',
-          name_key: 'auth.schoolSso.yannanName',
+          slug: 'gxzh',
+          name_key: '',
           ready: false,
-          jump_path: '/sso/yannan',
+          jump_path: '/sso/gxzh',
           login_mode: 'oauth',
         },
         'https://www.mindspringedu.com'
       )
-    ).toBe('https://www.mindspringedu.com/sso/yannan/callback')
+    ).toBe('https://www.mindspringedu.com/sso/gxzh/callback')
     expect(
       schoolSsoJoinJumpUrl(
         {

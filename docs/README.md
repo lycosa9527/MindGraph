@@ -1,8 +1,8 @@
 # MindGraph documentation / MindGraph 文档
 
-App version **5.180.296**. Living docs are listed here. Historical behavior stays in [CHANGELOG.md](../CHANGELOG.md).
+App version **5.180.297**. Living docs are listed here. Historical behavior stays in [CHANGELOG.md](../CHANGELOG.md).
 
-应用版本 **5.180.296**。本文是现行文档索引。历史行为见 [CHANGELOG.md](../CHANGELOG.md)。
+应用版本 **5.180.297**。本文是现行文档索引。历史行为见 [CHANGELOG.md](../CHANGELOG.md)。
 
 **Language / 语言:** each living doc is English at the path below, with a Chinese mirror under [`zh/`](zh/README.md). Two partner/product docs are authored in Chinese; their English mirrors live under [`en/`](en/).
 
@@ -55,7 +55,7 @@ Canvas workshop fan-out: [ARCHITECTURE.md](ARCHITECTURE.md) ([中文](zh/ARCHITE
 | [Alipay operations](architecture/alipay_operations.md) | [中文](zh/architecture/alipay_operations.md) | Checkout rollout and reconciliation / 支付上线与对账 |
 | [School SSO portal](architecture/school_sso_portal.md) | [中文](zh/architecture/school_sso_portal.md) | 校外登录 adapters for Bayi and 雁南小学 |
 | [School SSO partner template](architecture/school_sso_partner_template.md) | [English](en/architecture/school_sso_partner_template.md) | Copy-paste 对接说明 for the next school |
-| [School SSO adapter template](architecture/school_sso_adapter_template.md) | [中文](zh/architecture/school_sso_adapter_template.md) | Copy-paste adapter for an OAuth 2.0 school |
+| [School SSO adapter template](architecture/school_sso_adapter_template.md) | [中文](zh/architecture/school_sso_adapter_template.md) | Configure an OAuth 2.0 school in 组织管理 → SSO设置 |
 | [DingTalk account binding](architecture/dingtalk_account_binding.md) | [中文](zh/architecture/dingtalk_account_binding.md) | MindBot pair codes / MindBot 配对码 |
 | [MindBot tool ingress](architecture/mindbot_tool_ingress.md) | [中文](zh/architecture/mindbot_tool_ingress.md) | Pre-Dify tools / Dify 前工具 |
 | [Identity unification](architecture/identity_unification.md) | [中文](zh/architecture/identity_unification.md) | MindGraph, Dify, DingTalk |

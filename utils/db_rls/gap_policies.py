@@ -28,6 +28,9 @@ OAUTH_CONFIG_TABLE = "organization_oauth_configs"
 OAUTH_CONFIG_READ = "rls_platform_admin_only()"
 OAUTH_CONFIG_WRITE = "rls_is_system_mode() OR (rls_is_panel_mode() AND rls_panel_global_read())"
 
+SCHOOL_SSO_CONFIG_TABLE = "organization_school_sso_configs"
+# Rows hold the school's OAuth client secret. Login reads them in system mode.
+
 OAUTH_LINK_TABLE = "oauth_user_links"
 OAUTH_LINK_EXPR = (
     "rls_is_system_mode() "
@@ -56,7 +59,7 @@ PREVIEW_EXPR = (
 
 _SPLIT_POLICIES = (
     (THINKING_CATALOG_TABLES, THINKING_CATALOG_READ, THINKING_CATALOG_WRITE),
-    ((OAUTH_CONFIG_TABLE,), OAUTH_CONFIG_READ, OAUTH_CONFIG_WRITE),
+    ((OAUTH_CONFIG_TABLE, SCHOOL_SSO_CONFIG_TABLE), OAUTH_CONFIG_READ, OAUTH_CONFIG_WRITE),
     ((STAFF_LINK_TABLE,), STAFF_LINK_READ, STAFF_LINK_WRITE),
 )
 _ALL_POLICIES = (

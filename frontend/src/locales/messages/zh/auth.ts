@@ -289,7 +289,6 @@ export default {
   'auth.landing.schoolHint':
     '选择已接入的学校登录。北京八一学校请从钉钉进入。其他学校会打开该校授权页。首次登录成功后，本机会记住登录。',
   'auth.schoolSso.bayiName': '北京八一学校',
-  'auth.schoolSso.yannanName': '雁南小学',
   'auth.schoolSso.jumpHint': '请从该校平台进入本系统。首次登录成功后，再次打开将自动登录。',
   'auth.schoolSso.notReady': '该校对接尚未完成，请稍后再试。',
   'auth.schoolSso.failed': '校外登录失败，请从学校平台或校外登录页重新进入。',

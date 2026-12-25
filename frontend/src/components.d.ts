@@ -61,6 +61,7 @@ declare module 'vue' {
     AdminSchoolOauthSettings: typeof import('./components/admin/AdminSchoolOauthSettings.vue')['default']
     AdminSchoolOrgGeneralTab: typeof import('./components/admin/AdminSchoolOrgGeneralTab.vue')['default']
     AdminSchoolShareDialog: typeof import('./components/admin/AdminSchoolShareDialog.vue')['default']
+    AdminSchoolSsoSettings: typeof import('./components/admin/AdminSchoolSsoSettings.vue')['default']
     AdminSchoolsTab: typeof import('./components/admin/AdminSchoolsTab.vue')['default']
     AdminSchoolTeachersTab: typeof import('./components/admin/AdminSchoolTeachersTab.vue')['default']
     AdminSchoolTokenUsageTab: typeof import('./components/admin/AdminSchoolTokenUsageTab.vue')['default']

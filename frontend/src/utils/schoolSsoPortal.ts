@@ -4,6 +4,7 @@
 
 export type SchoolSsoSchool = {
   slug: string
+  name?: string
   name_key: string
   ready: boolean
   jump_path: string
@@ -34,6 +35,11 @@ const EMPTY_JOIN: SchoolSsoJoin = {
   hint_key: 'auth.schoolSso.joinHint',
   jump_url_template: '',
   callback_url_template: '',
+}
+
+/** Organization display name from the portal API, if this school has one. */
+export function schoolSsoSchoolName(school: SchoolSsoSchool): string {
+  return (school.name || '').trim()
 }
 
 /** Toast key declared by the school's adapter, if that school wants one. */

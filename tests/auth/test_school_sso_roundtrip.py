@@ -20,6 +20,7 @@ from fastapi.testclient import TestClient
 
 from routers.auth.school_sso import router as portal_router
 from routers.core.school_sso_pages import router as pages_router
+from services.auth.school_sso.oauth_config import SchoolOAuthSettings
 from services.auth.school_sso.oauth_pkce import code_challenge_s256
 from services.auth.school_sso.types import SchoolSsoProfile
 
@@ -27,7 +28,7 @@ _PAGES = sys.modules["routers.core.school_sso_pages"]
 _ORIGIN = "http://localhost:9527"
 _CLIENT_ID = "mg-yannan"
 _CLIENT_SECRET = "school-secret"
-_REDIRECT = f"{_ORIGIN}/sso/yannan/callback"
+_REDIRECT = f"{_ORIGIN}/sso/gxzh/callback"  # gxzh is 雁南小学 (yannan)
 
 
 class _FakeRedis:
@@ -182,11 +183,33 @@ def fixture_client(
     """Ready 雁南小学 against the fake IdP, with Redis and login stubbed."""
     redis = _FakeRedis()
     monkeypatch.setenv("EXTERNAL_BASE_URL", _ORIGIN)
-    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_ID", _CLIENT_ID)
-    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_SECRET", _CLIENT_SECRET)
-    monkeypatch.setenv("YANNAN_OAUTH_AUTHORIZE_URL", f"{idp.origin}/oauth/authorize")
-    monkeypatch.setenv("YANNAN_OAUTH_TOKEN_URL", f"{idp.origin}/oauth/token")
-    monkeypatch.setenv("YANNAN_OAUTH_USERINFO_URL", f"{idp.origin}/oauth/userinfo")
+    settings = SchoolOAuthSettings(
+        slug="gxzh",
+        client_id=_CLIENT_ID,
+        client_secret=_CLIENT_SECRET,
+        authorize_url=f"{idp.origin}/oauth/authorize",
+        token_url=f"{idp.origin}/oauth/token",
+        userinfo_url=f"{idp.origin}/oauth/userinfo",
+        scope="openid profile",
+        org_code="YANNAN-001",
+        org_name="雁南小学实操培训",
+        org_id=7,
+    )
+
+    async def _resolve(slug: str) -> SchoolOAuthSettings | None:
+        if (slug or "").strip().lower() == "gxzh":
+            return settings
+        return None
+
+    monkeypatch.setattr(_PAGES, "resolve_school_oauth_settings", _resolve)
+    monkeypatch.setattr(
+        "services.auth.school_sso.org_config.resolve_school_oauth_settings",
+        _resolve,
+    )
+    monkeypatch.setattr(
+        "services.auth.school_sso.oauth_flow.resolve_school_oauth_settings",
+        _resolve,
+    )
     monkeypatch.setattr(
         "services.auth.school_sso.oauth_state.get_async_redis",
         lambda: redis,
@@ -229,7 +252,7 @@ def _authorize_and_callback_query(start_location: str) -> str:
             raise
         location = exc.headers.get("Location", "")
     parsed = urlparse(location)
-    assert parsed.path == "/sso/yannan/callback"
+    assert parsed.path == "/sso/gxzh/callback"
     return parsed.query
 
 
@@ -246,7 +269,7 @@ def test_oauth_round_trip_reaches_school_profile(
         return SimpleNamespace(id=42)
 
     monkeypatch.setattr(_PAGES, "login_with_school_profile", _login)
-    start = client.get("/sso/yannan", follow_redirects=False)
+    start = client.get("/sso/gxzh", follow_redirects=False)
     assert start.status_code == 303
     authorize_url = start.headers["location"]
     parsed = urlparse(authorize_url)
@@ -256,22 +279,22 @@ def test_oauth_round_trip_reaches_school_profile(
     assert "client_secret" not in query
 
     callback_query = _authorize_and_callback_query(authorize_url)
-    callback = client.get(f"/sso/yannan/callback?{callback_query}", follow_redirects=False)
+    callback = client.get(f"/sso/gxzh/callback?{callback_query}", follow_redirects=False)
     assert callback.status_code == 303
     assert callback.headers["location"] == "/"
     profile = seen["profile"]
-    assert profile.school == "yannan"
+    assert profile.school == "gxzh"
     assert profile.subject == "yn-42"
     assert profile.display_name == "Li Teacher"
 
 
 def test_oauth_round_trip_rejects_replayed_state(client: TestClient) -> None:
     """A callback state can be consumed only once."""
-    start = client.get("/sso/yannan", follow_redirects=False)
+    start = client.get("/sso/gxzh", follow_redirects=False)
     callback_query = _authorize_and_callback_query(start.headers["location"])
-    first = client.get(f"/sso/yannan/callback?{callback_query}", follow_redirects=False)
+    first = client.get(f"/sso/gxzh/callback?{callback_query}", follow_redirects=False)
     assert first.status_code == 303
     assert first.headers["location"] == "/"
-    second = client.get(f"/sso/yannan/callback?{callback_query}", follow_redirects=False)
+    second = client.get(f"/sso/gxzh/callback?{callback_query}", follow_redirects=False)
     assert second.status_code == 303
     assert "reason=invalid_token" in second.headers["location"]

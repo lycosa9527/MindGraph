@@ -182,18 +182,26 @@ def _parse_positive_float_env(env_name: str, default: float) -> float:
 
 
 SCHOOL_SSO_COOKIE_DAYS = _parse_positive_int_env("SCHOOL_SSO_COOKIE_DAYS", 30)
-_UNUSED_YANNAN_USERINFO_ENV = (
+_UNUSED_YANNAN_SSO_ENV = (
     "YANNAN_USERINFO_URL",
     "YANNAN_USERINFO_TOKEN_MODE",
     "YANNAN_USERINFO_TOKEN_PARAM",
     "YANNAN_USERINFO_METHOD",
     "YANNAN_USERINFO_TIMEOUT_SECONDS",
+    "YANNAN_DEFAULT_ORG_CODE",
+    "YANNAN_ORG_DISPLAY_NAME",
+    "YANNAN_OAUTH_CLIENT_ID",
+    "YANNAN_OAUTH_CLIENT_SECRET",
+    "YANNAN_OAUTH_AUTHORIZE_URL",
+    "YANNAN_OAUTH_TOKEN_URL",
+    "YANNAN_OAUTH_USERINFO_URL",
+    "YANNAN_OAUTH_SCOPE",
 )
-_unused_yannan_userinfo = [name for name in _UNUSED_YANNAN_USERINFO_ENV if os.getenv(name, "").strip()]
-if _unused_yannan_userinfo:
+_unused_yannan_sso = [name for name in _UNUSED_YANNAN_SSO_ENV if os.getenv(name, "").strip()]
+if _unused_yannan_sso:
     logger.warning(
-        "Unused 雁南 user-info env %s; school login now uses OAuth 2.0. Delete them from .env.",
-        ", ".join(_unused_yannan_userinfo),
+        "Unused school SSO env %s; paste the client in 组织管理 → SSO设置. Delete them from .env.",
+        ", ".join(_unused_yannan_sso),
     )
 SCHOOL_SSO_JOIN_WECOM_QR_URL = os.getenv("SCHOOL_SSO_JOIN_WECOM_QR_URL", "").strip()
 SCHOOL_SSO_JOIN_MP_QR_URL = os.getenv("SCHOOL_SSO_JOIN_MP_QR_URL", "").strip()

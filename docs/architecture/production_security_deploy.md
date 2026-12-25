@@ -11,7 +11,7 @@ Use this when rolling hardened MindGraph to **www.mindspringedu.com** (or any TL
 | Variable | When required |
 |----------|----------------|
 | `BAYI_DECRYPTION_KEY` | Required when Bayi jumps are enabled. Must be the value issued by 小致 for `/loginByXz` (do not generate a replacement). Leave empty to keep the Bayi adapter off. A leftover `CHANGE-ME` value fails production startup. `BAYI_PASSKEY` is removed; delete it from `.env`. |
-| `YANNAN_OAUTH_CLIENT_ID` / `YANNAN_OAUTH_CLIENT_SECRET` / `YANNAN_OAUTH_AUTHORIZE_URL` / `YANNAN_OAUTH_TOKEN_URL` / `YANNAN_OAUTH_USERINFO_URL` | Required when 雁南小学 jumps are enabled. OAuth 2.0 authorization-code client issued by the school. Leave empty to keep that adapter listed as not ready. Register redirect `https://www.mindspringedu.com/sso/yannan/callback`. Delete leftover `YANNAN_USERINFO_*` from `.env`. |
+| School OAuth client | Paste authorize/token/userinfo URLs plus `client_id` and `client_secret` in 组织管理 → SSO设置. Register redirect `https://www.mindspringedu.com/sso/gxzh/callback` (`gxzh` is 雁南小学). Delete leftover `YANNAN_OAUTH_*`, `YANNAN_DEFAULT_ORG_CODE`, `YANNAN_ORG_DISPLAY_NAME`, and `YANNAN_USERINFO_*` from `.env`. |
 | `AUTH_MODE` | **Removed.** JWT authentication is always on. Delete leftover `AUTH_MODE`, `ENTERPRISE_DEFAULT_ORG_CODE`, `ENTERPRISE_DEFAULT_USER_PHONE`, and `ENTERPRISE_MODE_PUBLIC_ACK` from `.env`. A leftover value is ignored (startup warning). |
 | `DEVICE_REGISTRATION_SECRET` | `FEATURE_SMART_RESPONSE=True` |
 | `FEATURE_WECHAT_LOGIN` | `True` on production only (WeChat Open Platform: one callback domain). Defaults off. |

@@ -59,6 +59,7 @@ import AdminOrgActivityTab from './AdminOrgActivityTab.vue'
 import AdminSchoolDifySettings from './AdminSchoolDifySettings.vue'
 import AdminSchoolMindBotTab from './AdminSchoolMindBotTab.vue'
 import AdminSchoolOrgGeneralTab from './AdminSchoolOrgGeneralTab.vue'
+import AdminSchoolSsoSettings from './AdminSchoolSsoSettings.vue'
 import AdminSchoolTeachersTab from './AdminSchoolTeachersTab.vue'
 import AdminSchoolTokenUsageTab from './AdminSchoolTokenUsageTab.vue'
 import AdminUserActivityTab from './AdminUserActivityTab.vue'
@@ -73,6 +74,7 @@ type SchoolDialogTab =
   | 'mindbot_dingtalk'
   | 'mindbot_log'
   | 'mindbot_monitor'
+  | 'sso'
   | 'general'
 
 type UserDialogTab = 'usage' | 'activity'
@@ -166,6 +168,7 @@ const showMindbotSchoolTabs = computed(
 )
 
 const orgGeneralTabRef = ref<InstanceType<typeof AdminSchoolOrgGeneralTab> | null>(null)
+const orgSsoTabRef = ref<InstanceType<typeof AdminSchoolSsoSettings> | null>(null)
 
 function resolveInitialSchoolTab(): SchoolDialogTab {
   const requested = props.initialSchoolTab ?? 'usage'
@@ -991,6 +994,23 @@ onBeforeUnmount(() => {
           </el-tab-pane>
           <el-tab-pane
             v-if="showSchoolSettingsTabs"
+            name="sso"
+            lazy
+          >
+            <template #label>
+              <I18nText k="admin.schoolModal.tabSso" />
+            </template>
+            <AdminSchoolSsoSettings
+              v-if="orgId"
+              ref="orgSsoTabRef"
+              :org-id="orgId"
+              :read-only="orgGeneralReadOnly"
+              :active="schoolDialogTab === 'sso'"
+              @saved="emit('refresh')"
+            />
+          </el-tab-pane>
+          <el-tab-pane
+            v-if="showSchoolSettingsTabs"
             name="general"
             lazy
           >
@@ -1060,7 +1080,16 @@ onBeforeUnmount(() => {
           class="flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end sm:flex-wrap sm:ml-auto"
         >
           <el-button
-            v-if="schoolDialogTab === 'general' && orgId && canEditOrgGeneral"
+            v-if="schoolDialogTab === 'sso' && orgId && canEditOrgGeneral"
+            type="primary"
+            class="mindbot-pill mindbot-pill--footer-save w-full sm:w-auto"
+            :loading="orgSsoTabRef?.saving"
+            @click="orgSsoTabRef?.saveConfig()"
+          >
+            <I18nText k="admin.save" />
+          </el-button>
+          <el-button
+            v-else-if="schoolDialogTab === 'general' && orgId && canEditOrgGeneral"
             type="primary"
             class="mindbot-pill mindbot-pill--footer-save w-full sm:w-auto"
             :loading="generalTabSaving"

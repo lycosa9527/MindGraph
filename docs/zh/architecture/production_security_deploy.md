@@ -11,7 +11,7 @@
 | 变量 | 何时需要 |
 |----------|----------------|
 | `BAYI_DECRYPTION_KEY` | 启用八一跳转时必填。必须是小致为 `/loginByXz` 签发的值（不要自行生成替代值）。留空则保持八一适配器关闭。残留的 `CHANGE-ME` 值会导致生产启动失败。`BAYI_PASSKEY` 已移除；请从 `.env` 删除。 |
-| `YANNAN_OAUTH_CLIENT_ID` / `YANNAN_OAUTH_CLIENT_SECRET` / `YANNAN_OAUTH_AUTHORIZE_URL` / `YANNAN_OAUTH_TOKEN_URL` / `YANNAN_OAUTH_USERINFO_URL` | 启用雁南小学跳转时必填。由学校签发的 OAuth 2.0 授权码客户端。留空则该适配器仍列为未就绪。登记回调 `https://www.mindspringedu.com/sso/yannan/callback`。从 `.env` 删除残留的 `YANNAN_USERINFO_*`。 |
+| 学校 OAuth 客户端 | 在组织管理 → SSO设置 中粘贴授权/token/userinfo 地址以及 `client_id` 和 `client_secret`。登记回调 `https://www.mindspringedu.com/sso/gxzh/callback`（`gxzh` 即雁南小学）。从 `.env` 删除残留的 `YANNAN_OAUTH_*`、`YANNAN_DEFAULT_ORG_CODE`、`YANNAN_ORG_DISPLAY_NAME` 和 `YANNAN_USERINFO_*`。 |
 | `AUTH_MODE` | **已移除。** JWT 认证始终开启。从 `.env` 删除残留的 `AUTH_MODE`、`ENTERPRISE_DEFAULT_ORG_CODE`、`ENTERPRISE_DEFAULT_USER_PHONE` 和 `ENTERPRISE_MODE_PUBLIC_ACK`。残留值会被忽略（启动警告）。 |
 | `DEVICE_REGISTRATION_SECRET` | `FEATURE_SMART_RESPONSE=True` |
 | `FEATURE_WECHAT_LOGIN` | 仅在生产设为 `True`（微信开放平台：一个回调域名）。默认关闭。 |

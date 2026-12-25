@@ -115,6 +115,7 @@ _FORCED_TABLES = frozenset(
         "organization_expert_bindings",
         "organization_mindbot_configs",
         "organization_oauth_configs",
+        "organization_school_sso_configs",
         "organizations",
         "pinned_conversations",
         "shared_diagram_comments",

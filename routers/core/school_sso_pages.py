@@ -10,6 +10,10 @@ from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 
 from services.auth.school_sso.oauth_flow import complete_school_oauth, start_school_oauth
+from services.auth.school_sso.org_config import (
+    resolve_school_oauth_settings,
+    school_oauth_login_ready,
+)
 from services.auth.school_sso.registry import (
     get_school_sso_adapter,
     resolve_school_profile,
@@ -66,11 +70,15 @@ async def school_sso_oauth_callback(
 ):
     """OAuth 2.0 redirect URI: exchange the authorization code, then sign in."""
     adapter = get_school_sso_adapter(school)
-    if adapter is None or not adapter.oauth_start:
+    slug = adapter.slug if adapter is not None else (school or "").strip().lower()
+    oauth_school = adapter.oauth_start if adapter is not None else False
+    if not oauth_school:
+        settings = await resolve_school_oauth_settings(slug)
+        oauth_school = settings is not None
+    if not oauth_school:
         return _fail_redirect("unknown_school")
-    slug = adapter.slug
-    if not school_adapter_ready(slug):
-        logger.warning("School OAuth callback for %s rejected: adapter not configured", slug)
+    if not await school_oauth_login_ready(slug):
+        logger.warning("School OAuth callback for %s rejected: client not configured", slug)
         return _fail_redirect("not_ready")
     if (error or "").strip():
         logger.warning("School OAuth callback denied school=%s error=%s", slug, error)
@@ -99,14 +107,17 @@ async def school_sso_jump(school: str, request: Request, token: Optional[str] = 
     cookies plus a resume cookie.
     """
     adapter = get_school_sso_adapter(school)
+    slug = adapter.slug if adapter is not None else (school or "").strip().lower()
+    oauth_school = adapter.oauth_start if adapter is not None else False
     if adapter is None:
-        return _fail_redirect("unknown_school")
-    slug = adapter.slug
-    if not school_adapter_ready(slug):
-        logger.warning("School SSO jump for %s rejected: adapter not configured", slug)
-        return _fail_redirect("not_ready")
-
-    if adapter.oauth_start:
+        settings = await resolve_school_oauth_settings(slug)
+        oauth_school = settings is not None
+        if not oauth_school:
+            return _fail_redirect("unknown_school")
+    if oauth_school:
+        if not await school_oauth_login_ready(slug):
+            logger.warning("School SSO jump for %s rejected: client not configured", slug)
+            return _fail_redirect("not_ready")
         try:
             started = await start_school_oauth(slug, request)
         except BACKGROUND_INFRA_ERRORS as exc:
@@ -115,6 +126,10 @@ async def school_sso_jump(school: str, request: Request, token: Optional[str] = 
         if started is None:
             return _fail_redirect("adapter_error")
         return started
+
+    if not school_adapter_ready(slug):
+        logger.warning("School SSO jump for %s rejected: adapter not configured", slug)
+        return _fail_redirect("not_ready")
 
     jump_token = (token or request.query_params.get("access_token") or "").strip()
     if not jump_token:

@@ -22,11 +22,10 @@ from services.auth.school_sso.oauth_config import SchoolOAuthSettings
 from services.auth.school_sso.oauth_profile import profile_from_userinfo
 from services.auth.school_sso.portal import school_sso_portal_payload
 from services.auth.school_sso.registry import get_school_sso_adapter, list_school_sso_schools
-from services.auth.school_sso.yannan_adapter import yannan_adapter_ready
 from utils.auth.bayi_mode import decrypt_bayi_token, validate_bayi_token_body
 
 _YANNAN_SETTINGS = SchoolOAuthSettings(
-    slug="yannan",
+    slug="gxzh",  # gxzh is 雁南小学 (yannan)
     client_id="mg-yannan",
     client_secret="school-secret",
     authorize_url="https://school.example/oauth/authorize",
@@ -50,12 +49,12 @@ def _encrypt_xiaozhi_token(body: dict, key: str) -> str:
 
 def test_school_sso_phone_stays_within_column_limit() -> None:
     """Synthetic phones fit users.phone and stay unique per school subject."""
-    short = school_sso_phone("yannan", "stu-1")
-    assert short == "sso.yannan.stu-1"
+    short = school_sso_phone("gxzh", "stu-1")
+    assert short == "sso.gxzh.stu-1"
     assert is_school_sso_phone(short)
     long_subject = "x" * 80
-    hashed = school_sso_phone("yannan", long_subject)
-    assert hashed.startswith("sso.yannan.")
+    hashed = school_sso_phone("gxzh", long_subject)
+    assert hashed.startswith("sso.gxzh.")
     assert len(hashed) <= 64
     assert hashed != school_sso_phone("bayi", long_subject)
 
@@ -67,7 +66,7 @@ def test_yannan_userinfo_reads_nested_payload() -> None:
         {"code": 0, "data": {"userId": "yn-42", "realName": "李老师"}},
     )
     assert profile is not None
-    assert profile.school == "yannan"
+    assert profile.school == "gxzh"
     assert profile.subject == "yn-42"
     assert profile.display_name == "李老师"
 
@@ -83,9 +82,13 @@ def test_school_sso_cookie_round_trip(monkeypatch: pytest.MonkeyPatch) -> None:
         "services.auth.school_sso.cookie.get_jwt_secret",
         lambda: "unit-test-school-sso-secret",
     )
-    raw = mint_school_sso_cookie_value(17, "yannan", now=1_700_000_000)
+    raw = mint_school_sso_cookie_value(17, "gxzh", now=1_700_000_000)
     parsed = parse_school_sso_cookie_value(raw, now=1_700_000_000)
-    assert parsed == (17, "yannan")
+    assert parsed == (17, "gxzh")
+    bayi = mint_school_sso_cookie_value(17, "bayi", now=1_700_000_000)
+    assert parse_school_sso_cookie_value(bayi, now=1_700_000_000) == (17, "bayi")
+    unknown = mint_school_sso_cookie_value(17, "Not A Slug", now=1_700_000_000)
+    assert parse_school_sso_cookie_value(unknown, now=1_700_000_000) is None
 
 
 def test_school_sso_cookie_rejects_tamper_and_expiry(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -100,15 +103,12 @@ def test_school_sso_cookie_rejects_tamper_and_expiry(monkeypatch: pytest.MonkeyP
     assert parse_school_sso_cookie_value(raw, now=1_700_000_000 + 40 * 24 * 3600) is None
 
 
-def test_portal_lists_bayi_and_yannan() -> None:
-    """The 校外登录 tab always offers both school adapters."""
+def test_portal_lists_bayi_adapter() -> None:
+    """The 校外登录 adapter list keeps Bayi. OAuth schools come from org SSO rows."""
     rows = {row.slug: row for row in list_school_sso_schools()}
-    assert list(rows) == ["bayi", "yannan"]
+    assert list(rows) == ["bayi"]
     assert rows["bayi"].pick_toast_key == "auth.schoolSso.bayiDingTalkHint"
     assert rows["bayi"].pick_hint_key == "auth.schoolSso.bayiDingTalkHint"
-    assert rows["yannan"].pick_toast_key is None
-    assert rows["yannan"].pick_hint_key == "auth.schoolSso.oauthHint"
-    assert rows["yannan"].oauth_start is True
     assert rows["bayi"].oauth_start is False
 
 
@@ -119,6 +119,12 @@ def test_login_by_xz_alias_resolves_to_bayi() -> None:
     assert adapter.slug == "bayi"
 
 
+def test_yannan_slug_is_not_registered() -> None:
+    """雁南小学 uses gxzh from org SSO. Neither yannan nor gxzh is a token adapter."""
+    assert get_school_sso_adapter("yannan") is None
+    assert get_school_sso_adapter("gxzh") is None
+
+
 def test_only_bayi_prompts_for_a_missing_display_name() -> None:
     """Bayi still asks for a real name. 雁南小学 uses the nickname from their API."""
     bayi = get_school_sso_adapter("bayi")
@@ -126,48 +132,86 @@ def test_only_bayi_prompts_for_a_missing_display_name() -> None:
     assert user_needs_display_name(bayi.placeholder_display_name, "sso.bayi.teacher-1") is True
     assert user_needs_display_name("王老师", "sso.bayi.teacher-1") is False
     assert user_needs_display_name(bayi.placeholder_display_name, "a1b2c3d4-e5f6-4789-a012-3456789abcde") is True
-    assert user_needs_display_name("雁南小学", "sso.yannan.stu-1") is False
-    assert user_needs_display_name("李老师", "sso.yannan.stu-1") is False
+    assert user_needs_display_name("雁南小学", "sso.gxzh.stu-1") is False
+    assert user_needs_display_name("李老师", "sso.gxzh.stu-1") is False
 
 
-def test_portal_payload_loads_jump_urls_and_join_option(monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.asyncio
+async def test_portal_payload_loads_jump_urls_and_join_option(monkeypatch: pytest.MonkeyPatch) -> None:
     """校外登录 lists jump URLs from the public origin and a 加入我们 block."""
     monkeypatch.setenv("EXTERNAL_BASE_URL", "https://www.mindspringedu.com")
     monkeypatch.setattr(
         "services.auth.school_sso.portal.SCHOOL_SSO_JOIN_WECOM_QR_URL",
         "https://cdn.example/wecom.png",
     )
-    payload = school_sso_portal_payload("http://localhost:9527/")
+
+    async def fake_oauth_schools() -> list[dict[str, object]]:
+        return [
+            {
+                "slug": "gxzh",
+                "name": "雁南小学实操培训",
+                "name_key": "",
+                "ready": True,
+                "oauth_start": True,
+            }
+        ]
+
+    monkeypatch.setattr("services.auth.school_sso.portal.list_portal_oauth_schools", fake_oauth_schools)
+    payload = await school_sso_portal_payload("http://localhost:9527/")
     assert payload["origin"] == "https://www.mindspringedu.com"
     jumps = {row["slug"]: row["jump_url"] for row in payload["schools"]}
     callbacks = {row["slug"]: row["callback_url"] for row in payload["schools"]}
+    names = {row["slug"]: row["name"] for row in payload["schools"]}
     assert jumps["bayi"] == "https://www.mindspringedu.com/sso/bayi?token="
-    assert jumps["yannan"] == "https://www.mindspringedu.com/sso/yannan"
+    assert jumps["gxzh"] == "https://www.mindspringedu.com/sso/gxzh"
     assert callbacks["bayi"] == ""
-    assert callbacks["yannan"] == "https://www.mindspringedu.com/sso/yannan/callback"
+    assert callbacks["gxzh"] == "https://www.mindspringedu.com/sso/gxzh/callback"
+    assert names["gxzh"] == "雁南小学实操培训"
     assert payload["join"]["name_key"] == "auth.schoolSso.joinUs"
     assert payload["join"]["jump_url_template"] == "https://www.mindspringedu.com/sso/{slug}"
     assert payload["join"]["callback_url_template"] == "https://www.mindspringedu.com/sso/{slug}/callback"
     assert payload["join"]["wecom_qr_url"] == "https://cdn.example/wecom.png"
 
 
-def test_yannan_ready_requires_an_oauth_client(monkeypatch: pytest.MonkeyPatch) -> None:
-    """雁南小学 stays unconfigured until the OAuth client registration is complete."""
-    for name in (
-        "YANNAN_OAUTH_CLIENT_ID",
-        "YANNAN_OAUTH_CLIENT_SECRET",
-        "YANNAN_OAUTH_AUTHORIZE_URL",
-        "YANNAN_OAUTH_TOKEN_URL",
-        "YANNAN_OAUTH_USERINFO_URL",
-    ):
-        monkeypatch.delenv(name, raising=False)
-    assert yannan_adapter_ready() is False
-    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_ID", "mg-yannan")
-    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_SECRET", "school-secret")
-    monkeypatch.setenv("YANNAN_OAUTH_AUTHORIZE_URL", "https://school.example/oauth/authorize")
-    monkeypatch.setenv("YANNAN_OAUTH_TOKEN_URL", "https://school.example/oauth/token")
-    monkeypatch.setenv("YANNAN_OAUTH_USERINFO_URL", "https://school.example/oauth/userinfo")
-    assert yannan_adapter_ready() is True
+@pytest.mark.asyncio
+async def test_portal_lists_enabled_org_sso_with_display_name(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An organization with SSO turned on appears on 校外登录 under its display name."""
+    monkeypatch.setenv("EXTERNAL_BASE_URL", "https://www.mindspringedu.com")
+
+    async def fake_oauth_schools() -> list[dict[str, object]]:
+        return [
+            {
+                "slug": "gxzh",
+                "name": "雁南小学实操培训",
+                "name_key": "",
+                "ready": True,
+                "oauth_start": True,
+            }
+        ]
+
+    monkeypatch.setattr("services.auth.school_sso.portal.list_portal_oauth_schools", fake_oauth_schools)
+    payload = await school_sso_portal_payload("http://localhost:9527/")
+    rows = {row["slug"]: row for row in payload["schools"]}
+    assert rows["gxzh"]["name"] == "雁南小学实操培训"
+    assert rows["gxzh"]["name_key"] == ""
+    assert rows["gxzh"]["jump_url"] == "https://www.mindspringedu.com/sso/gxzh"
+    assert rows["gxzh"]["callback_url"] == "https://www.mindspringedu.com/sso/gxzh/callback"
+    assert "bayi" in rows
+
+
+@pytest.mark.asyncio
+async def test_portal_hides_org_sso_when_toggle_is_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A saved SSO row with the toggle off stays off 校外登录."""
+    monkeypatch.setenv("EXTERNAL_BASE_URL", "https://www.mindspringedu.com")
+
+    async def fake_oauth_schools() -> list[dict[str, object]]:
+        return []
+
+    monkeypatch.setattr("services.auth.school_sso.portal.list_portal_oauth_schools", fake_oauth_schools)
+    payload = await school_sso_portal_payload("http://localhost:9527/")
+    slugs = {row["slug"] for row in payload["schools"]}
+    assert "gxzh" not in slugs
+    assert "bayi" in slugs
 
 
 def test_xiaozhi_token_decrypts_with_the_vendor_contract() -> None:

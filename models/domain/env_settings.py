@@ -355,40 +355,6 @@ class AuthSettings(BaseModel):
         le=365,
         description="Days the school SSO resume cookie stays valid after the first jump login.",
     )
-    YANNAN_DEFAULT_ORG_CODE: Optional[str] = Field(
-        default="YANNAN-001",
-        description="Organization code for 雁南小学 SSO users.",
-    )
-    YANNAN_ORG_DISPLAY_NAME: str = Field(
-        default="雁南小学",
-        min_length=1,
-        max_length=200,
-        description="Display name for the 雁南小学 organization and fallback user name.",
-    )
-    YANNAN_OAUTH_CLIENT_ID: Optional[str] = Field(
-        default="",
-        description="OAuth 2.0 client_id issued by 雁南小学. Empty leaves that adapter unconfigured.",
-    )
-    YANNAN_OAUTH_CLIENT_SECRET: Optional[str] = Field(
-        default="",
-        description="OAuth 2.0 client_secret issued by 雁南小学. Empty leaves that adapter unconfigured.",
-    )
-    YANNAN_OAUTH_AUTHORIZE_URL: Optional[str] = Field(
-        default="",
-        description="雁南小学 OAuth 2.0 authorization endpoint.",
-    )
-    YANNAN_OAUTH_TOKEN_URL: Optional[str] = Field(
-        default="",
-        description="雁南小学 OAuth 2.0 token endpoint.",
-    )
-    YANNAN_OAUTH_USERINFO_URL: Optional[str] = Field(
-        default="",
-        description="雁南小学 OAuth 2.0 / OIDC userinfo endpoint.",
-    )
-    YANNAN_OAUTH_SCOPE: str = Field(
-        default="openid profile",
-        description="OAuth scope requested from 雁南小学. Default is OpenID Connect profile.",
-    )
     SCHOOL_SSO_JOIN_WECOM_QR_URL: Optional[str] = Field(
         default="",
         description="Optional WeCom QR image URL shown on 校外登录 → 加入我们. Empty uses the bundled asset.",

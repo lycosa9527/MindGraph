@@ -2,7 +2,7 @@
 
 **English** · [中文](../../architecture/school_sso_partner_template.md)
 
-Copy the entire “Send to the school” section below to school IT. Replace [School full name] and [school slug] with the real values. The school slug is lowercase English, for example `yannan`. The public domain currently used is `www.mindspringedu.com`.
+Copy the entire “Send to the school” section below to school IT. Replace [School full name] and [school slug] with the real values. The school slug is lowercase English, for example `gxzh`. The public domain currently used is `www.mindspringedu.com`.
 
 Beijing Bayi School (北京八一学校) continues to use the existing 小致 jump. Do not send this letter to Bayi.
 
@@ -31,8 +31,8 @@ Please register them in your school system. They must match character for charac
 
 Example (Yannan Primary School, 雁南小学):
 
-- Login entry: `https://www.mindspringedu.com/sso/yannan`
-- Callback URL: `https://www.mindspringedu.com/sso/yannan/callback`
+- Login entry: `https://www.mindspringedu.com/sso/gxzh` (`gxzh` is 雁南小学)
+- Callback URL: `https://www.mindspringedu.com/sso/gxzh/callback`
 
 The login entry does not need a token appended. Teachers can open the login entry directly from your school platform. They can also open “School portal” (校外登录) on our login page, choose your school, and view the login entry and callback URL. After the connection is complete, they click “Open school authorization page” (前往该校授权页).
 
@@ -265,8 +265,6 @@ If field names or scope do not match the text above exactly, please send the API
 
 ## What we do after we receive the reply
 
-1. Copy the adapter in [`school_sso_adapter_template.md`](../../architecture/school_sso_adapter_template.md), and fill in that school’s slug and name.
-2. Register that school’s OAuth settings in `oauth_config.py`, and append it to `_ADAPTERS` in `registry.py`.
-3. Add the school name in `zh/auth.ts`; add a toast/hint key only when special copy is needed.
-4. Write that school’s `client_id`, `client_secret`, three HTTPS URLs, and organization code into `.env`.
-5. Ask the other side to register the callback `https://www.mindspringedu.com/sso/[school slug]/callback`, then run one full authorization from `/sso/[school slug]`.
+1. Open that school’s 组织管理 → **SSO settings**, turn the toggle on, and paste the slug, three HTTPS URLs, `client_id`, and `client_secret`.
+2. Ask the other side to register the login entry and callback `https://www.mindspringedu.com/sso/[school slug]/callback` shown on that tab.
+3. Run one full authorization from `/sso/[school slug]`. 校外登录 lists the school under the organization display name.

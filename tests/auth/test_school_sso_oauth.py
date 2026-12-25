@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlparse
 import pytest
 
 from services.auth.school_sso.oauth_client import exchange_authorization_code, fetch_oauth_userinfo
-from services.auth.school_sso.oauth_config import SchoolOAuthSettings, school_oauth_settings
+from services.auth.school_sso.oauth_config import SchoolOAuthSettings, oauth_settings_ready
 from services.auth.school_sso.oauth_pkce import (
     build_authorize_url,
     code_challenge_s256,
@@ -17,7 +17,7 @@ from services.auth.school_sso.oauth_pkce import (
 from services.auth.school_sso.oauth_profile import profile_from_userinfo
 
 _SETTINGS = SchoolOAuthSettings(
-    slug="yannan",
+    slug="gxzh",  # gxzh is 雁南小学 (yannan)
     client_id="mg-yannan",
     client_secret="school-secret",
     authorize_url="https://school.example/oauth/authorize",
@@ -37,8 +37,8 @@ def test_pkce_s256_matches_rfc7636_appendix_b() -> None:
 
 def test_authorize_url_uses_code_pkce_and_state() -> None:
     """The authorize request is authorization code with state and PKCE S256."""
-    redirect_uri = oauth_redirect_uri("https://www.mindspringedu.com", "yannan")
-    assert redirect_uri == "https://www.mindspringedu.com/sso/yannan/callback"
+    redirect_uri = oauth_redirect_uri("https://www.mindspringedu.com", "gxzh")
+    assert redirect_uri == "https://www.mindspringedu.com/sso/gxzh/callback"
     url = build_authorize_url(
         _SETTINGS,
         redirect_uri=redirect_uri,
@@ -66,7 +66,7 @@ def test_userinfo_reads_oidc_sub_and_name() -> None:
     assert profile is not None
     assert profile.subject == "yn-42"
     assert profile.display_name == "李老师"
-    assert profile.school == "yannan"
+    assert profile.school == "gxzh"
 
 
 def test_userinfo_requires_a_stable_subject() -> None:
@@ -84,18 +84,45 @@ def test_userinfo_prefers_name_over_nickname() -> None:
     assert profile.display_name == "李老师"
 
 
-def test_school_oauth_settings_load_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    """A registered OAuth school reads its client from the matching env prefix."""
-    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_ID", "mg-yannan")
-    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_SECRET", "school-secret")
-    monkeypatch.setenv("YANNAN_OAUTH_AUTHORIZE_URL", "https://school.example/oauth/authorize")
-    monkeypatch.setenv("YANNAN_OAUTH_TOKEN_URL", "https://school.example/oauth/token")
-    monkeypatch.setenv("YANNAN_OAUTH_USERINFO_URL", "https://school.example/oauth/userinfo")
-    settings = school_oauth_settings("yannan")
-    assert settings is not None
-    assert settings.client_id == "mg-yannan"
-    assert settings.authorize_url == "https://school.example/oauth/authorize"
-    assert school_oauth_settings("bayi") is None
+def test_oauth_settings_ready_requires_a_complete_client() -> None:
+    """A school client is ready only when id, secret, and the three URLs are set."""
+    assert oauth_settings_ready(_SETTINGS) is True
+    http_urls = SchoolOAuthSettings(
+        slug="gxzh",
+        client_id="mg-yannan",
+        client_secret="school-secret",
+        authorize_url="http://school.example/oauth/authorize",
+        token_url="https://school.example/oauth/token",
+        userinfo_url="https://school.example/oauth/userinfo",
+        scope="openid profile",
+        org_code="YANNAN-001",
+        org_name="雁南小学",
+    )
+    assert oauth_settings_ready(http_urls) is False
+    loopback = SchoolOAuthSettings(
+        slug="gxzh",
+        client_id="mg-yannan",
+        client_secret="school-secret",
+        authorize_url="http://127.0.0.1:9/oauth/authorize",
+        token_url="http://127.0.0.1:9/oauth/token",
+        userinfo_url="http://localhost:9/oauth/userinfo",
+        scope="openid profile",
+        org_code="YANNAN-001",
+        org_name="雁南小学",
+    )
+    assert oauth_settings_ready(loopback) is True
+    incomplete = SchoolOAuthSettings(
+        slug="gxzh",
+        client_id="mg-yannan",
+        client_secret="",
+        authorize_url="https://school.example/oauth/authorize",
+        token_url="https://school.example/oauth/token",
+        userinfo_url="https://school.example/oauth/userinfo",
+        scope="openid profile",
+        org_code="YANNAN-001",
+        org_name="雁南小学",
+    )
+    assert oauth_settings_ready(incomplete) is False
 
 
 def _async_client(response: MagicMock) -> AsyncMock:
@@ -119,7 +146,7 @@ async def test_token_exchange_posts_form_and_reads_access_token() -> None:
         token = await exchange_authorization_code(
             _SETTINGS,
             code="code-1",
-            redirect_uri="https://www.mindspringedu.com/sso/yannan/callback",
+            redirect_uri="https://www.mindspringedu.com/sso/gxzh/callback",
             code_verifier="verifier-1",
         )
     assert token == "tok-1"

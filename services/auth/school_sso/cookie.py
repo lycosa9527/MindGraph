@@ -9,6 +9,7 @@ from typing import Optional
 
 from fastapi import Request, Response
 
+from services.auth.school_sso.org_config import normalize_school_sso_slug
 from services.auth.school_sso.registry import school_sso_slugs
 from utils.auth.config import SCHOOL_SSO_COOKIE_DAYS
 from utils.auth.jwt_secret import get_jwt_secret
@@ -38,7 +39,7 @@ def parse_school_sso_cookie_value(raw: str | None, *, now: int | None = None) ->
     if len(parts) != 4:
         return None
     user_raw, school, exp_raw, signature = parts
-    if school not in school_sso_slugs():
+    if school not in school_sso_slugs() and normalize_school_sso_slug(school) != school:
         return None
     try:
         user_id = int(user_raw)

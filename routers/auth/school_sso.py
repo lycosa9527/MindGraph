@@ -21,7 +21,7 @@ router = APIRouter()
 @router.get("/school-sso/schools")
 async def list_school_sso_portal(request: Request):
     """School names, login entries, callback URLs, and 加入我们 fields for 校外登录."""
-    return school_sso_portal_payload(str(request.base_url))
+    return await school_sso_portal_payload(str(request.base_url))
 
 
 @router.get("/school-sso/resume")

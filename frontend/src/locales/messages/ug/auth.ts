@@ -279,7 +279,6 @@ export default {
   'auth.landing.schoolLoginTab': 'School portal',
   'auth.landing.schoolHint': 'Pick a connected school to sign in. Beijing Bayi School users should enter from DingTalk. Other schools open that school authorization page. After the first login, this browser stays signed in.',
   'auth.schoolSso.bayiName': 'Beijing Bayi School',
-  'auth.schoolSso.yannanName': 'Yannan Primary School',
   'auth.schoolSso.jumpHint': 'Open this site from the school platform. After the first successful login, later visits sign in automatically.',
   'auth.schoolSso.notReady': 'This school connection is not ready yet. Try again later.',
   'auth.schoolSso.failed': 'School login failed. Open this site again from the school platform or the school login tab.',

@@ -1,6 +1,6 @@
 # MindGraph 文档
 
-应用版本 **5.180.296**。本文是现行文档的中文索引。英文索引见 [../README.md](../README.md)。历史行为见 [CHANGELOG.md](../../CHANGELOG.md)。
+应用版本 **5.180.297**。本文是现行文档的中文索引。英文索引见 [../README.md](../README.md)。历史行为见 [CHANGELOG.md](../../CHANGELOG.md)。
 
 每篇文档的中文镜像与英文原文路径对应：英文在 `docs/`，中文在 `docs/zh/`。两篇以中文撰写的文档仍在原路径，英文镜像在 [`docs/en/`](../en/)。
 
@@ -47,7 +47,7 @@
 | [支付宝运维](architecture/alipay_operations.md) | [English](../architecture/alipay_operations.md) | 支付上线与对账 |
 | [校外登录门户](architecture/school_sso_portal.md) | [English](../architecture/school_sso_portal.md) | 八一与雁南小学适配 |
 | [校外登录对接说明](architecture/school_sso_partner_template.md) | [English](../en/architecture/school_sso_partner_template.md) | 发给学校技术的对接说明 |
-| [校外登录适配器模板](architecture/school_sso_adapter_template.md) | [English](../architecture/school_sso_adapter_template.md) | OAuth 2.0 学校适配器 |
+| [校外登录适配器模板](architecture/school_sso_adapter_template.md) | [English](../architecture/school_sso_adapter_template.md) | 在组织管理 → SSO设置 配置 OAuth 2.0 学校 |
 | [钉钉账号绑定](architecture/dingtalk_account_binding.md) | [English](../architecture/dingtalk_account_binding.md) | MindBot 配对码 |
 | [MindBot 工具入口](architecture/mindbot_tool_ingress.md) | [English](../architecture/mindbot_tool_ingress.md) | Dify 前工具 |
 | [身份统一](architecture/identity_unification.md) | [English](../architecture/identity_unification.md) | MindGraph、Dify、钉钉 |

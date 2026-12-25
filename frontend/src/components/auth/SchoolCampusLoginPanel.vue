@@ -17,6 +17,7 @@ import {
   schoolSsoJumpUrl,
   schoolSsoPickHintKey,
   schoolSsoPickToastKey,
+  schoolSsoSchoolName,
   schoolSsoStartsOAuth,
 } from '@/utils/schoolSsoPortal'
 
@@ -140,7 +141,11 @@ function continueOauth(): void {
             class="school-sso-panel__icon"
             aria-hidden="true"
           />
-          <I18nText :k="school.name_key" />
+          <span v-if="schoolSsoSchoolName(school)">{{ schoolSsoSchoolName(school) }}</span>
+          <I18nText
+            v-else
+            :k="school.name_key"
+          />
         </button>
       </li>
       <li>

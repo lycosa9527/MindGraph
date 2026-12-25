@@ -2,7 +2,7 @@
 
 **中文** · [English](../en/architecture/school_sso_partner_template.md)
 
-把下面「发给对方」整段复制给学校技术即可。把【学校全称】【学校简称】换成实际值。学校简称用小写英文，例如 `yannan`。当前对外域名固定用 `www.mindspringedu.com`。
+把下面「发给对方」整段复制给学校技术即可。把【学校全称】【学校简称】换成实际值。学校简称用小写英文，例如 `gxzh`。当前对外域名固定用 `www.mindspringedu.com`。
 
 北京八一学校继续走小致原有跳转，不要把这份说明发给八一。
 
@@ -31,8 +31,8 @@
 
 示例（雁南小学）：
 
-- 登录入口：`https://www.mindspringedu.com/sso/yannan`
-- 回调地址：`https://www.mindspringedu.com/sso/yannan/callback`
+- 登录入口：`https://www.mindspringedu.com/sso/gxzh`（`gxzh` 即雁南小学）
+- 回调地址：`https://www.mindspringedu.com/sso/gxzh/callback`
 
 登录入口不需要拼接 token。老师可以从贵校平台直接打开登录入口。也可以打开我们登录页的「校外登录」，选择贵校后查看登录入口和回调地址；对接完成后，再点击「前往该校授权页」。
 
@@ -265,8 +265,6 @@ Authorization: Bearer 【access_token】
 
 ## 我们这边收到回复后要做的事
 
-1. 复制 [`school_sso_adapter_template.md`](school_sso_adapter_template.md) 里的 adapter，填该校 slug 和名称。
-2. 在 `oauth_config.py` 登记该校 OAuth 配置，并追加到 `registry.py` 的 `_ADAPTERS`。
-3. 在 `zh/auth.ts` 增加学校名称；需要特殊提示时再加 toast/hint key。
-4. 在 `.env` 写入该校 `client_id`、`client_secret`、三个 HTTPS 地址和组织代码。
-5. 请对方登记回调 `https://www.mindspringedu.com/sso/【学校简称】/callback`，然后从 `/sso/【学校简称】` 走一次完整授权。
+1. 打开该校的组织管理 → **SSO设置**，打开开关，粘贴 slug、三个 HTTPS 地址、`client_id` 和 `client_secret`。
+2. 请对方登记页签上的登录入口和回调 `https://www.mindspringedu.com/sso/【学校简称】/callback`。
+3. 从 `/sso/【学校简称】` 走一次完整授权。校外登录会按该组织显示名列出这所学校。

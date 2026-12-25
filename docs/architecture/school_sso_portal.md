@@ -2,27 +2,28 @@
 
 **English** · [中文](../zh/architecture/school_sso_portal.md)
 
-The `/auth` card has a **校外登录** tab next to student login. Each school is an adapter with its own jump contract, portal copy, and account policy. After the first successful jump, MindGraph stores `mg_school_sso` so a later visit can reopen the session without another school login.
+The `/auth` card has a **校外登录** tab next to student login. Bayi is a token-jump adapter. OAuth schools are saved in 组织管理 → SSO设置 and listed under the organization display name. After the first successful jump, MindGraph stores `mg_school_sso` so a later visit can reopen the session without another school login.
 
 Existing 小致 links keep using `/loginByXz?token=`.
 
-Partner-facing copy for the next school: [school_sso_partner_template.md](school_sso_partner_template.md). Copy-paste adapter: [school_sso_adapter_template.md](school_sso_adapter_template.md).
+Partner-facing copy for the next school: [school_sso_partner_template.md](school_sso_partner_template.md). Setup notes: [school_sso_adapter_template.md](school_sso_adapter_template.md).
 
 WeChat and DingTalk QR login stay a separate system. See [oauth_qr_login.md](oauth_qr_login.md). School SSO does not reuse `/api/auth/oauth` or the `oauth:state:` Redis keys.
 
 ## Add a school
 
 1. Send the partner template and wait for their OAuth 2.0 authorize, token, and userinfo endpoints, plus the `client_id` and `client_secret` they issue to MindGraph.
-2. Copy [`school_sso_adapter_template.md`](school_sso_adapter_template.md) into `services/auth/school_sso/<slug>_adapter.py`.
-3. Register that school's OAuth settings in [`oauth_config.py`](../../services/auth/school_sso/oauth_config.py).
-4. Append that adapter to `_ADAPTERS` in [`registry.py`](../../services/auth/school_sso/registry.py).
-5. Add `auth.schoolSso.<slug>Name` in zh, then en. Add a toast/hint key only when that school needs special portal copy.
-6. Add the school's env knobs.
-7. Verify one real authorize round trip.
+2. Open 组织管理 for that school, switch to **SSO设置**, turn the toggle on, and paste the slug plus the school's authorize, token, userinfo, `client_id`, and `client_secret`.
+3. Copy the generated login entry and callback URL from that tab and send them to the school to register.
+4. Verify one real authorize round trip.
 
-Each adapter owns jump aliases, portal toast/hint, readiness, token resolve, legacy-account lookup, and whether a missing name must be saved. OAuth schools set `oauth_start=True`. The shared client then runs authorization code with PKCE S256, one-time Redis `state`, exact `redirect_uri`, and a server-side token exchange.
+A leftover adapter is only needed for a school that is not OAuth, such as Bayi. OAuth clients live on the organization SSO row, not in `.env`.
 
-The portal list, jump route, resume cookie, and frontend toast/hint all read from the adapter. Do not hardcode a new slug in the Vue panel.
+Bayi owns jump aliases, portal toast/hint, readiness, token resolve, legacy-account lookup, and the name-save prompt. OAuth schools use the shared client: authorization code with PKCE S256, one-time Redis `state`, exact `redirect_uri`, and a server-side token exchange.
+
+The portal lists Bayi from the adapter and every organization whose SSO toggle is on. Do not hardcode a new slug in the Vue panel.
+
+When 组织管理 → SSO设置 is on for a school, 校外登录 lists that organization under its display name (or internal name when the display name is empty), with the slug's login entry and callback URL.
 
 The third portal option is **加入我们**. It is not a school adapter. Clicking it opens a Swiss glass modal with the loaded login-entry template, callback template, and contact QRs. `GET /api/auth/school-sso/schools` returns the public `origin`, each school's `jump_url`, `callback_url`, and `login_mode`, and a `join` block (`jump_url_template`, `callback_url_template`, optional `wecom_qr_url` / `mp_qr_url`). Empty QR env vars fall back to the bundled contact images. The login tab shows those URLs so a school can copy the OAuth start and callback addresses.
 
@@ -31,7 +32,7 @@ The third portal option is **加入我们**. It is not a school adapter. Clickin
 | School | Start URL | Adapter policy |
 |--------|-----------|----------------|
 | 北京八一学校 | `/sso/bayi?token=` or `/loginByXz?token=` | Decrypt the 小致 AES payload (`from`, `timestamp`, `userId`) with `BAYI_DECRYPTION_KEY`. Portal click shows a DingTalk toast. Missing names use `八一用户` and the teacher is asked to save a real name. Legacy UUID phones still map to the old Bayi accounts. |
-| 雁南小学 | `/sso/yannan` | OAuth 2.0 authorization code + PKCE. Callback `/sso/yannan/callback`. The login tab shows the login entry and callback URL. When the client is configured, **前往该校授权页** starts the authorize redirect. Until the OAuth env is set, the school stays listed as not ready. |
+| 雁南小学 | `/sso/gxzh` | OAuth 2.0 authorization code + PKCE. Public slug `gxzh` is 雁南小学 (yannan); the school registered that path. Callback `/sso/gxzh/callback`. The school appears on 校外登录 after 组织管理 → SSO设置 is saved with the toggle on, under the organization display name. When the client is complete, **前往该校授权页** starts the authorize redirect. |
 
 `GET /api/auth/school-sso/schools` lists the schools, including each adapter's `pick_toast_key`, `pick_hint_key`, and `login_mode`. `GET /api/auth/school-sso/resume` restores login from the cookie.
 
@@ -54,18 +55,9 @@ https://www.mindspringedu.com/sso/{slug}/callback
 
 Userinfo must include a stable user id. OpenID Connect `sub` is preferred; `userId`, `user_id`, `userid`, `uid`, `id`, `accountId`, and `account_id` are also accepted. The display name is the first non-empty value among `name`, `nickname`, `preferred_username`, `realName`, `real_name`, `displayName`, `display_name`, `userName`, `username`, and `nickName`. Username and nickname are not stored as separate fields. A nested `data`, `result`, or `user` object is accepted.
 
-## 雁南小学 env
+## 雁南小学 client
 
-```text
-YANNAN_OAUTH_CLIENT_ID
-YANNAN_OAUTH_CLIENT_SECRET
-YANNAN_OAUTH_AUTHORIZE_URL
-YANNAN_OAUTH_TOKEN_URL
-YANNAN_OAUTH_USERINFO_URL
-YANNAN_OAUTH_SCOPE=openid profile
-```
-
-The school issues the client id and secret. Do not reuse `BAYI_DECRYPTION_KEY`. Until those values are set, 雁南小学 stays listed and shows as not ready.
+Paste the school-issued values in 组织管理 → **SSO设置** for that organization: slug `gxzh`, authorize/token/userinfo URLs, client id, and client secret. The tab shows the login entry and callback URL to send back to the school. Do not reuse `BAYI_DECRYPTION_KEY`. Until the toggle is on and the client is complete, 雁南小学 stays off 校外登录 or shows as not ready.
 
 ## Cookies
 
@@ -73,4 +65,4 @@ Successful SSO writes the usual access/refresh cookies plus `mg_school_sso` (`SC
 
 ## Accounts
 
-Each school subject maps through `school_sso_identities`. The school user id is stored as `subject`. The chosen display name is stored on `users.name` and `school_sso_identities.display_name`. New users join the school organization (`BAYI_DEFAULT_ORG_CODE` / `YANNAN_DEFAULT_ORG_CODE`) and store a synthetic `sso.<school>.<subject>` value in `users.phone`. The school access token is not stored.
+Each school subject maps through `school_sso_identities`. The school user id is stored as `subject`. The chosen display name is stored on `users.name` and `school_sso_identities.display_name`. New users join the organization that owns the saved SSO row, or `BAYI_DEFAULT_ORG_CODE` for Bayi, and store a synthetic `sso.<school>.<subject>` value in `users.phone`. The school access token is not stored.

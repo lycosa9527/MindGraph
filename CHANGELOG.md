@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.297] - 2026-12-25
+
+> **School OAuth clients are saved in 组织管理 → SSO设置. 校外登录 lists each enabled school under the organization display name.**
+
+### Added
+
+- **学校 SSO设置** — 组织管理 gains an **SSO设置** tab left of 其他设置. Paste the slug, authorize/token/userinfo HTTPS URLs, `client_id`, and `client_secret`. The login entry and callback are built from the slug. The secret is never returned. 雁南小学 uses slug `gxzh`.
+- **校外登录组织名** — An organization with the SSO toggle on appears on 校外登录 under its display name, or the internal name when the display name is empty.
+
+### Changed
+
+- **学校 OAuth 配置** — OAuth schools load only from the organization SSO row. Bayi stays the `/loginByXz` token adapter. Leftover `YANNAN_*` env values are ignored and logged. Delete them from `.env`.
+
+### Tests
+
+- [`tests/auth/test_school_sso.py`](tests/auth/test_school_sso.py), [`tests/auth/test_school_sso_http.py`](tests/auth/test_school_sso_http.py), [`tests/auth/test_school_sso_oauth.py`](tests/auth/test_school_sso_oauth.py), [`tests/auth/test_school_sso_org_config.py`](tests/auth/test_school_sso_org_config.py), [`tests/auth/test_school_sso_roundtrip.py`](tests/auth/test_school_sso_roundtrip.py), and [`frontend/tests/schoolSsoPortal.spec.ts`](frontend/tests/schoolSsoPortal.spec.ts) cover org SSO save/load, portal listing, OAuth jump, and resume cookies for `gxzh`.
+
 ## [5.180.296] - 2026-12-25
 
 > **A Redis or Postgres stall logs once and returns 503. WorkBuddy can insert and delete nodes by diagram type on the live canvas.**

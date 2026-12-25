@@ -11,16 +11,34 @@ from fastapi.testclient import TestClient
 
 from routers.auth.school_sso import router as portal_router
 from routers.core.school_sso_pages import router as pages_router
+from services.auth.school_sso.oauth_config import SchoolOAuthSettings
 
 _PAGES = sys.modules["routers.core.school_sso_pages"]
 
 _WWW = "https://www.mindspringedu.com"
-_YANNAN_ENV = (
-    "YANNAN_OAUTH_CLIENT_ID",
-    "YANNAN_OAUTH_CLIENT_SECRET",
-    "YANNAN_OAUTH_AUTHORIZE_URL",
-    "YANNAN_OAUTH_TOKEN_URL",
-    "YANNAN_OAUTH_USERINFO_URL",
+_GXZH_SETTINGS = SchoolOAuthSettings(
+    slug="gxzh",  # gxzh is 雁南小学 (yannan)
+    client_id="mg-yannan",
+    client_secret="school-secret",
+    authorize_url="https://school.example/oauth/authorize",
+    token_url="https://school.example/oauth/token",
+    userinfo_url="https://school.example/oauth/userinfo",
+    scope="openid profile",
+    org_code="YANNAN-001",
+    org_name="雁南小学实操培训",
+    org_id=7,
+)
+_GXZH_INCOMPLETE = SchoolOAuthSettings(
+    slug="gxzh",
+    client_id="mg-yannan",
+    client_secret="",
+    authorize_url="https://school.example/oauth/authorize",
+    token_url="https://school.example/oauth/token",
+    userinfo_url="https://school.example/oauth/userinfo",
+    scope="openid profile",
+    org_code="YANNAN-001",
+    org_name="雁南小学实操培训",
+    org_id=7,
 )
 
 
@@ -38,28 +56,50 @@ def fixture_client() -> TestClient:
     return TestClient(_app())
 
 
-def _clear_yannan_oauth(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Leave 雁南小学 unconfigured for this test."""
-    for name in _YANNAN_ENV:
-        monkeypatch.delenv(name, raising=False)
+def _patch_gxzh_settings(
+    monkeypatch: pytest.MonkeyPatch,
+    settings: SchoolOAuthSettings | None,
+) -> None:
+    """Serve one org SSO client without reading the database."""
 
+    async def _resolve(slug: str) -> SchoolOAuthSettings | None:
+        if (slug or "").strip().lower() == "gxzh":
+            return settings
+        return None
 
-def _enable_yannan_oauth(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Fill a complete 雁南小学 OAuth client registration."""
-    monkeypatch.setenv("EXTERNAL_BASE_URL", _WWW)
-    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_ID", "mg-yannan")
-    monkeypatch.setenv("YANNAN_OAUTH_CLIENT_SECRET", "school-secret")
-    monkeypatch.setenv("YANNAN_OAUTH_AUTHORIZE_URL", "https://school.example/oauth/authorize")
-    monkeypatch.setenv("YANNAN_OAUTH_TOKEN_URL", "https://school.example/oauth/token")
-    monkeypatch.setenv("YANNAN_OAUTH_USERINFO_URL", "https://school.example/oauth/userinfo")
+    monkeypatch.setattr(_PAGES, "resolve_school_oauth_settings", _resolve)
+    monkeypatch.setattr(
+        "services.auth.school_sso.org_config.resolve_school_oauth_settings",
+        _resolve,
+    )
+    monkeypatch.setattr(
+        "services.auth.school_sso.oauth_flow.resolve_school_oauth_settings",
+        _resolve,
+    )
 
 
 def test_portal_lists_oauth_and_token_schools(
     client: TestClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """校外登录 lists Bayi as a token jump and 雁南小学 as OAuth start + callback."""
+    """校外登录 lists Bayi as a token jump and an enabled org SSO school."""
     monkeypatch.setenv("EXTERNAL_BASE_URL", _WWW)
+
+    async def fake_oauth_schools() -> list[dict[str, object]]:
+        return [
+            {
+                "slug": "gxzh",
+                "name": "雁南小学实操培训",
+                "name_key": "",
+                "ready": True,
+                "oauth_start": True,
+            }
+        ]
+
+    monkeypatch.setattr(
+        "services.auth.school_sso.portal.list_portal_oauth_schools",
+        fake_oauth_schools,
+    )
     response = client.get("/api/auth/school-sso/schools")
     assert response.status_code == 200
     payload = response.json()
@@ -68,9 +108,10 @@ def test_portal_lists_oauth_and_token_schools(
     assert rows["bayi"]["login_mode"] == "token"
     assert rows["bayi"]["jump_url"] == f"{_WWW}/sso/bayi?token="
     assert rows["bayi"]["callback_url"] == ""
-    assert rows["yannan"]["login_mode"] == "oauth"
-    assert rows["yannan"]["jump_url"] == f"{_WWW}/sso/yannan"
-    assert rows["yannan"]["callback_url"] == f"{_WWW}/sso/yannan/callback"
+    assert rows["gxzh"]["login_mode"] == "oauth"
+    assert rows["gxzh"]["name"] == "雁南小学实操培训"
+    assert rows["gxzh"]["jump_url"] == f"{_WWW}/sso/gxzh"
+    assert rows["gxzh"]["callback_url"] == f"{_WWW}/sso/gxzh/callback"
     assert payload["join"]["jump_url_template"] == f"{_WWW}/sso/{{slug}}"
     assert payload["join"]["callback_url_template"] == f"{_WWW}/sso/{{slug}}/callback"
 
@@ -94,8 +135,8 @@ def test_yannan_start_rejects_when_not_ready(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """雁南小学 stays closed until the OAuth client registration is complete."""
-    _clear_yannan_oauth(monkeypatch)
-    response = client.get("/sso/yannan", follow_redirects=False)
+    _patch_gxzh_settings(monkeypatch, _GXZH_INCOMPLETE)
+    response = client.get("/sso/gxzh", follow_redirects=False)
     assert response.status_code == 303
     assert "reason=not_ready" in response.headers["location"]
 
@@ -105,19 +146,20 @@ def test_yannan_start_redirects_to_authorize_with_pkce(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """A ready school start stores state and redirects with PKCE S256."""
-    _enable_yannan_oauth(monkeypatch)
+    monkeypatch.setenv("EXTERNAL_BASE_URL", _WWW)
+    _patch_gxzh_settings(monkeypatch, _GXZH_SETTINGS)
 
     async def _mint(school: str, code_verifier: str, redirect_uri: str) -> str:
-        assert school == "yannan"
+        assert school == "gxzh"
         assert code_verifier
-        assert redirect_uri == f"{_WWW}/sso/yannan/callback"
+        assert redirect_uri == f"{_WWW}/sso/gxzh/callback"
         return "state-1"
 
     monkeypatch.setattr(
         "services.auth.school_sso.oauth_flow.mint_school_oauth_state",
         _mint,
     )
-    response = client.get("/sso/yannan", follow_redirects=False)
+    response = client.get("/sso/gxzh", follow_redirects=False)
     assert response.status_code == 303
     location = response.headers["location"]
     parsed = urlparse(location)
@@ -127,10 +169,17 @@ def test_yannan_start_redirects_to_authorize_with_pkce(
     assert parsed.path == "/oauth/authorize"
     assert query["response_type"] == ["code"]
     assert query["client_id"] == ["mg-yannan"]
-    assert query["redirect_uri"] == [f"{_WWW}/sso/yannan/callback"]
+    assert query["redirect_uri"] == [f"{_WWW}/sso/gxzh/callback"]
     assert query["state"] == ["state-1"]
     assert query["code_challenge_method"] == ["S256"]
     assert "client_secret" not in query
+
+
+def test_yannan_jump_is_unknown_school(client: TestClient) -> None:
+    """雁南小学 uses gxzh. /sso/yannan is not a login entry."""
+    response = client.get("/sso/yannan", follow_redirects=False)
+    assert response.status_code == 303
+    assert "reason=unknown_school" in response.headers["location"]
 
 
 def test_yannan_callback_requires_code_and_state(
@@ -138,8 +187,8 @@ def test_yannan_callback_requires_code_and_state(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The callback rejects a redirect that is missing the authorization code."""
-    _enable_yannan_oauth(monkeypatch)
-    response = client.get("/sso/yannan/callback?state=abc", follow_redirects=False)
+    _patch_gxzh_settings(monkeypatch, _GXZH_SETTINGS)
+    response = client.get("/sso/gxzh/callback?state=abc", follow_redirects=False)
     assert response.status_code == 303
     assert "reason=missing_code" in response.headers["location"]
 
@@ -149,9 +198,9 @@ def test_yannan_callback_denied_returns_to_login(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """A school access_denied callback returns the visitor to the login card."""
-    _enable_yannan_oauth(monkeypatch)
+    _patch_gxzh_settings(monkeypatch, _GXZH_SETTINGS)
     response = client.get(
-        "/sso/yannan/callback?error=access_denied&state=abc",
+        "/sso/gxzh/callback?error=access_denied&state=abc",
         follow_redirects=False,
     )
     assert response.status_code == 303

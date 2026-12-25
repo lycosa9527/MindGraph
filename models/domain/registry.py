@@ -144,7 +144,7 @@ from models.domain.mindbot_usage import MindbotUsageEvent
 from models.domain.dingtalk_staff_link import DingtalkStaffLink
 from models.domain.organization_oauth_config import OrganizationOauthConfig
 from models.domain.oauth_user_link import OauthUserLink
-from models.domain.school_sso import SchoolSsoIdentity
+from models.domain.school_sso import OrganizationSchoolSsoConfig, SchoolSsoIdentity
 from models.domain.generation_preview_link import GenerationPreviewLink
 from models.domain.mindmate_export_job import MindmateExportJob
 from models.domain.mindmate_seminar import (
@@ -245,6 +245,7 @@ __all__ = [
     "OrganizationOauthConfig",
     "OauthUserLink",
     "SchoolSsoIdentity",
+    "OrganizationSchoolSsoConfig",
     "GenerationPreviewLink",
     "MindmateExportJob",
     "MindmateSeminarSession",
