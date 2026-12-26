@@ -28,16 +28,18 @@ async def test_short_balance_returns_localized_message(monkeypatch: pytest.Monke
         user_id: int,
         organization_id: int,
         request_type: str,
+        estimated_tokens: int = 0,
         lang: str = "en",
-    ) -> bool:
+    ) -> None:
         assert user_id == 7
         assert organization_id == 3
         assert request_type == "mindmate"
+        assert estimated_tokens == 1
         assert lang == "en"
         raise ThinkingCoinInsufficientError(balance=1, cost=5, user_message="need coins")
 
     monkeypatch.setattr(gate_mod.user_cache, "get_by_id", fake_user)
-    monkeypatch.setattr(gate_mod, "assert_thinking_coin_llm_budget", fake_assert)
+    monkeypatch.setattr(gate_mod, "assert_llm_usage_budget", fake_assert)
 
     reply = await gate_mod.mindbot_thinking_coin_block_reply(7, 3)
     assert reply == "need coins"
@@ -50,11 +52,11 @@ async def test_paid_account_is_not_blocked(monkeypatch: pytest.MonkeyPatch) -> N
     async def fake_user(_user_id: int) -> SimpleNamespace:
         return SimpleNamespace(ui_language="zh")
 
-    async def fake_assert(*_args: object, **_kwargs: object) -> bool:
-        return False
+    async def fake_assert(*_args: object, **_kwargs: object) -> None:
+        return None
 
     monkeypatch.setattr(gate_mod.user_cache, "get_by_id", fake_user)
-    monkeypatch.setattr(gate_mod, "assert_thinking_coin_llm_budget", fake_assert)
+    monkeypatch.setattr(gate_mod, "assert_llm_usage_budget", fake_assert)
 
     reply = await gate_mod.mindbot_thinking_coin_block_reply(7, 3)
     assert reply is None
@@ -71,7 +73,7 @@ async def test_group_reply_omits_balance(monkeypatch: pytest.MonkeyPatch) -> Non
         raise ThinkingCoinInsufficientError(balance=1, cost=8, user_message="balance 1 need 8")
 
     monkeypatch.setattr(gate_mod.user_cache, "get_by_id", fake_user)
-    monkeypatch.setattr(gate_mod, "assert_thinking_coin_llm_budget", fake_assert)
+    monkeypatch.setattr(gate_mod, "assert_llm_usage_budget", fake_assert)
 
     reply = await gate_mod.mindbot_thinking_coin_block_reply(7, 3, reveal_balance=False)
     assert reply is not None
@@ -91,7 +93,7 @@ async def test_wallet_outage_lets_the_turn_continue(monkeypatch: pytest.MonkeyPa
         raise ValueError("wallet unavailable")
 
     monkeypatch.setattr(gate_mod.user_cache, "get_by_id", fake_user)
-    monkeypatch.setattr(gate_mod, "assert_thinking_coin_llm_budget", fake_assert)
+    monkeypatch.setattr(gate_mod, "assert_llm_usage_budget", fake_assert)
 
     reply = await gate_mod.mindbot_thinking_coin_block_reply(7, 3)
     assert reply is None
@@ -109,14 +111,15 @@ async def test_user_org_is_used_for_eligibility(monkeypatch: pytest.MonkeyPatch)
         _user_id: int,
         organization_id: int,
         _request_type: str,
+        estimated_tokens: int = 0,
         lang: str = "en",
-    ) -> bool:
+    ) -> None:
         seen["organization_id"] = organization_id
         seen["lang_is_en"] = 1 if lang == "en" else 0
-        return True
+        seen["estimated_tokens"] = estimated_tokens
 
     monkeypatch.setattr(gate_mod.user_cache, "get_by_id", fake_user)
-    monkeypatch.setattr(gate_mod, "assert_thinking_coin_llm_budget", fake_assert)
+    monkeypatch.setattr(gate_mod, "assert_llm_usage_budget", fake_assert)
 
     reply = await gate_mod.mindbot_thinking_coin_block_reply(7, 3)
     assert reply is None

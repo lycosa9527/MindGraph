@@ -437,7 +437,7 @@ onUnmounted(() => {
           :key="card.type"
         >
           <I18nTooltip
-            v-if="card.comingSoon"
+            v-if="isLandingDiagramComingSoon(card.type)"
             k="landing.diagramGrid.comingSoon"
             :trigger="['hover', 'click']"
           >

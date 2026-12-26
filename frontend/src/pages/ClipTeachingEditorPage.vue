@@ -257,7 +257,10 @@ function chooseVideo(): void {
 
 <template>
   <div class="min-h-0 flex-1">
-    <div class="course-space clip-editor">
+    <div
+      class="course-space clip-editor"
+      data-theme="Udacity"
+    >
       <div class="course-shell">
         <header>
           <button

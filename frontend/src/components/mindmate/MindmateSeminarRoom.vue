@@ -472,9 +472,7 @@ async function joinRoomAndConnect(): Promise<void> {
       code: String(data.code || code),
       title: String(data.title || t('mindmate.collabPill')),
       owner_user_id: Number(data.owner_user_id || 0),
-      participant_count: Number(data.participant_count || 0),
       visibility: String(data.visibility || 'organization'),
-      expires_at: (data.expires_at as string | null) ?? null,
     })
     seedRoom({
       sessionId: String(data.session_id || ''),

@@ -5,6 +5,8 @@ import {
   bookmark,
   courseMinutes,
   courseStarted,
+  learnerCourses,
+  learnerLessons,
   lessonPercent,
   mergeQuizProgress,
   quizPending,
@@ -80,6 +82,39 @@ describe('training center course progress', () => {
     expect(resumeLesson(course([missing, lesson(), legacy]))).toBe(legacy)
     expect(resumeLesson(course([missing]))).toBeNull()
     expect(resumeLesson(course([]))).toBeNull()
+  })
+
+  it('continues a course between lessons and offers review ahead of an empty course', () => {
+    const untouched = course([lesson()])
+    const done = lesson({ complete: true, last_activity_at: '2026-12-04T07:00:00Z' })
+    const ongoing = { ...course([done, lesson()]), id: 'ongoing' }
+    expect(selectCourse([untouched, ongoing], undefined)).toBe(ongoing)
+    const empty = course([lesson({ status: 'planned', has_video: false })])
+    const finished = { ...course([done]), id: 'finished' }
+    expect(selectCourse([empty, finished], undefined)).toBe(finished)
+    expect(selectCourse([empty, finished], empty.id)).toBe(empty)
+    expect(selectCourse([finished, untouched], undefined)).toBe(untouched)
+  })
+
+  it('recognizes a saved map bookmark before credit and ignores unavailable activity', () => {
+    const missing = lesson({ has_video: false, credited_ms: 500 })
+    const bookmarked = lesson({ resume_ms: 40_000, watched_ranges: [] })
+    expect(courseStarted(course([missing]))).toBe(false)
+    expect(courseStarted(course([bookmarked]))).toBe(true)
+    expect(resumeLesson(course([missing, lesson(), bookmarked]))).toBe(bookmarked)
+  })
+
+  it('preserves planned sections and only the requested draft lesson during direct preview', () => {
+    const planned = lesson({ id: 'planned', status: 'planned', has_video: false })
+    const draft = lesson({ id: 'draft', status: 'draft' })
+    const published = lesson({ id: 'published' })
+    const row = course([planned, draft, published])
+    const hidden = { ...course([draft]), id: 'private', status: 'draft' }
+    const program = { author: false, watch_percent: 95, courses: [hidden, row] }
+    expect(learnerCourses(program, hidden.id)).toEqual([{ ...row, lessons: [planned, published] }])
+    expect(learnerLessons(row, draft.id)).toEqual([planned, draft, published])
+    expect(learnerLessons(row, published.id)).toEqual([planned, published])
+    expect(row.lessons).toHaveLength(3)
   })
 
   it('uses the last position after rewind and restarts at the end', () => {

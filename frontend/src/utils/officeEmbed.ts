@@ -6,8 +6,14 @@
  */
 
 const STORAGE_KEY = 'mg_office_embed_client'
+const EMBED_CLIENTS = new Set(['word-addin', 'workbuddy'])
 
 let embedClientActive = ''
+
+function knownEmbedClient(raw: string | null): string {
+  const value = (raw || '').trim()
+  return EMBED_CLIENTS.has(value) ? value : ''
+}
 
 function readStorageClient(): string {
   if (typeof sessionStorage === 'undefined') {
@@ -70,7 +76,7 @@ export function syncOfficeEmbedFromSearch(search?: string | Record<string, unkno
     clientParam = params.get('client')
   }
 
-  const fromQuery = embedParam === 'word-addin' || clientParam === 'word-addin' ? 'word-addin' : ''
+  const fromQuery = knownEmbedClient(embedParam) || knownEmbedClient(clientParam)
 
   if (fromQuery) {
     embedClientActive = fromQuery
@@ -80,8 +86,8 @@ export function syncOfficeEmbedFromSearch(search?: string | Record<string, unkno
 
   // Prefer persisted embed flag before Office host sniffing so SPA navigations
   // inside the Word pane stay desktop even when Office.js is not on the page.
-  const stored = readStorageClient()
-  if (stored === 'word-addin') {
+  const stored = knownEmbedClient(readStorageClient())
+  if (stored) {
     embedClientActive = stored
     return embedClientActive
   }
@@ -96,9 +102,14 @@ export function syncOfficeEmbedFromSearch(search?: string | Record<string, unkno
   return embedClientActive
 }
 
-/** True when this tab should use desktop layout for an Office / word-addin embed. */
+/** True when this tab is the WorkBuddy in-app browser canvas. */
+export function isWorkbuddyEmbed(): boolean {
+  return (embedClientActive || knownEmbedClient(readStorageClient())) === 'workbuddy'
+}
+
+/** True when this tab should use desktop layout for an Office or WorkBuddy embed. */
 export function isOfficeEmbedDesktop(): boolean {
-  if (embedClientActive || readStorageClient()) {
+  if (embedClientActive || knownEmbedClient(readStorageClient())) {
     return true
   }
   if (isOfficeJsHost()) {

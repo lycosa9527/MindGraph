@@ -15,14 +15,11 @@ import { useDiagramNodeTextReadonly } from '@/composables/diagram/useDiagramNode
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useThinkingMapImageFit } from '@/composables/diagram/useThinkingMapImageFit'
 import { useThinkingMapNodeBoxTypographyRemeasure } from '@/composables/diagram/useThinkingMapTypographyRemeasure'
-import {
-  BRACE_NODE_CONTENT_MAX_WIDTH,
-  BRACE_NODE_MAX_WIDTH,
-} from '@/composables/diagrams/layoutConfig'
 import { useLearningSheetBlankFrame } from '@/composables/mindMap/useLearningSheetBlankFrame'
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
 import { MIND_MAP_RAINBOW_TOPIC_COLORS } from '@/config/mindMapVibrantThemes'
 import { getMindmapBranchColor } from '@/config/mindmapColors'
+import { braceMapContentMaxWidth, readBraceMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import type { MindGraphNodeProps } from '@/types'
 import { getBorderStyleProps } from '@/utils/borderStyleUtils'
@@ -30,11 +27,7 @@ import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
 import { labelWithNodeIcon } from '@/utils/mindMapAdornments'
 import { resolveThinkingMapDisplayMaxWidthPx } from '@/utils/mindMapTextWrap'
 import { paintNodeShape } from '@/utils/nodeShapeStyle'
-import {
-  thinkingMapBorderWidth,
-  thinkingMapBoxPadding,
-  thinkingMapDisplayedFontSize,
-} from '@/utils/thinkingMapChrome'
+import { thinkingMapBorderWidth, thinkingMapDisplayedFontSize } from '@/utils/thinkingMapChrome'
 import { thinkingMapDisplayedNodeColors } from '@/utils/thinkingMapNodePaint'
 
 import InlineEditableText from './InlineEditableText.vue'
@@ -122,7 +115,7 @@ const nodeStyle = computed(() => {
       (isWholeNode.value ? '#ffffff' : '#333333'),
     fontFamily: diagramPaintFontFamily(props.data.style?.fontFamily, DIAGRAM_NODE_FONT_STACK),
     fontSize: `${thinkingMapDisplayedFontSize(props.data.style?.fontSize, themeNodePaint.value?.fontSize ?? defaultStyle.value.fontSize ?? (isWholeNode.value ? MIND_MAP_GEOMETRY.topicFontSize : isSubpart.value ? MIND_MAP_GEOMETRY.fontSize : MIND_MAP_GEOMETRY.branchFontSize))}px`,
-    padding: thinkingMapBoxPadding(true),
+    padding: `${MIND_MAP_GEOMETRY.paddingY}px ${readBraceMapLayout().padX}px`,
     boxShadow: isWholeNode.value ? MIND_MAP_GEOMETRY.topicShadow : MIND_MAP_GEOMETRY.branchShadow,
     fontWeight: isWholeNode.value
       ? 'bold'
@@ -132,7 +125,7 @@ const nodeStyle = computed(() => {
     ...getBorderStyleProps(borderColor, borderWidth, borderStyle, {
       backgroundColor,
     }),
-    maxWidth: `${BRACE_NODE_MAX_WIDTH}px`,
+    maxWidth: `${readBraceMapLayout().pillMaxWidth}px`,
   }
   const painted = paintNodeShape(
     base,
@@ -146,8 +139,6 @@ const nodeStyle = computed(() => {
   return painted
 })
 
-const BRACE_NODE_MAX_TEXT_WIDTH = 350
-
 const braceNodeMaxWidth = computed(() => {
   const label = labelWithNodeIcon(
     diagramStore.data,
@@ -158,10 +149,10 @@ const braceNodeMaxWidth = computed(() => {
   const fontSize = parseFloat(nodeStyle.value.fontSize as string) || 14
   const fontWeight = String(nodeStyle.value.fontWeight || 'normal')
   const fontFamily = String(nodeStyle.value.fontFamily || DIAGRAM_NODE_FONT_STACK)
-  return `${resolveThinkingMapDisplayMaxWidthPx(label, fontSize, BRACE_NODE_MAX_TEXT_WIDTH, {
+  return `${resolveThinkingMapDisplayMaxWidthPx(label, fontSize, readBraceMapLayout().partWrap, {
     fontWeight,
     fontFamily,
-    columnCeiling: BRACE_NODE_CONTENT_MAX_WIDTH,
+    columnCeiling: braceMapContentMaxWidth(),
   })}px`
 })
 

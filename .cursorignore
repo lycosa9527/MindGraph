@@ -1,76 +1,44 @@
-# Python cache and build artifacts
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-# Python distribution folder only (not node_modules/*/dist typings)
-/dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
+# Agent / Tab / @ ignore list.
+# Indexing already honors .gitignore and Cursor default ignores.
+# This file blocks reads of secrets and bulky runtime trees.
 
-# Virtual environments
-venv/
-env/
-ENV/
-env.bak/
-venv.bak/
-
-# IDE and editor files
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.project
-.pydevproject
-.settings/
-
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Logs and temporary files
-logs/
-*.log
-*.tmp
-*.temp
-*.pid
-temp_images/
-
-# Environment files (keep .env but ignore local variants)
+# --- Secrets ---
+.env
 .env.local
 .env.*.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.backup.*
+.env.*.backup
+chrome-extension/.env.edge-publish
+/key
+enc.key
+data/.kitty_control_secret
+data/alipay-certs/
+esp32/**/sdkconfig.defaults.local
+frontend/e2e/.auth/
+word-addin/.office-addin-dev-certs/
+clients/rokid-glasses/local.properties
+clients/rokid-glasses/local-endpoint.properties
+*API_KEY*.txt
+*API_KEY*.json
+*_key.txt
+api_keys/
+keys/
+logs/env_backups/
 
-# Large binary files
-*.zip
-*.tar.gz
-*.rar
-*.7z
-*.iso
-
-# Database files
+# --- Runtime / user data ---
+# Keep shipped registry and baseline files readable.
+data/**
+!data/prompt_language_registry.json
+!data/kikobeats_free_email_domains.json
+!data/abuseipdb/
+!data/abuseipdb/README.md
+!data/abuseipdb/blacklist_baseline.txt
+!data/crowdsec/
+!data/crowdsec/README.md
+!data/crowdsec/blocklist_baseline.txt
+captcha_store.json
+static/
+/storage/
 *.db
 *.sqlite
 *.sqlite3
@@ -78,103 +46,72 @@ temp_images/
 *.db-shm
 *.sqlite-wal
 *.sqlite-shm
-
-# Runtime data directory (captcha storage, database files)
-data/
-captcha_store.json
-
-# Database backups
 backup/
 backups/
 *.backup_*
 *_backup_*.sql
-*.db.*
-mindgraph.db.*
-*.sqlite.*
-*.sqlite3.*
+frontend/tests/fixtures/pg_mindmaps/
+/services/features/training_center/study_maps/
 
-# Environment file backups
-logs/env_backups/
-.env.backup.*
-.env.*.backup
-
-# API Keys and sensitive data
-*API_KEY*.txt
-*API_KEY*.json
-*_key.txt
-api_keys/
-keys/
-
-# Development temporary files
-development_prompts/
-
-# Test outputs
-tests/images/
-tests/results/
-tests/specs/
-tests/html_viewer/
-test/images/
-test/results/
-test/specs/
-test/html_viewer/
+# --- Bulky generated / vendor trees ---
+node_modules/
+frontend/dist/
+frontend/dist-teacher/
+frontend/dev-dist/
+frontend/coverage/
+frontend/e2e/node_modules/
+frontend/e2e/test-results/
+frontend/e2e/playwright-report/
+frontend/test-results/
+frontend/playwright-report/
+chrome-extension/dist/
+chrome-extension/node_modules/
+word-addin/node_modules/
+word-addin/dist/
+browsers/
+archive/
+prototype/
+tmp/
+temp/
+.tmp/
 temp_images/
-
-# Coverage reports
-htmlcov/
-.coverage
-.coverage.*
-coverage.xml
-*.cover
-.hypothesis/
+logs/
+*.log
+.ruff_cache/
 .pytest_cache/
-
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints
-
-# pyenv
-.python-version
-
-# pipenv
-Pipfile.lock
-
-# PEP 582
-__pypackages__/
-
-# Celery
-celerybeat-schedule
-celerybeat.pid
-
-# SageMath parsed files
-*.sage.py
-
-# Spyder project settings
-.spyderproject
-.spyproject
-
-# Rope project settings
-.ropeproject
-
-# mkdocs documentation
-/site
-
-# mypy
 .mypy_cache/
-.dmypy.json
-dmypy.json
+.wan-work/
+scripts/training_roles/.work/
+scripts/white_cat_emoji/.work/
+scripts/siamese_cat_emoji/.work/
+scripts/cat_office_battles/.work/
+scripts/auth_login_video/.work/
+scripts/zhilian_junan_video/.work/
+scripts/sync_classroom_video/.work/
+scripts/october_update_promo/.work/
+scripts/desktop_pet/.work/
+clients/file-reader/dist/
+clients/file-reader/build/
+clients/file-reader/tools/ffmpeg.exe
+clients/file-reader/tools/wx_key.dll
+clients/desktop-pet/dist/
+.venv/
+.venv.copies/
+.venv.test/
+.venv-lint/
+venv/
 
-# Secrets (also gitignored; keep out of Agent / Tab / @ mention)
-.env
-chrome-extension/.env.edge-publish
-data/alipay-certs/
-esp32/**/sdkconfig.defaults.local
-
-# ESP32 toolchain + staged Super trees (IDF/Brookesia dumps; source stays readable)
+# ESP32 toolchain dumps; firmware source stays readable
 esp32/**/build/
 esp32/**/dist/
 esp32/**/managed_components/
 esp32/firmware/**/components/gen_bmgr_codes/
 esp32/firmware/**/littlefs/apps/
 esp32/firmware/**/littlefs/system/
+esp32/**/.cache/
+esp32/**/.brookesia/
 esp32/**/sdkconfig
 esp32/**/sdkconfig.old
 esp32/**/dependencies.lock
+esp32/**/sign/
+esp32/**/node_modules/

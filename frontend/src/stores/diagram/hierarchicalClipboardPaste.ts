@@ -391,8 +391,13 @@ export function pasteHierarchicalClipboard(
     ctx.pushHistory(String(i18n.global.t('diagram.history.pasteNodes')))
     return true
   }
-  if (payload.kind === 'flat_nodes' && options.flowPosition) {
-    return pasteFlatNodes(ctx, options.flowPosition, payload.nodes)
+  if (payload.kind === 'flat_nodes') {
+    const origin = payload.nodes[0]?.position
+    const flowPosition = options.flowPosition ?? {
+      x: (origin?.x ?? 0) + 40,
+      y: (origin?.y ?? 0) + 40,
+    }
+    return pasteFlatNodes(ctx, flowPosition, payload.nodes)
   }
   return false
 }

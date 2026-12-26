@@ -1,5 +1,8 @@
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
-import { MIND_MAP_GEOMETRY, mindMapConnectionAnchorY } from '@/config/mindMapGeometry'
+import {
+  mindMapLayoutConnectionAnchorY,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import type { MindGraphNodeData, NodeStyle } from '@/types'
 import { resolveMindMapSideFromIdOrData } from '@/utils/mindMapLocation'
 
@@ -47,12 +50,12 @@ function nodeBoxSize(node: FlowNodeLike, measured?: MeasuredNodeSize): { w: numb
       measured?.width ??
       (data?.estimatedWidth as number | undefined) ??
       node.dimensions?.width ??
-      MIND_MAP_GEOMETRY.minWidth,
+      readMindMapLayoutForMeasure().minWidth,
     h:
       measured?.height ??
       (data?.estimatedHeight as number | undefined) ??
       node.dimensions?.height ??
-      MIND_MAP_GEOMETRY.minHeight,
+      readMindMapLayoutForMeasure().minHeight,
   }
 }
 
@@ -88,13 +91,13 @@ function resolveMindMapUnderlineAnchorY(
   fallbackY: number | undefined
 ): number {
   if (Number.isFinite(nodeHeight) && nodeHeight > 0) {
-    return mindMapConnectionAnchorY(nodeTopY, nodeHeight, 'underline')
+    return mindMapLayoutConnectionAnchorY(nodeTopY, nodeHeight, 'underline')
   }
   const minHandleY = nodeTopY + 8
   if (fallbackY != null && Number.isFinite(fallbackY) && fallbackY >= minHandleY) {
     return fallbackY
   }
-  return mindMapConnectionAnchorY(nodeTopY, nodeHeight, 'underline')
+  return mindMapLayoutConnectionAnchorY(nodeTopY, nodeHeight, 'underline')
 }
 
 /**
@@ -128,7 +131,7 @@ export function resolveMindMapEdgeEndpoint(
   const y =
     shape === 'underline'
       ? resolveMindMapUnderlineAnchorY(node.position.y, h, fallback.y)
-      : mindMapConnectionAnchorY(node.position.y, h, shape)
+      : mindMapLayoutConnectionAnchorY(node.position.y, h, shape)
 
   if (node.id === 'topic') {
     // Topic source X is owned by MindMapOrthogonalEdge (side from L1 target).

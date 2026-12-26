@@ -30,6 +30,7 @@ from typing import Dict, List, Optional, Tuple
 
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import REDIS_ERRORS
+from services.utils.infra_outage_log import log_repeat_warning
 
 logger = logging.getLogger(__name__)
 
@@ -106,7 +107,9 @@ class RedisRateLimiter:
                 else:
                     error_msg = "Too many attempts. Please try again later."
 
-                logger.warning(
+                log_repeat_warning(
+                    logger,
+                    f"rate_limit.{category}:{identifier}",
                     "[RateLimiter] Limit exceeded: %s:%s (%s/%s)",
                     category,
                     identifier,
@@ -143,7 +146,9 @@ class RedisRateLimiter:
                 f"Too many attempts ({count} in {window_seconds // 60} minutes). "
                 f"Please try again in {minutes} minute{'s' if minutes > 1 else ''}."
             )
-            logger.warning(
+            log_repeat_warning(
+                logger,
+                f"rate_limit.memory.{key}",
                 "[RateLimiter] (memory) Limit exceeded: %s (%s/%s)",
                 key,
                 count,

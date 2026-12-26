@@ -22,7 +22,7 @@ from models.requests.requests_thinking import MindMapNodeExplainRequest
 from services.admin.school_feature_usage_catalog import resolve_feature_module
 from services.admin.user_usage_activity import VALID_ACTIVITY_ACTIONS
 from services.redis.redis_activity_tracker import RedisActivityTracker
-from utils.auth.thinking_coin_config import CANVAS_ASSIST_REQUEST_TYPES
+from utils.auth.thinking_coin_config import STANDARD_REQUEST_TYPES
 
 _PROMPT_KWARGS = {
     "node_label": "光合作用",
@@ -331,9 +331,9 @@ def test_research_meaning_prompt_writes_from_search() -> None:
     assert "约 24 张配图" in image_prompt
 
 
-def test_mindmap_node_explain_is_canvas_assist_request_type() -> None:
-    """Explain facets should bill as canvas-assist (not full diagram generation)."""
-    assert "mindmap_node_explain" in CANVAS_ASSIST_REQUEST_TYPES
+def test_mindmap_node_explain_is_standard_request_type() -> None:
+    """Explain facets bill as a standard turn, matching their token usage."""
+    assert "mindmap_node_explain" in STANDARD_REQUEST_TYPES
 
 
 def test_mindmap_node_explain_live_activity_label_registered() -> None:

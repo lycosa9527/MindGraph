@@ -94,7 +94,10 @@ onMounted(load)
 </script>
 
 <template>
-  <div class="course-space min-h-0 flex-1">
+  <div
+    class="course-space min-h-0 flex-1"
+    data-theme="Udacity"
+  >
     <div class="course-shell">
       <header class="course-heading">
         <div>

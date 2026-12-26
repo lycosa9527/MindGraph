@@ -5,12 +5,15 @@ import { Position, getBezierPath } from '@vue-flow/core'
 
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
 import {
-  MINDMAP_UNDERLINE_STROKE_WIDTH,
   MIND_MAP_GEOMETRY,
-  mindMapConnectionAnchorY,
   resolveMindMapTopicBorderColor,
   resolveMindMapTopicStemWidth,
 } from '@/config/mindMapGeometry'
+import {
+  mindMapLayoutConnectionAnchorY,
+  mindMapUnderlineStrokeWidth,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import type { Connection, MindGraphNodeType, NodeStyle } from '@/types'
 import type { MindMapVectorNodeDraw } from '@/utils/diagramMindMapVectorNodes'
 import { mindMapBranchSide, resolveMindMapEdgeEndpoint } from '@/utils/mindMapEdgeEndpoints'
@@ -74,7 +77,7 @@ function topicSourcePoint(
   return resolveMindMapEdgeEndpoint(
     toFlowNode({ ...topic, width: w }),
     'source',
-    { x: baseX, y: mindMapConnectionAnchorY(topic.y, topic.height, shape) },
+    { x: baseX, y: mindMapLayoutConnectionAnchorY(topic.y, topic.height, shape) },
     topic.style,
     { width: w, height: topic.height },
     diagramStyleId
@@ -107,7 +110,7 @@ function edgeStroke(
   if (outlineWireframe) {
     return {
       color: resolveMindMapOutlineWireframeEdgeStroke(),
-      width: connection.style?.strokeWidth ?? MIND_MAP_GEOMETRY.edgeStrokeWidth,
+      width: connection.style?.strokeWidth ?? readMindMapLayoutForMeasure().edgeStrokeWidth,
       opacity: 1,
       dash: connection.style?.strokeDasharray || 'none',
     }
@@ -116,7 +119,7 @@ function edgeStroke(
     color:
       connection.style?.strokeColor ||
       resolveMindMapTopicBorderColor(topic ? { style: topic.style } : null),
-    width: connection.style?.strokeWidth ?? MIND_MAP_GEOMETRY.edgeStrokeWidth,
+    width: connection.style?.strokeWidth ?? readMindMapLayoutForMeasure().edgeStrokeWidth,
     opacity: MIND_MAP_GEOMETRY.edgeStrokeOpacity,
     dash: connection.style?.strokeDasharray || 'none',
   }
@@ -209,7 +212,7 @@ function renderV2Edges(
       chunks.push(
         renderPath(bar, {
           ...stroke,
-          width: MINDMAP_UNDERLINE_STROKE_WIDTH,
+          width: mindMapUnderlineStrokeWidth(),
         })
       )
     }

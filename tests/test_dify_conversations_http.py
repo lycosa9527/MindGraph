@@ -104,7 +104,7 @@ def test_app_parameters_returns_503_when_dify_is_restarting(
     assert "暂时不可用" in response.json()["detail"]
 
 
-def test_conversation_list_returns_503_when_dify_is_restarting(
+def test_conversation_list_returns_local_history_when_dify_is_restarting(
     client: TestClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

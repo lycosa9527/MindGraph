@@ -144,6 +144,7 @@ run_backend() {
     tests/test_rls_catalog_reapply.py tests/test_cache_session_closes_before_redis.py \
     tests/test_entity_cache_consistency.py tests/test_user_cache_hash_refresh.py \
     tests/test_redis_retry.py tests/test_redis_circuit_breaker.py \
+    tests/test_infra_outage_log.py \
     tests/test_redis_async_loop_reuse.py tests/test_redis_startup_config.py \
     tests/test_diagram_cache_durability.py tests/test_diagram_cache_postgres.py \
     tests/test_redis_token_buffer_flush.py tests/auth/test_api_key_usage_stats.py \
@@ -233,8 +234,9 @@ run_backend() {
     tests/test_user_daily_token_quota.py \
     tests/auth/test_user_session_prefs.py \
     tests/auth/test_auth_me_presence.py \
-    tests/auth/test_school_sso.py \
+    tests/auth/test_school_sso*.py \
     tests/test_module_activity.py \
+    tests/test_dify_http_redirect.py tests/test_dify_conversations_http.py \
     tests/test_national_dashboard.py \
     tests/test_china_geo.py \
     tests/test_ip_geolocation_national_map.py \
@@ -246,6 +248,13 @@ run_backend() {
     tests/test_session_live_redis.py \
     tests/test_security_production_hardening.py \
     tests/test_csrf_protection.py \
+    tests/routers/test_health_status.py tests/routers/test_config_features_anonymous.py \
+    tests/test_oauth_csp.py tests/test_embed_session_handoff.py tests/test_mcp_auth_middleware.py \
+    tests/test_workbuddy_canvas_owner.py tests/test_workbuddy_cross_worker_owner.py \
+    tests/test_workbuddy_course_resource.py \
+    tests/test_teacher_handout_wrap.py tests/test_openclaw_skill_spec_only.py \
+    tests/test_workbuddy_skill_bundle.py tests/test_workbuddy_platform_smoke.py \
+    tests/test_org_storage_estimate.py \
     tests/services/test_client_abort_asgi.py \
     tests/test_kitty_lane_send.py \
     tests/test_slides_remote_wake.py \
@@ -279,6 +288,15 @@ run_backend() {
     tests/test_diagram_folder_style.py \
     tests/test_diagram_learning_sheet_flag.py \
     tests/test_library_learning_sheet.py \
+    tests/test_library_course_resource.py \
+    tests/test_library_course_resource_serve.py \
+    tests/test_library_course_share_access.py \
+    tests/test_library_course_resource_routes.py \
+    tests/test_workspace_publication_storage.py \
+    tests/test_interactive_pages.py \
+    tests/test_interactive_page_mindmate.py \
+    tests/test_teaching_workspace.py \
+    tests/test_teaching_skill_catalog.py \
     tests/test_local_conversation_fallback.py \
     tests/test_mindmate_folder_style.py \
     tests/test_diagram_spec_size.py \
@@ -394,7 +412,13 @@ run_frontend() {
   npm run check:types
 
   log "Vitest (MindSchool)"
-  npx vitest run tests/trainingCenter*.spec.ts tests/certification*.spec.ts
+  npx vitest run tests/trainingCenter*.spec.ts tests/certification*.spec.ts tests/studioReports.spec.ts
+
+  log "Vitest (diagram layout and live canvas editing)"
+  npx vitest run tests/mindMapBranchAsDiagramSpec.spec.ts tests/mindMapLayoutOverrides.spec.ts \
+    tests/thinkingMapLayoutKnobs.spec.ts tests/thinkingMapLayoutOverrides.spec.ts \
+    tests/useKittyDesktopCanvasWakeStream.spec.ts tests/workbuddyAllMaps.spec.ts \
+    tests/commitVerifiedLocalDiagramMutation.spec.ts tests/diagramEditApply.spec.ts tests/diagramSessionIsolation.spec.ts
 
   log "Vitest (workshop reconnect + diagram meta + classroom)"
   npx vitest run tests/useWorkshopReconnect.spec.ts tests/mindmateDiagramMeta.spec.ts \
@@ -404,6 +428,8 @@ run_frontend() {
     tests/mindClassroomJobApi.spec.ts tests/warmupLectureTts.spec.ts \
     tests/classroomDiagramJob.spec.ts tests/zhihuiDiagramProgress.spec.ts \
     tests/unloadCanvasForLibrarySwitch.spec.ts \
+    tests/hierarchicalClipboard.spec.ts tests/hierarchicalClipboardCodec.spec.ts \
+    tests/canvasClipboardPaste.spec.ts \
     tests/llmResultsPersist.spec.ts tests/llmResultsPersistAudit.spec.ts \
     tests/llmResultsTeardown.spec.ts tests/diagramImportLlmSlots.spec.ts \
     tests/handdrawnImportManual.spec.ts tests/mindMapFileImport.spec.ts \
@@ -415,6 +441,7 @@ run_frontend() {
     tests/multiFlowTopicHandles.spec.ts \
     tests/useDiagramCanvasVueFlowUi.spec.ts \
     tests/mindMapFitChromeInsets.spec.ts \
+    tests/headlessExportSession.spec.ts \
     tests/thinkingMapsAutocompleteLayout.spec.ts \
     tests/mindMapTextWrap.spec.ts \
     tests/bubbleMapAttributeWrap.spec.ts \
@@ -470,11 +497,16 @@ run_frontend() {
     tests/trainingRoles.spec.ts tests/trainingTextBubbles.spec.ts \
     tests/trainingPlayControls.spec.ts tests/requiredTrainingGate.spec.ts tests/trainingFriendLine.spec.ts \
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
-    tests/mindmateWelcomeLayout.spec.ts \
     tests/mindmateHomeModeSwitch.spec.ts tests/recentHistory.spec.ts tests/sidebarNavIconMotion.spec.ts \
-    tests/myResourceLibrary.spec.ts tests/libraryMembership.spec.ts tests/saveMindmateClipToLibrary.spec.ts tests/saveMindmateReplyToLibrary.spec.ts tests/mindmateSharePairs.spec.ts tests/mindmateHiddenMessages.spec.ts tests/myLibraryListTime.spec.ts tests/mindMateStoreConversationRoute.spec.ts tests/orgPrivatization.spec.ts tests/persistWorksheetLibrarySave.spec.ts tests/adminCapabilities.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
+    tests/myResourceLibrary.spec.ts tests/libraryMembership.spec.ts tests/saveMindmateClipToLibrary.spec.ts tests/saveMindmateReplyToLibrary.spec.ts tests/mindmateSharePairs.spec.ts tests/mindmateHiddenMessages.spec.ts tests/myLibraryListTime.spec.ts tests/mindMateStoreConversationRoute.spec.ts tests/orgPrivatization.spec.ts tests/persistWorksheetLibrarySave.spec.ts tests/adminCapabilities.spec.ts tests/libraryCourseResources.spec.ts tests/courseResourceFolderPack.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
     tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \
     tests/libraryDiagramCopy.spec.ts tests/savedDiagramsDuplicate.spec.ts tests/displayedNodeFontSize.spec.ts \
+    tests/teacherBootPage.spec.ts \
+    tests/interactivePage.spec.ts tests/interactivePageLifecycle.spec.ts \
+    tests/interactivePageSkillImport.spec.ts tests/interactivePageStream.spec.ts \
+    tests/interactivePageStudio.spec.ts tests/teachingSkillPicker.spec.ts \
+    tests/teachingWorkspaceNavigation.spec.ts tests/settingsWorkbuddyPlugin.spec.ts \
+    tests/workbuddyCanvasCommands.spec.ts tests/workbuddyCanvasAck.spec.ts tests/workbuddyDiagramSpecific.spec.ts \
     tests/mindMateActiveThread.spec.ts \
     tests/mindmateSeminarLibrarySave.spec.ts \
     tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts tests/seminarDemo.spec.ts tests/seminarFaceChatDocument.spec.ts tests/seminarFaceChatLive.spec.ts tests/seminarFaceChatReview.spec.ts \

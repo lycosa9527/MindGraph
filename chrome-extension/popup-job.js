@@ -186,6 +186,9 @@
         if (videoInput) {
           videoInput.disabled = true;
         }
+        if (global.MindGraphGenerateAudienceLevel) {
+          global.MindGraphGenerateAudienceLevel.setBusy(true);
+        }
         syncTabs();
         return;
       }
@@ -197,6 +200,9 @@
       const videoInput = document.getElementById("generate-include-video");
       if (videoInput) {
         videoInput.disabled = false;
+      }
+      if (global.MindGraphGenerateAudienceLevel) {
+        global.MindGraphGenerateAudienceLevel.setBusy(false);
       }
       syncTabs();
       if (!status) {

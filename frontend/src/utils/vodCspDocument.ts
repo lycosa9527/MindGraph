@@ -3,6 +3,7 @@
  * TCPlayer then could not load tcsdk.com or reach the play hosts. A fresh document
  * carries data-mg-csp-vod when the policy allows those hosts.
  */
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 
 const RELOAD_KEY = 'mg-csp-vod-reload'
 
@@ -45,6 +46,9 @@ function clearReloadFlag(): void {
 
 export function maybeReloadForVodCsp(featureVod: boolean): void {
   if (typeof window === 'undefined') {
+    return
+  }
+  if (isMindgraphHeadlessExportSurface()) {
     return
   }
   const hasMarker = document.documentElement.dataset.mgCspVod === '1'

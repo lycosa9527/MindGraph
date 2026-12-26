@@ -61,7 +61,10 @@ watch(
 </script>
 
 <template>
-  <div class="school-activity-tab">
+  <div
+    class="school-activity-tab"
+    :data-school-dashboard-year="String(selectedYear)"
+  >
     <div class="school-activity-tab__toolbar">
       <label class="school-activity-tab__year">
         <span><I18nText k="admin.schoolActivity.year" /></span>

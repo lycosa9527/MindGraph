@@ -25,6 +25,7 @@ from . import (
     llm_control,
     organization_mobile_branding,
     organization_oauth,
+    organization_school_sso,
     organizations,
     performance,
     roles,
@@ -54,6 +55,7 @@ admin_router.include_router(activity_log.router)
 admin_router.include_router(organizations.router)
 admin_router.include_router(organization_mobile_branding.router)
 admin_router.include_router(organization_oauth.router)
+admin_router.include_router(organization_school_sso.router)
 admin_router.include_router(expert_school_binding.router)
 admin_router.include_router(invites.router)
 admin_router.include_router(roles.router)

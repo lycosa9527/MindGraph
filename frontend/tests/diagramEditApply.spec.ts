@@ -242,7 +242,7 @@ describe('diagramEditApply one-sentence canvas path', () => {
     )
   })
 
-  it('hub persist failure rolls back only when canvas is still that mutation', async () => {
+  it('hub persist failure keeps the painted canvas mutation', async () => {
     const store = topicOnlyMindmapStore()
     const beforeCount = store.data?.nodes.length ?? 0
     const sendAck = vi.fn()
@@ -271,7 +271,8 @@ describe('diagramEditApply one-sentence canvas path', () => {
 
     expect(result.verified).toBe(true)
     expect(result.hubPersistOk).toBe(false)
-    expect(store.data?.nodes.length).toBe(beforeCount)
+    expect(store.data?.nodes.length).toBeGreaterThan(beforeCount)
+    expect(store.data?.nodes.some((node) => node.text === 'DIY')).toBe(true)
     expect(sendAck).toHaveBeenCalledWith(
       expect.objectContaining({
         verified: true,

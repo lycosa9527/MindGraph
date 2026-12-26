@@ -18,6 +18,7 @@ import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { effectiveCanvasInputMode } from '@/config/canvasInputMode'
 import { mindMapControlScale } from '@/config/mindMapEBlackboard'
 import { MIND_MAP_GEOMETRY, resolveMindMapTopicBorderColor } from '@/config/mindMapGeometry'
+import { readMindMapLayoutForMeasure } from '@/config/mindMapLayoutOverrides'
 import { isMindMapPathCollapsed, mindMapDescendantCount } from '@/stores/diagram/mindMapCollapse'
 import { useUIStore } from '@/stores/ui'
 import { mindMapNodeSide } from '@/utils/mindMapLocation'
@@ -286,7 +287,7 @@ onUnmounted(() => {
           :x2="lineEndX(handle)"
           :y2="handle.top"
           :stroke="handle.strokeColor"
-          :stroke-width="MIND_MAP_GEOMETRY.edgeStrokeWidth"
+          :stroke-width="readMindMapLayoutForMeasure().edgeStrokeWidth"
           :stroke-opacity="MIND_MAP_GEOMETRY.edgeStrokeOpacity"
           stroke-linecap="round"
         />

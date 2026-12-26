@@ -8,12 +8,10 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 import { Delete } from '@element-plus/icons-vue'
 
-import { TrendingUp } from '@lucide/vue'
 import type { Chart as ChartInstance } from 'chart.js'
 
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
-import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
@@ -61,6 +59,7 @@ import AdminOrgActivityTab from './AdminOrgActivityTab.vue'
 import AdminSchoolDifySettings from './AdminSchoolDifySettings.vue'
 import AdminSchoolMindBotTab from './AdminSchoolMindBotTab.vue'
 import AdminSchoolOrgGeneralTab from './AdminSchoolOrgGeneralTab.vue'
+import AdminSchoolSsoSettings from './AdminSchoolSsoSettings.vue'
 import AdminSchoolTeachersTab from './AdminSchoolTeachersTab.vue'
 import AdminSchoolTokenUsageTab from './AdminSchoolTokenUsageTab.vue'
 import AdminUserActivityTab from './AdminUserActivityTab.vue'
@@ -75,6 +74,7 @@ type SchoolDialogTab =
   | 'mindbot_dingtalk'
   | 'mindbot_log'
   | 'mindbot_monitor'
+  | 'sso'
   | 'general'
 
 type UserDialogTab = 'usage' | 'activity'
@@ -173,6 +173,7 @@ const showMindbotSchoolTabs = computed(
 )
 
 const orgGeneralTabRef = ref<InstanceType<typeof AdminSchoolOrgGeneralTab> | null>(null)
+const orgSsoTabRef = ref<InstanceType<typeof AdminSchoolSsoSettings> | null>(null)
 
 function resolveInitialSchoolTab(): SchoolDialogTab {
   const requested = props.initialSchoolTab ?? 'usage'
@@ -466,7 +467,7 @@ async function renderChart(data: {
     inputLabel: t('admin.inputTokens'),
     outputLabel: t('admin.outputTokens'),
     existingInstance: chartInstance,
-    colorScheme: props.type === 'org' ? 'dark' : 'light',
+    colorScheme: 'dark',
   })
   chartInstance = result.instance
   chartHasData.value = result.hasData
@@ -1007,6 +1008,23 @@ onBeforeUnmount(() => {
           </el-tab-pane>
           <el-tab-pane
             v-if="showSchoolSettingsTabs"
+            name="sso"
+            lazy
+          >
+            <template #label>
+              <I18nText k="admin.schoolModal.tabSso" />
+            </template>
+            <AdminSchoolSsoSettings
+              v-if="orgId"
+              ref="orgSsoTabRef"
+              :org-id="orgId"
+              :read-only="orgGeneralReadOnly"
+              :active="schoolDialogTab === 'sso'"
+              @saved="emit('refresh')"
+            />
+          </el-tab-pane>
+          <el-tab-pane
+            v-if="showSchoolSettingsTabs"
             name="general"
             lazy
           >
@@ -1081,7 +1099,16 @@ onBeforeUnmount(() => {
           class="flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end sm:flex-wrap sm:ml-auto"
         >
           <el-button
-            v-if="
+            v-if="schoolDialogTab === 'sso' && orgId && canEditOrgGeneral"
+            type="primary"
+            class="mindbot-pill mindbot-pill--footer-save w-full sm:w-auto"
+            :loading="orgSsoTabRef?.saving"
+            @click="orgSsoTabRef?.saveConfig()"
+          >
+            <I18nText k="admin.save" />
+          </el-button>
+          <el-button
+            v-else-if="
               schoolDialogTab === 'general' && orgId && (canEditOrgGeneral || canEditExpertBindings)
             "
             type="primary"
@@ -1139,76 +1166,97 @@ onBeforeUnmount(() => {
     </template>
   </el-dialog>
 
-  <SwissGlassDialog
+  <el-dialog
     v-else
     :model-value="visible"
-    :ribbon="t('swissGlass.hero.adminTrend.ribbon')"
-    ribbon-key="swissGlass.hero.adminTrend.ribbon"
-    :title="t('swissGlass.hero.adminTrend.title')"
-    title-key="swissGlass.hero.adminTrend.title"
-    :line1="t('swissGlass.hero.adminTrend.line1')"
-    line1-key="swissGlass.hero.adminTrend.line1"
-    :line2="userName"
-    :icon="TrendingUp"
+    class="school-settings-dialog mindbot-settings-dialog mindbot-swiss-dialog admin-geek-trend-dialog admin-user-trend-dialog"
     width="min(760px, 94vw)"
-    dialog-class="admin-user-trend-swiss school-settings-dialog"
+    destroy-on-close
+    append-to-body
+    align-center
+    modal-class="mindbot-swiss-backdrop"
+    :show-close="true"
     @update:model-value="(v: boolean) => emit('update:visible', v)"
     @close="handleClose"
   >
-    <div class="admin-user-trend-swiss__stack">
-      <div
-        class="admin-swiss-segmented admin-swiss-segmented--block"
-        role="radiogroup"
-        :aria-label="t('admin.trendUserTokens')"
-      >
-        <button
-          v-for="opt in userDialogTabOptions"
-          :key="opt.value"
-          type="button"
-          role="radio"
-          class="admin-swiss-segment"
-          :class="{ 'is-active': userDialogTab === opt.value }"
-          :aria-checked="userDialogTab === opt.value"
-          @click="userDialogTab = opt.value"
+    <template #header>
+      <div class="mindbot-swiss-header mindbot-config-header">
+        <span class="mindbot-swiss-header__glyph">◇</span>
+        <span class="mindbot-swiss-header__title"><I18nText k="admin.trendUserTokens" /></span>
+        <span
+          v-if="userName"
+          class="mindbot-swiss-header__divider"
+          aria-hidden="true"
+          >·</span
         >
-          <I18nText :k="opt.labelKey" />
-        </button>
+        <span
+          v-if="userName"
+          class="mindbot-swiss-header__note"
+          >{{ userName }}</span
+        >
       </div>
-      <AdminUserTokenUsageTab
-        v-show="userDialogTab === 'usage'"
-        ref="userTokenTabRef"
-        class="user-trend-dialog-pane"
-        :chart-loading="chartLoading"
-        :chart-has-data="chartHasData"
-        :period="period"
-        :period-cards="periodCards"
-        @switchPeriod="switchPeriod"
+    </template>
+    <div class="mindbot-config-body">
+      <div
+        class="mindbot-config-scanlines"
+        aria-hidden="true"
       />
-      <AdminUserActivityTab
-        v-if="userDialogTab === 'activity'"
-        class="user-trend-dialog-pane"
-        :user-id="userId"
-        :can-load="visible && userDialogTab === 'activity'"
-      />
+      <div class="mindbot-swiss-form-wrap admin-user-trend-stack">
+        <div
+          class="admin-swiss-segmented admin-swiss-segmented--block"
+          role="radiogroup"
+          :aria-label="t('admin.trendUserTokens')"
+        >
+          <button
+            v-for="opt in userDialogTabOptions"
+            :key="opt.value"
+            type="button"
+            role="radio"
+            class="admin-swiss-segment"
+            :class="{ 'is-active': userDialogTab === opt.value }"
+            :aria-checked="userDialogTab === opt.value"
+            @click="userDialogTab = opt.value"
+          >
+            <I18nText :k="opt.labelKey" />
+          </button>
+        </div>
+        <AdminUserTokenUsageTab
+          v-show="userDialogTab === 'usage'"
+          ref="userTokenTabRef"
+          class="user-trend-dialog-pane"
+          :chart-loading="chartLoading"
+          :chart-has-data="chartHasData"
+          :period="period"
+          :period-cards="periodCards"
+          @switchPeriod="switchPeriod"
+        />
+        <AdminUserActivityTab
+          v-if="userDialogTab === 'activity'"
+          class="user-trend-dialog-pane"
+          :user-id="userId"
+          :can-load="visible && userDialogTab === 'activity'"
+        />
+      </div>
     </div>
     <template #footer>
-      <div class="swiss-glass-footer">
+      <div class="mindbot-swiss-footer">
         <button
           type="button"
-          class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary min-w-22"
+          class="mindbot-swiss-footer__close"
           @click="close"
         >
           <I18nText k="common.close" />
         </button>
       </div>
     </template>
-  </SwissGlassDialog>
+  </el-dialog>
 </template>
 
 <style>
 @import '@/styles/admin-mindbot-swiss-dialog-chrome.css';
 @import '@/styles/admin-school-modal-content.css';
-@import '@/styles/admin-user-trend-swiss.css';
+@import '@/styles/admin-swiss-segmented.css';
+@import '@/styles/admin-geek-trend-dialog.css';
 
 @media (max-width: 640px) {
   .el-dialog.school-settings-dialog.mindbot-swiss-dialog {

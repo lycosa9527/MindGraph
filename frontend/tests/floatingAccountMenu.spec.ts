@@ -36,6 +36,8 @@ describe('floating account menu', () => {
 
   it('opens one Settings dialog from the user chip', () => {
     const footer = readSrc('src/components/sidebar/AppSidebarAccountFooter.vue')
+    expect(footer).not.toContain('mindgraphLanding.import')
+    expect(footer).not.toContain('triggerImport')
     expect(footer).toContain('k="sidebar.settings"')
     expect(footer).not.toContain('k="sidebar.languageSettings"')
     expect(footer).not.toContain('k="auth.accountInfo"')

@@ -1,5 +1,5 @@
 /**
- * Local MindMate collab session tracking (sidebar rejoin list).
+ * Local MindMate collab session tracking for join, leave, and teardown.
  *
  * Persisted in localStorage so public (network) rooms survive tab refresh.
  */
@@ -7,8 +7,6 @@
 export const LOCAL_MINDMATE_COLLAB_SESSIONS_KEY = 'mindmate_seminar_recent_sessions'
 export const MINDMATE_COLLAB_ENDED_CODES_KEY = 'mindmate_seminar_recently_ended'
 export const MINDMATE_COLLAB_UNJOINABLE_CODES_KEY = 'mindmate_seminar_unjoinable_codes'
-export const MINDMATE_COLLAB_SESSIONS_CHANGED_EVENT = 'mindmate-seminar-sessions-changed'
-export const MINDMATE_COLLAB_SESSION_REMOVED_EVENT = 'mindmate-seminar-session-removed'
 
 const ENDED_CODE_TTL_MS = 15_000
 const UNJOINABLE_CODE_TTL_MS = 24 * 60 * 60 * 1000
@@ -137,15 +135,15 @@ function hydrateUnjoinableCodesFromStorage(): void {
 }
 
 /**
- * Hide this invite code from the sidebar until a later status check says it is live.
- * A failed join used to fall out of the 15s ended window and the list put the row back.
+ * Remember a failed join so this invite code is not tracked again yet.
+ * A failed join used to fall out of the 15s ended window and get re-tracked.
  */
 export function markMindmateSeminarCodeUnjoinable(code: string): void {
   unjoinableCodes.set(normalizeMindmateSeminarCode(code), Date.now())
   persistUnjoinableCodes()
 }
 
-/** Allow the sidebar to show this invite code again. */
+/** Allow this invite code to be tracked again. */
 export function clearMindmateSeminarCodeUnjoinable(code: string): void {
   hydrateUnjoinableCodesFromStorage()
   if (!unjoinableCodes.delete(normalizeMindmateSeminarCode(code))) {
@@ -154,7 +152,7 @@ export function clearMindmateSeminarCodeUnjoinable(code: string): void {
   persistUnjoinableCodes()
 }
 
-/** True when opening this code recently failed and it must not be listed again yet. */
+/** True when opening this code recently failed and it must not be tracked again yet. */
 export function isMindmateSeminarCodeUnjoinable(code: string): boolean {
   hydrateUnjoinableCodesFromStorage()
   const key = normalizeMindmateSeminarCode(code)
@@ -174,29 +172,8 @@ export interface LocalMindmateSeminarSession {
   session_id: string
   code: string
   title: string
-  owner_name?: string | null
   owner_user_id?: number
-  participant_count?: number
   visibility?: string
-  /** Display-only: network room or multi-org roster. */
-  cross_school?: boolean
-  expires_at?: string | null
-  live?: boolean
-}
-
-/** Effective chrome label: cross-school when network or multi-org members. */
-export function seminarRowIsCrossSchool(session: {
-  visibility?: string
-  cross_school?: boolean
-}): boolean {
-  return session.visibility === 'network' || Boolean(session.cross_school)
-}
-
-function notifySessionsChanged(): void {
-  if (typeof window === 'undefined') {
-    return
-  }
-  window.dispatchEvent(new CustomEvent(MINDMATE_COLLAB_SESSIONS_CHANGED_EVENT))
 }
 
 function migrateLegacySessionStorage(): void {
@@ -248,27 +225,9 @@ export function persistLocalMindmateSeminarSessions(rows: LocalMindmateSeminarSe
       return
     }
     localStorage.setItem(LOCAL_MINDMATE_COLLAB_SESSIONS_KEY, next)
-    notifySessionsChanged()
   } catch {
     // quota exceeded or private browsing — skip persist
   }
-}
-
-export function mergeMindmateSeminarSessionLists<T extends { code: string }>(
-  orgSessions: T[],
-  localSessions: T[]
-): T[] {
-  const byCode = new Map<string, T>()
-  for (const row of orgSessions) {
-    byCode.set(normalizeMindmateSeminarCode(row.code), row)
-  }
-  for (const row of localSessions) {
-    const key = normalizeMindmateSeminarCode(row.code)
-    if (!byCode.has(key)) {
-      byCode.set(key, row)
-    }
-  }
-  return Array.from(byCode.values())
 }
 
 function isSameTrackedSession(
@@ -289,22 +248,6 @@ export function trackLocalMindmateSeminarSession(row: LocalMindmateSeminarSessio
   const existing = loadLocalMindmateSeminarSessions()
   const current = existing.find((item) => normalizeMindmateSeminarCode(item.code) === key)
   if (current && isSameTrackedSession(current, row)) {
-    const liveChanged = row.live !== undefined && row.live !== current.live
-    const expiryChanged = row.expires_at !== undefined && row.expires_at !== current.expires_at
-    if (!liveChanged && !expiryChanged) {
-      return
-    }
-    const next = existing.map((item) => {
-      if (normalizeMindmateSeminarCode(item.code) !== key) {
-        return item
-      }
-      return {
-        ...item,
-        ...(liveChanged ? { live: row.live } : {}),
-        ...(expiryChanged ? { expires_at: row.expires_at } : {}),
-      }
-    })
-    persistLocalMindmateSeminarSessions(next)
     return
   }
   const next = [row, ...existing.filter((item) => normalizeMindmateSeminarCode(item.code) !== key)]

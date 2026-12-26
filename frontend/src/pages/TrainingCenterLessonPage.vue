@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import CoursePlayer from '@/components/trainingCenter/CoursePlayer.vue'
 import { type CenterCourse, fetchTrainingProgram } from '@/utils/trainingCenterApi'
-import type { LessonUpdate } from '@/utils/trainingCenterProgress'
+import { type LessonUpdate, learnerLessons } from '@/utils/trainingCenterProgress'
 
 const route = useRoute()
 const router = useRouter()
@@ -16,6 +16,7 @@ const lessonId = computed(() => {
   const raw = route.params.lessonId
   return typeof raw === 'string' ? raw : ''
 })
+const siblings = computed(() => (course.value ? learnerLessons(course.value, lessonId.value) : []))
 
 watch(
   [lessonId, restores],
@@ -51,7 +52,12 @@ function updateProgress(id: string, result: LessonUpdate): void {
 }
 
 function back(): void {
-  void router.push({ path: '/certification/courses', query: { course: course.value?.id } })
+  // A lesson can play even when the separate syllabus request fails or is still pending.
+  const id = course.value?.id ?? router.options.history.state.courseId
+  void router.push({
+    path: '/certification/courses',
+    query: { course: typeof id === 'string' ? id : undefined },
+  })
 }
 </script>
 
@@ -60,6 +66,7 @@ function back(): void {
     <div
       :key="lessonId"
       class="course-space"
+      data-theme="Udacity"
       tabindex="0"
     >
       <div class="course-shell classroom-shell">
@@ -67,7 +74,8 @@ function back(): void {
           v-if="lessonId"
           :key="lessonId"
           :lesson-id="lessonId"
-          :siblings="course?.lessons"
+          :course-id="course?.id"
+          :siblings="siblings"
           @progress="updateProgress"
           @restore="restores++"
           @back="back"

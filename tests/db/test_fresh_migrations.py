@@ -48,6 +48,7 @@ from services.online_collab.core.online_collab_manager_access import get_online_
 from services.online_collab.redis import online_collab_redis_keys as keys
 from services.online_collab.redis import redis8_features
 from services.online_collab.spec import online_collab_live_spec_ops as live
+from services.online_collab.spec import online_collab_live_spec_persist as persist
 from services.redis import redis_async_ops, redis_token_buffer
 from services.redis.cache import redis_cache_loader, redis_diagram_cache, redis_org_cache, redis_user_cache
 from tests.db.repair_knowledge_space_user_unique import exercise_missing_knowledge_space_user_unique
@@ -170,8 +171,8 @@ async def _verify_expired_workshop(diagram_id: str, user_id: int) -> None:
     """Exercise real RedisJSON, PostgreSQL row locks and the expired-room final save."""
     async with isolated_redis(redisjson=True) as redis:
         with (
-            patch.object(live, "get_async_redis", return_value=redis),
-            patch.object(live, "tdigest_record_latency", AsyncMock()),
+            patch.object(persist, "get_async_redis", return_value=redis),
+            patch.object(persist, "tdigest_record_latency", AsyncMock()),
             patch.object(redis8_features, "get_async_redis", return_value=redis),
             patch.object(online_collab_manager, "get_async_redis", return_value=redis),
             patch.object(online_collab_join, "get_async_redis", return_value=redis),

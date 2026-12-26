@@ -34,6 +34,19 @@ describe('handdrawn import manual draft', () => {
       topic: '露和霜',
       children: [{ text: '课程定位', children: [{ text: '学科：科学' }] }],
     })
+
+    const airplaneDraft = draftFromSpec('mindmap', {
+      topic: '飞机为什么能飞',
+      children: [
+        { text: '升力机制', children: [{ text: '伯努利原理' }, { text: '牛顿第三定律' }] },
+        { text: '机翼几何与参数', children: [{ text: '迎角' }] },
+      ],
+    })
+    if (!airplaneDraft) throw new Error('airplane mind map draft missing')
+    expect(airplaneDraft.topic).toBe('飞机为什么能飞')
+    expect(airplaneDraft.outline).toBe(
+      '升力机制\n  伯努利原理\n  牛顿第三定律\n机翼几何与参数\n  迎角'
+    )
   })
 
   it('keeps the text when the confirmed type changes', () => {

@@ -49,6 +49,10 @@ describe('RESOURCE_FILTERS', () => {
   it('puts diagrams immediately after all', () => {
     expect(RESOURCE_FILTERS.slice(0, 2)).toEqual(['all', 'diagram'])
   })
+
+  it('puts AI course resources immediately after diagrams', () => {
+    expect(RESOURCE_FILTERS[2]).toBe('course_resource')
+  })
 })
 
 describe('sortResourcesByTime', () => {

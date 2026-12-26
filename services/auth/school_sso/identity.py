@@ -6,7 +6,7 @@ import hashlib
 import logging
 import secrets
 from datetime import UTC, datetime
-from typing import Optional, cast
+from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -14,13 +14,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import Organization, User
 from models.domain.school_sso import SchoolSsoIdentity
-from services.auth.school_sso.registry import get_school_sso_adapter
+from services.auth.school_sso.org_config import school_org_available
+from services.auth.school_sso.registry import get_school_sso_adapter, school_sso_slugs
 from services.auth.school_sso.types import SchoolSsoProfile
 from services.redis.cache.redis_org_cache import org_cache
 from services.redis.cache.redis_user_cache import user_cache
 from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth import hash_password
-from utils.auth.org_subscription import is_org_subscription_expired
 from utils.invitations import generate_invitation_code
 
 logger = logging.getLogger(__name__)
@@ -84,100 +84,83 @@ async def _resolve_org(db: AsyncSession, profile: SchoolSsoProfile) -> Optional[
         raise
 
 
-async def provision_school_sso_user(db: AsyncSession, profile: SchoolSsoProfile) -> Optional[User]:
-    """Return the local user for this school subject, creating org and account as needed."""
-    org = await _resolve_org(db, profile)
-    if org is None:
-        return None
-    if not cast(bool, getattr(org, "is_active", True)):
-        logger.warning("School SSO blocked: organization %s is locked", org.code)
-        return None
-    if is_org_subscription_expired(org):
-        logger.warning("School SSO blocked: organization %s subscription expired", org.code)
-        return None
+def oauth_identity_key(org_id: int) -> str:
+    """One OAuth registration per organization; '_' cannot occur in a public slug."""
+    return f"org_{org_id}"
 
-    identity_result = await db.execute(
-        select(SchoolSsoIdentity).where(
-            SchoolSsoIdentity.school == profile.school,
-            SchoolSsoIdentity.subject == profile.subject,
-        )
-    )
-    identity = identity_result.scalar_one_or_none()
-    user: Optional[User] = None
+
+async def _bind_user(
+    db: AsyncSession, profile: SchoolSsoProfile, org_id: int, identity: SchoolSsoIdentity | None
+) -> User | None:
+    """Persist the user and binding together. A phone alone is not an OAuth identity."""
+    adapter = get_school_sso_adapter(profile.school)
+    provider = adapter.slug if adapter else oauth_identity_key(org_id)
+    display_name = (profile.display_name.strip() or profile.org_name)[:100]
+    user = None
     if identity is not None:
-        user_result = await db.execute(select(User).where(User.id == identity.user_id))
-        user = user_result.scalar_one_or_none()
-
+        user = await db.get(User, identity.user_id)
+        if user is None:
+            return None
+    elif adapter and adapter.find_legacy_user:
+        user = await adapter.find_legacy_user(db, profile.subject)
     if user is None:
-        adapter = get_school_sso_adapter(profile.school)
-        if adapter is not None and adapter.find_legacy_user is not None:
-            user = await adapter.find_legacy_user(db, profile.subject)
-
-    phone = school_sso_phone(profile.school, profile.subject)
-    if user is None:
-        phone_result = await db.execute(select(User).where(User.phone == phone))
-        user = phone_result.scalar_one_or_none()
-
-    display_name = (profile.display_name or "").strip() or profile.org_name
-    if user is None:
-        try:
-            user = User(
-                phone=phone,
-                password_hash=hash_password(secrets.token_urlsafe(32)),
-                name=display_name[:100],
-                organization_id=org.id,
-                created_at=datetime.now(UTC),
-            )
-            db.add(user)
-            await db.commit()
-            await db.refresh(user)
-            logger.info("Created school SSO user school=%s subject=%s", profile.school, profile.subject)
-            try:
-                await user_cache.cache_user(user)
-            except REDIS_ERRORS as cache_err:
-                logger.warning("Failed to cache school SSO user: %s", cache_err)
-        except IntegrityError:
-            await db.rollback()
-            phone_result = await db.execute(select(User).where(User.phone == phone))
-            user = phone_result.scalar_one_or_none()
-            if user is None:
-                logger.error("School SSO: could not create or reuse subject %s", profile.subject)
-                return None
-        except DATABASE_ERRORS:
-            await db.rollback()
-            raise
-    elif display_name and (not (user.name or "").strip() or user.name == profile.org_name):
-        user.name = display_name[:100]
+        user = User(
+            phone=school_sso_phone(provider, profile.subject),
+            password_hash=hash_password(secrets.token_urlsafe(32)),
+            name=display_name,
+            organization_id=org_id,
+        )
+        db.add(user)
+        await db.flush()
+    elif user.organization_id != org_id:
+        logger.warning("School SSO organization mismatch for user=%s", user.id)
+        return None
+    elif not (user.name or "").strip() or user.name == profile.org_name:
+        user.name = display_name
 
     if identity is None:
-        identity = SchoolSsoIdentity(
-            school=profile.school,
-            subject=profile.subject,
-            user_id=int(user.id),
-            organization_id=int(org.id),
-            display_name=display_name[:100] if display_name else None,
-            last_login_at=datetime.now(UTC),
-        )
+        identity = SchoolSsoIdentity(subject=profile.subject, user_id=user.id, organization_id=org_id)
         db.add(identity)
+    identity.school = provider
+    identity.last_login_at = datetime.now(UTC)
+    identity.display_name = display_name
+    await db.commit()
+    await db.refresh(user)
+    return user
+
+
+async def provision_school_sso_user(db: AsyncSession, profile: SchoolSsoProfile) -> User | None:
+    """Upgrade a unique legacy slug binding in place, never merge ambiguous accounts."""
+    org = await _resolve_org(db, profile)
+    if org is None or not school_org_available(org):
+        return None
+    org_id = org.id
+    query = select(SchoolSsoIdentity).where(
+        SchoolSsoIdentity.organization_id == org_id,
+        SchoolSsoIdentity.subject == profile.subject,
+    )
+    if profile.school in school_sso_slugs():
+        query = query.where(SchoolSsoIdentity.school == profile.school)
     else:
-        identity.last_login_at = datetime.now(UTC)
-        if display_name:
-            identity.display_name = display_name[:100]
+        # All pre-migration OAuth rows used the editable slug, including yannan.
+        query = query.where(SchoolSsoIdentity.school.not_in(school_sso_slugs()))
+    matches = (await db.scalars(query.limit(2))).all()
+    if len(matches) > 1:
+        logger.error("Ambiguous school SSO identities for organization=%s", org_id)
+        return None
     try:
-        await db.commit()
-        await db.refresh(user)
+        user = await _bind_user(db, profile, org_id, matches[0] if matches else None)
     except IntegrityError:
         await db.rollback()
-        identity_result = await db.execute(
-            select(SchoolSsoIdentity).where(
-                SchoolSsoIdentity.school == profile.school,
-                SchoolSsoIdentity.subject == profile.subject,
-            )
-        )
-        identity = identity_result.scalar_one_or_none()
-        if identity is None:
-            logger.error("School SSO: identity race lost for %s/%s", profile.school, profile.subject)
+        # Concurrent first login: only the committed binding can identify the winner.
+        winner = (await db.scalars(query)).one_or_none()
+        if winner is None:
             return None
-        user_result = await db.execute(select(User).where(User.id == identity.user_id))
-        user = user_result.scalar_one_or_none()
+        user = await db.get(User, winner.user_id)
+        return user if user and user.organization_id == org_id else None
+    if user is not None:
+        try:
+            await user_cache.cache_user(user)
+        except REDIS_ERRORS as cache_err:
+            logger.warning("Failed to cache school SSO user: %s", cache_err)
     return user

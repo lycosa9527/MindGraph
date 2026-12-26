@@ -49,6 +49,7 @@ const props = withDefaults(
     draggable?: boolean
     sheetActions?: boolean
     clipActions?: boolean
+    courseActions?: boolean
     diagramType?: string
     showCopy?: boolean
     typeLabel?: string
@@ -60,6 +61,7 @@ const props = withDefaults(
     draggable: false,
     sheetActions: false,
     clipActions: false,
+    courseActions: false,
     diagramType: '',
     showCopy: false,
     typeLabel: '',
@@ -101,6 +103,9 @@ const listType = computed(() => {
   if (props.kind === 'conversation_clip') {
     return t('sidebar.resource.conversationClip')
   }
+  if (props.kind === 'course_resource') {
+    return t('sidebar.resource.courseResource')
+  }
   if (props.kind === 'seminar') {
     return t('sidebar.resource.seminar')
   }
@@ -134,7 +139,7 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
           >{{ props.iconLabel }}</span
         >
         <FileText
-          v-else-if="props.kind === 'learning_sheet'"
+          v-else-if="props.kind === 'learning_sheet' || props.kind === 'course_resource'"
           :size="markSize"
           trigger="none"
         />
@@ -194,7 +199,7 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
       <ElDropdown
         v-else-if="props.canManage"
         trigger="click"
-        popper-class="library-conversation-card-menu"
+        popper-class="user-dropdown-popper library-conversation-card-menu"
         @command="(command: string) => emit('command', command)"
         @click.stop
       >
@@ -219,6 +224,46 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
             <template v-else-if="props.clipActions">
               <ElDropdownItem command="rename">
                 <I18nText k="sidebar.actions.rename" />
+              </ElDropdownItem>
+              <ElDropdownItem command="delete">
+                <I18nText k="sidebar.actions.delete" />
+              </ElDropdownItem>
+            </template>
+            <template v-else-if="props.courseActions">
+              <ElDropdownItem command="copy-link">
+                <I18nText k="sidebar.resource.courseResourceCopyLink" />
+              </ElDropdownItem>
+              <ElDropdownItem command="rename">
+                <I18nText k="sidebar.actions.rename" />
+              </ElDropdownItem>
+              <ElDropdownItem class="conversation-submenu-item">
+                <ElDropdown
+                  trigger="hover"
+                  placement="right-start"
+                  popper-class="user-dropdown-popper library-conversation-card-menu"
+                  @command="(command: string) => emit('command', command)"
+                >
+                  <span
+                    class="conversation-submenu-trigger"
+                    @click.stop
+                  >
+                    <span><I18nText k="sidebar.resource.courseResourceReplace" /></span>
+                    <ChevronRight
+                      :size="14"
+                      class="conversation-submenu-caret"
+                    />
+                  </span>
+                  <template #dropdown>
+                    <ElDropdownMenu>
+                      <ElDropdownItem command="replace">
+                        <I18nText k="sidebar.resource.courseResourcePickFile" />
+                      </ElDropdownItem>
+                      <ElDropdownItem command="replace-folder">
+                        <I18nText k="sidebar.resource.courseResourcePickFolder" />
+                      </ElDropdownItem>
+                    </ElDropdownMenu>
+                  </template>
+                </ElDropdown>
               </ElDropdownItem>
               <ElDropdownItem command="delete">
                 <I18nText k="sidebar.actions.delete" />
@@ -256,7 +301,7 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
                 <ElDropdown
                   trigger="hover"
                   placement="right-start"
-                  popper-class="library-conversation-card-menu"
+                  popper-class="user-dropdown-popper library-conversation-card-menu"
                   @command="(command: string) => emit('command', command)"
                 >
                   <span
@@ -352,7 +397,8 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
 }
 
 .my-library-card-icon.is-diagram,
-.my-library-card-icon.is-learning_sheet {
+.my-library-card-icon.is-learning_sheet,
+.my-library-card-icon.is-course_resource {
   color: #2563eb;
 }
 
@@ -405,14 +451,14 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
   flex-shrink: 0;
   border: 0;
   border-radius: 999px;
-  background: #f3f4f6;
-  color: #9ca3af;
+  background: #f5f5f4;
+  color: #78716c;
   cursor: pointer;
 }
 
 .my-library-card-more:hover {
-  background: #e5e7eb;
-  color: #4b5563;
+  background: #e7e5e4;
+  color: #1c1917;
 }
 
 .my-library-card.is-list {
@@ -529,8 +575,9 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
 </style>
 
 <style>
-.library-conversation-card-menu .conversation-submenu-item {
-  padding: 0;
+.library-conversation-card-menu.user-dropdown-popper
+  .el-dropdown-menu__item.conversation-submenu-item {
+  padding: 0 !important;
 }
 
 .library-conversation-card-menu .conversation-submenu-item .el-dropdown,
@@ -545,8 +592,8 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
   gap: 8px;
   box-sizing: border-box;
   width: 100%;
-  padding: 5px 16px;
-  line-height: 22px;
+  padding: 8px 14px;
+  line-height: 1.4;
 }
 
 .library-conversation-card-menu .conversation-submenu-caret {

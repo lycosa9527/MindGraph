@@ -59,9 +59,17 @@ describe("mind map video option", () => {
     expect(option).toContain("response.transcribable === true");
     expect(lesson).toContain("result.saveAudioUrl || result.saveVideoUrl");
     expect(lesson).toContain('form.append("purpose", "transcript")');
+    const mindmap = fs.readFileSync(path.join(extensionRoot, "capture/video-mindmap.js"), "utf8");
+    expect(mindmap).toContain("lesson.soundtrackForAudio");
+    expect(lesson).toContain("soundtrackForAudio");
     const generate = fs.readFileSync(path.join(extensionRoot, "generate-mindmap.js"), "utf8");
     const sharedSrc = fs.readFileSync(path.join(extensionRoot, "shared-mindgraph.js"), "utf8");
     expect(generate).toContain('source_kind: "video"');
     expect(sharedSrc).toContain('body.source_kind = "video"');
+    expect(generate).toContain("withServiceWorkerKeepAlive");
+    const popup = fs.readFileSync(path.join(extensionRoot, "popup.js"), "utf8");
+    expect(popup).toContain("errGeneratePortDisconnected");
+    expect(background).toContain("withServiceWorkerKeepAlive");
+    expect(lesson).toContain("withServiceWorkerKeepAlive");
   });
 });

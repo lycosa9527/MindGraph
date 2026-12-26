@@ -9,17 +9,20 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.settings import config
 from models.domain.markets import MarketOrder
+from services.admin.db_restore_gate import DatabaseRestoreInProgress, is_db_restore_in_progress
 from services.markets.alipay_common import utc_now_naive
 from services.markets.alipay_settings import load_alipay_config
 from services.markets.alipay_trade_query import query_trade_by_out_trade_no
 from services.markets.notify_process import fulfill_pending_order_from_query
 from services.utils.error_types import DATABASE_ERRORS
+from services.utils.infra_outage_log import log_database_loop_failure, log_transient_recovery
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
 _BATCH_SIZE = 8
 _RETRY_DELAY = timedelta(minutes=3)
 _REVIEW_AFTER = timedelta(hours=24)
+_OUTAGE_KEY = "markets.reconciliation"
 
 
 async def _claim_due_orders(
@@ -96,7 +99,23 @@ async def run_payment_reconciliation() -> None:
         await asyncio.sleep(30)
         if not (config.FEATURE_MARKETS or config.FEATURE_THINKING_COINS):
             continue
+        if is_db_restore_in_progress():
+            continue
         try:
             await reconcile_batch()
-        except DATABASE_ERRORS:
-            logger.exception("[Markets] Reconciliation batch failed")
+        except DatabaseRestoreInProgress:
+            continue
+        except DATABASE_ERRORS as exc:
+            log_database_loop_failure(
+                logger,
+                _OUTAGE_KEY,
+                "[Markets] Reconciliation deferred; database unreachable",
+                "[Markets] Reconciliation batch failed",
+                exc,
+            )
+        else:
+            log_transient_recovery(
+                logger,
+                _OUTAGE_KEY,
+                "[Markets] Reconciliation recovered",
+            )

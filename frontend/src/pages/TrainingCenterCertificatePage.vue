@@ -70,7 +70,10 @@ onMounted(() => {
 
 <template>
   <div class="min-h-0 flex-1">
-    <div class="course-space">
+    <div
+      class="course-space"
+      data-theme="Udacity"
+    >
       <div class="course-shell">
         <header class="course-heading">
           <h1><I18nText k="trainingCenter.certificateTitle" /></h1>

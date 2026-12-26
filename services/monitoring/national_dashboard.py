@@ -29,7 +29,10 @@ from services.auth.china_geo import (
     normalize_province_name,
 )
 from utils.auth.mindbot_token_stats import aggregate_mindbot_token_totals
-from utils.auth.token_stats_queries import get_beijing_today_start_utc
+from utils.auth.token_stats_queries import (
+    get_beijing_today_start_utc,
+    token_usage_excluding_mindbot_copy,
+)
 
 LocationRecord = Mapping[str, Any]
 ActiveUser = Mapping[str, Any]
@@ -219,7 +222,7 @@ async def query_token_totals(db: AsyncSession) -> Tuple[int, int]:
                 )
             ).label("today_tokens"),
             sa_sum(TokenUsage.total_tokens).label("total_tokens"),
-        ).where(TokenUsage.success)
+        ).where(TokenUsage.success, token_usage_excluding_mindbot_copy())
     )
     token_row = token_stats_result.one_or_none()
     tokens_today = int(token_row.today_tokens or 0) if token_row else 0

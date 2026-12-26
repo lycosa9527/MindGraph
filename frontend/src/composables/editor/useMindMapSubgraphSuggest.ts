@@ -243,8 +243,11 @@ async function applyGeneratedSubgraphBranches(options: {
       sendAck: kittySession.getMutationAckSender() ?? undefined,
     })
     applied = commit.applied
-    verifiedPersistOk = commit.verified === true && commit.hubPersistOk !== false
+    verifiedPersistOk = commit.verified === true
     persistError = commit.verificationError
+    if (commit.verified && commit.hubPersistOk === false) {
+      eventBus.emit('kitty:hub_flush_requested', {})
+    }
     if (commit.hubRevision != null) {
       kittySession.setHubScopeRevision(commit.hubRevision)
     }
@@ -272,8 +275,9 @@ async function applyGeneratedSubgraphBranches(options: {
 
   previewStore.finishJob(jobKey)
   if (!applied || !verifiedPersistOk) {
+    const errorCode = !applied ? 'merge_failed' : (persistError ?? 'verify_failed')
     mindMapSubgraphFailureDump({
-      stage: !applied ? 'merge_failed' : 'hub_persist_failed',
+      stage: errorCode,
       nodeId: pasteNodeId,
       llm: llmModel,
       prompt: subgraphPrompt,
@@ -288,12 +292,12 @@ async function applyGeneratedSubgraphBranches(options: {
       subgraphNotify.error(
         !applied
           ? t('canvas.subgraphPreview.mergeFailed')
-          : t('canvas.mindMapOneSentence.kittyEditPersistFailed')
+          : t('canvas.mindMapOneSentence.kittyEditVerifyFailed')
       )
       eventBus.emit('kitty:diagram_action_completed', {
         action: 'auto_complete_branch',
         ok: false,
-        errorCode: !applied ? 'merge_failed' : 'hub_persist_failed',
+        errorCode,
       })
     }
     endMindMapSubgraphDebugRun(false)

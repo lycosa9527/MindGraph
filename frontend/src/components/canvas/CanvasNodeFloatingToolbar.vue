@@ -11,6 +11,7 @@ import {
   AlignLeft,
   AlignRight,
   ChevronDown,
+  Image,
   Lightbulb,
   Minus,
   Square,
@@ -27,8 +28,10 @@ import { useLanguage } from '@/composables/core/useLanguage'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useNodeExplainEditGate } from '@/composables/mindMap/nodeExplainEditGate'
+import { useCanvasNodeGenerateImage } from '@/composables/mindMap/useCanvasNodeGenerateImage'
 import { diagramPaintFontFamily, ensureDiagramCanvasFonts } from '@/fonts/diagramCanvasFonts'
 import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
+import { isMindMapSummaryNodeId } from '@/utils/mindMapSummary'
 import { retainEditOnExplainPointer } from '@/utils/nodeExplainTrigger'
 import { type NodeShape, nodeShapeOptionsForDiagram } from '@/utils/nodeShapeStyle'
 import { createToolbarPointerAction } from '@/utils/toolbarPointerAction'
@@ -66,6 +69,13 @@ const hideNodeShape = computed(() => {
   return node?.type === 'boundary' || node?.type === 'label'
 })
 const hideNodeFillAndBorder = computed(() => isTextOnlyLabelNode.value)
+const hideGenerateImage = computed(() => {
+  const nodeId = props.nodeId
+  if (!nodeId) return true
+  if (isMindMapSummaryNodeId(nodeId)) return true
+  const node = diagramStore.data?.nodes?.find((item) => item.id === nodeId)
+  return node?.type === 'boundary' || node?.type === 'label'
+})
 let sizeObserver: ResizeObserver | null = null
 
 function publishSize(el: HTMLElement | null): void {
@@ -107,11 +117,17 @@ const { t } = useLanguage()
 const { showCanvasAiFeatures } = useLearningAiGate()
 const { aiBlockedByCollab, notifyCollabGuestAiBlocked } = useCollabGuestAiGate()
 const { locked: explainLockedUntilConfirm } = useNodeExplainEditGate()
+const { isGenerating: nodeImageGenerating, generateAndAttach } = useCanvasNodeGenerateImage()
 const guestAiDisabled = computed(() => Boolean(props.aiDisabled) || aiBlockedByCollab.value)
 const explainTitle = computed(() => {
   if (explainLockedUntilConfirm.value) return t('canvas.floatingToolbar.explainNeedsConfirm')
   if (aiBlockedByCollab.value) return t('canvas.toolbar.collabAiBlocked')
   return t('canvas.floatingToolbar.explain')
+})
+const generateImageTitle = computed(() => {
+  if (guestAiDisabled.value) return t('canvas.toolbar.collabAiBlocked')
+  if (nodeImageGenerating.value) return t('canvas.nodeGenerateImage.generating')
+  return t('canvas.floatingToolbar.generateImage')
 })
 
 const formatting = useCanvasToolbarFormatting({
@@ -185,6 +201,16 @@ function onExplainClick(): void {
     return
   }
   emit('explainNode')
+}
+
+function onGenerateImageClick(): void {
+  if (guestAiDisabled.value) {
+    notifyCollabGuestAiBlocked()
+    return
+  }
+  const nodeId = props.nodeId
+  if (!nodeId || nodeImageGenerating.value) return
+  void generateAndAttach(nodeId)
 }
 
 const toolbarStyle = computed(() => ({
@@ -644,6 +670,26 @@ const typographyPointer = createToolbarPointerAction()
             :stroke-width="1.75"
           />
         </button>
+
+        <!-- Generate image for the selected node -->
+        <button
+          v-if="showCanvasAiFeatures && !hideGenerateImage"
+          type="button"
+          class="nft-btn nft-btn--image"
+          :class="{
+            'nft-btn--image-blocked': guestAiDisabled,
+            'nft-btn--image-busy': nodeImageGenerating,
+          }"
+          :title="generateImageTitle"
+          :disabled="!nodeId || nodeImageGenerating"
+          :aria-disabled="guestAiDisabled || nodeImageGenerating"
+          @click="onGenerateImageClick"
+        >
+          <Image
+            class="nft-icon nft-icon--image"
+            :stroke-width="1.75"
+          />
+        </button>
       </div>
     </div>
   </Teleport>
@@ -750,6 +796,31 @@ const typographyPointer = createToolbarPointerAction()
 .nft-btn--explain:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.nft-btn--image {
+  color: #2563eb;
+}
+
+.nft-btn--image:hover:not(:disabled):not(.nft-btn--image-blocked) {
+  background: rgba(219, 234, 254, 0.95);
+  color: #1d4ed8;
+}
+
+.nft-btn--image:disabled,
+.nft-btn--image-blocked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nft-btn--image-busy .nft-icon--image {
+  animation: nft-image-busy-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes nft-image-busy-pulse {
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .nft-icon {

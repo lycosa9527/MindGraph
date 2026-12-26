@@ -82,7 +82,10 @@ export function useCanvasPageCollabDiff(options: UseCanvasPageCollabDiffOptions)
 
   function extrasFingerprintFromData(data: CanvasDiagramData | null | undefined): string {
     if (!data) return ''
-    return mindMapLiveSpecExtrasFingerprint(data as Record<string, unknown>)
+    return JSON.stringify({
+      mindMap: mindMapLiveSpecExtrasFingerprint(data as Record<string, unknown>),
+      diagramLayout: (data as { _diagram_layout?: unknown })._diagram_layout ?? null,
+    })
   }
 
   function syncPreviousFromCurrent(): void {

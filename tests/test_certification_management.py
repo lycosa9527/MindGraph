@@ -20,7 +20,8 @@ from routers.api import certification_routes as cert
 from routers.api import training_center_routes as center
 from services.features.certification import lesson_exam
 from services.features.certification.bank_seed import LEGACY_EXAM_TITLE, LESSON_EXAM_TITLE, SEED_EXAM_ID
-from services.features.training_center import store
+from services.features.training_center import shared_catalog, store
+from services.features.training_center.course_storage import lesson_key
 from services.features.training_center.quiz_bank import QuizBank
 from services.features.training_center.zgq_outline import COURSE_ID, SECTIONS
 from tests.training_center_quiz_support import quiz_bank
@@ -238,10 +239,13 @@ async def test_certificate_draw_from_lesson_quizzes(
     assert other and stems != {row["stem"]["zh"] for row in other.paper}
     other.paper = other.paper[:5]
     await db.commit()
+    actor.role = "superadmin"
+    assert (await api.put("library/blueprint", json=_BLUEPRINT)).status_code == 200
     catalog = Mock(return_value={"courses": []})
     monkeypatch.setattr(lesson_exam, "load_shared_catalog", catalog)
     card = (await api.get("exams")).json()["exams"][0]
     assert card["open_attempt_id"] == second["attempt_id"] and card["question_count"] == 5
+    assert (card["pass_percent"], card["time_limit_seconds"]) == (68, 2400)
     resumed = (await api.post(url)).json()
     catalog.assert_not_called()
     assert resumed["total"] == 5
@@ -251,6 +255,92 @@ async def test_certificate_draw_from_lesson_quizzes(
     assert (await api.post(url)).status_code == 503
     assert not (await api.get("exams")).json()["exams"][0]["ready"]
     assert not await db.scalar(select(CertAttempt).where(CertAttempt.user_id == 25))
+
+
+@pytest.mark.asyncio
+async def test_only_zgq_can_start_new_papers(api: AsyncClient, db: AsyncSession) -> None:
+    """A published local blueprint can have history but must not offer an alternate assessment."""
+    other = CertExam(id="other", title={"zh": "旧考试"}, slots=[{"topic": "theory", "count": 1}])
+    db.add_all([other, _credential(_NUMBER, "Teacher", exam_id=other.id)])
+    await db.commit()
+    home = (await api.get("exams")).json()
+    assert [card["id"] for card in home["exams"]] == [SEED_EXAM_ID]
+    assert home["certificates"][0]["title"] == "旧考试"
+    assert (await api.get(f"verify/{_NUMBER}")).json()["status"] == "active"
+    assert not (await api.get("center/certificate")).json()["exam_passed"]
+    assert (await api.post("exams/other/attempts")).status_code == 404
+    assert not await db.scalar(select(CertAttempt))
+
+
+@pytest.mark.asyncio
+async def test_shared_catalog_exam_and_pdf_scope(
+    api: AsyncClient, db: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An old COS catalog and a studio release share completion requirements, not an exam bank."""
+    lessons = [
+        {"id": s.lesson_id, "title": s.title, "duration_ms": s.duration_ms, "object_key": s.object_key}
+        for s in SECTIONS
+    ]
+    studio_id = "77a16e47-0168-44c8-b7cb-adf1bb9c2491"
+    new_lesson = {
+        "id": "14abe38f-1563-4143-875f-d93c92c59bcc",
+        "title": "Studio lesson",
+        "duration_ms": 3_600_000,
+        "object_key": lesson_key(studio_id, "studio.mp4"),
+        "status": "published",
+    }
+    studio = {"id": studio_id, "title": "Studio", "status": "draft", "lessons": [new_lesson]}
+    zgq = {"id": COURSE_ID, "title": "思维发展型课堂理论", "lessons": lessons}
+
+    def publish() -> None:
+        raw = json.dumps({"courses": [studio, zgq]}).encode()
+        catalog = shared_catalog.parse_shared_catalog(raw)
+        assert not catalog.get("partial")
+        for module in (shared_catalog, lesson_exam):
+            monkeypatch.setattr(module, "load_shared_catalog", Mock(return_value=catalog))
+
+    publish()
+    render = Mock(return_value=b"PDF")
+    monkeypatch.setattr(store, "build_certificate_pdf", render)
+    monkeypatch.setattr(store, "ensure_shared_catalog", shared_catalog.ensure_shared_catalog)
+    await api.get("exams")
+    db.add(_credential(_NUMBER, "Teacher"))
+    for section in SECTIONS:
+        db.add(
+            TrainingCenterWatch(
+                user_id=23, lesson_id=section.lesson_id, watched_ranges=[[0, section.duration_ms]], quiz_score=0
+            )
+        )
+    await db.commit()
+    status = (await api.get("center/certificate")).json()
+    assert status["ready"] and status["lesson_total"] == status["lesson_done"] == 30
+
+    studio["status"] = "published"
+    publish()
+    card = (await api.get("library")).json()["exam"]
+    assert card["ready"] and (card["lesson_count"], card["pool_size"], card["question_count"]) == (30, 600, 50)
+    status = (await api.get("center/certificate")).json()
+    assert status["exam_passed"] and status["lesson_done"] == 30 and status["lesson_total"] == 31
+    watch = TrainingCenterWatch(user_id=23, lesson_id=new_lesson["id"], watched_ranges=[[0, 3_420_000]])
+    db.add(watch)
+    await db.commit()
+    assert (await api.get("center/certificate.pdf")).status_code == 409
+    render.assert_not_called()
+    watch.quiz_score = 0
+    await db.commit()
+    assert (await api.get("center/certificate.pdf")).content == b"PDF"
+    assert render.call_args.kwargs["number"] == _NUMBER
+
+    lessons[0]["status"] = "draft"
+    publish()
+    assert not (await api.get("exams")).json()["exams"][0]["ready"]
+    assert (await api.post(f"exams/{SEED_EXAM_ID}/attempts")).status_code == 503
+    assert (await api.get("center/certificate")).json()["lesson_total"] == 30
+    zgq["status"] = "draft"
+    publish()
+    assert not (await api.get("library")).json()["exam"]["ready"]
+    status = (await api.get("center/certificate")).json()
+    assert status["ready"] and status["lesson_total"] == 1 and status["certificate_number"] == _NUMBER
 
 
 @pytest.mark.asyncio

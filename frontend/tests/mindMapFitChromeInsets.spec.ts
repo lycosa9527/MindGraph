@@ -112,4 +112,12 @@ describe('useDiagramCanvasFit chrome wiring', () => {
     expect(fit).not.toContain('MIND_MAP_SIDE_TOOLBAR')
     expect(fit).not.toContain('MIND_MAP_TWO_ROW_CHROME_PX')
   })
+
+  it('skips the mind-map nodes-initialized fit fallback on the headless export surface', () => {
+    const fit = readFileSync(
+      resolve(frontendRoot, 'src/composables/diagramCanvas/useDiagramCanvasFit.ts'),
+      'utf8'
+    )
+    expect(fit).toContain('isMindgraphHeadlessExportSurface()')
+  })
 })

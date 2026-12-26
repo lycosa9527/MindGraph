@@ -29,7 +29,14 @@ _ALLOWED_PATH_PREFIXES = (
     "/mindmate",
     "/canvas",
     "/showcase",
+    "/my-library",
+    "/l",
+    "/c",
 )
+_ALLOWED_QUERY_KEYS = frozenset({"diagramId", "type", "embed"})
+EMBED_CLIENT_WORD = "word-addin"
+EMBED_CLIENT_WORKBUDDY = "workbuddy"
+_ALLOWED_EMBED_CLIENTS = frozenset({EMBED_CLIENT_WORD, EMBED_CLIENT_WORKBUDDY})
 
 
 def _handoff_key(code: str) -> str:
@@ -71,6 +78,14 @@ async def consume_embed_handoff(code: str) -> Optional[int]:
         return None
 
 
+def sanitize_embed_client(raw: Optional[str]) -> str:
+    """Return a known embed client label; Word remains the default."""
+    cleaned = (raw or "").strip().lower()
+    if cleaned in _ALLOWED_EMBED_CLIENTS:
+        return cleaned
+    return EMBED_CLIENT_WORD
+
+
 def sanitize_embed_next_path(next_path: Optional[str]) -> str:
     """Allow only same-site absolute paths (no scheme/host open redirects)."""
     raw = (next_path or "").strip() or "/mindgraph"
@@ -78,19 +93,31 @@ def sanitize_embed_next_path(next_path: Optional[str]) -> str:
         return "/mindgraph"
     if "\\" in raw or "://" in raw:
         return "/mindgraph"
-    path_only = raw.split("?", 1)[0].split("#", 1)[0]
+    parts = urlsplit(raw)
+    path_only = parts.path or "/mindgraph"
     if path_only == "/":
         return "/"
+    allowed = False
     for prefix in _ALLOWED_PATH_PREFIXES:
         if path_only == prefix or path_only.startswith(f"{prefix}/"):
-            return path_only
-    return "/mindgraph"
+            allowed = True
+            break
+    if not allowed:
+        return "/mindgraph"
+    kept = [
+        (key, value)
+        for key, value in parse_qsl(parts.query, keep_blank_values=True)
+        if key in _ALLOWED_QUERY_KEYS and value.strip()
+    ]
+    if not kept:
+        return path_only
+    return urlunsplit(("", "", path_only, urlencode(kept), ""))
 
 
 def append_embed_query(next_path: str, embed_client: str = "word-addin") -> str:
     """Ensure ``embed=<client>`` is present on the redirect path."""
     parts = urlsplit(next_path)
     query = dict(parse_qsl(parts.query, keep_blank_values=True))
-    query["embed"] = embed_client
+    query["embed"] = sanitize_embed_client(embed_client)
     path = parts.path or "/mindgraph"
     return urlunsplit(("", "", path, urlencode(query), ""))

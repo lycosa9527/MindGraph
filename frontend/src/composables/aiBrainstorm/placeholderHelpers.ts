@@ -32,10 +32,6 @@ import {
   readTreeLeafIndex,
 } from '@/utils/treeMapIdentity'
 
-import { LEARNING_SHEET_PLACEHOLDER } from './constants'
-
-export { LEARNING_SHEET_PLACEHOLDER }
-
 export function isNodePlaceholder(text: string | undefined): boolean {
   if (!text || !text.trim()) return false
   const trimmed = text.trim()

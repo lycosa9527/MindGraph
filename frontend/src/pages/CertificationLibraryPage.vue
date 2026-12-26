@@ -101,10 +101,10 @@ async function run(action: 'save' | 'sample'): Promise<void> {
       saved.value = true
     }
   } catch (error) {
-    errorKey.value =
-      error instanceof Error && error.message === 'lesson_bank_unavailable'
-        ? 'certification.lessonBankUnavailable'
-        : 'certification.actionFailed'
+    const code = error instanceof Error ? error.message : ''
+    if (action === 'sample' && (code === 'lesson_bank_unavailable' || code === 'pool_too_small'))
+      library.value.exam.ready = false
+    else errorKey.value = 'certification.actionFailed'
   } finally {
     saving.value = false
   }
@@ -117,6 +117,7 @@ onMounted(load)
   <div class="min-h-0 flex-1">
     <div
       class="course-space"
+      data-theme="Udacity"
       tabindex="0"
     >
       <div class="course-shell assessment manage-assessment">
@@ -195,7 +196,9 @@ onMounted(load)
               </label>
             </div>
             <p class="capacity">
+              <I18nText k="trainingCenter.desk.examSource" />
               <I18nText
+                v-if="library.exam.ready"
                 k="certification.lessonDraw"
                 :params="{
                   lessons: library.exam.lesson_count,
@@ -233,13 +236,20 @@ onMounted(load)
                 <I18nText k="trainingCenter.discardVideos" />
               </button>
               <button
-                v-else
+                v-else-if="library.exam.ready"
                 type="button"
                 class="outline-action"
-                :disabled="!library.exam.ready"
                 @click="run('sample')"
               >
                 <Shuffle :size="16" /><I18nText k="certification.overlap" />
+              </button>
+              <button
+                v-else
+                type="button"
+                class="outline-action"
+                @click="load"
+              >
+                <RefreshCw :size="16" /><I18nText k="trainingCenter.retry" />
               </button>
             </div>
             <p

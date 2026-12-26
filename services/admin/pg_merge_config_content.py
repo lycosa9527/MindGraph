@@ -407,6 +407,12 @@ CONTENT_MERGE_TABLES: Dict[str, Dict[str, Any]] = {
         "dedup_columns": ("school", "subject"),
         "fk_remaps": {"user_id": "users", "organization_id": "organizations"},
     },
+    "organization_school_sso_configs": {
+        "order": 8,
+        "pk_type": "serial",
+        "dedup_key": "organization_id",
+        "fk_remaps": {"organization_id": "organizations"},
+    },
     "thinking_coin_coupons": {
         "order": 8,
         "pk_type": "serial",

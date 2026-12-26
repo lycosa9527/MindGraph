@@ -20,6 +20,9 @@ from mcp.server.transport_security import TransportSecuritySettings
 from starlette.applications import Starlette
 
 from config.settings import config
+from services.mcp.workbuddy_course_tools import register_workbuddy_course_tools
+from services.mcp.workbuddy_library_tools import register_workbuddy_library_tools
+from services.mcp.workbuddy_tools import register_workbuddy_tools
 from utils.auth.mg_client import MG_CLIENT_HEADER
 
 logger = logging.getLogger(__name__)
@@ -123,11 +126,24 @@ def build_mindgraph_mcp() -> MCPServer:
     mcp = MCPServer(
         name="MindGraph",
         instructions=(
-            "Generate a diagram image from a natural-language prompt using the MindGraph account "
-            "associated with the request headers (Bearer mgat_ token and X-MG-Account). "
-            "Returns markdown with an image URL, same as POST /api/generate_dingtalk."
+            "MindGraph canvas and library control for WorkBuddy. "
+            "Open a diagram in the in-app browser, then edit the live canvas. "
+            "Save interactive HTML pages into 我的成果库 with save_course_resource. "
+            "That upload returns the same share link as 复制链接. "
+            "Change expiry or the viewer cap later with share_course_resource. "
+            "Omitting those fields keeps the remaining expiry, same as 复制链接. "
+            "Prefer a self-contained HTML file with inline CSS and JS. "
+            "When the user wants an interactive diagram instead of a PNG, "
+            "copy examples/mindgraph-canvas.html, replace the boot spec, "
+            "and save_course_resource. save_interactive_diagram writes the "
+            "same canvas-only teacher handout when the example is missing. "
+            "Auth: Bearer mgat_ token and X-MG-Account. "
+            "mindgraph_prompt_to_diagram_image remains available when the user only wants a PNG."
         ),
     )
+    register_workbuddy_tools(mcp)
+    register_workbuddy_library_tools(mcp)
+    register_workbuddy_course_tools(mcp)
 
     @mcp.tool()
     async def mindgraph_prompt_to_diagram_image(

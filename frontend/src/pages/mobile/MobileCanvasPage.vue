@@ -29,6 +29,7 @@ import {
   ConceptMapLabelPicker,
   ConceptMapRootConceptPicker,
 } from '@/components/canvas'
+import CanvasDiagramOptimizeButton from '@/components/canvas/CanvasDiagramOptimizeButton.vue'
 import CanvasFileShareButton from '@/components/canvas/CanvasFileShareButton.vue'
 import DiagramShareReadonlyBar from '@/components/canvas/DiagramShareReadonlyBar.vue'
 import MindMapAiToolIcon from '@/components/canvas/MindMapAiToolIcon.vue'
@@ -55,7 +56,10 @@ import {
   leaveDiagramShareSession,
 } from '@/composables/canvas/diagramShareSession'
 import { useCanvasMouseButtonGuard } from '@/composables/canvas/useCanvasMouseButtonGuard'
-import { clearBlankCanvasLoadDedupe } from '@/composables/canvasPage/newCanvasBootstrap'
+import {
+  clearBlankCanvasLoadDedupe,
+  getDiagramDataType,
+} from '@/composables/canvasPage/newCanvasBootstrap'
 import { redirectComingSoonBlankCanvas } from '@/composables/canvasPage/rejectComingSoonBlankCanvas'
 import { useCanvasAutoSaveStatus } from '@/composables/canvasPage/useCanvasAutoSaveStatus'
 import { useCanvasUnsavedLeaveGuard } from '@/composables/canvasPage/useCanvasUnsavedLeaveGuard'
@@ -332,6 +336,7 @@ useNewCanvasTypeQueryBootstrap({
   setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
   hasDiagramData: () => Boolean(diagramStore.data),
   currentDiagramType: () => diagramStore.type,
+  currentDataType: () => getDiagramDataType(diagramStore.data),
   onComingSoonBlocked: () => {
     void redirectComingSoonBlankCanvas({
       router,
@@ -587,6 +592,7 @@ onUnmounted(() => {
             v-if="useMindMapV2 && lsCanvas.showLearningSheet"
             :disabled="diagramShareRole === 'viewer'"
           />
+          <CanvasDiagramOptimizeButton mobile />
           <button
             type="button"
             class="bottom-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 active:bg-gray-200"

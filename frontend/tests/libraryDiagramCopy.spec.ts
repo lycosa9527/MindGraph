@@ -27,3 +27,17 @@ describe('library diagram copy', () => {
     expect(source('components/library/MyLibraryResourceCard.vue')).toContain('command="copy"')
   })
 })
+
+describe('library card submenu alignment', () => {
+  it('keeps submenu labels on the same inset as the other overflow rows', () => {
+    const card = source('components/library/MyLibraryResourceCard.vue')
+    const diagramMenu = source('components/library/MyLibraryDiagramPane.css')
+    expect(card).toContain('.library-conversation-card-menu.user-dropdown-popper')
+    expect(card).toContain('.el-dropdown-menu__item.conversation-submenu-item')
+    expect(card).toContain('padding: 8px 14px')
+    expect(diagramMenu).toContain(
+      '.library-diagram-card-menu.user-dropdown-popper .el-dropdown-menu__item.diagram-submenu-item'
+    )
+    expect(diagramMenu).toContain('padding: 8px 14px')
+  })
+})

@@ -138,13 +138,19 @@ def lesson_fields(course: TrainingCenterCourse, lesson: TrainingCenterLesson) ->
                     "sort_order": index,
                     "quiz_required": bool(lesson.object_key),
                 }
-    return {
+    fields: dict[str, Any] = {
         "id": lesson.id,
         "title": lesson.title,
         "duration_ms": lesson.duration_ms,
         "sort_order": lesson.sort_order,
         "quiz_required": bool(lesson.object_key),
     }
+    if course.id != COURSE_ID and lesson.object_key:
+        for patch in course.outline_overrides or []:
+            if patch["id"] == lesson.id and "lecture_title" in patch:
+                fields["lecture_title"] = patch["lecture_title"]
+                break
+    return fields
 
 
 def with_planned_sections(course: TrainingCenterCourse, lessons: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -189,6 +195,11 @@ def clean_outline(lessons: list[OutlineLesson]) -> list[dict[str, Any]]:
     """Validate the same complete, ordered set for author edits and COS imports."""
     if len(lessons) != len(SECTIONS) or {row.id for row in lessons} != _BY_ID.keys():
         raise TrainingCenterError("bad_outline")
+    return clean_outline_rows(lessons)
+
+
+def clean_outline_rows(lessons: list[OutlineLesson]) -> list[dict[str, Any]]:
+    """Both outline editors require nonempty labels and contiguous lecture blocks."""
     rows = []
     try:
         for row in lessons:

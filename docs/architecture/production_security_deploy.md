@@ -1,5 +1,7 @@
 # Production security deploy checklist
 
+**English** · [中文](../zh/architecture/production_security_deploy.md)
+
 Use this when rolling hardened MindGraph to **www.mindspringedu.com** (or any TLS-terminated reverse-proxy deployment). `mg.mindspringedu.com` is the legacy name for the same app and should redirect to `www`.
 
 ## Pre-deploy: server `.env`
@@ -9,7 +11,7 @@ Use this when rolling hardened MindGraph to **www.mindspringedu.com** (or any TL
 | Variable | When required |
 |----------|----------------|
 | `BAYI_DECRYPTION_KEY` | Required when Bayi jumps are enabled. Must be the value issued by 小致 for `/loginByXz` (do not generate a replacement). Leave empty to keep the Bayi adapter off. A leftover `CHANGE-ME` value fails production startup. `BAYI_PASSKEY` is removed; delete it from `.env`. |
-| `YANNAN_USERINFO_URL` | Required when 雁南小学 jumps are enabled. HTTPS user-info API. Leave empty to keep that adapter listed as not ready. Match `YANNAN_USERINFO_METHOD` and `YANNAN_USERINFO_TOKEN_MODE` to the school's reply. |
+| School OAuth client | Paste authorize/token/userinfo URLs plus `client_id` and `client_secret` in 组织管理 → SSO设置. Register redirect `https://www.mindspringedu.com/sso/gxzh/callback` (`gxzh` is 雁南小学). Delete leftover `YANNAN_OAUTH_*`, `YANNAN_DEFAULT_ORG_CODE`, `YANNAN_ORG_DISPLAY_NAME`, and `YANNAN_USERINFO_*` from `.env`. |
 | `AUTH_MODE` | **Removed.** JWT authentication is always on. Delete leftover `AUTH_MODE`, `ENTERPRISE_DEFAULT_ORG_CODE`, `ENTERPRISE_DEFAULT_USER_PHONE`, and `ENTERPRISE_MODE_PUBLIC_ACK` from `.env`. A leftover value is ignored (startup warning). |
 | `DEVICE_REGISTRATION_SECRET` | `FEATURE_SMART_RESPONSE=True` |
 | `FEATURE_WECHAT_LOGIN` | `True` on production only (WeChat Open Platform: one callback domain). Defaults off. |
@@ -42,6 +44,8 @@ The shared `{env}/{module}` tree is **dev/** and **test/** only. Production stil
 | `COS_AUTH_LOGIN_ENABLED` | `true` (or omit). `/auth` 302s four silent MP4s. `DEBUG=true` on test is fine. Do **not** set `VITE_DEV_PORT` on test/prod (that skip is only for local Vite). |
 | `COURSE_BUILDER_LOAD_FROM_COS` | `true` (or omit) |
 | `FEATURE_TRAINING` | `False` until Course Builder is ready on prod |
+| `FEATURE_AI_COURSE_RESOURCE` | `False` until the course host points at this process. Production uses `course.mindspringedu.com`. The test host uses `course-test.mindspringedu.com`. Public URLs omit `:9527`. See [AI course resources](ai_course_resources.md). |
+| `COS_COURSE_RESOURCE_PREFIX` | leave unset. Production then writes `course-resources/mindgraph`. Keep the bucket private. |
 
 On boot the main worker logs `[COS] layout=…`. Confirm `layout=live-production` and that every prefix matches the table. `layout=production-tree` means the host will write empty `production/` folders — revert `COS_ENV_PREFIX` before serving traffic.
 
@@ -131,7 +135,7 @@ Deploy **backend and frontend build together**. CSRF double-submit is enforced o
 
 1. Apply `.env` + proxy headers.
 2. Deploy backend (Python).
-3. Deploy frontend production build (includes `/pwa-install-early.js`, CSRF interceptor, CSP meta without `unsafe-eval` or `frame-ancestors` — framing is enforced via the HTTP `Content-Security-Policy` header from the backend).
+3. Deploy frontend production build (includes `/pwa-install-early.js`, CSRF interceptor, CSP meta without `unsafe-eval` or `frame-ancestors` — framing is enforced via the HTTP `Content-Security-Policy` header from the backend). Also run `npm run build:teacher-html` and `npm run build:teacher-canvas-html` in `frontend/` so those builds copy `mindgraph-teacher.html` and `examples/mindgraph-canvas.html` into `openclaw/skills/mindgraph/`. The WorkBuddy skill zip packs that folder. Those HTML files are not committed.
 4. Run post-deploy verification (below).
 
 ## Post-deploy verification
@@ -184,18 +188,13 @@ This moves the current secret to `jwt:secret:previous` and generates a new activ
 - Reduce CSRF bootstrap allow-once path once `[Security] CSRF_BOOTSTRAP` logs are near zero.
 - Record security release notes in `CHANGELOG.md`.
 
-## Pre-production hardening (before mg prod)
+## Public response checks
 
-These are **optional hygiene** items for a public production cutover. They are **not required** on test/dev hosts during active development (`DEBUG=true` local dev and informational endpoints on test are acceptable).
+- Update any monitor expecting `running` before deployment. `GET /status` now returns only `{"status":"ok"}`. Use authenticated `/health/all` for diagnostics and `/health/ready` for readiness.
+- Anonymous `/api/config/features` responses must have `workshop_chat_preview_org_ids=[]`.
+- The production SPA `img-src` header allows `'self' data: https: blob:`. Move external image URLs to HTTPS before rollout. Debug mode still permits HTTP images.
 
-| Item | File | Change | Dev impact |
-|------|------|--------|------------|
-| Minimal public `/status` | `routers/core/health.py` | Return `{"status":"ok"}` only; drop version, uptime, memory | None — rich metrics remain on authenticated `/health/*` routes |
-| Anonymous preview org IDs | `routers/api/config.py` | Return `workshop_chat_preview_org_ids=[]` when `current_user is None` | None — server-side workshop access unchanged; list only needed after login |
-| Prod CSP `img-src` | `services/infrastructure/http/middleware.py` | In non-debug branch only: use `https:` instead of `http: https:` in `img-src` | None when gated on `config.debug` — local dev keeps `http:` for localhost temp images |
-| API docs | `docs/API_REFERENCE.md` | Update `/status` response shape if trimmed | — |
-
-Suggested tests when implementing the above in one PR:
+Regression tests:
 
 ```bash
 python -m pytest tests/routers/test_health_status.py \
@@ -211,4 +210,4 @@ curl -s https://www.mindspringedu.com/api/config/features | grep workshop_chat_p
 curl -sI https://www.mindspringedu.com/ | grep -i content-security
 ```
 
-**Explicitly deferred** (separate epics, not blockers for prod): CSP nonces to replace `'unsafe-inline'`, `Cross-Origin-Opener-Policy`, `/.well-known/security.txt`, hiding `server: openresty` at the proxy.
+**Explicitly deferred** (separate epics, not blockers for prod): CSP nonces for legacy pages without a nonce (SPA shells already use one), `Cross-Origin-Opener-Policy`, `/.well-known/security.txt`, hiding `server: openresty` at the proxy.

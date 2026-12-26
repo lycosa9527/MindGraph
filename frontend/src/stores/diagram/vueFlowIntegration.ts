@@ -8,8 +8,15 @@ import {
   splitMixedArrowHandleGroups,
 } from '@/composables/diagrams/conceptMapHandles'
 import { resolveLegacyMindMapConnectionStrokeColor } from '@/config/mindMapGeometry'
+import { resolveMindMapLayout, withMindMapLayoutScope } from '@/config/mindMapLayoutOverrides'
+import {
+  type ThinkingMapLayoutType,
+  resolveFlowMapLayout,
+  withThinkingMapLayoutScope,
+} from '@/config/thinkingMapLayoutOverrides'
 import type {
   Connection,
+  DiagramData,
   DiagramNode,
   MindGraphEdge,
   MindGraphEdgeType,
@@ -81,88 +88,73 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
     resolveSessionMindMapCanvasMode(ctx.mindMapCanvasMode.value)
   )
 
-  const circleMapLayoutNodes = computed(() => {
-    if (ctx.type.value !== 'circle_map' || !ctx.data.value?.nodes) return []
-    void ctx.layoutRecalcTrigger.value
-    return recalculateCircleMapLayout(
-      ctx.data.value.nodes,
-      ctx.nodeDimensions.value,
-      readMindMapAdornments(ctx.data.value)
-    )
-  })
+  // Vue Flow can request positions outside component render, without an injection context.
+  function thinkingMapNodes(
+    type: ThinkingMapLayoutType,
+    recalculate: (data: DiagramData) => DiagramNode[]
+  ) {
+    return computed(() => {
+      const data = ctx.data.value
+      if (ctx.type.value !== type || !data?.nodes) return []
+      void ctx.layoutRecalcTrigger.value
+      return withThinkingMapLayoutScope(type, data._diagram_layout, () => recalculate(data))
+    })
+  }
 
-  const braceMapLayoutNodes = computed(() => {
-    if (ctx.type.value !== 'brace_map' || !ctx.data.value?.nodes) return []
-    void ctx.layoutRecalcTrigger.value
-    return recalculateBraceMapLayout(
-      ctx.data.value.nodes,
-      ctx.data.value.connections ?? [],
-      ctx.nodeDimensions.value,
-      readMindMapAdornments(ctx.data.value)
-    )
-  })
+  const circleMapLayoutNodes = thinkingMapNodes('circle_map', (data) =>
+    recalculateCircleMapLayout(data.nodes, ctx.nodeDimensions.value, readMindMapAdornments(data))
+  )
 
-  const bubbleMapLayoutNodes = computed(() => {
-    if (ctx.type.value !== 'bubble_map' || !ctx.data.value?.nodes) return []
-    void ctx.layoutRecalcTrigger.value
-    return recalculateBubbleMapLayout(
-      ctx.data.value.nodes,
+  const braceMapLayoutNodes = thinkingMapNodes('brace_map', (data) =>
+    recalculateBraceMapLayout(
+      data.nodes,
+      data.connections ?? [],
       ctx.nodeDimensions.value,
-      readMindMapAdornments(ctx.data.value)
+      readMindMapAdornments(data)
     )
-  })
+  )
 
-  const flowMapLayoutNodes = computed(() => {
-    if (ctx.type.value !== 'flow_map' || !ctx.data.value?.nodes) return []
-    void ctx.layoutRecalcTrigger.value
-    return recalculateFlowMapLayout(
-      ctx.data.value.nodes,
-      ctx.nodeDimensions.value,
-      readMindMapAdornments(ctx.data.value)
-    )
-  })
+  const bubbleMapLayoutNodes = thinkingMapNodes('bubble_map', (data) =>
+    recalculateBubbleMapLayout(data.nodes, ctx.nodeDimensions.value, readMindMapAdornments(data))
+  )
 
-  const treeMapLayoutNodes = computed(() => {
-    if (ctx.type.value !== 'tree_map' || !ctx.data.value?.nodes) return []
-    void ctx.layoutRecalcTrigger.value
+  const flowMapLayoutNodes = thinkingMapNodes('flow_map', (data) =>
+    recalculateFlowMapLayout(data.nodes, ctx.nodeDimensions.value, readMindMapAdornments(data))
+  )
+
+  const treeMapLayoutNodes = thinkingMapNodes('tree_map', (data) => {
     // Flow and brace maps can read live measurements: a recompute does not move
     // the other nodes. Tree map columns stack, so each child height would shift
     // the whole map. Read sizes only when the measure batch bumps the trigger.
     return recalculateTreeMapLayout(
-      ctx.data.value.nodes,
+      data.nodes,
       snapshotNodeDimensions(ctx.nodeDimensions.value),
-      readMindMapAdornments(ctx.data.value)
+      readMindMapAdornments(data)
     )
   })
 
-  const multiFlowMapLayoutNodes = computed(() => {
-    if (ctx.type.value !== 'multi_flow_map' || !ctx.data.value?.nodes) return []
-    void ctx.layoutRecalcTrigger.value
-    return recalculateMultiFlowMapLayout(
-      ctx.data.value.nodes,
+  const multiFlowMapLayoutNodes = thinkingMapNodes('multi_flow_map', (data) =>
+    recalculateMultiFlowMapLayout(
+      data.nodes,
       ctx.topicNodeWidth.value,
       ctx.nodeDimensions.value,
-      thinkingMapImageNodeIds(ctx.data.value),
-      readMindMapAdornments(ctx.data.value)
+      thinkingMapImageNodeIds(data),
+      readMindMapAdornments(data)
     )
-  })
+  )
 
-  const doubleBubbleLayoutNodes = computed(() => {
-    if (ctx.type.value !== 'double_bubble_map' || !ctx.data.value?.nodes) return []
-    void ctx.layoutRecalcTrigger.value
-    return recalculateDoubleBubbleMapLayout(
-      ctx.data.value.nodes,
+  const doubleBubbleLayoutNodes = thinkingMapNodes('double_bubble_map', (data) =>
+    recalculateDoubleBubbleMapLayout(
+      data.nodes,
       ctx.nodeDimensions.value,
-      thinkingMapImageNodeIds(ctx.data.value),
-      readMindMapAdornments(ctx.data.value)
+      thinkingMapImageNodeIds(data),
+      readMindMapAdornments(data)
     )
-  })
+  )
 
-  const bridgeMapLayoutNodes = computed(() => {
-    if (ctx.type.value !== 'bridge_map' || !ctx.data.value?.nodes) return []
-    void ctx.layoutRecalcTrigger.value
-    return recalculateBridgeMapLayout(ctx.data.value.nodes, ctx.nodeDimensions.value)
-  })
+  const bridgeMapLayoutNodes = thinkingMapNodes('bridge_map', (data) =>
+    recalculateBridgeMapLayout(data.nodes, ctx.nodeDimensions.value)
+  )
 
   /**
    * Sole v2 mind-map layout owner (like circleMapLayoutNodes).
@@ -208,18 +200,13 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
     } finally {
       resetTracking()
     }
-    const laidOut = layoutMindMapV2WithWrapBoxes(
-      ctx.data.value.nodes,
-      ctx.data.value,
-      topicWidth,
-      nodeWidths,
-      nodeHeights,
-      {
+    const data = ctx.data.value
+    return withMindMapLayoutScope(resolveMindMapLayout(data._mindmap_layout), () =>
+      layoutMindMapV2WithWrapBoxes(data.nodes, data, topicWidth, nodeWidths, nodeHeights, {
         preserveIncomingY,
         reuseStoredWrapBox: !freshWrapStamp,
-      }
+      })
     )
-    return laidOut
   })
 
   const mindMapV2LayoutNodes = computed(() => mindMapV2LayoutResult.value?.nodes ?? [])
@@ -416,7 +403,13 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
       effectiveMindMapMode.value === 'v2'
     const thinkingMap = isThinkingMapDiagramType(diagramType)
     const thinkingNodes = thinkingMap ? new Map(nodes.map((node) => [node.id, node])) : null
-    const flowHandles = diagramType === 'flow_map' ? createFlowHandleResolver(nodes) : null
+    const flowHandles =
+      diagramType === 'flow_map'
+        ? createFlowHandleResolver(
+            nodes,
+            resolveFlowMapLayout(diagramData._diagram_layout).stepsPerRow
+          )
+        : null
 
     const edges = connections
       .filter(

@@ -1,5 +1,7 @@
 # MindGraph — Online Collaboration Architecture
 
+**English** · [中文](zh/ARCHITECTURE.md)
+
 Canvas workshop WebSocket fan-out. Module docs are listed in [README.md](README.md). Implementation: `services/features/ws_redis_fanout_publish.py`, `services/features/ws_pg_notify_fanout.py`, and `services/online_collab/`. Operator steps: [online collab runbook](operations/online-collab-runbook.md).
 
 _Checked against those packages on 2026-10-10. Redis key names are defined in `services/online_collab/`._

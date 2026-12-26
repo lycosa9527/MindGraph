@@ -12,7 +12,7 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any, Optional
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import JSON, BigInteger, CheckConstraint, DateTime, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from models.domain.auth import Base
@@ -63,6 +63,37 @@ class TrainingCenterCourse(Base):
         nullable=False,
         default=lambda: datetime.now(UTC),
         onupdate=lambda: datetime.now(UTC),
+    )
+
+
+class TrainingCenterJob(Base):
+    """Team upload and processing checkpoint. Only a release creates a learner lesson."""
+
+    __tablename__ = "training_center_jobs"
+    __table_args__ = (
+        Index("ix_training_center_jobs_queue", "state", "updated_at"),
+        Index("uq_training_center_jobs_request", "course_id", "author_id", "request_id", unique=True),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_training_center_uuid)
+    course_id: Mapped[str] = mapped_column(ForeignKey("training_center_courses.id"), index=True)
+    author_id: Mapped[int] = mapped_column(Integer)
+    request_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    title: Mapped[str] = mapped_column(String(200))
+    sort_order: Mapped[int] = mapped_column(Integer)
+    size: Mapped[int] = mapped_column(BigInteger)
+    uploaded: Mapped[int] = mapped_column(BigInteger, default=0)
+    upload_id: Mapped[str] = mapped_column(Text, default="")
+    parts: Mapped[list[str]] = mapped_column(JSON, default=list)
+    state: Mapped[str] = mapped_column(String(20), default="uploading")
+    error: Mapped[str] = mapped_column(String(40), default="")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    duration_ms: Mapped[int] = mapped_column(Integer, default=0)
+    thumbnail_key: Mapped[str] = mapped_column(String(240), default="")
+    caption_digest: Mapped[str] = mapped_column(String(64), default="")
+    quiz_digest: Mapped[str] = mapped_column(String(64), default="")
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC)
     )
 
 

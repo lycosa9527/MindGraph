@@ -4,13 +4,13 @@ import { createPinia } from 'pinia'
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { MIND_CLASSROOM_SCRIPT_REV } from '@/config/mindClassroom'
 import { eventBus } from '@/composables/core/useEventBus'
 import { ClassroomJobsBusyError } from '@/composables/mindMap/mindClassroomJobApi'
 import {
   teardownMindClassroomLecture,
   useMindClassroomLecture,
 } from '@/composables/mindMap/useMindClassroomLecture'
+import { MIND_CLASSROOM_SCRIPT_REV } from '@/config/mindClassroom'
 import {
   useAuthStore,
   useDiagramStore,
@@ -32,7 +32,6 @@ vi.mock('@/composables/mindMap/mindClassroomJobApi', async (importOriginal) => {
     ...actual,
     enqueueMindClassroomJob: (...args: unknown[]) => enqueueMindClassroomJob(...args),
     watchMindClassroomJob: (...args: unknown[]) => watchMindClassroomJob(...args),
-    pollMindClassroomJob: (...args: unknown[]) => watchMindClassroomJob(...args),
     cancelMindClassroomJob: (...args: unknown[]) => cancelMindClassroomJob(...args),
     fetchMindClassroomJob: (...args: unknown[]) => fetchMindClassroomJob(...args),
     fetchMindClassroomJobByDiagram: (...args: unknown[]) => fetchMindClassroomJobByDiagram(...args),

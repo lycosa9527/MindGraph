@@ -132,8 +132,3 @@ export function shouldBlockCanvasEnterShortcut(event: KeyboardEvent): boolean {
   if (isInlineDiagramEditKeyEvent(event)) return true
   return false
 }
-
-/** @deprecated Use initInlineEditEnterGuard / armInlineEditEnterGuard */
-export const armMindMapCanvasEnterGuard = armInlineEditEnterGuard
-/** @deprecated Use isInlineEditEnterGuarded */
-export const isMindMapCanvasEnterGuarded = isInlineEditEnterGuarded

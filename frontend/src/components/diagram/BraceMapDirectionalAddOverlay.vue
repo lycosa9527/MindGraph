@@ -26,7 +26,7 @@ import {
   resolveBraceMapAddSelectionKind,
 } from '@/utils/braceMapAddHandles'
 import { findBraceMapWholeId, isBraceMapWholeNode } from '@/utils/braceMapIdentity'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { isMobileRoutePath } from '@/utils/mobileRouteRedirect'
 
 const props = defineProps<{
@@ -90,7 +90,7 @@ const overlayEnabled = computed(
     !isDragPracticeDiagramLocked() &&
     !overlayBlocksNodeChrome.value &&
     !uiStore.exportWireframeOutline &&
-    !isMindgraphHeadlessExportSession()
+    !isMindgraphHeadlessExportSurface()
 )
 
 const containerRef = computed(() => props.containerRef)

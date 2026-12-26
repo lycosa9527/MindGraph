@@ -46,10 +46,16 @@ from services.features.mindmate_seminar.seminar_cos_sync import sync_seminar_fil
 from services.features.mindmate_seminar.seminar_file_storage import cleanup_seminar_disk_cache
 from services.mind_classroom.temp_cleanup import cleanup_classroom_temp_files
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, FILE_IO_ERRORS, REDIS_ERRORS
+from services.utils.infra_outage_log import (
+    is_transient_connect_error,
+    log_transient_failure,
+    log_transient_recovery,
+)
 
 _TEMP_PNG_GLOBS = ("dingtalk_*.png", "diagram_*.png")
 
 logger = logging.getLogger(__name__)
+_OUTAGE_KEY = "cleanup.redis_lock"
 
 # ============================================================================
 # DISTRIBUTED LOCK FOR MULTI-WORKER COORDINATION
@@ -180,6 +186,7 @@ async def acquire_cleanup_lock() -> bool:
             nx=True,
             ex=CLEANUP_LOCK_TTL,
         )
+        log_transient_recovery(logger, _OUTAGE_KEY, "[Cleanup] Redis lock recovered")
 
         if acquired:
             logger.debug("[Cleanup] Lock acquired by this worker (id=%s)", lock_id)
@@ -192,7 +199,15 @@ async def acquire_cleanup_lock() -> bool:
         return False
 
     except REDIS_ERRORS as e:
-        logger.warning("[Cleanup] Lock acquisition failed: %s, proceeding anyway", e)
+        if is_transient_connect_error(e):
+            log_transient_failure(
+                logger,
+                _OUTAGE_KEY,
+                "[Cleanup] Lock acquisition deferred; Redis unreachable, proceeding anyway",
+                e,
+            )
+        else:
+            logger.warning("[Cleanup] Lock acquisition failed: %s, proceeding anyway", e)
         return True  # On error, proceed (better to have duplicate than no cleanup)
 
 

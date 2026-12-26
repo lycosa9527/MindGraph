@@ -14,6 +14,7 @@ import {
   FLOW_TOPIC_NODE_MAX_WIDTH,
 } from '@/composables/diagrams/layoutConfig'
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
+import { readFlowMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { secondaryFontSize, secondaryLineBoxHeight } from '@/diagramBilingual/measure'
 import {
   type MindMapTextMeasureOptions,
@@ -107,9 +108,25 @@ export function measureFlowPillBox(
   }
 }
 
+function flowPillRoleMetrics(role: FlowPillRole): {
+  fontSize: number
+  fontWeight: string
+  textCap: number
+  maxBox: number
+  minWidth: number
+  minHeight: number
+  paddingX: number
+  paddingY: number
+} {
+  const base = FLOW_PILL_ROLE[role]
+  if (role !== 'step') return base
+  const layout = readFlowMapLayout()
+  return { ...base, textCap: layout.stepWrap, maxBox: layout.stepMaxWidth }
+}
+
 /** Width the primary label wraps at before the pill's CSS max-width clamps the box. */
 export function flowPillTextCap(role: FlowPillRole): number {
-  return FLOW_PILL_ROLE[role].textCap
+  return flowPillRoleMetrics(role).textCap
 }
 
 /** Topic, step, and substep pills share one cap and one default font. */
@@ -118,7 +135,7 @@ export function measureFlowRolePill(
   role: FlowPillRole,
   font: FlowPillFont = {}
 ): FlowPillBox {
-  const base = FLOW_PILL_ROLE[role]
+  const base = flowPillRoleMetrics(role)
   return measureFlowPillBox(text, font.fontSize ?? base.fontSize, base.textCap, base.maxBox, {
     fontWeight: font.fontWeight ?? base.fontWeight,
     fontFamily: font.fontFamily,
@@ -141,7 +158,7 @@ export function flowSecondaryExtraHeight(
 ): number {
   const gloss = (secondary ?? '').trim()
   if (!gloss) return 0
-  const base = FLOW_PILL_ROLE[role]
+  const base = flowPillRoleMetrics(role)
   const fontSize = font.fontSize ?? base.fontSize
   const box = measureFlowRolePill(text, role, font)
   const column = flowPillContentMaxPx(box.boxWidth, role)

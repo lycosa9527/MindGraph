@@ -11,15 +11,20 @@ Proprietary License
 
 from types import SimpleNamespace
 from typing import Any, cast
+from unittest.mock import patch
 
 import pytest
 
+from config.settings import config
 from services.knowledge import audio_hosting
 from services.knowledge.audio_transcription import (
     AUDIO_EXTENSIONS,
+    TranscriptionFailed,
     _collect_transcription_urls,
     _download_transcript_text,
+    _transcription_failure_detail,
     is_audio_mime,
+    transcription_results,
 )
 from services.knowledge.document_ocr import _parse_vision_ocr_text
 from services.knowledge.document_processor import get_document_processor
@@ -140,3 +145,89 @@ def test_audio_hosting_publish_raises_without_redis(monkeypatch) -> None:
     monkeypatch.setattr(audio_hosting, "get_redis", lambda: None)
     with pytest.raises(RuntimeError):
         audio_hosting.publish_audio("/tmp/x.mp3")
+
+
+def test_audio_public_base_uses_https_origin_not_bind_port(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Production audio fetch URLs use the public HTTPS origin, not :9527."""
+    monkeypatch.delenv("KNOWLEDGE_AUDIO_PUBLIC_BASE", raising=False)
+    monkeypatch.setenv("EXTERNAL_BASE_URL", "https://www.mindspringedu.com")
+    monkeypatch.setenv("EXTERNAL_HOST", "www.mindspringedu.com")
+    monkeypatch.setenv("PORT", "9527")
+    config.refresh_env_cache()
+    try:
+        assert config.KNOWLEDGE_AUDIO_PUBLIC_BASE == "https://www.mindspringedu.com"
+    finally:
+        config.refresh_env_cache()
+
+
+def test_audio_public_base_external_host_fallback_omits_bind_port(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without EXTERNAL_BASE_URL, a public EXTERNAL_HOST still omits :9527."""
+    monkeypatch.delenv("KNOWLEDGE_AUDIO_PUBLIC_BASE", raising=False)
+    monkeypatch.delenv("EXTERNAL_BASE_URL", raising=False)
+    monkeypatch.setenv("EXTERNAL_HOST", "www.mindspringedu.com")
+    monkeypatch.setenv("PORT", "9527")
+    config.refresh_env_cache()
+    try:
+        assert config.KNOWLEDGE_AUDIO_PUBLIC_BASE == "https://www.mindspringedu.com"
+    finally:
+        config.refresh_env_cache()
+
+
+def test_audio_public_base_override_strips_bind_port(monkeypatch: pytest.MonkeyPatch) -> None:
+    """An explicit public override cannot keep the process bind port."""
+    monkeypatch.setenv("KNOWLEDGE_AUDIO_PUBLIC_BASE", "https://www.mindspringedu.com:9527")
+    monkeypatch.setenv("PORT", "9527")
+    config.refresh_env_cache()
+    try:
+        assert config.KNOWLEDGE_AUDIO_PUBLIC_BASE == "https://www.mindspringedu.com"
+    finally:
+        config.refresh_env_cache()
+
+
+def test_audio_hosting_publish_raises_without_public_origin(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Publishing fails instead of minting a bind-port URL DashScope cannot fetch."""
+    monkeypatch.setattr(audio_hosting, "config", SimpleNamespace(KNOWLEDGE_AUDIO_PUBLIC_BASE=""))
+    with pytest.raises(RuntimeError, match="Public audio fetch origin"):
+        audio_hosting.publish_audio("/tmp/x.mp3")
+
+
+def test_transcription_failure_detail_reads_provider_message() -> None:
+    """A FAILED task keeps the DashScope message for logs."""
+    assert _transcription_failure_detail({"message": "FILE_DOWNLOAD_FAILED"}) == "FILE_DOWNLOAD_FAILED"
+    assert _transcription_failure_detail({"results": [{"code": "InvalidFile.Download"}]}) == "InvalidFile.Download"
+
+
+def test_transcription_results_include_failed_detail() -> None:
+    """Poll surfaces the provider reason instead of only the FAILED status."""
+
+    class _Resp:
+        """Minimal httpx-like response."""
+
+        status_code = 200
+
+        @staticmethod
+        def raise_for_status() -> None:
+            """No-op status check."""
+            return None
+
+        @staticmethod
+        def json() -> dict:
+            """Return a failed DashScope task payload."""
+            return {"output": {"task_status": "FAILED", "message": "FILE_DOWNLOAD_FAILED"}}
+
+    class _Client:
+        """Minimal httpx-like client returning a canned response."""
+
+        @staticmethod
+        def get(_url: str, **_kwargs) -> "_Resp":
+            """Return the canned response."""
+            return _Resp()
+
+    with (
+        patch("services.knowledge.audio_transcription._resolve_api_key", return_value="k"),
+        patch("services.knowledge.audio_transcription.build_dashscope_headers", return_value={}),
+        pytest.raises(TranscriptionFailed, match="FILE_DOWNLOAD_FAILED"),
+    ):
+        transcription_results(cast(Any, _Client()), "task-1")

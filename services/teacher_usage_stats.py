@@ -27,8 +27,10 @@ from models.domain.token_usage import TokenUsage
 from models.domain.user_activity_log import UserActivityLog
 from models.domain.user_usage_stats import UserUsageStats
 from services.utils.error_types import DATABASE_ERRORS
+from services.utils.infra_outage_log import log_database_loop_failure, log_transient_recovery
 
 logger = logging.getLogger(__name__)
+_STATS_OUTAGE_KEY = "teacher_usage.stats"
 
 OBSERVATION_DAYS = 56
 CONFIG_KEY = "classification_thresholds"
@@ -286,11 +288,14 @@ async def compute_and_upsert_user_usage_stats_async(
             .on_conflict_do_update(index_elements=[UserUsageStats.user_id], set_=values)
         )
         await db.commit()
+        log_transient_recovery(logger, _STATS_OUTAGE_KEY, "user usage stats recovered")
         return True
     except DATABASE_ERRORS as e:
-        logger.exception(
-            "compute_and_upsert_user_usage_stats_async failed for user %s: %s",
-            user_id,
+        log_database_loop_failure(
+            logger,
+            _STATS_OUTAGE_KEY,
+            "user usage stats deferred; database unreachable",
+            f"compute_and_upsert_user_usage_stats_async failed for user {user_id}",
             e,
         )
         await db.rollback()

@@ -13,10 +13,12 @@ import {
   resolveTurnCtxFromActive,
 } from '@/composables/kitty/pipeline/actionJournal'
 import { markKittyServerStepOk } from '@/composables/kitty/pipeline/editTurn'
+import { notifyWorkbuddyStructuralApplied } from '@/composables/workbuddy/workbuddyCanvasNotify'
 import { useDiagramStore } from '@/stores/diagram'
 import { useKittySessionStore } from '@/stores/kittySession'
 import type { Connection, DiagramNode } from '@/types'
 import type { DiagramEditExpectedEffect } from '@/utils/diagramEditVerify'
+import { isWorkbuddyEmbed } from '@/utils/officeEmbed'
 
 function collabBlocksKittyDiagramEdits(): boolean {
   const diagramStore = useDiagramStore()
@@ -153,6 +155,7 @@ async function applyKittyDiagramMutationRequest(
         userSummary: userSummary !== '' ? userSummary : undefined,
         verified: true,
       })
+      if (isWorkbuddyEmbed()) notifyWorkbuddyStructuralApplied()
     } else {
       const errorCode = applyResult.verificationError ?? 'verify_failed'
       eventBus.emit('voice:diagram_update_executed', {
@@ -193,4 +196,5 @@ async function applyKittyDiagramMutationRequest(
   })
   traceKittyWorkflow(lane, 'diagram_ws', summary, { action: diagramAction })
   applyKittyDiagramUpdate(diagramAction, diagramUpdates)
+  eventBus.emit('kitty:hub_flush_requested', {})
 }

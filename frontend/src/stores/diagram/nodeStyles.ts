@@ -9,6 +9,13 @@ import {
   mindMapNodeShapeFromPreset,
 } from '@/config/mindMapDiagramStyles'
 import { MIND_MAP_GEOMETRY, syncMindMapConnectionStrokeColors } from '@/config/mindMapGeometry'
+import {
+  type MindMapLayoutKnob,
+  type MindMapLayoutOverrides,
+  compactMindMapLayoutOverrides,
+  resolveMindMapLayout,
+  sanitizeMindMapLayoutOverrides,
+} from '@/config/mindMapLayoutOverrides'
 import { type MindMapThemeId, getMindMapThemeById } from '@/config/mindMapThemes'
 import {
   applyRainbowMindMapColors,
@@ -289,6 +296,41 @@ export function useNodeStylesSlice(ctx: DiagramContext) {
     })
   }
 
+  function applyMindMapLayout(
+    next: MindMapLayoutOverrides | null,
+    options?: { recordHistory?: boolean }
+  ): void {
+    if (!data.value) return
+    if (!isSessionMindMapV2VisualDesignActive(ctx.mindMapCanvasMode.value)) return
+    const resolved = resolveMindMapLayout(next ?? undefined)
+    const compact = compactMindMapLayoutOverrides(resolved)
+    if (compact) {
+      data.value._mindmap_layout = compact
+    } else {
+      delete data.value._mindmap_layout
+    }
+    snapshotMindMapCanvasBucket(data.value, 'v2')
+    ctx.mindMapNodeWidths.value = {}
+    ctx.mindMapNodeHeights.value = {}
+    ctx.mindMapTopicActualWidth.value = null
+    ctx.nodeDimensions.value = {}
+    refreshMindMapNumberingEstimates()
+    if (options?.recordHistory !== false) {
+      ctx.pushHistory(next ? 'Change mind map layout' : 'Reset mind map layout')
+    }
+    emitCtxEvent(ctx, 'diagram:style_changed', { layout: compact ?? null })
+  }
+
+  function setMindMapLayoutKnob(
+    key: MindMapLayoutKnob,
+    value: number,
+    options?: { recordHistory?: boolean }
+  ): void {
+    if (!data.value) return
+    const current = sanitizeMindMapLayoutOverrides(data.value._mindmap_layout) ?? {}
+    applyMindMapLayout({ ...current, [key]: value }, options)
+  }
+
   function persistNumberingCanvasBucket(): void {
     if (!data.value) return
     if (!isSessionMindMapV2VisualDesignActive(ctx.mindMapCanvasMode.value)) return
@@ -349,5 +391,7 @@ export function useNodeStylesSlice(ctx: DiagramContext) {
     setMindMapBranchNumberingPrefix,
     setMindMapBranchNumberingNested,
     refreshMindMapNumberingEstimates,
+    applyMindMapLayout,
+    setMindMapLayoutKnob,
   }
 }

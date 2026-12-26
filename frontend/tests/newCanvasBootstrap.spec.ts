@@ -10,6 +10,7 @@ import {
   normalizeDiagramTypeKey,
   resetBlankCanvasLoadDedupeForTests,
   resolveDiagramTypeFromQuery,
+  shouldBlankLoadOnTypeQueryChange,
   shouldPriority3LoadDefaultTemplate,
 } from '@/composables/canvasPage/newCanvasBootstrap'
 import type { DiagramType } from '@/types'
@@ -33,6 +34,30 @@ describe('resolveDiagramTypeFromQuery / isNewCanvasTypeQuery', () => {
   it('is false when a library diagram id is present', () => {
     expect(isNewCanvasTypeQuery(query({ type: 'mindmap', diagramId: 'abc' }))).toBe(false)
     expect(isNewCanvasTypeQuery(query({ type: 'mindmap', diagram_id: 'abc' }))).toBe(false)
+  })
+})
+
+describe('shouldBlankLoadOnTypeQueryChange', () => {
+  it('blanks when the query type changes onto a different canvas type', () => {
+    expect(
+      shouldBlankLoadOnTypeQueryChange({
+        nextType: 'mindmap',
+        prevType: 'circle_map',
+        query: query({ type: 'mindmap' }),
+        currentDataType: 'circle_map',
+      })
+    ).toBe(true)
+  })
+
+  it('keeps an imported mind map when the query catches up to that type', () => {
+    expect(
+      shouldBlankLoadOnTypeQueryChange({
+        nextType: 'mindmap',
+        prevType: 'circle_map',
+        query: query({ type: 'mindmap' }),
+        currentDataType: 'mindmap',
+      })
+    ).toBe(false)
   })
 })
 

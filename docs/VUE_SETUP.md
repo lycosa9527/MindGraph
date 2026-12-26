@@ -1,38 +1,25 @@
 # Vue Frontend Setup Guide for Ubuntu
 
+**English** · [中文](zh/VUE_SETUP.md)
+
 ## Prerequisites
 
-The MindGraph frontend requires Node.js 18+ and npm. This guide covers installing Node.js via NodeSource repository for the latest LTS version.
+The MindGraph frontend requires **Node.js 26+** (`frontend/package.json` `engines.node`, pin in `frontend/.nvmrc`). Install Node with nvm: [NODE_NVM_SETUP.md](NODE_NVM_SETUP.md).
 
 ## Installation
 
-### Step 1: Install Node.js 22 LTS
+### Step 1: Install Node.js 26 via nvm
+
+Follow [NODE_NVM_SETUP.md](NODE_NVM_SETUP.md), then from the repo:
 
 ```bash
-# Install required packages
-sudo apt-get update
-sudo apt-get install -y ca-certificates curl gnupg
-
-# Add NodeSource GPG key
-sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
-
-# Add NodeSource repository (Node.js 22 LTS)
-echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_22.x nodistro main" | sudo tee /etc/apt/sources.list.d/nodesource.list
-
-# Install Node.js
-sudo apt-get update
-sudo apt-get install -y nodejs
+cd frontend
+nvm use    # reads .nvmrc → 26
+node --version   # Should show v26.x.x
+npm --version
 ```
 
-### Step 2: Verify Installation
-
-```bash
-node --version   # Should show v22.x.x
-npm --version    # Should show 10.x.x
-```
-
-### Step 3: Install Frontend Dependencies
+### Step 2: Install Frontend Dependencies
 
 ```bash
 cd frontend
@@ -48,32 +35,21 @@ cd frontend
 npm run dev
 ```
 
-The development server runs on `http://localhost:3000` by default.
+The development server runs on `http://localhost:41732` by default (`PORT` overrides). A busy port moves to the next one.
 
 ### Proxy Configuration
 
-The development server proxies API requests to the backend. Default proxy target is configured in `vite.config.ts`:
+Vite proxies API and WebSocket traffic to the backend. Default target is `http://localhost:9527` (`VITE_BACKEND_HOST` overrides). See `frontend/vite.config.ts`.
 
 | Path | Target |
 |------|--------|
-| `/api/*` | `http://172.17.230.234:9527` |
-| `/ws/*` | `ws://172.17.230.234:9527` |
-| `/static/*` | `http://172.17.230.234:9527` |
-| `/health` | `http://172.17.230.234:9527` |
+| `/api/*` | `http://localhost:9527` (WebSocket upgrade on) |
+| `/static/*` | `http://localhost:9527` |
+| `/health` | `http://localhost:9527` |
 
-To change the backend target, edit `frontend/vite.config.ts`:
-
-```typescript
-server: {
-  port: 3000,
-  proxy: {
-    '/api': {
-      target: 'http://YOUR_BACKEND_IP:9527',
-      changeOrigin: true,
-    },
-    // ... other proxy rules
-  },
-},
+```bash
+# Optional overrides
+PORT=41732 VITE_BACKEND_HOST=http://localhost:9527 npm run dev
 ```
 
 ## Production Build
@@ -306,13 +282,13 @@ sudo systemctl status nginx
 
 ### Node.js Version Too Old
 
-If `node --version` shows a version below 18:
+If `node --version` shows a version below 26:
 
 ```bash
-# Remove old Node.js
-sudo apt-get remove nodejs
-
-# Follow Step 1 again to install Node.js 22 LTS
+# Prefer nvm (see NODE_NVM_SETUP.md)
+nvm install 26
+nvm use 26
+cd frontend && nvm use
 ```
 
 ### Permission Errors with npm
@@ -327,19 +303,16 @@ echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### Port 3000 Already in Use
+### Port 41732 Already in Use
 
-If port 3000 is already in use:
+If port 41732 is already in use, Vite picks the next free port (`strictPort` is off). To free 41732:
 
 ```bash
-# Find process using port 3000
-sudo lsof -i :3000
-
-# Kill the process
+sudo lsof -i :41732
 kill -9 <PID>
-
-# Or change the dev server port in vite.config.ts
 ```
+
+Override with `PORT=41733 npm run dev`.
 
 ### Build Fails with TypeScript Errors
 

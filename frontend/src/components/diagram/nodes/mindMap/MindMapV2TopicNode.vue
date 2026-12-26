@@ -29,12 +29,13 @@ import {
   wrapMindMapUnderlineBarForExport,
 } from '@/composables/mindMap/useMindMapExportOutlineWireframe'
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
+import { MIND_MAP_GEOMETRY, mindMapUnderlineContentPadding } from '@/config/mindMapGeometry'
 import {
-  MINDMAP_UNDERLINE_STROKE_WIDTH,
-  MIND_MAP_GEOMETRY,
-  mindMapHorizontalPadding,
-  mindMapUnderlineContentPadding,
-} from '@/config/mindMapGeometry'
+  mindMapLayoutHorizontalPadding,
+  mindMapTopicPaintedMaxWidth,
+  mindMapUnderlineStrokeWidth,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import { getMindMapThemeForDiagram } from '@/config/mindMapThemes'
 import { MIND_MAP_RAINBOW_TOPIC_COLORS } from '@/config/mindMapVibrantThemes'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
@@ -100,7 +101,7 @@ const contentJustifyClass = computed(() =>
 )
 
 const underlineTextStyle = computed((): CSSProperties => {
-  const padX = mindMapHorizontalPadding('underline')
+  const padX = mindMapLayoutHorizontalPadding('underline')
   return {
     paddingLeft: `${padX}px`,
     paddingRight: `${padX}px`,
@@ -120,7 +121,7 @@ const underlineLineStyle = computed((): CSSProperties => {
     backgroundColor: lineColor,
     opacity: MIND_MAP_GEOMETRY.edgeStrokeOpacity,
     marginTop: `${textGap}px`,
-    height: `${MINDMAP_UNDERLINE_STROKE_WIDTH}px`,
+    height: `${mindMapUnderlineStrokeWidth()}px`,
   }
   return wrapMindMapUnderlineBarForExport(base, exportOutlineActive.value)
 })
@@ -183,6 +184,8 @@ const nodeStyle = computed(() => {
 
   const shapedStyle = applyNodeShapeToStyle(baseStyle, shape, borderColor, true)
 
+  const layout = readMindMapLayoutForMeasure()
+  const topicMaxWidth = `${mindMapTopicPaintedMaxWidth(layout)}px`
   const withMindMapBox = {
     ...shapedStyle,
     ...(isUnderlineTopic.value
@@ -190,19 +193,19 @@ const nodeStyle = computed(() => {
           const { top } = mindMapUnderlineContentPadding()
           return {
             padding: `${top}px 0 0`,
-            minWidth: `${MIND_MAP_GEOMETRY.minWidth}px`,
+            minWidth: `${layout.minWidth}px`,
             minHeight: 'auto',
             boxShadow: 'none',
           }
         })()
       : {
-          padding: `${MIND_MAP_GEOMETRY.paddingY}px ${mindMapHorizontalPadding(shape)}px`,
-          minWidth: `${MIND_MAP_GEOMETRY.minWidth}px`,
-          minHeight: `${MIND_MAP_GEOMETRY.minHeight}px`,
+          padding: `${layout.paddingY}px ${mindMapLayoutHorizontalPadding(shape, layout)}px`,
+          minWidth: `${layout.minWidth}px`,
+          minHeight: `${layout.minHeight}px`,
           boxShadow: MIND_MAP_GEOMETRY.topicShadow,
         }),
     width: 'fit-content',
-    maxWidth: '400px',
+    maxWidth: topicMaxWidth,
   }
 
   return finalizeMindMapExportNodeStyle(withMindMapBox)
@@ -432,7 +435,6 @@ function handleTopicNodeClick(event: MouseEvent): void {
 
 .topic-node.mind-map-topic-node {
   width: fit-content;
-  max-width: 400px;
 }
 
 .topic-node :deep(.inline-edit-placeholder-display),

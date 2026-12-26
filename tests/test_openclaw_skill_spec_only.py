@@ -118,6 +118,46 @@ def test_skill_reads_account_json_first() -> None:
     assert "workbuddy" in auth
 
 
+def test_skill_prefers_self_contained_course_html() -> None:
+    """Interactive pages should be one HTML file unless assets cannot be inlined."""
+    text = _SKILL.read_text(encoding="utf-8")
+    pages = text.split("## Interactive pages")[1].split("## PNG fallback")[0]
+    assert "self-contained" in pages
+    assert "<style>" in pages
+    assert "<script>" in pages
+    assert "data:" in pages
+    assert "files_json" in pages
+    assert "share_url" in pages
+    assert "share_course_resource" in pages
+    assert "复制链接" in pages
+    assert "remaining expiry" in pages
+    assert "Interactive diagram HTML" in pages
+    live = text.split("## Live canvas")[1].split("## Interactive diagram HTML")[0]
+    assert "{nodes, connections}" in live
+    assert "insert=difference" in live
+    assert "left_difference" in live
+    assert "node_id" in live
+    assert "node_ids" in live
+    assert "parent_id" in live
+    assert "node_ambiguous" in live
+    assert "expected_rev" in live
+    assert "stale_snapshot" in live
+    assert "read-your-writes" in live
+
+
+def test_skill_starts_interactive_diagrams_from_teacher_handout() -> None:
+    """Interactive diagrams wrap the teacher handout instead of inventing a canvas."""
+    text = _SKILL.read_text(encoding="utf-8")
+    block = text.split("## Interactive diagram HTML")[1].split("## Interactive pages")[0]
+    assert "mindgraph-teacher.html" in block
+    assert "examples/mindgraph-canvas.html" in block
+    assert "mindgraph-teacher-boot" in block
+    assert "save_course_resource" in block
+    assert "save_interactive_diagram" in block
+    png = text.split("## PNG fallback")[1].split("## Pick")[0]
+    assert "Interactive diagram HTML" in png
+
+
 def test_skill_prefers_full_spec_patch() -> None:
     """Structured add/update is limited; full spec replace is the edit path."""
     text = _SKILL.read_text(encoding="utf-8")

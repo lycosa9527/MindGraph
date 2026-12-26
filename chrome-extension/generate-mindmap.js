@@ -90,6 +90,18 @@
    * @param {{ progressPort?: chrome.runtime.Port, fromContextMenu?: boolean, fromPopup?: boolean, includeVideo?: boolean }} options
    */
   async function runGenerateMindmap(tabId, options) {
+    const jobs = global.MindGraphExtensionJobs;
+    if (jobs && typeof jobs.withServiceWorkerKeepAlive === "function") {
+      return jobs.withServiceWorkerKeepAlive(() => runGenerateMindmapBody(tabId, options));
+    }
+    return runGenerateMindmapBody(tabId, options);
+  }
+
+  /**
+   * @param {number} tabId
+   * @param {{ progressPort?: chrome.runtime.Port, fromContextMenu?: boolean, fromPopup?: boolean, includeVideo?: boolean }} options
+   */
+  async function runGenerateMindmapBody(tabId, options) {
     await MindGraphExtensionLocales.ensureLoaded();
     const { progressPort, fromContextMenu, fromPopup } = options;
     const includeVideo = options.includeVideo === true;
@@ -140,7 +152,11 @@
           "saveAs",
           "pngWidth",
           "pngHeight",
+          MindGraphShared.AI_CONTENT_LEVEL_STORAGE_KEY,
         ]);
+        const aiContentLevel = MindGraphShared.normalizeAiContentLevel(
+          settings[MindGraphShared.AI_CONTENT_LEVEL_STORAGE_KEY],
+        );
         const resolvedServer = MindGraphShared.resolveMindGraphSettings(settings);
         const baseUrl = resolvedServer.baseUrl;
         const baseUrlPresetId = resolvedServer.presetId;
@@ -192,6 +208,7 @@
             return;
           }
         }
+        payload.ai_content_level = aiContentLevel;
 
         const pngApiUrl = `${baseUrl}/api/web_content_mindmap_png`;
         apiUrl = pngApiUrl;

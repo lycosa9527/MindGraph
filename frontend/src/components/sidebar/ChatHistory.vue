@@ -3,7 +3,7 @@
  * ChatHistory - MindMate conversations grouped into archive folders
  * and an uncategorized timeline, matching saved-diagram history.
  */
-import { computed, defineAsyncComponent, ref, watch } from 'vue'
+import { computed, watch } from 'vue'
 
 import { ElIcon, ElScrollbar } from 'element-plus'
 
@@ -48,8 +48,6 @@ import { focusPersonalMindmateThread } from '@/utils/mindmateSeminarLibrarySave'
 
 import ChatHistoryConversationRow from './ChatHistoryConversationRow.vue'
 
-const MindmateSeminarHistory = defineAsyncComponent(() => import('./MindmateSeminarHistory.vue'))
-
 type HistoryConversation = MindMateConversation & { folder_id: string | null }
 
 const props = withDefaults(
@@ -57,21 +55,16 @@ const props = withDefaults(
     isBlurred?: boolean
     compact?: boolean
     initialVisibleLimit?: number
-    showCollabSessions?: boolean
   }>(),
   {
     compact: false,
     initialVisibleLimit: 10,
-    showCollabSessions: false,
   }
 )
 
 const { t } = useLanguage()
 const notify = useNotifications()
 const mindMateStore = useMindMateStore()
-
-const collabHistoryVisible = ref(false)
-const savedSeminarVisible = ref(false)
 
 const { data: conversationsData, isLoading: isLoadingConversations } = useConversations()
 const { data: pinnedData } = usePinnedConversations()
@@ -322,16 +315,6 @@ function handlePinConversation(convId: string): void {
       :class="['flex-1 min-h-0', props.compact ? 'chat-history-scroll--compact' : 'px-4 pb-4']"
     >
       <div :class="isBlurred ? 'blur-sm pointer-events-none select-none' : ''">
-        <MindmateSeminarHistory
-          v-if="props.showCollabSessions"
-          inline
-          @visible-change="collabHistoryVisible = $event"
-        />
-        <MindmateSeminarLibrary
-          v-if="props.showCollabSessions"
-          @visible-change="savedSeminarVisible = $event"
-        />
-
         <div
           v-if="foldersLoadFailed"
           class="archive-warning"
@@ -349,12 +332,7 @@ function handlePinConversation(convId: string): void {
         </div>
 
         <div
-          v-else-if="
-            conversations.length === 0 &&
-            folders.length === 0 &&
-            !collabHistoryVisible &&
-            !savedSeminarVisible
-          "
+          v-else-if="conversations.length === 0 && folders.length === 0"
           class="text-center py-8"
         >
           <MessageCircle class="w-8 h-8 mx-auto mb-2 text-stone-300" />

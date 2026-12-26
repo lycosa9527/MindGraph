@@ -10,6 +10,11 @@ Proprietary License
 from typing import TYPE_CHECKING, Any
 
 from config.cos_env_prefix import cos_feature_prefix
+from utils.public_https_url import (
+    normalize_external_base_url,
+    public_background_base_url,
+    strip_public_bind_port,
+)
 
 
 class KnowledgeConfigMixin:
@@ -23,11 +28,6 @@ class KnowledgeConfigMixin:
 
         def _get_cached_value(self, _key: str, _default: Any = None) -> Any:
             """Type stub: method provided by BaseConfig."""
-            raise NotImplementedError
-
-        @property
-        def server_url(self) -> str:
-            """Type stub: property provided by BaseConfig."""
             raise NotImplementedError
 
     @property
@@ -118,15 +118,18 @@ class KnowledgeConfigMixin:
     def KNOWLEDGE_AUDIO_PUBLIC_BASE(self) -> str:
         """Public base URL DashScope uses to fetch hosted audio for transcription.
 
-        The async ASR API only accepts publicly reachable URLs. When the server
-        sits behind a reverse proxy / HTTPS, set ``KNOWLEDGE_AUDIO_PUBLIC_BASE``
-        (e.g. ``https://app.example.com``); otherwise the server's external URL
-        (``EXTERNAL_HOST`` + port) is used. Must be reachable from Alibaba Cloud.
+        The async ASR API only accepts publicly reachable URLs. An explicit
+        ``KNOWLEDGE_AUDIO_PUBLIC_BASE`` wins. Otherwise the same public origin
+        as temp-image links is used: ``EXTERNAL_BASE_URL``, then
+        ``EXTERNAL_HOST`` without the process bind port. A public host is
+        https. Must be reachable from Alibaba Cloud.
         """
         override = self._get_cached_value("KNOWLEDGE_AUDIO_PUBLIC_BASE", "")
         if isinstance(override, str) and override.strip():
-            return override.strip().rstrip("/")
-        return self.server_url.rstrip("/")
+            normalized = normalize_external_base_url(override)
+            chosen = normalized or override.strip().rstrip("/")
+            return strip_public_bind_port(chosen)
+        return public_background_base_url()
 
     @property
     def RERANK_SCORE_THRESHOLD(self) -> float:
@@ -365,6 +368,19 @@ class LearningSpaceCosConfigMixin:
     def COS_LEARNING_SPACE_PRESIGN_GET_TTL(self) -> int:
         """Seconds for COS→browser presigned GET URLs (short-lived)."""
         return int(self._get_cached_value("COS_LEARNING_SPACE_PRESIGN_GET_TTL", "300"))
+
+    @property
+    def COS_COURSE_RESOURCE_ENABLED(self) -> bool:
+        """Private-bucket WorkBuddy course sites. Default on; local if COS auth missing."""
+        return self._get_cached_value("COS_COURSE_RESOURCE_ENABLED", "true").lower() == "true"
+
+    @property
+    def COS_COURSE_RESOURCE_PREFIX(self) -> str:
+        """COS key prefix for AI course resources. Default ``{env}/course-resources``."""
+        return cos_feature_prefix(
+            "course-resources",
+            self._get_cached_value("COS_COURSE_RESOURCE_PREFIX", ""),
+        )
 
     @property
     def COS_CLIP_TEACHING_PREFIX(self) -> str:

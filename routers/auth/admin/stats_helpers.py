@@ -27,7 +27,10 @@ from utils.auth.mindbot_token_stats import (
     merge_org_token_stats,
 )
 from utils.auth.role_constants import ROLE_STUDENT
-from utils.auth.token_stats_queries import token_usage_service_filter
+from utils.auth.token_stats_queries import (
+    token_usage_excluding_mindbot_copy,
+    token_usage_service_filter,
+)
 
 
 def sql_count_column(column: Any) -> ColumnElement:
@@ -84,6 +87,7 @@ def _token_usage_join_conditions(
     conditions = [
         User.id == TokenUsage.user_id,
         TokenUsage.success,
+        token_usage_excluding_mindbot_copy(),
     ]
     if created_since is not None:
         conditions.append(TokenUsage.created_at >= created_since)
@@ -104,6 +108,7 @@ async def token_stats_by_org(
     token_join = [
         Organization.id == TokenUsage.organization_id,
         TokenUsage.success,
+        token_usage_excluding_mindbot_copy(),
     ]
     if created_since is not None:
         token_join.append(TokenUsage.created_at >= created_since)

@@ -24,9 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import shutil
-import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -37,7 +35,7 @@ except ModuleNotFoundError:
     from scripts.db._path_setup import project_root
 
 from services.features.training_center.course_storage import lesson_key, media_course_id
-from services.features.training_center.hls_access import RENDITIONS, hls_prefix, parse_hls_playlist, segment_name_ok
+from services.features.training_center.hls_publish import content_length, pack_hls, upload_hls, verify_hls
 from services.features.training_center.quiz_bank import load_quiz
 from services.features.training_center.shared_catalog import (
     CATALOG_OBJECT_KEY,
@@ -45,6 +43,7 @@ from services.features.training_center.shared_catalog import (
     edit_shared_course,
     parse_shared_catalog,
 )
+from services.features.training_center.studio_media import video_duration_ms
 from services.features.training_center.zgq_outline import COURSE_ID, SECTIONS
 from services.utils.tencent_cos_client import (
     cos_credentials_configured,
@@ -107,41 +106,6 @@ def default_object_key(course_id: str, lesson_id: str) -> str:
             if section.lesson_id == lesson_id:
                 return section.object_key
     return lesson_key(course_id, f"{lesson_id}.mp4")
-
-
-def video_duration_ms(path: Path) -> int:
-    """Read the movie header. moov may sit at either end of the file."""
-    size = path.stat().st_size
-    with path.open("rb") as handle:
-        chunks = [handle.read(4_000_000)]
-        handle.seek(max(0, size - 8_000_000))
-        chunks.append(handle.read())
-    for blob in chunks:
-        start = 0
-        while True:
-            idx = blob.find(b"mvhd", start)
-            if idx < 0:
-                break
-            duration = _mvhd_ms(blob, idx)
-            if duration is not None:
-                return duration
-            start = idx + 4
-    raise RuntimeError(f"No movie header in {path}")
-
-
-def _mvhd_ms(blob: bytes, idx: int) -> int | None:
-    version = blob[idx + 4] if idx + 4 < len(blob) else 255
-    if version == 0 and idx + 24 <= len(blob):
-        timescale = int.from_bytes(blob[idx + 16 : idx + 20], "big")
-        duration = int.from_bytes(blob[idx + 20 : idx + 24], "big")
-    elif version == 1 and idx + 40 <= len(blob):
-        timescale = int.from_bytes(blob[idx + 28 : idx + 32], "big")
-        duration = int.from_bytes(blob[idx + 32 : idx + 40], "big")
-    else:
-        return None
-    if timescale <= 0 or duration <= 0:
-        return None
-    return round(duration * 1000 / timescale)
 
 
 def _load_catalog() -> tuple[dict[str, object], str | None]:
@@ -212,299 +176,6 @@ def _merge(catalog: dict[str, object], args: argparse.Namespace, duration_ms: in
     }
 
 
-def _ffmpeg_bin() -> Path | None:
-    sibling = Path(sys.executable).resolve().parent / "ffmpeg"
-    if sibling.is_file():
-        return sibling
-    found = shutil.which("ffmpeg")
-    if found is None:
-        return None
-    return Path(found)
-
-
-def _clear_pack_dir(directory: Path) -> bool:
-    directory.mkdir(parents=True, exist_ok=True)
-    for child in directory.iterdir():
-        allowed = child.name in {"index.m3u8", "enc.key", "keyinfo", "_plain"} or segment_name_ok(child.name)
-        if not allowed:
-            print(f"Refusing to clear unexpected file {child}", file=sys.stderr)
-            return False
-        if child.is_dir():
-            shutil.rmtree(child)
-        else:
-            child.unlink()
-    return True
-
-
-def _encoding_options(quality: str) -> list[str]:
-    if not quality:
-        return ["-c", "copy", "-bsf:v", "h264_mp4toannexb"]
-    width, height, bandwidth = RENDITIONS[quality]
-    peak = bandwidth * 4 // 5
-    scale = f"scale={width}:{height}:force_original_aspect_ratio=decrease:force_divisible_by=2"
-    # Identical frame cadence and closed GOPs keep every ten-second boundary aligned.
-    return [
-        "-map",
-        "0:v:0",
-        "-map",
-        "0:a:0?",
-        "-vf",
-        f"fps=25,{scale},pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1",
-        "-c:v",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        "-preset",
-        "veryfast",
-        "-g",
-        "250",
-        "-sc_threshold",
-        "0",
-        "-flags",
-        "+cgop",
-        "-crf",
-        "21",
-        "-maxrate",
-        str(peak),
-        "-bufsize",
-        str(peak * 2),
-        "-c:a",
-        "aac",
-        "-b:a",
-        "128k",
-        "-ac",
-        "2",
-        "-ar",
-        "48000",
-    ]
-
-
-def _run_ffmpeg_hls(ffmpeg: Path, source: Path, plain: Path, quality: str) -> bool:
-    command = [
-        str(ffmpeg),
-        "-y",
-        "-i",
-        str(source),
-        *_encoding_options(quality),
-        "-f",
-        "hls",
-        "-hls_time",
-        "10",
-        "-hls_playlist_type",
-        "vod",
-        "-hls_segment_filename",
-        str(plain / "seg%05d.ts"),
-        str(plain / "index.m3u8"),
-    ]
-    try:
-        result = subprocess.run(command, check=False, capture_output=True, timeout=3600)
-    except (OSError, subprocess.SubprocessError) as exc:
-        print(f"ffmpeg failed: {exc}", file=sys.stderr)
-        return False
-    if result.returncode != 0:
-        print(result.stderr.decode("utf-8", errors="replace")[-500:], file=sys.stderr)
-        return False
-    return (plain / "index.m3u8").is_file()
-
-
-def _segment_names(playlist: Path) -> list[str]:
-    names: list[str] = []
-    for raw in playlist.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        name = line.rsplit("/", 1)[-1]
-        if not segment_name_ok(name):
-            return []
-        names.append(name)
-    return names
-
-
-def _media_sequence(playlist: Path) -> int:
-    for raw in playlist.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line.startswith("#EXT-X-MEDIA-SEQUENCE:"):
-            continue
-        try:
-            return int(line.split(":", 1)[1])
-        except ValueError:
-            return -1
-    return 0
-
-
-def _openssl(args: list[str]) -> subprocess.CompletedProcess[bytes] | None:
-    try:
-        return subprocess.run(args, check=False, capture_output=True, timeout=120)
-    except (OSError, subprocess.SubprocessError):
-        return None
-
-
-def _encrypt_segments(plain: Path, directory: Path, names: list[str], key_hex: str, sequence: int) -> bool:
-    openssl = shutil.which("openssl")
-    if openssl is None:
-        return False
-    for offset, name in enumerate(names):
-        iv = f"{sequence + offset:032x}"
-        result = _openssl(
-            [
-                openssl,
-                "enc",
-                "-aes-128-cbc",
-                "-K",
-                key_hex,
-                "-iv",
-                iv,
-                "-nosalt",
-                "-in",
-                str(plain / name),
-                "-out",
-                str(directory / name),
-            ]
-        )
-        if result is None or result.returncode != 0:
-            print(f"Encrypt failed {name}", file=sys.stderr)
-            return False
-    return True
-
-
-def _decrypts_as_transport(path: Path, key_hex: str, iv_index: int) -> bool:
-    openssl = shutil.which("openssl")
-    if openssl is None:
-        return False
-    result = _openssl(
-        [
-            openssl,
-            "enc",
-            "-d",
-            "-aes-128-cbc",
-            "-K",
-            key_hex,
-            "-iv",
-            f"{iv_index:032x}",
-            "-nosalt",
-            "-in",
-            str(path),
-        ]
-    )
-    return result is not None and result.returncode == 0 and result.stdout.startswith(b"\x47")
-
-
-def _playlist_with_key(source: Path, dest: Path) -> bool:
-    lines: list[str] = []
-    inserted = False
-    for raw in source.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#EXT-X-KEY:"):
-            continue
-        if line.startswith("#EXTINF:") and not inserted:
-            lines.append('#EXT-X-KEY:METHOD=AES-128,URI="key"')
-            inserted = True
-        lines.append(line)
-    if not inserted:
-        return False
-    dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return parse_hls_playlist(dest.read_text(encoding="utf-8")) is not None
-
-
-def pack_hls(source: Path, directory: Path, *, quality: str = "", ffmpeg: Path | None = None) -> bool:
-    """10-second AES-128 segments. Each segment uses its media sequence as the IV."""
-    ffmpeg = ffmpeg or _ffmpeg_bin()
-    if ffmpeg is None or shutil.which("openssl") is None:
-        print("ffmpeg and openssl are required to pack HLS", file=sys.stderr)
-        return False
-    if not _clear_pack_dir(directory):
-        return False
-    plain = directory / "_plain"
-    plain.mkdir()
-    try:
-        if not _run_ffmpeg_hls(ffmpeg, source, plain, quality):
-            return False
-        names = _segment_names(plain / "index.m3u8")
-        sequence = _media_sequence(plain / "index.m3u8")
-        if not names or sequence < 0:
-            print(f"HLS playlist was rejected: {plain / 'index.m3u8'}", file=sys.stderr)
-            return False
-        key = os.urandom(16)
-        key_hex = key.hex()
-        if not _encrypt_segments(plain, directory, names, key_hex, sequence):
-            return False
-        if not _playlist_with_key(plain / "index.m3u8", directory / "index.m3u8"):
-            print("Encrypted playlist was rejected", file=sys.stderr)
-            return False
-        (directory / "enc.key").write_bytes(key)
-        if not _decrypts_as_transport(directory / names[0], key_hex, sequence):
-            print("Segment 0 did not decrypt", file=sys.stderr)
-            return False
-        if len(names) > 1 and not _decrypts_as_transport(directory / names[1], key_hex, sequence + 1):
-            print("Segment 1 did not decrypt", file=sys.stderr)
-            return False
-    finally:
-        shutil.rmtree(plain, ignore_errors=True)
-    print(f"Packed HLS dir={directory}")
-    return True
-
-
-def upload_hls(directory: Path, object_key: str, *, quality: str = "") -> bool:
-    """Publish a playlist only after the key and every referenced segment are present."""
-    prefix = hls_prefix(object_key, quality)
-    if not prefix:
-        return False
-    playlist = directory / "index.m3u8"
-    key_path = directory / "enc.key"
-    if not playlist.is_file() or not key_path.is_file() or key_path.stat().st_size != 16:
-        print(f"HLS package is incomplete: {directory}", file=sys.stderr)
-        return False
-    parsed = parse_hls_playlist(playlist.read_text(encoding="utf-8"))
-    if parsed is None:
-        print(f"HLS playlist was rejected: {playlist}", file=sys.stderr)
-        return False
-    jobs: list[tuple[Path, str, str]] = [
-        (key_path, f"{prefix}enc.key", "application/octet-stream"),
-    ]
-    for name in sorted(parsed.starts):
-        path = directory / name
-        if not path.is_file():
-            print(f"Missing segment {path}", file=sys.stderr)
-            return False
-        jobs.append((path, f"{prefix}{name}", "video/mp2t"))
-    jobs.append((playlist, f"{prefix}index.m3u8", "application/vnd.apple.mpegurl"))
-    for path, key_name, content_type in jobs:
-        if not upload_file(path, key_name, content_type=content_type, log_prefix="[TrainingCenter]"):
-            print(f"Upload failed key={key_name}", file=sys.stderr)
-            return False
-    print(f"HLS prefix={prefix} files={len(jobs)}")
-    return True
-
-
-def _content_length(head: dict[str, object] | None) -> int:
-    if not head:
-        return 0
-    raw = head.get("Content-Length", head.get("ContentLength", 0))
-    if isinstance(raw, bool) or not isinstance(raw, (int, str)):
-        return 0
-    if isinstance(raw, int):
-        return raw
-    try:
-        return int(raw)
-    except ValueError:
-        return 0
-
-
-def _hls_ready(object_key: str) -> bool:
-    """True when the playlist, the 16-byte key, and the last segment are online."""
-    prefix = f"{object_key[:-4]}/"
-    raw = get_object_bytes(f"{prefix}index.m3u8", max_bytes=512_000, log_prefix="[TrainingCenter]")
-    if not raw:
-        return False
-    parsed = parse_hls_playlist(raw.decode("utf-8", errors="replace"))
-    if parsed is None:
-        return False
-    if _content_length(head_object(f"{prefix}enc.key")) != 16:
-        return False
-    last_name = sorted(parsed.starts)[-1]
-    return _content_length(head_object(f"{prefix}{last_name}")) > 0
-
-
 def _release(course_id: str, lesson_ids: list[str]) -> int:
     """Publish selected lessons in one conditional write, leaving course visibility to the author."""
 
@@ -517,7 +188,7 @@ def _release(course_id: str, lesson_ids: list[str]) -> int:
         for key, row in lessons.items():
             if key not in requested and row.get("status", "published") != "published":
                 continue
-            if key in requested and not _hls_ready(row["object_key"]):
+            if key in requested and not verify_hls(row["object_key"], read=get_object_bytes, head=head_object):
                 raise ValueError(f"Missing HLS media for {key}")
             bank = load_quiz(key, row["object_key"], row["duration_ms"])
             for question in bank.questions:
@@ -580,7 +251,8 @@ def _publish_zgq(directory: Path) -> int:
         path = directory / section.source
         print(f"Lesson {index + 1}/{len(SECTIONS)} {section.source}", flush=True)
         hls_dir = Path("/tmp/mg-zgq-hls") / f"{section.lecture:02d}-{section.number:02d}"
-        same_mp4 = _content_length(head_object(section.object_key)) == path.stat().st_size
+        same_mp4 = content_length(head_object(section.object_key)) == path.stat().st_size
+        ready = same_mp4 and verify_hls(section.object_key, read=get_object_bytes, head=head_object)
         job = argparse.Namespace(
             file=path,
             course_title=_COURSE_TITLE,
@@ -588,7 +260,7 @@ def _publish_zgq(directory: Path) -> int:
             course_id=_COURSE_ID,
             lesson_id=section.lesson_id,
             object_key=section.object_key,
-            hls_dir=None if same_mp4 and _hls_ready(section.object_key) else hls_dir,
+            hls_dir=None if ready else hls_dir,
             sort_order=index,
         )
         if _publish_one(job) != 0:

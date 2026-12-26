@@ -1,5 +1,7 @@
 # Celery Setup Guide
 
+**English** · [中文](zh/CELERY_SETUP.md)
+
 MindGraph uses **Celery** for background work: personal-knowledge ingest (extract, split, OSS upload), MindMate export, ZhiHui lesson decks, Mind Classroom, and Showcase covers. Celery is **required** when Knowledge Space is enabled — the application will not start without a reachable worker and Redis broker. Retrieval does not use a local vector server; see [PERSONAL_KNOWLEDGE.md](PERSONAL_KNOWLEDGE.md).
 
 ## Prerequisites

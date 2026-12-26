@@ -37,6 +37,7 @@ from clients.dify_exceptions import (
     DifyFileNotFoundError,
 )
 from clients.dify_http_errors import parse_dify_error_response, raise_for_dify_http_error
+from clients.dify_http_redirect import dify_http_request
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -239,7 +240,8 @@ class AsyncDifyClient:
 
         try:
             session = await _DifySharedHttpPool.session_blocking(self.api_url, self.timeout)
-            async with session.request(
+            async with dify_http_request(
+                session,
                 method,
                 url,
                 json=json_data,
@@ -336,7 +338,7 @@ class AsyncDifyClient:
             logger.debug("[DIFY] Making async request to: %s", url)
 
             session = await _DifySharedHttpPool.session_streaming(self.api_url, self.timeout)
-            async with session.post(url, json=payload, headers=headers) as response:
+            async with dify_http_request(session, "POST", url, json=payload, headers=headers) as response:
                 if response.status != 200:
                     error_msg, error_code = await parse_dify_error_response(response)
                     logger.error(
@@ -639,7 +641,7 @@ class AsyncDifyClient:
         headers = self._get_headers()
         session = await _DifySharedHttpPool.session_blocking(self.api_url, self.timeout)
 
-        async with session.get(url, params=params, headers=headers) as response:
+        async with dify_http_request(session, "GET", url, params=params, headers=headers) as response:
             if response.status == 404:
                 raise DifyFileNotFoundError("File not found or has been deleted")
             if response.status == 403:
@@ -690,7 +692,7 @@ class AsyncDifyClient:
             payload["text"] = text
 
         session = await _DifySharedHttpPool.session_blocking(self.api_url, self.timeout)
-        async with session.post(url, json=payload, headers=self._get_headers()) as response:
+        async with dify_http_request(session, "POST", url, json=payload, headers=self._get_headers()) as response:
             if response.status != 200:
                 raise DifyAPIError(
                     f"TTS failed: HTTP {response.status}",

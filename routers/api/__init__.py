@@ -24,12 +24,14 @@ from fastapi import APIRouter
 from . import (
     activity,
     asr_realtime_ws,
+    canvas_node_image,
     canvas_translate,
     client_bundles,
     config,
     desktop_pet_update,
     mindmate_seminar_unread,
     diagram_generation,
+    diagram_optimize,
     diagram_node_ops,
     diagrams,
     diagram_folders,
@@ -38,6 +40,7 @@ from . import (
     library_conversation_clips,
     library_conversations,
     library_learning_sheets,
+    library_course_resources,
     diagram_share_ws,
     mindmate_folders,
     mindmate_org_members,
@@ -50,6 +53,8 @@ from . import (
     frontend_logging,
     image_generation,
     image_proxy,
+    interactive_pages,
+    teaching_skill_catalog,
     live_translate_ws,
     voice_notes_watch,
     voice_notes_ws,
@@ -122,12 +127,16 @@ router.include_router(desktop_pet_update.router)
 router.include_router(mindmate_seminar_unread.router)
 router.include_router(diagram_generation.router)
 router.include_router(canvas_translate.router)
+router.include_router(canvas_node_image.router)
+router.include_router(diagram_optimize.router)
 router.include_router(web_content_generation.router)
 router.include_router(extension_diagram_import.router)
 router.include_router(extension_pdf_text.router)
 router.include_router(extension_video_lesson.router)
 router.include_router(png_export.router)
 router.include_router(image_generation.router)
+router.include_router(interactive_pages.router)
+router.include_router(teaching_skill_catalog.router)
 router.include_router(worksheet_docx_export.router)
 router.include_router(teaching_design_docx_export.router)
 router.include_router(mindmap_export_fonts.router)
@@ -146,6 +155,7 @@ router.include_router(diagram_folders.router)
 router.include_router(library_conversation_clips.router)
 router.include_router(library_conversations.router)
 router.include_router(library_learning_sheets.router)
+router.include_router(library_course_resources.router)
 router.include_router(diagram_shares.router)
 router.include_router(diagram_share_links.router)
 router.include_router(diagram_share_ws.router)

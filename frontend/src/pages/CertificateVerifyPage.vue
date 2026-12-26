@@ -55,7 +55,10 @@ watch(
 
 <template>
   <div class="min-h-0 flex-1">
-    <div class="course-space">
+    <div
+      class="course-space"
+      data-theme="Udacity"
+    >
       <div class="course-shell">
         <section class="course-panel lookup">
           <header class="course-heading">

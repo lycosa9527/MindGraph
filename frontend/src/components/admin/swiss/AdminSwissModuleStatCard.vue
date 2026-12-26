@@ -85,6 +85,7 @@ useSchoolActivityChart(canvasRef, chartSpec)
   <article
     :class="cardClasses"
     data-testid="school-feature-usage-card"
+    :data-school-dashboard-graph="showChart && !empty ? '' : undefined"
   >
     <div class="swiss-stat-card__header">
       <h3 class="swiss-stat-card__title">

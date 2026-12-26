@@ -27,7 +27,7 @@ from fastapi.websockets import WebSocketState
 from services.features import workshop_chat_presence_store
 from services.features.workshop_chat_presence_store import PRESENCE_SOURCE_WORKSHOP
 from services.features.ws_redis_fanout_config import is_ws_fanout_enabled
-from services.features.ws_redis_fanout_publish_core import publish_chat_fanout_async
+from services.features.ws_redis_fanout_safe import publish_chat_fanout_or_defer
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.ws_limits import WS_PUSH_SEND_ERRORS
 
@@ -38,8 +38,20 @@ def _dumps(obj: Any) -> str:
 
 
 logger = logging.getLogger(__name__)
-
+_OUTAGE_KEY = "workshop.chat_fanout"
 TYPING_EXPIRE_SECONDS = 5
+
+
+async def _publish_chat_or_defer(envelope: Dict[str, Any]) -> bool:
+    """Publish chat fan-out. Redis connect failures stay inside this worker."""
+    return await publish_chat_fanout_or_defer(
+        envelope,
+        logger=logger,
+        outage_key=_OUTAGE_KEY,
+        deferred_message="[WorkshopChat] fan-out deferred; Redis unreachable",
+        failed_message="[WorkshopChat] fan-out publish failed: %s",
+        recovered_message="[WorkshopChat] fan-out recovered",
+    )
 
 
 class _UserConnection:
@@ -348,7 +360,7 @@ class ChatConnectionManager:
             }
         )
         if is_ws_fanout_enabled():
-            await publish_chat_fanout_async(
+            await _publish_chat_or_defer(
                 {
                     "v": 1,
                     "k": "po",
@@ -403,7 +415,7 @@ class ChatConnectionManager:
         """Send a message to all subscribers of a channel."""
         data = _dumps(payload)
         if is_ws_fanout_enabled():
-            await publish_chat_fanout_async(
+            await _publish_chat_or_defer(
                 {
                     "v": 1,
                     "k": "ch",
@@ -433,7 +445,7 @@ class ChatConnectionManager:
         """Send a message to a specific user if online."""
         data = _dumps(payload)
         if is_ws_fanout_enabled():
-            await publish_chat_fanout_async(
+            await _publish_chat_or_defer(
                 {
                     "v": 1,
                     "k": "u",

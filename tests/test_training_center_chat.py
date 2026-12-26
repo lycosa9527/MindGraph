@@ -133,7 +133,7 @@ async def test_grounding_is_private_and_usage_is_recorded(chat: ChatDoubles, cap
     chat.history.assert_not_called()
     assert chat.persona.await_args is not None and chat.target.await_args is not None
     assert chat.persona.await_args.args[1] == chat.target.await_args.args[0] == 3
-    chat.budget.assert_awaited_once_with(7, 3, "mindmate", lang="zh")
+    chat.budget.assert_awaited_once_with(7, 3, "mindmate", estimated_tokens=1, lang="zh")
     usage = chat.tokens.track_usage.await_args.kwargs
     assert (usage["user_id"], usage["organization_id"], usage["total_tokens"]) == (7, 3, 310)
     assert usage["request_type"] == "mindmate"

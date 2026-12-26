@@ -1,5 +1,7 @@
 # Fail2ban + AbuseIPDB (MindGraph)
 
+**English** · [中文](zh/FAIL2BAN_SETUP.md)
+
 MindGraph ships **Fail2ban templates** under [`resources/fail2ban/`](../resources/fail2ban/) and a Python **`fail2ban_integration`** module for deploy and **ban → AbuseIPDB** reporting. The Fail2ban **daemon** runs on the **Linux host** (systemd), not inside the FastAPI process.
 
 ## Official AbuseIPDB + Fail2Ban tutorial

@@ -27,6 +27,7 @@ from utils.auth.request_helpers import get_client_ip
 from utils.auth.school_public_host import school_origin_from_request_host
 from utils.public_hosts import rewrite_legacy_public_origin
 from utils.public_https_url import (
+    authority_for_public_url,
     is_loopback_host,
     normalize_external_base_url,
     strip_leading_http_schemes,
@@ -40,46 +41,6 @@ def _signed_path_for_public_url(signed_path: str) -> str:
     """Avoid double slashes in the final URL; signed segment must not be absolute."""
     p = (signed_path or "").strip()
     return p.lstrip("/")
-
-
-def _host_has_traditional_port(authority: str) -> bool:
-    """
-    True if authority looks like hostname:port (one colon, port 1-65535).
-
-    Avoids appending :PORT from env when EXTERNAL_HOST is already
-    e.g. main.example.com:9527.
-    """
-    if not authority or authority.count(":") != 1 or authority.startswith("["):
-        return False
-    _host, port_s = authority.rsplit(":", 1)
-    if not _host or not port_s.isdigit():
-        return False
-    p = int(port_s)
-    return 1 <= p <= 65535
-
-
-def _authority_for_public_temp_url(authority: str) -> str:
-    """
-    Build host[:port] for public temp-image URLs when not using X-Forwarded-* or EXTERNAL_BASE_URL.
-
-    ``os.environ["PORT"]`` is the process bind port (e.g. 9527), not the public URL port. Behind a
-    reverse proxy, browsers use 443/80; public links must not add :9527. Localhost links still
-    need the bind port to reach the API.
-
-    Set ``EXTERNAL_PUBLIC_PORT`` to force a non-default port on a public hostname (rare; prefer
-    ``EXTERNAL_BASE_URL`` for full control).
-    """
-    auth = (authority or "").strip()
-    if not auth:
-        return f"localhost:{os.getenv('PORT', '9527')}"
-    if _host_has_traditional_port(auth):
-        return auth
-    if is_loopback_host(auth):
-        return f"{auth}:{os.getenv('PORT', '9527')}"
-    public_port = (os.getenv("EXTERNAL_PUBLIC_PORT") or "").strip()
-    if public_port.isdigit() and 1 <= int(public_port) <= 65535:
-        return f"{auth}:{int(public_port)}"
-    return auth
 
 
 def _request_is_loopback(request: Request) -> bool:
@@ -141,7 +102,7 @@ def _build_public_api_media_url(request: Request, api_prefix: str, signed_path: 
             raw_host = strip_leading_http_schemes(os.getenv("EXTERNAL_HOST", "localhost") or "localhost")
             if not raw_host:
                 raw_host = "localhost"
-            public_authority = _authority_for_public_temp_url(raw_host)
+            public_authority = authority_for_public_url(raw_host)
             built = f"{protocol}://{public_authority}/{prefix}/{path_seg}"
     return rewrite_legacy_public_origin(upgrade_public_http_url(built))
 
@@ -211,7 +172,7 @@ async def check_endpoint_rate_limit(
     Check rate limit for expensive endpoints.
 
     Args:
-        endpoint_name: Name of the endpoint (for logging)
+        endpoint_name: Name of the endpoint (for the limiter category)
         identifier: Rate limit identifier (user ID or IP)
         max_requests: Maximum requests allowed in window
         window_seconds: Time window in seconds
@@ -219,10 +180,9 @@ async def check_endpoint_rate_limit(
     Raises:
         HTTPException: If rate limit exceeded
     """
-    logger = logging.getLogger(__name__)
     rate_limiter = RedisRateLimiter()
 
-    is_allowed, count, error_msg = await rate_limiter.check_and_record(
+    is_allowed, _count, error_msg = await rate_limiter.check_and_record(
         category=f"api_{endpoint_name}",
         identifier=identifier,
         max_attempts=max_requests,
@@ -230,13 +190,6 @@ async def check_endpoint_rate_limit(
     )
 
     if not is_allowed:
-        logger.warning(
-            "Rate limit exceeded for %s: %s (%s/%s requests)",
-            endpoint_name,
-            identifier,
-            count,
-            max_requests,
-        )
         raise HTTPException(status_code=429, detail=f"Too many requests. {error_msg}")
 
 

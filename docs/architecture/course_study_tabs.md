@@ -1,5 +1,7 @@
 # Course study tabs
 
+**English** · [中文](../zh/architecture/course_study_tabs.md)
+
 Shared lessons require **95% unique video coverage and a finished lesson quiz**.
 Map jumps do not earn credit and replays count only once. The green ring around
 each lesson number stops at 99% while the quiz is pending. Legacy VOD courses
@@ -8,6 +10,81 @@ after applying Alembic through `0204`. Revision `0201` preserves
 completed lessons and estimates the watched prefix of unfinished legacy rows from
 the smaller of credited time and the old playback frontier. Historical gaps cannot
 be reconstructed from those two counters.
+
+## Udacity theme and course production
+
+**Udacity** names the existing MindSchool layout. Experts and superadmins work
+at `/certification/courses/manage` (工作台). Use one authoring deployment for
+the team: unfinished uploads, reviews and job status are shared in its database,
+not mirrored to other deployments.
+
+The workbench prioritizes failures and reviews across courses. Open 课程管理
+(`?view=courses`) to search drafts and published courses, or 媒体中心
+(`?view=media`) to browse course folders, including empty drafts, offline imports
+and courses published from other deployments. Folders use catalog IDs, not titles;
+opening one (`?view=media&folder=<course-id>`) groups videos by syllabus section
+without moving COS objects. Studio-enabled folders accept batch MP4 uploads.
+Search from the root to find courses or videos across folders, or choose 全部视频
+(`?view=media&folder=all`) for the flat list. Planned lessons are excluded.
+The library checks for nonempty caption, quiz and map files in COS; file presence
+does not guarantee valid contents. A failed check leaves videos browsable.
+Author previews use a separate HLS route, allow seeking and caption export, and
+never start learner sessions. The course cover substitutes for missing thumbnails.
+处理任务 (`?view=media&section=jobs`) shows this deployment's jobs by course and
+stage. Selecting a job opens the corresponding course. These views share an upload
+queue in the same browser tab.
+学习数据 (`?view=reports`, author-only `GET /api/certification/center/studio/reports`)
+counts participants with credited viewing in this environment, excluding authors.
+It reports aggregate completions against current published requirements, not
+enrollment or historical cohort data.
+
+1. Create a draft, set its title and description, then select one or more MP4s.
+   Switch courses or create another draft while uploads run. Two browser
+   transfers can run concurrently; keep the page open until they finish.
+   Each file needs video and audio, at most 4 GiB and 8 hours. Only the uploader
+   can send subsequent chunks. Retry a paused file in the same tab; after
+   closing the tab discard any incomplete upload and reselect the file.
+2. The worker produces encrypted 720p HLS, a WebP thumbnail, timed subtitles
+   and 20 draft questions. Use a thumbnail as the course cover or upload a
+   custom cover. A failed stage can be retried without repeating completed
+   stages. After encoding, manual review is available even when ASR or the
+   quiz model fails. Preview the staged video without logging a learner watch.
+3. Review title, order, captions and answers. Each question needs its own
+   source cue, so provide at least 20 different whole-second cue positions.
+   Save corrections or regenerate the quiz, then explicitly release the
+   lesson. If a teammate saved a newer version, reopen it before saving.
+4. First release adds the course to the common catalog **as a draft**.
+   In 课程大纲, arrange released videos into sections without changing media,
+   durations, lesson IDs or progress. 视频时间点 edits markers inside a video.
+   Course details and covers do not publish the course. Use 预览与发布 to check
+   the syllabus and confirm visibility. Adding a lesson to an already published
+   course makes it required for learners on **all** deployments immediately
+   after catalog refresh. Legacy VOD courses and the fixed ZGQ outline retain
+   their separate editors. Maps and summaries remain optional.
+
+Deploy the author UI and API together. Author program snapshots carry
+`edit_revision` for metadata and visibility, `curriculum_revision` for shared
+file courses or `outline_revision` for ZGQ. Lesson release checks job version
+and expected `course_status`. On conflict, preserve unsaved work and reload.
+Publishing changes the requirements for the single academy PDF, not the
+source of exam questions. Withdrawing ZGQ prevents new exams.
+
+Apply Alembic `0218` before deploying. Authoring requires private COS read,
+write, multipart, list and delete access, FFmpeg with libx264, AAC and
+libmp3lame, free temporary disk for the MP4 and HLS, and DashScope credentials
+(`DASHSCOPE_API_KEY` or `QWEN_API_KEY`). ASR uses `DASHSCOPE_ASR_FILETRANS_MODEL`
+and a one-hour signed URL for temporary audio. Qwen uses `QWEN_MODEL_GENERATION`.
+Processing can incur provider charges. Allow 5 MiB request bodies for the 4 MiB
+multipart chunks. Keep the entire `/api/certification/center/studio/` private
+and uncached, including preview media and answer keys.
+
+`MINDSCHOOL_STUDIO_WORKERS` sets parallel slots per main server worker (default
+2, maximum 4; set 0 on read-only hosts). PostgreSQL selects queued jobs with
+`SKIP LOCKED`. Jobs without a heartbeat for ten minutes are marked failed for
+manual retry. COS stores draft review revisions under the course's `studio/`
+folder; do not expire active drafts. Configure cleanup of abandoned multipart
+uploads and old `asr-audio/` files. Rendered media and draft files alone never
+grant learner access. Only a validated, conditional catalog write can do that.
 
 ## Content and configuration
 
@@ -25,7 +102,7 @@ be reconstructed from those two counters.
   in that same folder. Temporary ASR audio goes in its `asr-audio/` subfolder.
   The catalog accepts up to 40 courses, 200 lessons **per course** and 1 MiB
   overall. Upgrade readers and writers before exceeding older catalog limits.
-- For a new course, give `scripts/db/publish_training_center_lesson.py` a
+- For offline publishing, give `scripts/db/publish_training_center_lesson.py` a
   stable `--course-id`, unique `--lesson-id` (canonical UUIDs), `--course-title`,
   `--lesson-title`, `--sort-order`, `--file` and `--hls-dir`. Omit `--object-key`
   to name the MP4 after its lesson ID. Explicit keys must belong to that course.
@@ -119,9 +196,9 @@ be reconstructed from those two counters.
 - Teachers, school administrators, experts and superadmins can use 素养评测
   (`/certification`), 课程学习 (`/certification/courses`) and 获取证书
   (`/certification/certificate`). Experts retain a direct 课程管理 entry.
-- Superadmins see one 后台管理 entry with three segments: 评测管理
-  (`/certification/manage`), 课程管理 (`/certification/courses/manage`) and
-  证书管理 (`/certification/certificate/manage`). Each segment keeps its own URL
+- Superadmins enter the same workbench via 后台管理, with two additional
+  destinations: 评测管理 (`/certification/manage`) and 证书管理
+  (`/certification/certificate/manage`). Each editor keeps its own URL
   and unsaved-edit guard. Only superadmins can manage the question bank, exam
   blueprint, certificate settings and issued credentials. The old
   `/certification/library` link redirects to 评测管理. The API checks these

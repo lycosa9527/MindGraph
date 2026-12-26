@@ -21,10 +21,11 @@ from fastapi.websockets import WebSocketState
 from services.features import workshop_chat_presence_store
 from services.features.workshop_chat_presence_store import PRESENCE_SOURCE_NOTIFY
 from services.features.ws_redis_fanout_config import is_ws_fanout_enabled
-from services.features.ws_redis_fanout_publish_core import publish_chat_fanout_async
+from services.features.ws_redis_fanout_safe import publish_chat_fanout_or_defer
 from utils.ws_limits import WS_PUSH_SEND_ERRORS
 
 logger = logging.getLogger(__name__)
+_OUTAGE_KEY = "mindmate.notify_fanout"
 
 
 class MindmateNotifyWsManager:
@@ -212,7 +213,7 @@ class MindmateNotifyWsManager:
             },
         )
         if is_ws_fanout_enabled():
-            await publish_chat_fanout_async(
+            await publish_chat_fanout_or_defer(
                 {
                     "v": 1,
                     "k": "po",
@@ -220,6 +221,11 @@ class MindmateNotifyWsManager:
                     "ex": exclude_user,
                     "d": payload,
                 },
+                logger=logger,
+                outage_key=_OUTAGE_KEY,
+                deferred_message="[MindmateNotify] presence fan-out deferred; Redis unreachable",
+                failed_message="[MindmateNotify] presence fan-out failed: %s",
+                recovered_message="[MindmateNotify] presence fan-out recovered",
             )
             return
         await self.deliver_local_presence_org(org_id, exclude_user, payload)

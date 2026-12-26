@@ -30,9 +30,10 @@ import {
 import { replayKey } from '@/utils/trainingCenterSeek'
 import { type LessonStudy, activeCue } from '@/utils/trainingCenterStudy'
 
-const props = withDefaults(defineProps<{ lessonId: string; siblings?: CenterLesson[] }>(), {
-  siblings: () => [],
-})
+const props = withDefaults(
+  defineProps<{ lessonId: string; courseId?: string; siblings?: CenterLesson[] }>(),
+  { siblings: () => [] }
+)
 const emit = defineEmits<{
   back: []
   restore: []
@@ -94,7 +95,7 @@ const chapter = computed(() => {
 })
 
 function openLesson(id: string): void {
-  if (id !== props.lessonId) void router.push(lessonLocation(id))
+  if (id !== props.lessonId) void router.push(lessonLocation(id, props.courseId))
   else if (lesson.value && quizPending(lesson.value)) void studyTabs.value?.showQuiz()
 }
 

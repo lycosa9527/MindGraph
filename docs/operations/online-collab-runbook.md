@@ -1,5 +1,7 @@
 # Online Collaboration Runbook
 
+**English** · [中文](../zh/operations/online-collab-runbook.md)
+
 ## Scope
 
 This runbook covers the MindGraph online collaboration path:

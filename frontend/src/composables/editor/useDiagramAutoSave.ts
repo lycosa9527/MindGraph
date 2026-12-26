@@ -130,6 +130,7 @@ function getContentFingerprint(data: DiagramDataLike): string {
     learningSheet: learningSheetFingerprint(data),
     // Theme / collapse / style-only mindmap edits must debounce-save to library.
     mindMapExtras: mindMapLiveSpecExtrasFingerprint(data as Record<string, unknown>),
+    diagramLayout: (data as { _diagram_layout?: unknown })._diagram_layout ?? null,
     ...((data as { languages?: unknown }).languages
       ? { languages: (data as { languages?: unknown }).languages }
       : {}),
@@ -172,6 +173,7 @@ function getFullFingerprint(data: DiagramDataLike): string {
     nodes: nodeFingerprints,
     conns: connFingerprints,
     learningSheet: learningSheetFingerprint(data),
+    diagramLayout: (data as { _diagram_layout?: unknown })._diagram_layout ?? null,
     ...((data as { languages?: unknown }).languages
       ? { languages: (data as { languages?: unknown }).languages }
       : {}),

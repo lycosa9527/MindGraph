@@ -67,11 +67,3 @@ export function extractThinkingCoinsFooter(
       : [],
   }
 }
-
-export function useThinkingCoinSync(): {
-  applyThinkingCoinMutation: typeof applyThinkingCoinMutation
-} {
-  return {
-    applyThinkingCoinMutation,
-  }
-}

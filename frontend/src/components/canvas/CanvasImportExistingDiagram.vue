@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Shared canvas import menu: sketch/photo, `.mg`, or another app's diagram file.
+ * Shared canvas import menu: sketch/photo/PDF, `.mg`, or another app's diagram file.
  */
 import { computed, ref } from 'vue'
 
@@ -17,16 +17,16 @@ import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useDiagramImport } from '@/composables/editor/useDiagramImport'
 import { isTeacherOffline } from '@/teacher/runtime'
 
+const IMPORT_LABEL_KEY = 'canvas.toolbar.importExisting'
+
 const props = withDefaults(
   defineProps<{
     compact?: boolean
     shortLabels?: boolean
-    labelKey?: string
   }>(),
   {
     compact: false,
     shortLabels: false,
-    labelKey: 'canvas.toolbar.importExisting',
   }
 )
 
@@ -41,7 +41,7 @@ const {
   triggerOtherSoftwareImportInPlace,
 } = useDiagramImport()
 const importDropdownRef = ref<{ handleClose?: () => void } | null>(null)
-const buttonLabel = computed(() => t(props.labelKey))
+const buttonLabel = computed(() => t(IMPORT_LABEL_KEY))
 
 function closeImportMenu(): void {
   importDropdownRef.value?.handleClose?.()
@@ -69,11 +69,11 @@ function onImportOther(): void {
 
 <template>
   <I18nTooltip
-    :k="props.labelKey"
+    :k="IMPORT_LABEL_KEY"
     placement="bottom"
     :disabled="props.shortLabels || !props.compact"
   >
-    <span class="inline-flex">
+    <span class="mm-import-anchor inline-flex items-center">
       <ElDropdown
         ref="importDropdownRef"
         trigger="click"
@@ -90,7 +90,7 @@ function onImportOther(): void {
           <Upload class="w-4 h-4" />
           <MmToolbarLabel
             class="mm-btn__label"
-            :k="props.labelKey"
+            :k="IMPORT_LABEL_KEY"
           />
           <ChevronDown
             :size="12"

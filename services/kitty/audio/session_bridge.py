@@ -15,6 +15,15 @@ from typing import Any, Optional
 from fastapi import WebSocket
 from websockets.exceptions import ConnectionClosed, ConnectionClosedError, ConnectionClosedOK
 
+from services.features.media_usage import (
+    assert_session_media_budget,
+    settle_kitty_asr_usage,
+    settle_kitty_tts_usage,
+)
+from services.infrastructure.http.error_handler import (
+    ThinkingCoinInsufficientError,
+    UserDailyTokenCapExceededError,
+)
 from services.kitty.asr.audio_format import (
     ASR_FORMAT_PCM,
     is_silent_asr_provider_error,
@@ -313,8 +322,10 @@ async def _tts_worker_loop(voice_session_id: str) -> None:
                         step_id=step_id,
                         detail=f"chars={len(text)}",
                     )
+                await assert_session_media_budget(live, "kitty_tts")
                 client = await _get_or_create_cosyvoice_client(websocket, voice_session_id, live)
                 await client.speak(text)
+                await settle_kitty_tts_usage(live, text)
                 if lecture and _generation_is_current(voice_session_id, generation):
                     log_lecture_synthesize_done(
                         live,
@@ -328,6 +339,12 @@ async def _tts_worker_loop(voice_session_id: str) -> None:
                         live,
                         audio_sec=pcm_duration_sec(pcm_bytes, client.sample_rate),
                     )
+        except (ThinkingCoinInsufficientError, UserDailyTokenCapExceededError) as exc:
+            message = str(getattr(exc, "user_message", None) or exc)
+            await safe_websocket_send(
+                websocket,
+                {"type": "error", "error": message},
+            )
         except LLM_PIPELINE_ERRORS as exc:
             logger.warning("CosyVoice speak failed: %s", exc)
             live[_COSYVOICE_KEY] = None
@@ -448,6 +465,17 @@ async def start_session_asr(
         )
         return
     lane = _session_client_lane(session)
+    try:
+        await assert_session_media_budget(session, "kitty_asr")
+    except (ThinkingCoinInsufficientError, UserDailyTokenCapExceededError) as exc:
+        message = str(getattr(exc, "user_message", None) or exc)
+        await safe_websocket_send(websocket, {"type": "error", "error": message})
+        kitty_wf_log(
+            "asr_start_rejected",
+            "budget",
+            voice_session_id=voice_session_id,
+        )
+        return
     _reset_asr_audio_counters(session)
     resolved_format = normalize_asr_audio_format(audio_format)
     session[_ASR_AUDIO_FORMAT_KEY] = resolved_format
@@ -694,6 +722,7 @@ async def stop_session_asr(
         asyncio.create_task(_finish_asr_client_background(client))
     last = session.get(_ASR_LAST_TEXT_KEY)
     text = last if isinstance(last, str) else ""
+    await settle_kitty_asr_usage(session, nbytes, text)
     if not text:
         logger.info(
             "Fun-ASR empty sid=%s lane=%s frames=%d bytes=%d peak=%d",

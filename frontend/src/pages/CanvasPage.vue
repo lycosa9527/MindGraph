@@ -140,6 +140,7 @@ import { handleKittyAddNodeWithRecommendationsRequest } from '@/composables/kitt
 import { KITTY_CANVAS_OWNER_KEY } from '@/composables/kitty/kittyCanvasOwnerKey'
 import { registerKittyDiagramMutationBus } from '@/composables/kitty/registerKittyDiagramMutationBus'
 import { useKittyCanvasOwnerAgent } from '@/composables/kitty/useKittyCanvasOwnerAgent'
+import { useKittyDesktopCanvasWakeStream } from '@/composables/kitty/useKittyDesktopCanvasWakeStream'
 import { useKittyDesktopLiveSpecPublish } from '@/composables/kitty/useKittyDesktopLiveSpecPublish'
 import { useKittyDesktopLlmModelPublish } from '@/composables/kitty/useKittyDesktopLlmModelPublish'
 import { useKittyDesktopSelectionPublish } from '@/composables/kitty/useKittyDesktopSelectionPublish'
@@ -194,6 +195,7 @@ import { loadDiagramFontsForSpec } from '@/fonts/diagramSpecFonts'
 import { ensureFontsForLanguageCode } from '@/fonts/promptLanguageFonts'
 import { intlLocaleForUiCode } from '@/i18n'
 import type { LocaleCode } from '@/i18n/locales'
+import { InteractivePageStudio, provideCanvasStudio } from '@/interactivePages/canvasStudio'
 import {
   type DiagramSession,
   useAuthStore,
@@ -216,7 +218,7 @@ import { splitSavedLlmResultsFromSpec } from '@/stores/llmResultsPersist'
 import { useOneSentenceStore } from '@/stores/oneSentence'
 import { usePresentationPointerStore } from '@/stores/presentationPointer'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
-import { isTeacherOffline } from '@/teacher/runtime'
+import { isTeacherCanvasOnly, isTeacherOffline } from '@/teacher/runtime'
 import type { DiagramType } from '@/types'
 import type { MindMapPresentationToolId } from '@/types/diagram'
 import { MIND_MAP_PRESENTATION_EXPANDABLE_TOOLS } from '@/types/diagram'
@@ -659,7 +661,9 @@ const showConceptMapRibbonPickers = computed(() => {
 })
 
 const { showCanvasAiFeatures } = useLearningAiGate()
+const teachingStudio = provideCanvasStudio()
 const teacherOffline = isTeacherOffline()
+const teacherCanvasOnly = isTeacherCanvasOnly()
 
 function sideToolAllowed(tool: string | null): boolean {
   if (!tool) return false
@@ -842,6 +846,10 @@ useKittyDesktopRemoteSync({
       }),
     updateContext: (ctx) => kittyCanvasOwner.kitty.updateContext(ctx),
   },
+})
+
+useKittyDesktopCanvasWakeStream({
+  enabled: kittyRemoteSyncEnabled,
 })
 
 useCanvasMouseButtonGuard()
@@ -1246,6 +1254,13 @@ registerMindMapRibbonPageBridge({
   handleRestoreCurrentVersion,
   handleStartPresentationWithTier,
   handleStartSlidesWithTier,
+  handlePresentationNext: () => {
+    slidePresentation.nextSlide()
+  },
+  handlePresentationPrev: () => {
+    slidePresentation.prevSlide()
+  },
+  handlePresentationExit: handleMindMapPresentationExit,
   handleOpenCollab,
   handleHandToolToggle,
   handToolActive,
@@ -1290,6 +1305,7 @@ useNewCanvasTypeQueryBootstrap({
   setSelectedChartType: (name) => uiStore.setSelectedChartType(name),
   hasDiagramData: () => Boolean(diagramStore.data),
   currentDiagramType: () => diagramStore.type,
+  currentDataType: () => getDiagramDataType(diagramStore.data),
   onComingSoonBlocked: () => {
     void redirectComingSoonBlankCanvas({
       router,
@@ -1720,10 +1736,20 @@ onUnmounted(() => {
         :workshop-code="workshopCode"
         :is-collab-guest="isCollabGuest"
         :is-viewer="isViewer"
+        :hide-back="teacherCanvasOnly"
         @save-requested="() => handleSaveKey()"
       />
       <LearningAssignmentCanvasBar v-if="!teacherOffline" />
     </CanvasChrome>
+
+    <InteractivePageStudio
+      v-if="teachingStudio.mode !== 'idle' && !isViewer"
+      :key="authStore.user?.id"
+      :visible="teachingStudio.mode === 'open'"
+      :diagram-id="currentDiagramId"
+      @generating="teachingStudio.generating = $event"
+      @close="teachingStudio.mode = 'hidden'"
+    />
 
     <LearningSheetExportNudge v-if="showLearningSheetExportNudge" />
     <LearningSheetFloatBar v-if="showLearningSheetExportNudge" />

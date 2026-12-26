@@ -44,6 +44,8 @@ export interface CenterCourse {
   summary: string
   cover_url?: string
   outline_revision?: string
+  curriculum_revision?: string
+  edit_revision?: string
   status: string
   sort_order: number
   lessons: CenterLesson[]
@@ -254,8 +256,14 @@ export function createTrainingCourse(body: {
 
 export function updateTrainingCourse(
   courseId: string,
-  body: { title: string; summary: string; status: string; sort_order: number }
-): Promise<{ id: string }> {
+  body: {
+    title: string
+    summary: string
+    status: string
+    sort_order: number
+    edit_revision?: string
+  }
+): Promise<{ id: string; edit_revision?: string }> {
   return apiRequestJson(`/api/certification/center/courses/${encodeURIComponent(courseId)}`, {
     method: 'PATCH',
     body: JSON.stringify(body),

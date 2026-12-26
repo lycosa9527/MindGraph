@@ -179,10 +179,11 @@ def should_serve_vue_spa() -> bool:
 
 
 class PublicStaticFiles(StaticFiles):
-    """Local clip recordings and decks require the organization-scoped API."""
+    """Local clip recordings, decks, and course sites stay off the public /static tree."""
 
     def lookup_path(self, path: str) -> tuple[str, os.stat_result | None]:
-        if "clip-lessons" in Path(os.path.normpath(path)).parts:
+        parts = Path(os.path.normpath(path)).parts
+        if "clip-lessons" in parts or "course_resources" in parts:
             return "", None
         return super().lookup_path(path)
 
@@ -384,6 +385,8 @@ def is_spa_route(path: str) -> bool:
     Matches vue_spa catch-all: extensionless paths that are not API/static mounts.
     """
     if any(path.startswith(prefix) for prefix in _NON_SPA_PREFIXES):
+        return False
+    if path == "/c" or path.startswith("/c/"):
         return False
     if path in _NON_SPA_EXACT_PATHS:
         return False

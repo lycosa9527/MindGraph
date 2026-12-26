@@ -21,6 +21,7 @@ from agents.core.agent_utils import extract_json_from_response
 from config.dashscope_urls import build_dashscope_headers
 from config.settings import config
 from prompts.vision_diagram import VISION_DIAGRAM_PROMPT_EN, VISION_DIAGRAM_PROMPT_ZH
+from services.features.media_usage import note_knowledge_vision_call
 from services.knowledge.document_ocr import parse_dashscope_multimodal_text
 from services.knowledge.vision_diagram_spec import (
     normalize_diagram_type,
@@ -182,6 +183,7 @@ def dashscope_vision_diagram(
         response = client.post(url, headers=headers, json=payload)
         response.raise_for_status()
         result = response.json()
+    note_knowledge_vision_call()
     raw_text = parse_dashscope_multimodal_text(result)
     return parse_vision_diagram_payload(raw_text)
 

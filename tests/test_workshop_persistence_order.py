@@ -16,6 +16,7 @@ from services.online_collab.redis import online_collab_redis_locks as locks
 from services.online_collab.redis import online_collab_redis_scripts as scripts
 from services.online_collab.spec import online_collab_live_flush as timers
 from services.online_collab.spec import online_collab_live_spec_ops as live
+from services.online_collab.spec import online_collab_live_spec_persist as persist
 from services.online_collab.spec.online_collab_live_spec_json import json_seed_live_spec
 from tests.isolated_redis import isolated_redis
 
@@ -214,12 +215,12 @@ async def test_dirty_set_is_acknowledged_only_for_committed_sequence(scenario: s
         db.execute.return_value.scalar.return_value = scenario != "busy"
         db.scalar.return_value = None if scenario == "stale" else 7
         with (
-            patch.object(live, "get_async_redis", return_value=redis),
-            patch.object(live, "system_rls_session", return_value=nullcontext(db)),
-            patch.object(live, "get_diagram_cache", return_value=cache),
-            patch.object(live, "mark_live_spec_db_flushed", AsyncMock(side_effect=RedisError("offline"))),
-            patch.object(live, "record_exception"),
-            patch.object(live, "tdigest_record_latency", AsyncMock()),
+            patch.object(persist, "get_async_redis", return_value=redis),
+            patch.object(persist, "system_rls_session", return_value=nullcontext(db)),
+            patch.object(persist, "get_diagram_cache", return_value=cache),
+            patch.object(persist, "mark_live_spec_db_flushed", AsyncMock(side_effect=RedisError("offline"))),
+            patch.object(persist, "record_exception"),
+            patch.object(persist, "tdigest_record_latency", AsyncMock()),
         ):
             saved = await live.flush_live_spec_to_db(CODE, DIAGRAM)
         if scenario in {"busy", "rollback", "stale"}:

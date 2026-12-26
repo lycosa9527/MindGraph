@@ -21,6 +21,7 @@ Proprietary License
 
 import json
 import logging
+import time
 from typing import Any, Dict, Tuple
 
 from fastapi import APIRouter, WebSocket
@@ -28,6 +29,11 @@ from starlette.websockets import WebSocketDisconnect
 
 from services.auth.vpn_geo_enforcement import maybe_close_websocket_for_vpn_cn_geo
 from services.features.asr_realtime_bridge import bridge_error_json, run_asr_relay
+from services.features.media_usage import assert_media_usage_budget, settle_audio_session_usage
+from services.infrastructure.http.error_handler import (
+    ThinkingCoinInsufficientError,
+    UserDailyTokenCapExceededError,
+)
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth_ws import authenticate_websocket_user
 from utils.collab_ws_origin import close_ws_if_origin_disallowed
@@ -137,6 +143,14 @@ async def _canvas_asr_session(websocket: WebSocket, user: Any) -> None:
 
     sample_rate, input_audio_format = _session_options_from_start(start_msg)
 
+    try:
+        await assert_media_usage_budget(user, "canvas_asr")
+    except (ThinkingCoinInsufficientError, UserDailyTokenCapExceededError) as exc:
+        message = str(getattr(exc, "user_message", None) or exc)
+        await safe_websocket_send_text(websocket, bridge_error_json("budget", message))
+        await close_websocket_quietly(websocket, 4403, message[:120])
+        return
+
     logger.info(
         "[CanvasASR] Relay start user_id=%s language=%s sample_rate=%s format=%s",
         user.id,
@@ -145,18 +159,28 @@ async def _canvas_asr_session(websocket: WebSocket, user: Any) -> None:
         input_audio_format,
     )
 
-    async with ws_managed_session(
-        websocket,
-        user_id=user.id,
-        endpoint="asr",
-        max_per_user_endpoint=1,
-        close_error_fn=bridge_error_json,
-        language=language,
-    ):
-        await run_asr_relay(
+    started_at = time.monotonic()
+    try:
+        async with ws_managed_session(
             websocket,
-            language,
-            sample_rate=sample_rate,
-            input_audio_format=input_audio_format,
-            rate_limiter=rate_limiter,
+            user_id=user.id,
+            endpoint="asr",
+            max_per_user_endpoint=1,
+            close_error_fn=bridge_error_json,
+            language=language,
+        ):
+            await run_asr_relay(
+                websocket,
+                language,
+                sample_rate=sample_rate,
+                input_audio_format=input_audio_format,
+                rate_limiter=rate_limiter,
+            )
+    finally:
+        await settle_audio_session_usage(
+            user=user,
+            request_type="canvas_asr",
+            model_alias="qwen3-asr-flash-realtime",
+            started_at=started_at,
+            endpoint_path="/ws/canvas-asr",
         )

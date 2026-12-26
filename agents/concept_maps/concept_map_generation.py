@@ -312,7 +312,11 @@ async def generate_concept_map_enhanced_30(user_prompt: str, language: str) -> d
     """
     try:
         # Use LLM-based topic extraction instead of hardcoded string manipulation
-        central_topic = await extract_central_topic_llm(user_prompt, language)
+        central_topic = await extract_central_topic_llm(
+            user_prompt,
+            language,
+            request_type="diagram_generation",
+        )
 
         if isinstance(central_topic, list):
             central_topic = " ".join(central_topic)

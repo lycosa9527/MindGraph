@@ -32,6 +32,7 @@ from models.domain.training_center import (
     STATUS_PUBLISHED,
     TrainingCenterChapter,
     TrainingCenterCourse,
+    TrainingCenterJob,
     TrainingCenterLesson,
 )
 from services.features.training_center.course_storage import (
@@ -40,7 +41,7 @@ from services.features.training_center.course_storage import (
     media_course_id,
 )
 from services.features.training_center.errors import TrainingCenterError
-from services.features.training_center.validate import clean_chapters, clean_duration_ms, clean_status
+from services.features.training_center.validate import clean_chapters, clean_duration_ms, clean_status, clean_title
 from services.features.training_center.zgq_outline import (
     COURSE_ID,
     OutlineLesson,
@@ -54,7 +55,7 @@ logger = logging.getLogger(__name__)
 CATALOG_OBJECT_KEY = f"{SHARED_PREFIX}catalog.json"
 _MAX_BYTES = 1024 * 1024
 _MAX_COURSES = 40
-_MAX_LESSONS = 200
+MAX_LESSONS = 200
 _CACHE_SECONDS = 30.0
 
 
@@ -66,6 +67,7 @@ class SharedLesson(TypedDict):
     object_key: str
     duration_ms: int
     sort_order: int
+    lecture_title: NotRequired[str]
     chapters: NotRequired[list[dict[str, Any]]]
     status: NotRequired[str]
 
@@ -165,6 +167,10 @@ def _lesson(row: object, course_id: str) -> SharedLesson | None:
         "duration_ms": duration_ms,
         "sort_order": _order(row.get("sort_order", 0)),
     }
+    if "lecture_title" in row:
+        if course_id == COURSE_ID or not isinstance(row["lecture_title"], str):
+            raise TrainingCenterError("bad_outline")
+        lesson["lecture_title"] = clean_title(row["lecture_title"])
     if "status" in row:
         lesson["status"] = clean_status(str(row["status"]))
     if "chapters" in row:
@@ -246,7 +252,7 @@ def parse_shared_catalog(raw: bytes) -> SharedCatalog:
         if course is None:
             partial = True
             continue
-        if len(course["lessons"]) > _MAX_LESSONS:
+        if len(course["lessons"]) > MAX_LESSONS:
             return empty_shared_catalog()
         if not _lossless_course(row, course):
             partial = True
@@ -299,6 +305,28 @@ def _apply_lesson(row: TrainingCenterLesson, course_id: str, lesson: SharedLesso
     row.sort_order = lesson["sort_order"]
 
 
+async def mirror_curriculum(
+    db: AsyncSession, course: TrainingCenterCourse, lessons: list[SharedLesson], *, partial: bool = False
+) -> None:
+    """Track catalog membership even for ungrouped drafts; retired lessons keep their watch rows."""
+    by_id = {lesson["id"]: lesson for lesson in lessons}
+    patches: list[dict[str, str | int]] = []
+    for lesson in lessons:
+        patch: dict[str, str | int] = {"id": lesson["id"]}
+        if "lecture_title" in lesson:
+            patch["lecture_title"] = lesson["lecture_title"]
+        patches.append(patch)
+    if partial:
+        patches.extend(item for item in course.outline_overrides or [] if item["id"] not in by_id)
+    course.outline_overrides = patches
+    jobs = select(TrainingCenterJob).filter_by(course_id=course.id, state="released")
+    for job in await db.scalars(jobs):
+        row = by_id.get(job.id)
+        if row and (job.title, job.sort_order) != (row["title"], row["sort_order"]):
+            job.title, job.sort_order = row["title"], row["sort_order"]
+            job.version += 1
+
+
 async def mirror_chapters(db: AsyncSession, lesson_id: str, chapters: list[dict[str, Any]]) -> None:
     """Keep unchanged chapter identities on a refresh; never touch personal progress."""
     stmt = select(TrainingCenterChapter).where(TrainingCenterChapter.lesson_id == lesson_id)
@@ -328,15 +356,14 @@ async def _retire_missing(db: AsyncSession, courses: list[SharedCourse]) -> None
         .where(shared, TrainingCenterLesson.id.not_in(lesson_ids), TrainingCenterLesson.status != STATUS_DRAFT)
         .values(status=STATUS_DRAFT)
     )
-    await db.execute(
-        update(TrainingCenterCourse)
-        .where(
-            TrainingCenterCourse.id.in_(select(TrainingCenterLesson.course_id).where(shared)),
-            TrainingCenterCourse.id.not_in(course_ids),
-            TrainingCenterCourse.status != STATUS_DRAFT,
-        )
-        .values(status=STATUS_DRAFT)
+    missing = select(TrainingCenterCourse).where(
+        TrainingCenterCourse.id.in_(select(TrainingCenterLesson.course_id).where(shared)),
+        TrainingCenterCourse.id.not_in(course_ids),
     )
+    for retired in await db.scalars(missing):
+        retired.status = STATUS_DRAFT
+        if retired.id != COURSE_ID:
+            retired.outline_overrides = []
 
 
 async def _upsert(db: AsyncSession, catalog: SharedCatalog) -> bool:
@@ -347,6 +374,8 @@ async def _upsert(db: AsyncSession, catalog: SharedCatalog) -> bool:
             db.add(course_row)
             await db.flush()
         _apply_course(course_row, course)
+        if course_row.id != COURSE_ID:
+            await mirror_curriculum(db, course_row, course["lessons"], partial=bool(catalog.get("partial")))
         for lesson in course["lessons"]:
             lesson_row = await db.get(TrainingCenterLesson, lesson["id"])
             if lesson_row is not None and lesson_row.course_id != course["id"]:
@@ -388,28 +417,52 @@ async def ensure_shared_catalog(db: AsyncSession) -> None:
             logger.warning("[TrainingCenter] shared catalog raced another writer")
 
 
-def edit_shared_course(course_id: str, edit: Callable[[SharedCourse], None]) -> str:
-    """Read the latest version, reject lossy rewrites and condition the PUT on its ETag."""
+def catalog_for_edit() -> tuple[SharedCatalog, str | None]:
+    """Distinguish an absent catalog from an unavailable or lossy snapshot."""
     meta = head_object(CATALOG_OBJECT_KEY) or {}
     etag = meta.get("ETag") or meta.get("Etag")
-    if not etag:
-        return "failed"
-    raw = get_object_bytes(CATALOG_OBJECT_KEY, max_bytes=_MAX_BYTES + 1, log_prefix="[TrainingCenter]")
-    if not raw or len(raw) > _MAX_BYTES:
-        return "failed"
+    try:
+        raw = get_object_bytes(
+            CATALOG_OBJECT_KEY, max_bytes=_MAX_BYTES + 1, log_prefix="[TrainingCenter]", raise_on_error=True
+        )
+    except OSError as exc:
+        raise TrainingCenterError("catalog_unavailable") from exc
+    if raw is None and not meta:
+        return {"updated_at": "", "courses": []}, None
+    if not raw or not etag:
+        raise TrainingCenterError("catalog_unavailable")
     catalog = parse_shared_catalog(raw)
-    if catalog.get("partial") or not catalog["courses"]:
+    if catalog.get("partial"):
+        raise TrainingCenterError("catalog_unavailable")
+    return catalog, etag
+
+
+def edit_shared_course(
+    course_id: str, edit: Callable[[SharedCourse], None], *, create: SharedCourse | None = None
+) -> str:
+    """Read the latest version, reject lossy rewrites and condition the PUT on its ETag."""
+    try:
+        catalog, etag = catalog_for_edit()
+    except TrainingCenterError:
         return "failed"
     match = next((course for course in catalog["courses"] if course["id"] == course_id), None)
     if match is None:
-        return "local"
+        if create is None:
+            return "local"
+        match = create
+        catalog["courses"].append(match)
     edit(match)
     catalog["updated_at"] = datetime.now(UTC).isoformat(timespec="microseconds")
     payload = json.dumps(catalog, ensure_ascii=False).encode("utf-8")
     if len(payload) > _MAX_BYTES or parse_shared_catalog(payload) != catalog:
         return "failed"
     if not upload_bytes(
-        payload, CATALOG_OBJECT_KEY, content_type="application/json", log_prefix="[TrainingCenter]", if_match=etag
+        payload,
+        CATALOG_OBJECT_KEY,
+        content_type="application/json",
+        log_prefix="[TrainingCenter]",
+        if_match=etag,
+        forbid_overwrite=etag is None,
     ):
         clear_shared_catalog_cache()
         return "failed"
@@ -417,16 +470,20 @@ def edit_shared_course(course_id: str, edit: Callable[[SharedCourse], None]) -> 
     return "updated"
 
 
-def push_shared_course(
-    course_id: str, *, title: str, summary: str, status: str, sort_order: int, cover_key: str = ""
-) -> str:
-    """Edit only the requested fields so a cover upload cannot undo a concurrent title edit."""
+def published_media(course: SharedCourse) -> frozenset[tuple[str, str, int]]:
+    """Released cuts only; older catalogs omit the published status."""
+    return frozenset(
+        (row["id"], row["object_key"], row["duration_ms"])
+        for row in course["lessons"]
+        if row.get("status", STATUS_PUBLISHED) == STATUS_PUBLISHED
+    )
+
+
+def push_shared_course(course_id: str, *, cover_key: str) -> str:
+    """A cover upload must never replace concurrent course metadata."""
 
     def edit(course: SharedCourse) -> None:
-        if cover_key:
-            course["cover_key"] = cover_key
-        else:
-            course.update(title=title, summary=summary, status=status, sort_order=sort_order)
+        course["cover_key"] = cover_key
 
     return edit_shared_course(course_id, edit)
 

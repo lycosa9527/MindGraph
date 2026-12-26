@@ -35,6 +35,7 @@ from models.domain.diagram_share_links import DiagramShareLink
 from models.domain.diagram_shares import DiagramShare
 from models.domain.library_conversation_clips import LibraryConversationClip
 from models.domain.library_conversations import LibraryConversation, LibraryConversationBackfill
+from models.domain.library_course_resources import LibraryCourseResource, LibraryCourseResourceViewer
 from models.domain.library_learning_sheets import LibraryLearningSheet
 from models.domain.mindmate_folders import MindmateConversationFolder, MindmateFolder
 from models.domain.diagram_snapshots import DiagramSnapshot
@@ -66,6 +67,7 @@ from models.domain.training_center import (
     TrainingCenterActivity,
     TrainingCenterChapter,
     TrainingCenterCourse,
+    TrainingCenterJob,
     TrainingCenterLesson,
     TrainingCenterSettings,
     TrainingCenterWatch,
@@ -145,7 +147,7 @@ from models.domain.mindbot_usage import MindbotUsageEvent
 from models.domain.dingtalk_staff_link import DingtalkStaffLink
 from models.domain.organization_oauth_config import OrganizationOauthConfig
 from models.domain.oauth_user_link import OauthUserLink
-from models.domain.school_sso import SchoolSsoIdentity
+from models.domain.school_sso import OrganizationSchoolSsoConfig, SchoolSsoIdentity
 from models.domain.generation_preview_link import GenerationPreviewLink
 from models.domain.mindmate_export_job import MindmateExportJob
 from models.domain.mindmate_seminar import (
@@ -182,6 +184,8 @@ __all__ = [
     "LibraryConversationClip",
     "LibraryConversation",
     "LibraryConversationBackfill",
+    "LibraryCourseResource",
+    "LibraryCourseResourceViewer",
     "LibraryLearningSheet",
     "DiagramShare",
     "DiagramShareLink",
@@ -247,6 +251,7 @@ __all__ = [
     "OrganizationOauthConfig",
     "OauthUserLink",
     "SchoolSsoIdentity",
+    "OrganizationSchoolSsoConfig",
     "GenerationPreviewLink",
     "MindmateExportJob",
     "MindmateSeminarSession",
@@ -271,6 +276,7 @@ __all__ = [
     "CertCertificate",
     "TrainingCenterSettings",
     "TrainingCenterCourse",
+    "TrainingCenterJob",
     "TrainingCenterLesson",
     "TrainingCenterChapter",
     "TrainingCenterWatch",

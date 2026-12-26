@@ -1,5 +1,7 @@
 # Alipay rollout and reconciliation
 
+**English** · [中文](../zh/architecture/alipay_operations.md)
+
 MindGraph sells CNY products via Alipay PC website checkout. The catalog and
 agreements require `FEATURE_MARKETS`; one-time thinking-coin packs require
 `FEATURE_THINKING_COINS`. Either flag keeps the shared callback and trade

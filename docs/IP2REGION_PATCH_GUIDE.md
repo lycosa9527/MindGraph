@@ -1,5 +1,7 @@
 # IP2Region Database Patch Guide
 
+**English** · [中文](zh/IP2REGION_PATCH_GUIDE.md)
+
 ## Overview
 
 ip2region provides patches and fixes in the `data/fix` folder on GitHub. These patches contain corrections and updates to IP geolocation data that need to be applied to keep the database accurate.

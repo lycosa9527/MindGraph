@@ -3,8 +3,11 @@
  * Hub persist, then combined WS ack.
  *
  * Also used for local canvas mutations (e.g. branch autocomplete paste) that
- * must share the same verify → Hub persist → compensate contract.
+ * must share the same verify → Hub persist contract. Pinia paints first so the
+ * visible canvas updates immediately; a later Hub persist miss keeps that paint
+ * and lets the owner tab retry live_spec.
  */
+import { eventBus } from '@/composables/core/useEventBus'
 import {
   applyVoiceDiagramAddNodes,
   applyVoiceDiagramRemoveNodes,
@@ -126,13 +129,6 @@ function noopAck(_payload: Record<string, unknown>): void {
   /* local-only verified commits (no pending BE mutation future) */
 }
 
-function fingerprintsMatch(left: DiagramFingerprint, right: DiagramFingerprint): boolean {
-  return (
-    JSON.stringify(left.nodes) === JSON.stringify(right.nodes) &&
-    JSON.stringify(left.connections) === JSON.stringify(right.connections)
-  )
-}
-
 function nodeLabel(node: DiagramNode): string {
   const direct = node.text
   if (typeof direct === 'string' && direct.trim() !== '') {
@@ -163,8 +159,9 @@ export function verifySubgraphChildTextsPresent(
 }
 
 /**
- * Shared verified commit: local apply → verify → Hub persist → compensate on failure.
+ * Shared verified commit: local apply → verify → ack → Hub persist.
  * Used by WS diagram_update and Kitty branch autocomplete paste.
+ * Persist failure keeps the painted Pinia canvas so the user still sees the edit.
  */
 export async function commitVerifiedLocalDiagramMutation(options: {
   apply: () => boolean
@@ -281,21 +278,13 @@ export async function commitVerifiedLocalDiagramMutation(options: {
     hubPersistOk = persistResult.ok
     hubRevision = persistResult.revision ?? earlyRevision
     if (!hubPersistOk) {
-      const afterNodes = store.data?.nodes ?? []
-      const afterConnections = store.data?.connections ?? []
-      const now = captureDiagramFingerprint(
-        afterNodes as DiagramNode[],
-        afterConnections as Connection[]
-      )
-      if (fingerprintsMatch(now, evidence)) {
-        reloadFromFingerprint(store, before)
-      }
       reportKittyDiagramEditFailure({
         action: options.action ?? 'diagram_update',
         errorCode: 'hub_persist_failed',
         message: persistResult.error,
         lane: 'desktop',
       })
+      eventBus.emit('kitty:hub_flush_requested', {})
     }
   }
 

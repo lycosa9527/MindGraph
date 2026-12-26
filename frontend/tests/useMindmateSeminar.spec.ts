@@ -15,7 +15,6 @@ import { useMindmateSeminarPresenceBridge } from '@/composables/mindmate/mindmat
 import {
   LOCAL_MINDMATE_COLLAB_SESSIONS_KEY,
   MINDMATE_COLLAB_ENDED_CODES_KEY,
-  MINDMATE_COLLAB_SESSION_REMOVED_EVENT,
   MINDMATE_COLLAB_UNJOINABLE_CODES_KEY,
   clearMindmateSeminarCodeEnded,
   formatMindmateSeminarCode,
@@ -93,7 +92,7 @@ describe('mindmate collab teardown helpers', () => {
     expect(shouldRemoveCollabFromHistory('left')).toBe(false)
   })
 
-  it('teardown keeps sidebar history by default', () => {
+  it('teardown keeps the local rejoin row by default', () => {
     persistLocalMindmateSeminarSessions([
       {
         session_id: 'sess-1',
@@ -131,7 +130,7 @@ describe('mindmate collab teardown helpers', () => {
     localStorage.removeItem(LOCAL_MINDMATE_COLLAB_SESSIONS_KEY)
   })
 
-  it('does not archive a different live seminar when a sidebar code ends', () => {
+  it('does not archive a different live seminar when a local code ends', () => {
     persistLocalMindmateSeminarSessions([
       {
         session_id: 'sess-live',
@@ -180,13 +179,7 @@ describe('mindmate collab teardown helpers', () => {
     expect(wasMindmateSeminarCodeRecentlyEnded('XYZ-123')).toBe(false)
   })
 
-  it('dispatches session-removed so sidebar org rows can evict', () => {
-    const seen: string[] = []
-    const onRemoved = (event: Event) => {
-      const detail = (event as CustomEvent<{ code?: string }>).detail
-      seen.push(String(detail?.code || ''))
-    }
-    window.addEventListener(MINDMATE_COLLAB_SESSION_REMOVED_EVENT, onRemoved)
+  it('drops the local rejoin row when a seminar is removed', () => {
     persistLocalMindmateSeminarSessions([
       {
         session_id: 'sess-1',
@@ -195,8 +188,7 @@ describe('mindmate collab teardown helpers', () => {
       },
     ])
     removeLocalMindmateSeminarSessionByCode('CRK-G2H')
-    window.removeEventListener(MINDMATE_COLLAB_SESSION_REMOVED_EVENT, onRemoved)
-    expect(seen).toEqual(['CRKG2H'])
+    expect(loadLocalMindmateSeminarSessions()).toEqual([])
   })
 })
 
@@ -248,26 +240,21 @@ describe('recently ended collab codes', () => {
     expect(loadLocalMindmateSeminarSessions()).toHaveLength(0)
   })
 
-  it('does not notify again when the same hosted room is re-tracked', () => {
-    let changed = 0
-    const onChanged = () => {
-      changed += 1
-    }
-    window.addEventListener('mindmate-seminar-sessions-changed', onChanged)
+  it('does not rewrite storage when the same hosted room is re-tracked', () => {
     trackLocalMindmateSeminarSession({
       session_id: 'sess-hosted',
       code: '8K2-EUR',
       title: 'Seminar',
     })
-    expect(changed).toBe(1)
+    const stored = localStorage.getItem(LOCAL_MINDMATE_COLLAB_SESSIONS_KEY)
     trackLocalMindmateSeminarSession({
       session_id: 'sess-hosted',
       code: '8K2EUR',
       title: 'Seminar (join)',
     })
     persistLocalMindmateSeminarSessions(loadLocalMindmateSeminarSessions())
-    expect(changed).toBe(1)
-    window.removeEventListener('mindmate-seminar-sessions-changed', onChanged)
+    expect(localStorage.getItem(LOCAL_MINDMATE_COLLAB_SESSIONS_KEY)).toBe(stored)
+    expect(loadLocalMindmateSeminarSessions()).toHaveLength(1)
   })
 
   it('does not reopen an embedded room that this tab just ended', () => {

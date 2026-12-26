@@ -14,18 +14,21 @@ from fastapi.responses import JSONResponse, RedirectResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from models.domain.auth import User
-from models.domain.training_center import DEFAULT_SERIAL_PREFIX
+from models.domain.training_center import DEFAULT_SERIAL_PREFIX, STATUS_DRAFT
 from routers.api.certification_routes import can_sit_certification, require_certification_manager
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from routers.api.training_center_chat import LessonChatBody, lesson_chat_stream
+from routers.api.training_center_studio import router as studio_router
 from services.features.certification.numbers import PREFIX_PATTERN
 from services.features.training_center.cdn_media import segment_cdn_url
 from services.features.training_center.course_cover import MAX_COVER_BYTES
+from services.features.training_center.course_edit import CourseMetadata, update_course
 from services.features.training_center.credit import PLAYBACK_RATES
 from services.features.training_center.errors import TrainingCenterError
 from services.features.training_center.hls_access import RENDITIONS, iter_hls_body, open_segment_body, segment_name_ok
 from services.features.training_center.lesson_quiz import QuizAnswer, lesson_quiz
 from services.features.training_center.pdf import TemplateId, certificate_sample
+from services.features.training_center.shared_catalog import MAX_LESSONS
 from services.features.training_center.store import (
     beat_lesson,
     certificate_pdf,
@@ -60,13 +63,14 @@ from services.features.training_center.validate import (
     clean_title,
     clean_watch_percent,
 )
-from services.features.training_center.zgq_outline import SECTIONS, OutlineLesson
+from services.features.training_center.zgq_outline import OutlineLesson
 from utils.auth import get_current_user
 from utils.auth.roles import is_expert, is_superadmin
 from utils.db.session_open import system_rls_session
 
 _STATUS = {
     "not_found": 404,
+    "conflict": 409,
     "session_held": 409,
     "outline_conflict": 409,
     "catalog_unavailable": 503,
@@ -99,6 +103,11 @@ _REQUEST_LIMITS = {
     "post_map_jump": 30,
     "post_chat": 12,
     "post_play": 20,
+    "upload_studio_part": 600,
+    "studio_thumbnail": 240,
+    "studio_preview": 240,
+    "studio_lesson_preview": 240,
+    "release_studio_job": 12,
 }
 
 
@@ -138,11 +147,17 @@ class CourseBody(_CourseInput):
     sort_order: _Order = 0
 
 
+class CoursePatch(CourseBody):
+    """Older editors omit the revision; team edits supply the author program snapshot."""
+
+    edit_revision: _Revision | None = None
+
+
 class OutlineBody(_CourseInput):
     """The complete ordered list of managed lesson metadata from the author program."""
 
     revision: _Revision
-    lessons: list[OutlineLesson] = Field(min_length=len(SECTIONS), max_length=len(SECTIONS))
+    lessons: list[OutlineLesson] = Field(min_length=1, max_length=MAX_LESSONS)
 
 
 class LessonBody(_CourseInput):
@@ -224,9 +239,12 @@ def _require_sitter(user: User) -> None:
         raise HTTPException(status_code=403, detail="forbidden")
 
 
-def _require_author(user: User) -> None:
+def _require_author(user: User = Depends(get_current_user)) -> None:
     if not _author(user):
         raise HTTPException(status_code=403, detail="forbidden")
+
+
+router.include_router(studio_router, dependencies=[Depends(_require_author)])
 
 
 @router.get("/program")
@@ -318,12 +336,14 @@ async def post_certificate_preview(
 
 @router.post("/courses")
 async def post_course(body: CourseBody, current_user: User = Depends(get_current_user)) -> dict[str, Any]:
-    """Add a course."""
+    """Add a draft course. Publishing requires a released, playable lesson."""
     _require_author(current_user)
     try:
         title = clean_title(body.title)
         summary = clean_summary(body.summary)
         status = clean_status(body.status)
+        if status != STATUS_DRAFT:
+            raise TrainingCenterError("not_ready")
     except TrainingCenterError as error:
         _raise(error)
     async with system_rls_session() as db:
@@ -341,7 +361,7 @@ async def post_course(body: CourseBody, current_user: User = Depends(get_current
 @router.patch("/courses/{course_id}")
 async def patch_course(
     course_id: str,
-    body: CourseBody,
+    body: CoursePatch,
     current_user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
     """Rename a course or change whether teachers can see it."""
@@ -354,17 +374,12 @@ async def patch_course(
         _raise(error)
     async with system_rls_session() as db:
         try:
-            saved = await save_course(
-                db,
-                title=title,
-                summary=summary,
-                status=status,
-                sort_order=body.sort_order,
-                course_id=course_id,
+            revision = await update_course(
+                db, course_id, CourseMetadata(title, summary, status, body.sort_order), edit_revision=body.edit_revision
             )
         except TrainingCenterError as error:
             _raise(error)
-    return {"id": saved}
+    return {"id": course_id, "edit_revision": revision}
 
 
 @router.put("/courses/{course_id}/outline")

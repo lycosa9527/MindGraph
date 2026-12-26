@@ -21,3 +21,5 @@ async def test_anonymous_workshop_preview_org_ids_are_empty(
     )
     response = await config_mod.get_feature_flags(current_user=None)
     assert response.workshop_chat_preview_org_ids == []
+    assert response.feature_concept_map is False
+    assert hasattr(response, "feature_mcp_http")

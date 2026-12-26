@@ -4,11 +4,24 @@ import { DEFAULT_CENTER_X, DEFAULT_NODE_WIDTH } from '@/composables/diagrams/lay
 import { mindMapDiagramStyleUsesLayeredBranchColors } from '@/config/mindMapDiagramStyles'
 import { syncMindMapConnectionStrokeColors } from '@/config/mindMapGeometry'
 import {
+  compactMindMapLayoutOverrides,
+  mindMapLayoutFromSpec,
+  resolveMindMapLayout,
+  withMindMapLayoutScope,
+} from '@/config/mindMapLayoutOverrides'
+import {
   getMindMapThemeForDiagram,
   mindMapStyleFromTheme,
   nodeHasMindMapThemeColors,
 } from '@/config/mindMapThemes'
 import { applyRainbowMindMapColors, isRainbowMindMapTheme } from '@/config/mindMapVibrantThemes'
+import {
+  compactThinkingMapLayoutOverrides,
+  isThinkingMapLayoutType,
+  resolveThinkingMapLayout,
+  sanitizeThinkingMapLayoutOverrides,
+  withThinkingMapLayoutScope,
+} from '@/config/thinkingMapLayoutOverrides'
 import { preloadDiagramLanguageCatalogs } from '@/diagramBilingual/insertLabel'
 import { readDiagramLanguages } from '@/diagramBilingual/mirror'
 import type { Connection, DiagramData, DiagramNode, DiagramType } from '@/types'
@@ -170,14 +183,23 @@ export function useSpecIOSlice(ctx: DiagramContext) {
 
     const sessionCanvasMode = resolveSessionMindMapCanvasMode(ctx.mindMapCanvasMode.value)
 
-    const result = loadSpecForDiagramType(spec, diagramTypeValue, {
-      preferLaidOutMindMapNodes: options?.preferLaidOutMindMapNodes,
-      mindMapCanvasMode: sessionCanvasMode,
-    })
-    preloadDiagramLanguageCatalogs(spec.languages)
-
-    const savedCanvas = Array.isArray(spec.nodes) && spec.nodes.length > 0
-    let nodesToStore = relayoutLoadedSpecNodes(diagramTypeValue, result, savedCanvas)
+    const loadAndRelayout = () => {
+      const loaded = loadSpecForDiagramType(spec, diagramTypeValue, {
+        preferLaidOutMindMapNodes: options?.preferLaidOutMindMapNodes,
+        mindMapCanvasMode: sessionCanvasMode,
+      })
+      preloadDiagramLanguageCatalogs(spec.languages)
+      const savedCanvas = Array.isArray(spec.nodes) && spec.nodes.length > 0
+      return {
+        result: loaded,
+        nodesToStore: relayoutLoadedSpecNodes(diagramTypeValue, loaded, savedCanvas),
+      }
+    }
+    const loadedPass = isThinkingMapLayoutType(diagramTypeValue)
+      ? withThinkingMapLayoutScope(diagramTypeValue, spec._diagram_layout, loadAndRelayout)
+      : loadAndRelayout()
+    const result = loadedPass.result
+    let nodesToStore = loadedPass.nodesToStore
 
     nodesToStore = mergeReloadedNodeFields(nodesToStore, prevNodesForStyleMerge, structural)
 
@@ -243,16 +265,20 @@ export function useSpecIOSlice(ctx: DiagramContext) {
       }
 
       if (isMindMapV2FamilyMode(sessionCanvasMode)) {
-        const restacked = restackLoadedMindMapV2Nodes(
-          nodesToStore,
-          { ...(spec as DiagramData), type: diagramTypeValue },
-          result.connections,
-          {
-            preserveMeasures: preserveMindMapMeasures,
-            widths: ctx.mindMapNodeWidths.value,
-            heights: ctx.mindMapNodeHeights.value,
-            topicWidth: ctx.mindMapTopicActualWidth.value,
-          }
+        const restacked = withMindMapLayoutScope(
+          resolveMindMapLayout(mindMapLayoutFromSpec(spec)),
+          () =>
+            restackLoadedMindMapV2Nodes(
+              nodesToStore,
+              { ...(spec as DiagramData), type: diagramTypeValue },
+              result.connections,
+              {
+                preserveMeasures: preserveMindMapMeasures,
+                widths: ctx.mindMapNodeWidths.value,
+                heights: ctx.mindMapNodeHeights.value,
+                topicWidth: ctx.mindMapTopicActualWidth.value,
+              }
+            )
         )
         nodesToStore = restacked.nodes
         ctx.mindMapNodeWidths.value = restacked.widths
@@ -280,9 +306,10 @@ export function useSpecIOSlice(ctx: DiagramContext) {
 
     if (diagramTypeValue === 'multi_flow_map') {
       const eventNode = nodesToStore.find((n) => n.id === 'event' || n.type === 'topic')
-      ctx.topicNodeWidth.value = estimateMultiFlowTopicWidth(
-        eventNode?.text ?? '',
-        eventNode?.style
+      ctx.topicNodeWidth.value = withThinkingMapLayoutScope(
+        'multi_flow_map',
+        spec._diagram_layout,
+        () => estimateMultiFlowTopicWidth(eventNode?.text ?? '', eventNode?.style)
       )
     }
 
@@ -391,6 +418,15 @@ export function useSpecIOSlice(ctx: DiagramContext) {
       for (const [key, value] of Object.entries(carriedSession)) {
         if (record[key] === undefined) record[key] = value
       }
+    }
+
+    if (ctx.data.value && isThinkingMapLayoutType(diagramTypeValue)) {
+      const layout = sanitizeThinkingMapLayoutOverrides(
+        diagramTypeValue,
+        ctx.data.value._diagram_layout
+      )
+      if (layout) ctx.data.value._diagram_layout = layout
+      else delete ctx.data.value._diagram_layout
     }
 
     if (diagramTypeValue === 'mindmap' || diagramTypeValue === 'mind_map') {
@@ -631,6 +667,12 @@ export function useSpecIOSlice(ctx: DiagramContext) {
       if (ctx.data.value._mindmap_diagram_style) {
         spec._mindmap_diagram_style = ctx.data.value._mindmap_diagram_style
       }
+      const layout = compactMindMapLayoutOverrides(
+        resolveMindMapLayout(ctx.data.value._mindmap_layout)
+      )
+      if (layout) {
+        spec._mindmap_layout = layout
+      }
       if (ctx.data.value._mindmap_branch_numbering === true) {
         spec._mindmap_branch_numbering = true
         spec._mindmap_branch_numbering_prefix = ctx.data.value._mindmap_branch_numbering_prefix
@@ -651,6 +693,13 @@ export function useSpecIOSlice(ctx: DiagramContext) {
       const adornments = dataRecord._mindmap_adornments
       if (adornments && typeof adornments === 'object') {
         spec._mindmap_adornments = adornments
+      }
+      if (isThinkingMapLayoutType(ctx.type.value)) {
+        const layout = compactThinkingMapLayoutOverrides(
+          ctx.type.value,
+          resolveThinkingMapLayout(ctx.type.value, ctx.data.value._diagram_layout)
+        )
+        if (layout) spec._diagram_layout = layout
       }
     }
     const attribution = readLlmExportAttribution(dataRecord)

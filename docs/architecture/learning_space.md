@@ -1,5 +1,7 @@
 # 学习空间
 
+**中文** · [English](../en/architecture/learning_space.md)
+
 学习空间是面向班级的图示作业系统：后台开通试点教师、建班、导入学生；教师布置作业、批改；学生（或培训班已有帐号）在画布上完成并提交。
 
 **开关：** `FEATURE_STUDENT_LEARNING_SPACE`（默认开）。管理面板 → 功能；路由前缀 `/api/learning-space`（关闭时 404）。  

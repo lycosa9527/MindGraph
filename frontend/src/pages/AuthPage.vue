@@ -124,6 +124,7 @@ uiStore.setAuthPageBilingual(true)
 async function resumeSchoolSsoIfPresent(): Promise<void> {
   if (route.query.school_sso === 'failed') {
     notify.warningKey('auth.schoolSso.failed', 6000)
+    return
   }
   const restored = await resumeSchoolSsoSession()
   if (!restored) {

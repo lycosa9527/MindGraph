@@ -1,15 +1,12 @@
-import {
-  DEFAULT_MINDMAP_RANK_SEPARATION,
-  DEFAULT_NODE_HEIGHT,
-  DEFAULT_NODE_WIDTH,
-} from '@/composables/diagrams/layoutConfig'
+import { DEFAULT_NODE_HEIGHT, DEFAULT_NODE_WIDTH } from '@/composables/diagrams/layoutConfig'
 import { mindMapAdaptiveBranchGap, mindMapAdaptiveSiblingGap } from '@/config/mindMapAdaptiveGaps'
-import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
 import {
-  mindMapConnectionAnchorY,
-  mindMapNodeTopYForAnchorY,
-  resolveMindMapTopicLayoutWidth,
-} from '@/config/mindMapGeometry'
+  mindMapLayoutConnectionAnchorY,
+  mindMapLayoutNodeTopYForAnchorY,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
+import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
+import { resolveMindMapTopicLayoutWidth } from '@/config/mindMapGeometry'
 import type { Connection, DiagramNode } from '@/types'
 import { isMindMapConnectorVerboseDebugEnabled } from '@/utils/mindMapConnectorDebugLevel'
 import { logMindMapProcess } from '@/utils/mindMapConnectorDebugVerbose'
@@ -398,7 +395,7 @@ function getNodeAnchorY(
   const node = nodeMap.get(nodeId)
   const h = getNodePaintHeight(nodeId, nodeMap, nodeHeights)
   const shape = resolveMindMapNodeShape(node ?? { id: nodeId, type: 'branch' }, diagramStyleId)
-  return mindMapConnectionAnchorY(nodeTopY, h, shape)
+  return mindMapLayoutConnectionAnchorY(nodeTopY, h, shape)
 }
 
 /** Top-left Y for a node whose connection anchor (underline / center) should sit at anchorY. */
@@ -412,7 +409,7 @@ function getNodeTopYForAnchor(
   const node = nodeMap.get(nodeId)
   const h = getNodePaintHeight(nodeId, nodeMap, nodeHeights)
   const shape = resolveMindMapNodeShape(node ?? { id: nodeId, type: 'branch' }, diagramStyleId)
-  return mindMapNodeTopYForAnchorY(anchorY, h, shape)
+  return mindMapLayoutNodeTopYForAnchorY(anchorY, h, shape)
 }
 
 function isUnderlineMindMapNode(
@@ -486,7 +483,7 @@ export function recalculateMindMapV2ColumnPositions(
     resolveMindMapTopicLayoutWidth(topicWidth, storedEstimate),
     Boolean(options?.imageNodeIds?.has('topic'))
   )
-  const gap = DEFAULT_MINDMAP_RANK_SEPARATION
+  const gap = readMindMapLayoutForMeasure().rankSeparation
 
   const centerX = topicNode.position.x + effectiveTopicWidth / 2
   const topicRightEdge = centerX + effectiveTopicWidth / 2
@@ -933,7 +930,7 @@ function correctYPositions(
         nextY: correctedY,
         deltaY: correctedY - prevY,
         layoutHeight: getNodeHeight(node.id, nodeMap, nodeHeights, diagramStyleId),
-        layoutAnchorY: mindMapConnectionAnchorY(
+        layoutAnchorY: mindMapLayoutConnectionAnchorY(
           correctedY,
           getNodePaintHeight(node.id, nodeMap, nodeHeights),
           shape

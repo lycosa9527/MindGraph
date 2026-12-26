@@ -8,6 +8,10 @@ from typing import Any, Optional
 
 from config.settings import config
 from repositories.mind_classroom_repo import MindClassroomJobRepository, MindClassroomSlideRepository
+from services.features.media_usage import (
+    assert_user_media_budget,
+    settle_generated_image_usage,
+)
 from services.infrastructure.http.error_handler import LLMServiceError
 from services.mind_classroom.deck_resume import iter_batch_resume_ranges, next_slide_index
 from services.mind_classroom.focus import resolve_frame_focus_node_ids
@@ -203,6 +207,11 @@ async def run_slide_deck_job(
                 },
                 celery_task_id=celery_task_id,
             )
+            await assert_user_media_budget(
+                user_id,
+                organization_id,
+                "mind_classroom_wan_batch",
+            )
             wan_started = time.monotonic()
             batch = await generate_wan_image_batch(
                 prompt=wan_prompt,
@@ -215,15 +224,16 @@ async def run_slide_deck_job(
             )
             batch_elapsed = time.monotonic() - wan_started
             wan_elapsed += batch_elapsed
-            await track_classroom_usage(
-                model_alias="wan",
-                usage=batch.usage,
-                request_type="mind_classroom_wan_batch",
+            await settle_generated_image_usage(
                 user_id=user_id,
                 organization_id=organization_id,
-                job_id=job_id,
+                request_type="mind_classroom_wan_batch",
+                model_alias="wan",
+                usage_data=batch.usage,
+                image_count=batch.image_count,
+                endpoint_path="/api/mind-classroom/jobs",
                 response_time=batch_elapsed,
-                success=True,
+                conversation_id=job_id,
             )
             log_phase_completed(
                 phase=f"Wan batch {batch_index + 1}/{len(jobs)}",

@@ -21,7 +21,9 @@ import { useAdminHeaderBreadcrumb } from '@/composables/admin/useAdminHeaderBrea
 import { useAdminPanelTabs } from '@/composables/admin/useAdminPanelTabs'
 import { useAdminRouteSync } from '@/composables/admin/useAdminRouteSync'
 import { useAdminPanelStore } from '@/stores/adminPanel'
+import { useAuthStore } from '@/stores/auth'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
+import { isSchoolDashboardGraphTab } from '@/utils/schoolDashboardGraphTab'
 
 /** Each tab is its own chunk, so the shell does not ship ECharts, the editor, or KaTeX. */
 const AdminDataCenterTab = defineAsyncComponent(
@@ -49,6 +51,9 @@ const AdminSystemSettingsTab = defineAsyncComponent(
 const AdminThinkingCoinManageTab = defineAsyncComponent(
   () => import('@/components/admin/AdminThinkingCoinManageTab.vue')
 )
+const AdminSchoolDashboardGraphExportToolbar = defineAsyncComponent(
+  () => import('@/components/admin/AdminSchoolDashboardGraphExportToolbar.vue')
+)
 
 const route = useRoute()
 const { can, canEditTab, isTabReadOnly, loadCapabilities, isReadOnly, canViewSettingsSubtab } =
@@ -56,7 +61,8 @@ const { can, canEditTab, isTabReadOnly, loadCapabilities, isReadOnly, canViewSet
 const { tabs } = useAdminPanelTabs({ loadOnMount: false })
 const { activeTab } = useAdminRouteSync({ tabs })
 const adminPanel = useAdminPanelStore()
-const { selectedOrgId } = storeToRefs(adminPanel)
+const authStore = useAuthStore()
+const { selectedOrgId, schoolDashboardTab } = storeToRefs(adminPanel)
 const { emit: emitAdminEvent } = useAdminEventBus('AdminPage')
 
 const hasGlobalScope = computed(() => can('scope.global'))
@@ -89,6 +95,14 @@ const showSchoolAddMemberButton = computed(
     !isReadOnly.value &&
     (can('tab.users.edit') ||
       (can('scope.org') && (can('tab.school_dashboard.view') || can('tab.data_center.view'))))
+)
+
+const showSchoolGraphExportButton = computed(
+  () =>
+    authStore.isSuperAdmin &&
+    activeTab.value === 'data_center' &&
+    route.query.view === 'school_dashboard' &&
+    isSchoolDashboardGraphTab(schoolDashboardTab.value)
 )
 
 const showFeaturesApplyButton = computed(
@@ -203,6 +217,7 @@ onMounted(async () => {
             dense
           />
         </el-button>
+        <AdminSchoolDashboardGraphExportToolbar v-if="showSchoolGraphExportButton" />
       </div>
     </div>
 

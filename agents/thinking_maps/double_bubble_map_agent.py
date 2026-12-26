@@ -139,7 +139,15 @@ class DoubleBubbleMapAgent(BaseAgent):
                 topics = f"{left}{separator}{right}"
                 logger.debug("DoubleBubbleMapAgent: Using fixed topics: %s", topics)
             else:
-                topics = await extract_double_bubble_topics_llm(prompt, language, self.model)
+                topics = await extract_double_bubble_topics_llm(
+                    prompt,
+                    language,
+                    self.model,
+                    user_id=token_kwargs.get("user_id"),
+                    organization_id=token_kwargs.get("organization_id"),
+                    request_type=str(token_kwargs.get("request_type") or "diagram_generation"),
+                    endpoint_path=token_kwargs.get("endpoint_path"),
+                )
                 logger.debug("DoubleBubbleMapAgent: Extracted topics: %s", topics)
             system_prompt = get_prompt("double_bubble_map_agent", language, "generation")
             if not system_prompt:

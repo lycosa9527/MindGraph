@@ -10,10 +10,11 @@ import { useAuthStore } from '@/stores/auth'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useUIStore } from '@/stores/ui'
 import { canSeeMobileOrgManagement } from '@/utils/adminCapabilities'
-import { authPageBypassPath, siteRootPath } from '@/utils/authRedirect'
+import { authPageBypassPath, signedInHomePath, siteRootPath } from '@/utils/authRedirect'
 import { CANVAS_ENTRY_PATH_KEY } from '@/utils/canvasBackNavigation'
 import { certExamLock, isCertExamPath, setCertExamLock } from '@/utils/certificationLock'
 import { clientShellLock } from '@/utils/clientShellLock'
+import { isCourseShareDocumentPath } from '@/utils/libraryCourseResources'
 import {
   isMobileRoutePath,
   pathForLockedClientShell,
@@ -133,6 +134,18 @@ const routes: RouteRecordRaw[] = [
     name: 'MindGraph',
     component: () => import('@/pages/MindGraphPage.vue'),
     meta: { requiresAuth: true, layout: 'main', ...pageTitle('mindgraph') },
+  },
+  {
+    path: '/teaching-workspace',
+    name: 'TeachingWorkspace',
+    component: () => import('@/interactivePages/TeachingWorkspacePage.vue'),
+    meta: { requiresAuth: true, layout: 'main', titleKey: 'canvas.web.workspace' },
+  },
+  {
+    path: '/m/teaching-workspace',
+    name: 'MobileTeachingWorkspace',
+    component: () => import('@/interactivePages/TeachingWorkspacePage.vue'),
+    meta: { requiresAuth: true, layout: 'mobile', titleKey: 'canvas.web.workspace' },
   },
   {
     path: '/canvas',
@@ -369,7 +382,7 @@ const routes: RouteRecordRaw[] = [
     path: '/export-render',
     name: 'ExportRender',
     component: () => import('@/pages/ExportRenderPage.vue'),
-    meta: { layout: 'canvas' },
+    meta: { layout: 'export' },
   },
   {
     path: '/:pathMatch(.*)*',
@@ -386,6 +399,10 @@ const router = createRouter({
 
 // Navigation guards
 router.beforeEach(async (to, from) => {
+  if (isCourseShareDocumentPath(to.path)) {
+    window.location.assign(to.fullPath)
+    return false
+  }
   if (certExamLock.value && !isCertExamPath(to.path)) {
     return { path: '/certification' }
   }
@@ -472,8 +489,8 @@ router.beforeEach(async (to, from) => {
   }
 
   // Fetch feature flags if needed (for router guard - doesn't use vue-query)
-  // Any `main` layout route needs flags for the sidebar; canvas routes need flags
-  // before mind-map hydrate so v2 vs legacy does not flash after first paint.
+  // Any `main` layout route needs flags for the sidebar. Canvas needs flags for
+  // gated chrome. `/export-render` uses the export layout and always paints v2.
   const needsFeatureFlags =
     Boolean(to.meta.requiresFeatureFlag) ||
     to.meta.layout === 'main' ||
@@ -506,6 +523,13 @@ router.beforeEach(async (to, from) => {
       const required = await requiredTrainingRedirect(to.path, authStore.user?.id)
       if (required) return required
     }
+  }
+
+  if (
+    (to.name === 'TeachingWorkspace' || to.name === 'MobileTeachingWorkspace') &&
+    authStore.user?.role === 'student'
+  ) {
+    return { path: signedInHomePath(authStore.user.role, isMobile.value) }
   }
 
   if (to.name === 'MobileOrgs') {

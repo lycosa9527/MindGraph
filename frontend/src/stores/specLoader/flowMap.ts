@@ -12,12 +12,12 @@ import {
   FLOW_GROUP_GAP,
   FLOW_MAP_PILL_HEIGHT,
   FLOW_MAP_PILL_WIDTH,
-  FLOW_MIN_STEP_SPACING,
   FLOW_SUBSTEP_OFFSET_X,
   FLOW_SUBSTEP_PILL_MIN_WIDTH,
   FLOW_SUBSTEP_SPACING,
   FLOW_TOPIC_TO_STEP_GAP,
 } from '@/composables/diagrams/layoutConfig'
+import { readFlowMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import type { Connection, DiagramNode, MindMapAdornmentsByPath } from '@/types'
 import {
   FLOW_MAP_UID_DATA_KEY,
@@ -162,11 +162,13 @@ export function recalculateFlowMapLayout(
         substepArrangement === 'row' &&
         groupSubsteps.length > 0 &&
         !adornments[stepNode.id]?.imageUrl
+      const estimatedStepW = measureFlowRolePill(
+        flowLabel(stepNode),
+        'step',
+        flowNodeTypography(stepNode)
+      ).boxWidth
       const stepW = stretchToRow
-        ? Math.max(
-            measureFlowRolePill(flowLabel(stepNode), 'step', flowNodeTypography(stepNode)).boxWidth,
-            rowW
-          )
+        ? Math.min(readFlowMapLayout().stepMaxWidth, Math.max(estimatedStepW, rowW))
         : widthOf(stepNode, 'step')
       const footprintWidth =
         substepArrangement === 'row'
@@ -200,7 +202,9 @@ export function recalculateFlowMapLayout(
         belowHeight: group.belowHeight,
       })),
       topicNode.position.x + effectiveTopicW + FLOW_TOPIC_TO_STEP_GAP,
-      DEFAULT_CENTER_Y
+      DEFAULT_CENTER_Y,
+      readFlowMapLayout().stepGap,
+      readFlowMapLayout().rowGap
     )
     groups.forEach((group, index) => {
       const place = placed[index]
@@ -319,7 +323,7 @@ export function recalculateFlowMapLayout(
       })
     }
 
-    currentY += blockH + FLOW_GROUP_GAP + FLOW_MIN_STEP_SPACING
+    currentY += blockH + FLOW_GROUP_GAP + readFlowMapLayout().stepGap
   })
 
   moveTo(FLOW_TOPIC_NODE_ID, {

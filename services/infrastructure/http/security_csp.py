@@ -122,7 +122,7 @@ def production_content_security_policy(
         f"{script_src}"
         f"worker-src 'self'{tsec_csp_extra(TSEC_CSP_WORKER_SRC)}; "
         f"style-src 'self' 'unsafe-inline'{tsec_csp_extra(TSEC_CSP_STYLE_SRC)}; "
-        "img-src 'self' data: http: https: blob:; "
+        "img-src 'self' data: https: blob:; "
         f"font-src 'self' data:{tsec_csp_extra(TSEC_CSP_FONT_SRC)}; "
         f"connect-src 'self' ws: wss: blob:{cos_connect_clause}{vod_connect_clause}"
         f"{tsec_csp_extra(TSEC_CSP_CONNECT_SRC)}"

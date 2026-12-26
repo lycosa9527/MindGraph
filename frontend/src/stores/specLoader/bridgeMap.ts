@@ -5,6 +5,10 @@
  */
 import { DEFAULT_CENTER_Y, DEFAULT_PADDING } from '@/composables/diagrams/layoutConfig'
 import {
+  bridgeMapShapedVerticalGap,
+  readBridgeMapLayout,
+} from '@/config/thinkingMapLayoutOverrides'
+import {
   mirrorRecordList,
   mirrorString,
   mirrorStringList,
@@ -30,10 +34,6 @@ import { placeBridgeSerpentine } from '@/utils/bridgeMapSerpentine'
 
 import { learningSheetLayoutSecondary, learningSheetLayoutText } from './mindMapLearningSheet'
 import type { SpecLoaderResult } from './types'
-
-const BRIDGE_VERTICAL_GAP = 5
-const BRIDGE_SHAPED_VERTICAL_GAP = 16
-const BRIDGE_GAP_BETWEEN_PAIRS = 50
 
 function pairFontSize(node: DiagramNode | undefined): number {
   const stored = node?.style?.fontSize
@@ -121,7 +121,7 @@ function readAlternativeSecondary(spec: Record<string, unknown>): string[] {
 /** 5px while pair words stay bare text. A chosen shape opens the gap around the bridge line. */
 export function bridgePairVerticalGap(nodes: DiagramNode[]): number {
   const shaped = nodes.some((node) => isBridgeMapPairNode(node) && Boolean(node.style?.nodeShape))
-  return shaped ? BRIDGE_SHAPED_VERTICAL_GAP : BRIDGE_VERTICAL_GAP
+  return shaped ? bridgeMapShapedVerticalGap() : readBridgeMapLayout().pairVerticalGap
 }
 
 /**
@@ -192,14 +192,14 @@ export function recalculateBridgeMapLayout(
     origin.pairStartX,
     centerY,
     verticalGap,
-    BRIDGE_GAP_BETWEEN_PAIRS
+    readBridgeMapLayout().pairGap
   )
   let freeX = origin.pairStartX
   sequence.forEach((pair, index) => {
     const place = placed[index]
     freeX = Math.max(
       freeX,
-      place.x + Math.max(pair.upperWidth, pair.lowerWidth) + BRIDGE_GAP_BETWEEN_PAIRS
+      place.x + Math.max(pair.upperWidth, pair.lowerWidth) + readBridgeMapLayout().pairGap
     )
     result.push({
       ...pair.left,
@@ -222,7 +222,7 @@ export function recalculateBridgeMapLayout(
         ? centerY + verticalGap
         : centerY - verticalGap - box.height
     result.push({ ...node, position: { x: freeX, y } })
-    freeX += box.width + BRIDGE_GAP_BETWEEN_PAIRS
+    freeX += box.width + readBridgeMapLayout().pairGap
   }
   const byId = new Map(result.map((node) => [node.id, node]))
   return nodes.map((node) => byId.get(node.id) ?? node)
@@ -271,7 +271,7 @@ export function loadBridgeMapSpec(spec: Record<string, unknown>): SpecLoaderResu
     startX,
     centerY,
     verticalGap,
-    BRIDGE_GAP_BETWEEN_PAIRS
+    readBridgeMapLayout().pairGap
   )
 
   analogies.forEach((analogy, index) => {

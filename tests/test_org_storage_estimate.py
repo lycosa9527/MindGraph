@@ -6,6 +6,7 @@ from utils.auth.org_cos_storage import (
     parse_diagram_preview_hex,
     parse_dingtalk_preview_id,
     parse_document_markdown_object_id,
+    parse_course_resource_user_id,
     parse_learning_space_user_id,
     parse_org_avatar_org_id,
     parse_showcase_post_id,
@@ -43,6 +44,8 @@ def test_empty_storage_breakdown_includes_later_resource_fields():
     assert breakdown["training_cos_bytes"] == 0
     assert breakdown["temp_images_bytes"] == 0
     assert breakdown["training_bytes"] == 0
+    assert breakdown["course_resource_bytes"] == 0
+    assert breakdown["course_resource_db_bytes"] == 0
     assert breakdown["knowledge_markdown_bytes"] == 0
     assert breakdown["knowledge_markdown_fallback_bytes"] == 0
     assert breakdown["knowledge_oss_bytes"] == 0
@@ -72,6 +75,15 @@ def test_parse_learning_space_user_id():
     prefix = "learning-space/mindgraph"
     key = "learning-space/mindgraph/2542/2026/10/11df8be0a3d2.png"
     assert parse_learning_space_user_id(key, prefix) == 2542
+
+
+def test_parse_course_resource_user_id():
+    """Course-resource keys start with the owner user id."""
+    prefix = "course-resources/mindgraph"
+    key = "course-resources/mindgraph/42/site-id/index.html"
+    assert parse_course_resource_user_id(key, prefix) == 42
+    breakdown = empty_storage_breakdown()
+    assert breakdown["course_resource_bytes"] == 0
 
 
 def test_seminar_source_and_preview_share_logical_key():
@@ -184,3 +196,14 @@ def test_merge_prefers_larger_seminar_cos_or_db_bytes():
     assert db_only[7]["seminar_cos_bytes"] == 100
     assert db_only[7]["total_bytes"] == 110
     assert "clip_lessons_bytes" not in cos_larger[7]
+
+
+def test_merge_counts_course_html_from_db_when_cos_is_empty():
+    """互动网页 still count toward resource space from stored unpacked sizes."""
+    sql_maps = {"course_resource_db_bytes": {7: 546}}
+    db_only = _merge_org_maps(sql_maps, {}, 7)
+    assert db_only[7]["course_resource_bytes"] == 546
+    assert db_only[7]["total_bytes"] == 546
+    cos_larger = _merge_org_maps(sql_maps, {7: {"course_resource_bytes": 600}}, 7)
+    assert cos_larger[7]["course_resource_bytes"] == 600
+    assert cos_larger[7]["total_bytes"] == 600

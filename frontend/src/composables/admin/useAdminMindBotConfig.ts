@@ -79,14 +79,6 @@ export function mindbotConfigsForOrg(
   return configs.filter((row) => row.organization_id === orgId)
 }
 
-export function orgMindbotCount(configs: MindbotConfigRow[], orgId: number): number {
-  return mindbotConfigsForOrg(configs, orgId).length
-}
-
-export function canAddMindbotForOrg(configs: MindbotConfigRow[], orgId: number): boolean {
-  return orgMindbotCount(configs, orgId) < MINDBOT_BOT_CAP
-}
-
 export function useAdminMindBotConfig(options?: {
   organizationId?: Ref<number | null | undefined>
   useOrgDifySettings?: boolean

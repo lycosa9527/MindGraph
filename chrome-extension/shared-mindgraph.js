@@ -15,6 +15,17 @@
   const VERIFY_TIMEOUT_MS = 60000;
   const DEFAULT_MINDGRAPH_BASE_URL = "https://www.mindspringedu.com";
   const MINDMAP_GENERATE_PORT = "mindmap-generate";
+  const AI_CONTENT_LEVELS = Object.freeze([
+    "general",
+    "primary",
+    "junior",
+    "senior",
+    "university",
+    "adult",
+    "expert",
+  ]);
+  const DEFAULT_AI_CONTENT_LEVEL = "general";
+  const AI_CONTENT_LEVEL_STORAGE_KEY = "aiContentLevel";
 
   /** @type {readonly { id: string, url: string, labelKey: string }[]} */
   const BASE_URL_PRESETS = Object.freeze([
@@ -452,6 +463,15 @@
     return { tabId, includeVideo };
   }
 
+  /**
+   * @param {unknown} value
+   * @returns {string}
+   */
+  function normalizeAiContentLevel(value) {
+    const key = typeof value === "string" ? value.trim().toLowerCase() : "";
+    return AI_CONTENT_LEVELS.indexOf(key) >= 0 ? key : DEFAULT_AI_CONTENT_LEVEL;
+  }
+
   function buildPngRequestBody(payload, sizeOpts) {
     const body = {
       page_content: payload.page_content,
@@ -459,6 +479,7 @@
       page_title: payload.page_title || null,
       page_url: payload.page_url || null,
       language: payload.language || "zh",
+      ai_content_level: normalizeAiContentLevel(payload.ai_content_level),
     };
     if (payload.source_kind === "video") {
       body.source_kind = "video";
@@ -513,6 +534,10 @@
     DEFAULT_MINDGRAPH_BASE_URL,
     BASE_URL_PRESETS,
     MINDMAP_GENERATE_PORT,
+    AI_CONTENT_LEVELS,
+    DEFAULT_AI_CONTENT_LEVEL,
+    AI_CONTENT_LEVEL_STORAGE_KEY,
+    normalizeAiContentLevel,
     normalizeBaseUrl,
     resolveMindGraphBaseUrl,
     resolveMindGraphSettings,

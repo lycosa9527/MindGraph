@@ -34,11 +34,50 @@ describe('mind map ribbon chrome (V2 title row + status bar)', () => {
     expect(tabs).toContain('role="tablist"')
     expect(tabs).toContain('mindmap-ribbon-tab-')
     expect(MIND_MAP_RIBBON_TOOLS_ID).toBe('mindmap-ribbon-tools')
-    expect([...MIND_MAP_RIBBON_TABS]).toEqual(['file', 'edit', 'ai', 'teaching', 'research'])
+    expect([...MIND_MAP_RIBBON_TABS]).toEqual([
+      'file',
+      'edit',
+      'ai',
+      'teaching',
+      'research',
+      'advanced',
+    ])
+    expect(tabs).toContain('advancedLayout')
+    expect(tabs).toContain("tab === 'advanced' && !props.advancedLayout")
     expect(DEFAULT_MIND_MAP_RIBBON_TAB).toBe('edit')
     expect(resolveLandingMindMapRibbonTab('file')).toBe('edit')
+    expect(resolveLandingMindMapRibbonTab('advanced')).toBe('advanced')
     expect(resolveLandingMindMapRibbonTab('teaching')).toBe('teaching')
     expect(resolveLandingMindMapRibbonTab(null)).toBe('edit')
+    expect(readSrc('src/canvas-ribbon/useMindMapRibbonState.ts')).toContain(
+      "tab === 'advanced' && !advancedLayoutOn()"
+    )
+    expect(readSrc('src/components/canvas/CanvasToolbarMindMap.vue')).toContain(
+      "ribbonTab === 'advanced' && caps.advancedLayout"
+    )
+    const advancedToolbar = readSrc('src/components/canvas/CanvasToolbarMindMapAdvanced.vue')
+    expect(advancedToolbar).toContain('<ElSlider')
+    expect(advancedToolbar).toContain('<ElPopover')
+    expect(advancedToolbar).not.toContain('<Minus')
+    expect(advancedToolbar).not.toContain('<Plus')
+    expect(advancedToolbar.indexOf('mindmap-ribbon-layout-reset')).toBeLessThan(
+      advancedToolbar.indexOf('v-for="knob in KNOBS"')
+    )
+    expect(advancedToolbar).toContain('mm-toolbar-popper--layout')
+    expect(advancedToolbar).toContain('canvas.ribbon.layoutBranchWrapHint')
+    expect(advancedToolbar).toContain('<I18nTooltip')
+    expect(readSrc('src/components/canvas/canvasToolbarMindMapPopper.css')).toContain(
+      '.mm-toolbar-popper--layout.el-popper'
+    )
+    const thinkingAdvanced = readSrc('src/components/canvas/CanvasToolbarThinkingMapAdvanced.vue')
+    expect(thinkingAdvanced).toContain('<ElSlider')
+    expect(thinkingAdvanced).toContain('thinking-map-ribbon-layout-reset')
+    expect(thinkingAdvanced.indexOf('thinking-map-ribbon-layout-reset')).toBeLessThan(
+      thinkingAdvanced.indexOf('v-for="knob in knobs"')
+    )
+    expect(readSrc('src/components/canvas/CanvasToolbarMindMap.vue')).toContain(
+      'CanvasToolbarThinkingMapAdvanced'
+    )
     expect(isMindMapRibbonTabId('ai')).toBe(true)
     expect(isMindMapRibbonTabId('draw')).toBe(false)
     expect(isMindMapRibbonTabId('learn')).toBe(false)
@@ -195,19 +234,27 @@ describe('mind map ribbon chrome (V2 title row + status bar)', () => {
       mmToolbar.indexOf("ribbonTab === 'research'")
     )
     expect(fileTab).toContain('<CanvasImportExistingDiagram')
-    expect(fileTab).toContain('label-key="canvas.toolbar.import"')
+    expect(fileTab).not.toContain('label-key="canvas.toolbar.import"')
     expect(aiTab).toContain('<CanvasImportExistingDiagram')
+    expect(aiTab).not.toContain('label-key="canvas.toolbar.import"')
     expect(mmToolbar).not.toContain('canvas.toolbar.importMg')
     expect(mmToolbar).not.toContain('handleImportMgCommand')
+    expect(importMenu).not.toContain('labelKey')
+    expect(importMenu).toContain('canvas.toolbar.importExisting')
     expect(importMenu).toContain('canvas.toolbar.importExistingHanddrawn')
     expect(importMenu).toContain('canvas.toolbar.importExistingMg')
     expect(importMenu).toContain('canvas.toolbar.importExistingOther')
     expect(mmToolbar).toContain('<HanddrawnImportManualDialog')
+    expect(readSrc('src/components/canvas/HanddrawnImportManualDialog.vue')).toContain(
+      '<SwissGlassDialog'
+    )
     expect(importApi).toContain("const MG_FILE_IMPORT: readonly DiagramImportExtension[] = ['mg']")
     expect(importApi).toContain('canvas.import.invalidMgFile')
     expect(importApi).toContain('triggerMgImportInPlace')
     expect(importApi).toContain('triggerOtherSoftwareImportInPlace')
     expect(importApi).toContain("'cmap'")
+    expect(importApi).toContain('application/pdf')
+    expect(importApi).toContain('prepareHanddrawnImportFile')
   })
 
   it('puts share-to-seminar on the research tab', () => {

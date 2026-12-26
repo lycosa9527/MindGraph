@@ -69,6 +69,12 @@ _SHARE_LINK_ACCESS = (
     "WHERE d.id = diagram_id AND d.user_id = rls_current_user_id()"
     ") OR rls_platform_admin_only() OR rls_is_system_mode()"
 )
+_COURSE_VIEWER_ACCESS = (
+    "EXISTS ("
+    "SELECT 1 FROM library_course_resources r "
+    "WHERE r.id = resource_id AND r.user_id = rls_current_user_id()"
+    ") OR rls_platform_admin_only() OR rls_is_system_mode()"
+)
 _COVER_WRITE = (
     "EXISTS ("
     "SELECT 1 FROM case_square_posts p "
@@ -96,6 +102,7 @@ _FOLDER_TABLES = (
     "library_conversation_clips",
     "library_conversations",
     "library_conversation_backfills",
+    "library_course_resources",
     "library_learning_sheets",
     "mindmate_folders",
     "mindmate_conversation_folders",
@@ -116,6 +123,7 @@ _SYSTEM_TABLES = (
     "cert_certificates",
     "training_center_settings",
     "training_center_courses",
+    "training_center_jobs",
     "training_center_lessons",
     "training_center_chapters",
     "training_center_watches",
@@ -152,6 +160,7 @@ _ONE_OFF_TABLES = (
     "case_square_posts",
     "case_square_staff_grants",
     *_FOLDER_TABLES,
+    "library_course_resource_viewers",
     "diagram_share_links",
     "diagram_shares",
     *_CLASSROOM_TABLES,
@@ -246,6 +255,7 @@ def _reapply_one_off_policies() -> None:
     )
     _policy_all("diagram_shares", "diagram_shares_all", _SHARE_ACCESS)
     _policy_split("diagram_share_links", _SHARE_LINK_ACCESS, _SHARE_LINK_ACCESS)
+    _policy_split("library_course_resource_viewers", _COURSE_VIEWER_ACCESS, _COURSE_VIEWER_ACCESS)
     for table in _FOLDER_TABLES:
         _policy_split(table, _USER_OR_STAFF, _USER_OR_STAFF)
     for table in _SYSTEM_TABLES:

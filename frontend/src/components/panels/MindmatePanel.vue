@@ -496,8 +496,6 @@ function enterLiveSeminar(payload: {
     title: payload.title || t('mindmate.collabPill'),
     owner_user_id: payload.ownerUserId,
     visibility: payload.visibility,
-    expires_at: payload.expiresAt,
-    live: true,
   })
   if (payload.sessionId) {
     collabSessionId.value = payload.sessionId
@@ -1050,9 +1048,7 @@ async function openStartedSeminar(
     code: formatted,
     title: result.room.title || source.title || t('mindmate.collabPill'),
     owner_user_id: result.room.ownerUserId,
-    participant_count: result.room.participantCount,
     visibility: result.room.visibility || visibility,
-    expires_at: result.room.expiresAt,
   })
   if (result.room.briefTopic) {
     seminarBriefTopic.value = result.room.briefTopic

@@ -140,6 +140,8 @@ export interface MindMapCanvasV2Bucket {
   branch_numbering?: boolean
   branch_numbering_prefix?: string
   branch_numbering_nested?: string
+  /** Diagram-wide v2 layout knobs. Classic canvas does not keep this. */
+  layout?: Record<string, number>
 }
 
 /** Independent visual state for classic vs new mind-map canvas. */
@@ -225,6 +227,10 @@ export interface DiagramData {
   _collapsed_paths?: string[]
   /** Mind map: per-canvas-mode style snapshots (classic vs new canvas) */
   _mindmap_canvas?: MindMapCanvasStyleBuckets
+  /** Mind map v2: diagram-wide wrap, padding, gaps, and connector stroke */
+  _mindmap_layout?: Record<string, number>
+  /** Thinking map: diagram-wide wrap, gaps, and related layout knobs */
+  _diagram_layout?: Record<string, number>
   /** Mind map v2: XMind-style summary braces (sibling ranges) */
   _mindmap_summaries?: MindMapSummarySpec[]
   /** Mind map v2: icon / link / image keyed by stable path */

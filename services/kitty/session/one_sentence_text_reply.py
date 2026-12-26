@@ -103,6 +103,11 @@ async def reply_text_only_conversational(
         user_id = int(user_raw) if user_raw is not None else None
     except (TypeError, ValueError):
         user_id = None
+    org_raw = session.get("organization_id")
+    try:
+        organization_id = int(org_raw) if org_raw is not None else None
+    except (TypeError, ValueError):
+        organization_id = None
 
     try:
         result = await llm_service.chat(
@@ -113,6 +118,7 @@ async def reply_text_only_conversational(
             timeout=12.0,
             system_message=system,
             user_id=user_id,
+            organization_id=organization_id,
             request_type="one_sentence_chat",
             diagram_type=diagram_type,
             session_id=voice_session_id,

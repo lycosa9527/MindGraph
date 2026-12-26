@@ -255,6 +255,8 @@ async def vue_catch_all(request: Request, path: str):
         or path.startswith("assets/")
         or path.startswith("gallery/")
         or path.startswith("thinking_mode/")
+        or path == "c"
+        or path.startswith("c/")
         or path.startswith("ws")
         or path in ["health", "healthz", "ready", "docs", "redoc", "openapi.json"]
     ):

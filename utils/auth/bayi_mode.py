@@ -19,7 +19,7 @@ from typing import Any
 from urllib.parse import unquote
 from uuid import UUID
 
-from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.error_types import CRYPTO_DECRYPT_ERRORS
 
 AES: Any = None
 unpad: Any = None
@@ -48,54 +48,23 @@ def _derive_bayi_secret_key(key: str) -> bytes:
     return hashlib.sha256(key.encode("utf-8")).digest()
 
 
-def _decrypt_bayi_token_ecb(token: str, secret_key: bytes) -> dict:
+def _decrypt_bayi_token_ecb(raw: bytes, secret_key: bytes) -> bytes:
     """Decrypt legacy AES-ECB bayi token (CryptoJS compatible)."""
     if AES is None or unpad is None:
         raise ValueError(
             "pycryptodome is required for bayi token decryption. Install with: pip install pycryptodome",
         )
 
-    try:
-        encrypted_bytes = base64.b64decode(token, validate=True)
-        logger.debug(
-            "Base64 decoded successfully - encrypted bytes length: %d",
-            len(encrypted_bytes),
-        )
-    except BACKGROUND_INFRA_ERRORS as exc:
-        logger.error("Base64 decode failed: %s, token preview: %s", exc, token[:50])
-        raise ValueError(f"Invalid base64 token: {str(exc)}") from exc
-
     cipher = AES.new(secret_key, AES.MODE_ECB)
-    decrypted_bytes = cipher.decrypt(encrypted_bytes)
-    logger.debug("Decryption successful - decrypted bytes length: %d", len(decrypted_bytes))
-
-    try:
-        decrypted_text = unpad(decrypted_bytes, AES.block_size).decode("utf-8")
-        logger.debug("Unpadded successfully - decrypted text length: %d", len(decrypted_text))
-    except BACKGROUND_INFRA_ERRORS as exc:
-        logger.error("Unpad failed: %s, decrypted bytes preview: %s", exc, decrypted_bytes[:50])
-        raise ValueError(f"Padding removal failed: {str(exc)}") from exc
-
-    try:
-        result = json.loads(decrypted_text)
-        logger.debug("JSON parsed successfully - keys: %s", list(result.keys()))
-        return result
-    except BACKGROUND_INFRA_ERRORS as exc:
-        logger.error("JSON parse failed: %s, decrypted text: %s", exc, decrypted_text[:200])
-        raise ValueError(f"Invalid JSON in token: {str(exc)}") from exc
+    return unpad(cipher.decrypt(raw), AES.block_size)
 
 
-def _decrypt_bayi_token_gcm(token: str, secret_key: bytes) -> dict:
+def _decrypt_bayi_token_gcm(raw: bytes, secret_key: bytes) -> bytes:
     """Decrypt versioned AES-GCM bayi token (nonce || ciphertext+tag, base64)."""
     if AES is None:
         raise ValueError(
             "pycryptodome is required for bayi token decryption. Install with: pip install pycryptodome",
         )
-
-    try:
-        raw = base64.b64decode(token, validate=True)
-    except BACKGROUND_INFRA_ERRORS as exc:
-        raise ValueError(f"Invalid base64 token: {str(exc)}") from exc
 
     nonce_size = 12
     if len(raw) <= nonce_size + 16:
@@ -105,20 +74,12 @@ def _decrypt_bayi_token_gcm(token: str, secret_key: bytes) -> dict:
     tag = raw[-16:]
     encrypted = raw[nonce_size:-16]
     cipher = AES.new(secret_key, AES.MODE_GCM, nonce=nonce)
-    try:
-        decrypted_text = cipher.decrypt_and_verify(encrypted, tag).decode("utf-8")
-    except BACKGROUND_INFRA_ERRORS as exc:
-        raise ValueError(f"GCM decryption failed: {str(exc)}") from exc
-
-    try:
-        return json.loads(decrypted_text)
-    except BACKGROUND_INFRA_ERRORS as exc:
-        raise ValueError(f"Invalid JSON in token: {str(exc)}") from exc
+    return cipher.decrypt_and_verify(encrypted, tag)
 
 
 def decrypt_bayi_token(encrypted_token: str, key: str) -> dict:
     """
-    Decrypt bayi token using AES-ECB mode (compatible with CryptoJS)
+    Decode a legacy CryptoJS or versioned GCM Bayi token.
 
     Args:
         encrypted_token: URL-encoded encrypted token string
@@ -136,25 +97,20 @@ def decrypt_bayi_token(encrypted_token: str, key: str) -> dict:
         )
 
     try:
-        # Decode URL encoding
         token = unquote(encrypted_token)
-        logger.debug(
-            "Decrypting bayi token - length: %d, ends with '==': %s",
-            len(token),
-            token.endswith("=="),
-        )
-
+        raw = base64.b64decode(token.removeprefix(_BAYI_GCM_PREFIX), validate=True)
         secret_key = _derive_bayi_secret_key(key)
-
         if token.startswith(_BAYI_GCM_PREFIX):
-            return _decrypt_bayi_token_gcm(token[len(_BAYI_GCM_PREFIX) :], secret_key)
-
-        return _decrypt_bayi_token_ecb(token, secret_key)
-    except ValueError as value_error:
-        raise value_error
-    except BACKGROUND_INFRA_ERRORS as exc:
-        logger.error("Bayi token decryption failed: %s", exc, exc_info=True)
-        raise ValueError(f"Invalid token: {str(exc)}") from exc
+            plaintext = _decrypt_bayi_token_gcm(raw, secret_key)
+        else:
+            plaintext = _decrypt_bayi_token_ecb(raw, secret_key)
+        body = json.loads(plaintext.decode("utf-8"))
+    except CRYPTO_DECRYPT_ERRORS:
+        # The school adapter logs the exception. Never include token or payload data.
+        raise ValueError("Invalid Bayi token") from None
+    if not isinstance(body, dict):
+        raise ValueError("Invalid Bayi token")
+    return body
 
 
 def validate_bayi_token_body(body: dict) -> bool:
@@ -177,10 +133,7 @@ def validate_bayi_token_body(body: dict) -> bool:
 
     # Check 'from' field
     if body.get("from") != "bayi":
-        logger.warning(
-            "Bayi token validation failed: 'from' field is '%s', expected 'bayi'",
-            body.get("from"),
-        )
+        logger.warning("Bayi token validation failed: invalid origin")
         return False
 
     # Check timestamp (must be within last 5 minutes)
@@ -192,14 +145,12 @@ def validate_bayi_token_body(body: dict) -> bool:
     try:
         # Convert timestamp to datetime (Unix timestamps are always UTC)
         if isinstance(timestamp, (int, float)):
-            token_time = datetime.utcfromtimestamp(timestamp)
+            token_time = datetime.fromtimestamp(timestamp, tz=UTC)
         elif isinstance(timestamp, str):
             try:
                 token_time = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
-                if token_time.tzinfo is None:
-                    token_time = token_time.replace(tzinfo=None)
             except ValueError:
-                token_time = datetime.utcfromtimestamp(float(timestamp))
+                token_time = datetime.fromtimestamp(float(timestamp), tz=UTC)
         else:
             logger.warning(
                 "Bayi token validation failed: invalid timestamp type: %s",
@@ -273,8 +224,8 @@ def validate_bayi_token_body(body: dict) -> bool:
 
         logger.debug("Timestamp validation passed - diff: %ds", time_diff)
         return True
-    except BACKGROUND_INFRA_ERRORS as e:
-        logger.error("Bayi token timestamp validation error: %s", e)
+    except (ValueError, OverflowError, OSError):
+        logger.warning("Bayi token validation failed: invalid timestamp")
         return False
 
 

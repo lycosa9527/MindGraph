@@ -16,6 +16,7 @@ from utils.auth.org_storage_sql import (
     SQL_FIELDS,
     ColumnBytesFn,
     column_bytes_fn,
+    grouped_course_resource_bytes,
     grouped_diagram_bytes,
     grouped_export_bytes,
     grouped_knowledge_attachment_bytes,
@@ -47,6 +48,7 @@ _COS_FIELDS = (
     "avatars_bytes",
     "org_avatars_bytes",
     "learning_space_bytes",
+    "course_resource_bytes",
     "seminar_cos_bytes",
     "workshop_cos_bytes",
     "training_cos_bytes",
@@ -64,6 +66,7 @@ _MAX_PAIRS = (
     ("seminar_cos_bytes", "seminar_bytes"),
     ("workshop_cos_bytes", "workshop_bytes"),
     ("training_cos_bytes", "training_bytes"),
+    ("course_resource_bytes", "course_resource_db_bytes"),
 )
 _FALLBACK_PAIRS = (("knowledge_markdown_bytes", "knowledge_markdown_fallback_bytes"),)
 _PAIR_FIELDS = frozenset(field for pair in (*_MAX_PAIRS, *_FALLBACK_PAIRS) for field in pair)
@@ -146,6 +149,7 @@ async def _sql_storage_maps(
         "workshop_bytes": await grouped_workshop_bytes(db, org_id),
         "workshop_text_bytes": await grouped_workshop_text_bytes(db, col_bytes, org_id),
         "training_bytes": await grouped_training_bytes(db, org_id),
+        "course_resource_db_bytes": await grouped_course_resource_bytes(db, org_id),
         "knowledge_chunk_bytes": await grouped_knowledge_chunk_bytes(db, col_bytes, org_id),
         "showcase_spec_bytes": await grouped_showcase_spec_bytes(db, col_bytes, org_id),
         "learning_spec_bytes": await grouped_learning_spec_bytes(db, col_bytes, org_id),

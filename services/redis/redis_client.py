@@ -42,6 +42,7 @@ from services.infrastructure.utils.launch_commands import (
 from services.redis.redis_connection_options import redis_connection_options, redis_log_endpoint, redis_timeout
 from services.redis.redis_retry import build_client_retry, probe_server_version, unknown_command, with_retry
 from services.utils.error_types import REDIS_ERRORS
+from services.utils.infra_outage_log import log_transient_failure, log_transient_recovery
 
 logger = logging.getLogger(__name__)
 
@@ -652,11 +653,18 @@ class RedisOperations:
             try:
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore", UserWarning)
-                    return bool(redis_client.delex(key, expected_value))
+                    deleted = bool(redis_client.delex(key, expected_value))
+                    log_transient_recovery(
+                        logger,
+                        "redis.compare_and_delete",
+                        "[Redis] compare_and_delete recovered",
+                    )
+                    return deleted
             except (RedisPyConnectionError, RedisPyTimeoutError) as exc:
-                logger.warning(
-                    "[Redis] compare_and_delete connection error for %s: %s",
-                    key[:20],
+                log_transient_failure(
+                    logger,
+                    "redis.compare_and_delete",
+                    "[Redis] compare_and_delete deferred; Redis unreachable",
                     exc,
                 )
                 return False

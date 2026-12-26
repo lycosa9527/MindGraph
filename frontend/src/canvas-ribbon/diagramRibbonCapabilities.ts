@@ -22,6 +22,8 @@ export type DiagramRibbonCapabilities = {
   mindMapTree: boolean
   /** Structure, numbering, summaries, adornments, subgraph, outline. */
   mindMapV2: boolean
+  /** Diagram-wide layout knobs. Mind-map v2 and the eight thinking maps. */
+  advancedLayout: boolean
   /** Node style, text style, appearance, and follow-node. */
   mindMapFormat: boolean
   /** Eight thinking maps (not concept maps, not mind maps). */
@@ -87,6 +89,7 @@ export function diagramRibbonCapabilities(
   const caps: DiagramRibbonCapabilities = {
     mindMapTree: mindMap,
     mindMapV2: v2,
+    advancedLayout: v2 || thinkingMap,
     mindMapFormat: v2 || thinkingMap || conceptMap,
     thinkingMapChrome: thinkingMap,
     flowOrientation: type === 'flow_map',

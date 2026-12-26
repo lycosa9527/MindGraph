@@ -28,8 +28,10 @@ from services.online_collab.redis.online_collab_redis_keys import (
 from services.online_collab.spec.online_collab_live_flush import schedule_live_spec_db_flush
 from services.online_collab.spec.online_collab_live_spec_ops import maybe_flush_live_spec_when_room_empty
 from services.redis.redis_async_client import get_async_redis
+from services.utils.infra_outage_log import log_retryable_infra_warning, log_transient_recovery
 
 logger = logging.getLogger(__name__)
+_OUTAGE_KEY = "online_collab.participants"
 
 ONLINE_COLLAB_PARTICIPANTS_TTL = 3600
 
@@ -81,12 +83,17 @@ async def get_participants_for_code(code: str) -> List[int]:
         fields = await cast(Awaitable[Any], redis.hkeys(participants_key(code)))
         if not fields:
             return []
-        return [int(f) if isinstance(f, str) else int(f.decode("utf-8")) for f in fields]
+        user_ids = [int(f) if isinstance(f, str) else int(f.decode("utf-8")) for f in fields]
+        log_transient_recovery(logger, _OUTAGE_KEY, "[OnlineCollabParticipantOps] Redis recovered")
+        return user_ids
     except (RedisError, OSError) as exc:
-        logger.error(
+        log_retryable_infra_warning(
+            logger,
+            _OUTAGE_KEY,
+            "[OnlineCollabParticipantOps] participant read deferred; Redis unreachable",
             "[OnlineCollabParticipantOps] Error getting participants: %s",
             exc,
-            exc_info=True,
+            exc,
         )
         return []
 
@@ -108,11 +115,15 @@ async def refresh_participant_ttl_for_code(code: str, user_id: int) -> None:
                 user_id,
                 code,
             )
+        log_transient_recovery(logger, _OUTAGE_KEY, "[OnlineCollabParticipantOps] Redis recovered")
     except (RedisError, OSError) as exc:
-        logger.error(
+        log_retryable_infra_warning(
+            logger,
+            _OUTAGE_KEY,
+            "[OnlineCollabParticipantOps] participant TTL refresh deferred; Redis unreachable",
             "[OnlineCollabParticipantOps] Error refreshing participant TTL: %s",
             exc,
-            exc_info=True,
+            exc,
         )
 
 
@@ -146,9 +157,13 @@ async def remove_participant_from_online_collab(code: str, user_id: int) -> None
             count_after,
         )
         await get_online_collab_manager().touch_leave(code)
+        log_transient_recovery(logger, _OUTAGE_KEY, "[OnlineCollabParticipantOps] Redis recovered")
     except (RedisError, OSError) as exc:
-        logger.error(
+        log_retryable_infra_warning(
+            logger,
+            _OUTAGE_KEY,
+            "[OnlineCollabParticipantOps] participant remove deferred; Redis unreachable",
             "[OnlineCollabParticipantOps] Error removing participant: %s",
             exc,
-            exc_info=True,
+            exc,
         )

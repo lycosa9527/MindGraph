@@ -24,6 +24,8 @@ import os
 import re
 import tempfile
 import time
+from collections.abc import Iterator
+from contextlib import closing
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
@@ -35,11 +37,13 @@ from services.utils.error_types import BACKGROUND_INFRA_ERRORS, COS_SDK_ERRORS
 try:
     from qcloud_cos import CosConfig, CosS3Client
     from qcloud_cos.cos_exception import CosClientError, CosServiceError
+    from urllib3.exceptions import HTTPError as StreamError
 except ImportError:
     CosConfig = None
     CosS3Client = None
     CosClientError = None
     CosServiceError = None
+    StreamError = OSError
 
 logger = logging.getLogger(__name__)
 
@@ -481,13 +485,21 @@ def get_object_bytes(
             if max_bytes is not None and max_bytes > 0:
                 params["Range"] = f"bytes=0-{max_bytes - 1}"
             response = client.get_object(**params)
-            data = response["Body"].get_raw_stream().read()
+            with closing(response["Body"].get_raw_stream()) as stream:
+                data = stream.read(max_bytes) if max_bytes and max_bytes > 0 else stream.read()
             if raise_on_error and not isinstance(data, bytes):
                 raise OSError("Invalid COS response body")
+            expected = response.get("Content-Length")
+            if raise_on_error and expected is not None:
+                want = int(expected)
+                if max_bytes is not None and max_bytes > 0:
+                    want = min(want, max_bytes)
+                if len(data) != want:
+                    raise OSError("Incomplete COS response body")
             if max_bytes is not None and len(data) > max_bytes:
                 return data[:max_bytes]
             return data
-        except fetch_errors as exc:
+        except (*fetch_errors, StreamError, KeyError) as exc:
             last_error = exc
             if _is_missing_cos_object(exc):
                 logger.debug("%s object missing key=%s", log_prefix, object_key)
@@ -651,51 +663,61 @@ def generate_presigned_get_url(
         return None
 
 
+def _prefix_objects(prefix: str) -> Iterator[dict]:
+    """Read all pages or raise. Never return a partial inventory as complete."""
+    client = get_cos_client()
+    if client is None:
+        raise OSError("COS client unavailable")
+    marker = ""
+    seen: set[str] = set()
+    while True:
+        page = client.list_objects(Bucket=COS_BUCKET, Prefix=prefix, Marker=marker)
+        for obj in page.get("Contents", []):
+            if obj["Key"].startswith(prefix):
+                yield obj
+        truncated = str(page["IsTruncated"]).lower()
+        if truncated == "false":
+            return
+        marker = page.get("NextMarker")
+        if truncated != "true" or not isinstance(marker, str) or not marker or marker in seen:
+            raise OSError("Incomplete COS listing")
+        seen.add(marker)
+
+
 def list_prefix(
     prefix: str,
     *,
     suffix_filter: Optional[str] = None,
     contains_filter: Optional[str] = None,
+    raise_on_error: bool = False,
 ) -> List[Dict[str, Any]]:
     """
     List objects under prefix.
 
-    Returns list of {key, size, last_modified, filename}.
+    Returns list of {key, size, last_modified, filename}. Strict callers
+    retain the exact prefix (including any directory boundary) and get an
+    error instead of an empty inventory if any page cannot be read.
     """
-    client = get_cos_client()
-    if client is None:
-        return []
-
-    normalized = prefix.rstrip("/")
+    normalized = prefix if raise_on_error else prefix.rstrip("/")
     results: List[Dict[str, Any]] = []
-    marker = ""
-    is_truncated = True
-
     try:
-        while is_truncated:
-            response = client.list_objects(Bucket=COS_BUCKET, Prefix=normalized, Marker=marker)
-            for obj in response.get("Contents", []):
-                obj_key = obj["Key"]
-                if not obj_key.startswith(normalized):
-                    continue
-                filename = obj_key.rsplit("/", 1)[-1]
-                if suffix_filter and not obj_key.endswith(suffix_filter):
-                    continue
-                if contains_filter and contains_filter not in obj_key:
-                    continue
-                last_modified = obj.get("LastModified")
-                results.append(
-                    {
-                        "key": obj_key,
-                        "size": int(obj.get("Size", 0)),
-                        "last_modified": last_modified,
-                        "filename": filename,
-                    }
-                )
-            is_truncated = response.get("IsTruncated", "false") == "true"
-            if is_truncated:
-                marker = response.get("NextMarker", "")
-    except (*BACKGROUND_INFRA_ERRORS, *COS_SDK_ERRORS) as exc:
+        for obj in _prefix_objects(normalized):
+            key = obj["Key"]
+            if suffix_filter and not key.endswith(suffix_filter):
+                continue
+            if contains_filter and contains_filter not in key:
+                continue
+            results.append(
+                {
+                    "key": key,
+                    "size": int(obj.get("Size", 0)),
+                    "last_modified": obj.get("LastModified"),
+                    "filename": key.rsplit("/", 1)[-1],
+                }
+            )
+    except (*BACKGROUND_INFRA_ERRORS, *COS_SDK_ERRORS, KeyError) as exc:
+        if raise_on_error:
+            raise OSError("COS listing failed") from exc
         logger.error("[COS] list_objects failed prefix=%s: %s", normalized, exc)
         return []
 

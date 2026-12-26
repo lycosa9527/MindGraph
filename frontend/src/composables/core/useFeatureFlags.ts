@@ -44,6 +44,7 @@ export function useFeatureFlags() {
   const featureCertification = computed(() => live.value?.feature_certification ?? false)
   const featureVod = computed(() => live.value?.feature_vod ?? false)
   const featureClipTeaching = computed(() => live.value?.feature_clip_teaching ?? false)
+  const featureAiCourseResource = computed(() => live.value?.feature_ai_course_resource ?? false)
   const featureStudentLearningSpace = computed(
     () => live.value?.feature_student_learning_space ?? true
   )
@@ -55,6 +56,7 @@ export function useFeatureFlags() {
   const featureMindmateExport = computed(() => live.value?.feature_mindmate_export ?? false)
   const featureKittyAgent = computed(() => true)
   const featureThinkingCoins = computed(() => live.value?.feature_thinking_coins ?? false)
+  const featureConceptMap = computed(() => live.value?.feature_concept_map ?? false)
   const workshopChatPreviewOrgIds = computed(() => live.value?.workshop_chat_preview_org_ids ?? [])
   const featureOrgAccess = computed(() => live.value?.feature_org_access ?? {})
   const captchaProvider = computed(() => live.value?.captcha_provider ?? 'legacy')
@@ -73,6 +75,7 @@ export function useFeatureFlags() {
     featureCertification,
     featureVod,
     featureClipTeaching,
+    featureAiCourseResource,
     featureStudentLearningSpace,
     featureMarkets,
     featureMindbot,
@@ -82,6 +85,7 @@ export function useFeatureFlags() {
     featureMindmateExport,
     featureKittyAgent,
     featureThinkingCoins,
+    featureConceptMap,
     workshopChatPreviewOrgIds,
     featureOrgAccess,
     captchaProvider,

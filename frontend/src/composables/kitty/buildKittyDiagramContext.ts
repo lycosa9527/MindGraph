@@ -1,6 +1,8 @@
 /**
  * Build Voice/Kitty WebSocket context from the diagram store (session_context parity).
  */
+import { isThinkingMapDiagramType } from '@/canvas-ribbon/diagramRibbonCapabilities'
+import { buildDiagramData } from '@/composables/aiBrainstorm/diagramDataBuilder'
 import {
   buildKittyChildren,
   buildKittyClickWheelNodes,
@@ -9,7 +11,6 @@ import {
 import { getDiagramWriteLockHolder } from '@/composables/kitty/useDiagramWriteLock'
 import type { KittyAgentContext } from '@/composables/kitty/useKittyAgent'
 import { resolveMindMapAudienceInstructions } from '@/composables/mindMap/audience/aiContentLevelInstructions'
-import { buildDiagramData } from '@/composables/aiBrainstorm/diagramDataBuilder'
 import { useAiContentLevelStore } from '@/stores/aiContentLevel'
 import { type DiagramSession, useDiagramStore } from '@/stores/diagram'
 import { useLLMResultsStore } from '@/stores/llmResults'
@@ -80,6 +81,8 @@ export function buildKittyDiagramContext(
   // loadFromSpec rebuilds mindmaps from text; visuals need top-level extras.
   if (isMindMapDiagramType(dt) && data) {
     attachMindMapLiveSpecExtras(diagram_data, data as Record<string, unknown>)
+  } else if (isThinkingMapDiagramType(dt) && data?._diagram_layout) {
+    diagram_data._diagram_layout = data._diagram_layout
   }
   if (dt === 'concept_map' && data?.connections?.length) {
     const textById = new Map(nodes.map((n) => [n.id, nodeDisplayText(n)]))

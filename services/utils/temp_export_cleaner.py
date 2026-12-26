@@ -23,6 +23,7 @@ from models.domain.mindmate_export_job import MindmateExportJob
 from services.dify.export.export_config import STUCK_JOB_SECONDS
 from services.dify.export.job_storage import TEMP_EXPORTS_DIR, remove_job_dir
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS, REDIS_ERRORS
+from services.utils.infra_outage_log import log_database_loop_failure, log_transient_recovery
 
 try:
     from services.redis.redis_async_client import get_async_redis
@@ -37,6 +38,7 @@ except ImportError:
 from utils.db.rls_context import RlsContext, rls_async_session
 
 logger = logging.getLogger(__name__)
+_OUTAGE_KEY = "temp_export.cleanup"
 
 CLEANUP_LOCK_KEY = "cleanup:temp_exports:lock"
 CLEANUP_LOCK_TTL = 600
@@ -149,7 +151,19 @@ async def run_export_cleanup_scheduler(interval_seconds: int = 3600) -> None:
             if count:
                 logger.info("[TempExportCleaner] removed %s expired export jobs", count)
         except (*DATABASE_ERRORS, *BACKGROUND_INFRA_ERRORS, OSError) as exc:
-            logger.warning("[TempExportCleaner] cleanup failed: %s", exc)
+            log_database_loop_failure(
+                logger,
+                _OUTAGE_KEY,
+                "[TempExportCleaner] cleanup deferred; infrastructure unreachable",
+                "[TempExportCleaner] cleanup failed",
+                exc,
+            )
+        else:
+            log_transient_recovery(
+                logger,
+                _OUTAGE_KEY,
+                "[TempExportCleaner] cleanup recovered",
+            )
         await asyncio.sleep(interval_seconds)
 
 

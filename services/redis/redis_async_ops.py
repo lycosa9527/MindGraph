@@ -54,6 +54,7 @@ from services.redis.redis_client import (
 )
 from services.redis.redis_retry import failure_default, retryable_error, unknown_command
 from services.utils.error_types import REDIS_ERRORS
+from services.utils.infra_outage_log import log_transient_failure, log_transient_recovery
 from services.utils.typing_helpers import redis_decode, redis_hash_to_str, redis_list_to_str
 
 logger = logging.getLogger(__name__)
@@ -392,11 +393,18 @@ class AsyncRedisOperations:
                     # Must use redis-py's delex(name, ifeq=...) — not raw
                     # DELEX key value (server expects DELEX key IFEQ value).
                     pending = client.delex(key, expected_value)
-                return bool(await pending)
+                deleted = bool(await pending)
+                log_transient_recovery(
+                    logger,
+                    "redis.compare_and_delete",
+                    "[RedisAsync] compare_and_delete recovered",
+                )
+                return deleted
             except (RedisConnectionError, RedisTimeoutError) as exc:
-                logger.warning(
-                    "[RedisAsync] compare_and_delete connection error for %s: %s",
-                    key[:20],
+                log_transient_failure(
+                    logger,
+                    "redis.compare_and_delete",
+                    "[RedisAsync] compare_and_delete deferred; Redis unreachable",
                     exc,
                 )
                 return False

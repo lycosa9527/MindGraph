@@ -24,8 +24,10 @@ from services.kitty.infra.redis.kitty_redis_keys import (
     kitty_ws_refcount_key,
 )
 from services.redis.redis_async_client import get_async_redis
+from services.utils.infra_outage_log import log_retryable_infra_warning, log_transient_recovery
 
 logger = logging.getLogger(__name__)
+_DETACH_OUTAGE_KEY = "kitty.refcount_detach"
 
 _LUA_ATTACH = """
 local n = redis.call('INCR', KEYS[1])
@@ -170,9 +172,18 @@ async def kitty_scope_refcount_detach(scope: str, user_id: int) -> Optional[int]
         result = int(raw)
         if result == int(KittyDetachResult.KEYS_REMOVED):
             await clear_kitty_mobile_scope(user_id, scope)
+        log_transient_recovery(logger, _DETACH_OUTAGE_KEY, "[KittyRefcount] detach recovered")
         return result
     except (RedisError, TypeError, ValueError) as exc:
-        logger.warning("[KittyRefcount] detach failed scope=%s: %s", scope, exc)
+        log_retryable_infra_warning(
+            logger,
+            _DETACH_OUTAGE_KEY,
+            "[KittyRefcount] detach deferred; Redis unreachable",
+            "[KittyRefcount] detach failed scope=%s: %s",
+            exc,
+            scope,
+            exc,
+        )
         return None
 
 

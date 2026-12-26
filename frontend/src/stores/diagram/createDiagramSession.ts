@@ -6,13 +6,7 @@ import { type UnwrapNestedRefs, computed, reactive, ref } from 'vue'
 
 import { eventBus } from '@/composables/core/useEventBus'
 import type { InsertLabelInput } from '@/diagramBilingual/insertLabel'
-import type {
-  DiagramData,
-  DiagramNode,
-  DiagramType,
-  HistoryEntry,
-  MindMapSummaryChromePatch,
-} from '@/types'
+import type { DiagramData, DiagramType, HistoryEntry, MindMapSummaryChromePatch } from '@/types'
 import {
   readEffectiveMindMapCanvasMode,
   resolveSessionMindMapCanvasMode,
@@ -68,6 +62,7 @@ import { useNodeSwapOpsSlice } from './nodeSwapOps'
 import { requestDiagramLayoutRecalc } from './requestDiagramLayoutRecalc'
 import { useSelectionSlice } from './selection'
 import { useSpecIOSlice } from './specIO'
+import { useThinkingMapLayoutSlice } from './thinkingMapLayout'
 import { useTitleSlice } from './titleManagement'
 import { useTreeMapOpsSlice } from './treeMapOps'
 import type { DiagramContext, MindMapCurveExtents } from './types'
@@ -110,7 +105,6 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
   const historyIndex = ref(-1)
   const title = ref<string>('')
   const isUserEditedTitle = ref<boolean>(false)
-  const copiedNodes = ref<DiagramNode[]>([])
   const topicNodeWidth = ref<number | null>(null)
   const mindMapCurveExtentBaseline = ref<MindMapCurveExtents | null>(null)
   const mindMapTopicActualWidth = ref<number | null>(null)
@@ -165,7 +159,6 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
     historyIndex,
     title,
     isUserEditedTitle,
-    copiedNodes,
     mindMapCurveExtentBaseline,
     mindMapTopicActualWidth,
     topicNodeWidth,
@@ -202,6 +195,7 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
   const selectionSlice = useSelectionSlice(ctx)
   const customPositionsSlice = useCustomPositionsSlice(ctx)
   const nodeStylesSlice = useNodeStylesSlice(ctx)
+  const thinkingMapLayoutSlice = useThinkingMapLayoutSlice(ctx)
   const learningSheetSlice = useLearningSheetSlice(ctx)
   const titleSlice = useTitleSlice(ctx)
 
@@ -243,7 +237,10 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
     setMindMapBranchNumberingPrefix,
     setMindMapBranchNumberingNested,
     refreshMindMapNumberingEstimates,
+    applyMindMapLayout,
+    setMindMapLayoutKnob,
   } = nodeStylesSlice
+  const { applyThinkingMapLayout, setThinkingMapLayoutKnob } = thinkingMapLayoutSlice
   ctx.refreshMindMapNumberingEstimates = refreshMindMapNumberingEstimates
   const {
     isLearningSheet,
@@ -422,8 +419,9 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
     copySelectedNodes,
     cutSelectedNodes,
     pasteClipboardAt,
-    pasteNodesAt,
+    pasteFromClipboardText,
     clearCopiedNodes,
+    readHierarchicalClipboard,
   } = copyPasteSlice
 
   const vueFlowSlice = useVueFlowIntegrationSlice(ctx)
@@ -515,7 +513,7 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
     selectedConnectionId.value = null
     history.value = []
     historyIndex.value = -1
-    copiedNodes.value = []
+    clearCopiedNodes()
     topicNodeWidth.value = null
     mindMapCurveExtentBaseline.value = null
     mindMapTopicActualWidth.value = null
@@ -673,8 +671,9 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
     copySelectedNodes,
     cutSelectedNodes,
     pasteClipboardAt,
-    pasteNodesAt,
+    pasteFromClipboardText,
     clearCopiedNodes,
+    readHierarchicalClipboard,
     reset,
     updateNodePosition,
     updateNodesFromVueFlow,
@@ -693,6 +692,10 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
     setMindMapBranchNumbering,
     setMindMapBranchNumberingPrefix,
     setMindMapBranchNumberingNested,
+    applyMindMapLayout,
+    setMindMapLayoutKnob,
+    applyThinkingMapLayout,
+    setThinkingMapLayoutKnob,
     loadFromSpec,
     loadDefaultTemplate,
     mergeGranularUpdate,

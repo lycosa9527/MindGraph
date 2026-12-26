@@ -10,6 +10,7 @@ import {
   loadDiagramMarkdownPipeline,
   renderMarkdownForDiagramLabelMeasureSync,
 } from '@/composables/core/diagramMarkdownPipeline'
+import { readCircleMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { secondaryFontSize, stackedTextBlock } from '@/diagramBilingual/measure'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
@@ -535,7 +536,7 @@ export function computeTopicRadiusForCircleMap(
   const fs = measure?.fontSize ?? TOPIC_FONT_SIZE
   const measureBold = measure?.fontWeight !== 'normal'
   const fontFamily = measure?.fontFamily
-  const block = measureThinkingMapLabelBlockPx(t, fs, CIRCLE_MAP_TOPIC_MAX_TEXT_WIDTH, {
+  const block = measureThinkingMapLabelBlockPx(t, fs, readCircleMapLayout().topicWrap, {
     fontWeight: measureBold ? 'bold' : 'normal',
     fontFamily,
   })

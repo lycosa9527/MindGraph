@@ -38,6 +38,12 @@ import {
   renameLibraryConversationClip,
 } from '@/utils/libraryConversationClips'
 import {
+  type LibraryCourseResource,
+  deleteLibraryCourseResource,
+  openLibraryCourseResource,
+  renameLibraryCourseResource,
+} from '@/utils/libraryCourseResources'
+import {
   type LibraryLearningSheet,
   deleteLibraryLearningSheet,
   downloadLibraryLearningSheet,
@@ -66,7 +72,10 @@ export function useMyResourceLibraryActions(options: {
   itemTitle: (item: LibraryResource) => string
   sheetOf: (item: LibraryResource) => LibraryLearningSheet | undefined
   clipOf: (item: LibraryResource) => LibraryConversationClip | undefined
+  courseOf: (item: LibraryResource) => LibraryCourseResource | undefined
   canCopyDiagram: (item: LibraryResource) => boolean
+  onCourseSaved: (row: LibraryCourseResource) => void
+  onCourseDeleted: (resourceId: string) => void
 }) {
   const { t } = useLanguage()
   const notify = useNotifications()
@@ -83,6 +92,10 @@ export function useMyResourceLibraryActions(options: {
   const viewerBlob = ref<Blob | null>(null)
   const clipViewer = ref<LibraryConversationClipDetail | null>(null)
   const openingSheetId = ref('')
+  const replaceCourseId = ref('')
+  const replaceCourseFolderId = ref('')
+  const shareCourse = ref<LibraryCourseResource | null>(null)
+  const shareOpen = ref(false)
 
   function conversationRoute(id: string): {
     difyUser?: string
@@ -472,6 +485,52 @@ export function useMyResourceLibraryActions(options: {
     }
   }
 
+  function openCourseShare(course: LibraryCourseResource): void {
+    shareCourse.value = course
+    shareOpen.value = true
+  }
+
+  async function renameCourse(course: LibraryCourseResource): Promise<void> {
+    const title = await promptLibraryName(
+      t,
+      t('sidebar.resource.courseResourceRenameTitle'),
+      t('sidebar.resource.courseResourceRenamePrompt'),
+      course.title
+    )
+    if (!title) {
+      return
+    }
+    const saved = await renameLibraryCourseResource(course.id, title)
+    if (!saved) {
+      notify.errorKey('sidebar.resource.courseResourceRenameFailed')
+      return
+    }
+    options.onCourseSaved(saved)
+  }
+
+  async function deleteCourse(course: LibraryCourseResource): Promise<void> {
+    try {
+      await ElMessageBox.confirm(
+        t('sidebar.resource.courseResourceDeleteConfirm'),
+        t('sidebar.resource.courseResourceDeleteTitle'),
+        {
+          confirmButtonText: t('common.ok'),
+          cancelButtonText: t('common.cancel'),
+          type: 'warning',
+        }
+      )
+    } catch {
+      return
+    }
+    const ok = await deleteLibraryCourseResource(course.id)
+    if (!ok) {
+      notify.errorKey('sidebar.resource.courseResourceDeleteFailed')
+      return
+    }
+    options.onCourseDeleted(course.id)
+    notify.successKey('sidebar.resource.courseResourceDeleted')
+  }
+
   function onCardCommand(item: LibraryResource, command: string): void {
     const clip = options.clipOf(item)
     if (clip) {
@@ -481,6 +540,29 @@ export function useMyResourceLibraryActions(options: {
       }
       if (command === 'delete') {
         void deleteClip(clip)
+      }
+      return
+    }
+    const course = options.courseOf(item)
+    if (course) {
+      if (command === 'copy-link') {
+        openCourseShare(course)
+        return
+      }
+      if (command === 'rename') {
+        void renameCourse(course)
+        return
+      }
+      if (command === 'replace') {
+        replaceCourseId.value = course.id
+        return
+      }
+      if (command === 'replace-folder') {
+        replaceCourseFolderId.value = course.id
+        return
+      }
+      if (command === 'delete') {
+        void deleteCourse(course)
       }
       return
     }
@@ -556,6 +638,11 @@ export function useMyResourceLibraryActions(options: {
       void openSheet(sheet)
       return
     }
+    const course = options.courseOf(item)
+    if (course) {
+      openLibraryCourseResource(course.share_path)
+      return
+    }
     if (item.kind === 'diagram') {
       void router.push({ path: '/canvas', query: { diagramId: item.id } })
       return
@@ -583,5 +670,9 @@ export function useMyResourceLibraryActions(options: {
     openItem,
     closeViewer,
     onViewerFailed,
+    replaceCourseId,
+    replaceCourseFolderId,
+    shareCourse,
+    shareOpen,
   }
 }

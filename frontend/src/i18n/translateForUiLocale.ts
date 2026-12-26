@@ -1,4 +1,4 @@
-import { i18n, isLocaleLoaded, localeCatalogRevision } from '@/i18n'
+import { i18n, isLocaleLoaded, localeCatalogRevision, requestMissingKeyReload } from '@/i18n'
 import type { LocaleCode } from '@/i18n/locales'
 
 type GlobalTForLocale = (
@@ -58,6 +58,9 @@ export function translateForUiLocale(
   }
   if (localeHasKey(key, locale)) {
     return translateOrKey(key, locale, safeParams)
+  }
+  if (localeHasKey(key, 'en')) {
+    requestMissingKeyReload(locale, key)
   }
   return translateOrKey(key, 'en', safeParams)
 }

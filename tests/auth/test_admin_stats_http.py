@@ -43,6 +43,20 @@ def test_global_stats_readable_by_superadmin(client: TestClient) -> None:
     assert response.status_code != 403
 
 
+def test_global_stats_includes_activity_cards(client: TestClient) -> None:
+    """Platform overview payload includes DAU and TPD headline counts."""
+    app.dependency_overrides[get_current_user] = lambda: _make_user("superadmin")
+    app.dependency_overrides[get_language_dependency] = lambda: "en"
+    response = client.get("/api/auth/admin/stats")
+    if response.status_code != 200:
+        pytest.skip("admin stats requires database")
+    body = response.json()
+    assert "daily_active_users" in body
+    assert "daily_token_consumption" in body
+    assert "tokens_per_dau" in body
+    assert "effective_tpd_ratio" in body
+
+
 def test_token_stats_response_shape_keys(client: TestClient) -> None:
     """Test token stats response shape keys."""
     app.dependency_overrides[get_current_user] = lambda: _make_user("superadmin")

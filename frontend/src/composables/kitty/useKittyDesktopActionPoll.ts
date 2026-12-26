@@ -2,6 +2,7 @@
  * Desktop Kitty leader tab: SSE wake on ``GET /api/kitty/desktop_wake/stream``,
  * instant ``desktop_pairing?wait_sec=0`` drain on ``desktop_action_pending``,
  * and one REST hydrate when SSE opens or drops (no interval).
+ * Canvas diagram_update / canvas_action apply lives on the open canvas wake stream.
  *
  * Actions stay in Redis FIFO (multi-worker safe via LPOP). Long-poll BLPOP chains
  * are no longer used — SSE carries the wake; REST only pops.
@@ -32,7 +33,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { apiRequest } from '@/utils/apiClient'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 
 type PollPhase = 'off' | 'watching'
 
@@ -93,7 +94,7 @@ export function useKittyDesktopActionPoll(): void {
   }
 
   function isHeadlessExportSurface(): boolean {
-    return route.path === '/export-render' || isMindgraphHeadlessExportSession()
+    return isMindgraphHeadlessExportSurface(route.path)
   }
 
   function kittyFeatureEnabled(): boolean {
@@ -264,40 +265,6 @@ export function useKittyDesktopActionPoll(): void {
       onDesktopActionPending: () => {
         void drainPendingDesktopAction()
       },
-      onDiagramUpdate: (payload) => {
-        const scope = typeof payload.scope === 'string' ? payload.scope : undefined
-        const action = typeof payload.action === 'string' ? payload.action : undefined
-        traceKittyWorkflow('hub', 'sse_diagram', String(action ?? 'diagram_update'), {
-          scope,
-          action,
-        })
-        eventBus.emit('kitty:desktop_diagram_update', {
-          scope,
-          action,
-          updates: payload.updates,
-          mutation_id: typeof payload.mutation_id === 'string' ? payload.mutation_id : undefined,
-          expected_effect: payload.expected_effect,
-          before_fingerprint: payload.before_fingerprint,
-        })
-      },
-      onCanvasAction: (payload) => {
-        const scope = typeof payload.scope === 'string' ? payload.scope : undefined
-        const action = typeof payload.action === 'string' ? payload.action : undefined
-        const paramsRaw = payload.params
-        const params =
-          paramsRaw && typeof paramsRaw === 'object' && !Array.isArray(paramsRaw)
-            ? (paramsRaw as Record<string, unknown>)
-            : {}
-        traceKittyWorkflow('hub', 'sse_canvas_action', String(action ?? 'canvas_action'), {
-          scope,
-          action,
-        })
-        eventBus.emit('kitty:desktop_canvas_action', {
-          scope,
-          action,
-          params,
-        })
-      },
       onSelectionUpdate: (payload) => {
         const scope = typeof payload.scope === 'string' ? payload.scope : undefined
         const raw = payload.selected_nodes
@@ -455,7 +422,9 @@ export function useKittyDesktopActionPoll(): void {
   onMounted(() => {
     document.addEventListener('visibilitychange', onVisibilityChange)
     const flagsPromise =
-      featureFlagsStore.flags != null ? Promise.resolve() : featureFlagsStore.fetchFlags()
+      isHeadlessExportSurface() || featureFlagsStore.flags != null
+        ? Promise.resolve()
+        : featureFlagsStore.fetchFlags()
     void flagsPromise.finally(() => {
       syncPolling()
     })

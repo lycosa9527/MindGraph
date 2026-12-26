@@ -28,6 +28,7 @@ import {
 } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import { showsNodeFloatingAiSubgraph } from '@/canvas-ribbon/nodeFloatingAiSubgraph'
 import { CanvasNodeFloatingToolbar } from '@/components/canvas'
+import CanvasNodeImageGenerateRing from '@/components/canvas/CanvasNodeImageGenerateRing.vue'
 import CanvasWorksheetTextModal from '@/components/canvas/CanvasWorksheetTextModal.vue'
 import MindMapNodeExplainBubble from '@/components/canvas/MindMapNodeExplainBubble.vue'
 import MindMapNodeExplainResearchPanel from '@/components/canvas/MindMapNodeExplainResearchPanel.vue'
@@ -38,6 +39,7 @@ import {
   WorksheetCompareSourcesMissingError,
   captureWorksheetComparePair,
 } from '@/composables/canvas/worksheetCompareCapture'
+import { useCanvasClipboardEvents } from '@/composables/canvasPage/useCanvasClipboardEvents'
 import {
   type FloatingToolbarSize,
   formatBrushActive,
@@ -86,6 +88,10 @@ import {
   peekKittyPendingDesktopExplain,
   shouldFlushKittyPendingDesktopExplain,
 } from '@/composables/kitty/kittyPendingCanvasAction'
+import {
+  abortCanvasNodeImageGeneration,
+  useCanvasNodeImageGeneration,
+} from '@/composables/mindMap/canvasNodeImageGeneration'
 import { MIND_MAP_CANVAS_VARIANT_KEY } from '@/composables/mindMap/mindMapCanvasVariantKey'
 import {
   dragPracticeDropOnNode,
@@ -100,7 +106,6 @@ import {
 } from '@/composables/mindMap/useLearningSheetCustomMode'
 import { useMindMapCanvasVisuals } from '@/composables/mindMap/useMindMapCanvasVisuals'
 import { useMindMapConnectorDebugLog } from '@/composables/mindMap/useMindMapConnectorDebugLog'
-import { useMindMapMultiLinePaste } from '@/composables/mindMap/useMindMapMultiLinePaste'
 import {
   diagramPresentationReadOnlyRef,
   resolvePresentationTeleportTarget,
@@ -127,7 +132,6 @@ import {
 import { LEARNING_SHEET_HAMMER_CURSOR } from '@/config/learningSheetCursor'
 import { DEFAULT_PRESENTATION_HIGHLIGHTER_COLOR } from '@/config/presentationHighlighter'
 import { useCanvasExportStore } from '@/stores/canvasExport'
-import { isDiagramPresentationReadOnly } from '@/stores/diagram/presentationReadOnlyGuard'
 import { usePanelsStore } from '@/stores/panels'
 import { usePresentationPointerStore } from '@/stores/presentationPointer'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
@@ -140,7 +144,7 @@ import {
   canvasExportSuggestedFilename,
   clearPendingExportSave,
 } from '@/utils/exportSavePicker'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { isMindMapConnectorDebugEnabled } from '@/utils/mindMapConnectorDebugLevel'
 import { isMindMapSummaryNodeId } from '@/utils/mindMapSummary'
 
@@ -163,7 +167,7 @@ import './diagramCanvasExportOutline.css'
 import { diagramCanvasEdgeTypes, diagramCanvasNodeTypes } from './diagramCanvasVueFlowTypes'
 
 interface Props {
-  /** Locks mind map rendering when mounted via MindMapLegacyCanvas / MindMapV2Canvas. */
+  /** Locks mind map rendering when mounted via MindMapV2Canvas. */
   mindMapVariant?: MindMapCanvasMode
   showBackground?: boolean
   showMinimap?: boolean
@@ -448,19 +452,11 @@ useMindMapConnectorDebugLog({
   screenToFlowCoordinate,
 })
 
-const { handlePaste: handleMindMapMultiLinePaste } = useMindMapMultiLinePaste()
-
-function onCanvasPaste(event: ClipboardEvent): void {
-  if (isDiagramPresentationReadOnly(diagramStore)) return
-  if (diagramStore.canPaste) {
-    event.preventDefault()
-    const anchor = diagramStore.selectedNodes[0]
-    diagramStore.pasteClipboardAt({ anchorNodeId: anchor })
-    return
-  }
-  if (!useMindMapV2.value) return
-  handleMindMapMultiLinePaste(event)
-}
+useCanvasClipboardEvents({
+  ownsClipboard: () => !props.browseMode && !toValue(diagramStore.isReadonly),
+  enabled: () =>
+    !props.browseMode && !toValue(diagramStore.isReadonly) && !presentationDiagramEditLocked.value,
+})
 
 const { isPickActive: isLearningSheetPickActive } = useLearningSheetCustomMode()
 const hammerPickCursor = LEARNING_SHEET_HAMMER_CURSOR
@@ -590,6 +586,8 @@ const {
   nodes,
   floatingToolbarAnchorId,
 })
+
+const { generatingNodeId: nodeImageGeneratingNodeId } = useCanvasNodeImageGeneration()
 
 const { isGenerating: subgraphGenerating, generateSubgraph } = useMindMapSubgraphSuggest()
 
@@ -845,7 +843,7 @@ function handleCanvasDrop(event: DragEvent): void {
 }
 
 const suppressPaneClearUntil = ref(0)
-const headlessExport = isMindgraphHeadlessExportSession()
+const headlessExport = isMindgraphHeadlessExportSurface()
 
 function followNodePaneDismissEnabled(): boolean {
   return (
@@ -1055,6 +1053,7 @@ onUnmounted(() => {
   mobileTouchCleanup.value = null
   cleanupMouseSlash?.()
   cleanupMouseSlash = null
+  abortCanvasNodeImageGeneration()
 })
 
 defineExpose({
@@ -1083,7 +1082,6 @@ defineExpose({
     @pointerdown="rememberFollowNodePointer"
     @pointerup="dismissFollowNodeSelection"
     @contextmenu.capture="handleContextMenuEvent"
-    @paste.capture="onCanvasPaste"
   >
     <div
       ref="vueFlowWrapper"
@@ -1242,6 +1240,11 @@ defineExpose({
       @close="closeContextMenu"
       @paste="handleContextMenuPaste"
       @add-concept="handleContextMenuAddConcept"
+    />
+
+    <CanvasNodeImageGenerateRing
+      :container-ref="canvasContainer"
+      :node-id="nodeImageGeneratingNodeId"
     />
 
     <MindMapNodeExplainBubble

@@ -1,5 +1,7 @@
 # Word add-in embed auth
 
+**English** · [中文](../zh/architecture/word_addin_embed_auth.md)
+
 MindGraph for Word (`word-addin/`) opens the live SPA in an Office.js task pane. Session cookies must be set on the **SPA origin**, not on `https://localhost` where the add-in shell runs.
 
 ## Feature flag
@@ -20,4 +22,4 @@ The public flags API exposes `feature_word_addin` (defaults to `false` when unse
 6. SPA `checkAuth()` succeeds from httpOnly cookies — **no `/auth` login page**. Layout stays **desktop** (`?embed=word-addin` / sessionStorage) — never `/m/*`.
 7. **Voice** is a dedicated Office **dialog** (not SPA handoff). The ribbon opens **`{Settings baseUrl}/word-addin/src/taskpane/voice.html`** (same origin as the API / Voice Notes WS), then connects `WS /api/ws/voice-notes?token=mgat_…&account=…&client=word-addin` and relays to DashScope Fun-ASR realtime. That keeps `COLLAB_WS_ALLOWED_ORIGINS` CSWSH intact (dialog `Origin` matches the API host). Vite sideload still hosts the ribbon commands on `https://localhost:3000`; only Voice navigates to the chosen server. Do not put `mgat_` in SPA navigation URLs; the Voice dialog query is the supported client-token path for browser WebSockets (no custom headers).
 
-If handoff fails, the shell stays put and offers an optional guest open (guest is not login-free). `next` must be a same-site path under an allowlist (`/mindgraph`, `/mindmate`, `/canvas`, `/showcase`). `/voice-notes` remains a web SPA route; Word Voice does not use embed handoff.
+If handoff fails, the shell stays put and offers an optional guest open (guest is not login-free). `next` must be a same-site path under an allowlist (`/mindgraph`, `/mindmate`, `/canvas`, `/showcase`, `/my-library`, `/l/`). Allowlisted query keys `diagramId` and `type` are kept. Word complete still appends `embed=word-addin`. WorkBuddy complete uses `embed=workbuddy`. `/voice-notes` remains a web SPA route; Word Voice does not use embed handoff.

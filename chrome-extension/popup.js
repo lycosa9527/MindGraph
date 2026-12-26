@@ -3,7 +3,7 @@
  * After sign-in, the account language drives this panel, diagrams, and MindMate together.
  */
 
-/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales, MindGraphAccountLanguage, MindGraphCapturePanel, MindGraphPopupJob */
+/* global MindGraphShared, MindGraphMindMate, MindGraphExtensionStorage, MindGraphExtensionLocales, MindGraphAccountLanguage, MindGraphCapturePanel, MindGraphPopupJob, MindGraphGenerateAudienceLevel */
 
 const STAGE_I18N = {
   reading: "stageReadingPage",
@@ -325,6 +325,9 @@ function applyI18n() {
       el.setAttribute("title", label);
     }
   });
+  if (window.MindGraphGenerateAudienceLevel) {
+    window.MindGraphGenerateAudienceLevel.refreshActive();
+  }
 }
 
 /**
@@ -535,6 +538,8 @@ async function startPopup() {
   let capturePanel = null;
   /** @type {{ refresh: () => Promise<void>, includeVideo: () => boolean, setBusy: (busy: boolean) => void } | null} */
   let generateVideo = null;
+  /** @type {{ refreshLabels: () => void, setBusy: (busy: boolean) => void, persistCurrent: () => Promise<string> } | null} */
+  let generateLevel = null;
 
   function loadSettingsFields() {
     setStatus(settingsStatus, "", "");
@@ -734,6 +739,9 @@ async function startPopup() {
     : null;
 
   generateVideo = window.MindGraphGenerateVideo ? window.MindGraphGenerateVideo.init() : null;
+  generateLevel = window.MindGraphGenerateAudienceLevel
+    ? window.MindGraphGenerateAudienceLevel.init({ t })
+    : null;
 
   const openedForCapture = new URLSearchParams(window.location.search).get("capture") === "1";
   const captureOn = Boolean(capturePanel && (openedForCapture || (await capturePanel.captureIsActive())));
@@ -1585,6 +1593,9 @@ async function startPopup() {
         if (generateVideo) {
           generateVideo.setBusy(busy);
         }
+        if (generateLevel) {
+          generateLevel.setBusy(busy);
+        }
       };
       setGenerateBusy(true);
       setMainTabsDisabled(true);
@@ -1649,8 +1660,8 @@ async function startPopup() {
         setStatus(
           statusEl,
           reason
-            ? `${t("errPortDisconnected")} (${reason})`
-            : t("errPortDisconnected"),
+            ? `${t("errGeneratePortDisconnected")} (${reason})`
+            : t("errGeneratePortDisconnected"),
           "err",
         );
         setGenerateBusy(false);
@@ -1676,6 +1687,9 @@ async function startPopup() {
         return;
       }
 
+      if (generateLevel) {
+        await generateLevel.persistCurrent();
+      }
       await MindGraphShared.pingServiceWorker();
 
       const connectName = MindGraphShared.mindmapGeneratePortName(
@@ -1688,7 +1702,7 @@ async function startPopup() {
         setProgressVisible(false);
         setStatus(
           statusEl,
-          e?.message ? `${t("errPortDisconnected")} (${e.message})` : t("errPortDisconnected"),
+          e?.message ? `${t("errGeneratePortDisconnected")} (${e.message})` : t("errGeneratePortDisconnected"),
           "err",
         );
         setGenerateBusy(false);

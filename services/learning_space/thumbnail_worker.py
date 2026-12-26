@@ -20,6 +20,7 @@ from sqlalchemy import select, text
 from sqlalchemy.orm.attributes import flag_modified
 
 from models.domain.learning_space import LearningSubmission
+from services.admin.db_restore_gate import DatabaseRestoreInProgress, is_db_restore_in_progress
 from services.learning_space.thumbnail_backfill import install_submit_thumbnail
 from services.learning_space.thumbnail_backfill_scan import SUBMIT_THUMBNAIL_DUE_SQL
 from services.learning_space.thumbnail_submit import (
@@ -167,6 +168,9 @@ async def run_submit_thumbnail_worker(stop: asyncio.Event) -> None:
     """Render due homework thumbnails until shutdown. One card at a time per cluster."""
     install_submit_thumbnail()
     while not stop.is_set():
+        if is_db_restore_in_progress():
+            await _wait(stop, _IDLE_SECONDS)
+            continue
         lock_id = await _acquire_render_lock()
         if lock_id is None:
             await _wait(stop, _IDLE_SECONDS)
@@ -174,6 +178,8 @@ async def run_submit_thumbnail_worker(stop: asyncio.Event) -> None:
         worked = False
         try:
             worked = await render_one_due_submit_thumbnail()
+        except DatabaseRestoreInProgress:
+            worked = False
         except _WORKER_ERRORS as exc:
             logger.warning("[LearningSpace] Submit thumbnail worker failed: %s", exc)
         finally:

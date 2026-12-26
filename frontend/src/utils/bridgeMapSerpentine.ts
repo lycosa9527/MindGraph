@@ -3,6 +3,7 @@
  * After five pairs the next pair sits under the last one and the row
  * runs back the other way. The bridge line follows that path.
  */
+import { readBridgeMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { bridgeGapCenterY } from '@/utils/bridgeMapLabelLayout'
 import { bridgeSectionRight } from '@/utils/bridgeMapPairBox'
 import {
@@ -62,7 +63,10 @@ export interface BridgeSerpentineInk {
   along: BridgeAlongMarker[]
 }
 
-export function bridgePairSlot(index: number, perRow = BRIDGE_PAIRS_PER_ROW): SerpentineSlot {
+export function bridgePairSlot(
+  index: number,
+  perRow = readBridgeMapLayout().pairsPerRow
+): SerpentineSlot {
   return serpentineSlot(index, perRow)
 }
 
@@ -72,7 +76,7 @@ export function placeBridgeSerpentine(
   firstRowCenterY: number,
   verticalGap: number,
   columnGap: number,
-  rowGap = BRIDGE_ROW_GAP
+  rowGap = readBridgeMapLayout().rowGap
 ): BridgePairPlacement[] {
   const cells = pairs.map((pair) => ({
     width: Math.max(pair.upperWidth, pair.lowerWidth),
@@ -81,7 +85,7 @@ export function placeBridgeSerpentine(
   }))
   return placeSerpentine(
     cells,
-    BRIDGE_PAIRS_PER_ROW,
+    readBridgeMapLayout().pairsPerRow,
     originX,
     firstRowCenterY,
     columnGap,

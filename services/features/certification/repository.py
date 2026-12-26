@@ -15,16 +15,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.domain.certification import CertAttempt, CertCertificate, CertExam, CertQuestion
 from services.features.certification.attempts import aware, exam_title, question_payload, step_attempt, sweep_open
 from services.features.certification.bank_seed import LESSON_SLOT, SEED_EXAM_ID, seed_exam, seed_questions
-from services.features.certification.draw import (
-    BankItem,
-    PoolTooSmall,
-    SlotSpec,
-    blueprint_block,
-    draw_paper,
-    max_pairwise_shared,
-)
+from services.features.certification.draw import PoolTooSmall, draw_paper, max_pairwise_shared
 from services.features.certification.errors import CertError
-from services.features.certification.lesson_exam import Bank, lesson_exam_card, load_lesson_bank
+from services.features.certification.lesson_exam import lesson_exam_card, load_lesson_bank
 from services.features.certification.numbers import parse_certificate_number
 from services.features.certification.paper import freeze_paper
 from services.features.certification.validate import clean_blueprint, clean_question
@@ -41,16 +34,6 @@ _CERTIFICATE_ROWS = (
 )
 
 
-def _slots(raw: object) -> list[SlotSpec]:
-    if not isinstance(raw, list):
-        return []
-    specs: list[SlotSpec] = []
-    for item in raw:
-        if isinstance(item, dict) and item.get("topic") in {"theory", "platform"}:
-            specs.append(SlotSpec(topic=str(item["topic"]), count=int(item["count"])))
-    return specs
-
-
 async def ensure_seed(db: AsyncSession) -> None:
     """Insert the starter bank and exam once. Later edits are left alone."""
     await db.execute(pg_insert(CertQuestion).values(seed_questions()).on_conflict_do_nothing(index_elements=["id"]))
@@ -64,71 +47,42 @@ async def _managed_exam(db: AsyncSession) -> CertExam:
     return (await db.execute(select(CertExam).where(CertExam.id == SEED_EXAM_ID))).scalar_one()
 
 
-async def _active_bank(db: AsyncSession) -> Bank:
-    rows = (await db.execute(select(CertQuestion).where(CertQuestion.status == "active"))).scalars().all()
-    items: list[BankItem] = []
-    by_id: dict[str, dict[str, Any]] = {}
-    for row in rows:
-        choices = list(row.choices or [])
-        items.append(
-            BankItem(
-                question_id=row.id,
-                topic=row.topic,
-                family_key=row.family_key,
-                choice_ids=tuple(str(choice["id"]) for choice in choices),
-            )
-        )
-        by_id[row.id] = {
-            "stem": row.stem,
-            "choices": choices,
-            "correct_choice_id": row.correct_choice_id,
-        }
-    return items, by_id
-
-
-async def _exam_paper(db: AsyncSession, exam: CertExam) -> list[dict[str, Any]]:
-    """Existing installations may still have the old local slots saved for this exam ID."""
-    if exam.id == SEED_EXAM_ID:
-        await release_open_transaction(db)
-        items, by_id = await load_lesson_bank()
-        slots = [LESSON_SLOT]
-    else:
-        items, by_id = await _active_bank(db)
-        slots = _slots(exam.slots)
+async def _exam_paper(db: AsyncSession) -> list[dict[str, Any]]:
+    """New MindSchool papers always draw from ZGQ, regardless of historical local slots."""
+    await release_open_transaction(db)
+    items, by_id = await load_lesson_bank()
     try:
-        drawn = draw_paper(items, slots, secrets.SystemRandom())
+        drawn = draw_paper(items, [LESSON_SLOT], secrets.SystemRandom())
     except PoolTooSmall as exc:
         raise CertError("pool_too_small") from exc
     return freeze_paper(by_id, drawn)
 
 
 async def list_exams(db: AsyncSession, user_id: int, locale: str, holder_name: str) -> dict[str, Any]:
-    """Published exams plus this person's certificates. No question text."""
+    """Offer the MindSchool exam, retaining earlier open sittings and all issued records."""
     await ensure_seed(db)
     closed = await sweep_open(db, user_id, holder_name)
-    exams = (await db.execute(select(CertExam).where(CertExam.status == "published"))).scalars().all()
-    items = (await _active_bank(db))[0] if any(exam.id != SEED_EXAM_ID for exam in exams) else []
     open_rows = (
         (await db.execute(select(CertAttempt).where(CertAttempt.user_id == user_id, CertAttempt.status == "open")))
         .scalars()
         .all()
     )
     open_by_exam = {row.exam_id: row for row in open_rows}
+    exams = select(CertExam).where(CertExam.status == "published", CertExam.id.in_([SEED_EXAM_ID, *open_by_exam]))
     cards = []
-    for exam in exams:
+    for exam in await db.scalars(exams):
         current = open_by_exam.get(exam.id)
         if current is not None:
             # Resume the frozen paper immediately, even during a COS outage.
-            details = {"question_count": len(current.paper), "ready": True}
-        elif exam.id == SEED_EXAM_ID:
+            details = {
+                "question_count": len(current.paper),
+                "pass_percent": current.pass_percent,
+                "time_limit_seconds": int((aware(current.expires_at) - aware(current.started_at)).total_seconds()),
+                "ready": True,
+            }
+        else:
             await release_open_transaction(db)
             details = await lesson_exam_card()
-        else:
-            slots = _slots(exam.slots)
-            details = {
-                "question_count": sum(slot.count for slot in slots),
-                "ready": blueprint_block(items, slots) is None,
-            }
         cards.append(
             {
                 "id": exam.id,
@@ -186,7 +140,9 @@ async def start_attempt(
     existing = await _open_attempt(db, user_id, exam_id)
     if existing is not None:
         return await step_attempt(db, user_id, existing.id, holder_name, locale, "touch", None)
-    paper = await _exam_paper(db, exam)
+    if exam_id != SEED_EXAM_ID:
+        raise CertError("not_found")
+    paper = await _exam_paper(db)
     # A cold COS read must not consume the learner's time or their heartbeat lease.
     now = datetime.now(UTC)
     attempt = CertAttempt(

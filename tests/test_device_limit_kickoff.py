@@ -8,9 +8,9 @@ from fastapi.testclient import TestClient
 
 from routers.auth.session import (
     get_session_status,
-    refresh_token as refresh_token_endpoint,
     router as session_router,
 )
+from services.auth.school_sso.cookie import SCHOOL_SSO_COOKIE_NAME
 from services.redis.session.redis_session_manager import (
     RefreshTokenManager,
     RedisSessionManager,
@@ -429,36 +429,6 @@ async def test_session_status_no_token_is_not_a_kick() -> None:
     assert result == {"status": "unauthenticated"}
 
 
-@pytest.mark.asyncio
-async def test_refresh_rejects_kicked_access_without_reuse_check() -> None:
-    """A kicked device must not rotate back in or trigger reuse revocation."""
-    request = MagicMock()
-    request.cookies = {"access_token": "kicked-jwt", "refresh_token": "old-refresh"}
-    request.headers = {}
-    response = MagicMock()
-    refresh_mgr = AsyncMock()
-    refresh_mgr.find_user_id_from_token = AsyncMock(return_value=42)
-    refresh_mgr.validate_refresh_token = AsyncMock()
-    session_mgr = AsyncMock()
-    session_mgr.check_invalidation_notification = AsyncMock(
-        return_value={"timestamp": "2026-01-01T00:00:00+00:00", "ip_address": "10.0.0.1"}
-    )
-    limiter = AsyncMock()
-    limiter.check_and_record = AsyncMock(return_value=(True, 1, 0))
-
-    with patch("routers.auth.session.get_client_ip", return_value="10.0.0.1"):
-        with patch("routers.auth.session.get_rate_limiter", return_value=limiter):
-            with patch("routers.auth.session.hash_refresh_token", return_value="oldhash"):
-                with patch("routers.auth.session.get_refresh_token_manager", return_value=refresh_mgr):
-                    with patch("routers.auth.session.get_session_manager", return_value=session_mgr):
-                        with pytest.raises(HTTPException) as exc_info:
-                            await refresh_token_endpoint(request, response)
-
-    assert exc_info.value.status_code == 401
-    assert exc_info.value.detail == "Session ended: maximum device limit exceeded"
-    refresh_mgr.validate_refresh_token.assert_not_called()
-
-
 def test_kicked_eval_sentinel_is_not_an_evicted_entry() -> None:
     """EVAL's refuse-store marker must not be parsed as a session row."""
     assert is_device_kicked_eval_result(DEVICE_KICKED_SENTINEL) is True
@@ -513,76 +483,41 @@ async def test_session_status_reads_device_fence_without_notice() -> None:
     mgr.is_session_valid.assert_not_called()
 
 
-@pytest.mark.asyncio
-async def test_refresh_rejects_fenced_device_without_access_notice() -> None:
-    """In-flight refresh after Lua eviction must 401 even before the notice is read."""
-    request = MagicMock()
-    request.cookies = {"access_token": "old-jwt", "refresh_token": "old-refresh"}
-    request.headers = {}
-    response = MagicMock()
-    refresh_mgr = AsyncMock()
-    refresh_mgr.find_user_id_from_token = AsyncMock(return_value=42)
-    refresh_mgr.validate_refresh_token = AsyncMock()
-    session_mgr = AsyncMock()
-    session_mgr.check_invalidation_notification = AsyncMock(return_value=None)
-    session_mgr.get_device_eviction_reason = AsyncMock(return_value=FIFO_KICK_REASON)
-    limiter = AsyncMock()
-    limiter.check_and_record = AsyncMock(return_value=(True, 1, 0))
-
-    with patch("routers.auth.session.get_client_ip", return_value="10.0.0.1"):
-        with patch("routers.auth.session.get_rate_limiter", return_value=limiter):
-            with patch("routers.auth.session.hash_refresh_token", return_value="oldhash"):
-                with patch("routers.auth.session.get_refresh_token_manager", return_value=refresh_mgr):
-                    with patch("routers.auth.session.get_session_manager", return_value=session_mgr):
-                        with patch(
-                            "routers.auth.session.compute_device_hash",
-                            return_value="kickeddev",
-                        ):
-                            with pytest.raises(HTTPException) as exc_info:
-                                await refresh_token_endpoint(request, response)
-
-    assert exc_info.value.status_code == 401
-    assert exc_info.value.detail == "Session ended: maximum device limit exceeded"
-    refresh_mgr.validate_refresh_token.assert_not_called()
-    refresh_mgr.rotate_refresh_token.assert_not_called()
-
-
-@pytest.mark.asyncio
-async def test_refresh_does_not_rotate_when_kicked_after_validate() -> None:
-    """A sixth login during /refresh must not mint a new refresh token."""
-    request = MagicMock()
-    request.cookies = {"access_token": "old-jwt", "refresh_token": "old-refresh"}
-    request.headers = {}
-    response = MagicMock()
+@pytest.mark.parametrize("kick", ["access_notice", "device_fence", "after_validation"])
+def test_http_refresh_rejects_kicked_session(kick: str) -> None:
+    """The 401 must carry cookie deletions and never rotate a kicked session back in."""
+    client = _session_http_client()
+    client.cookies.update({"access_token": "old-jwt", "refresh_token": "old-refresh", SCHOOL_SSO_COOKIE_NAME: "old"})
     refresh_mgr = AsyncMock()
     refresh_mgr.find_user_id_from_token = AsyncMock(return_value=42)
     refresh_mgr.validate_refresh_token = AsyncMock(return_value=(True, {"device_hash": "olda"}, None))
-    refresh_mgr.rotate_refresh_token = AsyncMock()
     session_mgr = AsyncMock()
-    session_mgr.check_invalidation_notification = AsyncMock(
-        side_effect=[
-            None,
-            {"timestamp": "2026-01-01T00:00:00+00:00", "reason": FIFO_KICK_REASON},
-        ]
-    )
-    session_mgr.get_device_eviction_reason = AsyncMock(return_value=None)
-    session_mgr.store_session = AsyncMock()
+    notice = {"timestamp": "2026-01-01T00:00:00+00:00", "ip_address": "10.0.0.1"}
+    if kick == "after_validation":
+        session_mgr.check_invalidation_notification.side_effect = [None, {**notice, "reason": FIFO_KICK_REASON}]
+    else:
+        session_mgr.check_invalidation_notification.return_value = notice if kick == "access_notice" else None
+    session_mgr.get_device_eviction_reason.return_value = FIFO_KICK_REASON if kick == "device_fence" else None
     limiter = AsyncMock()
     limiter.check_and_record = AsyncMock(return_value=(True, 1, 0))
-    fake_user = MagicMock()
-    fake_user.id = 42
 
-    with patch("routers.auth.session.get_client_ip", return_value="10.0.0.1"):
-        with patch("routers.auth.session.get_rate_limiter", return_value=limiter):
-            with patch("routers.auth.session.hash_refresh_token", return_value="oldhash"):
-                with patch("routers.auth.session.get_refresh_token_manager", return_value=refresh_mgr):
-                    with patch("routers.auth.session.get_session_manager", return_value=session_mgr):
-                        with patch("routers.auth.session.user_cache.get_by_id", new=AsyncMock(return_value=fake_user)):
-                            with pytest.raises(HTTPException) as exc_info:
-                                await refresh_token_endpoint(request, response)
+    with (
+        patch("routers.auth.session.get_rate_limiter", return_value=limiter),
+        patch("routers.auth.session.get_refresh_token_manager", return_value=refresh_mgr),
+        patch("routers.auth.session.get_session_manager", return_value=session_mgr),
+        patch("routers.auth.session.compute_device_hash", return_value="kickeddev"),
+        patch("routers.auth.session.user_cache.get_by_id", new=AsyncMock(return_value=MagicMock(id=42))),
+    ):
+        response = client.post("/api/auth/refresh")
 
-    assert exc_info.value.status_code == 401
-    assert exc_info.value.detail == "Session ended: maximum device limit exceeded"
+    assert response.status_code == 401
+    assert response.json() == {"detail": "Session ended: maximum device limit exceeded"}
+    cleared = {c.split("=", 1)[0] for c in response.headers.get_list("set-cookie") if "Max-Age=0" in c}
+    assert cleared == {"access_token", "refresh_token", SCHOOL_SSO_COOKIE_NAME}
+    if kick == "after_validation":
+        refresh_mgr.validate_refresh_token.assert_awaited_once()
+    else:
+        refresh_mgr.validate_refresh_token.assert_not_called()
     refresh_mgr.rotate_refresh_token.assert_not_called()
     session_mgr.store_session.assert_not_called()
 

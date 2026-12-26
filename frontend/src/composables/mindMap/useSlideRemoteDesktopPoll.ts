@@ -11,7 +11,7 @@ import { storeToRefs } from 'pinia'
 import { bindSlideRemoteWakeDrain } from '@/composables/mindMap/bindSlideRemoteWakeDrain'
 import { useAuthStore } from '@/stores/auth'
 import { isFetchTransportError } from '@/utils/fetchTransportError'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { drainSlideRemoteCommands } from '@/utils/slideRemoteApi'
 import { slideRemoteCanvasIsDraining } from '@/utils/slideRemoteCanvasDrainLock'
 import { setSlideRemotePendingStart } from '@/utils/slideRemotePendingStart'
@@ -26,7 +26,7 @@ export function useSlideRemoteDesktopPoll(): void {
 
   function surfaceAllowsPoll(): boolean {
     if (!isAuthenticated.value) return false
-    if (isMindgraphHeadlessExportSession()) return false
+    if (isMindgraphHeadlessExportSurface(route.path)) return false
     if (route.meta.layout === 'mobile') return false
     if (route.path === '/m' || route.path.startsWith('/m/')) return false
     if (route.path === '/export-render') return false

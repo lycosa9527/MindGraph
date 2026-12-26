@@ -20,6 +20,7 @@ from typing import Any, Optional
 
 from agents.mind_maps.web_content_mind_map_agent import WebContentMindMapAgent
 from services.diagram.generation_library_save import SAVE_LIMIT_REACHED, try_save_diagram_to_library
+from services.features.media_usage import track_knowledge_media_usage
 from services.knowledge.doc_summary_limits import content_exceeds_model_input
 from services.knowledge.document_ocr import OCR_PROMPT, ocr_image_file
 from services.knowledge.vision_diagram import detect_and_rebuild_diagram_from_image
@@ -92,6 +93,7 @@ def _read_clip_text(image_bytes: bytes, mime_type: str) -> str:
             user_text=OCR_PROMPT,
             image_bytes=image_bytes,
             mime_type=resolved_mime,
+            media_kind="ocr",
         )
     )
     if channel_text is not None:
@@ -120,6 +122,16 @@ def _vision_failure_code(exc: Exception) -> str:
 
 
 async def import_captured_diagram(request: CapturedDiagramRequest) -> dict[str, object]:
+    """Recognize the clipped picture and save it as a new library diagram."""
+    async with track_knowledge_media_usage(
+        user_id=request.user_id,
+        organization_id=request.organization_id,
+        endpoint_path="/api/extension/import_captured_diagram",
+    ):
+        return await _import_captured_diagram_body(request)
+
+
+async def _import_captured_diagram_body(request: CapturedDiagramRequest) -> dict[str, object]:
     """Recognize the clipped picture and save it as a new library diagram."""
     if not request.image_bytes:
         raise CapturedDiagramImportError("empty_image")

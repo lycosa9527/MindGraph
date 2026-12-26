@@ -1,10 +1,10 @@
 import type { RouterHistory } from 'vue-router'
 
 /** Only an explicit lesson selection requests playback, not a shared URL or a reload. */
-export function lessonLocation(id: string) {
+export function lessonLocation(id: string, courseId?: string) {
   return {
     path: `/certification/courses/${encodeURIComponent(id)}`,
-    state: { playLesson: id },
+    state: { playLesson: id, courseId: courseId ?? null },
   }
 }
 

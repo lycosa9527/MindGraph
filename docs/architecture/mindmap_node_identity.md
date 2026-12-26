@@ -1,5 +1,7 @@
 # Mind-map node identity
 
+**English** · [中文](../zh/architecture/mindmap_node_identity.md)
+
 Canvas `node.id` is the stable identity of a mind-map branch. Location is derived
 from the tree, not encoded in the id.
 

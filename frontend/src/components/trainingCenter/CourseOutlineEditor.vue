@@ -22,9 +22,9 @@ const props = defineProps<{ course: CenterCourse; loading: boolean }>()
 const emit = defineEmits<{ dirty: [dirty: boolean]; busy: [value: boolean]; reload: [] }>()
 const { t } = useLanguage()
 const notify = useNotifications()
-const groups = ref(editLectures(props.course.lessons))
+const groups = ref(editLectures(props.course.lessons, t('trainingCenter.desk.firstSection')))
 const baseline = ref(JSON.stringify(groups.value))
-const revision = ref(props.course.outline_revision ?? '')
+const revision = ref(props.course.outline_revision ?? props.course.curriculum_revision ?? '')
 const selected = ref(0)
 const heading = ref<HTMLInputElement>()
 const current = computed(() => groups.value[selected.value])
@@ -266,14 +266,16 @@ async function save(): Promise<void> {
             <div class="video-meta">
               <span
                 class="badge"
-                :class="{ published: row.status === 'published' }"
+                :class="{ published: row.status === 'published' && course.status === 'published' }"
               >
                 <I18nText
                   :k="
                     row.status === 'planned'
                       ? 'trainingCenter.planned'
                       : row.status === 'published'
-                        ? 'trainingCenter.published'
+                        ? course.status === 'published'
+                          ? 'trainingCenter.published'
+                          : 'trainingCenter.desk.inDraft'
                         : 'trainingCenter.draftMark'
                   "
                 />

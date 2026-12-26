@@ -1,5 +1,7 @@
 # Mind map canvas — classic vs v2 separation
 
+**English** · [中文](../zh/architecture/mindmap_v2_separation.md)
+
 New (v2) mind map canvas is the only product canvas (`mindMapCanvasMode: v2`).
 There is no feature flag and no settings choice. A browser migration
 (`mindgraph_mindmap_canvas_legacy_archived`) moves every stored Classic preference
@@ -7,24 +9,23 @@ onto New, including an explicit Classic choice left by the earlier
 `mindgraph_mindmap_canvas_v2_default_migrated` stamp. The classic engine stays in
 the tree for tests that pass a session mode of `legacy`.
 
-## Canvas component split (lazy-loaded shells)
+## Canvas component split
 
 Mind maps mount through **`DiagramCanvasHost`** → **`MindMapCanvasRouter`**, which
-loads exactly one diagram shell. Leftover stored `v3` uses `MindMapV2Canvas`
-(same `:key` as New canvas).
+always loads `MindMapV2Canvas`. Leftover stored `v3` uses the same shell
+(same `:key` as New canvas). The unused `MindMapLegacyCanvas` shell is gone;
+classic nodes, edges, and layout stay for tests that pass a session mode of
+`legacy`.
 
 | Shell | Chunk | Edge registry | Overlays |
 |-------|-------|---------------|----------|
-| `MindMapLegacyCanvas` | classic (V1) | `diagramCanvasEdgeTypesLegacy` (curved only) | none |
 | `MindMapV2Canvas` | v2 (leftover `v3` clamps here) | `diagramCanvasEdgeTypesMindMapV2` (+ orthogonal) | `MindMapV2CanvasOverlays` |
 
-Each shell passes `mindMapVariant` into `DiagramCanvas` and **`provide`s
+The v2 shell passes `mindMapVariant` into `DiagramCanvas` and **`provide`s
 `MIND_MAP_CANVAS_VARIANT_KEY`** so `TopicNode` / `BranchNode` use
 `useMindMapCanvasVisuals()` instead of re-resolving from the store on first paint.
 
-Non–mind-map types still mount `DiagramCanvas` directly (showcase, export-render, etc.).
-
-Classic ↔ New remounts the shell (`:key` on router). Leftover `v3` does not remount.
+Non–mind-map types still mount `DiagramCanvas` directly (showcase and other hosts). `/export-render` uses `DiagramCanvasHost`, so mind maps take the v2 shell.
 
 ### Node component split (lazy-loaded)
 

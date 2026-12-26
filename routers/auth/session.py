@@ -30,6 +30,7 @@ from models.requests.requests_auth import UpdateProfileNameRequest
 from services.auth.school_sso.cookie import clear_school_sso_cookie
 from services.auth.school_sso.display_name import is_placeholder_display_name
 from services.auth.vpn_geo_enforcement import record_vpn_refresh_last_ip
+from services.library.course_resource_handoff import revoke_course_sessions_for_user
 from services.monitoring.module_activity import touch_signed_in_presence
 from services.redis.cache.redis_org_cache import org_cache
 from services.redis.cache.redis_user_cache import user_cache
@@ -57,7 +58,7 @@ from utils.auth.request_helpers import CSRF_COOKIE_NAME
 
 from .dependencies import get_language_dependency
 from .helpers import auth_session_json_metadata, clear_auth_cookies, set_auth_cookies
-from .session_kick import find_session_kick, kick_http_detail, raise_refresh_kicked
+from .session_kick import find_session_kick, kick_http_detail, refresh_kicked_response
 from .session_user_payload import build_session_user_payload
 
 _record_vpn_refresh_last_ip = record_vpn_refresh_last_ip
@@ -165,7 +166,7 @@ async def refresh_token(request: Request, response: Response):
     session_manager = get_session_manager()
     kick_notice = await find_session_kick(user_id, access_token, current_device_hash, session_manager)
     if kick_notice:
-        raise_refresh_kicked(request, response, user_id, client_ip, kick_notice)
+        return refresh_kicked_response(request, user_id, client_ip, kick_notice)
 
     # DEBUG: Log device fingerprint headers used for hash
     user_agent = request.headers.get("User-Agent", "")
@@ -228,7 +229,7 @@ async def refresh_token(request: Request, response: Response):
 
     kick_notice = await find_session_kick(user_id, access_token, current_device_hash, session_manager)
     if kick_notice:
-        raise_refresh_kicked(request, response, user_id, client_ip, kick_notice)
+        return refresh_kicked_response(request, user_id, client_ip, kick_notice)
 
     # Create new access token
     new_access_token = create_access_token(user)
@@ -249,7 +250,7 @@ async def refresh_token(request: Request, response: Response):
     if not stored:
         late_kick = await find_session_kick(user_id, access_token, current_device_hash, session_manager)
         if late_kick:
-            raise_refresh_kicked(request, response, user_id, client_ip, late_kick)
+            return refresh_kicked_response(request, user_id, client_ip, late_kick)
         logger.error(
             "[TokenAudit] Refresh FAILED - could not store session: user=%s, ip=%s",
             user_id,
@@ -274,7 +275,7 @@ async def refresh_token(request: Request, response: Response):
     if not rotated:
         late_kick = await find_session_kick(user_id, access_token, current_device_hash, session_manager)
         if late_kick:
-            raise_refresh_kicked(request, response, user_id, client_ip, late_kick)
+            return refresh_kicked_response(request, user_id, client_ip, late_kick)
         logger.error(
             "[TokenAudit] Refresh FAILED - could not rotate refresh token: user=%s, ip=%s",
             user_id,
@@ -556,6 +557,15 @@ async def logout(
             "[TokenAudit] Logout refresh token revoke failed: user=%s, error=%s",
             current_user.id,
             revoke_error,
+        )
+
+    try:
+        await revoke_course_sessions_for_user(current_user.id)
+    except BACKGROUND_INFRA_ERRORS as course_error:
+        logger.info(
+            "[TokenAudit] Logout course session revoke failed: user=%s, error=%s",
+            current_user.id,
+            course_error,
         )
 
     clear_auth_cookies(response, request)

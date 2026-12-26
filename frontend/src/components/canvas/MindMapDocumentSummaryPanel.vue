@@ -327,16 +327,31 @@ onMounted(() => {
       activeTab.value = 'web'
       return
     }
-    if (DOC_SUMMARY_LITE_UI && (tab === 'file' || tab === 'document')) {
+    if (DOC_SUMMARY_LITE_UI && (tab === 'file' || tab === 'document' || tab === 'paste')) {
       liteEntry.value = 'doc'
-      activeTab.value = 'file'
+      activeTab.value = tab === 'paste' ? 'paste' : 'file'
       return
     }
     if (tabs.value.some((item) => item.id === tab)) {
       activeTab.value = tab
     }
   })
+  const stopVoice = eventBus.on('mindmap:doc_summary_voice_requested', ({ kind, text, url }) => {
+    if (kind === 'web' && url) {
+      liteEntry.value = 'web'
+      activeTab.value = 'web'
+      webUrl.value = url
+    } else if (text) {
+      liteEntry.value = 'doc'
+      activeTab.value = DOC_SUMMARY_LITE_UI ? 'paste' : 'document'
+      pastedText.value = text
+    }
+    void nextTick(() => {
+      void handleGenerate()
+    })
+  })
   onUnmounted(stopTab)
+  onUnmounted(stopVoice)
 })
 
 watch(featureEnabled, (enabled) => {
@@ -833,8 +848,7 @@ const glassHeroVariant = computed<'doc' | 'web' | 'chat'>(() => {
               class="truncate text-xs font-semibold text-slate-800"
               @click.stop="startEditName"
             >
-              <template v-if="linkedPackage?.name">{{ linkedPackage?.name }}</template
-              ><I18nText
+              <template v-if="linkedPackage?.name">{{ linkedPackage?.name }}</template><I18nText
                 v-else
                 k="canvas.mindMapDocumentSummary.noPackageYet"
               />
@@ -971,8 +985,9 @@ const glassHeroVariant = computed<'doc' | 'web' | 'chat'>(() => {
               v-else-if="isSourceFailed"
               class="mt-1.5 text-[11px] text-(--swiss-geek-red-ui,#e30613)"
             >
-              <template v-if="activeSource.error_message">{{ activeSource.error_message }}</template
-              ><I18nText
+              <template v-if="activeSource.error_message">{{
+                activeSource.error_message
+              }}</template><I18nText
                 v-else
                 k="canvas.mindMapDocumentSummary.statusFailed"
               />
@@ -1379,8 +1394,7 @@ const glassHeroVariant = computed<'doc' | 'web' | 'chat'>(() => {
               :disabled="isMinting || collabActive"
               @click="startChatPairing()"
             >
-              <template v-if="isMinting">{{ '…' }}</template
-              ><I18nText
+              <template v-if="isMinting">{{ '…' }}</template><I18nText
                 v-else
                 k="canvas.mindMapDocumentSummary.startPairingCode"
               />

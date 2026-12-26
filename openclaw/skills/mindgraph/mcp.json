@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mindgraph": {
+      "type": "streamableHttp",
+      "url": "https://test.mindspringedu.com/api/mcp",
+      "timeout": 180000,
+      "headers": {
+        "Authorization": "Bearer mgat_paste_token_from_account_settings",
+        "X-MG-Account": "13800138000",
+        "X-MG-Client": "workbuddy"
+      }
+    }
+  }
+}

@@ -33,6 +33,8 @@ from services.admin.activity_record import record_admin_activity
 from services.auth.bearer_token import has_authorization_mgat_bearer
 from services.auth.security_logger import security_log
 from services.auth.vpn_geo_enforcement import maybe_enforce_vpn_cn_geo_async
+from services.infrastructure.http.course_resource_middleware import course_resource_host_gate
+from services.infrastructure.http.db_restore_middleware import db_restore_gate_middleware
 from services.infrastructure.http.feature_gate import feature_flag_gate
 from services.infrastructure.security.abuseipdb_middleware import abuseipdb_middleware
 from services.infrastructure.utils.log_user_context import bind_log_user, reset_log_user
@@ -57,11 +59,18 @@ from services.features.vod.browser_csp import (
     vod_browser_script_sources,
 )
 from services.showcase.storage import cos_showcase_enabled
+from services.library.course_resource_login_gate import course_handoff_content_security_policy
+from services.library.course_resource_serve import course_site_content_security_policy
 from services.utils.tencent_cos_client import (
     cos_browser_csp_sources,
     cos_credentials_configured,
 )
 from utils.auth.auth_resolution import AUTH_CONTEXT_USER_ATTR, resolve_authenticated_user_optional
+from utils.auth.course_resource_host import (
+    course_resource_hostname,
+    course_resource_origin,
+    is_course_resource_host_header,
+)
 from utils.auth.mg_client import REQUEST_STATE_MG_CLIENT
 from utils.auth.request_helpers import (
     CSRF_COOKIE_NAME,
@@ -97,6 +106,8 @@ DIFY_FILES_UPLOAD_PATH = "/api/dify/files/upload"
 # Seminar shared folder: 20MB file + multipart overhead (see MAX_BACKGROUND_BYTES)
 SEMINAR_BACKGROUND_UPLOAD_MAX_BODY_SIZE = 22 * 1024 * 1024
 SEMINAR_BACKGROUND_UPLOAD_PATH = "/api/mindmate/seminar/background-files"
+# WorkBuddy course zip: 50MB file + multipart overhead
+COURSE_RESOURCE_UPLOAD_MAX_BODY_SIZE = 52 * 1024 * 1024
 
 
 def _is_document_upload_path(path: str) -> bool:
@@ -187,6 +198,10 @@ def max_request_body_size_for_path(path: str) -> int:
         return DIFY_FILES_UPLOAD_MAX_BODY_SIZE
     if path == SEMINAR_BACKGROUND_UPLOAD_PATH:
         return SEMINAR_BACKGROUND_UPLOAD_MAX_BODY_SIZE
+    if path == "/api/library-course-resources" or (
+        path.startswith("/api/library-course-resources/") and path.endswith("/replace")
+    ):
+        return COURSE_RESOURCE_UPLOAD_MAX_BODY_SIZE
     if path.startswith("/api/knowledge-space/packages/") and path.endswith("/documents/upload"):
         return KNOWLEDGE_UPLOAD_MAX_BODY_SIZE
     if _is_document_upload_path(path):
@@ -312,6 +327,13 @@ def _loopback_pair(origin_host: str, request_host: str) -> bool:
     return _host_name(origin_host) in loopback and _host_name(request_host) in loopback
 
 
+def _expected_cross_origin(origin: str, origin_host: str, request_host: str) -> bool:
+    """True for local Vite ports and Chrome/Edge extension callers."""
+    if _loopback_pair(origin_host, request_host):
+        return True
+    return urlparse(origin).scheme == "chrome-extension"
+
+
 async def csrf_protection(request: Request, call_next):
     """
     CSRF protection middleware for state-changing operations.
@@ -345,6 +367,11 @@ async def csrf_protection(request: Request, call_next):
 
         if any(request.url.path.startswith(path) for path in skip_paths):
             return await call_next(request)
+        course_enter = (
+            is_course_resource_host_header(request.headers.get("host") or "") and request.url.path == "/enter"
+        )
+        if course_enter:
+            return await call_next(request)
 
         # Validate Origin header for cross-origin requests
         origin = request.headers.get("Origin")
@@ -362,8 +389,8 @@ async def csrf_protection(request: Request, call_next):
                 else:
                     # Cross-origin: logged only — intentional SameSite-cookie CSRF tradeoff.
                     # Tighten with Origin allowlist or mandatory X-CSRF-Token if policy changes.
-                    # The Vite dev server is another localhost port; that is not a warning.
-                    log = logger.debug if _loopback_pair(origin_host, request_host) else logger.warning
+                    # Vite localhost ports and chrome-extension:// callers are expected.
+                    log = logger.debug if _expected_cross_origin(origin, origin_host, request_host) else logger.warning
                     log(
                         "Cross-origin request detected: Origin=%s, Host=%s",
                         origin_host,
@@ -460,7 +487,9 @@ async def add_security_headers(request: Request, call_next):
     # Prevent clickjacking (stops site being embedded in iframes).
     # Office Word hosts the add-in shell in a runtime frame/WebView — do not DENY.
     if is_word_addin:
-        response.headers.pop("X-Frame-Options", None)
+        # Starlette MutableHeaders has no pop(); Office hosts the task pane in a frame.
+        if "X-Frame-Options" in response.headers:
+            del response.headers["X-Frame-Options"]
     else:
         response.headers["X-Frame-Options"] = "SAMEORIGIN" if same_origin_frame else "DENY"
 
@@ -489,6 +518,11 @@ async def add_security_headers(request: Request, call_next):
     media_src = f"media-src 'self' blob:{cos_connect_clause}{vod_media_clause}{course_cdn_clause}; "
     if content_type_is_json(response.headers.get("content-type")):
         response.headers["Content-Security-Policy"] = API_JSON_CONTENT_SECURITY_POLICY
+    elif is_course_resource_host_header(request.headers.get("host") or ""):
+        response.headers["Content-Security-Policy"] = course_site_content_security_policy()
+    elif isinstance(path, str) and path.startswith("/c/"):
+        origin = course_resource_origin(https=request_is_https(request), port=request.url.port)
+        response.headers["Content-Security-Policy"] = course_handoff_content_security_policy(origin)
     elif is_word_addin:
         response.headers["Content-Security-Policy"] = word_addin_content_security_policy()
     elif config.debug:
@@ -510,11 +544,23 @@ async def add_security_headers(request: Request, call_next):
         )
 
     # Referrer Policy (controls info sent in Referer header)
-    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    # Course-host pages keep no-referrer so uploaded HTML cannot leak /{token}/.
+    # App-host /c/ uses the site default: no-referrer would turn the handoff
+    # form POST Origin into "null", and POST /enter would reject the ticket.
+    if is_course_resource_host_header(request.headers.get("host") or ""):
+        response.headers["Referrer-Policy"] = "no-referrer"
+    else:
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
 
     # Permissions Policy (restrict access to browser features)
-    # Only allow microphone (for Kitty Agent), disable everything else
-    response.headers["Permissions-Policy"] = "microphone=(self), camera=(), geolocation=(), payment=()"
+    # Only allow microphone (for Kitty Agent), disable everything else.
+    # Uploaded course pages must not prompt for the microphone.
+    if is_course_resource_host_header(request.headers.get("host") or "") or (
+        isinstance(path, str) and path.startswith("/c/")
+    ):
+        response.headers["Permissions-Policy"] = "microphone=(), camera=(), geolocation=(), payment=()"
+    else:
+        response.headers["Permissions-Policy"] = "microphone=(self), camera=(), geolocation=(), payment=()"
 
     if is_https(request):
         response.headers["Strict-Transport-Security"] = "max-age=63072000; includeSubDomains"
@@ -814,9 +860,12 @@ def _allowed_hosts() -> list[str]:
     hosts = [h.strip() for h in raw.split(",") if h.strip()]
     if not hosts:
         return ["*"]
-    for local in ("localhost", "127.0.0.1"):
+    for local in ("localhost", "127.0.0.1", "course.localhost"):
         if local not in hosts:
             hosts.append(local)
+    course_host = course_resource_hostname()
+    if course_host and course_host not in hosts and "*" not in hosts:
+        hosts.append(course_host)
     school_pattern = school_trusted_host_pattern()
     if school_pattern not in hosts and "*" not in hosts:
         hosts.append(school_pattern)
@@ -887,6 +936,7 @@ def setup_middleware(app: FastAPI):
     app.middleware("http")(enforce_streaming_body_limit)
     app.middleware("http")(limit_request_body_size)
     app.middleware("http")(abuseipdb_middleware)
+    app.middleware("http")(course_resource_host_gate)
     app.middleware("http")(csrf_protection)
     app.middleware("http")(add_security_headers)
     app.middleware("http")(add_cache_control_headers)
@@ -897,3 +947,5 @@ def setup_middleware(app: FastAPI):
     # auth_context resolves User/RLS, then vpn_cn_geo reuses request.state (see docstring).
     app.middleware("http")(vpn_cn_geo_middleware)
     app.middleware("http")(auth_context_middleware)
+    # Last registered runs first: pause API/health before auth opens a DB session.
+    app.middleware("http")(db_restore_gate_middleware)

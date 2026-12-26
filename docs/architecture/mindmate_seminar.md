@@ -1,5 +1,7 @@
 # MindMate seminar
 
+**English** · [中文](../zh/architecture/mindmate_seminar.md)
+
 Shared MindMate AI chatroom for teachers: one room, one Dify conversation, all participants see the same user messages and streaming assistant replies.
 
 ## Overview
@@ -12,7 +14,7 @@ Shared MindMate AI chatroom for teachers: one room, one Dify conversation, all p
 | DB | `mindmate_seminar_sessions`, `mindmate_seminar_messages` (Alembic `rev_0076`), `mindmate_seminar_members` (`rev_0146`) |
 | Frontend room | `/mindmate/seminar?code=` — `MindmateSeminarPage.vue`, `useMindmateSeminar.ts` |
 | Entry UI | `MindmateSeminarPanel.vue` on `/mindmate` toolbar |
-| Sidebar | `MindmateSeminarHistory.vue` above personal chat history |
+| Sidebar | `SidebarRecentHistory.vue` lists live and saved seminars from `GET /my/library` |
 
 ## Availability
 
@@ -22,8 +24,8 @@ MindMate seminar and MindGraph online collaboration are regular services. They a
 
 | Mode | Discover | Join |
 |------|----------|------|
-| `organization` | Same-org browse via `GET /organization/sessions`. A closed room is listed only for the host and accepted invitees | Same org, or expert/superadmin/school_admin cross-org, while the room is open. After the host names members, only those teachers. `POST /join` with the live code enrolls a new accepted seat; joining from the school list does not |
-| `network` | Not listed | Phone/org multi-select invites need the peer to agree. `POST /join` with the live code enrolls a new accepted seat. Pending phone/org invites still require consent. Status, history, and the socket do not add a seat |
+| `organization` | Same-org browse via `GET /organization/sessions` (share-to-seminar). A closed room is listed only for the host and accepted invitees | Same org, or expert/superadmin/school_admin cross-org, while the room is open. After the host names members, only those teachers. `POST /join` with the live code enrolls a new accepted seat |
+| `network` | Not listed | Phone/org multi-select invites need the peer to agree. `POST /join` with the live code enrolls a new accepted seat. Pending phone/org invites still require consent. History and the socket do not add a seat |
 
 ## Session lifecycle
 
@@ -37,7 +39,7 @@ Redis keys under `mindmate_seminar:*`; fan-out room prefix `mms:{CODE}`.
 - **Dify stream lock:** one AI response per room; a second MindMate line returns `mindmate_responding` on the POST.
 - **Dify abort signal:** cooperative cross-worker abort via Redis `dify_abort:{CODE}`; checked each stream chunk; lock released only in stream `finally`.
 - **Message retention:** ended sessions and messages are kept indefinitely (history API gated; live rooms only while `ended_at IS NULL`).
-- **Seminar history:** ending a room stamps `library_saved_at` in the same write as `ended_at` (host stop, or replacement when the host reopens another saved seminar). Everyone who joined (a `mindmate_seminar_members` row, written when the socket connects and when the host starts the room) sees that seminar in the sidebar. Pin, rename, and delete stay with the host. The owner can continue the same room (`POST /reopen`): `ended_at` clears, the invite code and transcript stay, and Redis is published again. Joiners keep the read-only transcript until that room is live. A live room leaves the saved list until it ends again. The sidebar reloads on that event, on room removal, and when the tab becomes visible.
+- **Seminar history:** ending a room stamps `library_saved_at` in the same write as `ended_at` (host stop, or replacement when the host reopens another saved seminar). Everyone who joined (a `mindmate_seminar_members` row, written when the socket connects and when the host starts the room) sees that seminar in recent history and 我的成果库. Pin, rename, and delete stay with the host. The owner can continue the same room (`POST /reopen`): `ended_at` clears, the invite code and transcript stay, and Redis is published again. Joiners keep the read-only transcript until that room is live. A live room leaves the saved list until it ends again. Recent history reloads on the library-changed event and when the tab becomes visible.
 - **Redis restart and deploy:** the live row, roster, transcript, and Dify conversation id stay in Postgres. Durable changes commit there first, then copy onto the existing Redis hash (title, Dify conversation id, latest message id). A missing hash is not created by that copy; the next socket connect republishes the full row. Open sockets and an in-flight reply drop with the process. Presence and resume tokens drop with Redis.
 - **Files and COS:** shared files, chat chips, and artifacts are Postgres rows plus COS bytes (`COS_SEMINAR_PREFIX`). A new upload writes COS before the row is saved. A hourly pass, and the republish after a Redis wipe, upload any copy that is still only on disk, including ended rooms. Office previews stay in COS beside that key. A missing preview is checked with HEAD. A file LibreOffice rejects is noted locally and served as text until the bytes change, a preview PDF is stored, or disk cleanup drops the note. Canvas preview PNGs use the long-lived temp-image URL and are not deleted locally until COS holds them.
 - **Redis teardown:** `touch_activity` does not recreate a purged room hash. The idle monitor drops scores whose session hash is already gone. Connect and send republish a live row.
@@ -55,7 +57,7 @@ Operational parity with canvas collab: see [`docs/operations/online-collab-runbo
 
 **Org join parity (canvas collab):** when the host has no `organization_id`, any authenticated org member may join an `organization`-visible room ([`online_collab_visibility_helpers.py`](../../services/online_collab/lifecycle/online_collab_visibility_helpers.py)).
 
-**Network rooms:** invite-only. Hosts add people by school roster (platform-tier roles may filter other orgs) or by sharing the invite code/link. Org picks stay pending until the peer agrees. `POST /join` with the live code enrolls a new accepted seat. Pending invites still require consent. Reading status or opening the socket does not enroll.
+**Network rooms:** invite-only. Hosts add people by school roster (platform-tier roles may filter other orgs) or by sharing the invite code/link. Org picks stay pending until the peer agrees. `POST /join` with the live code enrolls a new accepted seat. Pending invites still require consent. Opening the socket does not enroll.
 
 **Cross-org picker:** `GET /api/mindmate/invite-organizations` and `org_id` on `/api/mindmate/org-members` are for superadmin / platform_bd / expert.
 
@@ -90,4 +92,4 @@ Server → client: `joined`, `snapshot`, `user_message`, `ai_message_chunk`, `ai
 ## Tests
 
 - Backend: `tests/test_mindmate_seminar_*.py`
-- Frontend: `frontend/tests/useMindmateSeminar.spec.ts`, `mindmateSeminarReconnect.spec.ts`, `MindmateSeminarPanel.spec.ts`, `MindmateSeminarHistory.spec.ts`
+- Frontend: `frontend/tests/useMindmateSeminar.spec.ts`, `mindmateSeminarReconnect.spec.ts`, `MindmateSeminarPanel.spec.ts`

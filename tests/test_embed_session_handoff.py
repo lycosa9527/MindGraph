@@ -10,6 +10,7 @@ from services.auth.embed_session_handoff import (
     append_embed_query,
     consume_embed_handoff,
     create_embed_handoff,
+    sanitize_embed_client,
     sanitize_embed_next_path,
 )
 
@@ -34,10 +35,32 @@ def test_sanitize_embed_next_rejects_open_redirect() -> None:
     assert sanitize_embed_next_path("/admin") == "/mindgraph"
 
 
+def test_sanitize_embed_next_keeps_canvas_query() -> None:
+    """Canvas handoff keeps diagramId and type."""
+    assert (
+        sanitize_embed_next_path("/canvas?diagramId=abc&type=mind_map&evil=1") == "/canvas?diagramId=abc&type=mind_map"
+    )
+
+
+def test_sanitize_embed_next_allows_library_and_share() -> None:
+    """WorkBuddy may land on 图库 or a share link."""
+    assert sanitize_embed_next_path("/my-library") == "/my-library"
+    assert sanitize_embed_next_path("/l/share-token") == "/l/share-token"
+    assert sanitize_embed_next_path("/c/abcdEFGH12345678") == "/c/abcdEFGH12345678"
+    assert sanitize_embed_next_path("/library") == "/mindgraph"
+
+
 def test_append_embed_query() -> None:
     """Complete redirect paths carry embed=word-addin for SPA desktop layout."""
     assert append_embed_query("/mindgraph") == "/mindgraph?embed=word-addin"
     assert "embed=word-addin" in append_embed_query("/mindgraph?x=1")
+    assert append_embed_query("/canvas?diagramId=abc", "workbuddy") == ("/canvas?diagramId=abc&embed=workbuddy")
+
+
+def test_sanitize_embed_client() -> None:
+    """Unknown embed clients fall back to Word."""
+    assert sanitize_embed_client("workbuddy") == "workbuddy"
+    assert sanitize_embed_client("nope") == "word-addin"
 
 
 @pytest.mark.asyncio

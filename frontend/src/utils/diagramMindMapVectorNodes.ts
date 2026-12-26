@@ -2,11 +2,12 @@
  * Node shape SVG for mind-map vector export.
  */
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
+import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
 import {
-  MINDMAP_UNDERLINE_STROKE_WIDTH,
-  MIND_MAP_GEOMETRY,
-  mindMapHorizontalPadding,
-} from '@/config/mindMapGeometry'
+  mindMapLayoutHorizontalPadding,
+  mindMapUnderlineStrokeWidth,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import type { NodeStyle } from '@/types'
 import { renderMindMapSvgText } from '@/utils/diagramMindMapVectorText'
 import type { MindMapBranchPaintBox } from '@/utils/mindMapBranchPaintBox'
@@ -111,8 +112,9 @@ export function renderMindMapVectorNode(
     (isTopic ? MIND_MAP_GEOMETRY.topicFontSize : MIND_MAP_GEOMETRY.branchFontSize)
   const fontWeight =
     node.style.fontWeight ?? (isTopic || /\*\*|__/.test(node.text) ? 'bold' : 'normal')
-  const paddingX = mindMapHorizontalPadding(shape)
-  const paddingY = shape === 'underline' ? 2 : MIND_MAP_GEOMETRY.paddingY
+  const layout = readMindMapLayoutForMeasure()
+  const paddingX = mindMapLayoutHorizontalPadding(shape, layout)
+  const paddingY = shape === 'underline' ? 2 : layout.paddingY
   const textAlign = node.style.textAlign ?? (shape === 'underline' ? 'left' : 'center')
   // Vue Flow node width is border-box; canvas text sits inside padding + border.
   const borderWidth = shape === 'underline' ? 0 : colors.strokeWidth
@@ -140,10 +142,11 @@ export function renderMindMapVectorNode(
 
   // Topic underline bar (branches draw bar with their incoming edge)
   if (shape === 'underline' && isTopic) {
-    const y = node.y + node.height - MINDMAP_UNDERLINE_STROKE_WIDTH / 2
+    const stroke = mindMapUnderlineStrokeWidth()
+    const y = node.y + node.height - stroke / 2
     chunks.push(
       `<path d="M ${node.x} ${y} L ${node.x + node.width} ${y}" fill="none" ` +
-        `stroke="${colors.stroke}" stroke-width="${MINDMAP_UNDERLINE_STROKE_WIDTH}" ` +
+        `stroke="${colors.stroke}" stroke-width="${stroke}" ` +
         `stroke-linecap="butt" />`
     )
   }

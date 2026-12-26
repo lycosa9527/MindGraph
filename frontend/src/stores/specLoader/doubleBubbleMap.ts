@@ -5,12 +5,9 @@
  * _doubleBubbleMeasureHints carries the painted typography across a relayout.
  * Similarities stay default blue; difference pairs use mindmap color palette (same color for left-diff and right-diff).
  */
-import {
-  DEFAULT_COLUMN_SPACING,
-  DEFAULT_PADDING,
-  DOUBLE_BUBBLE_MAX_CAPSULE_HEIGHT,
-} from '@/composables/diagrams/layoutConfig'
+import { DEFAULT_PADDING } from '@/composables/diagrams/layoutConfig'
 import { MIND_MAP_RAINBOW_TOPIC_COLORS } from '@/config/mindMapVibrantThemes'
+import { readDoubleBubbleMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { mirrorString, mirrorStringList, readSecondaryMirror } from '@/diagramBilingual/mirror'
 import type { Connection, DiagramNode, MindMapAdornmentsByPath } from '@/types'
 import {
@@ -45,7 +42,7 @@ function columnAnchorY(
 /** Capsule box from a text radius. Width tracks the diameter; height is capped. */
 function capsuleFromRadius(radius: number): { width: number; height: number } {
   const diameter = radius * 2
-  const height = Math.min(Math.round(diameter * 0.56), DOUBLE_BUBBLE_MAX_CAPSULE_HEIGHT)
+  const height = Math.min(Math.round(diameter * 0.56), readDoubleBubbleMapLayout().capsuleHeightCap)
   return {
     width: Math.round(diameter * 1.22),
     height,
@@ -149,20 +146,21 @@ function computeLayout(
   rightDiffCap: { width: number; height: number }
   diffSlotHeight: number
 } {
-  const columnSpacing = DEFAULT_COLUMN_SPACING
+  const layout = readDoubleBubbleMapLayout()
+  const columnSpacing = layout.columnSpacing
   const leftDiffCap = capsuleFromRadius(leftDiffR)
   const rightDiffCap = capsuleFromRadius(rightDiffR)
   const maxLeftW = leftDiffCount > 0 ? leftDiffCap.width : 0
   const maxRightW = rightDiffCount > 0 ? rightDiffCap.width : 0
   const simCap = capsuleFromRadius(simR)
-  const simVerticalSpacing = simCap.height + 12
+  const simVerticalSpacing = simCap.height + layout.similarityGap
   // Shared row pitch so an equal-length pair stays on one horizontal center.
   // An empty column contributes no height.
   const diffSlotHeight = Math.max(
     leftDiffCount > 0 ? leftDiffCap.height : 0,
     rightDiffCount > 0 ? rightDiffCap.height : 0
   )
-  const diffVerticalSpacing = diffSlotHeight + 10
+  const diffVerticalSpacing = diffSlotHeight + layout.differenceGap
 
   const D = simR + 2 * columnSpacing + 2 * topicR
   // Left difference edge sits on `padding` when that column exists.
@@ -552,6 +550,15 @@ export function expandDoubleBubbleNodesForIcons(
 ): DiagramNode[] {
   if (!nodes.some((node) => (adornments[node.id]?.icon ?? '').trim())) return nodes
   return resizeDoubleBubbleLabels(nodes, adornments)
+}
+
+/** Restack from current labels and the live column / gap / capsule knobs. */
+export function relayoutDoubleBubbleMap(
+  nodes: DiagramNode[],
+  adornments: MindMapAdornmentsByPath = {}
+): DiagramNode[] {
+  const resized = resizeDoubleBubbleLabels(nodes)
+  return expandDoubleBubbleNodesForIcons(resized, adornments)
 }
 
 /** A label edit can shrink a column. An icon overlay can only expand its base layout. */

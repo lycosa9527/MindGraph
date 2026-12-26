@@ -1,5 +1,7 @@
 # Thinking Coins (思维币)
 
+**English** · [中文](../zh/architecture/thinking_coins.md)
+
 Production economy for **all members of trial-tier organizations** when `FEATURE_THINKING_COINS=true`.
 
 ## Eligibility
@@ -32,11 +34,15 @@ flowchart LR
 
 ## Billing rules
 
-| Request type | Default cost |
-|--------------|--------------|
-| mindmate | 6 |
-| diagram_generation | 15 |
-| autocomplete, ai_brainstorm, canvas_translate, voice_omni, mindmap_node_explain | 4 |
+Costs follow recorded token usage. Admin knobs still set the three published prices.
+
+| Tier | Default cost | Typical tokens | Request types |
+|------|--------------|----------------|---------------|
+| Canvas / light | 4 | under ~1.5k | autocomplete, ai_brainstorm, canvas_translate, canvas_asr, canvas_live_translate, canvas_vision, kitty_asr, kitty_tts, mindmap_node_image, relationship_labels, inline_recommendations, thinkguide, t2i_generation, knowledge_ocr, knowledge_embed, knowledge_wiki, reply_docx_title, course_voiceover, zhihui_teacher_tts |
+| Standard turn | 6 | ~2k–7k | mindmate, kitty_agent_loop, one_sentence_chat, voice_omni, mindmap_node_explain, diagram_optimize, voice_notes_asr, showcase copy, teaching_design_export, lesson-plan phases, canvas-tour scripts, clip_lesson_analysis |
+| Heavy job | 15 | above ~7k | diagram_generation, mind_classroom_wan_batch, zhihui_wan_batch, clip_lesson_asr, knowledge_file_asr |
+
+Unknown request types use the standard-turn price (6), not the diagram price.
 
 Multi-LLM batches (`stream_progressive`) debit **once** per user gesture using `thinking_coin_mode=batch_inner` on inner streams.
 

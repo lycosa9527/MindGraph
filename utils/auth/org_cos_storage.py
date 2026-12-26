@@ -40,6 +40,7 @@ logger = logging.getLogger(__name__)
 _USER_AVATAR_RE = re.compile(r"^users/(?P<user_id>\d+)\.png$")
 _ORG_AVATAR_RE = re.compile(r"^orgs/(?P<org_id>\d+)/avatar\.(?:png|gif)$")
 _LEARNING_SPACE_RE = re.compile(r"^(?P<user_id>\d+)/")
+_COURSE_RESOURCE_RE = re.compile(r"^(?P<user_id>\d+)/")
 _SHOWCASE_POST_RE = re.compile(r"^showcase/posts/(?P<post_id>[0-9a-fA-F-]{8,36})/")
 _ZHIHUI_GENERATION_RE = re.compile(r"^zhihui/generations/(?P<generation_id>[0-9a-fA-F-]{8,36})\.")
 _CLASSROOM_SLIDE_RE = re.compile(r"^mind_classroom/generations/(?P<slide_id>[0-9a-fA-F-]{8,36})\.")
@@ -92,6 +93,17 @@ def parse_learning_space_user_id(full_key: str, prefix: str) -> int | None:
     if relative is None:
         return None
     match = _LEARNING_SPACE_RE.match(relative)
+    if match is None:
+        return None
+    return int(match.group("user_id"))
+
+
+def parse_course_resource_user_id(full_key: str, prefix: str) -> int | None:
+    """Uploader user id encoded in a course-resource object key."""
+    relative = _relative_key(full_key, prefix)
+    if relative is None:
+        return None
+    match = _COURSE_RESOURCE_RE.match(relative)
     if match is None:
         return None
     return int(match.group("user_id"))
@@ -451,6 +463,7 @@ def _empty_cos_breakdown() -> dict[str, int]:
         "avatars_bytes": 0,
         "org_avatars_bytes": 0,
         "learning_space_bytes": 0,
+        "course_resource_bytes": 0,
         "seminar_cos_bytes": 0,
         "workshop_cos_bytes": 0,
         "training_cos_bytes": 0,
@@ -490,6 +503,7 @@ async def org_cos_storage_by_org(db: AsyncSession) -> dict[int, dict[str, int]]:
         "avatars": _avatar_prefix(),
         "org_avatars": mindmate_avatar_prefix(),
         "learning_space": config.COS_LEARNING_SPACE_PREFIX,
+        "course_resources": config.COS_COURSE_RESOURCE_PREFIX,
         "seminar": config.COS_SEMINAR_PREFIX,
         "workshop": config.COS_WORKSHOP_PREFIX,
         "training": config.COS_TRAINING_PREFIX,
@@ -521,6 +535,12 @@ async def org_cos_storage_by_org(db: AsyncSession) -> dict[int, dict[str, int]]:
         org_id = user_org.get(user_id or 0)
         if org_id is not None:
             _add_bytes(totals, org_id, "learning_space_bytes", int(item.get("size") or 0))
+
+    for item in listed["course_resources"]:
+        user_id = parse_course_resource_user_id(str(item.get("key") or ""), prefixes["course_resources"])
+        org_id = user_org.get(user_id or 0)
+        if org_id is not None:
+            _add_bytes(totals, org_id, "course_resource_bytes", int(item.get("size") or 0))
 
     for item in listed["seminar"]:
         logical = seminar_logical_key_from_object(str(item.get("key") or ""), prefixes["seminar"])

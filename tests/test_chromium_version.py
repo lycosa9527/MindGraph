@@ -7,11 +7,20 @@ from playwright.async_api import Playwright
 
 from services.infrastructure.utils import browser as browser_mod
 from services.infrastructure.utils.browser import (
+    _chromium_cli_version,
     _chromium_executable_for_launch,
     _get_chromium_version,
     _select_best_chromium_executable,
 )
 from tests.typing_helpers import as_type
+
+
+def test_chromium_cli_version_runs_without_mixing_capture_and_stderr(tmp_path):
+    """``capture_output`` cannot be combined with a separate ``stderr`` argument."""
+    chrome = tmp_path / "chrome"
+    chrome.write_text("#!/bin/sh\necho Chromium 151.0.7922.34\n", encoding="utf-8")
+    chrome.chmod(0o755)
+    assert _chromium_cli_version(str(chrome)) == "151.0.7922.34"
 
 
 def test_get_chromium_version_uses_cli_without_launch(monkeypatch):

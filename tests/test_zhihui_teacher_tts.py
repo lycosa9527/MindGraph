@@ -25,10 +25,14 @@ async def test_synthesize_teacher_script_returns_mpeg() -> None:
             return_value=True,
         ),
         patch.object(zhihui_routes, "get_tts_service", return_value=fake_tts),
+        patch.object(zhihui_routes, "assert_media_usage_budget", new=AsyncMock()),
+        patch.object(zhihui_routes, "settle_media_usage", new=AsyncMock()),
     ):
+        scope = MagicMock()
+        scope.actor = None
         response = await zhihui_routes.synthesize_teacher_script(
             zhihui_routes.TeacherTtsRequest(text="今天我们聊聊竞争对手。"),
-            _scope=MagicMock(),
+            _scope=scope,
         )
 
     assert response.media_type == "audio/mpeg"

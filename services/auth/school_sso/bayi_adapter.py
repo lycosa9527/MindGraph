@@ -7,7 +7,7 @@ import logging
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.domain.auth import User
+from models.domain.auth import Organization, User
 from models.domain.school_sso import SCHOOL_SSO_BAYI
 from services.auth.school_sso.types import SchoolSsoAdapter, SchoolSsoProfile
 from services.redis.redis_bayi_token import get_bayi_token_tracker
@@ -28,6 +28,13 @@ from utils.auth.config import (
 logger = logging.getLogger(__name__)
 
 BAYI_ORG_DISPLAY_NAME = "北京八一学校"
+
+
+def bayi_org_matches(org: Organization) -> bool:
+    """Use the same organization selection for resume as for the original jump."""
+    if BAYI_DEFAULT_ORG_ID is not None:
+        return org.id == BAYI_DEFAULT_ORG_ID
+    return org.code == BAYI_DEFAULT_ORG_CODE
 
 
 def bayi_adapter_ready() -> bool:
@@ -80,7 +87,7 @@ async def resolve_bayi_profile(token: str, client_ip: str) -> SchoolSsoProfile |
         return None
 
     subject = canonical_bayi_subject(body.get("userId"))
-    if not subject:
+    if not subject or len(subject) > 128:
         return None
     raw_name = body.get("name") or body.get("userName") or body.get("displayName")
     display_name = str(raw_name).strip() if raw_name is not None else ""
@@ -88,7 +95,7 @@ async def resolve_bayi_profile(token: str, client_ip: str) -> SchoolSsoProfile |
         display_name = BAYI_SSO_DEFAULT_DISPLAY_NAME
     return SchoolSsoProfile(
         school=SCHOOL_SSO_BAYI,
-        subject=subject[:128],
+        subject=subject,
         display_name=display_name[:100],
         org_code=BAYI_DEFAULT_ORG_CODE,
         org_name=BAYI_ORG_DISPLAY_NAME,
@@ -117,6 +124,7 @@ BAYI_ADAPTER = SchoolSsoAdapter(
     pick_hint_key="auth.schoolSso.bayiDingTalkHint",
     ready=bayi_adapter_ready,
     resolve=resolve_bayi_profile,
+    matches_org=bayi_org_matches,
     jump_aliases=("loginByXz",),
     find_legacy_user=find_legacy_bayi_user,
     is_legacy_phone=is_bayi_sso_phone,

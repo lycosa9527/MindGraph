@@ -1,5 +1,6 @@
 """Tests for the migration-safe double-submit CSRF middleware."""
 
+import logging
 from unittest.mock import patch
 
 import pytest
@@ -140,6 +141,29 @@ async def test_csrf_skips_when_mgat_bearer_present_despite_session_cookies() -> 
     )
     response = await middleware_module.csrf_protection(request, _passthrough)
     assert response.status_code == 200
+
+
+@pytest.mark.asyncio
+async def test_chrome_extension_origin_is_debug_not_warning(caplog: pytest.LogCaptureFixture) -> None:
+    """Extension callers send chrome-extension:// origins; that is expected traffic."""
+    request = _make_request(
+        "POST",
+        "/api/web_content_mindmap_png",
+        cookies={},
+        headers={
+            "Origin": "chrome-extension://hnchjmifggjoialimclegdnfnfobnkkb",
+            "Authorization": "Bearer mgat_test_token",
+            "X-MG-Client": "chrome-extension",
+        },
+    )
+    with caplog.at_level(logging.DEBUG, logger=middleware_module.logger.name):
+        response = await middleware_module.csrf_protection(request, _passthrough)
+    assert response.status_code == 200
+    assert "Cross-origin request detected" in caplog.text
+    assert not any(
+        record.levelno >= logging.WARNING and "Cross-origin request detected" in record.getMessage()
+        for record in caplog.records
+    )
 
 
 @pytest.mark.asyncio

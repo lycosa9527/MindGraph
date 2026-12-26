@@ -154,10 +154,13 @@ onMounted(load)
                   />
                 </span>
                 <div
-                  v-else-if="!lesson.video_complete"
+                  v-if="!lesson.video_complete"
                   class="row-actions locked"
                 >
-                  <span class="state">
+                  <span
+                    v-if="lesson.quiz_score == null"
+                    class="state"
+                  >
                     <LockKeyhole :size="15" />
                     <I18nText k="trainingCenter.quiz.locked" />
                   </span>
@@ -182,7 +185,7 @@ onMounted(load)
                   />
                 </div>
                 <div
-                  v-else
+                  v-else-if="lesson.quiz_score == null"
                   class="row-actions"
                 >
                   <I18nText

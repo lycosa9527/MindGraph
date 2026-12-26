@@ -3,7 +3,7 @@
  * Personal library. All mixes every resource by time.
  * Category tabs keep chats, seminars, and diagrams in their own panes.
  */
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 import { ElInput } from 'element-plus'
 
@@ -14,14 +14,19 @@ import LibraryConversationClipViewer from '@/components/library/LibraryConversat
 import LibraryDiagramCardMenu from '@/components/library/LibraryDiagramCardMenu.vue'
 import LibraryLearningSheetViewer from '@/components/library/LibraryLearningSheetViewer.vue'
 import MyLibraryConversationPane from '@/components/library/MyLibraryConversationPane.vue'
+import MyLibraryCourseResourcePane from '@/components/library/MyLibraryCourseResourcePane.vue'
+import MyLibraryCourseShareDialog from '@/components/library/MyLibraryCourseShareDialog.vue'
 import MyLibraryDiagramPane from '@/components/library/MyLibraryDiagramPane.vue'
 import MyLibraryLearningSheetPane from '@/components/library/MyLibraryLearningSheetPane.vue'
 import MyLibraryListHeader from '@/components/library/MyLibraryListHeader.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
 import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
+import { useNotifications } from '@/composables'
 import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
 import { provideMyLibraryViewMode } from '@/composables/sidebar/useMyLibraryViewMode'
 import { useMyResourceLibraryPage } from '@/composables/sidebar/useMyResourceLibraryPage'
+import { CourseFolderPackError, coursePackEntriesFromFiles } from '@/utils/courseResourceFolderPack'
+import { replaceLibraryCourseUpload } from '@/utils/libraryCourseResources'
 import type { MyLibraryViewMode } from '@/utils/myLibraryViewMode'
 
 const VIEW_MODE_OPTIONS: Array<{
@@ -77,6 +82,9 @@ const {
   sheetsLoading,
   sheetsLoadFailed,
   clipsLoadFailed,
+  courses,
+  coursesLoading,
+  coursesLoadFailed,
   seminarsLoading,
   seminarsLoadFailed,
   diagramsLoadFailed,
@@ -84,11 +92,74 @@ const {
   conversationFoldersLoadFailed,
   diagramFoldersLoadFailed,
   removeSheet,
+  upsertCourse,
+  removeCourse,
   onCardCommand,
   openItem,
   closeViewer,
   onViewerFailed,
+  replaceCourseId,
+  replaceCourseFolderId,
+  shareCourse,
+  shareOpen,
 } = useMyResourceLibraryPage()
+
+const notify = useNotifications()
+const replaceInput = ref<HTMLInputElement | null>(null)
+const replaceFolderInput = ref<HTMLInputElement | null>(null)
+const pendingReplaceId = ref('')
+
+watch(replaceCourseId, (resourceId) => {
+  if (!resourceId) {
+    return
+  }
+  pendingReplaceId.value = resourceId
+  replaceCourseId.value = ''
+  replaceInput.value?.click()
+})
+
+watch(replaceCourseFolderId, (resourceId) => {
+  if (!resourceId) {
+    return
+  }
+  pendingReplaceId.value = resourceId
+  replaceCourseFolderId.value = ''
+  replaceFolderInput.value?.click()
+})
+
+async function replaceFromInput(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files ?? [])
+  const resourceId = pendingReplaceId.value
+  input.value = ''
+  pendingReplaceId.value = ''
+  if (files.length === 0 || !resourceId) {
+    return
+  }
+  try {
+    const saved = await replaceLibraryCourseUpload(resourceId, coursePackEntriesFromFiles(files))
+    if (!saved) {
+      notify.errorKey('sidebar.resource.courseResourceReplaceFailed')
+      return
+    }
+    upsertCourse(saved)
+    notify.successKey('sidebar.resource.courseResourceReplaced')
+  } catch (error) {
+    if (error instanceof CourseFolderPackError) {
+      notify.errorKey('sidebar.resource.courseResourceFolderInvalid')
+      return
+    }
+    notify.errorKey('sidebar.resource.courseResourceReplaceFailed')
+  }
+}
+
+async function onReplacePicked(event: Event): Promise<void> {
+  await replaceFromInput(event)
+}
+
+async function onReplaceFolderPicked(event: Event): Promise<void> {
+  await replaceFromInput(event)
+}
 
 const listLoadFailed = computed(
   () =>
@@ -98,7 +169,8 @@ const listLoadFailed = computed(
     conversationFoldersLoadFailed.value ||
     seminarsLoadFailed.value ||
     sheetsLoadFailed.value ||
-    clipsLoadFailed.value
+    clipsLoadFailed.value ||
+    coursesLoadFailed.value
 )
 
 const { viewMode, setViewMode } = provideMyLibraryViewMode()
@@ -262,6 +334,15 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
         :load-failed="sheetsLoadFailed"
         @deleted="removeSheet"
       />
+      <MyLibraryCourseResourcePane
+        v-if="filter === 'course_resource'"
+        :search-query="searchQuery"
+        :courses="courses"
+        :loading="coursesLoading"
+        :load-failed="coursesLoadFailed"
+        @saved="upsertCourse"
+        @deleted="removeCourse"
+      />
       <MyLibraryConversationPane
         v-if="filter === 'conversation'"
         :search-query="searchQuery"
@@ -311,6 +392,12 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
           <I18nText k="sidebar.resource.conversationClipLoadFailed" />
         </p>
         <p
+          v-if="coursesLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.resource.courseResourceLoadFailed" />
+        </p>
+        <p
           v-if="isLoading && !hasAny"
           class="my-library-empty"
         >
@@ -352,6 +439,7 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
               :pinned="item.pinned"
               :sheet-actions="item.kind === 'learning_sheet'"
               :clip-actions="item.kind === 'conversation_clip'"
+              :course-actions="item.kind === 'course_resource'"
               :diagram-type="item.diagramType"
               :show-copy="canCopyDiagram(item)"
               :folders="item.kind === 'conversation' ? conversationFolderOptions : []"
@@ -459,6 +547,21 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
         </section>
       </template>
     </div>
+    <input
+      ref="replaceInput"
+      class="my-library-replace-file"
+      type="file"
+      accept=".zip,.html,.htm,application/zip,text/html"
+      @change="onReplacePicked"
+    />
+    <input
+      ref="replaceFolderInput"
+      class="my-library-replace-file"
+      type="file"
+      webkitdirectory
+      multiple
+      @change="onReplaceFolderPicked"
+    />
     <LibraryLearningSheetViewer
       v-if="viewerBlob"
       :title="viewerTitle"
@@ -471,6 +574,11 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
       v-if="clipViewer"
       :clip="clipViewer"
       @close="closeViewer"
+    />
+    <MyLibraryCourseShareDialog
+      v-model="shareOpen"
+      :course="shareCourse"
+      @saved="upsertCourse"
     />
   </div>
 </template>

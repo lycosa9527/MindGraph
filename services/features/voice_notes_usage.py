@@ -17,18 +17,16 @@ from typing import Optional
 
 from models.domain.auth import User
 from models.domain.messages import Language
-from services.auth.thinking_coin.token_usage_link import build_token_usage_snapshot
 from services.auth.thinking_coin.usage_wire import (
     assert_llm_usage_budget,
     thinking_coin_post_llm_success_mutation,
-    thinking_coins_apply_to_user,
 )
+from services.llm.manual_usage import record_manual_usage
 from services.infrastructure.http.error_handler import (
     ThinkingCoinInsufficientError,
     UserDailyTokenCapExceededError,
 )
 from services.monitoring.module_activity import schedule_module_activity
-from services.redis.redis_token_buffer import get_token_tracker
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth.connection_types import HttpOrWebSocket
 
@@ -133,13 +131,15 @@ async def settle_voice_notes_usage(
     org_id_int = int(organization_id) if organization_id is not None else None
     response_time = max(0.0, time.monotonic() - started_at)
 
+    usage_data = {
+        "prompt_tokens": input_tokens,
+        "completion_tokens": output_tokens,
+        "total_tokens": total_tokens,
+    }
     try:
-        tracker = get_token_tracker()
-        await tracker.track_usage(
+        snapshot = await record_manual_usage(
             model_alias=model_alias,
-            input_tokens=input_tokens,
-            output_tokens=output_tokens,
-            total_tokens=total_tokens,
+            usage_data=usage_data,
             request_type=VOICE_NOTES_REQUEST_TYPE,
             user_id=user_id,
             organization_id=org_id_int,
@@ -155,30 +155,13 @@ async def settle_voice_notes_usage(
         return total_tokens
 
     try:
-        if await thinking_coins_apply_to_user(user_id, organization_id):
-            snapshot = build_token_usage_snapshot(
-                {
-                    "prompt_tokens": input_tokens,
-                    "completion_tokens": output_tokens,
-                    "total_tokens": total_tokens,
-                },
-                {
-                    "user_id": user_id,
-                    "organization_id": org_id_int,
-                    "request_type": VOICE_NOTES_REQUEST_TYPE,
-                    "endpoint_path": VOICE_NOTES_ENDPOINT_PATH,
-                },
-                model_alias,
-                response_time,
-                success=True,
+        if snapshot is not None:
+            await thinking_coin_post_llm_success_mutation(
+                user_id,
+                organization_id,
+                VOICE_NOTES_REQUEST_TYPE,
+                snapshot,
             )
-            if snapshot is not None:
-                await thinking_coin_post_llm_success_mutation(
-                    user_id,
-                    organization_id,
-                    VOICE_NOTES_REQUEST_TYPE,
-                    snapshot,
-                )
     except BACKGROUND_INFRA_ERRORS as exc:
         logger.warning("[VoiceNotesASR] thinking-coin settle failed: %s", exc)
 

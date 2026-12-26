@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Literal
 
 from models.common import LLMModel
+from services.features.media_usage import track_knowledge_media_usage
 from services.knowledge.audio_transcription import transcribe_audio_file
 from services.knowledge.extension_video_audio import (
     VideoLessonError,
@@ -450,12 +451,17 @@ async def run_video_lesson_job(job_id: str) -> None:
         await _fail(job_id, exc.code)
         return
     try:
-        transcript = await asyncio.to_thread(
-            transcribe_audio_file,
-            str(audio_path),
-            asr_language_hints(str(record.get("language") or "")),
-            VIDEO_LESSON_ASR_MODEL,
-        )
+        async with track_knowledge_media_usage(
+            user_id=_optional_int(record.get("user_id")),
+            organization_id=_optional_int(record.get("organization_id")),
+            endpoint_path="/internal/extension-video-asr",
+        ):
+            transcript = await asyncio.to_thread(
+                transcribe_audio_file,
+                str(audio_path),
+                asr_language_hints(str(record.get("language") or "")),
+                VIDEO_LESSON_ASR_MODEL,
+            )
     except (OSError, TimeoutError, ValueError) as exc:
         logger.warning("[VideoLesson] asr failed job=%s: %s", job_id, exc)
         await _fail(job_id, "asr_failed")

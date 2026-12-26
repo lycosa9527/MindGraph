@@ -1,8 +1,6 @@
 /**
  * 新功能开发 sidebar navigation (top-level panel tab).
  */
-import { settingsSubtabRequiresCapabilities } from '@/utils/adminCapabilities'
-
 export type FeatureDevSubtab =
   'smart_response' | 'kitty_llmops' | 'teacher_usage' | 'mindmate_export'
 
@@ -92,10 +90,6 @@ export function resolveFeatureDevSubtab(
 export function featureDevSubtabLabelKey(name: FeatureDevSubtab): string | null {
   const item = FEATURE_DEV_NAV_ITEMS.find((entry) => entry.name === name)
   return item?.labelKey ?? null
-}
-
-export function featureDevSubtabRequiresCapabilities(subtab: FeatureDevSubtab) {
-  return settingsSubtabRequiresCapabilities(subtab)
 }
 
 export const LEGACY_FEATURE_DEV_SETTINGS_SUBTABS: readonly string[] = [

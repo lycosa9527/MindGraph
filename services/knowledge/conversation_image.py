@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 from agents.mind_maps.mind_map_agent import MindMapAgent
+from services.features.media_usage import track_knowledge_media_usage
 from services.knowledge.doc_summary_ingest import DocSummaryIngestService
 from services.knowledge.document_ocr import OCR_PROMPT
 from services.knowledge.document_processor import DocumentProcessor
@@ -89,6 +90,39 @@ async def _review_canvas_diagram(
 
 
 async def process_conversation_image(
+    *,
+    user_id: int,
+    organization_id: Optional[int],
+    image_bytes: bytes,
+    mime_type: str,
+    filename: str,
+    language: str,
+    diagram_id: str = "",
+    diagram_title: Optional[str] = None,
+    apply_to_library: bool = True,
+    canvas_review: bool = False,
+) -> Dict[str, Any]:
+    """Classify image and optionally persist extract / rebuild a hand-drawn map."""
+    async with track_knowledge_media_usage(
+        user_id=user_id,
+        organization_id=organization_id,
+        endpoint_path="/api/kitty/conversation_image",
+    ):
+        return await _process_conversation_image_body(
+            user_id=user_id,
+            organization_id=organization_id,
+            image_bytes=image_bytes,
+            mime_type=mime_type,
+            filename=filename,
+            language=language,
+            diagram_id=diagram_id,
+            diagram_title=diagram_title,
+            apply_to_library=apply_to_library,
+            canvas_review=canvas_review,
+        )
+
+
+async def _process_conversation_image_body(
     *,
     user_id: int,
     organization_id: Optional[int],
@@ -241,6 +275,7 @@ async def process_conversation_image(
         mime_type=mime_type,
         user_id=user_id,
         organization_id=organization_id,
+        media_kind="ocr",
     )
     if ocr_text is None:
         ocr_text = _ocr_image_bytes(image_bytes, mime_type=mime_type, filename=filename)

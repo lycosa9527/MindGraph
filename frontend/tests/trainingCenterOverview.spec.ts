@@ -20,7 +20,10 @@ vi.mock('@/composables/core/useLanguage', () => ({
   }),
 }))
 vi.mock('@/components/common/I18nText.vue', () => ({
-  default: { props: ['k'], template: '<span>{{ k }}</span>' },
+  default: {
+    props: ['k', 'params'],
+    template: `<span>{{ k }}<template v-if="params?.total">{{ params.done }}/{{ params.total }}</template></span>`,
+  },
 }))
 
 function course(id: string): CenterCourse {
@@ -50,8 +53,8 @@ function course(id: string): CenterCourse {
 }
 
 let app: ReturnType<typeof createApp>
-async function mount(courses: CenterCourse[]) {
-  mocks.program.mockResolvedValue({ courses })
+async function mount(courses: CenterCourse[], author = false, requested?: string) {
+  mocks.program.mockResolvedValue({ courses, author })
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
@@ -60,17 +63,54 @@ async function mount(courses: CenterCourse[]) {
       { path: '/certification/certificate', component: { render: () => null } },
     ],
   })
-  await router.push('/certification/courses')
+  await router.push({ path: '/certification/courses', query: { course: requested } })
   const root = document.createElement('div')
   app = createApp({ render: () => h(RouterView) })
   app.use(router).mount(root)
-  await vi.waitFor(() => expect(root.querySelector('select')).not.toBeNull())
+  await vi.waitFor(() => expect(root.querySelector('.feature')).not.toBeNull())
   return { root, router }
 }
 
 afterEach(() => app?.unmount())
 
 describe('course overview', () => {
+  it('keeps draft courses, lessons and history out of the default author learning view', async () => {
+    const draft = { ...course('preview'), status: 'draft' }
+    const published = course('zgq')
+    Object.assign(published.lessons[0], {
+      status: 'draft',
+      last_activity_at: '2026-12-02T08:00:00Z',
+    })
+    mocks.history.mockResolvedValue({
+      items: [
+        { course_id: draft.id, lesson_id: 'preview-1' },
+        { course_id: published.id, lesson_id: 'zgq-1' },
+      ],
+    })
+    const { root, router } = await mount([draft, published], true)
+    expect(root.querySelector('select')).toBeNull()
+    expect(root.querySelector('.feature h2')?.textContent).toBe('Course zgq')
+    expect(root.querySelectorAll('.lesson')).toHaveLength(1)
+    expect(root.querySelector('.lesson.active')?.textContent).toContain('Lesson 2')
+    expect(root.textContent).toContain('trainingCenter.historyEmpty')
+    expect(root.textContent).not.toContain('trainingCenter.draftMark')
+    await router.replace({ query: { course: draft.id } })
+    expect(root.querySelector('.feature h2')?.textContent).toBe('Course preview')
+    expect(root.querySelector('.facts')?.textContent).toContain('trainingCenter.draftMark')
+    expect(root.querySelectorAll('.lesson')).toHaveLength(2)
+    await router.replace({ query: { course: published.id } })
+    expect(root.querySelector('select')).toBeNull()
+  })
+
+  it('allows draft-only author preview and shows an empty syllabus without a start action', async () => {
+    const draft = { ...course('preview'), lessons: [], status: 'draft' }
+    mocks.history.mockResolvedValue({ items: [] })
+    const { root } = await mount([draft], true)
+    expect(root.textContent).toContain('trainingCenter.lessonsEmpty')
+    expect(root.querySelector('.count')).toBeNull()
+    expect(root.querySelector('.course-action')).toBeNull()
+  })
+
   it('scrolls to a late syllabus position without resetting manual scroll on progress', async () => {
     const { lessons } = course('long')
     const highlight = lessons[1].id
@@ -179,6 +219,7 @@ describe('course overview', () => {
     expect(headings).toHaveLength(2)
     expect(headings[0].textContent).toContain('01:30')
     expect(headings[1].textContent).toContain('01:00:20')
+    expect(root.querySelector('.count')?.textContent).toContain('0/1')
     expect(root.querySelector<HTMLButtonElement>('.lesson.planned')?.disabled).toBe(true)
     expect(root.querySelector('.planned .credit')?.getAttribute('stroke-dashoffset')).toBe('100')
     expect(root.querySelector('.lesson.active')?.textContent).toContain('Lesson 1')
@@ -230,5 +271,8 @@ describe('course overview', () => {
     await vi.waitFor(() => expect(root.textContent).toContain('trainingCenter.review'))
     root.querySelector<HTMLButtonElement>('.activity button')?.click()
     await vi.waitFor(() => expect(router.currentRoute.value.params.lessonId).toBe('other-1'))
+    expect(router.options.history.state.courseId).toBe('other')
+    router.back()
+    await vi.waitFor(() => expect(root.querySelector('select')?.value).toBe('other'))
   })
 })

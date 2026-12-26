@@ -1,5 +1,7 @@
 # Tencent Cloud VOD (云点播)
 
+**English** · [中文](../zh/architecture/tencent_vod.md)
+
 Standalone media library for school and platform admins. Videos are hosted in Tencent VOD. MindGraph stores FileIds and metadata, then issues short-lived signatures. The management-panel tab **在线视频库** is the first UI.
 
 ## Flag and env

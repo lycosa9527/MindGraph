@@ -33,10 +33,11 @@ import {
   defaultPresenterUiLocale,
 } from '@/stores/bilingualUiPrefs'
 import { createCanvasInputMode } from '@/stores/canvasInputModeState'
+import { publishExtensionAccountLanguage } from '@/utils/extensionAccountLanguage'
 import { computeIsMobileClient } from '@/utils/isMobileClient'
 import { isOfficeEmbedDesktop } from '@/utils/officeEmbed'
-import { publishExtensionAccountLanguage } from '@/utils/extensionAccountLanguage'
 import { notifySimplifiedChineseUnsupported } from '@/utils/simplifiedChineseNotice'
+import { persistUiLanguageCookie } from '@/utils/uiLanguageCookie'
 
 export type Theme = 'light' | 'dark' | 'system'
 export type Language = LocaleCode
@@ -276,13 +277,16 @@ export const useUIStore = defineStore('ui', () => {
       const matched = matchedPromptLanguageForUiLocale(loc)
       const pr: PromptLanguage = matched !== null ? matched : 'en'
       if (language.value === loc && promptLanguage.value === pr) {
+        persistUiLanguageCookie(language.value)
         return
       }
       if (language.value === loc) {
         setPromptLanguage(pr)
+        persistUiLanguageCookie(language.value)
         return
       }
     } else if (language.value === loc) {
+      persistUiLanguageCookie(language.value)
       return
     }
     setLanguage(loc)
@@ -358,6 +362,7 @@ export const useUIStore = defineStore('ui', () => {
 
     if (typeof document !== 'undefined') {
       document.documentElement.lang = htmlLangForLocale(language.value)
+      persistUiLanguageCookie(language.value)
     }
 
     // Check mobile
@@ -417,6 +422,7 @@ export const useUIStore = defineStore('ui', () => {
       languageSwitchSeq += 1
     }
     document.documentElement.lang = htmlLangForLocale(newLanguage)
+    persistUiLanguageCookie(newLanguage)
     if (authPageBilingual.value) {
       const secondary = authPageSecondaryLocale(newLanguage)
       if (secondary !== null) {
@@ -597,9 +603,7 @@ export const useUIStore = defineStore('ui', () => {
   }
 
   /**
-   * @param persist - When false, update in-memory mode only (used when the v2
-   * feature flag is off so Classic is forced at runtime without overwriting the
-   * user's saved New-canvas preference).
+   * @param persist - When false, update in-memory mode only without writing storage.
    */
   function setMindMapCanvasMode(
     mode: MindMapCanvasMode,
@@ -609,7 +613,7 @@ export const useUIStore = defineStore('ui', () => {
     const nextMode = parseMindMapCanvasMode(mode) ?? 'v2'
     const previousMode = mindMapCanvasMode.value
     if (previousMode === nextMode) {
-      // Runtime-only Classic can leave storage on v2; still persist an explicit opt-in.
+      // Keep storage aligned when the in-memory mode already matches.
       if (persist && localStorage.getItem(MINDMAP_CANVAS_MODE_KEY) !== nextMode) {
         localStorage.setItem(MINDMAP_CANVAS_MODE_KEY, nextMode)
       }

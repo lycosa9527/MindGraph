@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
- * MindmateSeminarPanel — shared AI chatroom entry (org browse + invite code).
- * Landing / welcome: join org or public seminar, or start one from the library.
+ * MindmateSeminarPanel — shared AI chatroom entry (invite code + library start).
+ * Landing / welcome: join by invite code, or start one from the library.
  * In an open conversation: launch only.
  */
 import { onUnmounted, ref } from 'vue'
@@ -9,7 +9,7 @@ import { useRouter } from 'vue-router'
 
 import { ElButton, ElDialog, ElPopover } from 'element-plus'
 
-import { ArrowLeft, Loader2, RefreshCw } from '@lucide/vue'
+import { ArrowLeft, Loader2 } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import MindmateSeminarBriefForm from '@/components/mindmate/MindmateSeminarBriefForm.vue'
@@ -66,17 +66,7 @@ const notify = useNotifications()
 const router = useRouter()
 const collabPopoverVisible = ref(false)
 const briefDialogOpen = ref(false)
-const collabPanelMode = ref<'organization' | 'network' | 'start'>('network')
-const orgSessionsLoading = ref(false)
-const orgSessions = ref<
-  Array<{
-    session_id: string
-    code: string
-    title: string
-    owner_name: string | null
-    participant_count: number
-  }>
->([])
+const collabPanelMode = ref<'network' | 'start'>('network')
 const joinCode = ref(['', '', '', '', '', ''])
 const isJoining = ref(false)
 const codeInputRefs = ref<(HTMLInputElement | null)[]>([])
@@ -140,9 +130,7 @@ function navigateToRoom(
         code: String(sessionMeta.code || formatted),
         title: String(sessionMeta.title || props.conversationTitle || t('mindmate.collabPill')),
         owner_user_id: Number(sessionMeta.owner_user_id || 0),
-        participant_count: Number(sessionMeta.participant_count || 1),
         visibility: String(sessionMeta.visibility || 'organization'),
-        expires_at: (sessionMeta.expires_at as string | null) ?? null,
       })
     }
     emit('sessionStarted', {
@@ -273,53 +261,6 @@ function openStartPanel(): void {
   collabPopoverVisible.value = true
 }
 
-async function fetchOrgSessions(showSpinner = true) {
-  if (showSpinner) orgSessionsLoading.value = true
-  try {
-    const response = await authFetch('/api/mindmate/seminar/organization/sessions')
-    if (response.ok) {
-      const data = await response.json()
-      orgSessions.value = data.sessions || []
-    } else if (response.status !== 429) {
-      notify.errorKey('mindgraphLanding.loadOrgSessionsFailed')
-    }
-  } catch {
-    notify.errorKey('mindgraphLanding.networkError')
-  } finally {
-    if (showSpinner) orgSessionsLoading.value = false
-  }
-}
-
-function onOrgVisibility(): void {
-  if (document.visibilityState !== 'visible') return
-  if (!collabPopoverVisible.value || collabPanelMode.value !== 'organization') return
-  void fetchOrgSessions(false)
-}
-
-async function openOrgPanel() {
-  collabPanelMode.value = 'organization'
-  orgSessions.value = []
-  await fetchOrgSessions(true)
-}
-
-function joinOrgSession(session: {
-  session_id: string
-  code: string
-  title?: string
-  owner_user_id?: number
-  participant_count?: number
-  visibility?: string
-}) {
-  navigateToRoom(session.code, {
-    session_id: session.session_id,
-    code: session.code,
-    title: session.title,
-    owner_user_id: session.owner_user_id,
-    participant_count: session.participant_count,
-    visibility: session.visibility || 'organization',
-  })
-}
-
 function onStartFromLibrary(payload: {
   visibility: 'organization' | 'network'
   title: string
@@ -354,9 +295,7 @@ function prefillAndAutoJoin(rawCode: string) {
   }, 500)
 }
 
-document.addEventListener('visibilitychange', onOrgVisibility)
 onUnmounted(() => {
-  document.removeEventListener('visibilitychange', onOrgVisibility)
   if (autoJoinTimeout !== null) {
     clearTimeout(autoJoinTimeout)
     autoJoinTimeout = null
@@ -415,101 +354,8 @@ defineExpose({
       </div>
     </template>
 
-    <div
-      v-if="collabPanelMode === 'organization'"
-      class="sw-panel"
-    >
-      <div class="sw-panel__header">
-        <button
-          type="button"
-          class="sw-panel__back"
-          @click="closeCollabPopover"
-        >
-          <ArrowLeft
-            class="sw-panel__back-icon"
-            aria-hidden="true"
-          />
-          <I18nText k="mindgraphLanding.dialogSchoolTitle" />
-        </button>
-        <button
-          type="button"
-          class="sw-panel__refresh"
-          :disabled="orgSessionsLoading"
-          :aria-label="t('common.refresh')"
-          @click="fetchOrgSessions(true)"
-        >
-          <RefreshCw
-            class="sw-panel__refresh-icon"
-            :class="{ 'sw-panel__refresh-icon--spinning': orgSessionsLoading }"
-            aria-hidden="true"
-          />
-        </button>
-      </div>
-
-      <div
-        v-if="orgSessionsLoading"
-        class="sw-panel__loading"
-      >
-        <Loader2
-          class="sw-panel__loading-icon"
-          aria-hidden="true"
-        />
-        <span><I18nText k="common.loading" /></span>
-      </div>
-
-      <p
-        v-else-if="orgSessions.length === 0"
-        class="sw-panel__empty"
-      >
-        <I18nText k="mindmate.collabNoOrgSessions" />
-      </p>
-
-      <ul
-        v-else
-        class="sw-sessions"
-      >
-        <li
-          v-for="session in orgSessions"
-          :key="session.session_id"
-          class="sw-session-row"
-        >
-          <div class="sw-session-body">
-            <div
-              v-if="session.owner_name"
-              class="sw-session-title"
-            >
-              {{ session.owner_name }}
-            </div>
-            <div :class="session.owner_name ? 'sw-session-owner' : 'sw-session-title'">
-              {{ session.title }}
-              <template v-if="session.owner_name">
-                · {{ session.participant_count }}
-                <I18nText k="mindmate.collabParticipants" />
-              </template>
-            </div>
-          </div>
-          <button
-            type="button"
-            class="sw-session-join"
-            :disabled="isJoining"
-            @click="joinOrgSession(session)"
-          >
-            <Loader2
-              v-if="isJoining"
-              class="sw-session-join__spinner"
-              aria-hidden="true"
-            />
-            <I18nText
-              k="mindgraphLanding.join"
-              dense
-            />
-          </button>
-        </li>
-      </ul>
-    </div>
-
     <MindmateSeminarStartPicker
-      v-else-if="collabPanelMode === 'start'"
+      v-if="collabPanelMode === 'start'"
       :starting="isJoining"
       @back="closeCollabPopover"
       @start="onStartFromLibrary"
@@ -679,71 +525,10 @@ defineExpose({
   flex-shrink: 0;
 }
 
-.sw-panel__refresh {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3px;
-  border: none;
-  background: none;
-  cursor: pointer;
-  border-radius: 4px;
-  color: #a8a29e;
-  transition:
-    color 0.15s,
-    background 0.15s;
-}
-
-.sw-panel__refresh:hover:not(:disabled) {
-  color: #44403c;
-  background: #f5f5f4;
-}
-
-.sw-panel__refresh:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.sw-panel__refresh-icon {
-  width: 13px;
-  height: 13px;
-}
-
-.sw-panel__refresh-icon--spinning {
-  animation: mmc-collab-spin 0.8s linear infinite;
-}
-
-.sw-panel__loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 20px 0;
-  font-size: 13px;
-  color: #a8a29e;
-}
-
-.sw-panel__loading-icon {
-  width: 15px;
-  height: 15px;
-  animation: mmc-collab-spin 0.8s linear infinite;
-  flex-shrink: 0;
-}
-
 @keyframes mmc-collab-spin {
   to {
     transform: rotate(360deg);
   }
-}
-
-.sw-panel__empty {
-  font-size: 12px;
-  color: #a8a29e;
-  text-align: center;
-  padding: 20px 0 12px;
-  margin: 0;
-  line-height: 1.5;
 }
 
 .sw-panel__hint {
@@ -756,99 +541,6 @@ defineExpose({
 .sw-panel--join-code {
   container-type: inline-size;
   container-name: collab-join-panel;
-}
-
-.sw-sessions {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  max-height: 260px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.sw-sessions::-webkit-scrollbar {
-  width: 4px;
-}
-
-.sw-sessions::-webkit-scrollbar-thumb {
-  background: #e7e5e4;
-  border-radius: 2px;
-}
-
-.sw-session-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #f5f5f4;
-  transition: background 0.15s;
-}
-
-.sw-session-row:hover {
-  background: #e7e5e4;
-}
-
-.sw-session-body {
-  min-width: 0;
-  flex: 1;
-}
-
-.sw-session-title {
-  font-size: 13px;
-  font-weight: 500;
-  color: #1c1917;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.3;
-}
-
-.sw-session-owner {
-  font-size: 11px;
-  font-weight: 400;
-  color: #78716c;
-  margin-top: 2px;
-  letter-spacing: 0.01em;
-}
-
-.sw-session-join {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: auto;
-  min-height: 28px;
-  padding: 4px 10px;
-  background: #1c1917;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 500;
-  border: none;
-  border-radius: 9999px;
-  cursor: pointer;
-  transition: background 0.15s;
-  line-height: 1.4;
-}
-
-.sw-session-join:hover:not(:disabled) {
-  background: #292524;
-}
-
-.sw-session-join:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.sw-session-join__spinner {
-  width: 12px;
-  height: 12px;
-  animation: mmc-collab-spin 0.8s linear infinite;
-  flex-shrink: 0;
 }
 
 .sw-join-btn {

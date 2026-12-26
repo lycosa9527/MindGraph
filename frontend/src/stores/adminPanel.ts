@@ -42,6 +42,7 @@ export const useAdminPanelStore = defineStore('adminPanel', () => {
   const activeTab = ref<string>('data_center')
   const activeSubtab = ref<string | null>(null)
   const activeDataCenterView = ref<string | null>(null)
+  const schoolDashboardTab = ref<string | null>(null)
   const activePolls = ref<Set<AdminPollKey>>(new Set())
   const usersToolbar = ref<AdminUsersToolbarState | null>(null)
   const rolesToolbar = ref<AdminRolesToolbarState | null>(null)
@@ -50,6 +51,10 @@ export const useAdminPanelStore = defineStore('adminPanel', () => {
 
   function setSelectedOrgId(orgId: number | null): void {
     selectedOrgId.value = orgId
+  }
+
+  function setSchoolDashboardTab(tab: string | null): void {
+    schoolDashboardTab.value = tab
   }
 
   function registerPoll(key: AdminPollKey): void {
@@ -143,12 +148,14 @@ export const useAdminPanelStore = defineStore('adminPanel', () => {
     activeTab,
     activeSubtab,
     activeDataCenterView,
+    schoolDashboardTab,
     activePolls,
     usersToolbar,
     rolesToolbar,
     featuresToolbar,
     teachingDesignToolbar,
     setSelectedOrgId,
+    setSchoolDashboardTab,
     registerPoll,
     unregisterPoll,
     isPollActive,

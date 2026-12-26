@@ -213,9 +213,33 @@ class FeatureFlagSettings(BaseModel):
         default=False,
         description="Enable sidebar clip teaching (切片式教学)",
     )
+    FEATURE_AI_COURSE_RESOURCE: bool = Field(
+        default=False,
+        description="Enable AI course resources (AI课程资源) in My library",
+    )
     FEATURE_STUDENT_LEARNING_SPACE: bool = Field(
         default=True,
         description="Enable classroom Learning Space (student accounts / homework)",
+    )
+    FEATURE_CONCEPT_MAP: bool = Field(
+        default=False,
+        description="Enable concept maps (概念图) for new canvases and generation",
+    )
+    FEATURE_THINKING_COINS: bool = Field(
+        default=False,
+        description="Enable thinking coin (思维币) wallet for trial-tier org members",
+    )
+    FEATURE_MCP_HTTP: bool = Field(
+        default=False,
+        description="Gate Model Context Protocol (Streamable HTTP) at /api/mcp",
+    )
+    FEATURE_KNOWLEDGE_SPACE: bool = Field(
+        default=False,
+        description="Enable Personal Knowledge Space (RAG)",
+    )
+    FEATURE_LIBRARY: bool = Field(
+        default=False,
+        description="Enable Library (图书馆) PDF viewing",
     )
 
 
@@ -330,38 +354,6 @@ class AuthSettings(BaseModel):
         ge=1,
         le=365,
         description="Days the school SSO resume cookie stays valid after the first jump login.",
-    )
-    YANNAN_USERINFO_URL: Optional[str] = Field(
-        default="",
-        description="雁南小学 user-info API. Empty leaves that school adapter unconfigured.",
-    )
-    YANNAN_DEFAULT_ORG_CODE: Optional[str] = Field(
-        default="YANNAN-001",
-        description="Organization code for 雁南小学 SSO users.",
-    )
-    YANNAN_ORG_DISPLAY_NAME: str = Field(
-        default="雁南小学",
-        min_length=1,
-        max_length=200,
-        description="Display name for the 雁南小学 organization and fallback user name.",
-    )
-    YANNAN_USERINFO_TOKEN_MODE: str = Field(
-        default="bearer",
-        description="How to send the jump token to YANNAN_USERINFO_URL: bearer, query, or header.",
-    )
-    YANNAN_USERINFO_TOKEN_PARAM: str = Field(
-        default="token",
-        description="Query or header name when YANNAN_USERINFO_TOKEN_MODE is query or header.",
-    )
-    YANNAN_USERINFO_METHOD: str = Field(
-        default="GET",
-        description="HTTP method for YANNAN_USERINFO_URL: GET or POST.",
-    )
-    YANNAN_USERINFO_TIMEOUT_SECONDS: float = Field(
-        default=8,
-        gt=0,
-        le=60,
-        description="Timeout for the 雁南小学 user-info HTTP call.",
     )
     SCHOOL_SSO_JOIN_WECOM_QR_URL: Optional[str] = Field(
         default="",

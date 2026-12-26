@@ -24,6 +24,11 @@ from services.diagram.generation_session_registry import register_generation_ses
 from services.diagram.home_library_handoff import HomeLibraryHandoffHold, apply_home_library_handoff
 from services.dify.org_dify_inputs import apply_persona_inputs_for_organization_id
 from services.dify.org_mindmate_client import resolve_mindmate_dify_stream_short_lived
+from services.features.mindmate_seminar.usage import (
+    record_seminar_mindmate_usage,
+    seminar_mindmate_budget_error,
+)
+from services.mindbot.dify.usage_parse import parse_dify_usage_from_stream_event
 from services.dify.output_language_inputs import (
     account_output_language_for_user_id,
     apply_output_language_inputs_for_user_id,
@@ -233,6 +238,19 @@ async def stream_assistant_reply(
         full_answer.append(settled)
         await _broadcast_answer_delta(code, sender_user_id, coalescer.push(settled))
 
+    started = time.monotonic()
+    captured_usage: Optional[dict[str, int]] = None
+    budget_error = await seminar_mindmate_budget_error(sender_user_id, org_id)
+    if budget_error:
+        await broadcast_to_all(
+            code,
+            {"type": "error", "code": "budget", "message": budget_error},
+        )
+        await release_dify_stream_lock(code)
+        await clear_dify_stream_abort(code)
+        clear_dify_stream_task(code)
+        return
+
     try:
         await _remember_seminar_library_owner(
             org_id=org_id,
@@ -365,6 +383,10 @@ async def stream_assistant_reply(
             if isinstance(chunk, dict) and event == "message_replace":
                 thinking_gate.on_message_replace()
                 handoff_hold.reset()
+            if isinstance(chunk, dict):
+                parsed_usage = parse_dify_usage_from_stream_event(chunk)
+                if parsed_usage:
+                    captured_usage = parsed_usage
             if answer:
                 rewritten = rewrite_dify_moderation_answer(str(answer), reply_lang)
                 piece = thinking_gate.visible_answer(rewritten)
@@ -382,6 +404,13 @@ async def stream_assistant_reply(
             await _broadcast_aborted_end(code, partial, message_id, prev_id)
             return
         await _flush_held()
+        await record_seminar_mindmate_usage(
+            user_id=sender_user_id,
+            organization_id=org_id,
+            usage=captured_usage,
+            conversation_id=library_conversation,
+            response_time=time.monotonic() - started,
+        )
         final_text = rewrite_dify_moderation_answer(
             _answer_with_teaching_flag(full_answer, teaching_flagged),
             reply_lang,

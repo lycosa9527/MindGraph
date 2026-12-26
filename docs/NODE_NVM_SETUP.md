@@ -1,5 +1,7 @@
 # Node.js via nvm (Ubuntu)
 
+**English** · [中文](zh/NODE_NVM_SETUP.md)
+
 Install a clean Node.js toolchain when system `npm` is broken (for example `MODULE_NOT_FOUND: promise-retry`).
 
 **Policy:** Use the **latest** Node.js and **latest** npm (local dev, servers, and CI). Re-run the upgrade commands below when you set up a new machine or want to refresh versions.

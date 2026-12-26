@@ -9,8 +9,8 @@ Proprietary License
 """
 
 import logging
+from typing import Optional
 
-from agents.core.llm_clients import llm_classification
 from services.llm import llm_service
 from services.utils.error_types import LLM_PIPELINE_ERRORS
 from utils.prompt_locale import is_chinese_prompt_shell_language
@@ -18,7 +18,14 @@ from utils.prompt_locale import is_chinese_prompt_shell_language
 logger = logging.getLogger(__name__)
 
 
-async def extract_central_topic_llm(user_prompt: str, language: str = "zh") -> str:
+async def extract_central_topic_llm(
+    user_prompt: str,
+    language: str = "zh",
+    user_id: Optional[int] = None,
+    organization_id: Optional[int] = None,
+    request_type: str = "diagram_generation",
+    endpoint_path: Optional[str] = None,
+) -> str:
     """
     Extract central topic using LLM instead of hardcoded string manipulation.
     This provides better semantic understanding and context preservation.
@@ -29,7 +36,15 @@ async def extract_central_topic_llm(user_prompt: str, language: str = "zh") -> s
         else:
             prompt = f"Extract the central topic from this user input, return only the topic:\n{user_prompt}"
 
-        result = await llm_classification.invoke(prompt)
+        result = await llm_service.chat(
+            prompt=prompt,
+            model="qwen",
+            timeout=30.0,
+            user_id=user_id,
+            organization_id=organization_id,
+            request_type=request_type,
+            endpoint_path=endpoint_path,
+        )
         if not isinstance(result, str):
             result = str(result)
         central_topic = result.strip()
@@ -45,7 +60,15 @@ async def extract_central_topic_llm(user_prompt: str, language: str = "zh") -> s
         return user_prompt.strip()
 
 
-async def extract_double_bubble_topics_llm(user_prompt: str, language: str = "zh", model: str = "qwen") -> str:
+async def extract_double_bubble_topics_llm(
+    user_prompt: str,
+    language: str = "zh",
+    model: str = "qwen",
+    user_id: Optional[int] = None,
+    organization_id: Optional[int] = None,
+    request_type: str = "diagram_generation",
+    endpoint_path: Optional[str] = None,
+) -> str:
     """
     Extract two topics for double bubble map comparison using LLM.
     This is specialized for double bubble maps that need two separate topics.
@@ -77,7 +100,16 @@ Input: "create a comparison chart about cats and dogs" → Output: "cats and dog
 
 Your output:"""
 
-        result = await llm_service.chat(prompt=prompt, model=model, max_tokens=100, temperature=0.3)
+        result = await llm_service.chat(
+            prompt=prompt,
+            model=model,
+            max_tokens=100,
+            temperature=0.3,
+            user_id=user_id,
+            organization_id=organization_id,
+            request_type=request_type,
+            endpoint_path=endpoint_path,
+        )
 
         # Clean up the result - remove any extra whitespace or formatting
         topics = result.strip()
@@ -103,7 +135,11 @@ async def extract_topics_and_styles_from_prompt_qwen(user_prompt: str, language:
     Returns minimal data structure that existing code expects.
     Now uses LLM-based topic extraction instead of hardcoded string manipulation.
     """
-    central_topic = await extract_central_topic_llm(user_prompt, language)
+    central_topic = await extract_central_topic_llm(
+        user_prompt,
+        language,
+        request_type="diagram_generation",
+    )
 
     return {
         "topics": [central_topic] if central_topic else [],

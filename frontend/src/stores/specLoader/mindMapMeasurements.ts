@@ -2,20 +2,19 @@
  * Mind-map node size estimation — legacy vs v2 canvas modes.
  */
 import { BRANCH_NODE_HEIGHT } from '@/composables/diagrams/layoutConfig'
+import { MIND_MAP_GEOMETRY, mindMapBranchFontSize } from '@/config/mindMapGeometry'
 import {
-  MINDMAP_UNDERLINE_STROKE_WIDTH,
-  MIND_MAP_GEOMETRY,
-  computeMindMapUnderlineBoxMetrics,
-  mindMapBranchFontSize,
-  mindMapNodeHorizontalExtra,
-  mindMapUnderlineVerticalExtra,
-} from '@/config/mindMapGeometry'
+  computeMindMapLayoutUnderlineBoxMetrics,
+  mindMapLayoutHorizontalExtra,
+  mindMapLayoutUnderlineVerticalExtra,
+  mindMapUnderlineStrokeWidth,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import { MIND_MAP_LEGACY_GEOMETRY } from '@/config/mindMapLegacyGeometry'
 import { BILINGUAL_SECONDARY_LINE_HEIGHT, secondaryFontSize } from '@/diagramBilingual/measure'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import type { MindMapCanvasMode } from '@/stores/ui'
 import {
-  MIND_MAP_BRANCH_MAX_TEXT_WIDTH,
   MIND_MAP_TEXT_LINE_HEIGHT,
   MIND_MAP_UNDERLINE_TEXT_LINE_HEIGHT,
   estimateMindMapNumberedContentWidthPx,
@@ -103,10 +102,14 @@ export function estimateNodeWidthForCanvasMode(
     return Math.max(legacy.minNodeWidth, effectiveTextWidth + legacy.nodeHorizontalExtra)
   }
 
-  if (!text) return MIND_MAP_GEOMETRY.minWidth
+  const layout = readMindMapLayoutForMeasure()
+  if (!text) return layout.minWidth
   const branchFontSize = fontSize ?? mindMapBranchFontSize(nodeId)
-  const nodeHorizontalExtra = mindMapNodeHorizontalExtra(resolveMindMapMeasureShape(shape))
-  const minNodeWidth = MIND_MAP_GEOMETRY.minWidth
+  const nodeHorizontalExtra = mindMapLayoutHorizontalExtra(
+    resolveMindMapMeasureShape(shape),
+    layout
+  )
+  const minNodeWidth = layout.minWidth
 
   const block = measureMindMapBranchPaintedBlockPx(text, branchFontSize)
   return Math.max(minNodeWidth, block.width + nodeHorizontalExtra)
@@ -145,7 +148,7 @@ function branchTextHeight(
   const { lineCount } = measureThinkingMapLabelBlockPx(
     text,
     fontSize,
-    MIND_MAP_BRANCH_MAX_TEXT_WIDTH,
+    readMindMapLayoutForMeasure().branchWrap,
     {
       ...options,
       columnCeiling: maxWidth,
@@ -161,20 +164,20 @@ export function measureMindMapUnderlineBoxMetrics(
   font?: MindMapNumberedFont,
   prefix = ''
 ): { textBlockHeight: number; totalHeight: number; lineMidlineOffsetFromTop: number } {
-  const extra = mindMapUnderlineVerticalExtra()
+  const extra = mindMapLayoutUnderlineVerticalExtra()
   const branchFontSize = resolveNumberedFontSize(nodeId, font)
   const minTextHeight = branchFontSize
   const textBlockHeight = Math.max(
     minTextHeight,
     branchTextHeight(text.trim(), prefix, branchFontSize, font, true)
   )
-  const { totalHeight: rawTotalHeight } = computeMindMapUnderlineBoxMetrics(textBlockHeight)
+  const { totalHeight: rawTotalHeight } = computeMindMapLayoutUnderlineBoxMetrics(textBlockHeight)
   const minHeight = branchFontSize + extra
   const totalHeight = Math.max(minHeight, Math.ceil(rawTotalHeight))
   return {
     textBlockHeight,
     totalHeight,
-    lineMidlineOffsetFromTop: totalHeight - MINDMAP_UNDERLINE_STROKE_WIDTH / 2,
+    lineMidlineOffsetFromTop: totalHeight - mindMapUnderlineStrokeWidth() / 2,
   }
 }
 
@@ -211,12 +214,13 @@ export function measureBranchNodeHeightForCanvasMode(
     return Math.max(BRANCH_NODE_HEIGHT, textHeight + legacy.branchPaddingY + legacy.branchBorderY)
   }
 
-  if (!text) return BRANCH_NODE_HEIGHT
+  const layout = readMindMapLayoutForMeasure()
+  if (!text) return layout.minHeight
   const branchFontSize = resolveNumberedFontSize(nodeId, font)
-  const branchPaddingY = MIND_MAP_GEOMETRY.paddingY * 2
+  const branchPaddingY = layout.paddingY * 2
   const branchBorderY = MIND_MAP_GEOMETRY.borderWidth * 2
   const height = branchTextHeight(text.trim(), prefix, branchFontSize, font, false)
-  return Math.max(BRANCH_NODE_HEIGHT, Math.ceil(height + branchPaddingY + branchBorderY))
+  return Math.max(layout.minHeight, Math.ceil(height + branchPaddingY + branchBorderY))
 }
 
 export function estimateTopicNodeWidthForCanvasMode(
@@ -251,20 +255,22 @@ export function estimateTopicNodeWidthForCanvasMode(
     )
   }
 
-  if (!text) return MIND_MAP_GEOMETRY.minWidth
+  const layout = readMindMapLayoutForMeasure()
+  if (!text) return layout.minWidth
   const topicFontSize = MIND_MAP_GEOMETRY.topicFontSize
-  const topicHorizontalExtra = mindMapNodeHorizontalExtra(resolveMindMapMeasureShape(shape))
-  const minTopicWidth = MIND_MAP_GEOMETRY.minWidth
+  const topicHorizontalExtra = mindMapLayoutHorizontalExtra(
+    resolveMindMapMeasureShape(shape),
+    layout
+  )
+  const minTopicWidth = layout.minWidth
+  const topicWrap = layout.topicWrap
 
   if (typeof document === 'undefined') {
     const cjkMatches = text.match(TOPIC_CJK_REGEX)
     const cjkCount = cjkMatches ? cjkMatches.length : 0
     const otherCount = text.length - cjkCount
     const rawWidth = cjkCount * 19 + otherCount * 11
-    return Math.max(
-      minTopicWidth,
-      Math.min(rawWidth, TOPIC_BASE_MAX_TEXT_WIDTH) + topicHorizontalExtra
-    )
+    return Math.max(minTopicWidth, Math.min(rawWidth, topicWrap) + topicHorizontalExtra)
   }
 
   const painted = measurePaintedTopicBlock(text, topicFontSize, 'bold')
@@ -272,10 +278,10 @@ export function estimateTopicNodeWidthForCanvasMode(
 
   const fullWidth = measureTextWidth(text, topicFontSize, { fontWeight: 'bold' })
   let effectiveTextWidth = fullWidth
-  if (fullWidth > TOPIC_BASE_MAX_TEXT_WIDTH) {
-    const numLines = Math.ceil(fullWidth / TOPIC_BASE_MAX_TEXT_WIDTH)
+  if (fullWidth > topicWrap) {
+    const numLines = Math.ceil(fullWidth / topicWrap)
     effectiveTextWidth = Math.ceil(fullWidth / numLines) + BALANCE_PADDING
-    effectiveTextWidth = Math.min(effectiveTextWidth, TOPIC_BASE_MAX_TEXT_WIDTH)
+    effectiveTextWidth = Math.min(effectiveTextWidth, topicWrap)
   }
 
   return Math.max(minTopicWidth, effectiveTextWidth + topicHorizontalExtra)
@@ -292,10 +298,15 @@ export function measurePaintedTopicBlock(
   fontWeight: string,
   fontFamily?: string
 ): { width: number; height: number } | null {
-  const painted = measureCssWrappedBlockPx(text, fontSize, TOPIC_BASE_MAX_TEXT_WIDTH, {
-    fontWeight,
-    fontFamily: diagramPaintFontFamily(fontFamily, MIND_MAP_GEOMETRY.fontFamily),
-  })
+  const painted = measureCssWrappedBlockPx(
+    text,
+    fontSize,
+    readMindMapLayoutForMeasure().topicWrap,
+    {
+      fontWeight,
+      fontFamily: diagramPaintFontFamily(fontFamily, MIND_MAP_GEOMETRY.fontFamily),
+    }
+  )
   if (!painted) return null
   const lineHeightPx = fontSize * MIND_MAP_TEXT_LINE_HEIGHT
   const lines = Math.max(1, Math.round(painted.height / lineHeightPx) || 1)
@@ -337,20 +348,21 @@ export function estimateTopicNodeHeightForCanvasMode(
     return Math.max(legacy.topicMinHeight, numLines * legacy.topicLineHeight + paddingY + borderY)
   }
 
-  if (!text) return MIND_MAP_GEOMETRY.minHeight
+  const layout = readMindMapLayoutForMeasure()
+  if (!text) return layout.minHeight
   const topicFontSize = MIND_MAP_GEOMETRY.topicFontSize
-  const paddingY = MIND_MAP_GEOMETRY.paddingY * 2
+  const paddingY = layout.paddingY * 2
   const borderY = MIND_MAP_GEOMETRY.borderWidth * 2
   const painted = diagramLabelLikelyNeedsRenderedMeasure(text)
     ? null
     : measurePaintedTopicBlock(text, topicFontSize, 'bold')
   if (painted) {
-    return Math.max(MIND_MAP_GEOMETRY.minHeight, Math.round(painted.height + paddingY + borderY))
+    return Math.max(layout.minHeight, Math.round(painted.height + paddingY + borderY))
   }
   const maxTextWidth = computeBalancedMaxWidth(
     text,
-    TOPIC_BASE_MAX_TEXT_WIDTH,
-    TOPIC_BASE_MAX_TEXT_WIDTH,
+    layout.topicWrap,
+    layout.topicWrap,
     topicFontSize,
     'bold'
   )
@@ -359,7 +371,7 @@ export function estimateTopicNodeHeightForCanvasMode(
     const contentH = measureRenderedDiagramLabelHeight(text, topicFontSize, maxTextWidth, {
       fontWeight: 'bold',
     })
-    return Math.max(MIND_MAP_GEOMETRY.minHeight, Math.ceil(contentH + paddingY + borderY))
+    return Math.max(layout.minHeight, Math.ceil(contentH + paddingY + borderY))
   }
 
   const { height: textHeight } = measureTextDimensions(text, topicFontSize, {
@@ -370,7 +382,7 @@ export function estimateTopicNodeHeightForCanvasMode(
   })
   const lineHeight = 20
   const numLines = Math.max(1, Math.ceil(textHeight / lineHeight))
-  return Math.max(MIND_MAP_GEOMETRY.minHeight, numLines * lineHeight + paddingY + borderY)
+  return Math.max(layout.minHeight, numLines * lineHeight + paddingY + borderY)
 }
 
 /** Box width for prefix chrome + body. Empty prefix uses the un-numbered v2 estimate. */
@@ -389,10 +401,11 @@ export function estimateNumberedBranchBoxWidth(
     fontWeight: font?.fontWeight ?? 'normal',
     fontFamily: font?.fontFamily,
   })
-  const textCol = Math.min(content, MIND_MAP_BRANCH_MAX_TEXT_WIDTH)
+  const layout = readMindMapLayoutForMeasure()
+  const textCol = Math.min(content, layout.branchWrap)
   return Math.max(
-    MIND_MAP_GEOMETRY.minWidth,
-    textCol + mindMapNodeHorizontalExtra(resolveMindMapMeasureShape(shape))
+    layout.minWidth,
+    textCol + mindMapLayoutHorizontalExtra(resolveMindMapMeasureShape(shape), layout)
   )
 }
 
@@ -430,7 +443,7 @@ export function withMindMapBranchSecondaryBox(
   }
   const contentWidth =
     Math.min(single, column) + measureMindMapNumberPrefixAdvancePx(prefix, fontSize, primaryOptions)
-  const horizontalExtra = mindMapNodeHorizontalExtra(resolveMindMapMeasureShape(options.shape))
+  const horizontalExtra = mindMapLayoutHorizontalExtra(resolveMindMapMeasureShape(options.shape))
   return {
     width: Math.max(box.width, Math.ceil(contentWidth + horizontalExtra)),
     height: box.height + Math.ceil(lineCount * glossFontSize * BILINGUAL_SECONDARY_LINE_HEIGHT),

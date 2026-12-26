@@ -18,7 +18,6 @@ import logging
 import time
 from typing import Any, Awaitable, Dict, cast
 
-import psutil
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, Response
 from sqlalchemy import text
@@ -27,7 +26,6 @@ from config.database import DATABASE_URL, async_engine, check_integrity_async, e
 from config.settings import config
 from models.domain.auth import User
 from models.responses import DatabaseHealthResponse
-from services.infrastructure.lifecycle.app_runtime import get_uptime_seconds
 from services.infrastructure.monitoring.health_checks import (
     blocklist_versions_for_health,
     check_application_health,
@@ -93,11 +91,6 @@ def _update_overall_status(current_status: str, current_code: int, check_status:
             return "degraded", 503
         return current_status, current_code
     return current_status, current_code
-
-
-async def _check_application_health() -> Dict[str, Any]:
-    """Check application health status."""
-    return await check_application_health()
 
 
 async def _fetch_redis_hotkeys(redis_client: Any) -> Any:
@@ -254,11 +247,6 @@ async def _check_database_health() -> Dict[str, Any]:
         if check_started:
             await state_manager.complete_check(success=False)
         return {"status": "error", "error": str(e)}
-
-
-async def _check_processes_health() -> Dict[str, Any]:
-    """Check process monitor health status."""
-    return await check_processes_health()
 
 
 async def _check_llm_health() -> Dict[str, Any]:
@@ -533,8 +521,6 @@ async def comprehensive_health_check(
         - Hit rate limits
         Use ?include_llm=true only when you need to verify LLM connectivity.
     """
-    # Import app lazily to avoid circular import
-
     # Use single timestamp for consistency
     check_timestamp = int(time.time())
     overall_status = "healthy"
@@ -544,10 +530,10 @@ async def comprehensive_health_check(
 
     # Execute independent checks in parallel for better performance
     tasks = [
-        _check_application_health(),
+        check_application_health(),
         _check_redis_health(),
         _check_database_health(),
-        _check_processes_health(),
+        check_processes_health(),
         check_blocklists_health(),
     ]
 
@@ -672,16 +658,6 @@ async def processes_health_check(_current_user: User = Depends(get_current_user)
 
 
 @router.get("/status")
-async def get_status():
-    """Application status endpoint with metrics"""
-    memory = psutil.virtual_memory()
-    uptime = get_uptime_seconds()
-
-    return {
-        "status": "running",
-        "framework": "FastAPI",
-        "version": config.version,
-        "uptime_seconds": round(uptime, 1),
-        "memory_percent": round(memory.percent, 1),
-        "timestamp": time.time(),
-    }
+async def get_status() -> dict[str, str]:
+    """Public liveness probe. Detailed diagnostics belong on /health/all."""
+    return {"status": "ok"}

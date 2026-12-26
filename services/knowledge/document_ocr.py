@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Tuple, Type
 
 from config.dashscope_urls import build_dashscope_headers
 from config.settings import config as _settings_config
+from services.features.media_usage import note_knowledge_ocr_call
 from services.utils.error_types import FILE_IO_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -118,6 +119,7 @@ def dashscope_vision_ocr(
         response.raise_for_status()
         result = response.json()
 
+    note_knowledge_ocr_call()
     return _parse_vision_ocr_text(result)
 
 

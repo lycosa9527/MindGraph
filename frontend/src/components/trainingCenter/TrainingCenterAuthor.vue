@@ -7,7 +7,7 @@ import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
 import {
-  type CenterProgram,
+  type CenterCourse,
   createTrainingLesson,
   deleteTrainingLesson,
   saveTrainingChapters,
@@ -15,10 +15,10 @@ import {
 import { formatChapterLines, parseChapterLines } from '@/utils/trainingCenterChapters'
 
 const props = defineProps<{
-  program: CenterProgram
-  courseId: string
+  course: CenterCourse
+  initialLessonId?: string
   local: boolean
-  disabled: boolean
+  vodBlocked: boolean
 }>()
 
 const emit = defineEmits<{
@@ -29,19 +29,20 @@ const emit = defineEmits<{
 
 const { t } = useLanguage()
 const notify = useNotifications()
-const lessons = computed(
-  () => props.program.courses.find((course) => course.id === props.courseId)?.lessons ?? []
-)
+// Planned outline entries have no persisted lesson for markers or deletion.
+const lessons = computed(() => props.course.lessons.filter((lesson) => lesson.status !== 'planned'))
 const lessonTitle = ref('')
 const vodMediaId = ref('')
 const durationMinutes = ref(0)
-const chapterLessonId = ref('')
+const chapterLessonId = ref(props.initialLessonId ?? '')
 const chapterText = ref('')
 const busy = ref(false)
 const lessonDirty = computed(
   () => !!(lessonTitle.value || vodMediaId.value || durationMinutes.value)
 )
-const canPublish = computed(() => !!lessonTitle.value.trim() && !!vodMediaId.value.trim())
+const canPublish = computed(
+  () => !props.vodBlocked && !!lessonTitle.value.trim() && !!vodMediaId.value.trim()
+)
 const selected = computed(() => lessons.value.find((item) => item.id === chapterLessonId.value))
 const savedChapters = computed(() => formatChapterLines(selected.value?.chapters ?? []))
 const chaptersDirty = computed(() => chapterText.value !== savedChapters.value)
@@ -73,7 +74,7 @@ function fail(error: unknown): void {
 }
 
 async function run(task: () => Promise<unknown>): Promise<void> {
-  if (busy.value || props.disabled) return
+  if (busy.value) return
   busy.value = true
   emit('busy', true)
   try {
@@ -103,9 +104,11 @@ function clearLesson(): void {
 
 function addLesson(): void {
   if (!props.local || !canPublish.value || chaptersDirty.value) return
+  if (props.course.status === 'published' && !window.confirm(t('trainingCenter.desk.liveRelease')))
+    return
   void run(async () => {
     const lesson = await createTrainingLesson({
-      course_id: props.courseId,
+      course_id: props.course.id,
       title: lessonTitle.value.trim(),
       vod_media_id: vodMediaId.value.trim(),
       duration_ms: Math.max(0, Math.round(durationMinutes.value * 60 * 1000)),
@@ -137,7 +140,7 @@ function saveChapters(): void {
     >
       <fieldset
         class="form-panel"
-        :disabled="disabled || busy || chaptersDirty"
+        :disabled="busy || chaptersDirty"
       >
         <h2 class="form-heading"><Video :size="19" /><I18nText k="trainingCenter.addLesson" /></h2>
         <label>
@@ -195,7 +198,7 @@ function saveChapters(): void {
     >
       <fieldset
         class="form-panel"
-        :disabled="disabled || busy || lessonDirty"
+        :disabled="busy || lessonDirty"
       >
         <h2 class="form-heading">
           <ListVideo :size="19" /><I18nText k="trainingCenter.chapterLines" />

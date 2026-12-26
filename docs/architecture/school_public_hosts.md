@@ -1,5 +1,7 @@
 # School public hosts
 
+**English** · [中文](../zh/architecture/school_public_hosts.md)
+
 Each school can have one hostname under `mindspringedu.com`, such as `yannan.mindspringedu.com`. The same production MindGraph process serves every school host. `www`, `mg`, and `dify` stay exact Nginx Proxy Manager hosts. `test` and `bayi` stay on their own servers.
 
 ## Operator setup (once)
@@ -15,7 +17,7 @@ Each school can have one hostname under `mindspringedu.com`, such as `yannan.min
 
 组织管理 → 编辑 → 其他设置 → 学校域名 stores only the prefix (`yannan`). Saving with `SCHOOL_DNS_AUTO=true` creates a CNAME to `www.mindspringedu.com`. Clearing the field deletes the record this app created.
 
-Reserved prefixes include `www`, `mg`, `test`, `bayi`, `dify`, `media`, `cosbucket`, and `ossbucket`.
+Reserved prefixes include `www`, `mg`, `test`, `bayi`, `dify`, `media`, `course`, `cosbucket`, and `ossbucket`.
 
 ## What the school host does
 

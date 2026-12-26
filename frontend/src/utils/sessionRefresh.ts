@@ -14,7 +14,7 @@
  * does not leave with a cookie that Redis just deleted mid-rotation.
  */
 import { clearAuthSessionHint } from '@/utils/authSessionHint'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 
 const API_BASE = '/api'
 
@@ -70,7 +70,7 @@ function withinSuccessfulRefreshGrace(): boolean {
  * true without rotating again; else refresh once.
  */
 export async function ensureFreshSessionAfterAuthFailure(epochAtFailure: number): Promise<boolean> {
-  if (isMindgraphHeadlessExportSession()) {
+  if (isMindgraphHeadlessExportSurface()) {
     return false
   }
   await awaitSessionRefreshIdle()
@@ -91,7 +91,7 @@ export function markSessionFreshAfterAuth(): void {
 }
 
 export async function refreshSessionAccessToken(): Promise<boolean> {
-  if (isMindgraphHeadlessExportSession()) {
+  if (isMindgraphHeadlessExportSurface()) {
     return false
   }
   if (isRefreshing && refreshPromise) {

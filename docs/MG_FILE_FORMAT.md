@@ -1,5 +1,7 @@
 # `.mg` diagram interchange
 
+**English** · [中文](zh/MG_FILE_FORMAT.md)
+
 `.mg` is an obfuscated JSON diagram spec. The key is derived in the browser from a fixed label.
 
 Source of truth: [`frontend/src/utils/mgInterchange.ts`](../frontend/src/utils/mgInterchange.ts).

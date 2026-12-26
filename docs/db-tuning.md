@@ -1,5 +1,7 @@
 # Database tuning (PostgreSQL 18.3)
 
+**English** · [中文](zh/db-tuning.md)
+
 ## Connection pools
 
 Defaults live in `config/db_pool_budget.py`. Four uvicorn workers and four Celery children, each with an async pool of 6+2 and a sync pool of 1+1, plus 10 admin sessions and 3 superuser slots, need 93 connections. That fits PostgreSQL's default `max_connections` of 100. `init_db` reads the live connection ceiling and both PostgreSQL reserves, and stops startup if the check fails or the pools do not fit. Env overrides: `DATABASE_ASYNC_POOL_SIZE`, `DATABASE_ASYNC_MAX_OVERFLOW`, `DATABASE_SYNC_POOL_SIZE`, `DATABASE_SYNC_MAX_OVERFLOW` (`DATABASE_POOL_SIZE` / `DATABASE_MAX_OVERFLOW` still set the async pool). Pool sizes and `DATABASE_POOL_TIMEOUT` must be positive. Zero overflow is valid; negative overflow is not.

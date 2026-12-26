@@ -5,6 +5,7 @@ const MOBILE_ROUTE_MAP: Record<string, string> = {
   '/': '/m',
   '/mindmate': '/m/mindmate',
   '/mindgraph': '/m/mindgraph',
+  '/teaching-workspace': '/m/teaching-workspace',
   '/canvas': '/m/canvas',
   '/voice-notes': '/m/voice-notes',
   '/learning-space': '/m/learning-space',
@@ -22,6 +23,7 @@ const MOBILE_REDIRECT_SKIP_PREFIXES = [
   '/clip-teaching',
   '/my-library',
   '/l',
+  '/c',
 ] as const
 
 export function resolveMobileRouteRedirect(
@@ -55,6 +57,7 @@ const DESKTOP_SHELL_PATHS: Record<string, string> = {
   '/m': '/mindmate',
   '/m/mindmate': '/mindmate',
   '/m/mindgraph': '/mindgraph',
+  '/m/teaching-workspace': '/teaching-workspace',
   '/m/canvas': '/canvas',
   '/m/voice-notes': '/voice-notes',
   '/m/learning-space': '/learning-space',

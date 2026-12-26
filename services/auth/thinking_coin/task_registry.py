@@ -14,6 +14,7 @@ from utils.auth.thinking_coin_config import (
     HANDLER_CLIENT_EVENT,
     HANDLER_USAGE_DAILY,
     is_canvas_assist_request,
+    is_heavy_coin_request,
     SETTING_COST_CANVAS,
     SETTING_COST_DIAGRAM,
     SETTING_COST_MINDMATE,
@@ -158,15 +159,13 @@ async def get_daily_earn_cap(db: AsyncSession) -> int:
 
 
 async def get_cost_for_request_type(db: AsyncSession, request_type: str) -> int:
-    """Spend cost for an LLM request_type."""
+    """Spend cost for an LLM request_type, using token-usage tiers."""
     settings = await load_settings_map(db)
-    if request_type == "mindmate":
-        return settings.get(SETTING_COST_MINDMATE, THINKING_COIN_COST_MINDMATE_TURN_DEFAULT)
-    if request_type == "diagram_generation":
+    if is_heavy_coin_request(request_type):
         return settings.get(SETTING_COST_DIAGRAM, THINKING_COIN_COST_DIAGRAM_GEN_DEFAULT)
     if is_canvas_assist_request(request_type):
         return settings.get(SETTING_COST_CANVAS, THINKING_COIN_COST_CANVAS_ASSIST_DEFAULT)
-    return settings.get(SETTING_COST_DIAGRAM, THINKING_COIN_COST_DIAGRAM_GEN_DEFAULT)
+    return settings.get(SETTING_COST_MINDMATE, THINKING_COIN_COST_MINDMATE_TURN_DEFAULT)
 
 
 def task_request_type(task: EarnTaskSnapshot) -> Optional[str]:

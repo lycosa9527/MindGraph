@@ -67,6 +67,7 @@ const pageTitle = computed(() => {
     MobileOrgs: t('mobile.orgsTitle'),
     MobileVoiceNotes: t('auth.voiceNotes.modalTitle'),
     MobileTraining: t('training.title'),
+    MobileTeachingWorkspace: t('canvas.web.workspace'),
     MobileLearningSpace: t('sidebar.learningSpace'),
     MobileCanvas: 'MindGraph',
     MobileAccount: t('sidebar.account', 'Account'),

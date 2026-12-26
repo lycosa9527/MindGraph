@@ -1,5 +1,7 @@
 # Thinking Map node identity
 
+**English** · [中文](../zh/architecture/thinking_map_node_identity.md)
+
 The eight Thinking Maps use the same resolve contract as
 [mind-map node identity](mindmap_node_identity.md):
 

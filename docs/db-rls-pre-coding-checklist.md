@@ -1,5 +1,7 @@
 # RLS pre-coding checklist (implementation sign-off)
 
+**English** · [中文](zh/db-rls-pre-coding-checklist.md)
+
 Marked complete for the codebase implementation pass. Staging must still run manual smoke in [db-rls-rollout.md](db-rls-rollout.md).
 
 ## A. Migrations and core

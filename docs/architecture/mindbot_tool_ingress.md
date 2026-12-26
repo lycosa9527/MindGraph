@@ -1,5 +1,7 @@
 # MindBot tool ingress
 
+**English** · [中文](../zh/architecture/mindbot_tool_ingress.md)
+
 Pre-Dify handlers for admin/user tools that must **not** go through the LLM (pair codes, future slash commands).
 
 ## Pipeline placement

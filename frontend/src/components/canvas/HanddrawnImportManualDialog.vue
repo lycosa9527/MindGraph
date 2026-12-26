@@ -5,9 +5,10 @@
  */
 import { computed } from 'vue'
 
-import { ElButton, ElDialog, ElInput, ElOption, ElSelect } from 'element-plus'
+import { Upload } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
+import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import {
   type HanddrawnManualDraft,
@@ -52,8 +53,8 @@ const itemsLabelKey = computed(() => {
   return 'canvas.toolbar.importHanddrawnFieldItems'
 })
 
-function onTypeChange(next: unknown): void {
-  if (typeof next !== 'string') return
+function onTypeChange(event: Event): void {
+  const next = (event.target as HTMLSelectElement).value
   if (!draft.value || !isVisionImportType(next) || draft.value.diagramType === next) return
   draft.value = retargetDraft(draft.value, next)
 }
@@ -72,106 +73,130 @@ function removeStep(index: number): void {
 </script>
 
 <template>
-  <ElDialog
+  <SwissGlassDialog
     v-model="visible"
-    width="560px"
-    append-to-body
-    class="handdrawn-manual"
+    :ribbon="t('canvas.toolbar.import')"
+    ribbon-key="canvas.toolbar.import"
     :title="t('canvas.toolbar.importHanddrawnManualTitle')"
+    title-key="canvas.toolbar.importHanddrawnManualTitle"
+    :line1="t('canvas.toolbar.importHanddrawnManualHint')"
+    line1-key="canvas.toolbar.importHanddrawnManualHint"
+    :icon="Upload"
+    width="min(560px, 92vw)"
+    above-canvas-chrome
   >
     <div
       v-if="draft"
-      class="handdrawn-manual__body"
+      class="handdrawn-manual__scroll"
     >
-      <p class="handdrawn-manual__hint">
-        <I18nText k="canvas.toolbar.importHanddrawnManualHint" />
-      </p>
-      <label class="handdrawn-manual__field">
-        <span><I18nText k="canvas.toolbar.importHanddrawnManualType" /></span>
-        <ElSelect
-          :model-value="draft.diagramType"
-          @update:model-value="onTypeChange"
+      <label class="swiss-glass-field">
+        <span class="swiss-glass-field__kicker">
+          <I18nText k="canvas.toolbar.importHanddrawnManualType" />
+        </span>
+        <select
+          class="swiss-glass-field__input"
+          :value="draft.diagramType"
+          @change="onTypeChange"
         >
-          <ElOption
+          <option
             v-for="diagramType in VISION_IMPORT_TYPES"
             :key="diagramType"
-            :label="t(`sidebar.diagramType.${diagramType}`)"
             :value="diagramType"
           >
             <I18nText :k="`sidebar.diagramType.${diagramType}`" />
-          </ElOption>
-        </ElSelect>
+          </option>
+        </select>
       </label>
 
       <label
         v-if="kind !== 'bridge'"
-        class="handdrawn-manual__field"
+        class="swiss-glass-field"
       >
-        <span><I18nText :k="topicLabelKey" /></span>
-        <ElInput v-model="draft.topic" />
+        <span class="swiss-glass-field__kicker"><I18nText :k="topicLabelKey" /></span>
+        <input
+          v-model="draft.topic"
+          type="text"
+          class="swiss-glass-field__input"
+        />
       </label>
 
       <label
         v-if="kind === 'list' || kind === 'concept' || kind === 'multi'"
-        class="handdrawn-manual__field"
+        class="swiss-glass-field"
       >
-        <span><I18nText :k="itemsLabelKey" /></span>
-        <ElInput
+        <span class="swiss-glass-field__kicker"><I18nText :k="itemsLabelKey" /></span>
+        <textarea
           v-model="draft.items"
-          type="textarea"
+          class="swiss-glass-field__input"
           :rows="kind === 'multi' ? 4 : 8"
         />
       </label>
 
       <template v-if="kind === 'double'">
-        <label class="handdrawn-manual__field">
-          <span><I18nText k="canvas.toolbar.importHanddrawnFieldRight" /></span>
-          <ElInput v-model="draft.right" />
+        <label class="swiss-glass-field">
+          <span class="swiss-glass-field__kicker">
+            <I18nText k="canvas.toolbar.importHanddrawnFieldRight" />
+          </span>
+          <input
+            v-model="draft.right"
+            type="text"
+            class="swiss-glass-field__input"
+          />
         </label>
-        <label class="handdrawn-manual__field">
-          <span><I18nText k="canvas.toolbar.importHanddrawnFieldSimilarities" /></span>
-          <ElInput
+        <label class="swiss-glass-field">
+          <span class="swiss-glass-field__kicker">
+            <I18nText k="canvas.toolbar.importHanddrawnFieldSimilarities" />
+          </span>
+          <textarea
             v-model="draft.similarities"
-            type="textarea"
-            :rows="4"
+            class="swiss-glass-field__input"
+            rows="4"
           />
         </label>
-        <label class="handdrawn-manual__field">
-          <span><I18nText k="canvas.toolbar.importHanddrawnFieldLeftDiff" /></span>
-          <ElInput
+        <label class="swiss-glass-field">
+          <span class="swiss-glass-field__kicker">
+            <I18nText k="canvas.toolbar.importHanddrawnFieldLeftDiff" />
+          </span>
+          <textarea
             v-model="draft.leftDifferences"
-            type="textarea"
-            :rows="4"
+            class="swiss-glass-field__input"
+            rows="4"
           />
         </label>
-        <label class="handdrawn-manual__field">
-          <span><I18nText k="canvas.toolbar.importHanddrawnFieldRightDiff" /></span>
-          <ElInput
+        <label class="swiss-glass-field">
+          <span class="swiss-glass-field__kicker">
+            <I18nText k="canvas.toolbar.importHanddrawnFieldRightDiff" />
+          </span>
+          <textarea
             v-model="draft.rightDifferences"
-            type="textarea"
-            :rows="4"
+            class="swiss-glass-field__input"
+            rows="4"
           />
         </label>
       </template>
 
       <template v-if="kind === 'multi'">
-        <label class="handdrawn-manual__field">
-          <span><I18nText k="canvas.toolbar.importHanddrawnFieldEffects" /></span>
-          <ElInput
+        <label class="swiss-glass-field">
+          <span class="swiss-glass-field__kicker">
+            <I18nText k="canvas.toolbar.importHanddrawnFieldEffects" />
+          </span>
+          <textarea
             v-model="draft.effects"
-            type="textarea"
-            :rows="4"
+            class="swiss-glass-field__input"
+            rows="4"
           />
         </label>
       </template>
 
       <template v-if="kind === 'outline'">
-        <label class="handdrawn-manual__field">
-          <span><I18nText k="canvas.toolbar.importHanddrawnFieldOutline" /></span>
-          <ElInput
+        <label class="swiss-glass-field">
+          <span class="swiss-glass-field__kicker">
+            <I18nText k="canvas.toolbar.importHanddrawnFieldOutline" />
+          </span>
+          <textarea
             v-model="draft.outline"
-            type="textarea"
-            :rows="12"
+            class="swiss-glass-field__input"
+            rows="12"
           />
         </label>
         <p class="handdrawn-manual__note">
@@ -185,24 +210,30 @@ function removeStep(index: number): void {
           :key="index"
           class="handdrawn-manual__step"
         >
-          <label class="handdrawn-manual__field">
-            <span>
+          <label class="swiss-glass-field">
+            <span class="swiss-glass-field__kicker">
               <I18nText k="canvas.toolbar.importHanddrawnFieldStep" />
               {{ index + 1 }}
             </span>
-            <ElInput v-model="step.text" />
+            <input
+              v-model="step.text"
+              type="text"
+              class="swiss-glass-field__input"
+            />
           </label>
-          <label class="handdrawn-manual__field">
-            <span><I18nText k="canvas.toolbar.importHanddrawnFieldSubsteps" /></span>
-            <ElInput
+          <label class="swiss-glass-field">
+            <span class="swiss-glass-field__kicker">
+              <I18nText k="canvas.toolbar.importHanddrawnFieldSubsteps" />
+            </span>
+            <textarea
               v-model="step.substeps"
-              type="textarea"
-              :rows="3"
+              class="swiss-glass-field__input"
+              rows="3"
             />
           </label>
           <button
             type="button"
-            class="handdrawn-manual__text-btn"
+            class="mind-map-side-rail-btn mind-map-side-rail-btn--ghost"
             @click="removeStep(index)"
           >
             <I18nText k="canvas.toolbar.importHanddrawnRemoveStep" />
@@ -210,7 +241,7 @@ function removeStep(index: number): void {
         </div>
         <button
           type="button"
-          class="handdrawn-manual__text-btn"
+          class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary"
           @click="addStep"
         >
           <I18nText k="canvas.toolbar.importHanddrawnAddStep" />
@@ -218,16 +249,24 @@ function removeStep(index: number): void {
       </template>
 
       <template v-if="kind === 'bridge'">
-        <label class="handdrawn-manual__field">
-          <span><I18nText k="canvas.toolbar.importHanddrawnFieldRelating" /></span>
-          <ElInput v-model="draft.relating" />
+        <label class="swiss-glass-field">
+          <span class="swiss-glass-field__kicker">
+            <I18nText k="canvas.toolbar.importHanddrawnFieldRelating" />
+          </span>
+          <input
+            v-model="draft.relating"
+            type="text"
+            class="swiss-glass-field__input"
+          />
         </label>
-        <label class="handdrawn-manual__field">
-          <span><I18nText k="canvas.toolbar.importHanddrawnFieldPairs" /></span>
-          <ElInput
+        <label class="swiss-glass-field">
+          <span class="swiss-glass-field__kicker">
+            <I18nText k="canvas.toolbar.importHanddrawnFieldPairs" />
+          </span>
+          <textarea
             v-model="draft.pairs"
-            type="textarea"
-            :rows="8"
+            class="swiss-glass-field__input"
+            rows="8"
           />
         </label>
         <p class="handdrawn-manual__note">
@@ -236,12 +275,14 @@ function removeStep(index: number): void {
       </template>
 
       <template v-if="kind === 'concept'">
-        <label class="handdrawn-manual__field">
-          <span><I18nText k="canvas.toolbar.importHanddrawnFieldRelationships" /></span>
-          <ElInput
+        <label class="swiss-glass-field">
+          <span class="swiss-glass-field__kicker">
+            <I18nText k="canvas.toolbar.importHanddrawnFieldRelationships" />
+          </span>
+          <textarea
             v-model="draft.relationships"
-            type="textarea"
-            :rows="6"
+            class="swiss-glass-field__input"
+            rows="6"
           />
         </label>
         <p class="handdrawn-manual__note">
@@ -250,58 +291,51 @@ function removeStep(index: number): void {
       </template>
     </div>
     <template #footer>
-      <ElButton @click="emit('cancel')">
-        <I18nText k="canvas.toolbar.importHanddrawnManualCancel" />
-      </ElButton>
-      <ElButton
-        type="primary"
-        @click="emit('confirm')"
-      >
-        <I18nText k="canvas.toolbar.importHanddrawnManualImport" />
-      </ElButton>
+      <div class="swiss-glass-footer">
+        <button
+          type="button"
+          class="mind-map-side-rail-btn mind-map-side-rail-btn--secondary min-w-22"
+          @click="emit('cancel')"
+        >
+          <I18nText k="common.cancel" />
+        </button>
+        <button
+          type="button"
+          class="mind-map-side-rail-btn mind-map-side-rail-btn--primary min-w-22"
+          @click="emit('confirm')"
+        >
+          <I18nText k="canvas.toolbar.importHanddrawnManualImport" />
+        </button>
+      </div>
     </template>
-  </ElDialog>
+  </SwissGlassDialog>
 </template>
 
 <style scoped>
-.handdrawn-manual__body {
+.handdrawn-manual__scroll {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-height: 62vh;
+  gap: 0.7rem;
+  max-height: min(52vh, 520px);
   overflow: auto;
 }
 
-.handdrawn-manual__hint,
 .handdrawn-manual__note {
   margin: 0;
-  color: var(--el-text-color-secondary);
-  font-size: 13px;
+  color: var(--ai-muted, #6b7280);
+  font-size: 12px;
   line-height: 1.5;
-}
-
-.handdrawn-manual__field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
 }
 
 .handdrawn-manual__step {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--el-border-color-lighter);
+  gap: 0.55rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgb(231 229 228);
 }
 
-.handdrawn-manual__text-btn {
-  align-self: flex-start;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--el-color-primary);
-  cursor: pointer;
-  font-size: 13px;
+textarea.swiss-glass-field__input {
+  resize: vertical;
 }
 </style>

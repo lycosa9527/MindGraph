@@ -18,17 +18,6 @@ interface Window {
   }) => Promise<FileSystemFileHandle>
 }
 
-declare module 'vue3-carousel-3d' {
-  import type { DefineComponent } from 'vue'
-
-  export const Carousel3d: DefineComponent<
-    Record<string, unknown>,
-    Record<string, unknown>,
-    unknown
-  >
-  export const Slide: DefineComponent<Record<string, unknown>, Record<string, unknown>, unknown>
-}
-
 declare module 'element-plus/es/components/loading/style/css'
 declare module 'element-plus/es/components/message-box/style/css'
 declare module 'element-plus/es/components/message/style/css'

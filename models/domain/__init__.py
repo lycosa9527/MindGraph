@@ -20,6 +20,7 @@ from .diagram_share_links import DiagramShareLink
 from .diagram_shares import DiagramShare
 from .library_conversation_clips import LibraryConversationClip
 from .library_conversations import LibraryConversation, LibraryConversationBackfill
+from .library_course_resources import LibraryCourseResource, LibraryCourseResourceViewer
 from .library_learning_sheets import LibraryLearningSheet
 from .mindmate_folders import MindmateConversationFolder, MindmateFolder
 from .knowledge_space import (
@@ -64,6 +65,8 @@ __all__ = [
     "LibraryConversationClip",
     "LibraryConversation",
     "LibraryConversationBackfill",
+    "LibraryCourseResource",
+    "LibraryCourseResourceViewer",
     "LibraryLearningSheet",
     "DiagramShare",
     "DiagramShareLink",

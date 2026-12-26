@@ -100,12 +100,11 @@ export function useAssessment() {
       if (disposed) return
       // A lost response may hide a successful start. Retry via load(), still locked.
       const code = error instanceof Error ? error.message : ''
-      if (code === 'pool_too_small' || code === 'lesson_bank_unavailable') {
+      const exam = home.value?.exams.find((item) => item.id === examId)
+      if (code === 'not_found') setCertExamLock(false)
+      if (exam && (code === 'pool_too_small' || code === 'lesson_bank_unavailable')) {
         setCertExamLock(false)
-        errorKey.value =
-          code === 'pool_too_small'
-            ? 'certification.poolShort'
-            : 'certification.lessonBankUnavailable'
+        exam.ready = false
       } else errorKey.value = 'certification.loadFailed'
     } finally {
       loading.value = false

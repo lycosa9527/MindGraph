@@ -26,6 +26,7 @@ from agents.core.prompt_understanding import prepare_generation_prompt
 from agents.core.utils import normalize_generate_graph_failure
 from agents.core.workflow import agent_graph_workflow_with_styles
 from config.database import get_async_db
+from config.settings import config
 from models import GenerateRequest, GenerateResponse, Messages, get_request_language
 from models.domain.auth import User
 from models.domain.diagrams import Diagram
@@ -132,6 +133,19 @@ def _build_workflow_kwargs(req: GenerateRequest, prepared: dict[str, Any]) -> di
     }
 
 
+def _reject_closed_concept_map_generation(req: GenerateRequest) -> None:
+    """Block a new concept-map generation while FEATURE_CONCEPT_MAP is off.
+
+    Autocomplete and other edits on an already open diagram keep ``diagram_id``
+    and stay allowed so saved maps still work.
+    """
+    if config.FEATURE_CONCEPT_MAP or req.diagram_id:
+        return
+    diagram_type = req.diagram_type.value if req.diagram_type else ""
+    if diagram_type == "concept_map":
+        raise HTTPException(status_code=404, detail="Feature is disabled")
+
+
 async def _prepare_generate_graph(
     req: GenerateRequest,
     request: Request,
@@ -145,6 +159,7 @@ async def _prepare_generate_graph(
     await check_endpoint_rate_limit("generate_graph", identifier, max_requests=100, window_seconds=60)
 
     await assert_collab_blocks_canvas_ai(req.diagram_id, current_user)
+    _reject_closed_concept_map_generation(req)
 
     accept_language = request.headers.get("Accept-Language", "")
     lang = get_request_language(x_language, accept_language)
@@ -230,6 +245,8 @@ async def _finalize_generate_graph_result(result: dict[str, Any], prepared: dict
 
     diagram_type = result.get("diagram_type", "unknown")
     logger.debug("[%s] Generated %s diagram with %s", request_id, diagram_type, llm_model)
+    if diagram_type == "concept_map" and not config.FEATURE_CONCEPT_MAP and not req.diagram_id:
+        raise HTTPException(status_code=404, detail="Feature is disabled")
 
     if request_type == "autocomplete":
         node_count = len(result.get("nodes", [])) if isinstance(result.get("nodes"), list) else 0

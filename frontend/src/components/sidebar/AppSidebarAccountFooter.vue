@@ -2,8 +2,7 @@
 /**
  * Sidebar bottom: login CTA or user menu with account actions.
  */
-import { computed, inject, reactive, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { inject, reactive, ref } from 'vue'
 
 import {
   AudioLines,
@@ -22,7 +21,6 @@ import {
   Settings,
   Share2,
   Star,
-  Upload,
 } from '@lucide/vue'
 
 import AuthContactConsultModal from '@/components/auth/AuthContactConsultModal.vue'
@@ -34,14 +32,12 @@ import SidebarOrgName from '@/components/sidebar/SidebarOrgName.vue'
 import UserDropdownCourseDialog from '@/components/sidebar/UserDropdownCourseDialog.vue'
 import UserDropdownCourseItems from '@/components/sidebar/UserDropdownCourseItems.vue'
 import { useLibraryDemo } from '@/composables/demo/useLibraryDemo'
-import { useDiagramImport } from '@/composables/editor/useDiagramImport'
 import { appSidebarInjectionKey } from '@/composables/sidebar/useAppSidebar'
 import { toggleQuickAccessRemote } from '@/composables/sidebar/useQuickAccessRemote'
 import { useSidebarThinkingCoinTaskPromo } from '@/composables/sidebar/useSidebarThinkingCoinTaskPromo'
 import { refreshUserDropdownMenu } from '@/composables/sidebar/useUserDropdownMenu'
 import { usePwaInstall } from '@/composables/usePwaInstall'
 import { useVoiceNotesStore } from '@/stores/voiceNotes'
-import { isMindGraphLandingPath } from '@/utils/canvasBackNavigation'
 
 withDefaults(
   defineProps<{
@@ -59,13 +55,10 @@ const s = reactive(sidebarCtx)
 function onUserMenuVisible(open: boolean): void {
   if (open) void refreshUserDropdownMenu()
 }
-const route = useRoute()
 const voiceNotesStore = useVoiceNotesStore()
 const showShareSiteModal = ref(false)
 const showContactModal = ref(false)
-const { triggerImport } = useDiagramImport()
 const { openPicker: openDemoMode } = useLibraryDemo()
-const showMindGraphGalleryImport = computed(() => isMindGraphLandingPath(route.path))
 const { showPwaInstall, handlePwaInstall } = usePwaInstall((key) => s.t(key))
 const { promoTitle, promoReward, taskPromoKey, showInviteAccent } = useSidebarThinkingCoinTaskPromo(
   sidebarCtx.thinkingCoinEarnTasks
@@ -279,13 +272,6 @@ function handleVoiceNotes(): void {
         <template #dropdown>
           <el-dropdown-menu class="user-dropdown-menu max-h-[min(420px,70vh)] overflow-y-auto">
             <el-dropdown-item
-              v-if="showMindGraphGalleryImport"
-              @click="triggerImport"
-            >
-              <Upload class="w-4 h-4 mr-2" />
-              <I18nText k="mindgraphLanding.import" />
-            </el-dropdown-item>
-            <el-dropdown-item
               v-if="s.isAdminOrManager && s.registrationEnabled"
               @click="showShareSiteModal = true"
             >
@@ -375,13 +361,6 @@ function handleVoiceNotes(): void {
         </el-badge>
         <template #dropdown>
           <el-dropdown-menu class="user-dropdown-menu max-h-[min(420px,70vh)] overflow-y-auto">
-            <el-dropdown-item
-              v-if="showMindGraphGalleryImport"
-              @click="triggerImport"
-            >
-              <Upload class="w-4 h-4 mr-2" />
-              <I18nText k="mindgraphLanding.import" />
-            </el-dropdown-item>
             <el-dropdown-item
               v-if="s.isAdminOrManager && s.registrationEnabled"
               @click="showShareSiteModal = true"

@@ -161,6 +161,24 @@ async def test_feature_flag_gate_blocks_packed_roles_when_both_off():
 
 
 @pytest.mark.asyncio
+async def test_feature_flag_gate_allows_audio_fetch_when_knowledge_space_off():
+    """DashScope audio fetch stays up when File Center is off."""
+    call_next = AsyncMock(return_value=MagicMock(status_code=200))
+    with patch(
+        "services.infrastructure.http.feature_gate.config",
+        SimpleNamespace(FEATURE_KNOWLEDGE_SPACE=False),
+    ):
+        blocked = await feature_flag_gate(_request("/api/knowledge-space/packages"), call_next)
+        allowed = await feature_flag_gate(
+            _request("/api/knowledge-space/audio-fetch/token"),
+            call_next,
+        )
+    assert blocked.status_code == 404
+    assert allowed.status_code == 200
+    call_next.assert_awaited_once()
+
+
+@pytest.mark.asyncio
 async def test_feature_flag_gate_does_not_block_kitty_prefix():
     """Kitty Agent is a core module and is not behind a feature-flag gate."""
     call_next = AsyncMock(return_value=MagicMock(status_code=200))
@@ -300,6 +318,11 @@ def test_mindmate_seminar_is_not_a_feature_flag():
     """Seminar is always on, so it has no env key and no org-grant row."""
     assert "feature_mindmate_seminar" not in FEATURE_KEY_TO_CONFIG_ATTR
     assert "feature_mindmate_seminar" not in FEATURE_KEYS_WITH_ORG_ACCESS
+
+
+def test_concept_map_flag_maps_to_config_attr():
+    """Concept maps stay behind FEATURE_CONCEPT_MAP."""
+    assert FEATURE_KEY_TO_CONFIG_ATTR["feature_concept_map"] == "FEATURE_CONCEPT_MAP"
 
 
 def test_workshop_chat_is_grant_gated_to_preview_orgs():

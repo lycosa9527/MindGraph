@@ -1,16 +1,19 @@
 /**
  * Mind Map Loader
  */
-import {
-  DEFAULT_CENTER_X,
-  DEFAULT_CENTER_Y,
-  DEFAULT_MINDMAP_RANK_SEPARATION,
-} from '@/composables/diagrams/layoutConfig'
+import { DEFAULT_CENTER_X, DEFAULT_CENTER_Y } from '@/composables/diagrams/layoutConfig'
 import {
   getMindMapDiagramStyleById,
   mindMapNodeShapeFromPreset,
 } from '@/config/mindMapDiagramStyles'
 import { MIND_MAP_GEOMETRY, resolveMindMapTopicBorderColor } from '@/config/mindMapGeometry'
+import {
+  DEFAULT_MIND_MAP_LAYOUT,
+  mindMapLayoutFromSpec,
+  readMindMapLayoutForMeasure,
+  resolveMindMapLayout,
+  withMindMapLayoutScope,
+} from '@/config/mindMapLayoutOverrides'
 import { stackedTextBlock } from '@/diagramBilingual/measure'
 import { stampMindMapSecondary } from '@/diagramBilingual/mindMapMirror'
 import {
@@ -481,6 +484,19 @@ export function loadMindMapSpec(
   spec: Record<string, unknown>,
   options?: LoadMindMapSpecOptions
 ): SpecLoaderResult {
+  const canvasMode: MindMapCanvasMode =
+    options?.canvasMode ?? (readMindMapV2VisualDesignActive() ? 'v2' : 'legacy')
+  const layout =
+    canvasMode === 'v2'
+      ? resolveMindMapLayout(mindMapLayoutFromSpec(spec))
+      : DEFAULT_MIND_MAP_LAYOUT
+  return withMindMapLayoutScope(layout, () => loadMindMapSpecInScope(spec, canvasMode))
+}
+
+function loadMindMapSpecInScope(
+  spec: Record<string, unknown>,
+  canvasMode: MindMapCanvasMode
+): SpecLoaderResult {
   const stampedTopicSecondary = stampMindMapSecondary(spec)
   const carriedTopicSecondary =
     typeof spec.topicSecondary === 'string' ? spec.topicSecondary.trim() : ''
@@ -513,8 +529,6 @@ export function loadMindMapSpec(
   const allBranches = [...rightBranches, ...leftBranches]
   hydrateMindMapBranchTree(rightBranches)
   hydrateMindMapBranchTree(leftBranches)
-  const canvasMode: MindMapCanvasMode =
-    options?.canvasMode ?? (readMindMapV2VisualDesignActive() ? 'v2' : 'legacy')
   const v2Visuals = canvasMode === 'v2'
   const diagramStyleId =
     (spec._mindmap_diagram_style as string | undefined) ??
@@ -526,7 +540,9 @@ export function loadMindMapSpec(
 
   const centerX = DEFAULT_CENTER_X
   const centerY = DEFAULT_CENTER_Y
-  const rankSeparation = DEFAULT_MINDMAP_RANK_SEPARATION
+  const rankSeparation = v2Visuals
+    ? readMindMapLayoutForMeasure().rankSeparation
+    : DEFAULT_MIND_MAP_LAYOUT.rankSeparation
 
   let topicWidth = estimateTopicNodeWidthForCanvasMode(topic, canvasMode, topicShape)
   let topicEstimatedHeight = estimateTopicNodeHeightForCanvasMode(topic, canvasMode)

@@ -33,12 +33,12 @@ import {
   useMindMapExportOutlineWireframeActive,
   wrapMindMapNodeStyleForExport,
 } from '@/composables/mindMap/useMindMapExportOutlineWireframe'
+import { MIND_MAP_GEOMETRY, mindMapUnderlineContentPadding } from '@/config/mindMapGeometry'
 import {
-  MINDMAP_UNDERLINE_STROKE_WIDTH,
-  MIND_MAP_GEOMETRY,
-  mindMapHorizontalPadding,
-  mindMapUnderlineContentPadding,
-} from '@/config/mindMapGeometry'
+  mindMapLayoutHorizontalPadding,
+  mindMapUnderlineStrokeWidth,
+  readMindMapLayoutForMeasure,
+} from '@/config/mindMapLayoutOverrides'
 import { getMindMapThemeForDiagram } from '@/config/mindMapThemes'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import { isDiagramPresentationReadOnly } from '@/stores/diagram/presentationReadOnlyGuard'
@@ -51,7 +51,6 @@ import { mindMapBranchPaintBox } from '@/utils/mindMapBranchPaintBox'
 import { markMindMapInlineEditStage } from '@/utils/mindMapInlineEditDebug'
 import { markMindMapLoadShellMounted } from '@/utils/mindMapLoadDebug'
 import {
-  MIND_MAP_BRANCH_MAX_TEXT_WIDTH,
   MIND_MAP_NUMBER_PREFIX_GAP_PX,
   resolveMindMapBranchBodyMaxWidthPx,
 } from '@/utils/mindMapTextWrap'
@@ -121,7 +120,7 @@ const isBlankedForSheet = computed(
 )
 
 const underlineTextStyle = computed((): CSSProperties => {
-  const padX = mindMapHorizontalPadding('underline')
+  const padX = mindMapLayoutHorizontalPadding('underline')
   return {
     paddingLeft: `${padX}px`,
     paddingRight: `${padX}px`,
@@ -133,7 +132,7 @@ const underlineLineStyle = computed((): CSSProperties => {
   return {
     backgroundColor: 'transparent',
     marginTop: `${textGap}px`,
-    height: `${MINDMAP_UNDERLINE_STROKE_WIDTH}px`,
+    height: `${mindMapUnderlineStrokeWidth()}px`,
   }
 })
 
@@ -171,7 +170,8 @@ const nodeStyle = computed((): CSSProperties => {
   const shape = nodeShape.value
   const result: CSSProperties = { ...applyNodeShapeToStyle(base, shape, borderColor, true) }
 
-  const padX = mindMapHorizontalPadding(shape)
+  const layout = readMindMapLayoutForMeasure()
+  const padX = mindMapLayoutHorizontalPadding(shape, layout)
   const accentBarWidth = style.accentBarWidth ?? 0
   const accentBarColor = style.accentBarColor
   const layoutWidth = props.data?.estimatedWidth as number | undefined
@@ -180,13 +180,13 @@ const nodeStyle = computed((): CSSProperties => {
   if (isUnderlineShape.value) {
     const { top } = mindMapUnderlineContentPadding()
     result.padding = `${top}px 0 0`
-    result.minWidth = `${MIND_MAP_GEOMETRY.minWidth}px`
+    result.minWidth = `${layout.minWidth}px`
     result.minHeight = 'auto'
     result.boxShadow = 'none'
   } else {
-    result.padding = `${MIND_MAP_GEOMETRY.paddingY}px ${padX}px`
-    result.minWidth = `${MIND_MAP_GEOMETRY.minWidth}px`
-    result.minHeight = `${MIND_MAP_GEOMETRY.minHeight}px`
+    result.padding = `${layout.paddingY}px ${padX}px`
+    result.minWidth = `${layout.minWidth}px`
+    result.minHeight = `${layout.minHeight}px`
   }
 
   if (!isUnderlineShape.value && accentBarWidth > 0 && accentBarColor) {
@@ -239,7 +239,7 @@ const textMaxWidth = computed(() => {
     ((props.data.label as string) || '').trim(),
     diagramStore.data?.connections
   )
-  if (!label && !numberPrefix.value) return `${MIND_MAP_BRANCH_MAX_TEXT_WIDTH}px`
+  if (!label && !numberPrefix.value) return `${readMindMapLayoutForMeasure().branchWrap}px`
   const fontSize = paintBox.value.fontSize
   const fontWeight = String(nodeStyle.value.fontWeight || 'normal')
   return `${resolveMindMapBranchBodyMaxWidthPx(label, numberPrefix.value, fontSize, {

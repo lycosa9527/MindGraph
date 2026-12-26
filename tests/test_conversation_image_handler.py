@@ -54,6 +54,20 @@ def test_normalize_conversation_image_content_type() -> None:
         )
         == ""
     )
+    assert (
+        normalize_conversation_image_content_type(
+            content_type="application/pdf",
+            filename="student.pdf",
+        )
+        == "application/pdf"
+    )
+    assert (
+        normalize_conversation_image_content_type(
+            content_type="application/octet-stream",
+            filename="student.pdf",
+        )
+        == "application/pdf"
+    )
 
 
 def test_validate_conversation_image_bytes() -> None:
@@ -138,3 +152,64 @@ async def test_handler_happy_path_delegates_to_processor() -> None:
     assert kwargs["mime_type"] == "image/png"
     assert kwargs["diagram_id"] == "diag-9"
     assert kwargs["apply_to_library"] is False
+
+
+@pytest.mark.asyncio
+async def test_handler_rejects_pdf_without_canvas_review() -> None:
+    """Kitty conversation uploads stay image-only."""
+    with pytest.raises(HTTPException) as exc:
+        await kitty_rest_conversation_image(
+            _kitty_user(1),
+            file=_upload(
+                filename="student.pdf",
+                content=b"%PDF-1.4",
+                content_type="application/pdf",
+            ),
+            diagram_id="diag-1",
+            canvas_review=False,
+        )
+    assert exc.value.status_code == 400
+
+
+@pytest.mark.asyncio
+async def test_handler_canvas_review_rasterizes_pdf() -> None:
+    """Canvas PDF import rasterizes page 0, then runs the vision review path."""
+    payload = {
+        "success": True,
+        "mode": "review",
+        "diagram_type": "mindmap",
+        "spec": {"topic": "水循环"},
+    }
+    with (
+        patch(
+            "services.kitty.http.conversation_image_handler.rasterize_pdf_first_page_png",
+            return_value=b"png-bytes",
+        ) as raster_mock,
+        patch(
+            "services.kitty.http.conversation_image_handler.process_conversation_image",
+            new=AsyncMock(return_value=payload),
+        ) as process_mock,
+        patch(
+            "services.kitty.http.conversation_image_handler.schedule_module_activity",
+        ),
+    ):
+        result = await kitty_rest_conversation_image(
+            _kitty_user(7, organization_id=3),
+            file=_upload(
+                filename="student.pdf",
+                content=b"%PDF-1.4 drawing",
+                content_type="application/pdf",
+            ),
+            language="zh",
+            diagram_id="",
+            diagram_title=None,
+            canvas_review=True,
+        )
+
+    assert result is payload
+    raster_mock.assert_called_once_with(b"%PDF-1.4 drawing")
+    kwargs = mock_await_kwargs(process_mock)
+    assert kwargs["mime_type"] == "image/png"
+    assert kwargs["image_bytes"] == b"png-bytes"
+    assert kwargs["filename"] == "student.png"
+    assert kwargs["canvas_review"] is True

@@ -42,6 +42,7 @@ from services.kitty.session.events import KittyEvent, get_session_event_bus
 from services.kitty.session.runtime_state import voice_sessions
 from services.kitty.ws.guards import KITTY_WS_MAX_AUDIO_B64_CHARS
 from services.kitty.ws.inbound_context import (
+    handle_canvas_command_ack,
     handle_context_update,
     handle_diagram_mutation_ack,
     handle_get_desktop_session_snapshot,
@@ -305,6 +306,7 @@ _HANDLERS: Dict[str, KittyInboundHandler] = {
     "get_desktop_session_snapshot": handle_get_desktop_session_snapshot,
     "context_update": handle_context_update,
     "diagram_mutation_ack": handle_diagram_mutation_ack,
+    "canvas_command_ack": handle_canvas_command_ack,
     "stop": _handle_stop,
     "append_image": _handle_append_image,
 }

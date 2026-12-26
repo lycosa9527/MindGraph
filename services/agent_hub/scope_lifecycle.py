@@ -52,6 +52,8 @@ from services.kitty.infra.redis.kitty_session_redis import (
 )
 from services.kitty.infra.scope.kitty_ws_scope import normalize_kitty_diagram_session_id
 from services.redis.cache.redis_diagram_cache import get_diagram_cache
+from services.workbuddy.command_ack import configure_command_ack_relay
+from services.workbuddy.command_ack_relay import publish_command_ack_relay
 
 logger = logging.getLogger(__name__)
 
@@ -142,6 +144,7 @@ def configure_kitty_control_state(
         voice_sessions=voice_sessions,
     )
     configure_mutation_ack_relay(publish=publish_mutation_ack_relay)
+    configure_command_ack_relay(publish=publish_command_ack_relay)
 
 
 def get_mind_graph_agent_hub() -> "MindGraphAgentHub":
@@ -603,7 +606,7 @@ class MindGraphAgentHub:
         result = await kitty_scope_refcount_detach(scope, user_id)
         if result is None:
             record_kitty_refcount_detach_failed()
-            logger.warning(
+            logger.debug(
                 "[AgentHub] refcount detach failed scope=%s user_id=%s (no Redis or script error)",
                 scope,
                 user_id,

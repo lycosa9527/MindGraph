@@ -341,7 +341,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="course-space lesson-space min-h-0 flex-1">
+  <div
+    class="course-space lesson-space min-h-0 flex-1"
+    data-theme="Udacity"
+  >
     <div
       class="room"
       :class="{ cutting: editing }"

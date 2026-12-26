@@ -48,10 +48,16 @@ interface FeatureFlagsPayload extends AdminFeatureFlagsPayload {
   feature_certification: boolean
   feature_vod: boolean
   feature_clip_teaching: boolean
+  feature_ai_course_resource: boolean
   feature_student_learning_space: boolean
   feature_markets: boolean
   feature_mindbot: boolean
   feature_mindmate_export: boolean
+  feature_zhihui: boolean
+  feature_thinking_coins: boolean
+  feature_word_addin: boolean
+  feature_mcp_http: boolean
+  feature_concept_map: boolean
   feature_org_access?: Record<string, FeatureOrgAccessEntry>
 }
 
@@ -103,6 +109,12 @@ const ROWS: RowDef[] = [
     hintKey: 'admin.feature.clipTeachingHint',
   },
   {
+    apiKey: 'feature_ai_course_resource',
+    envKey: 'FEATURE_AI_COURSE_RESOURCE',
+    labelKey: 'admin.feature.aiCourseResource',
+    hintKey: 'admin.feature.aiCourseResourceHint',
+  },
+  {
     apiKey: 'feature_student_learning_space',
     envKey: 'FEATURE_STUDENT_LEARNING_SPACE',
     labelKey: 'admin.feature.studentLearningSpace',
@@ -121,6 +133,12 @@ const ROWS: RowDef[] = [
     hintKey: 'admin.feature.marketsHint',
   },
   {
+    apiKey: 'feature_thinking_coins',
+    envKey: 'FEATURE_THINKING_COINS',
+    labelKey: 'admin.feature.thinkingCoins',
+    hintKey: 'admin.feature.thinkingCoinsHint',
+  },
+  {
     apiKey: 'feature_mindbot',
     envKey: 'FEATURE_MINDBOT',
     labelKey: 'admin.feature.mindbot',
@@ -137,6 +155,30 @@ const ROWS: RowDef[] = [
     envKey: 'FEATURE_SHOWCASE',
     labelKey: 'admin.feature.showcase',
     hintKey: 'admin.feature.showcaseHint',
+  },
+  {
+    apiKey: 'feature_zhihui',
+    envKey: 'FEATURE_ZHIHUI',
+    labelKey: 'admin.feature.zhihui',
+    hintKey: 'admin.feature.zhihuiHint',
+  },
+  {
+    apiKey: 'feature_concept_map',
+    envKey: 'FEATURE_CONCEPT_MAP',
+    labelKey: 'admin.feature.conceptMap',
+    hintKey: 'admin.feature.conceptMapHint',
+  },
+  {
+    apiKey: 'feature_word_addin',
+    envKey: 'FEATURE_WORD_ADDIN',
+    labelKey: 'admin.feature.wordAddin',
+    hintKey: 'admin.feature.wordAddinHint',
+  },
+  {
+    apiKey: 'feature_mcp_http',
+    envKey: 'FEATURE_MCP_HTTP',
+    labelKey: 'admin.feature.mcpHttp',
+    hintKey: 'admin.feature.mcpHttpHint',
   },
   {
     apiKey: 'feature_knowledge_space',
@@ -443,7 +485,7 @@ onUnmounted(() => {
         :key="row.apiKey"
         class="flex flex-col gap-2 py-3 border-b border-[#e3edfa] dark:border-slate-700"
       >
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-sm font-medium text-[#1e3358] dark:text-gray-100">
@@ -461,7 +503,7 @@ onUnmounted(() => {
               <I18nText :k="row.hintKey" />
             </div>
           </div>
-          <div class="flex flex-row items-center gap-2 shrink-0">
+          <div class="flex flex-row items-center justify-end gap-2 shrink-0">
             <el-button
               v-if="supportsOrgAccess(row.apiKey)"
               size="small"

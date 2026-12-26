@@ -16,6 +16,11 @@ import logging
 from uuid import uuid4
 
 from config.celery import celery_app
+from services.features.media_usage import (
+    assert_user_media_budget,
+    track_knowledge_media_usage,
+)
+from services.infrastructure.http.error_handler import LLMServiceError
 from services.knowledge.document_dispatch import release_attempt
 from services.knowledge.knowledge_space_service import KnowledgeSpaceService
 from services.knowledge.package_wiki_compiler import compile_package_wiki
@@ -37,8 +42,14 @@ async def _process_document_async(
     attempt = uuid4().hex
     async with rls_async_session(RlsContext.for_celery_user(user_id)) as db:
         try:
-            await KnowledgeSpaceService(db, user_id).process_document(document_id, claim, attempt)
-        except DATABASE_ERRORS + BACKGROUND_INFRA_ERRORS as exc:
+            await assert_user_media_budget(user_id, None, "knowledge_ocr")
+            async with track_knowledge_media_usage(
+                user_id=user_id,
+                organization_id=None,
+                endpoint_path="/internal/knowledge-ingest",
+            ):
+                await KnowledgeSpaceService(db, user_id).process_document(document_id, claim, attempt)
+        except (LLMServiceError, *DATABASE_ERRORS, *BACKGROUND_INFRA_ERRORS) as exc:
             if await release_attempt(db, document_id, (claim, attempt), exc, retry_token=retry_token):
                 return exc
             logger.info("[KnowledgeSpaceTask] Ignoring obsolete attempt document=%s", document_id)

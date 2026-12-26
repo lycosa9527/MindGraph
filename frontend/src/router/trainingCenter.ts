@@ -49,6 +49,14 @@ const courseManagement = {
   component: () => import('@/pages/TrainingCenterManagePage.vue'),
 } as const
 
+export const studioViews = ['home', 'courses', 'media', 'reports'] as const
+export type StudioView = (typeof studioViews)[number]
+
+export function studioView(query: Record<string, unknown>): StudioView {
+  if (query.course) return 'courses'
+  return studioViews.find((view) => view === query.view) ?? 'home'
+}
+
 /** One persistent switcher; separate child routes keep each editor's leave guard. */
 export const managementSections = [
   {
@@ -84,7 +92,7 @@ export function centerMenu(roles: CenterRoles, current: unknown) {
       {
         name: 'MindSchoolAdmin',
         label: 'sidebar.mindSchoolAdmin',
-        path: section?.path || managementPath,
+        path: section ? section.path || managementPath : courseManagement.path,
         active: !!section,
       },
     ]

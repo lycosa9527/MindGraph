@@ -136,23 +136,82 @@ export function invalidateLocaleMessages(locale: LocaleCode): void {
   loadedLocales.delete(locale)
 }
 
-if (import.meta.hot) {
-  import.meta.hot.accept('../locales/messages/en.ts', (mod) => {
-    const next = (mod as LocaleModule | undefined)?.default
-    if (!next) {
-      return
-    }
-    i18n.global.setLocaleMessage('en', next as Record<string, string>)
+const staleLocaleReloads = new Set<LocaleCode>()
+
+function applyEnglishMessages(catalog: Record<string, string>): void {
+  i18n.global.setLocaleMessage('en', catalog)
+}
+
+function englishCatalogFromHotModule(mod: LocaleModule | undefined): Record<string, string> {
+  if (mod?.default) {
+    return mod.default
+  }
+  return enMessages as Record<string, string>
+}
+
+function reloadEnglishMessages(
+  catalog: Record<string, string> = enMessages as Record<string, string>
+): void {
+  applyEnglishMessages(catalog)
+}
+
+/**
+ * Re-fetch a locale catalog after HMR or when a loaded bag is missing a key
+ * that English already has. Without this, I18nText falls back to English.
+ */
+export async function reloadLocaleMessages(locale: LocaleCode): Promise<void> {
+  if (locale === 'en') {
+    reloadEnglishMessages()
     localeCatalogRevision.value += 1
     notifyLocaleLoaded()
-  })
+    return
+  }
+  invalidateLocaleMessages(locale)
+  await loadLocaleMessages(locale)
+}
 
-  import.meta.hot.accept(Object.keys(lazyLocaleModules), async () => {
-    const active = (i18n.global.locale as { value: LocaleCode }).value
-    if (active === 'en') {
-      return
-    }
-    invalidateLocaleMessages(active)
-    await loadLocaleMessages(active)
+/**
+ * Dev-only: a locale can stay marked loaded after `messages/<code>/canvas.ts`
+ * gains keys, so the new Chinese label resolves as the English fallback.
+ */
+export function requestMissingKeyReload(locale: LocaleCode, key: string): void {
+  if (!import.meta.env.DEV || locale === 'en' || key.length === 0) {
+    return
+  }
+  if (staleLocaleReloads.has(locale)) {
+    return
+  }
+  staleLocaleReloads.add(locale)
+  void reloadLocaleMessages(locale)
+}
+
+async function reloadLoadedLazyLocales(): Promise<void> {
+  const pending = [...loadedLocales].filter((code) => code !== 'en')
+  for (const locale of pending) {
+    await reloadLocaleMessages(locale)
+  }
+}
+
+async function reloadLocaleCatalogs(
+  english: Record<string, string> = enMessages as Record<string, string>
+): Promise<void> {
+  staleLocaleReloads.clear()
+  reloadEnglishMessages(english)
+  await reloadLoadedLazyLocales()
+  localeCatalogRevision.value += 1
+  notifyLocaleLoaded()
+}
+
+if (import.meta.hot) {
+  // Vite only accepts string-literal deps. Nested `messages/<code>/canvas.ts`
+  // edits bubble here through the lazy locale barrels; reload so new zh keys
+  // do not keep falling back to English.
+  // English is already a static import, so HMR takes the updated module from
+  // this callback instead of a second `import()` that cannot split a chunk.
+  import.meta.hot.accept('../locales/messages/en.ts', (mod) => {
+    void reloadLocaleCatalogs(englishCatalogFromHotModule(mod as LocaleModule | undefined))
+  })
+  import.meta.hot.accept(() => {
+    void reloadLocaleCatalogs()
   })
 }

@@ -11,7 +11,7 @@ import {
   fetchTrainingProgram,
 } from '@/utils/trainingCenterApi'
 import { lessonLocation } from '@/utils/trainingCenterNavigation'
-import { selectCourse } from '@/utils/trainingCenterProgress'
+import { learnerCourses, selectCourse } from '@/utils/trainingCenterProgress'
 
 const router = useRouter()
 const route = useRoute()
@@ -20,7 +20,9 @@ const history = ref<CenterActivity[] | null>(null)
 const loading = ref(true)
 const historyLoading = ref(false)
 
-const visible = computed(() => program.value?.courses ?? [])
+const visible = computed(() =>
+  program.value ? learnerCourses(program.value, route.query.course) : []
+)
 const selected = computed(() => selectCourse(visible.value, route.query.course))
 
 async function loadHistory(): Promise<void> {
@@ -56,7 +58,7 @@ async function openLesson(lessonId: string): Promise<void> {
   if (route.query.course !== course.id) {
     await router.replace({ query: { ...route.query, course: course.id } })
   }
-  await router.push(lessonLocation(lessonId))
+  await router.push(lessonLocation(lessonId, course.id))
 }
 
 onMounted(() => {
@@ -68,6 +70,7 @@ onMounted(() => {
   <div class="min-h-0 flex-1">
     <div
       class="course-space"
+      data-theme="Udacity"
       tabindex="0"
     >
       <div class="course-shell">

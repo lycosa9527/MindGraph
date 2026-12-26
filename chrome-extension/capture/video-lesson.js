@@ -481,6 +481,77 @@
     return { ok: false, error };
   }
 
+  /**
+   * Read a stored soundtrack or download and extract one for this page video.
+   * @param {string} pageUrl
+   * @param {string} audioUrl
+   * @param {string} title
+   * @param {string} storePageUrl
+   * @param {(stage: string, extra?: object) => void} [onStage]
+   * @returns {Promise<{ ok: true, blob: Blob } | { ok: false, error: string }>}
+   */
+  async function soundtrackForAudio(pageUrl, audioUrl, title, storePageUrl, onStage) {
+    const report = (stage, extra) => {
+      if (typeof onStage === "function") {
+        onStage(stage, extra);
+      }
+    };
+    const store = global.MindGraphVideoStore;
+    let blob = null;
+    try {
+      const stored = store ? await store.readCurrent() : null;
+      if (stored && stored.audioUrl === audioUrl && stored.blob) {
+        blob = stored.blob;
+      }
+    } catch (err) {
+      console.info("[MindGraph] video store read", err && err.message);
+    }
+    if (!blob) {
+      report("downloading");
+      try {
+        blob = await global.MindGraphVideoFetch.downloadAudio(pageUrl, audioUrl, (received, total, speed) => {
+          report("downloading", { received, total, speed });
+        });
+      } catch (err) {
+        if (err && err.name === "AbortError") {
+          return { ok: false, error: "errFetchTimeout" };
+        }
+        if (err && err.code === "audio_too_large") {
+          return { ok: false, error: "videoLessonTooLarge" };
+        }
+        return { ok: false, error: "videoLessonFailed" };
+      }
+    }
+    if (!blob) {
+      return { ok: false, error: "videoLessonNoAudio" };
+    }
+    report("extracting");
+    try {
+      blob = await global.MindGraphVideoFetch.keepSoundtrack(blob);
+    } catch (err) {
+      const key = err && err.code === "audio_too_large" ? "videoLessonTooLarge" : "videoLessonUnreadable";
+      return { ok: false, error: key };
+    }
+    if (!blob) {
+      return { ok: false, error: "videoLessonNoAudio" };
+    }
+    if (store) {
+      try {
+        await store.saveCurrent({
+          title,
+          pageUrl: storePageUrl,
+          audioUrl,
+          blob,
+          mime: blob.type || "",
+          at: Date.now(),
+        });
+      } catch (err) {
+        console.info("[MindGraph] video store", err && err.message);
+      }
+    }
+    return { ok: true, blob };
+  }
+
   async function beginVideoLesson(tabId) {
     const session = await readSession();
     if (session && session.active === true && session.jobId && !isStale(session)) {
@@ -513,59 +584,26 @@
     }
     const title = probed.title || tab.title || "";
     await publish({ title, pageUrl: tab.url });
-    const store = global.MindGraphVideoStore;
-    let blob = null;
-    try {
-      const stored = store ? await store.readCurrent() : null;
-      if (stored && stored.audioUrl === probed.audioUrl && stored.blob) {
-        blob = stored.blob;
-      }
-    } catch (err) {
-      console.info("[MindGraph] video store read", err && err.message);
-    }
-    if (!blob) {
-      await publish({ active: true, stage: "downloading", error: "" });
-      try {
-        blob = await global.MindGraphVideoFetch.downloadAudio(tab.url, probed.audioUrl, (received, total, speed) => {
-          void publish({ active: true, stage: "downloading", received, total, speed });
-        });
-      } catch (err) {
-        let key = "videoLessonFailed";
-        if (err && err.name === "AbortError") {
-          key = "errFetchTimeout";
-        } else if (err && err.code === "audio_too_large") {
-          key = "videoLessonTooLarge";
+    const soundtrack = await soundtrackForAudio(
+      tab.url,
+      probed.audioUrl,
+      title,
+      probed.pageUrl || tab.url,
+      (stage, extra) => {
+        if (stage === "downloading") {
+          void publish({ active: true, stage: "downloading", error: "", ...(extra || {}) });
+          return;
         }
-        return failActive(key);
-      }
+        if (stage === "extracting") {
+          void publish({ active: true, stage: "extracting", error: "" });
+        }
+      },
+    );
+    if (!soundtrack.ok || !soundtrack.blob) {
+      return failActive(soundtrack.error || "videoLessonNoAudio");
     }
-    if (!blob) {
-      return failActive("videoLessonNoAudio");
-    }
-    await publish({ active: true, stage: "extracting", error: "" });
-    try {
-      blob = await global.MindGraphVideoFetch.keepSoundtrack(blob);
-    } catch (err) {
-      const key = err && err.code === "audio_too_large" ? "videoLessonTooLarge" : "videoLessonUnreadable";
-      return failActive(key);
-    }
-    if (!blob) {
-      return failActive("videoLessonNoAudio");
-    }
-    if (store) {
-      try {
-        await store.saveCurrent({
-          title,
-          pageUrl: probed.pageUrl || tab.url,
-          audioUrl: probed.audioUrl,
-          blob,
-          mime: blob.type || "",
-          at: Date.now(),
-        });
-      } catch (err) {
-        console.info("[MindGraph] video store", err && err.message);
-      }
-    }
+    const blob = soundtrack.blob;
+    const store = global.MindGraphVideoStore;
     await publish({ active: true, stage: "uploading" });
     const language = await promptLanguage();
     const uploaded = await uploadAudio(blob, title, language, settings);
@@ -589,6 +627,10 @@
     }
     lessonRunning = true;
     try {
+      const jobs = global.MindGraphExtensionJobs;
+      if (jobs && typeof jobs.withServiceWorkerKeepAlive === "function") {
+        return await jobs.withServiceWorkerKeepAlive(() => beginVideoLesson(tabId));
+      }
       return await beginVideoLesson(tabId);
     } finally {
       lessonRunning = false;
@@ -645,10 +687,10 @@
     return false;
   }
 
-  MindGraphVideoLesson.STORAGE_KEY = STORAGE_KEY;
   MindGraphVideoLesson.probeTab = probeTab;
   MindGraphVideoLesson.loadSettings = loadSettings;
   MindGraphVideoLesson.promptLanguage = promptLanguage;
+  MindGraphVideoLesson.soundtrackForAudio = soundtrackForAudio;
   MindGraphVideoLesson.uploadAudio = uploadAudio;
   MindGraphVideoLesson.handleRuntimeMessage = handleRuntimeMessage;
   MindGraphVideoLesson.errorKeyForVideo = errorKeyForVideo;

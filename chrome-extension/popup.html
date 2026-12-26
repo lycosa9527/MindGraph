@@ -70,7 +70,22 @@
           <span class="btn-icon-close-glyph" aria-hidden="true">×</span>
         </button>
       </header>
-      <div class="actions">
+      <div class="actions generate-actions">
+        <div id="generate-level" class="generate-level">
+          <button
+            type="button"
+            id="generate-level-trigger"
+            class="generate-level-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="generate-level-list"
+            data-i18n-aria-label="generateLevelAria"
+          >
+            <span id="generate-level-label" class="generate-level-label"></span>
+            <span class="generate-level-caret" aria-hidden="true"></span>
+          </button>
+          <ul id="generate-level-list" class="generate-level-list" role="listbox" hidden></ul>
+        </div>
         <button type="button" id="btn-generate" class="btn btn-primary" data-i18n="btnGenerate"></button>
         <label id="generate-video" class="field-row-checkbox generate-video" for="generate-include-video" hidden>
           <input type="checkbox" id="generate-include-video" />
@@ -354,6 +369,7 @@
     <script src="capture-panel.js"></script>
     <script src="popup-job.js"></script>
     <script src="generate-video-option.js"></script>
+    <script src="generate-audience-level.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

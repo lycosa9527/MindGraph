@@ -498,6 +498,30 @@ describe("extension tab job lock", () => {
     releaseFirst();
     await expect(first).resolves.toEqual({ ok: true, value: "first" });
   });
+
+  it("pings an extension API while a long job is running", async () => {
+    const jobsPath = path.resolve(repoRoot, "chrome-extension/extension-jobs.js");
+    const code = fs.readFileSync(jobsPath, "utf8");
+    const fn = new Function("globalThis", `${code}\nreturn globalThis.MindGraphExtensionJobs;`);
+    const jobs = fn(globalThis);
+    jobs.resetKeepAliveForTests();
+    const pings = [];
+    globalThis.chrome = {
+      runtime: {
+        lastError: null,
+        getPlatformInfo(callback) {
+          pings.push(Date.now());
+          callback({});
+        },
+      },
+    };
+    const result = await jobs.withServiceWorkerKeepAlive(async () => "kept");
+    expect(result).toBe("kept");
+    expect(pings.length).toBeGreaterThan(0);
+    expect(jobs.KEEP_ALIVE_MS).toBeLessThan(30000);
+    jobs.resetKeepAliveForTests();
+    delete globalThis.chrome;
+  });
 });
 
 describe("page content capture helpers", () => {

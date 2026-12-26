@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import CertificationLibraryPage from '@/pages/CertificationLibraryPage.vue'
 import CertificationPage from '@/pages/CertificationPage.vue'
+import TrainingCenterCertificateManagePage from '@/pages/TrainingCenterCertificateManagePage.vue'
 import type {
   CertHome,
   CertLibrary,
@@ -18,8 +19,10 @@ import type { CenterLesson, CenterProgram } from '@/utils/trainingCenterApi'
 const training = vi.hoisted(() => ({
   fetchTrainingProgram: vi.fn(),
   advanceLessonQuiz: vi.fn(),
+  fetchTrainingSettings: vi.fn(),
 }))
 vi.mock('@/utils/trainingCenterApi', () => training)
+vi.mock('@/composables/core/useNotifications', () => ({ useNotifications: () => ({}) }))
 
 const api = vi.hoisted(() => ({
   fetchCertHome: vi.fn(),
@@ -32,6 +35,8 @@ const api = vi.hoisted(() => ({
   fetchCertOverlap: vi.fn(),
   addCertQuestion: vi.fn(),
   retireCertQuestion: vi.fn(),
+  fetchCertificateRecords: vi.fn(),
+  certificateDate: (issuedAt: string) => issuedAt,
 }))
 vi.mock('@/utils/certificationApi', () => api)
 vi.mock('@/composables/core/useLanguage', () => ({
@@ -177,17 +182,23 @@ function library(): CertLibrary {
 
 let app: ReturnType<typeof createApp>
 let root: HTMLElement
-async function mount(admin = false) {
+async function mount(path = '/certification') {
   const router = createRouter({
     history: createMemoryHistory(),
     routes: [
       { path: '/certification', component: CertificationPage },
       { path: '/certification/courses/:lessonId', component: { render: () => null } },
       { path: '/manage', component: CertificationLibraryPage },
+      { path: '/records', component: TrainingCenterCertificateManagePage },
+      {
+        path: '/certificate/:number',
+        name: 'CertificateVerify',
+        component: { render: () => null },
+      },
       { path: '/certification/certificate', component: { render: () => null } },
     ],
   })
-  await router.push(admin ? '/manage' : '/certification')
+  await router.push(path)
   root = document.createElement('div')
   document.body.appendChild(root)
   app = createApp({ render: () => h(RouterView) })
@@ -216,7 +227,7 @@ beforeEach(() => {
   training.fetchTrainingProgram.mockResolvedValue({ courses: [] })
   api.fetchCertHome.mockResolvedValue(home())
   api.startCertAttempt.mockResolvedValue(question())
-  api.fetchCertLibrary.mockResolvedValue(library())
+  api.fetchCertLibrary.mockImplementation(async () => library())
 })
 afterEach(() => {
   app?.unmount()
@@ -271,6 +282,17 @@ describe('lesson quiz directory', () => {
     get('.quiz-course:last-child .course-toggle').click()
     await nextTick()
     expect(directory.querySelector('li')).toBeNull()
+  })
+
+  it('retains an existing score but links to unfinished viewing after a lesson grows', async () => {
+    const data = program()
+    data.courses[0].lessons = [lesson('longer', { video_complete: false, quiz_score: 0 })]
+    training.fetchTrainingProgram.mockResolvedValue(data)
+    await mount()
+    await expandFirstCourse()
+    expect(get('.quiz-score').textContent).toContain('0 / 20')
+    expect(get('.locked a').getAttribute('href')).toBe('/certification/courses/longer')
+    expect(root.querySelector('.quiz-row button')).toBeNull()
   })
 
   it('opens only one inline quiz, refreshes paused progress and updates the score without reloading', async () => {
@@ -369,6 +391,7 @@ describe('assessment', () => {
     await mount()
     expect(get('.course-space').tabIndex).toBe(0)
     expect(get('.facts').textContent).toContain('50')
+    expect(get('.feature').textContent).toContain('trainingCenter.desk.examSource')
     expect(get('.feature').textContent).toMatch(/certification\.lessonDraw.*30.*600.*50/s)
     expect(get('.facts').textContent).toContain('75%')
     expect(get('.facts').textContent).toContain('10')
@@ -497,7 +520,15 @@ describe('assessment', () => {
     expect(root.textContent).toContain('trainingCenter.examPassed')
   })
 
-  it('keeps the quiz directory accessible when the shared exam bank cannot be loaded', async () => {
+  it('retains records and retries an unavailable exam without starting a new sitting', async () => {
+    const data = home()
+    data.certificates.push({
+      number: 'MG-T-0000-00000',
+      issued_at: '2026-01-01T00:00:00Z',
+      title: 'Historical exam',
+      status: 'revoked',
+    })
+    api.fetchCertHome.mockResolvedValueOnce(data)
     api.startCertAttempt.mockRejectedValueOnce(new Error('lesson_bank_unavailable'))
     await mount()
     get('.feature button').click()
@@ -507,6 +538,13 @@ describe('assessment', () => {
       'certification.lessonBankUnavailable'
     )
     expect(root.querySelector('.quiz-directory')).not.toBeNull()
+    expect(get('.records').textContent).toContain('Historical exam')
+    expect(get('.records').textContent).toContain('certification.verifyRevoked')
+    expect(get('.feature').textContent).not.toContain('certification.lessonDraw')
+    get('.blocked button').click()
+    await settle()
+    expect(api.startCertAttempt).toHaveBeenCalledOnce()
+    expect(get('.feature').textContent).toContain('certification.start')
   })
 
   it('retries a failed initial fetch and never unlocks on an unresolved resume', async () => {
@@ -524,10 +562,44 @@ describe('assessment', () => {
 })
 
 describe('assessment management', () => {
+  it('keeps issued records accessible when the certificate design cannot load', async () => {
+    training.fetchTrainingSettings.mockRejectedValueOnce(new Error('offline'))
+    api.fetchCertificateRecords.mockResolvedValueOnce({
+      total: 1,
+      items: [
+        {
+          number: 'MG-T-0000-00000',
+          issued_at: '2026-01-01T00:00:00Z',
+          holder_name: 'Teacher',
+          title: 'Historical exam',
+          status: 'active',
+        },
+      ],
+    })
+    await mount('/records')
+    expect(get('[role=alert]').textContent).toContain('trainingCenter.loadFailed')
+    expect(get('.records a').getAttribute('href')).toBe('/certificate/MG-T-0000-00000')
+    expect(get('.records .revoke').disabled).toBe(false)
+  })
+
+  it('clears stale bank readiness on a failed sample and can recheck without saving', async () => {
+    api.fetchCertOverlap.mockRejectedValueOnce(new Error('lesson_bank_unavailable'))
+    await mount('/manage')
+    get('.blueprint .outline-action').click()
+    await settle()
+    expect(get('.readiness').textContent).toContain('certification.lessonBankUnavailable')
+    expect(get('.capacity').textContent).not.toContain('certification.lessonDraw')
+    get('.blueprint .outline-action').click()
+    await settle()
+    expect(api.fetchCertLibrary).toHaveBeenCalledTimes(2)
+    expect(api.saveCertBlueprint).not.toHaveBeenCalled()
+    expect(get('.readiness').textContent).toContain('certification.ready')
+  })
+
   it('shows the fixed lesson draw and saves only the pass mark and timer', async () => {
     api.fetchCertLibrary.mockRejectedValueOnce(new Error('offline'))
     api.fetchCertOverlap.mockResolvedValue({ draws: 12, max_shared: 6, paper_size: 50 })
-    await mount(true)
+    await mount('/manage')
     expect(root.querySelector('form')).toBeNull()
     get('[role=alert] button').click()
     await settle()
@@ -551,7 +623,7 @@ describe('assessment management', () => {
   })
 
   it('lets a manager check both languages and the correct option before retiring a question', async () => {
-    await mount(true)
+    await mount('/manage')
     fill('input[type=search]', 'question 1 on theory')
     await nextTick()
     expect(root.querySelectorAll('.bank li')).toHaveLength(1)
@@ -563,7 +635,7 @@ describe('assessment management', () => {
   })
 
   it('filters by family and confirms retirement without losing draft settings', async () => {
-    await mount(true)
+    await mount('/manage')
     expect(root.querySelectorAll('.bank li')).toHaveLength(6)
     fill('[name=pass_percent]', '90')
     fill('input[type=search]', 'platform-1')
@@ -582,7 +654,7 @@ describe('assessment management', () => {
     api.addCertQuestion
       .mockRejectedValueOnce(new Error('bad_question'))
       .mockResolvedValueOnce({ id: 'new' })
-    await mount(true)
+    await mount('/manage')
     get('.bank header button').click()
     await nextTick()
     expect(root.querySelector('[name=correct]:checked')).toBeNull()

@@ -60,6 +60,7 @@ describe('quick access remote', () => {
       'advancedDiagramCards'
     )
     expect(isLandingDiagramComingSoon('concept_map')).toBe(true)
+    expect(readSrc('src/config/landingQuickAccess.ts')).toContain('getFeatureConceptMap')
     expect(isLandingDiagramComingSoon('mindmap')).toBe(false)
     expect(readSrc('src/components/mindgraph/InternationalLanding.vue')).toContain(
       'landing.diagramGrid.comingSoon'

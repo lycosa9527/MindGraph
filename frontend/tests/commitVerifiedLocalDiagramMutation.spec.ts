@@ -5,6 +5,7 @@ import { createPinia, setActivePinia } from 'pinia'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { applyVoiceDiagramAddNodes } from '@/composables/editor/diagramVoiceMutations'
 import {
   commitVerifiedLocalDiagramMutation,
   verifySubgraphChildTextsPresent,
@@ -14,6 +15,10 @@ import { useDiagramStore } from '@/stores/diagram'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useUIStore } from '@/stores/ui'
 import { captureDiagramFingerprint } from '@/utils/diagramEditVerify'
+
+vi.mock('@/composables/kitty/kittyDiagramEditFeedback', () => ({
+  reportKittyDiagramEditFailure: vi.fn(),
+}))
 
 function stubMatchMedia(): void {
   vi.stubGlobal(
@@ -77,7 +82,7 @@ describe('commitVerifiedLocalDiagramMutation', () => {
     expect(verifySubgraphChildTextsPresent(evidence, ['Missing']).ok).toBe(false)
   })
 
-  it('rolls back Pinia when Hub persist fails', async () => {
+  it('keeps Pinia when Hub persist fails after a verified paint', async () => {
     const store = useDiagramStore()
     store.loadFromSpec(
       {
@@ -87,7 +92,6 @@ describe('commitVerifiedLocalDiagramMutation', () => {
       },
       'mindmap'
     )
-    const beforeCount = store.data?.nodes?.length ?? 0
 
     vi.spyOn(hubPersistModule, 'persistVerifiedDiagramToHub').mockResolvedValue({
       ok: false,
@@ -95,7 +99,7 @@ describe('commitVerifiedLocalDiagramMutation', () => {
     })
 
     const result = await commitVerifiedLocalDiagramMutation({
-      apply: () => store.pasteMindMapClipboardBranches('branch-r-1-0', [{ text: 'Brush' }], 'test'),
+      apply: () => applyVoiceDiagramAddNodes(store, [{ text: 'Brush' }]) > 0,
       mutationId: 'mut-ac-1',
       verify: (_b, after) => verifySubgraphChildTextsPresent(after, ['Brush']),
       hubPersist: {
@@ -112,10 +116,9 @@ describe('commitVerifiedLocalDiagramMutation', () => {
       requireHubPersist: true,
     })
 
-    expect(result.verified).toBe(false)
+    expect(result.verified).toBe(true)
     expect(result.hubPersistOk).toBe(false)
-    expect(store.data?.nodes?.some((n) => n.text === 'Brush')).toBe(false)
-    expect(store.data?.nodes?.length).toBe(beforeCount)
+    expect(store.data?.nodes?.some((n) => n.text === 'Brush')).toBe(true)
   })
 
   it('keeps Pinia when Hub persist succeeds', async () => {
@@ -135,7 +138,7 @@ describe('commitVerifiedLocalDiagramMutation', () => {
     })
 
     const result = await commitVerifiedLocalDiagramMutation({
-      apply: () => store.pasteMindMapClipboardBranches('branch-r-1-0', [{ text: 'Brush' }], 'test'),
+      apply: () => applyVoiceDiagramAddNodes(store, [{ text: 'Brush' }]) > 0,
       mutationId: 'mut-ac-2',
       verify: (_b, after) => verifySubgraphChildTextsPresent(after, ['Brush']),
       hubPersist: {

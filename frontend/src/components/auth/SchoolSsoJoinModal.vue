@@ -11,7 +11,11 @@ import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassCard from '@/components/common/SwissGlassCard.vue'
 import { useLanguage } from '@/composables'
 import { useNotifications } from '@/composables/core/useNotifications'
-import { type SchoolSsoJoin, schoolSsoJoinJumpUrl } from '@/utils/schoolSsoPortal'
+import {
+  type SchoolSsoJoin,
+  schoolSsoJoinCallbackUrl,
+  schoolSsoJoinJumpUrl,
+} from '@/utils/schoolSsoPortal'
 
 const visible = defineModel<boolean>({ required: true })
 
@@ -25,13 +29,13 @@ const notify = useNotifications()
 const showConsult = ref(false)
 
 const jumpUrl = computed(() => schoolSsoJoinJumpUrl(props.join, props.origin))
+const callbackUrl = computed(() => schoolSsoJoinCallbackUrl(props.join, props.origin))
 const wecomSrc = computed(() => (props.join.wecom_qr_url || '').trim() || wecomCsQr)
 const mpSrc = computed(() => (props.join.mp_qr_url || '').trim() || wechatMpQr)
 const titleKey = computed(() => props.join.name_key || 'auth.schoolSso.joinUs')
 const hintKey = computed(() => props.join.hint_key || 'auth.schoolSso.joinHint')
 
-async function copyJumpUrl(): Promise<void> {
-  const value = jumpUrl.value
+async function copyUrl(value: string): Promise<void> {
   if (!value) {
     return
   }
@@ -64,13 +68,29 @@ async function copyJumpUrl(): Promise<void> {
         class="school-sso-join__url"
       >
         <p class="school-sso-join__label">
-          <I18nText k="auth.schoolSso.jumpUrlLabel" />
+          <I18nText k="auth.schoolSso.startUrlLabel" />
         </p>
         <code class="school-sso-join__code">{{ jumpUrl }}</code>
         <button
           type="button"
           class="school-sso-join__copy"
-          @click="copyJumpUrl"
+          @click="copyUrl(jumpUrl)"
+        >
+          <I18nText k="auth.schoolSso.copy" />
+        </button>
+      </div>
+      <div
+        v-if="callbackUrl"
+        class="school-sso-join__url"
+      >
+        <p class="school-sso-join__label">
+          <I18nText k="auth.schoolSso.callbackUrlLabel" />
+        </p>
+        <code class="school-sso-join__code">{{ callbackUrl }}</code>
+        <button
+          type="button"
+          class="school-sso-join__copy"
+          @click="copyUrl(callbackUrl)"
         >
           <I18nText k="auth.schoolSso.copy" />
         </button>

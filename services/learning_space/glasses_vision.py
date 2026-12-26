@@ -16,6 +16,7 @@ import httpx2
 from agents.core.agent_utils import extract_json_from_response
 from config.dashscope_urls import build_dashscope_headers
 from config.settings import config
+from services.features.media_usage import note_knowledge_ocr_call
 from services.knowledge.document_ocr import parse_dashscope_multimodal_text
 from services.knowledge.vision_mindmap import sanitize_mindmap_spec
 from services.showcase.diagram_structure_outline import build_diagram_structure_outline
@@ -131,4 +132,5 @@ def dashscope_read_learning_sheet(
         response = client.post(url, headers=headers, json=payload)
         response.raise_for_status()
         result = response.json()
+    note_knowledge_ocr_call()
     return parse_learning_sheet_read(parse_dashscope_multimodal_text(result))

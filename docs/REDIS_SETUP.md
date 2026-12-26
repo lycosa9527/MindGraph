@@ -1,5 +1,7 @@
 # Redis Setup Guide for Ubuntu
 
+**English** · [中文](zh/REDIS_SETUP.md)
+
 ## Version expectations (MindGraph)
 
 Development and production are both on **Redis 8.6** (8.4+ is still a reasonable upgrade from older distros, but 8.6 is what we run and test against). The token-usage stream uses **XADD** with **IDMPAUTO** on 8.6, which requires a current **Python** client:

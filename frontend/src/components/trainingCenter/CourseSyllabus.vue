@@ -19,7 +19,8 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ open: [id: string]; seek: [ms: number] }>()
 const { t } = useLanguage()
-const done = computed(() => props.lessons.filter((item) => item.complete).length)
+const released = computed(() => props.lessons.filter((item) => item.status === 'published'))
+const done = computed(() => released.value.filter((item) => item.complete).length)
 const percentages = computed(() => props.lessons.map(lessonPercent))
 const lectureTimes = computed(() => {
   const times = new Map<string, number>()
@@ -66,10 +67,13 @@ watch(
   >
     <header>
       <h2><I18nText k="trainingCenter.outlineTab" /></h2>
-      <span class="count">
+      <span
+        v-if="released.length"
+        class="count"
+      >
         <I18nText
           k="trainingCenter.progress"
-          :params="{ done, total: lessons.length }"
+          :params="{ done, total: released.length }"
         />
       </span>
     </header>

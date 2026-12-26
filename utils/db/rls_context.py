@@ -24,6 +24,7 @@ from sqlalchemy.orm import Session
 
 from config.db_sessions import open_async_session, open_sync_session
 from config.settings import config
+from services.admin.db_restore_gate import raise_if_db_restore_in_progress
 from utils.db.rls_context_from_actor import (
     build_from_admin_scope_kwargs,
     build_from_user_kwargs,
@@ -257,6 +258,7 @@ def register_rls_listeners(async_engine: Any, sync_engine: Any) -> None:
 @asynccontextmanager
 async def rls_async_session(ctx: RlsContext) -> AsyncIterator[AsyncSession]:
     """Open async DB session with RLS context for direct-session code paths."""
+    raise_if_db_restore_in_progress()
     token = set_rls_context(ctx)
     try:
         async with open_async_session() as session:
@@ -269,6 +271,7 @@ async def rls_async_session(ctx: RlsContext) -> AsyncIterator[AsyncSession]:
 @contextmanager
 def rls_sync_session(ctx: RlsContext) -> Iterator[Session]:
     """Rls sync session."""
+    raise_if_db_restore_in_progress()
     token = set_rls_context(ctx)
     try:
         session = open_sync_session()

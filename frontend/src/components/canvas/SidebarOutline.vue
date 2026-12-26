@@ -14,7 +14,6 @@ import { eventBus } from '@/composables/core/useEventBus'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { setNodeExplainOutlineEditing } from '@/composables/mindMap/nodeExplainEditGate'
 import { useMindMapBranchNumbering } from '@/composables/mindMap/useMindMapBranchNumbering'
-import { useMindMapMultiLinePaste } from '@/composables/mindMap/useMindMapMultiLinePaste'
 import { useMindMapOutlineDrag } from '@/composables/mindMap/useMindMapOutlineDrag'
 import { useMindMapOutlineMirror } from '@/composables/mindMap/useMindMapOutlineMirror'
 import { type InsertLabel, diagramInsertLabel } from '@/diagramBilingual/insertLabel'
@@ -50,10 +49,6 @@ const editingNodeId = ref<string | null>(null)
 const editDraft = ref('')
 const editInputRef = ref<HTMLInputElement | null>(null)
 const rowRefs = ref(new Map<string, HTMLElement>())
-
-const { handlePaste: handleMindMapMultiLinePaste } = useMindMapMultiLinePaste({
-  isBlocked: () => editingNodeId.value !== null,
-})
 
 const { outlineTree, focusNodeFromOutline, toggleOutlineBranch, isOutlineBranchCollapsed } =
   useMindMapOutlineMirror({
@@ -236,10 +231,7 @@ function showActions(nodeId: string): boolean {
       @close="handleClose"
     />
 
-    <div
-      class="sidebar-outline__scroll min-h-0 flex-1 overflow-y-auto bg-white py-2 pr-2"
-      @paste.capture="handleMindMapMultiLinePaste"
-    >
+    <div class="sidebar-outline__scroll min-h-0 flex-1 overflow-y-auto bg-white py-2 pr-2">
       <ul
         v-if="visibleRows.length"
         class="m-0 flex list-none flex-col p-0"

@@ -3,7 +3,8 @@
  * Text-only maps retain clear loader columns. An image node uses the larger of the
  * DOM box and the text box plus the shared image frame, then columns restack.
  */
-import { DEFAULT_COLUMN_SPACING, DEFAULT_PADDING } from '@/composables/diagrams/layoutConfig'
+import { DEFAULT_PADDING } from '@/composables/diagrams/layoutConfig'
+import { readDoubleBubbleMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import type { DiagramNode, MindMapAdornmentsByPath } from '@/types'
 import {
   DOUBLE_BUBBLE_LEFT_TOPIC_ID,
@@ -24,9 +25,6 @@ import {
   doubleBubbleTopicWidth,
   expandDoubleBubbleNodesForIcons,
 } from './doubleBubbleMap'
-
-const SIM_GAP = 12
-const DIFF_GAP = 10
 
 type Box = { width: number; height: number }
 
@@ -168,10 +166,14 @@ function layoutMeasuredDoubleBubble(
     leftTopic ? (boxes.get(leftTopic.id)?.height ?? 0) : 0,
     rightTopic ? (boxes.get(rightTopic.id)?.height ?? 0) : 0
   )
+  const layout = readDoubleBubbleMapLayout()
+  const simGap = layout.similarityGap
+  const diffGap = layout.differenceGap
+  const columnSpacing = layout.columnSpacing
   const maxCol = Math.max(
-    columnHeight(leftBoxes, DIFF_GAP),
-    columnHeight(simBoxes, SIM_GAP),
-    columnHeight(rightBoxes, DIFF_GAP),
+    columnHeight(leftBoxes, diffGap),
+    columnHeight(simBoxes, simGap),
+    columnHeight(rightBoxes, diffGap),
     topicH
   )
   const centerY = maxCol / 2 + DEFAULT_PADDING
@@ -180,10 +182,10 @@ function layoutMeasuredDoubleBubble(
   const placed = new Map<string, DiagramNode>()
 
   if (leftDiffs.length > 0) {
-    for (const node of placeColumn(leftDiffs, boxes, cursor, leftW, centerY, DIFF_GAP, 'right')) {
+    for (const node of placeColumn(leftDiffs, boxes, cursor, leftW, centerY, diffGap, 'right')) {
       placed.set(node.id, node)
     }
-    cursor += leftW + DEFAULT_COLUMN_SPACING
+    cursor += leftW + columnSpacing
   }
 
   if (leftTopic) {
@@ -192,14 +194,14 @@ function layoutMeasuredDoubleBubble(
       ...leftTopic,
       position: { x: Math.round(cursor), y: Math.round(centerY - box.height / 2) },
     })
-    cursor += box.width + DEFAULT_COLUMN_SPACING
+    cursor += box.width + columnSpacing
   }
 
   if (similarities.length > 0) {
-    for (const node of placeColumn(similarities, boxes, cursor, simW, centerY, SIM_GAP, 'center')) {
+    for (const node of placeColumn(similarities, boxes, cursor, simW, centerY, simGap, 'center')) {
       placed.set(node.id, node)
     }
-    cursor += simW + DEFAULT_COLUMN_SPACING
+    cursor += simW + columnSpacing
   }
 
   if (rightTopic) {
@@ -208,11 +210,11 @@ function layoutMeasuredDoubleBubble(
       ...rightTopic,
       position: { x: Math.round(cursor), y: Math.round(centerY - box.height / 2) },
     })
-    cursor += box.width + DEFAULT_COLUMN_SPACING
+    cursor += box.width + columnSpacing
   }
 
   if (rightDiffs.length > 0) {
-    for (const node of placeColumn(rightDiffs, boxes, cursor, rightW, centerY, DIFF_GAP, 'left')) {
+    for (const node of placeColumn(rightDiffs, boxes, cursor, rightW, centerY, diffGap, 'left')) {
       placed.set(node.id, node)
     }
   }

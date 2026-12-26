@@ -1,11 +1,13 @@
 # MindGraph API Reference
 
+**English** · [中文](zh/API_REFERENCE.md)
+
 ## Overview
 
 MindGraph provides a RESTful API for generating AI-powered data visualizations from natural language prompts. The API features intelligent LLM-based classification, supports 10 diagram types, and provides both interactive graph generation and direct PNG export.
 
 **Base URL**: `https://www.mindspringedu.com` (or your deployed server URL)  
-**App version**: 5.180.212
+**App version**: 5.180.299
 **Architecture**: FastAPI with LLM classification
 
 **Key Features**:
@@ -424,7 +426,7 @@ POST /api/export_png
 
 ### 7. Health Check
 
-Returns application status and version information.
+Use `/status` for liveness, `/health` for version information, and authenticated `/health/all` for diagnostics.
 
 ```http
 GET /health
@@ -441,15 +443,10 @@ GET /status
 }
 ```
 
-**`/status` Response (with metrics):**
+**`/status` Response:**
 ```json
 {
-  "status": "running",
-  "framework": "FastAPI",
-  "version": "4.12.0",
-  "uptime_seconds": 3600.5,
-  "memory_percent": 45.2,
-  "timestamp": 1642012345.678
+  "status": "ok"
 }
 ```
 
@@ -734,7 +731,7 @@ POST /api/export_png
 
 ### 8. Health Check
 
-Returns application status and version information.
+Use `/status` for liveness, `/health` for version information, and authenticated `/health/all` for diagnostics.
 
 ```http
 GET /health
@@ -751,15 +748,10 @@ GET /status
 }
 ```
 
-**`/status` Response (with metrics):**
+**`/status` Response:**
 ```json
 {
-  "status": "running",
-  "framework": "FastAPI",
-  "version": "4.12.0",
-  "uptime_seconds": 3600.5,
-  "memory_percent": 45.2,
-  "timestamp": 1642012345.678
+  "status": "ok"
 }
 ```
 

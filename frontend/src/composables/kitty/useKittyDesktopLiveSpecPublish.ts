@@ -4,6 +4,7 @@
  */
 import { type ComputedRef, type Ref, watch } from 'vue'
 
+import { isThinkingMapDiagramType } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import { getKittyDiagramContentFingerprint } from '@/composables/kitty/kittyDiagramFingerprint'
 import { useDiagramStore } from '@/stores/diagram'
 import { useLLMResultsStore } from '@/stores/llmResults'
@@ -40,6 +41,8 @@ export function useKittyDesktopLiveSpecPublish(options: {
       }
       if (isMindMapDiagramType(diagramType)) {
         attachMindMapLiveSpecExtras(diagramData, data as Record<string, unknown>)
+      } else if (isThinkingMapDiagramType(diagramType) && data._diagram_layout) {
+        diagramData._diagram_layout = data._diagram_layout
       }
       const res = await fetch(`/api/kitty/live_context/${encodeURIComponent(scope)}`, {
         method: 'PUT',

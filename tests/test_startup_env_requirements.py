@@ -83,7 +83,7 @@ def test_mindmate_template_prefix_blocks(monkeypatch: pytest.MonkeyPatch) -> Non
     joined = "\n".join(gaps[0].lines)
     assert "dev_yourname" in gaps[0].lines[0]
     assert "MINDMATE_DIFY_USER_PREFIX=dev_yourname" not in joined
-    assert "MINDMATE_DIFY_USER_PREFIX=dev_roy" in joined
+    assert "MINDMATE_DIFY_USER_PREFIX=dev_alice" in joined
 
 
 def test_feature_flags_name_the_missing_keys(monkeypatch: pytest.MonkeyPatch) -> None:

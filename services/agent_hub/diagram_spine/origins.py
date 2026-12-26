@@ -18,6 +18,7 @@ class DiagramCommandOrigin(str, Enum):
     WORKSHOP = "workshop"
     DINGTALK = "dingtalk"
     API = "api"
+    WORKBUDDY = "workbuddy"
 
 
 _registered_adapters: List[str] = []

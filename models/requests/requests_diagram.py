@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Literal, Optional
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from services.knowledge.doc_summary_limits import DOC_SUMMARY_MAX_INPUT_CHARS
+from services.utils.ai_content_level import DEFAULT_AI_CONTENT_LEVEL, is_valid_ai_content_level
 from utils.prompt_output_languages import is_prompt_output_language, prompt_output_language_code
 
 from ..common import DiagramType, LLMModel
@@ -393,12 +394,28 @@ class WebContentGenerateRequest(BaseModel):
         max_length=40,
         description="Open canvas type. Omitted requests still generate a mind map.",
     )
+    ai_content_level: str = Field(
+        default=DEFAULT_AI_CONTENT_LEVEL,
+        max_length=32,
+        description="Mind-map 专业程度 id (general…expert). Default general matches canvas.",
+    )
 
     @field_validator("language")
     @classmethod
     def validate_web_content_language(cls, value: str) -> str:
         """Reject unknown generation language codes."""
         return _validate_prompt_output_language(value)
+
+    @field_validator("ai_content_level")
+    @classmethod
+    def validate_web_content_ai_content_level(cls, value: str) -> str:
+        """Accept a known 专业程度 id; blank stays the canvas default."""
+        stripped = (value or "").strip().lower()
+        if not stripped:
+            return DEFAULT_AI_CONTENT_LEVEL
+        if not is_valid_ai_content_level(stripped):
+            raise ValueError("ai_content_level must be a supported 专业程度 id")
+        return stripped
 
     model_config = ConfigDict(
         json_schema_extra={

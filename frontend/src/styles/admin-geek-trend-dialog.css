@@ -1,0 +1,120 @@
+/**
+ * Dashboard / org token trend dialogs — same geek chrome as the school token modal.
+ */
+@import './admin-mindbot-swiss-dialog-chrome.css';
+@import './admin-school-modal-content.css';
+
+.admin-geek-trend-dialog.el-dialog {
+  width: min(720px, 94vw) !important;
+  max-width: 100%;
+}
+
+.admin-geek-trend-dialog.admin-user-trend-dialog.el-dialog {
+  width: min(760px, 94vw) !important;
+}
+
+.admin-geek-trend-dialog .mindbot-config-body {
+  padding: 0.85rem 1rem 1rem;
+}
+
+.admin-geek-trend-dialog .admin-geek-trend-dialog__empty,
+.admin-geek-trend-dialog .admin-geek-trend-dialog__loading {
+  color: var(--geek-dim, #cbd5e1);
+}
+
+.admin-geek-trend-dialog .school-token-tab .swiss-stat-card {
+  --swiss-ink: #f1f5f9;
+  --swiss-muted: #a8b7c9;
+  --swiss-border: rgba(34, 211, 238, 0.22);
+  --swiss-border-strong: rgba(34, 211, 238, 0.32);
+  --swiss-surface: rgba(15, 23, 42, 0.72);
+  --swiss-inset: rgba(2, 6, 23, 0.55);
+  --swiss-hover: rgba(30, 41, 59, 0.55);
+}
+
+.admin-geek-trend-dialog .mindbot-swiss-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+.admin-geek-trend-dialog .mindbot-swiss-footer__close {
+  min-width: 5.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 2px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  font-family: var(--geek-ulog-font);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.admin-geek-trend-dialog .mindbot-swiss-footer__close:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  color: #f8fafc;
+}
+
+.admin-geek-trend-dialog .admin-user-trend-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.admin-geek-trend-dialog .admin-swiss-segmented {
+  border-radius: 2px;
+  border-color: rgba(34, 211, 238, 0.28);
+  background: rgba(2, 6, 23, 0.55);
+}
+
+.admin-geek-trend-dialog .admin-swiss-segment {
+  color: #cbd5e1;
+}
+
+.admin-geek-trend-dialog .admin-swiss-segment:hover:not(.is-active) {
+  background: rgba(30, 41, 59, 0.7);
+  color: #f1f5f9;
+}
+
+.admin-geek-trend-dialog .admin-swiss-segment.is-active {
+  background: rgba(34, 211, 238, 0.16);
+  color: #f8fafc;
+}
+
+html.dark .admin-geek-trend-dialog .admin-swiss-segment.is-active {
+  background: rgba(34, 211, 238, 0.16);
+  color: #f8fafc;
+}
+
+.admin-geek-trend-dialog .user-activity-tab-notice {
+  color: #a8b7c9;
+}
+
+.admin-geek-trend-dialog .user-activity-tab table {
+  color: #e2e8f0;
+}
+
+.admin-geek-trend-dialog .user-activity-tab thead tr,
+.admin-geek-trend-dialog .user-activity-tab tbody tr {
+  border-color: rgba(34, 211, 238, 0.18);
+}
+
+.admin-geek-trend-dialog .user-activity-tab th,
+.admin-geek-trend-dialog .user-activity-tab td {
+  color: #cbd5e1;
+}
+
+.admin-geek-trend-dialog .user-activity-tab .rounded-full {
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+}
+
+.admin-geek-trend-dialog .user-activity-tab .text-gray-500,
+.admin-geek-trend-dialog .user-activity-tab .text-gray-600,
+.admin-geek-trend-dialog .user-activity-tab .text-gray-800 {
+  color: #cbd5e1;
+}

@@ -13,10 +13,9 @@ import {
   DEFAULT_CENTER_X,
   DEFAULT_PADDING,
   NODE_MIN_DIMENSIONS,
-  TREE_MAP_CATEGORY_SPACING,
   TREE_MAP_CATEGORY_TO_LEAF_GAP,
-  TREE_MAP_LEAF_SPACING,
 } from '@/composables/diagrams/layoutConfig'
+import { readTreeMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import type { Connection, DiagramNode, MindMapAdornmentsByPath } from '@/types'
 import { measuredBoxExtent } from '@/utils/measuredBoxExtent'
 import { textWithIconAdornment } from '@/utils/mindMapAdornments'
@@ -87,7 +86,7 @@ function placeTreeMapColumns(
 ): TreeMapColumnPlacement[] {
   const totalCategoriesWidth =
     groups.reduce((sum, group) => sum + group.maxWidth, 0) +
-    Math.max(0, groups.length - 1) * TREE_MAP_CATEGORY_SPACING
+    Math.max(0, groups.length - 1) * readTreeMapLayout().columnGap
   let columnLeft = DEFAULT_CENTER_X - totalCategoriesWidth / 2
   return groups.map((dims) => {
     const groupCenterX = columnLeft + dims.maxWidth / 2
@@ -96,10 +95,10 @@ function placeTreeMapColumns(
       const position = { x: groupCenterX - leafWidth / 2, y: leafY }
       leafY +=
         (dims.leafHeights[leafIndex] ?? NODE_MIN_DIMENSIONS.branch.minHeight) +
-        TREE_MAP_LEAF_SPACING
+        readTreeMapLayout().leafGap
       return position
     })
-    columnLeft += dims.maxWidth + TREE_MAP_CATEGORY_SPACING
+    columnLeft += dims.maxWidth + readTreeMapLayout().columnGap
     return { categoryX: groupCenterX - dims.categoryWidth / 2, leaves }
   })
 }

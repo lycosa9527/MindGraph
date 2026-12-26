@@ -59,6 +59,7 @@ langchain-core>=1.8.5
 langchain-openai>=1.8.5
 langgraph>=1.2.25
 langgraph-checkpoint>=4.3.2
+agentscope==2.0.13  # Embedded interactive teaching page agent
 dashscope>=2.1.4,<3  # SDK major. Chat, vision, and transcription call DashScope through httpx2.
 silero-vad-lite==0.4.0  # Local streaming speech detection for clip editing; bundled CPU model
 opencc-python-reimplemented>=0.1.7  # Simplified vs Traditional detection for thinking-mode language policy

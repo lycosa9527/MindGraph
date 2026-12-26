@@ -6,15 +6,11 @@ import {
   DEFAULT_CENTER_X,
   DEFAULT_CENTER_Y,
   DEFAULT_NODE_HEIGHT,
-  DEFAULT_NODE_WIDTH,
-  DEFAULT_SIDE_SPACING,
-  DEFAULT_VERTICAL_SPACING,
-  MULTI_FLOW_FLOW_NODE_LABEL_MAX_WIDTH,
   MULTI_FLOW_MAP_TOPIC_WIDTH,
   MULTI_FLOW_TOPIC_FONT_SIZE,
-  MULTI_FLOW_TOPIC_LABEL_MAX_WIDTH,
   MULTI_FLOW_TOPIC_PADDING_X,
 } from '@/composables/diagrams/layoutConfig'
+import { readMultiFlowMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { heightWithSecondaryLine, secondaryFontSize } from '@/diagramBilingual/measure'
 import type { Connection, DiagramNode, MindMapAdornmentsByPath } from '@/types'
 import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
@@ -59,7 +55,7 @@ export function estimateMultiFlowTopicWidth(
   const innerForLayout = measureThinkingMapLabelBlockPx(
     text,
     fs,
-    MULTI_FLOW_TOPIC_LABEL_MAX_WIDTH,
+    readMultiFlowMapLayout().eventWrap,
     { fontWeight: isBold ? 'bold' : 'normal', fontFamily }
   ).width
   return Math.max(
@@ -93,7 +89,7 @@ function computeFlowNodeWidth(node: DiagramNode, adornments: MindMapAdornmentsBy
   const innerForLayout = measureThinkingMapLabelBlockPx(
     textWithIconAdornment(learningSheetLayoutText(node), adornments[node.id]),
     fs,
-    MULTI_FLOW_FLOW_NODE_LABEL_MAX_WIDTH,
+    readMultiFlowMapLayout().causeEffectWrap,
     measureOpts
   ).width
   const gloss = learningSheetLayoutSecondary(node).trim()
@@ -101,12 +97,12 @@ function computeFlowNodeWidth(node: DiagramNode, adornments: MindMapAdornmentsBy
     ? measureThinkingMapLabelBlockPx(
         gloss,
         secondaryFontSize(fs),
-        MULTI_FLOW_FLOW_NODE_LABEL_MAX_WIDTH,
+        readMultiFlowMapLayout().causeEffectWrap,
         measureOpts
       ).width
     : 0
   const inner = Math.max(innerForLayout, glossWidth)
-  return Math.max(DEFAULT_NODE_WIDTH, Math.ceil(inner + FLOW_NODE_PADDING_X))
+  return Math.max(readMultiFlowMapLayout().columnMinWidth, Math.ceil(inner + FLOW_NODE_PADDING_X))
 }
 
 /**
@@ -146,9 +142,10 @@ export function recalculateMultiFlowMapLayout(
   // Layout constants
   const centerX = DEFAULT_CENTER_X
   const centerY = DEFAULT_CENTER_Y
-  const sideSpacing = DEFAULT_SIDE_SPACING
-  const nodeWidth = DEFAULT_NODE_WIDTH
-  const verticalGap = DEFAULT_VERTICAL_SPACING - 40 // 20px gap between nodes
+  const layout = readMultiFlowMapLayout()
+  const sideSpacing = layout.sideSpacing
+  const nodeWidth = layout.columnMinWidth
+  const verticalGap = layout.verticalGap
 
   const nodeById = new Map(nodes.map((node) => [node.id, node]))
   const getH = (id: string): number => {
@@ -176,7 +173,7 @@ export function recalculateMultiFlowMapLayout(
         measureThinkingMapLabelBlockPx(
           eventSecondary,
           secondaryFontSize(topicFontSize),
-          MULTI_FLOW_TOPIC_LABEL_MAX_WIDTH,
+          readMultiFlowMapLayout().eventWrap,
           {
             fontWeight: 'normal',
             fontFamily: eventNode?.style?.fontFamily ?? DIAGRAM_NODE_FONT_STACK,

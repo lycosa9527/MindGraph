@@ -25,19 +25,15 @@ def is_canvas_owner_session(session: dict[str, Any]) -> bool:
     return lane != "mobile"
 
 
-def find_canvas_owner_websocket(
+def find_canvas_owner_binding(
     user_id: int,
     diagram_scope: str,
-) -> Optional[WebSocket]:
-    """
-    Return the desktop canvas-owner WebSocket for ``user_id`` + ``diagram_scope``.
-
-    Mobile ingress sessions are never returned — they are mic+chat only.
-    """
+) -> Optional[tuple[str, dict[str, Any], WebSocket]]:
+    """Return ``(voice_session_id, session, websocket)`` for the desktop owner."""
     scope = str(diagram_scope or "").strip()
     if not scope:
         return None
-    for _sid, sess in list(voice_sessions.items()):
+    for sid, sess in list(voice_sessions.items()):
         if not isinstance(sess, dict):
             continue
         if str(sess.get("diagram_session_id") or "").strip() != scope:
@@ -56,8 +52,23 @@ def find_canvas_owner_websocket(
         ws = sess.get("_client_websocket")
         if ws is None:
             continue
-        return ws
+        return str(sid), sess, ws
     return None
+
+
+def find_canvas_owner_websocket(
+    user_id: int,
+    diagram_scope: str,
+) -> Optional[WebSocket]:
+    """
+    Return the desktop canvas-owner WebSocket for ``user_id`` + ``diagram_scope``.
+
+    Mobile ingress sessions are never returned — they are mic+chat only.
+    """
+    binding = find_canvas_owner_binding(user_id, diagram_scope)
+    if binding is None:
+        return None
+    return binding[2]
 
 
 async def canvas_owner_available(user_id: int, diagram_scope: str) -> bool:

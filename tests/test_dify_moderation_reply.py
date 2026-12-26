@@ -124,6 +124,14 @@ async def test_seminar_rewrites_dify_moderation_preset() -> None:
             "services.features.mindmate_seminar.dify_stream.org_cache.get_by_id",
             AsyncMock(return_value=None),
         ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.seminar_mindmate_budget_error",
+            AsyncMock(return_value=None),
+        ),
+        patch(
+            "services.features.mindmate_seminar.dify_stream.record_seminar_mindmate_usage",
+            AsyncMock(),
+        ),
     ):
         mgr = MagicMock()
         saved = MagicMock()

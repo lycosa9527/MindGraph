@@ -23,6 +23,7 @@ from models.domain.knowledge_space import (
     KnowledgeDocument,
     KnowledgeSpace,
 )
+from models.domain.library_course_resources import LibraryCourseResource
 from models.domain.mindmate_export_job import MindmateExportJob
 from models.domain.mindmate_seminar import MindmateSeminarBackgroundFile, MindmateSeminarSession
 from models.domain.school_zone import SharedDiagram
@@ -43,6 +44,7 @@ SQL_FIELDS = (
     "workshop_bytes",
     "workshop_text_bytes",
     "training_bytes",
+    "course_resource_db_bytes",
     "knowledge_chunk_bytes",
     "showcase_spec_bytes",
     "learning_spec_bytes",
@@ -268,6 +270,20 @@ async def grouped_training_bytes(db: AsyncSession, org_id: int | None) -> dict[i
         .join(TrainingCourse, TrainingCourseAsset.course_id == TrainingCourse.id)
         .join(User, TrainingCourse.owner_id == User.id)
         .where(User.organization_id.isnot(None), TrainingCourse.is_system.is_(False))
+        .group_by(User.organization_id)
+    )
+    if org_id is not None:
+        stmt = stmt.where(User.organization_id == org_id)
+    return await run_grouped(db, stmt)
+
+
+async def grouped_course_resource_bytes(db: AsyncSession, org_id: int | None) -> dict[int, int]:
+    """Sum unpacked 互动网页 sizes by the owner's organization."""
+    stmt = (
+        select(User.organization_id, func.coalesce(func.sum(LibraryCourseResource.byte_size), 0))
+        .select_from(LibraryCourseResource)
+        .join(User, LibraryCourseResource.user_id == User.id)
+        .where(User.organization_id.isnot(None))
         .group_by(User.organization_id)
     )
     if org_id is not None:

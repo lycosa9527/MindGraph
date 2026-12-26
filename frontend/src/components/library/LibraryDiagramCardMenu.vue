@@ -32,7 +32,7 @@ function onCommand(command: string): void {
 <template>
   <ElDropdown
     trigger="click"
-    popper-class="library-diagram-card-menu"
+    popper-class="user-dropdown-popper library-diagram-card-menu"
     @command="onCommand"
   >
     <button
@@ -58,7 +58,7 @@ function onCommand(command: string): void {
           <ElDropdown
             trigger="hover"
             placement="right-start"
-            popper-class="library-diagram-card-menu"
+            popper-class="user-dropdown-popper library-diagram-card-menu"
             @command="onCommand"
           >
             <span
@@ -89,7 +89,7 @@ function onCommand(command: string): void {
           <ElDropdown
             trigger="hover"
             placement="right-start"
-            popper-class="library-diagram-card-menu"
+            popper-class="user-dropdown-popper library-diagram-card-menu"
             @command="onCommand"
           >
             <span
@@ -162,13 +162,13 @@ function onCommand(command: string): void {
   flex-shrink: 0;
   border: 0;
   border-radius: 999px;
-  background: #f3f4f6;
-  color: #9ca3af;
+  background: #f5f5f4;
+  color: #78716c;
   cursor: pointer;
 }
 
 .diagram-card-more:hover {
-  background: #e5e7eb;
-  color: #4b5563;
+  background: #e7e5e4;
+  color: #1c1917;
 }
 </style>

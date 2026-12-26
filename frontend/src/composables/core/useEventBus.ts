@@ -155,7 +155,12 @@ export type EventTypes = {
   'mindmap:explain_node_requested': { nodeId?: string }
   'mindmap:outline_toggle_requested': Record<string, never>
   'mindmap:doc_summary_tab': {
-    tab: 'file' | 'web' | 'document' | 'image' | 'chat'
+    tab: 'file' | 'web' | 'document' | 'image' | 'chat' | 'paste'
+  }
+  'mindmap:doc_summary_voice_requested': {
+    kind: 'paste' | 'web'
+    text?: string
+    url?: string
   }
   'concept_map:link_drop': { sourceId: string; targetId: string; linkedFromConnectionId?: string }
   /**
@@ -355,6 +360,8 @@ export type EventTypes = {
     ctx: import('@/composables/kitty/pipeline/types').KittyTurnContext
     reason: 'edit_gate' | 'background' | 'post_mutation'
   }
+  /** Owner tab should persist Pinia to Hub immediately after a painted edit. */
+  'kitty:hub_flush_requested': Record<string, never>
   'kitty:library_persist_requested': {
     ctx?: import('@/composables/kitty/pipeline/types').KittyTurnContext
     scope: string
@@ -782,6 +789,7 @@ export type EventTypes = {
   'canvas:show_slot_full_modal': Record<string, never>
   'canvas:save_requested': { folderId?: string }
   'canvas:share_requested': Record<string, never>
+  'canvas:share_seminar_requested': Record<string, never>
 
   // Window Events
   'window:resized': { width: number; height: number }
@@ -792,6 +800,9 @@ export type EventTypes = {
   'toolbar:zhihui_diagram_requested': Record<string, never>
   'presentation:start_requested': Record<string, never>
   'presentation:slides_requested': Record<string, never>
+  'presentation:next_requested': Record<string, never>
+  'presentation:prev_requested': Record<string, never>
+  'presentation:exit_requested': Record<string, never>
   'collab:open_requested': { mode: 'organization' | 'network' | 'stop' }
   'toolbar:import_file': { file: File }
 

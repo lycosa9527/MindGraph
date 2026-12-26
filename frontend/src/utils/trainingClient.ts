@@ -1,5 +1,5 @@
 import type { TrainingSnapshot } from '@/types/training'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { isMobileRoutePath } from '@/utils/mobileRouteRedirect'
 import { isOfficeEmbedDesktop } from '@/utils/officeEmbed'
 
@@ -51,9 +51,8 @@ export function shouldHoldTrainingHostOnMobile(
 export function shouldSkipTrainingFollow(
   pathname = typeof window === 'undefined' ? '' : window.location.pathname
 ): boolean {
-  if (isMindgraphHeadlessExportSession()) return true
-  if (isOfficeEmbedDesktop()) return true
-  return pathname === '/export-render'
+  if (isMindgraphHeadlessExportSurface(pathname)) return true
+  return isOfficeEmbedDesktop()
 }
 
 export function trainingEventsUrl(orgId: number | null, isPlatformLevel: boolean): string {

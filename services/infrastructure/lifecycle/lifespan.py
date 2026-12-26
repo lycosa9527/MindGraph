@@ -31,6 +31,7 @@ from config.celery import CeleryStartupError, init_celery_worker_check
 from config.settings import config
 from services.auth.geoip_country import log_geolite_country_mmdb_startup_status
 from services.dify.dify_health_poller import start_dify_health_poller
+from services.features.training_center.studio_worker import studio_workers
 from services.infrastructure.lifecycle.app_runtime import set_app_start_time
 from services.infrastructure.lifecycle.cos_prefix_posture import log_cos_prefix_posture
 from services.infrastructure.lifecycle.lifespan_collab_integration import (
@@ -519,7 +520,7 @@ async def lifespan(fastapi_app: FastAPI):
     # Yield control to application. MCP session_manager must run for the whole
     # serve window (mounted sub-app lifespans are not started by FastAPI).
     try:
-        async with mindgraph_mcp_session_run():
+        async with mindgraph_mcp_session_run(), studio_workers(is_main_worker):
             yield
     finally:
         await run_lifespan_shutdown(

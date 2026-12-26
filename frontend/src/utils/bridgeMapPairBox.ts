@@ -4,6 +4,7 @@
  * A line that passes the cap wraps, and each wrapped line adds height.
  */
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
+import { readBridgeMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { BILINGUAL_SECONDARY_LINE_HEIGHT, secondaryFontSize } from '@/diagramBilingual/measure'
 import { MIND_MAP_TEXT_LINE_HEIGHT, measureThinkingMapLabelBlockPx } from '@/utils/mindMapTextWrap'
 
@@ -12,8 +13,9 @@ export const BRIDGE_PAIR_TEXT_CAP = 420
 
 /** Wrap cap the pair node paints and layout measures: `min(420px, 88vw)`. */
 export function bridgePairTextCapPx(): number {
-  const viewport = typeof window === 'undefined' ? BRIDGE_PAIR_TEXT_CAP : window.innerWidth * 0.88
-  return Math.min(BRIDGE_PAIR_TEXT_CAP, viewport)
+  const cap = readBridgeMapLayout().pairWrap
+  const viewport = typeof window === 'undefined' ? cap : window.innerWidth * 0.88
+  return Math.min(cap, viewport)
 }
 
 /** Matches `.branch-node` min-height. A shorter line still occupies this box. */

@@ -29,17 +29,14 @@ import { cancelScheduledLearningSheetPick } from '@/composables/mindMap/useLearn
 import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
 import { MIND_MAP_RAINBOW_TOPIC_COLORS } from '@/config/mindMapVibrantThemes'
 import { getMindmapBranchColor } from '@/config/mindmapColors'
+import { readBubbleMapLayout, readCircleMapLayout } from '@/config/thinkingMapLayoutOverrides'
 import { diagramPaintFontFamily } from '@/fonts/diagramCanvasFonts'
 import {
   CIRCLE_MAP_TOPIC_MAX_TEXT_WIDTH,
   CONTEXT_FONT_SIZE,
   TOPIC_FONT_SIZE,
 } from '@/stores/specLoader/textMeasurement'
-import {
-  CONTEXT_MAX_TEXT_WIDTH,
-  calculateAdaptiveCircleSize,
-  getTopicCircleDiameter,
-} from '@/stores/specLoader/utils'
+import { calculateAdaptiveCircleSize, getTopicCircleDiameter } from '@/stores/specLoader/utils'
 import type { MindGraphNodeProps } from '@/types'
 import { getBorderStyleProps } from '@/utils/borderStyleUtils'
 import { isBubbleMapAttributeNode } from '@/utils/bubbleMapIdentity'
@@ -49,10 +46,7 @@ import { readDoubleBubbleRole } from '@/utils/doubleBubbleMapIdentity'
 import { IMAGE_DISK_MIN_DIAMETER } from '@/utils/layout/radial'
 import { learningSheetLocksMeasuredFrame } from '@/utils/learningSheetBlankFrame'
 import { readNodeAdornment, textWithIconAdornment } from '@/utils/mindMapAdornments'
-import {
-  MIND_MAP_BRANCH_MAX_TEXT_WIDTH,
-  resolveThinkingMapDisplayMaxWidthPx,
-} from '@/utils/mindMapTextWrap'
+import { resolveThinkingMapDisplayMaxWidthPx } from '@/utils/mindMapTextWrap'
 import { CIRCLE_MAP_OVAL_WIDTH_RATIO, applyNodeShapeToStyle } from '@/utils/nodeShapeStyle'
 import {
   THINKING_MAP_LEAF_TEXT,
@@ -308,7 +302,11 @@ const textMaxWidth = computed(() => {
       const fontSize =
         typeof props.data.style?.fontSize === 'number' ? props.data.style.fontSize : TOPIC_FONT_SIZE
       const fontWeight = String(props.data.style?.fontWeight || 'bold')
-      return resolveThinkingMapDisplayMaxWidthPx(label, fontSize, CIRCLE_MAP_TOPIC_MAX_TEXT_WIDTH, {
+      const topicWrap =
+        diagramStore.type === 'circle_map'
+          ? readCircleMapLayout().topicWrap
+          : CIRCLE_MAP_TOPIC_MAX_TEXT_WIDTH
+      return resolveThinkingMapDisplayMaxWidthPx(label, fontSize, topicWrap, {
         fontWeight,
         fontFamily,
       })
@@ -322,7 +320,9 @@ const textMaxWidth = computed(() => {
     typeof props.data.style?.fontSize === 'number' ? props.data.style.fontSize : CONTEXT_FONT_SIZE
   const fontWeight = String(props.data.style?.fontWeight || 'normal')
   const cap =
-    diagramStore.type === 'bubble_map' ? MIND_MAP_BRANCH_MAX_TEXT_WIDTH : CONTEXT_MAX_TEXT_WIDTH
+    diagramStore.type === 'bubble_map'
+      ? readBubbleMapLayout().attributeWrap
+      : readCircleMapLayout().contextWrap
   return (
     resolveThinkingMapDisplayMaxWidthPx(label, fontSize, cap, { fontWeight, fontFamily }) +
     CONTEXT_LABEL_PADDING_X

@@ -21,7 +21,12 @@ from services.diagram.thinking_map_identity import (
 )
 from services.diagram.thinking_map_patterns import is_leftover_thinking_map_id
 from services.kitty.agent_loop.tools import leftover_live_key
-from services.kitty.diagram.diagram_utils import child_node_live_id, session_context_child_record
+from services.kitty.diagram.diagram_utils import (
+    child_node_live_id,
+    cleaned_node_id,
+    live_context_node_lists,
+    session_context_child_record,
+)
 from services.kitty.infra.bootstrap.kitty_native_spec import native_spec_to_pseudo_nodes
 from services.mind_classroom.job_match import job_matches_live_nodes, spec_snapshot_node_ids
 from services.mind_classroom.outline import extract_mindmap_outline
@@ -277,6 +282,10 @@ def test_leftover_live_key_rejects_unmapped_thinking_map_id() -> None:
     assert child_node_live_id({"id": "uid-evap", "text": "蒸发"}, 0, "circle_map") == "uid-evap"
     assert child_node_live_id({"id": "context-0", "text": "蒸发"}, 0, "circle_map") is None
     assert "id" not in session_context_child_record("蒸发", 0, "circle_map")
+    mind_map_lists = live_context_node_lists({"diagram_data": {"nodes": [{"id": "n1", "text": "光合作用"}]}})
+    assert mind_map_lists == [[{"id": "n1", "text": "光合作用"}]]
+    assert cleaned_node_id("") is None
+    assert cleaned_node_id("n1") == "n1"
     nodes = native_spec_to_pseudo_nodes({"topic": "水", "context": ["蒸发"]}, "circle_map")
     assert nodes is not None
     child = next(node for node in nodes if node.get("text") == "蒸发")

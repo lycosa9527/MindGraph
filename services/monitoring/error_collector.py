@@ -19,10 +19,16 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import SQLAlchemyError
 
 from models.domain.error_event import ErrorEvent, ErrorGroup
+from services.admin.db_restore_gate import DatabaseRestoreInProgress, is_db_restore_in_progress
 from services.monitoring.alert_dispatcher import AlertDispatcher
 from services.monitoring.error_alert_config import error_collection_enabled
 from services.monitoring.error_record import ErrorRecord
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.infra_outage_log import (
+    is_transient_connect_error,
+    log_transient_failure,
+    log_transient_recovery,
+)
 from utils.db.session_open import system_rls_session
 
 logger = logging.getLogger(__name__)
@@ -175,16 +181,37 @@ async def record_error_async(record: ErrorRecord) -> int | None:
     """Persist one error event and update its group aggregate."""
     if not error_collection_enabled():
         return None
+    if is_db_restore_in_progress():
+        return None
     normalized = _normalize_record(record)
     try:
         event_id = await _persist_record(normalized)
+    except DatabaseRestoreInProgress:
+        return None
     except SQLAlchemyError as db_error:
-        logger.warning("[ErrorCollector] Failed to persist error: %s", db_error)
+        if is_transient_connect_error(db_error):
+            log_transient_failure(
+                logger,
+                "error_collector.persist",
+                "[ErrorCollector] Persist deferred; database unreachable",
+                db_error,
+            )
+        else:
+            logger.warning("[ErrorCollector] Failed to persist error: %s", db_error)
         return None
     except BACKGROUND_INFRA_ERRORS as infra_error:
-        logger.warning("[ErrorCollector] Infra error while persisting: %s", infra_error)
+        if is_transient_connect_error(infra_error):
+            log_transient_failure(
+                logger,
+                "error_collector.persist",
+                "[ErrorCollector] Persist deferred; database unreachable",
+                infra_error,
+            )
+        else:
+            logger.warning("[ErrorCollector] Infra error while persisting: %s", infra_error)
         return None
 
+    log_transient_recovery(logger, "error_collector.persist", "[ErrorCollector] Persist recovered")
     if event_id is not None:
         _fire_and_forget(AlertDispatcher.evaluate_after_record(normalized, event_id))
     return event_id

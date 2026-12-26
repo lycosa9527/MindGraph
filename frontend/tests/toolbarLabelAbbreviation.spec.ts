@@ -16,6 +16,7 @@ const TOOLBAR_LABEL_KEYS = [
   'canvas.toolbar.mindMapAppearanceNumbering',
   'canvas.ribbon.tabFile',
   'canvas.ribbon.tabEdit',
+  'canvas.ribbon.tabAdvanced',
   'canvas.ribbon.tabDraw',
   'canvas.ribbon.tabTeaching',
   'canvas.ribbon.tabResearch',

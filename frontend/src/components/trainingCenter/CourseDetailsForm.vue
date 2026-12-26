@@ -17,13 +17,12 @@ import {
 const props = defineProps<{
   course?: CenterCourse
   local: boolean
-  canCancel: boolean
-  disabled: boolean
+  pending: boolean
 }>()
 
 const emit = defineEmits<{
   saved: [id?: string]
-  metadata: [details: Pick<CenterCourse, 'title' | 'summary'>]
+  metadata: [details: Pick<CenterCourse, 'title' | 'summary' | 'edit_revision'>]
   cancel: []
   dirty: [value: boolean]
   busy: [value: boolean]
@@ -39,6 +38,7 @@ const localPreview = ref('')
 const busy = ref(false)
 const maxBytes = 2 * 1024 * 1024
 const published = computed(() => props.course?.status === 'published')
+const conflict = ref(false)
 const metadataChanged = computed(
   () =>
     title.value !== (props.course?.title ?? '') || summary.value !== (props.course?.summary ?? '')
@@ -52,6 +52,7 @@ function revokeLocal(): void {
 }
 
 function applyCourse(): void {
+  conflict.value = false
   title.value = props.course?.title ?? ''
   summary.value = props.course?.summary ?? ''
   file.value = null
@@ -83,7 +84,7 @@ function onFile(event: Event): void {
 }
 
 async function run(task: () => Promise<string | undefined>): Promise<void> {
-  if (busy.value || props.disabled) return
+  if (busy.value) return
   busy.value = true
   emit('busy', true)
   try {
@@ -92,6 +93,10 @@ async function run(task: () => Promise<string | undefined>): Promise<void> {
     emit('saved', id)
   } catch (error) {
     const code = error instanceof Error ? error.message : ''
+    if (code === 'conflict') {
+      conflict.value = true
+      return
+    }
     notify.errorKey(
       code === 'bad_cover' ? 'trainingCenter.badCover' : 'training.builder.saveFailed'
     )
@@ -101,23 +106,24 @@ async function run(task: () => Promise<string | undefined>): Promise<void> {
   }
 }
 
-function save(toggleStatus = false): void {
+function save(): void {
   const course = props.course
   const details = { title: title.value.trim(), summary: summary.value.trim() }
-  if (!details.title || (toggleStatus ? !course || dirty.value : !dirty.value)) return
+  if (!details.title || !dirty.value || conflict.value) return
   void run(async () => {
     if (!course) return (await createTrainingCourse({ ...details, status: 'draft' })).id
-    if (metadataChanged.value || toggleStatus) {
-      await updateTrainingCourse(course.id, {
+    if (metadataChanged.value) {
+      const saved = await updateTrainingCourse(course.id, {
         ...details,
-        status: toggleStatus ? (published.value ? 'draft' : 'published') : course.status,
+        status: course.status,
+        edit_revision: course.edit_revision,
         sort_order: course.sort_order,
       })
       // The metadata is committed independently; retrying a failed cover must not republish it.
       if (file.value) {
         title.value = details.title
         summary.value = details.summary
-        emit('metadata', details)
+        emit('metadata', { ...details, edit_revision: saved?.edit_revision })
       }
     }
     if (file.value) await uploadTrainingCourseCover(course.id, file.value)
@@ -127,7 +133,14 @@ function save(toggleStatus = false): void {
 
 function remove(): void {
   const course = props.course
-  if (!course || !props.local || dirty.value || !window.confirm(t('trainingCenter.delete'))) return
+  if (
+    !course ||
+    !props.local ||
+    props.pending ||
+    dirty.value ||
+    !window.confirm(t('trainingCenter.delete'))
+  )
+    return
   void run(async () => {
     await deleteTrainingCourse(course.id)
     return undefined
@@ -144,7 +157,7 @@ onBeforeUnmount(revokeLocal)
   >
     <fieldset
       class="form-panel"
-      :disabled="busy || disabled"
+      :disabled="busy"
     >
       <div class="form-actions">
         <h2 class="form-heading">
@@ -157,14 +170,19 @@ onBeforeUnmount(revokeLocal)
         >
           <I18nText :k="published ? 'trainingCenter.published' : 'trainingCenter.draftMark'" />
         </span>
+      </div>
+      <div
+        v-if="course && conflict"
+        role="alert"
+        class="form-actions"
+      >
+        <I18nText k="trainingCenter.desk.conflict" />
         <button
-          v-if="course"
           type="button"
-          class="secondary publish"
-          :disabled="dirty"
-          @click="save(true)"
+          class="secondary"
+          @click="emit('saved', course.id)"
         >
-          <I18nText :k="published ? 'trainingCenter.draft' : 'trainingCenter.publish'" />
+          <I18nText k="trainingCenter.desk.discardReload" />
         </button>
       </div>
       <div
@@ -224,7 +242,7 @@ onBeforeUnmount(revokeLocal)
         <button
           type="submit"
           class="course-action"
-          :disabled="!dirty || !title.trim()"
+          :disabled="!dirty || !title.trim() || conflict"
         >
           <Save
             v-if="course"
@@ -237,7 +255,7 @@ onBeforeUnmount(revokeLocal)
           <I18nText :k="course ? 'trainingCenter.saveCourse' : 'trainingCenter.addCourse'" />
         </button>
         <button
-          v-if="course ? dirty : canCancel"
+          v-if="!course || dirty"
           type="button"
           class="secondary"
           @click="course ? applyCourse() : emit('cancel')"
@@ -249,7 +267,7 @@ onBeforeUnmount(revokeLocal)
           type="button"
           class="secondary danger"
           :aria-label="`${t('trainingCenter.remove')} · ${course.title}`"
-          :disabled="dirty"
+          :disabled="dirty || pending"
           @click="remove"
         >
           <Trash2 :size="16" /><I18nText k="trainingCenter.remove" />
@@ -283,9 +301,6 @@ onBeforeUnmount(revokeLocal)
 .published {
   color: #087851;
   background: #d9f7ec;
-}
-.publish {
-  margin-inline-start: auto;
 }
 .preview {
   display: grid;

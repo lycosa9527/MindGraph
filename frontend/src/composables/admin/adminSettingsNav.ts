@@ -1,8 +1,6 @@
 /**
  * 系统设置 sidebar navigation (top-level panel tab).
  */
-import { settingsSubtabRequiresCapabilities } from '@/utils/adminCapabilities'
-
 export type SettingsSubtab =
   | 'features'
   | 'roles'
@@ -74,8 +72,4 @@ export function visibleSettingsNavItems(options: SettingsNavVisibilityOptions): 
 
 export function visibleSettingsSubtabs(options: SettingsNavVisibilityOptions): SettingsSubtab[] {
   return visibleSettingsNavItems(options).map((item) => item.name)
-}
-
-export function settingsSubtabCapabilities(subtab: SettingsSubtab) {
-  return settingsSubtabRequiresCapabilities(subtab)
 }

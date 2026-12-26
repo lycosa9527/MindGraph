@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
 from typing import Any
@@ -28,8 +29,10 @@ from models.domain.training_center import (
 from models.domain.vod import VodMedia
 from services.features.certification.bank_seed import SEED_EXAM_ID
 from services.features.training_center.course_cover import MAX_COVER_BYTES, cover_object_key, cover_type, prepare_cover
+from services.features.training_center.course_edit import CourseMetadata, course_revision, update_course
 from services.features.training_center.coverage import LessonRequirement
 from services.features.training_center.credit import STALE_MS, WatchClock, apply_beat
+from services.features.training_center.curriculum import current_lessons, curriculum_revision, save_curriculum
 from services.features.training_center.errors import TrainingCenterError
 from services.features.training_center.hls_access import (
     hls_prefix,
@@ -52,6 +55,7 @@ from services.features.training_center.shared_catalog import (
     publish_outline,
     push_shared_course,
 )
+from services.features.training_center.studio_upload import has_studio_jobs
 from services.features.training_center.zgq_outline import (
     COURSE_ID,
     OutlineLesson,
@@ -166,8 +170,9 @@ async def list_program(db: AsyncSession, user_id: int, *, author: bool) -> dict[
     for course in courses:
         if not author and course.status != "published":
             continue
+        current = current_lessons(course, by_course.get(course.id, []))
         lesson_rows = []
-        for lesson in by_course.get(course.id, []):
+        for lesson in current:
             if not author and lesson.status != "published":
                 continue
             lesson_rows.append(
@@ -190,8 +195,12 @@ async def list_program(db: AsyncSession, user_id: int, *, author: bool) -> dict[
             "sort_order": course.sort_order,
             "lessons": lessons,
         }
+        if author:
+            item["edit_revision"] = course_revision(course, by_course.get(course.id, []))
         if author and course.id == COURSE_ID:
             item["outline_revision"] = outline_revision(lessons)
+        elif author and (revision := curriculum_revision(course, current)):
+            item["curriculum_revision"] = revision
         items.append(item)
     return {"author": author, "watch_percent": settings.watch_percent, "courses": items}
 
@@ -231,11 +240,12 @@ async def list_history(db: AsyncSession, user_id: int, *, author: bool, limit: i
 def _cover_url(course: TrainingCenterCourse) -> str:
     if not cover_key_allowed(course.cover_key or "", course.id):
         return ""
-    return f"/api/certification/center/courses/{course.id}/cover"
+    version = hashlib.sha256((course.cover_key or "").encode()).hexdigest()[:12]
+    return f"/api/certification/center/courses/{course.id}/cover?v={version}"
 
 
-async def _course(db: AsyncSession, course_id: str) -> TrainingCenterCourse:
-    row = await db.get(TrainingCenterCourse, course_id)
+async def _course(db: AsyncSession, course_id: str, *, lock: bool = False) -> TrainingCenterCourse:
+    row = await db.get(TrainingCenterCourse, course_id, with_for_update=lock, populate_existing=lock)
     if row is None:
         raise TrainingCenterError("not_found")
     return row
@@ -276,23 +286,13 @@ async def save_course(
     sort_order: int,
     course_id: str | None,
 ) -> str:
-    """Create or update a course."""
+    """Store a course shell; internal imports may seed courses before their lessons."""
     if course_id:
-        row = await _course(db, course_id)
-        if await is_shared_course(db, course_id):
-            pushed = await asyncio.to_thread(
-                push_shared_course, row.id, title=title, summary=summary, status=status, sort_order=sort_order
-            )
-            if pushed != "updated":
-                raise TrainingCenterError("catalog_unavailable")
-    else:
-        row = TrainingCenterCourse()
-        db.add(row)
-    row.title = title
-    row.summary = summary
-    row.status = status
-    row.sort_order = sort_order
-    row.updated_at = _now()
+        metadata = CourseMetadata(title, summary, status, sort_order)
+        await update_course(db, course_id, metadata, require_playable=False)
+        return course_id
+    row = TrainingCenterCourse(title=title, summary=summary, status=status, sort_order=sort_order)
+    db.add(row)
     await db.commit()
     await db.refresh(row)
     return row.id
@@ -300,16 +300,15 @@ async def save_course(
 
 async def save_outline(db: AsyncSession, course_id: str, revision: str, lessons: list[OutlineLesson]) -> str:
     """Check the local and shared revisions before committing any metadata changes."""
-    if course_id != COURSE_ID:
-        raise TrainingCenterError("not_found")
-    course = await db.get(TrainingCenterCourse, course_id, with_for_update=True, populate_existing=True)
-    if course is None:
-        raise TrainingCenterError("not_found")
+    course = await _course(db, course_id, lock=True)
     stmt = select(TrainingCenterLesson).where(TrainingCenterLesson.course_id == course_id)
     catalog = (await db.scalars(stmt.execution_options(populate_existing=True))).all()
-    updated = apply_outline(course, catalog, revision, lessons)
     try:
-        await asyncio.to_thread(publish_outline, revision, lessons)
+        if course_id == COURSE_ID:
+            updated = apply_outline(course, catalog, revision, lessons)
+            await asyncio.to_thread(publish_outline, revision, lessons)
+        else:
+            updated = await save_curriculum(db, course, catalog, revision, lessons)
     except TrainingCenterError:
         await db.rollback()
         raise
@@ -317,32 +316,19 @@ async def save_outline(db: AsyncSession, course_id: str, revision: str, lessons:
     return updated
 
 
-async def save_course_cover(db: AsyncSession, course_id: str, raw: bytes) -> None:
+async def save_course_cover(db: AsyncSession, course_id: str, raw: bytes, *, thumbnail_key: str = "") -> None:
     """Store a cover and, for a shared course, record that key in the catalog."""
-    row = await _course(db, course_id)
-    content = await asyncio.to_thread(prepare_cover, raw)
+    row = await _course(db, course_id, lock=True)
+    content = raw if thumbnail_key else await asyncio.to_thread(prepare_cover, raw)
     key = cover_object_key(row.id, content)
-    if not cover_key_allowed(key, row.id):
+    if not cover_key_allowed(key, row.id) or (thumbnail_key and thumbnail_key != key):
         raise TrainingCenterError("bad_cover")
-    stored = await asyncio.to_thread(
-        upload_bytes,
-        content,
-        key,
-        content_type="image/webp",
-        log_prefix="[TrainingCenter]",
-    )
-    if not stored:
+    if not thumbnail_key and not await asyncio.to_thread(
+        upload_bytes, content, key, content_type="image/webp", log_prefix="[TrainingCenter]"
+    ):
         raise TrainingCenterError("cover_failed")
     if await is_shared_course(db, row.id):
-        pushed = await asyncio.to_thread(
-            push_shared_course,
-            row.id,
-            title=row.title,
-            summary=row.summary,
-            status=row.status,
-            sort_order=row.sort_order,
-            cover_key=key,
-        )
+        pushed = await asyncio.to_thread(push_shared_course, row.id, cover_key=key)
         if pushed != "updated":
             raise TrainingCenterError("cover_failed")
     row.cover_key = key
@@ -368,9 +354,11 @@ async def read_course_cover(db: AsyncSession, course_id: str, *, author: bool) -
 
 async def delete_course(db: AsyncSession, course_id: str) -> None:
     """Only local courses can be deleted here; deleting a mirror would erase watches."""
-    await _course(db, course_id)
+    await _course(db, course_id, lock=True)
     if await is_shared_course(db, course_id):
         raise TrainingCenterError("shared_course")
+    if await has_studio_jobs(db, course_id):
+        raise TrainingCenterError("not_ready")
     await db.execute(delete(TrainingCenterCourse).where(TrainingCenterCourse.id == course_id))
     await db.commit()
 
@@ -387,8 +375,8 @@ async def save_lesson(
     lesson_id: str | None,
 ) -> str:
     """Create or update a lesson. An unknown cloud video is rejected."""
-    await _course(db, course_id)
-    if await is_shared_course(db, course_id):
+    await _course(db, course_id, lock=True)
+    if await is_shared_course(db, course_id) or await has_studio_jobs(db, course_id):
         raise TrainingCenterError("shared_course")
     media_id = vod_media_id.strip() or None
     length = duration_ms

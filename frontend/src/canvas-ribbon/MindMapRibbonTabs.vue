@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { type Component, computed } from 'vue'
 
-import { Folder, GraduationCap, Palette, Users } from '@lucide/vue'
+import { Folder, GraduationCap, Palette, SlidersHorizontal, Users } from '@lucide/vue'
 
 import MmToolbarLabel from '@/components/canvas/MmToolbarLabel.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
@@ -28,8 +28,10 @@ const props = withDefaults(
     shortLabels?: boolean
     /** Shared course-builder bar: canvas tabs stay visible but none look selected. */
     quiet?: boolean
+    /** Show 高级 only when the open diagram type has layout knobs. */
+    advancedLayout?: boolean
   }>(),
-  { expanded: true, textOnly: false, shortLabels: false, quiet: false }
+  { expanded: true, textOnly: false, shortLabels: false, quiet: false, advancedLayout: false }
 )
 
 const emit = defineEmits<{
@@ -45,6 +47,7 @@ const visibleTabs = computed(() => {
     if (authStore.user?.role === 'student' && tab === 'research') return false
     if (isTeacherOffline() && tab === 'research') return false
     if (!showCanvasAiFeatures.value && tab === 'ai') return false
+    if (tab === 'advanced' && !props.advancedLayout) return false
     return true
   })
 })
@@ -52,6 +55,7 @@ const visibleTabs = computed(() => {
 const TAB_ICONS: Record<Exclude<MindMapRibbonTabId, 'ai'>, Component> = {
   file: Folder,
   edit: Palette,
+  advanced: SlidersHorizontal,
   teaching: GraduationCap,
   research: Users,
 }

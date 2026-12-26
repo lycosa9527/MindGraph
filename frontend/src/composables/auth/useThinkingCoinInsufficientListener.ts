@@ -8,7 +8,7 @@ import { notify } from '@/composables/core/notifications'
 import { eventBus } from '@/composables/core/useEventBus'
 import { bilingualNotifyMessage, joinNotifyMessages } from '@/i18n/bilingualNotifyMessage'
 import { useAuthStore } from '@/stores/auth'
-import { isMindgraphHeadlessExportSession } from '@/utils/headlessExportSession'
+import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 
 const NOTICE_GAP_MS = 4000
 
@@ -22,7 +22,7 @@ export function useThinkingCoinInsufficientListener(
   let lastNoticeAt = 0
 
   function handleInsufficient(): void {
-    if (isMindgraphHeadlessExportSession()) {
+    if (isMindgraphHeadlessExportSurface()) {
       return
     }
     const now = Date.now()

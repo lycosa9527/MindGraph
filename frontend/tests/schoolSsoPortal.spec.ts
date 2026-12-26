@@ -4,15 +4,33 @@ import { resolveAccountLoginIdentity } from '@/utils/accountLoginIdentity'
 import { isSchoolSsoPhone } from '@/utils/accountPhone'
 import {
   fetchSchoolSsoPortal,
-  fetchSchoolSsoSchools,
   resumeSchoolSsoSession,
+  schoolSsoCallbackUrl,
+  schoolSsoJoinCallbackUrl,
   schoolSsoJoinJumpUrl,
   schoolSsoJumpUrl,
   schoolSsoPickHintKey,
   schoolSsoPickToastKey,
+  schoolSsoSchoolName,
+  schoolSsoStartUrl,
 } from '@/utils/schoolSsoPortal'
 
 describe('school SSO portal helpers', () => {
+  it('carries the requested page only on the OAuth start URL', () => {
+    const start = 'https://www.mindspringedu.com/sso/gxzh'
+    const target = '/mindgraph?diagram=42#node'
+    const auth = { path: '/auth', fullPath: '/auth', query: { redirect: target } }
+    const overlay = { path: '/mindgraph', fullPath: target, query: {} }
+    for (const route of [auth, overlay]) {
+      const url = new URL(schoolSsoStartUrl(start, route))
+      expect(url.searchParams.get('redirect')).toBe(target)
+      expect(url.pathname).toBe('/sso/gxzh')
+    }
+    for (const redirect of ['//other.example', '/\\other.example', 'https://other.example']) {
+      expect(schoolSsoStartUrl(start, { ...auth, query: { redirect } })).toBe(start)
+    }
+  })
+
   it('treats synthetic school phones as school accounts', () => {
     expect(isSchoolSsoPhone('sso.yannan.stu-1')).toBe(true)
     expect(resolveAccountLoginIdentity({ phone: 'sso.yannan.stu-1' })).toEqual({
@@ -20,6 +38,26 @@ describe('school SSO portal helpers', () => {
       labelKey: 'auth.accountIdSchoolSso',
       value: 'sso.yannan.stu-1',
     })
+  })
+
+  it('prefers the organization display name on the portal row', () => {
+    expect(
+      schoolSsoSchoolName({
+        slug: 'gxzh',
+        name: ' 雁南小学实操培训 ',
+        name_key: '',
+        ready: true,
+        jump_path: '/sso/gxzh',
+      })
+    ).toBe('雁南小学实操培训')
+    expect(
+      schoolSsoSchoolName({
+        slug: 'gxzh',
+        name_key: '',
+        ready: false,
+        jump_path: '/sso/gxzh',
+      })
+    ).toBe('')
   })
 
   it('uses the toast and hint declared by each school adapter', () => {
@@ -35,50 +73,24 @@ describe('school SSO portal helpers', () => {
     ).toBe('auth.schoolSso.bayiDingTalkHint')
     expect(
       schoolSsoPickToastKey({
-        slug: 'yannan',
-        name_key: 'auth.schoolSso.yannanName',
+        slug: 'gxzh',
+        name_key: '',
         ready: false,
-        jump_path: '/sso/yannan',
+        jump_path: '/sso/gxzh',
         pick_toast_key: null,
-        pick_hint_key: 'auth.schoolSso.jumpHint',
+        pick_hint_key: 'auth.schoolSso.oauthHint',
+        login_mode: 'oauth',
       })
     ).toBeNull()
     expect(
       schoolSsoPickHintKey({
-        slug: 'yannan',
-        name_key: 'auth.schoolSso.yannanName',
+        slug: 'gxzh',
+        name_key: '',
         ready: false,
-        jump_path: '/sso/yannan',
+        jump_path: '/sso/gxzh',
+        login_mode: 'oauth',
       })
     ).toBe('auth.schoolSso.jumpHint')
-  })
-
-  it('loads the school list from the portal API', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({
-          schools: [
-            {
-              slug: 'bayi',
-              name_key: 'auth.schoolSso.bayiName',
-              ready: true,
-              jump_path: '/sso/bayi',
-            },
-          ],
-        }),
-      })
-    )
-    await expect(fetchSchoolSsoSchools()).resolves.toEqual([
-      {
-        slug: 'bayi',
-        name_key: 'auth.schoolSso.bayiName',
-        ready: true,
-        jump_path: '/sso/bayi',
-      },
-    ])
-    vi.unstubAllGlobals()
   })
 
   it('loads origin, jump URLs, and the join payload from the portal API', async () => {
@@ -100,7 +112,8 @@ describe('school SSO portal helpers', () => {
           join: {
             name_key: 'auth.schoolSso.joinUs',
             hint_key: 'auth.schoolSso.joinHint',
-            jump_url_template: 'https://www.mindspringedu.com/sso/{slug}?token=',
+            jump_url_template: 'https://www.mindspringedu.com/sso/{slug}',
+            callback_url_template: 'https://www.mindspringedu.com/sso/{slug}/callback',
             wecom_qr_url: 'https://cdn.example/wecom.png',
           },
         }),
@@ -109,19 +122,35 @@ describe('school SSO portal helpers', () => {
     const portal = await fetchSchoolSsoPortal()
     expect(portal.origin).toBe('https://www.mindspringedu.com')
     expect(portal.schools[0]?.jump_url).toBe('https://www.mindspringedu.com/sso/bayi?token=')
-    expect(portal.join.jump_url_template).toBe('https://www.mindspringedu.com/sso/{slug}?token=')
+    expect(portal.join.jump_url_template).toBe('https://www.mindspringedu.com/sso/{slug}')
+    expect(portal.join.callback_url_template).toBe(
+      'https://www.mindspringedu.com/sso/{slug}/callback'
+    )
     expect(portal.join.wecom_qr_url).toBe('https://cdn.example/wecom.png')
     expect(
       schoolSsoJumpUrl(
         {
-          slug: 'yannan',
-          name_key: 'auth.schoolSso.yannanName',
+          slug: 'gxzh',
+          name_key: '',
           ready: false,
-          jump_path: '/sso/yannan',
+          jump_path: '/sso/gxzh',
+          login_mode: 'oauth',
         },
         'https://www.mindspringedu.com'
       )
-    ).toBe('https://www.mindspringedu.com/sso/yannan?token=')
+    ).toBe('https://www.mindspringedu.com/sso/gxzh')
+    expect(
+      schoolSsoCallbackUrl(
+        {
+          slug: 'gxzh',
+          name_key: '',
+          ready: false,
+          jump_path: '/sso/gxzh',
+          login_mode: 'oauth',
+        },
+        'https://www.mindspringedu.com'
+      )
+    ).toBe('https://www.mindspringedu.com/sso/gxzh/callback')
     expect(
       schoolSsoJoinJumpUrl(
         {
@@ -131,7 +160,17 @@ describe('school SSO portal helpers', () => {
         },
         'https://www.mindspringedu.com'
       )
-    ).toBe('https://www.mindspringedu.com/sso/{slug}?token=')
+    ).toBe('https://www.mindspringedu.com/sso/{slug}')
+    expect(
+      schoolSsoJoinCallbackUrl(
+        {
+          name_key: 'auth.schoolSso.joinUs',
+          hint_key: 'auth.schoolSso.joinHint',
+          jump_url_template: '',
+        },
+        'https://www.mindspringedu.com'
+      )
+    ).toBe('https://www.mindspringedu.com/sso/{slug}/callback')
     vi.unstubAllGlobals()
   })
 
@@ -144,6 +183,10 @@ describe('school SSO portal helpers', () => {
       })
     )
     await expect(resumeSchoolSsoSession()).resolves.toBe(true)
+    expect(fetch).toHaveBeenCalledWith('/api/auth/school-sso/resume', {
+      method: 'POST',
+      credentials: 'same-origin',
+    })
     vi.unstubAllGlobals()
   })
 })

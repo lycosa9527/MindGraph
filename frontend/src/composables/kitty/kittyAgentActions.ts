@@ -1,9 +1,17 @@
 import { eventBus } from '@/composables/core/useEventBus'
 import { applyKittySelectionTarget } from '@/composables/kitty/kittySelectionApply'
 import { traceKittyWorkflow } from '@/composables/kitty/kittyWorkflowTrace'
+import {
+  claimWorkbuddyCommand,
+  recallWorkbuddyCommandAck,
+  rememberWorkbuddyCommandAck,
+} from '@/composables/workbuddy/workbuddyCanvasAck'
+import { executeWorkbuddyCanvasCommand } from '@/composables/workbuddy/workbuddyCanvasCommands'
+import { workbuddyLiveSnapshot } from '@/composables/workbuddy/workbuddyCanvasSnapshot'
 import { isAiContentLevelId } from '@/config/aiContentLevels'
 import { useDiagramStore } from '@/stores'
 import { useAiContentLevelStore } from '@/stores/aiContentLevel'
+import { useKittySessionStore } from '@/stores/kittySession'
 import { isMindMapNumberingGlyphStyle } from '@/utils/mindMapBranchNumbering'
 
 export function executeKittyAgentAction(action: string, params: Record<string, unknown>): void {
@@ -90,7 +98,60 @@ export function executeKittyAgentAction(action: string, params: Record<string, u
     }
 
     case 'start_inline_recommendations':
+      void executeWorkbuddyCanvasCommand('start_inline_recommendations', params)
       break
+
+    case 'workbuddy_canvas_command': {
+      const command = typeof params.command === 'string' ? params.command : ''
+      const commandId = typeof params.command_id === 'string' ? params.command_id : ''
+      const sendAck = (result: {
+        ok: boolean
+        error?: string
+        message?: string
+        result?: Record<string, unknown>
+        snapshot?: Record<string, unknown>
+      }): void => {
+        if (!commandId) return
+        const sender = useKittySessionStore().getMutationAckSender()
+        sender?.({
+          type: 'canvas_command_ack',
+          command_id: commandId,
+          ok: result.ok,
+          verified: result.ok,
+          error: result.error,
+          message: result.message,
+          result: result.result,
+          snapshot: result.snapshot,
+        })
+      }
+      const prior = commandId ? recallWorkbuddyCommandAck(commandId) : null
+      if (prior) {
+        sendAck(prior)
+        break
+      }
+      if (commandId && !claimWorkbuddyCommand(commandId)) {
+        const raced = recallWorkbuddyCommandAck(commandId)
+        if (raced) sendAck(raced)
+        break
+      }
+      void executeWorkbuddyCanvasCommand(command, params)
+        .then((result) => {
+          if (commandId) rememberWorkbuddyCommandAck(commandId, result)
+          sendAck(result)
+        })
+        .catch(() => {
+          let snapshot: Record<string, unknown> | undefined
+          try {
+            snapshot = workbuddyLiveSnapshot()
+          } catch {
+            snapshot = undefined
+          }
+          const failed = { ok: false, error: 'command_failed', snapshot }
+          if (commandId) rememberWorkbuddyCommandAck(commandId, failed)
+          sendAck(failed)
+        })
+      break
+    }
 
     case 'add_node_with_recommendations':
       eventBus.emit('kitty:add_node_with_recommendations_requested', {

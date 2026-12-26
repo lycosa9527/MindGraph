@@ -8,7 +8,6 @@ import {
 } from '@/composables/mindmate/mindmateSeminarEmbeddedBridge'
 import { authFetch } from '@/utils/api'
 import {
-  MINDMATE_COLLAB_SESSION_REMOVED_EVENT,
   loadLocalMindmateSeminarSessions,
   markMindmateSeminarCodeEnded,
   normalizeMindmateSeminarCode,
@@ -16,7 +15,7 @@ import {
 } from '@/utils/mindmateSeminarSessions'
 
 export interface MindmateSeminarTeardownOptions {
-  /** Remove sidebar rejoin entry (host stop or room ended). Default false — keep for rejoin. */
+  /** Drop the local rejoin row (host stop or room ended). Default false — keep for rejoin. */
   removeFromHistory?: boolean
 }
 
@@ -30,11 +29,6 @@ export function removeLocalMindmateSeminarSessionByCode(code: string | null | un
     (row) => normalizeMindmateSeminarCode(row.code) !== key
   )
   persistLocalMindmateSeminarSessions(next)
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(
-      new CustomEvent(MINDMATE_COLLAB_SESSION_REMOVED_EVENT, { detail: { code: key } })
-    )
-  }
 }
 
 export function resolveMindmateSeminarSessionId(
@@ -57,7 +51,7 @@ export function resolveMindmateSeminarSessionId(
 /**
  * Session to archive when a room ends.
  * Ignores an id that belongs to a different invite code, so leaving a bad
- * sidebar row does not try to save the seminar that is still open.
+ * local row does not try to save the seminar that is still open.
  */
 export function resolveEndedMindmateSeminarSessionId(
   sessionId: string | null | undefined,
@@ -74,7 +68,7 @@ export function resolveEndedMindmateSeminarSessionId(
   return resolveMindmateSeminarSessionId(sessionId, code)
 }
 
-/** Release the embedded room pointer without dropping sidebar rejoin history. */
+/** Release the embedded room pointer without dropping the local rejoin row. */
 export function releaseMindmateSeminarClientState(code?: string | null): void {
   const current = embeddedCollabRoomCode.value
   if (
@@ -87,7 +81,7 @@ export function releaseMindmateSeminarClientState(code?: string | null): void {
   setEmbeddedCollabRoomCode(null)
 }
 
-/** Tear down live client state; optionally drop sidebar history when the room is finished. */
+/** Tear down live client state; optionally drop the local rejoin row when the room is finished. */
 export function teardownMindmateSeminarClient(
   code: string | null | undefined,
   options: MindmateSeminarTeardownOptions = {}

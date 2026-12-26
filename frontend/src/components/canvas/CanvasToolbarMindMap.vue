@@ -21,10 +21,12 @@ import {
   LayoutGrid,
   Lightbulb,
   Link2,
+  LoaderCircle,
   MessageSquare,
   Mic,
   MonitorPlay,
   Paintbrush,
+  PanelsTopLeft,
   Plus,
   Presentation,
   Redo2,
@@ -44,15 +46,18 @@ import {
 import { diagramRibbonCapabilities } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import type { MindMapRibbonTabId } from '@/canvas-ribbon/mindMapRibbonTypes'
 import { useMindMapRibbonActions } from '@/canvas-ribbon/useMindMapRibbonActions'
+import CanvasDiagramOptimizeButton from '@/components/canvas/CanvasDiagramOptimizeButton.vue'
 import CanvasFileShareButton from '@/components/canvas/CanvasFileShareButton.vue'
 import CanvasImportExistingDiagram from '@/components/canvas/CanvasImportExistingDiagram.vue'
 import CanvasKnowledgeModal from '@/components/canvas/CanvasKnowledgeModal.vue'
 import CanvasShareToSeminarDialog from '@/components/canvas/CanvasShareToSeminarDialog.vue'
+import CanvasToolbarMindMapAdvanced from '@/components/canvas/CanvasToolbarMindMapAdvanced.vue'
 import CanvasToolbarMindMapFormat from '@/components/canvas/CanvasToolbarMindMapFormat.vue'
 import CanvasToolbarMindMapHistoryVersions from '@/components/canvas/CanvasToolbarMindMapHistoryVersions.vue'
 import CanvasToolbarMindMapInsert from '@/components/canvas/CanvasToolbarMindMapInsert.vue'
 import CanvasToolbarMindMapNodeStyle from '@/components/canvas/CanvasToolbarMindMapNodeStyle.vue'
 import CanvasToolbarMindMapSave from '@/components/canvas/CanvasToolbarMindMapSave.vue'
+import CanvasToolbarThinkingMapAdvanced from '@/components/canvas/CanvasToolbarThinkingMapAdvanced.vue'
 import HanddrawnImportManualDialog from '@/components/canvas/HanddrawnImportManualDialog.vue'
 import MindMapAppearanceDropdown from '@/components/canvas/MindMapAppearanceDropdown.vue'
 import MindMapExportOptionsPanel from '@/components/canvas/MindMapExportOptionsPanel.vue'
@@ -94,6 +99,7 @@ import {
   CANVAS_ZHIHUI_DIAGRAM_MENU_ITEM,
 } from '@/config/canvasExportMenu'
 import { DOC_SUMMARY_LITE_UI } from '@/config/docSummaryLite'
+import { InteractivePageStudio, useCanvasStudio } from '@/interactivePages/canvasStudio'
 import {
   useAuthStore,
   useCanvasExportStore,
@@ -135,6 +141,7 @@ const authStore = useAuthStore()
 const savedDiagramsStore = useSavedDiagramsStore()
 const shareSeminarOpen = ref(false)
 const knowledgeOpen = ref(false)
+const { studio, local: localStudio } = useCanvasStudio()
 const { buttonOn: knowledgeButtonOn } = useDiagramKnowledgeSelection()
 const { handdrawnManual, confirmHanddrawnManual, cancelHanddrawnManual } = useDiagramImport()
 const { resetToDefaultTemplate } = useCanvasReset()
@@ -418,6 +425,21 @@ function openClassroom(): void {
   classroomStore.openModal()
 }
 
+function openInteractivePage(): void {
+  if (aiBlockedByCollab.value) {
+    notifyCollabGuestAiBlocked()
+    return
+  }
+  if (
+    studio.mode === 'idle' &&
+    (!diagramStore.type || !diagramStore.data?.nodes.some((node) => node.text?.trim()))
+  ) {
+    notify.warningKey('canvas.export.noDiagramData')
+    return
+  }
+  studio.mode = 'open'
+}
+
 function teachStudents(): void {
   if (!ribbon.isMindmateOpen) {
     ribbon.toggleMindmate()
@@ -437,7 +459,12 @@ function openShareToSeminar(): void {
   shareSeminarOpen.value = true
 }
 
+let stopShareSeminarRequest: (() => void) | null = null
+
 onMounted(() => {
+  stopShareSeminarRequest = eventBus.on('canvas:share_seminar_requested', () => {
+    openShareToSeminar()
+  })
   const openDocSummary = route.query.openDocSummary === '1' || route.query.openFileCenter === '1'
   if (openDocSummary && activeTool.value === null) {
     openTool('document_summary')
@@ -454,6 +481,8 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  stopShareSeminarRequest?.()
+  stopShareSeminarRequest = null
   trackResizeObserver?.disconnect()
   trackResizeObserver = null
 })
@@ -875,7 +904,6 @@ watch(
         <!-- Import / Export -->
         <div class="mm-btn-group">
           <CanvasImportExistingDiagram
-            label-key="canvas.toolbar.import"
             :compact="props.compact"
             :short-labels="shortLabels"
           />
@@ -978,6 +1006,10 @@ watch(
               </span>
             </I18nTooltip>
           </div>
+          <CanvasDiagramOptimizeButton
+            :compact="props.compact"
+            :short-labels="shortLabels"
+          />
           <I18nTooltip
             k="canvas.share.button"
             placement="bottom"
@@ -1202,6 +1234,42 @@ watch(
               <MmToolbarLabel
                 class="mm-btn__label"
                 k="canvas.mindMapSideToolbar.mindClassroom"
+              />
+            </button>
+          </I18nTooltip>
+          <I18nTooltip
+            v-if="studio.enabled"
+            :k="
+              aiBlockedByCollab
+                ? 'canvas.toolbar.collabAiBlocked'
+                : studio.generating
+                  ? 'canvas.web.building'
+                  : 'sidebar.resource.courseResource'
+            "
+            placement="bottom"
+            :disabled="shortLabels && !aiBlockedByCollab && !studio.generating"
+          >
+            <button
+              type="button"
+              class="mm-btn"
+              :class="{ 'is-dimmed': aiBlockedByCollab }"
+              :aria-disabled="aiBlockedByCollab"
+              :aria-label="t('sidebar.resource.courseResource')"
+              :aria-busy="studio.generating"
+              aria-haspopup="dialog"
+              @click="openInteractivePage"
+            >
+              <LoaderCircle
+                v-if="studio.generating"
+                class="w-4 h-4 animate-spin text-blue-600"
+              />
+              <PanelsTopLeft
+                v-else
+                class="w-4 h-4"
+              />
+              <MmToolbarLabel
+                class="mm-btn__label"
+                k="sidebar.resource.courseResource"
               />
             </button>
           </I18nTooltip>
@@ -1575,6 +1643,11 @@ watch(
           </I18nTooltip>
         </div>
       </template>
+
+      <template v-if="ribbonTab === 'advanced' && caps.advancedLayout">
+        <CanvasToolbarMindMapAdvanced v-if="caps.mindMapV2" />
+        <CanvasToolbarThinkingMapAdvanced v-else />
+      </template>
     </div>
     <button
       v-show="trackOverflowing"
@@ -1592,6 +1665,13 @@ watch(
     <CanvasFileShareButton />
     <CanvasShareToSeminarDialog v-model="shareSeminarOpen" />
     <CanvasKnowledgeModal v-model:open="knowledgeOpen" />
+    <InteractivePageStudio
+      v-if="localStudio && studio.mode !== 'idle'"
+      :key="authStore.user?.id"
+      :visible="studio.mode === 'open'"
+      @generating="studio.generating = $event"
+      @close="studio.mode = 'hidden'"
+    />
     <HanddrawnImportManualDialog
       v-if="!teacherOffline"
       v-model:draft="handdrawnManual"

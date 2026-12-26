@@ -5,27 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.180.288] - 2026-12-27
+## [5.180.300] - 2026-12-27
 
 > **My library keeps only what the teacher saves. A 特邀专家 can run bound schools. Admin lists, privatized-school maps, and invite filters show who owns each school.**
 
 ### Added
 
-- **成果库手动入库** — New diagrams and private chats stay in recent records. The teacher adds them with 存至成果库, the mark left of the row menu. Canvas save, canvas 存至成果库, folder filing, library import, and history-version save still count as saved. Diagrams received by share stay in the library. Seminars still enter 我的成果库 by default. Deploy migrations `0214`–`0217`.
+- **成果库手动入库** — New diagrams and private chats stay in recent records. The teacher adds them with 存至成果库, the mark left of the row menu. Canvas save, canvas 存至成果库, folder filing, library import, and history-version save still count as saved. Diagrams received by share stay in the library. Seminars still enter 我的成果库 by default. Deploy migrations `0219`–`0222`.
 - **会话摘录** — Multi-select MindMate turns can be saved as a 会话摘录. The 会话 tab filters 全部, 会话, and 会话摘录. Opening an excerpt uses the saved turns, not a live Dify reload. Deleting an excerpt asks for confirmation.
-- **特邀专家** — `regional_expert` is shown as 特邀专家. The role-control tab manages that role. Bound-school dashboards, seminars, read-only users, and the organization list stay in scope. Invite codes are visible for bound schools and for schools they invite. Rotating a code still requires that this account invited the school. Superadmin and 教研员 bind schools from school settings or the user editor; a 教研员 can open 关联学校 without a full user edit. Bound schools plus invited schools stay in the RLS readable set. Deploy is application-only; school bindings reuse `organization_expert_bindings`.
-- **组织城市** — Privatized-school settings store a city. The picker accepts typed province or city text. Empty city is inferred from the organization name until saved. Deploy migration `0218`.
+- **特邀专家** — `regional_expert` is shown as 特邀专家. The role-control tab manages that role. Bound-school dashboards, seminars, read-only users, and the organization list stay in scope. Invite codes are visible for bound schools and for schools they invite. Rotating a code still requires that this account invited the school. Superadmin and 教研员 bind schools from school settings or the user editor; a 教研员 can open 关联学校 without a full user edit. Bound schools plus invited schools stay in the RLS readable set. A 特邀专家 cannot browse other schools when inviting to a seminar. 教研员 and 特邀专家 both count as bound-school accounts for collaboration start and seminar roster lookup. Deploy is application-only; school bindings reuse `organization_expert_bindings`.
+- **组织城市** — Privatized-school settings store a city. The picker accepts typed province or city text. Empty city is inferred from the organization name until saved. Deploy migration `0223`.
 - **全国合作分布** — The privatized-school list opens a cockpit: privatized count, city and province coverage, partner-school users, the partner-school list, and unmatched cities on the left; a larger China map in the center; city distribution and the province chart on the right.
 - **组织与邀请筛选** — 组织管理 shows 组织数 and 私有化组织数. Clicking the privatized count lists partner schools. Keyword, privatized status, and 创建组织 sit in the filter bar. 邀请用户 uses the same full-width bar. Platform roles filter by creator name. 特邀专家 can filter 我邀请的. Experts already see only schools they invited.
 - **区域管理员** — 组织管理 ends with the bound 特邀专家 names for that school.
 
 ### Changed
 
-- **成果库列表** — List view uses shared columns for title, type, owner, and time. Folders and thumbnails stay consistent. Seminar rows show member names. History versions can save into the library. The learning-sheet modal keeps 保存至成果库 leftmost, renamed from 资源库, and still exports PDF or 导出文档.
-- **MindMate 操作栏** — Private-chat replies, including mobile, use a compact action bar: copy, like, share, regenerate, and more. Multi-select lines up with save. Share uses a linear arrow. Share cards show `MindMate·思维教研智能体` and export meta. Saving a reply or excerpt reports success. Deleting a reply asks for confirmation. Preview PNG uses the task notification.
-- **管理面板** — Admin tabs follow the Swiss panel layout on a white page. Data-center charts still open after a KPI click. User management puts search and 查询 above the full platform list, shows 用户列表 with the current count, sorts by 注册时间, and pages with numbered controls. School pickers show the full name. User rows keep the previous name column, without avatar, ID, or lock badges. The school dashboard header and add-member button follow the same white Swiss chrome. Activity log records 更新了关联学校.
+- **成果库列表** — List view uses shared columns for title, type, owner, and time. Folders and thumbnails stay consistent. Seminar rows show member names. History versions can save into the library. The learning-sheet modal keeps 保存至成果库 leftmost, renamed from 资源库. Library-only save keeps a PDF; 导出文档 still archives PDF and DOCX.
+- **画布保存** — 文件 keeps a one-click 保存. 存至成果库 is a separate control that files the diagram into a library folder.
+- **MindMate 操作栏** — Private-chat replies, including mobile, use a compact action bar: copy, like, share, regenerate, and more. Multi-select lines up with save. Share uses a linear arrow. Share cards show `MindMate·思维教研智能体` without the seminar meta block. Saving a reply or excerpt reports success. Deleting a reply asks for confirmation. Preview PNG uses the task notification.
+- **管理面板** — Admin tabs follow the Swiss panel layout on a white page. Data-center charts still open after a KPI click. User management puts search and 查询 above the full platform list, shows 用户列表 with the current count, sorts by 注册时间, and pages with numbered controls. School pickers show the full name. User rows keep the previous name column, without avatar, ID, or lock badges. The school dashboard header and add-member button follow the same white Swiss chrome. Activity log records 更新了关联学校. Graph export on the school dashboard stays available.
 - **私有化计数** — 思源智教 stays out of privatized partner counts, lists, and the cooperation map.
 - **邀请创建人** — New schools created in the panel store `invited_by_user_id`. The invite list returns the creator name without a phone number. Older, seeded, and school-SSO organizations stay under 未记录创建人.
+- **互动网页** — 我的成果库 still lists AI course resources beside diagrams, chats, excerpts, and seminars.
 
 ### Fixed
 
@@ -33,14 +35,300 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **会话加载** — Library excerpts no longer call the live conversation loader, so opening a saved clip does not show 加载对话失败.
 - **城市选项** — The city picker loads the local China city catalog, so the dropdown is not empty when the catalog request fails.
 
+### Deployment
+
+- Run Alembic through `0223`. `0219` stores conversation excerpts, `0220`–`0222` keep only teacher-saved diagrams and chats in 我的成果库, and `0223` adds organization city.
+
 ### Tests
 
-- [`frontend/tests/libraryMembership.spec.ts`](frontend/tests/libraryMembership.spec.ts), [`frontend/tests/saveMindmateClipToLibrary.spec.ts`](frontend/tests/saveMindmateClipToLibrary.spec.ts), [`frontend/tests/saveMindmateReplyToLibrary.spec.ts`](frontend/tests/saveMindmateReplyToLibrary.spec.ts), [`frontend/tests/mindmateSharePairs.spec.ts`](frontend/tests/mindmateSharePairs.spec.ts), [`frontend/tests/mindmateHiddenMessages.spec.ts`](frontend/tests/mindmateHiddenMessages.spec.ts), [`frontend/tests/myLibraryListTime.spec.ts`](frontend/tests/myLibraryListTime.spec.ts), [`frontend/tests/mindMateStoreConversationRoute.spec.ts`](frontend/tests/mindMateStoreConversationRoute.spec.ts), [`frontend/tests/persistWorksheetLibrarySave.spec.ts`](frontend/tests/persistWorksheetLibrarySave.spec.ts), [`frontend/tests/mindmateSeminarLibrarySave.spec.ts`](frontend/tests/mindmateSeminarLibrarySave.spec.ts), and [`frontend/tests/myResourceLibrary.spec.ts`](frontend/tests/myResourceLibrary.spec.ts) cover library opt-in, excerpts, reply save, share pairs, hidden messages, list time, conversation routing, seminar default save, and worksheet save.
+- [`frontend/tests/libraryMembership.spec.ts`](frontend/tests/libraryMembership.spec.ts), [`frontend/tests/saveMindmateClipToLibrary.spec.ts`](frontend/tests/saveMindmateClipToLibrary.spec.ts), [`frontend/tests/saveMindmateReplyToLibrary.spec.ts`](frontend/tests/saveMindmateReplyToLibrary.spec.ts), [`frontend/tests/mindmateSharePairs.spec.ts`](frontend/tests/mindmateSharePairs.spec.ts), [`frontend/tests/mindmateHiddenMessages.spec.ts`](frontend/tests/mindmateHiddenMessages.spec.ts), [`frontend/tests/myLibraryListTime.spec.ts`](frontend/tests/myLibraryListTime.spec.ts), [`frontend/tests/mindMateStoreConversationRoute.spec.ts`](frontend/tests/mindMateStoreConversationRoute.spec.ts), [`frontend/tests/persistWorksheetLibrarySave.spec.ts`](frontend/tests/persistWorksheetLibrarySave.spec.ts), [`frontend/tests/mindmateSeminarLibrarySave.spec.ts`](frontend/tests/mindmateSeminarLibrarySave.spec.ts), [`frontend/tests/myResourceLibrary.spec.ts`](frontend/tests/myResourceLibrary.spec.ts), and [`frontend/tests/mindMapRibbonChrome.spec.ts`](frontend/tests/mindMapRibbonChrome.spec.ts) cover library opt-in, excerpts, reply save, share pairs, hidden messages, list time, conversation routing, seminar default save, worksheet save, and the separate canvas save / 存至成果库 controls.
 - [`frontend/tests/adminCapabilities.spec.ts`](frontend/tests/adminCapabilities.spec.ts) and [`frontend/tests/orgPrivatization.spec.ts`](frontend/tests/orgPrivatization.spec.ts) cover 特邀专家 capabilities and privatized partner counts.
-- [`tests/test_library_conversation_clip.py`](tests/test_library_conversation_clip.py), [`tests/test_diagram_library_saved_flag.py`](tests/test_diagram_library_saved_flag.py), [`tests/test_org_city.py`](tests/test_org_city.py), [`tests/auth/test_expert_invite_scope.py`](tests/auth/test_expert_invite_scope.py), [`tests/auth/test_expert_school_binding.py`](tests/auth/test_expert_school_binding.py), [`tests/auth/test_admin_scope.py`](tests/auth/test_admin_scope.py), [`tests/test_diagram_cache_postgres.py`](tests/test_diagram_cache_postgres.py), and [`tests/services/test_admin_activity_log.py`](tests/services/test_admin_activity_log.py) cover excerpt storage, library flags, city inference, invite scope, school bindings, diagram cache `library_saved_at`, and school-binding activity.
+- [`tests/test_library_conversation_clip.py`](tests/test_library_conversation_clip.py), [`tests/test_diagram_library_saved_flag.py`](tests/test_diagram_library_saved_flag.py), [`tests/test_org_city.py`](tests/test_org_city.py), [`tests/auth/test_expert_invite_scope.py`](tests/auth/test_expert_invite_scope.py), [`tests/auth/test_expert_school_binding.py`](tests/auth/test_expert_school_binding.py), [`tests/auth/test_admin_scope.py`](tests/auth/test_admin_scope.py), [`tests/test_diagram_cache_postgres.py`](tests/test_diagram_cache_postgres.py), [`tests/services/test_admin_activity_log.py`](tests/services/test_admin_activity_log.py), [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py), [`tests/test_school_tier.py`](tests/test_school_tier.py), and [`tests/test_zhihui_access.py`](tests/test_zhihui_access.py) cover excerpt storage, library flags, city inference, invite scope, school bindings, diagram cache `library_saved_at`, school-binding activity, clip routes, org-cache city, and 智绘 remaining superadmin-only.
+
+
+## [5.180.299] - 2026-12-26
+
+> **Teachers can open AI工作坊, generate an interactive page from a diagram or a topic, and save it to 我的成果库.**
+
+### Added
+
+- **AI工作坊** — Signed-in teachers and staff open `/teaching-workspace` from the sidebar or the phone hub. Students stay out. Start from a topic, a saved diagram, text notes, or a skill. The teaching assistant reads the materials, may ask MindMate for pedagogy, and builds a self-contained interactive HTML page. Tasks keep versions, recover an interrupted generation, and stay private to the account. Development hosts store those files under `~/.mindgraph/teaching-workspace`; other hosts use private COS.
+- **画布互动网页** — The canvas toolbar opens the same studio on the current diagram. Preview, revise, download HTML, or save to 我的成果库 → 互动网页 when `FEATURE_AI_COURSE_RESOURCE` is on. A saved workspace page asks whether to keep a 24-hour share link.
+- **技能市场** — Search Tencent SkillHub, install a skill, or import `SKILL.md` / ZIP. Up to three skills can guide one generation. Skill scripts are not run.
+
+### Changed
+
+- **WorkBuddy技能包** — `npm run build:teacher-html` and `npm run build:teacher-canvas-html` copy `mindgraph-teacher.html` and `examples/mindgraph-canvas.html` into `openclaw/skills/mindgraph/`. The download zip packs that folder. The HTML copies stay uncommitted.
+- **互动网页存储** — Workspace publications stay on disk only when `ENVIRONMENT` is `dev` or `development`. Other hosts require private COS. Course-site replace and delete keep the last good copy if storage fails. COS reads and listings fail closed instead of returning a partial site.
+
+### Fixed
+
+- **课程 ZIP** — Duplicate paths, truncated archives, and damaged compression now return a 400 instead of unpacking a broken site.
+- **课程站点读取** — A COS read failure returns 503. A missing file still returns 404.
+
+### Deployment
+
+- Install `agentscope==2.0.13` from `requirements.txt`.
+- Keep the course-resource COS bucket private. Workspace publications on test and production need those credentials.
+- Run `npm run build:teacher-html` and `npm run build:teacher-canvas-html` so the skill folder has the teacher handout HTML.
+
+### Tests
+
+- [`tests/test_interactive_pages.py`](tests/test_interactive_pages.py), [`tests/test_interactive_page_mindmate.py`](tests/test_interactive_page_mindmate.py), [`tests/test_teaching_workspace.py`](tests/test_teaching_workspace.py), [`tests/test_teaching_skill_catalog.py`](tests/test_teaching_skill_catalog.py), [`tests/test_library_course_resource_routes.py`](tests/test_library_course_resource_routes.py), and [`tests/test_workspace_publication_storage.py`](tests/test_workspace_publication_storage.py) cover page generation, workspace files, SkillHub import, and course-site storage.
+- [`frontend/tests/interactivePage.spec.ts`](frontend/tests/interactivePage.spec.ts), [`frontend/tests/interactivePageLifecycle.spec.ts`](frontend/tests/interactivePageLifecycle.spec.ts), [`frontend/tests/interactivePageSkillImport.spec.ts`](frontend/tests/interactivePageSkillImport.spec.ts), [`frontend/tests/interactivePageStream.spec.ts`](frontend/tests/interactivePageStream.spec.ts), [`frontend/tests/interactivePageStudio.spec.ts`](frontend/tests/interactivePageStudio.spec.ts), [`frontend/tests/teachingSkillPicker.spec.ts`](frontend/tests/teachingSkillPicker.spec.ts), and [`frontend/tests/teachingWorkspaceNavigation.spec.ts`](frontend/tests/teachingWorkspaceNavigation.spec.ts) cover the studio, skill picker, and workspace routes.
+
+## [5.180.298] - 2026-12-25
+
+> **迈特学院 teams can prepare multiple courses together. 媒体库 opens course folders, including existing COS courses, while 处理任务 tracks uploads and reviews.**
+
+### Added
+
+- **迈特学院工作台** — Create drafts, upload batches of MP4s to private COS, review generated thumbnails, captions and lesson quizzes, organize sections and preview publication. The upload queue continues across courses in the same tab. 学习数据 reports participation and completions by course and lesson.
+- **媒体中心** — Browse folders by course, search across courses or open 全部视频. Check subtitle and quiz coverage, preview videos without recording learning progress, jump from captions to timestamps and download VTT files. Existing courses need no re-upload.
+- **画布高级布局** — Adjust wrapping, padding, spacing and diagram-specific layout settings. Save a mind-map branch as a separate diagram and copy or paste hierarchical selections across canvases.
+
+### Changed
+
+- **WorkBuddy / Kitty** — Live canvas snapshots include node IDs, parents, groups, connections and a revision. Edits can reject a stale revision or ambiguous label and return the current canvas. The owner tab receives updates even when another tab leads desktop polling.
+- **学校 SSO** — Remembered sign-in now uses `POST /api/auth/school-sso/resume`, checks the original device and current school membership, and keeps the original expiry. Older cookies require one fresh login. OAuth identities follow the organization across school slug changes.
+
+### Fixed
+
+- **学习与评测** — Resume and Back retain the selected course. Planned lessons no longer inflate completion totals. New assessment papers use the ZGQ bank; existing attempts and issued credentials are preserved. Issued records remain accessible if certificate settings fail to load.
+- **课程上传** — Retrying after a lost reservation response reuses the original COS upload. Empty published courses no longer offer an unsupported upload action.
+- **画布** — Pasting copied branches into the outline preserves the hierarchy without exposing clipboard metadata. Read-only previews use their own layout and arrow settings.
+- **Dify** — Release intermediate HTTP responses during redirects and remove body headers without mutating the caller's headers when switching to GET.
+
+### Deployment
+
+- Apply Alembic through `0218` for the authoring queue and upload retries. Configure private COS, FFmpeg and DashScope on processing hosts. Set `MINDSCHOOL_STUDIO_WORKERS=0` on reader-only hosts. See [course authoring and deployment](docs/architecture/course_study_tabs.md).
+
+## [5.180.297] - 2026-12-25
+
+> **School OAuth clients are saved in 组织管理 → SSO设置. 校外登录 lists each enabled school under the organization display name.**
+
+### Added
+
+- **学校 SSO设置** — 组织管理 gains an **SSO设置** tab left of 其他设置. Paste the slug, authorize/token/userinfo HTTPS URLs, `client_id`, and `client_secret`. The login entry and callback are built from the slug. The secret is never returned. 雁南小学 uses slug `gxzh`.
+- **校外登录组织名** — An organization with the SSO toggle on appears on 校外登录 under its display name, or the internal name when the display name is empty.
+
+### Changed
+
+- **学校 OAuth 配置** — OAuth schools load only from the organization SSO row. Bayi stays the `/loginByXz` token adapter. Leftover `YANNAN_*` env values are ignored and logged. Delete them from `.env`.
+
+### Tests
+
+- [`tests/auth/test_school_sso.py`](tests/auth/test_school_sso.py), [`tests/auth/test_school_sso_http.py`](tests/auth/test_school_sso_http.py), [`tests/auth/test_school_sso_oauth.py`](tests/auth/test_school_sso_oauth.py), [`tests/auth/test_school_sso_org_config.py`](tests/auth/test_school_sso_org_config.py), [`tests/auth/test_school_sso_roundtrip.py`](tests/auth/test_school_sso_roundtrip.py), and [`frontend/tests/schoolSsoPortal.spec.ts`](frontend/tests/schoolSsoPortal.spec.ts) cover org SSO save/load, portal listing, OAuth jump, and resume cookies for `gxzh`.
+
+## [5.180.296] - 2026-12-25
+
+> **A Redis or Postgres stall logs once and returns 503. WorkBuddy can insert and delete nodes by diagram type on the live canvas.**
+
+### Added
+
+- **WorkBuddy 图示插入** — `add_node` / `insert_action` take `insert` for the open diagram: `similarity` / `difference`, `cause` / `effect`, `branch` / `leaf`, `part` / `subpart`, `step` / `substep`, `pair`, or mind-map `child` / `sibling`. `read_diagram` returns node `role` and compare/cause/analogy `groups`.
+
+### Fixed
+
+- **基础设施中断** — Redis and Postgres connect timeouts no longer dump a traceback on every retry. Background loops, notify/chat fan-out, LiveSpec flush, and request handlers log the first failure, remind every 5 minutes, and emit one recovery line. An unhandled connect timeout returns 503.
+- **429 日志** — Rate-limit rejections warn once per identifier. The HTTP 429 handler no longer repeats that warning.
+- **Word 加载项** — `/word-addin/` no longer crashes on Starlette `MutableHeaders` when clearing `X-Frame-Options`.
+- **WorkBuddy 画布** — Live node edits stay on one owner-tab command across workers. Delete follows the canvas toolbar for thinking maps. Double-bubble library titles use both topic nodes.
+
+### Tests
+
+- [`tests/test_infra_outage_log.py`](tests/test_infra_outage_log.py), [`tests/services/test_public_static_middleware.py`](tests/services/test_public_static_middleware.py), [`tests/test_security_production_hardening.py`](tests/test_security_production_hardening.py), and [`frontend/tests/workbuddyDiagramSpecific.spec.ts`](frontend/tests/workbuddyDiagramSpecific.spec.ts) cover outage throttling, Word add-in headers, and diagram-specific WorkBuddy insert/delete.
+
+## [5.180.295] - 2026-12-25
+
+> **MindMate history can read the backup Dify server when that host upgrades HTTP to HTTPS.**
+
+### Fixed
+
+- **Dify 备用服务器** — Conversation list, chat, file download, TTS, and the Dify health probe keep `Authorization: Bearer` when a same-host `http://` URL redirects to `https://`. Main Dify on a LAN `http://` address stays HTTP. HTTPS-to-HTTP and cross-host redirects are not followed.
+
+### Tests
+
+- [`tests/test_dify_http_redirect.py`](tests/test_dify_http_redirect.py) covers LAN HTTP without a redirect, same-host HTTPS upgrade with the Bearer token, and a refused cross-host hop.
+
+## [5.180.294] - 2026-12-25
+
+> **WorkBuddy can save interactive diagrams from the teacher handout. Interactive-page share links match 复制链接. School resource space counts 互动网页.**
+
+### Added
+
+- **互动图示** — When the user wants an interactive diagram instead of a PNG, WorkBuddy builds it from `mindgraph-teacher.html`. The skill zip ships `examples/mindgraph-canvas.html` (`npm run build:teacher-canvas-html`), the same canvas with gallery, sidebar, and landing stripped. WorkBuddy replaces `#mindgraph-teacher-boot`, may strip leftover unused chrome, and saves the page. `save_interactive_diagram` writes the same canvas-only file when the example is missing.
+- **教师版画布页** — Canvas-only boot JSON seeds one diagram, hides the back button, and namespaces IndexedDB by `storageId`. Boot `language` `en` switches the handout chrome to English.
+
+### Changed
+
+- **复制链接** — `save_course_resource` returns the same `/c/{token}` `share_url` as 复制链接. `share_expire` and `share_max_viewers` use the same 1d / 7d / 30d / never presets. Omitting those fields on `share_course_resource` keeps the remaining expiry and viewer cap.
+- **WorkBuddy技能包** — 账户信息 keeps one download. The hint says the zip already includes a filled `mcp.json`. The separate 复制连接器 card is gone.
+- **资源空间** — Unpacked 互动网页 count toward the school total. The total uses stored unpacked size, or COS object sizes when those are larger.
+- **成果库菜单** — Diagram and conversation overflow submenus use the same 8px 14px inset as the other rows.
+
+### Tests
+
+- [`tests/test_teacher_handout_wrap.py`](tests/test_teacher_handout_wrap.py), [`tests/test_openclaw_skill_spec_only.py`](tests/test_openclaw_skill_spec_only.py), [`tests/test_workbuddy_skill_bundle.py`](tests/test_workbuddy_skill_bundle.py), [`tests/test_workbuddy_course_resource.py`](tests/test_workbuddy_course_resource.py), and [`frontend/tests/teacherBootPage.spec.ts`](frontend/tests/teacherBootPage.spec.ts) cover teacher-handout wrap, skill playbook, zip packing, and share-link results.
+- [`tests/test_org_storage_estimate.py`](tests/test_org_storage_estimate.py) covers 互动网页 in school resource space.
+- [`frontend/tests/settingsWorkbuddyPlugin.spec.ts`](frontend/tests/settingsWorkbuddyPlugin.spec.ts) and [`frontend/tests/libraryDiagramCopy.spec.ts`](frontend/tests/libraryDiagramCopy.spec.ts) cover the single WorkBuddy download card and submenu inset.
+
+## [5.180.293] - 2026-12-25
+
+> **Canvas nodes can generate an illustration. Admin data center shows DAU and TPD. Concept maps stay behind a feature flag.**
+
+### Added
+
+- **生成图片** — The node floating toolbar can generate a teaching illustration for the selected node and attach it. The prompt uses the diagram type, topic, branches, and node text. Summary, boundary, and label nodes stay excluded. `POST /api/canvas/generate_node_image` uses `qwen-image-3.0`.
+- **平台活跃** — 数据中心 → 平台数据 shows **DAU**, **TPD**, **平均TPD**, and **TPD比率**, with 代表 / 为何看 / 怎么算 hints. Clicking a card opens the trend dialog. Classroom student accounts are excluded.
+- **学校看板导出** — Super admins can export the graphs on the active school-dashboard analysis tab as a ZIP of PNGs.
+- **管理开关** — 组织管理 lists **思维币**, **智绘**, **概念图**, **Word 插件**, and **MCP / WorkBuddy**.
+- **概念图** — `FEATURE_CONCEPT_MAP` defaults off. The gallery still shows **概念图**; a new blank canvas and new generation stay closed. Saved diagrams and file import still open.
+
+### Changed
+
+- **思维币** — Spend follows recorded token usage: canvas / light **4**, standard turn **6**, heavy job **15**. Unknown request types use the standard-turn price.
+- **Token 记账** — ASR, TTS, vision, image, seminar, and other calls that skip `LLMService.chat` now write usage so TPD and coin settle see them.
+- **概念图工具栏** — When a concept-map link handle is visible, the floating toolbar sits beside that icon.
+- **功能开关** — Admin feature rows align the toggle with the label.
+
+### Removed
+
+- Unused `clients/dashscope_rerank.py` and `services/features/websocket_llm_middleware.py`.
+
+### Tests
+
+- [`tests/test_canvas_node_image.py`](tests/test_canvas_node_image.py), [`frontend/tests/nodeGenerateImagePrompt.spec.ts`](frontend/tests/nodeGenerateImagePrompt.spec.ts), and [`frontend/tests/nodeImageGenerateRing.spec.ts`](frontend/tests/nodeImageGenerateRing.spec.ts) cover node image generation.
+- [`tests/test_platform_activity_stats.py`](tests/test_platform_activity_stats.py) and [`tests/test_platform_activity_trends.py`](tests/test_platform_activity_trends.py) cover DAU / TPD cards and trends.
+- [`tests/test_concept_map_feature_flag.py`](tests/test_concept_map_feature_flag.py) and [`frontend/tests/diagramAvailability.spec.ts`](frontend/tests/diagramAvailability.spec.ts) cover the concept-map flag.
+- [`frontend/tests/schoolDashboardGraphExport.spec.ts`](frontend/tests/schoolDashboardGraphExport.spec.ts) covers school-dashboard graph ZIP export.
+- [`tests/test_manual_usage.py`](tests/test_manual_usage.py) and [`tests/test_media_usage.py`](tests/test_media_usage.py) cover usage recording for calls outside `LLMService.chat`.
+
+## [5.180.292] - 2026-12-24
+
+> **The extension audience dropdown is labeled 面向对象 and sits left of Generate.**
+
+### Changed
+
+- **扩展专业程度** — The compact dropdown is labeled **面向对象：通用** and sits to the left of **生成思维导图**. The last popup choice is written before context-menu or keyboard generate can read it. Extension **0.4.43**.
+
+## [5.180.291] - 2026-12-24
+
+> **Chrome extension generate can pick the same 专业程度 as canvas. Canvas can one-click optimize a map, and hand-drawn import accepts PDF.**
+
+### Added
+
+- **扩展专业程度** — Next to **生成思维导图**, a compact dropdown defaults to **版本：通用** and offers the same canvas levels: 通用, 小学, 初中, 高中, 大学, 成人, 专家. The choice is stored locally and sent as `ai_content_level` on `POST /api/web_content_mindmap_png`. Context-menu and keyboard generate reuse the last popup choice. Extension **0.4.42**.
+- **一键优化** — Mind-map ribbon can tidy structure or rewrite wording, with optional locks for theme, framework, existing nodes, and knowledge. `POST /api/canvas/optimize_diagram` applies the result to the open diagram.
+- **手绘导入 PDF** — Image/hand-drawn import accepts a PDF. The first page is rasterized and sent through the same vision reader as a photographed drawing.
+
+### Changed
+
+- **互动网页登录页** — The sign-in, expiry, and viewer-limit pages follow the MindGraph UI language cookie, including Traditional Chinese.
+- **文档** — Living docs now ship English and Chinese trees under `docs/en/` and `docs/zh/`.
+- **Blocklist** — The committed CrowdSec baseline is refreshed.
+
+### Fixed
+
+- **导入后空白画布** — Changing `?type=` after importing a mind map onto another diagram type no longer blanks the canvas when the session already holds that type.
+- **扩展专业程度** — Generate waits for the stored level before sending, so a saved 小学 choice is not overwritten by the default 通用. Audience instructions are rebuilt after the generation-language policy runs.
+
+### Tests
+
+- [`tests/test_web_content_generate_request.py`](tests/test_web_content_generate_request.py) and [`chrome-extension/test/generate-audience-level.spec.js`](chrome-extension/test/generate-audience-level.spec.js) cover the extension 专业程度 request field and popup dropdown.
+- [`tests/test_diagram_optimize.py`](tests/test_diagram_optimize.py) and [`frontend/tests/diagramOptimizeChrome.spec.ts`](frontend/tests/diagramOptimizeChrome.spec.ts) cover one-click optimize.
+- [`tests/test_conversation_diagram_pdf.py`](tests/test_conversation_diagram_pdf.py) and [`frontend/tests/prepareHanddrawnImportFile.spec.ts`](frontend/tests/prepareHanddrawnImportFile.spec.ts) cover PDF hand-drawn import.
+
+## [5.180.290] - 2026-12-24
+
+> **Teachers can share interactive pages with an expiry and a viewer limit. WorkBuddy can save pages directly to 我的成果库.**
+
+### Added
+
+- **互动网页** — The library accepts a folder, ZIP, or single HTML file. WorkBuddy's `save_course_resource` saves a page and returns its `/c/{token}` link.
+- **Share controls** — New links expire after one day by default. Owners can choose 1, 7, or 30 days or no expiry, and optionally cap unique signed-in viewers. Repeat visits and the owner do not consume extra places. Alembic `0215` adds the limits and viewer records.
+
+### Changed
+
+- **Mind maps and exports** — Headless exports use the same V2 mind-map canvas as the editor without starting normal desktop polling. Removed the legacy canvas shell, unused frontend modules, and obsolete aliases.
+- **Chrome extension** — Video mind maps and lesson plans now share the same audio download, extraction, and caching code.
+
+### Fixed
+
+- **互动网页** — Opening a signed-in share link on the test host reaches the course site. The handoff form keeps a real `Origin`, and login returns through a full `/c/{token}` load.
+
+### Security
+
+- **Interactive pages** — The app posts a one-time ticket to the course host instead of putting it in the URL. Course sessions are revoked on logout or refresh-token reuse. Test deployments use `course-test.mindspringedu.com`; see [deployment notes](docs/architecture/ai_course_resources.md).
+- **Public responses** — `/status` now returns only `{"status":"ok"}`. Update monitors that expect `running`. The production SPA no longer allows arbitrary HTTP image sources. Debug mode still permits them.
+- **School sign-in** — Bayi errors no longer log token or plaintext previews. Invalid timestamps are rejected without logging their values.
+
+### Tests
+
+- Added regression coverage for [share limits](tests/test_library_course_share_access.py), [WorkBuddy uploads](tests/test_workbuddy_course_resource.py), [folder packing](frontend/tests/courseResourceFolderPack.spec.ts), [headless export](frontend/tests/headlessExportSession.spec.ts), [public status](tests/routers/test_health_status.py), and [school sign-in](tests/auth/test_school_sso.py).
+
+## [5.180.289] - 2026-12-23
+
+> **WorkBuddy can open and edit the live canvas. Teachers can upload AI course sites into 我的成果库.**
+
+### Added
+
+- **AI课程资源** — 我的成果库 accepts a WorkBuddy `.zip` or a single `.html` / `.htm` site. The owner can rename, replace, delete, and copy a share link such as `https://yannan.mindspringedu.com/c/{token}`. Any signed-in account with the link can open it. Login hands the viewer to `course.mindspringedu.com` so uploaded JavaScript cannot read MindGraph cookies. `FEATURE_AI_COURSE_RESOURCE` stays off until that host points at this process.
+- **WorkBuddy 连接器** — The skill zip writes filled `account.json`, `.env`, and `mcp.json`. 账户信息 → **复制连接器** copies the paste instructions. With `FEATURE_MCP_HTTP` on, WorkBuddy opens or creates a diagram, then edits the live canvas, library, drag practice, and learning sheet through `/api/mcp`.
+- **管理开关** — 组织管理 lists **AI课程资源**. School resource space counts those uploaded sites.
+
+### Changed
+
+- **WorkBuddy技能包** — Voice now drives the open canvas. PNG spec-authoring stays for when the user asks for a picture. The in-app browser keeps desktop layout with `embed=workbuddy`. Embed handoff keeps `diagramId` and `type`, and allows `/my-library` and `/l/`.
+- **学校域名** — `course` is a reserved prefix and cannot become a school site.
+- **Blocklist** — The committed CrowdSec baseline is refreshed.
+
+### Fixed
+
+- **扩展生成** — Chrome 114+ can drop an idle MV3 worker after 30 seconds. Generate, extract, and video-lesson jobs now keep the worker alive. A lost generate connection asks to click **生成思维导图** again. Extension **0.4.41**.
+- **Chromium 版本** — Playwright `--version` no longer mixes `capture_output` with a separate `stderr` argument, so the CLI version probe can run.
+
+### Tests
+
+- [`tests/test_library_course_resource.py`](tests/test_library_course_resource.py), [`tests/test_library_course_resource_serve.py`](tests/test_library_course_resource_serve.py), and [`frontend/tests/libraryCourseResources.spec.ts`](frontend/tests/libraryCourseResources.spec.ts) cover course upload, share links, and the library pane.
+- [`tests/test_workbuddy_canvas_owner.py`](tests/test_workbuddy_canvas_owner.py), [`tests/test_workbuddy_platform_smoke.py`](tests/test_workbuddy_platform_smoke.py), [`tests/test_workbuddy_skill_bundle.py`](tests/test_workbuddy_skill_bundle.py), [`tests/test_embed_session_handoff.py`](tests/test_embed_session_handoff.py), and [`frontend/tests/workbuddyCanvasCommands.spec.ts`](frontend/tests/workbuddyCanvasCommands.spec.ts) cover the MCP connector, skill zip, and live-canvas commands.
+- [`chrome-extension/test/doc-extract.spec.js`](chrome-extension/test/doc-extract.spec.js) and [`chrome-extension/test/video-mindmap.spec.js`](chrome-extension/test/video-mindmap.spec.js) cover the service-worker keep-alive.
+
+## [5.180.288] - 2026-12-23
+
+> **校外登录 uses OAuth 2.0, and live seminars stay in recent history instead of a separate sidebar list.**
+
+### Added
+
+- **校外登录** — 雁南小学 and later schools sign in with OAuth 2.0 authorization code and PKCE. The login tab shows the login entry and callback URL. When the school client is configured, **前往该校授权页** opens that school's authorize page. **加入我们** copies both URLs for a school that is not connected yet.
+- **学校对接** — Register `https://www.mindspringedu.com/sso/{slug}` and `https://www.mindspringedu.com/sso/{slug}/callback`. The school issues `client_id` and `client_secret`. 雁南小学 uses `YANNAN_OAUTH_CLIENT_ID`, `YANNAN_OAUTH_CLIENT_SECRET`, `YANNAN_OAUTH_AUTHORIZE_URL`, `YANNAN_OAUTH_TOKEN_URL`, and `YANNAN_OAUTH_USERINFO_URL`. Until those values are set, the school stays listed as not ready.
+
+### Changed
+
+- **雁南小学** — Login no longer jumps with `?token=` and a user-info API. Production startup requires a complete HTTPS OAuth registration when any of those env values is set. Leftover `YANNAN_USERINFO_*` is ignored and logged.
+- **教研会** — The MindMate toolbar joins by invite code or starts a room from the library. Live and saved seminars appear in recent history and 我的成果库. 文件 → 分享 to a seminar still lists same-school rooms.
+- **语音转写** — DashScope fetches hosted audio from the same public origin as temp-image links: `KNOWLEDGE_AUDIO_PUBLIC_BASE`, then `EXTERNAL_BASE_URL`, then `EXTERNAL_HOST`. A public host uses https and omits `:9527`. The fetch route stays reachable when File Center is off, so lesson transcription still works.
+- **Blocklist** — The committed CrowdSec baseline is refreshed.
+
+### Fixed
+
+- **转写失败** — A failed DashScope ASR task now includes the provider reason when one is sent.
+- **音频地址** — Hosted audio fails at once when no public fetch origin is configured, instead of handing DashScope an unreachable URL.
+
+### Removed
+
+- **教研会侧栏** — The separate live-room and saved-seminar lists above chat history are gone. Recent history already lists those rooms.
+- **校内房间列表** — The MindMate seminar panel no longer browses same-school live rooms. Join with the invite code.
+- **教研会状态接口** — Removed the unused `/api/mindmate/seminar/status` lookup.
+- **雁南用户信息接口** — `YANNAN_USERINFO_URL`, `YANNAN_USERINFO_TOKEN_MODE`, `YANNAN_USERINFO_TOKEN_PARAM`, `YANNAN_USERINFO_METHOD`, and `YANNAN_USERINFO_TIMEOUT_SECONDS` are unused. Delete them from `.env`.
+
+### Tests
+
+- [`tests/auth/test_school_sso.py`](tests/auth/test_school_sso.py), [`tests/auth/test_school_sso_oauth.py`](tests/auth/test_school_sso_oauth.py), [`tests/auth/test_school_sso_http.py`](tests/auth/test_school_sso_http.py), [`tests/auth/test_school_sso_roundtrip.py`](tests/auth/test_school_sso_roundtrip.py), [`frontend/tests/schoolSsoPortal.spec.ts`](frontend/tests/schoolSsoPortal.spec.ts), and [`tests/test_security_production_hardening.py`](tests/test_security_production_hardening.py) cover OAuth school login and production client checks.
+- [`frontend/tests/useMindmateSeminar.spec.ts`](frontend/tests/useMindmateSeminar.spec.ts) and [`frontend/tests/mindmateContinueSession.spec.ts`](frontend/tests/mindmateContinueSession.spec.ts) cover seminar join and continue after the sidebar lists were removed.
+- [`tests/test_file_center_audio_ocr.py`](tests/test_file_center_audio_ocr.py), [`tests/test_public_https_url.py`](tests/test_public_https_url.py), and [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py) cover hosted-audio origins and the ungated fetch route.
 
 ## [5.180.287] - 2026-12-22
-
 
 > **Canvas gestures, library browsing, and lecture captions are easier to control. Concept maps stay on the gallery and stay closed for new blank canvases.**
 

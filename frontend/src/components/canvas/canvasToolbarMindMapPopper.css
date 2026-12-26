@@ -15,6 +15,38 @@
   padding: 10px !important;
 }
 
+.mm-toolbar-popper--layout.el-popper {
+  width: min(168px, calc(100vw - 24px)) !important;
+  max-width: min(168px, calc(100vw - 24px)) !important;
+  box-sizing: border-box !important;
+  padding: 6px 8px !important;
+  border: 1px solid var(--swiss-border-strong, #d6d3d1) !important;
+  border-radius: 6px !important;
+  background: var(--swiss-surface, #ffffff) !important;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.07),
+    0 2px 4px -2px rgb(0 0 0 / 0.05) !important;
+  overflow: visible !important;
+}
+
+.mm-toolbar-popper--layout.el-popper .el-popper__arrow::before {
+  border-color: var(--swiss-border-strong, #d6d3d1) !important;
+  background: var(--swiss-surface, #ffffff) !important;
+}
+
+.dark .mm-toolbar-popper--layout.el-popper {
+  border-color: #57534e !important;
+  background: #292524 !important;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 0.35),
+    0 2px 4px -2px rgb(0 0 0 / 0.25) !important;
+}
+
+.dark .mm-toolbar-popper--layout.el-popper .el-popper__arrow::before {
+  border-color: #57534e !important;
+  background: #292524 !important;
+}
+
 .mm-toolbar-popper--save.el-popper {
   width: min(240px, calc(100vw - 24px)) !important;
   max-width: min(240px, calc(100vw - 24px)) !important;
@@ -378,7 +410,6 @@
   background: #57534e;
   color: #fafaf9;
 }
-
 
 /* Export dropdown — Swiss stone panel (matches AdminSwissSegmented / collab menus). */
 .mm-toolbar-popper--export.el-popper {

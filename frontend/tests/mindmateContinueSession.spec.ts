@@ -85,12 +85,12 @@ describe('canContinueSavedSeminar', () => {
   })
 })
 
-describe('reopened seminar sidebar row', () => {
+describe('reopened seminar local row', () => {
   beforeEach(() => {
     localStorage.removeItem(LOCAL_MINDMATE_COLLAB_SESSIONS_KEY)
   })
 
-  it('marks an existing row live without rewriting the title', () => {
+  it('keeps the existing row without rewriting the title', () => {
     trackLocalMindmateSeminarSession({
       session_id: 'sess-hosted',
       code: '8K2-EUR',
@@ -100,13 +100,9 @@ describe('reopened seminar sidebar row', () => {
       session_id: 'sess-hosted',
       code: '8K2-EUR',
       title: 'Seminar (join)',
-      live: true,
-      expires_at: '2026-10-19T12:00:00Z',
     })
     const rows = loadLocalMindmateSeminarSessions()
     expect(rows).toHaveLength(1)
-    expect(rows[0]?.live).toBe(true)
-    expect(rows[0]?.expires_at).toBe('2026-10-19T12:00:00Z')
     expect(rows[0]?.title).toBe('Seminar')
   })
 })

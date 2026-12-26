@@ -2,7 +2,7 @@
  * Snapshot mind-map diagram store state for vector SVG export.
  */
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
-import { MIND_MAP_GEOMETRY } from '@/config/mindMapGeometry'
+import { readMindMapLayoutForMeasure } from '@/config/mindMapLayoutOverrides'
 import {
   getMindMapCollapseHiddenIds,
   getMindMapCollapsedPaths,
@@ -62,12 +62,12 @@ function resolveNodeSize(
       widths[node.id] ??
       dim?.width ??
       (typeof styleW === 'number' ? styleW : undefined) ??
-      MIND_MAP_GEOMETRY.minWidth,
+      readMindMapLayoutForMeasure().minWidth,
     height:
       heights[node.id] ??
       dim?.height ??
       (typeof styleH === 'number' ? styleH : undefined) ??
-      MIND_MAP_GEOMETRY.minHeight,
+      readMindMapLayoutForMeasure().minHeight,
   }
 }
 

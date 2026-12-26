@@ -3,7 +3,7 @@
  * School Dashboard - Org-scoped dashboard for managers (principals)
  * Admins can use dropdown to preview any school's dashboard
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import {
   Connection,
@@ -43,7 +43,7 @@ import { useSchoolDashboardStats } from '@/composables/admin/useSchoolDashboardS
 import { useRotateSchoolInvitationCode } from '@/composables/queries'
 import { useSchoolDashboardQuotas } from '@/composables/school/useSchoolDashboardQuotas'
 import { isManagerAssignmentUnavailable, isUnlimitedMemberLimit } from '@/constants/schoolTier'
-import { useAuthStore } from '@/stores'
+import { useAdminPanelStore, useAuthStore } from '@/stores'
 import { copySchoolInvitationPayload } from '@/utils/admin/copySchoolInvitationCode'
 
 const { t } = useLanguage()
@@ -58,6 +58,7 @@ const props = withDefaults(
 )
 
 const authStore = useAuthStore()
+const adminPanel = useAdminPanelStore()
 const { loadCapabilities, can, isReadOnly } = useAdminAccess()
 const {
   effectiveOrgId,
@@ -209,6 +210,14 @@ onAdminEvent('admin:mutation_completed', ({ domain, entityId }) => {
   }
 })
 
+watch(
+  activeTab,
+  (tab) => {
+    adminPanel.setSchoolDashboardTab(tab)
+  },
+  { immediate: true }
+)
+
 watch(canViewActivityTab, (allowed) => {
   if (!allowed && activeTab.value === 'activity') {
     activeTab.value = 'overview'
@@ -239,6 +248,10 @@ onMounted(async () => {
   syncSelectedOrgFromUser()
   await refetchOrganizations()
   syncSelectedOrgFromUser()
+})
+
+onBeforeUnmount(() => {
+  adminPanel.setSchoolDashboardTab(null)
 })
 </script>
 

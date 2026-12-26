@@ -45,11 +45,3 @@ export function resolveDefaultOrganizationId(
   }
   return organizations[0]?.id ?? null
 }
-
-export function resolveDefaultOrganizationFilter(
-  organizations: ReadonlyArray<{ id: number }>,
-  preferredId?: number | null
-): number | '' {
-  const id = resolveDefaultOrganizationId(organizations, preferredId)
-  return id ?? ''
-}

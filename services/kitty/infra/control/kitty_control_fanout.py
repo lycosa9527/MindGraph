@@ -60,8 +60,18 @@ from services.kitty.infra.redis.kitty_session_redis import kitty_sessionmeta_act
 from services.kitty.infra.scope.kitty_ws_scope import normalize_kitty_diagram_session_id
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
+from services.utils.infra_outage_log import (
+    is_transient_connect_error,
+    log_transient_failure,
+    log_transient_recovery,
+)
+from services.workbuddy.command_ack_relay import (
+    KITTY_CONTROL_ACTION_CANVAS_COMMAND_ACK,
+    handle_command_ack_relay,
+)
 
 logger = logging.getLogger(__name__)
+_OUTAGE_KEY = "kitty.control_publish"
 
 set_pairing_changed_hook(notify_kitty_session_snapshot_changed)
 
@@ -75,6 +85,7 @@ _KITTY_CONTROL_ACTIONS = frozenset(
     {
         KITTY_CONTROL_ACTION_CLOSE_SCOPE,
         KITTY_CONTROL_ACTION_MUTATION_ACK,
+        KITTY_CONTROL_ACTION_CANVAS_COMMAND_ACK,
         KITTY_CONTROL_ACTION_DESKTOP_FOCUS,
         *KITTY_EVENT_RELAY_ACTIONS,
     }
@@ -82,6 +93,7 @@ _KITTY_CONTROL_ACTIONS = frozenset(
 _KITTY_CONTROL_RELAY_ACTIONS = frozenset(
     {
         KITTY_CONTROL_ACTION_MUTATION_ACK,
+        KITTY_CONTROL_ACTION_CANVAS_COMMAND_ACK,
         KITTY_CONTROL_ACTION_DESKTOP_FOCUS,
         *KITTY_EVENT_RELAY_ACTIONS,
     }
@@ -177,19 +189,28 @@ async def publish_kitty_close_scope_async(
     try:
         await redis.publish(kitty_control_channel(), json.dumps(body, ensure_ascii=False))
         record_kitty_control_publish_success()
+        log_transient_recovery(logger, _OUTAGE_KEY, "[KittyControl] publish recovered")
     except (RedisError, TypeError, ValueError) as exc:
         record_kitty_control_publish_failure()
-        logger.warning(
-            "[KittyControl] publish failed: %s",
-            exc,
-            extra=kitty_extra(
-                "publish_redis_error",
-                scope=scope_norm,
-                user_id=int(user_id),
-                reason=reason,
-                error_type=type(exc).__name__,
-            ),
-        )
+        if is_transient_connect_error(exc):
+            log_transient_failure(
+                logger,
+                _OUTAGE_KEY,
+                "[KittyControl] publish deferred; Redis unreachable",
+                exc,
+            )
+        else:
+            logger.warning(
+                "[KittyControl] publish failed: %s",
+                exc,
+                extra=kitty_extra(
+                    "publish_redis_error",
+                    scope=scope_norm,
+                    user_id=int(user_id),
+                    reason=reason,
+                    error_type=type(exc).__name__,
+                ),
+            )
 
 
 def parse_kitty_control_envelope(raw: str) -> Optional[Dict[str, Any]]:
@@ -303,6 +324,9 @@ async def handle_kitty_control_dispatch(raw: str, local_instance: str) -> None:
     parsed_action = envelope.get("_parsed_action")
     if parsed_action == KITTY_CONTROL_ACTION_MUTATION_ACK:
         await handle_mutation_ack_relay(envelope)
+        return
+    if parsed_action == KITTY_CONTROL_ACTION_CANVAS_COMMAND_ACK:
+        await handle_command_ack_relay(envelope)
         return
     if parsed_action == KITTY_CONTROL_ACTION_DESKTOP_FOCUS:
         await handle_desktop_focus_relay(envelope)

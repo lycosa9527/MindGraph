@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'vue'
 
-import { MINDMAP_UNDERLINE_STROKE_WIDTH } from '@/config/mindMapGeometry'
+import { mindMapUnderlineStrokeWidth } from '@/config/mindMapLayoutOverrides'
 import type { NodeStyle } from '@/types'
 
 export type NodeShape = 'rounded' | 'rectangle' | 'oval' | 'underline'
@@ -215,7 +215,7 @@ export function paintNodeShape(
 
 /** Place vue-flow handles on the underline midline (horizontal branch join). */
 export function mindMapUnderlineHandleStyle(side: 'left' | 'right'): CSSProperties {
-  const half = MINDMAP_UNDERLINE_STROKE_WIDTH / 2
+  const half = mindMapUnderlineStrokeWidth() / 2
   const tx = side === 'left' ? '-50%' : '50%'
   return {
     top: 'auto',

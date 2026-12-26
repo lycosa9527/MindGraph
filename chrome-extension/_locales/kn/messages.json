@@ -591,6 +591,10 @@
     "message": "ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ. ದಯವಿಟ್ಟು \"ಎಕ್ಸ್ಟ್ರಾಕ್ಟ್ ಡಾಕ್ಯುಮೆಂಟ್\" ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ಕ್ಲಿಕ್ ಮಾಡಿ. ಅದು ಇನ್ನೂ ವಿಫಲವಾದಲ್ಲಿ, chrome://extensions ನಲ್ಲಿ MindGraph ಅನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ.",
     "description": "Service worker port closed"
   },
+  "errGeneratePortDisconnected": {
+    "message": "Connection lost. Click Generate again. If it keeps failing, reload MindGraph on chrome://extensions.",
+    "description": "Service worker port closed during mind map generation"
+  },
   "commandGenerateDescription": {
     "message": "ಪ್ರಸ್ತುತ ಪುಟವನ್ನು ಆಧರಿಸಿ ಮನಸ್ಸಿನ ನಕ್ಷೆಯನ್ನು ರಚಿಸಿ",
     "description": "Keyboard command"
@@ -902,5 +906,41 @@
   "languageFromAccountHint": {
     "message": "This panel follows your MindGraph interface language. Diagrams and MindMate use your MindGraph output language.",
     "description": "Shown after the account language replaces the local picker"
+  },
+  "generateLevelTrigger": {
+    "message": "Audience: $1",
+    "description": "Audience-level dropdown beside Generate, showing the current choice"
+  },
+  "generateLevelAria": {
+    "message": "Choose the audience level for generated content",
+    "description": "Accessible name for the audience-level dropdown"
+  },
+  "generateLevelGeneral": {
+    "message": "General",
+    "description": "Audience level: general"
+  },
+  "generateLevelPrimary": {
+    "message": "Primary",
+    "description": "Audience level: primary school"
+  },
+  "generateLevelJunior": {
+    "message": "Middle school",
+    "description": "Audience level: middle school"
+  },
+  "generateLevelSenior": {
+    "message": "High school",
+    "description": "Audience level: high school"
+  },
+  "generateLevelUniversity": {
+    "message": "University",
+    "description": "Audience level: university"
+  },
+  "generateLevelAdult": {
+    "message": "Adult",
+    "description": "Audience level: adult"
+  },
+  "generateLevelExpert": {
+    "message": "Expert",
+    "description": "Audience level: expert"
   }
 }

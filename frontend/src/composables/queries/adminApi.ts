@@ -94,6 +94,10 @@ export interface AdminStatsResponse {
   total_users?: number
   total_organizations?: number
   recent_registrations?: number
+  daily_active_users?: number
+  daily_token_consumption?: number
+  tokens_per_dau?: number
+  effective_tpd_ratio?: number
   token_stats?: { total_tokens?: number; input_tokens?: number; output_tokens?: number }
   token_stats_by_org?: Record<string, unknown>
   token_stats_by_org_mindgraph?: Record<string, unknown>
@@ -204,6 +208,7 @@ export interface AdminMindbotConfigsResponse {
 
 export interface AdminFeatureFlagsPayload {
   feature_showcase?: boolean
+  feature_zhihui?: boolean
   feature_knowledge_space?: boolean
   feature_library?: boolean
   feature_smart_response?: boolean
@@ -213,8 +218,15 @@ export interface AdminFeatureFlagsPayload {
   feature_certification?: boolean
   feature_vod?: boolean
   feature_clip_teaching?: boolean
+  feature_ai_course_resource?: boolean
+  feature_student_learning_space?: boolean
   feature_markets?: boolean
   feature_mindbot?: boolean
+  feature_mindmate_export?: boolean
+  feature_thinking_coins?: boolean
+  feature_word_addin?: boolean
+  feature_mcp_http?: boolean
+  feature_concept_map?: boolean
   feature_kitty_agent?: boolean
   feature_mind_classroom_slide_deck?: boolean
   feature_org_access?: Record<string, FeatureOrgAccessEntry>

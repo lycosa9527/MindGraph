@@ -20,8 +20,11 @@ from repositories.dingtalk_staff_link_repo import DingtalkStaffLinkRepository
 from services.mindbot.errors import MindbotErrorCode
 from services.mindbot.platforms.dingtalk import extract_dingtalk_sender_profile
 from services.admin.user_usage_activity import record_user_usage_activity
+from services.auth.thinking_coin.usage_wire import thinking_coin_post_llm_success
+from services.llm.manual_usage import record_manual_usage
 from services.redis.cache.redis_dify_conversation_list_cache import invalidate_conversation_list_cache
-from services.utils.error_types import DATABASE_ERRORS
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
+from utils.auth.token_stats_queries import MINDBOT_TOKEN_ENDPOINT
 from utils.db.rls_context import RlsContext, rls_async_session
 from utils.env_helpers import env_bool
 
@@ -152,3 +155,28 @@ async def persist_mindbot_usage_event(
             total_tokens=tt,
             success=success,
         )
+        if success and usage:
+            try:
+                snapshot = await record_manual_usage(
+                    model_alias="dify",
+                    usage_data=usage,
+                    request_type="mindmate",
+                    user_id=int(linked_user_id),
+                    organization_id=int(cfg.organization_id),
+                    conversation_id=dify_conversation_id,
+                    endpoint_path=MINDBOT_TOKEN_ENDPOINT,
+                    response_time=duration,
+                    success=True,
+                )
+                await thinking_coin_post_llm_success(
+                    int(linked_user_id),
+                    int(cfg.organization_id),
+                    "mindmate",
+                    snapshot,
+                )
+            except BACKGROUND_INFRA_ERRORS as exc:
+                logger.warning(
+                    "[MindBot] token_usage record failed user_id=%s: %s",
+                    linked_user_id,
+                    exc,
+                )

@@ -36,7 +36,6 @@ from services.mind_classroom.prompts.canvas_tour_prompts import (
 from services.mind_classroom.prompts.diagram_prompts import with_diagram_type
 from services.mind_classroom.steps import MAX_STEPS_DEFAULT, normalize_steps
 from services.mind_classroom.transcript_persist import attach_transcript_md
-from services.mind_classroom.token_usage import track_classroom_usage
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from repositories.mind_classroom_repo import MindClassroomJobRepository
 from utils.db.session_open import system_rls_session
@@ -539,7 +538,7 @@ async def run_canvas_tour_job(
             celery_task_id=celery_task_id,
         )
         llm_started = time.monotonic()
-        raw_steps, usage = await generate_tour_steps(
+        raw_steps, _usage = await generate_tour_steps(
             tour_nodes,
             settings=settings,
             user_id=user_id,
@@ -549,16 +548,6 @@ async def run_canvas_tour_job(
             spec=spec,
         )
         llm_elapsed = time.monotonic() - llm_started
-        await track_classroom_usage(
-            model_alias="express",
-            usage=usage,
-            request_type="mind_classroom_canvas_tour",
-            user_id=user_id,
-            organization_id=organization_id,
-            job_id=job_id,
-            response_time=llm_elapsed,
-            success=True,
-        )
         persist_started = time.monotonic()
         steps = normalize_steps(raw_steps, spec=spec, max_steps=_max_steps())
         if not steps:
