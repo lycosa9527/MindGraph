@@ -105,7 +105,7 @@ const conclusionText = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  color: #1c1917;
+  color: #1e3358;
 }
 
 .school-feature-usage-judge h3 {
@@ -118,7 +118,7 @@ const conclusionText = computed(() => {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: #44403c;
+  color: #2c4467;
 }
 
 .school-feature-usage-rank {
@@ -133,12 +133,12 @@ const conclusionText = computed(() => {
   margin: 0.35rem 0 0;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: #78716c;
+  color: #7a8ca6;
 }
 
 .swiss-stat-card__hint {
   margin: 1rem 0 0;
   font-size: 0.75rem;
-  color: #78716c;
+  color: #7a8ca6;
 }
 </style>

@@ -30,6 +30,14 @@ import {
   libraryExportSuccessKey,
 } from '@/utils/exportSavedDiagram'
 import {
+  type LibraryConversationClip,
+  type LibraryConversationClipDetail,
+  deleteLibraryConversationClip,
+  fetchLibraryConversationClip,
+  notifyMindmateLibraryClipsChanged,
+  renameLibraryConversationClip,
+} from '@/utils/libraryConversationClips'
+import {
   type LibraryLearningSheet,
   deleteLibraryLearningSheet,
   downloadLibraryLearningSheet,
@@ -54,8 +62,10 @@ export function useMyResourceLibraryActions(options: {
   conversationsData: Ref<ConversationRouteSource[] | undefined>
   seminars: Ref<LibrarySeminarRow[]>
   sheets: Ref<LibraryLearningSheet[]>
+  clips: Ref<LibraryConversationClip[]>
   itemTitle: (item: LibraryResource) => string
   sheetOf: (item: LibraryResource) => LibraryLearningSheet | undefined
+  clipOf: (item: LibraryResource) => LibraryConversationClip | undefined
   canCopyDiagram: (item: LibraryResource) => boolean
 }) {
   const { t } = useLanguage()
@@ -71,6 +81,7 @@ export function useMyResourceLibraryActions(options: {
   const viewerTitle = ref('')
   const viewerFormat = ref<'pdf' | 'docx'>('pdf')
   const viewerBlob = ref<Blob | null>(null)
+  const clipViewer = ref<LibraryConversationClipDetail | null>(null)
   const openingSheetId = ref('')
 
   function conversationRoute(id: string): {
@@ -103,7 +114,7 @@ export function useMyResourceLibraryActions(options: {
   }
 
   function renamePrompt(item: LibraryResource): string {
-    if (item.kind === 'conversation') {
+    if (item.kind === 'conversation' || item.kind === 'conversation_clip') {
       return t('sidebar.chatHistory.renamePrompt')
     }
     if (item.kind === 'seminar') {
@@ -113,7 +124,7 @@ export function useMyResourceLibraryActions(options: {
   }
 
   function renameTitle(item: LibraryResource): string {
-    if (item.kind === 'conversation') {
+    if (item.kind === 'conversation' || item.kind === 'conversation_clip') {
       return t('sidebar.chatHistory.renameTitle')
     }
     if (item.kind === 'seminar') {
@@ -158,6 +169,18 @@ export function useMyResourceLibraryActions(options: {
         row.session_id === item.id ? { ...row, title: name } : row
       )
       notifyMindmateSeminarLibraryChanged({ sessionId: item.id, title: name })
+      return
+    }
+    if (item.kind === 'conversation_clip') {
+      const ok = await renameLibraryConversationClip(item.id, name)
+      if (!ok) {
+        notify.errorKey('sidebar.chatHistory.renameFailed')
+        return
+      }
+      options.clips.value = options.clips.value.map((clip) =>
+        clip.id === item.id ? { ...clip, title: name } : clip
+      )
+      notifyMindmateLibraryClipsChanged()
       return
     }
     mindMateStore.renameConversation(item.id, name)
@@ -212,11 +235,56 @@ export function useMyResourceLibraryActions(options: {
   function closeViewer(): void {
     viewerTitle.value = ''
     viewerBlob.value = null
+    clipViewer.value = null
   }
 
   function onViewerFailed(): void {
     closeViewer()
     notify.errorKey('sidebar.resource.learningSheetOpenFailed')
+  }
+
+  async function openClip(clip: LibraryConversationClip): Promise<void> {
+    if (openingSheetId.value) {
+      return
+    }
+    openingSheetId.value = clip.id
+    try {
+      const detail = await fetchLibraryConversationClip(clip.id)
+      if (!detail) {
+        notify.errorKey('sidebar.resource.conversationClipOpenFailed')
+        return
+      }
+      closeViewer()
+      clipViewer.value = detail
+    } catch {
+      notify.errorKey('sidebar.resource.conversationClipOpenFailed')
+    } finally {
+      openingSheetId.value = ''
+    }
+  }
+
+  async function deleteClip(clip: LibraryConversationClip): Promise<void> {
+    try {
+      await ElMessageBox.confirm(
+        t('sidebar.resource.conversationClipDeleteConfirm'),
+        t('sidebar.actions.delete'),
+        {
+          confirmButtonText: t('common.delete'),
+          cancelButtonText: t('common.cancel'),
+          type: 'warning',
+        }
+      )
+    } catch {
+      return
+    }
+    const ok = await deleteLibraryConversationClip(clip.id)
+    if (!ok) {
+      notify.errorKey('sidebar.resource.conversationClipDeleteFailed')
+      return
+    }
+    options.clips.value = options.clips.value.filter((item) => item.id !== clip.id)
+    notifyMindmateLibraryClipsChanged()
+    notify.successKey('sidebar.resource.conversationClipDeleted')
   }
 
   async function openSheet(sheet: LibraryLearningSheet): Promise<void> {
@@ -405,6 +473,17 @@ export function useMyResourceLibraryActions(options: {
   }
 
   function onCardCommand(item: LibraryResource, command: string): void {
+    const clip = options.clipOf(item)
+    if (clip) {
+      if (command === 'rename') {
+        void renameItem(item)
+        return
+      }
+      if (command === 'delete') {
+        void deleteClip(clip)
+      }
+      return
+    }
     const sheet = options.sheetOf(item)
     if (sheet) {
       if (command === 'download') {
@@ -459,6 +538,19 @@ export function useMyResourceLibraryActions(options: {
   }
 
   function openItem(item: LibraryResource): void {
+    if (item.kind === 'conversation_clip') {
+      const clip = options.clipOf(item)
+      void openClip(
+        clip ?? {
+          id: item.id,
+          title: item.title,
+          message_count: 0,
+          created_at: '',
+          updated_at: '',
+        }
+      )
+      return
+    }
     const sheet = options.sheetOf(item)
     if (sheet) {
       void openSheet(sheet)
@@ -477,13 +569,16 @@ export function useMyResourceLibraryActions(options: {
       openSavedMindmateSeminar(item.id)
       return
     }
-    openLibraryConversation(item.id, item.title)
+    if (item.kind === 'conversation') {
+      openLibraryConversation(item.id, item.title, conversationRoute(item.id))
+    }
   }
 
   return {
     viewerTitle,
     viewerFormat,
     viewerBlob,
+    clipViewer,
     onCardCommand,
     openItem,
     closeViewer,

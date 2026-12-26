@@ -19,8 +19,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import Organization, OrganizationExpertBinding, User
 from services.utils.error_types import DATABASE_ERRORS
-from utils.auth.role_constants import ROLE_EXPERT
-from utils.auth.roles import is_expert
+from utils.auth.role_constants import BOUND_SCHOOL_ROLES, ROLE_EXPERT, ROLE_REGIONAL_EXPERT
+from utils.auth.roles import is_bound_school_account
 
 logger = logging.getLogger(__name__)
 
@@ -36,8 +36,8 @@ class ExpertBindingError(Exception):
 
 
 def creator_should_auto_bind(role: str | None) -> bool:
-    """Schools created by an expert are bound to that expert."""
-    return role == ROLE_EXPERT
+    """Schools created by an expert or regional expert are bound to that account."""
+    return role in {ROLE_EXPERT, ROLE_REGIONAL_EXPERT}
 
 
 def binding_user_ids_to_add(current: set[int], desired: set[int]) -> list[int]:
@@ -64,8 +64,8 @@ def _dedupe_user_ids(user_ids: list[int]) -> list[int]:
 
 
 async def bound_org_ids_for_user(db: AsyncSession, user: User) -> list[int]:
-    """Schools this user is bound to. Non-experts have none."""
-    if not is_expert(user):
+    """Schools this user is bound to. Unbound roles have none."""
+    if not is_bound_school_account(user):
         return []
     return await list_bound_org_ids(db, int(user.id))
 
@@ -78,6 +78,31 @@ async def list_bound_org_ids(db: AsyncSession, user_id: int) -> list[int]:
         .order_by(OrganizationExpertBinding.organization_id)
     )
     return [int(org_id) for org_id in rows.scalars().all()]
+
+
+async def regional_admin_names_by_org_ids(
+    db: AsyncSession,
+    org_ids: list[int],
+) -> dict[int, list[str]]:
+    """Regional-expert names bound to each school, ordered by name."""
+    if not org_ids:
+        return {}
+    rows = await db.execute(
+        select(OrganizationExpertBinding.organization_id, User.name)
+        .join(User, User.id == OrganizationExpertBinding.user_id)
+        .where(
+            OrganizationExpertBinding.organization_id.in_(org_ids),
+            User.role == ROLE_REGIONAL_EXPERT,
+        )
+        .order_by(OrganizationExpertBinding.organization_id, User.name, User.id)
+    )
+    names_by_org: dict[int, list[str]] = {}
+    for org_id, name in rows.all():
+        display = str(name or "").strip()
+        if not display:
+            continue
+        names_by_org.setdefault(int(org_id), []).append(display)
+    return names_by_org
 
 
 async def user_is_bound_to_org(db: AsyncSession, user_id: int, org_id: int) -> bool:
@@ -97,15 +122,23 @@ async def users_linked_by_expert_binding(db: AsyncSession, left: User, right: Us
     Returns immediately when neither user is an expert, so same-org checks
     for teachers do not issue a second query.
     """
-    if not is_expert(left) and not is_expert(right):
+    if not is_bound_school_account(left) and not is_bound_school_account(right):
         return False
     left_org = int(left.organization_id) if left.organization_id is not None else None
     right_org = int(right.organization_id) if right.organization_id is not None else None
-    if is_expert(left) and right_org is not None and await user_is_bound_to_org(db, int(left.id), right_org):
+    if (
+        is_bound_school_account(left)
+        and right_org is not None
+        and await user_is_bound_to_org(db, int(left.id), right_org)
+    ):
         return True
-    if is_expert(right) and left_org is not None and await user_is_bound_to_org(db, int(right.id), left_org):
+    if (
+        is_bound_school_account(right)
+        and left_org is not None
+        and await user_is_bound_to_org(db, int(right.id), left_org)
+    ):
         return True
-    if is_expert(left) and is_expert(right):
+    if is_bound_school_account(left) and is_bound_school_account(right):
         left_orgs = set(await list_bound_org_ids(db, int(left.id)))
         if not left_orgs:
             return False
@@ -151,7 +184,7 @@ async def list_expert_school_binding(
         User.name,
         User.phone,
         User.email,
-    ).where(User.role == ROLE_EXPERT)
+    ).where(User.role.in_(tuple(BOUND_SCHOOL_ROLES)))
     if not include_all_experts:
         if not bound_user_ids:
             return {"bound_user_ids": [], "experts": []}
@@ -193,7 +226,7 @@ async def apply_expert_school_binding(
             int(user_id)
             for user_id in (
                 await db.execute(
-                    select(User.id).where(User.role == ROLE_EXPERT, User.id.in_(desired)),
+                    select(User.id).where(User.role.in_(tuple(BOUND_SCHOOL_ROLES)), User.id.in_(desired)),
                 )
             ).scalars()
         }
@@ -239,3 +272,75 @@ async def apply_expert_school_binding(
         to_remove,
     )
     return to_add + to_remove
+
+
+async def list_user_school_bindings(db: AsyncSession, user_id: int) -> dict:
+    """Bound school ids plus every school the editor may assign."""
+    user = (await db.execute(select(User.id, User.role).where(User.id == int(user_id)))).first()
+    if user is None:
+        raise ExpertBindingError("user_not_found")
+
+    bound_org_ids = await list_bound_org_ids(db, int(user_id))
+    org_rows = (
+        await db.execute(select(Organization.id, Organization.name).order_by(Organization.name, Organization.id))
+    ).all()
+    schools = [{"id": int(row.id), "name": row.name} for row in org_rows]
+    return {"bound_org_ids": bound_org_ids, "schools": schools}
+
+
+async def apply_user_school_bindings(
+    db: AsyncSession,
+    user_id: int,
+    org_ids: list[int],
+) -> list[int]:
+    """Replace this account's school bindings. Other accounts stay as they are."""
+    desired = _dedupe_user_ids(org_ids)
+    if len(desired) > MAX_EXPERT_BINDINGS:
+        raise ExpertBindingError("too_many")
+
+    user = (await db.execute(select(User.id, User.role).where(User.id == int(user_id)))).first()
+    if user is None:
+        raise ExpertBindingError("user_not_found")
+    if user.role not in BOUND_SCHOOL_ROLES:
+        raise ExpertBindingError("not_expert")
+
+    if desired:
+        found = {
+            int(org_id)
+            for org_id in (await db.execute(select(Organization.id).where(Organization.id.in_(desired)))).scalars()
+        }
+        if any(org_id not in found for org_id in desired):
+            raise ExpertBindingError("organization_not_found")
+
+    current = set(await list_bound_org_ids(db, int(user_id)))
+    desired_set = set(desired)
+    to_remove = binding_user_ids_to_remove(current, desired_set)
+    to_add = binding_user_ids_to_add(current, desired_set)
+    if to_remove:
+        await db.execute(
+            delete(OrganizationExpertBinding).where(
+                OrganizationExpertBinding.user_id == int(user_id),
+                OrganizationExpertBinding.organization_id.in_(to_remove),
+            )
+        )
+    for org_id in to_add:
+        db.add(
+            OrganizationExpertBinding(
+                organization_id=org_id,
+                user_id=int(user_id),
+            )
+        )
+
+    try:
+        await db.commit()
+    except DATABASE_ERRORS:
+        await db.rollback()
+        raise
+
+    logger.info(
+        "[ExpertBinding] User %s schools added %s removed %s",
+        user_id,
+        to_add,
+        to_remove,
+    )
+    return [int(user_id)]

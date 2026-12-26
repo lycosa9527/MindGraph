@@ -10,11 +10,13 @@ import { ElInput } from 'element-plus'
 import { LayoutGrid, List, Search } from '@lucide/vue'
 
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
+import LibraryConversationClipViewer from '@/components/library/LibraryConversationClipViewer.vue'
 import LibraryDiagramCardMenu from '@/components/library/LibraryDiagramCardMenu.vue'
 import LibraryLearningSheetViewer from '@/components/library/LibraryLearningSheetViewer.vue'
 import MyLibraryConversationPane from '@/components/library/MyLibraryConversationPane.vue'
 import MyLibraryDiagramPane from '@/components/library/MyLibraryDiagramPane.vue'
 import MyLibraryLearningSheetPane from '@/components/library/MyLibraryLearningSheetPane.vue'
+import MyLibraryListHeader from '@/components/library/MyLibraryListHeader.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
 import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
 import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
@@ -35,10 +37,12 @@ const {
   t,
   DIAGRAM_SHEET_KINDS,
   SEMINAR_LIBRARY_KINDS,
+  CONVERSATION_LIBRARY_KINDS,
   filters,
   filter,
   sheetKind,
   seminarKind,
+  conversationKind,
   searchQuery,
   mixedResources,
   visibleGroups,
@@ -50,12 +54,15 @@ const {
   viewerTitle,
   viewerFormat,
   viewerBlob,
+  clipViewer,
   kindLabel,
   filterLabel,
   sheetKindLabel,
   seminarKindLabel,
+  conversationKindLabel,
   selectFilter,
   itemTitle,
+  itemType,
   itemMeta,
   itemMembers,
   cardIconClass,
@@ -69,6 +76,7 @@ const {
   sheets,
   sheetsLoading,
   sheetsLoadFailed,
+  clipsLoadFailed,
   seminarsLoading,
   seminarsLoadFailed,
   diagramsLoadFailed,
@@ -89,7 +97,8 @@ const listLoadFailed = computed(
     conversationsLoadFailed.value ||
     conversationFoldersLoadFailed.value ||
     seminarsLoadFailed.value ||
-    sheetsLoadFailed.value
+    sheetsLoadFailed.value ||
+    clipsLoadFailed.value
 )
 
 const { viewMode, setViewMode } = provideMyLibraryViewMode()
@@ -219,6 +228,24 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
         {{ seminarKindLabel(value) }}
       </button>
     </div>
+    <div
+      v-else-if="filter === 'conversation'"
+      class="my-library-subfilters"
+      role="tablist"
+    >
+      <button
+        v-for="value in CONVERSATION_LIBRARY_KINDS"
+        :key="value"
+        type="button"
+        role="tab"
+        class="my-library-subfilter"
+        :class="{ 'is-on': conversationKind === value }"
+        :aria-selected="conversationKind === value"
+        @click="conversationKind = value"
+      >
+        {{ conversationKindLabel(value) }}
+      </button>
+    </div>
 
     <div class="my-library-body">
       <MyLibraryDiagramPane
@@ -238,6 +265,7 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
       <MyLibraryConversationPane
         v-if="filter === 'conversation'"
         :search-query="searchQuery"
+        :conversation-kind="conversationKind"
       />
       <template v-if="filter === 'all'">
         <p
@@ -277,6 +305,12 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
           <I18nText k="sidebar.resource.learningSheetLoadFailed" />
         </p>
         <p
+          v-if="clipsLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.resource.conversationClipLoadFailed" />
+        </p>
+        <p
           v-if="isLoading && !hasAny"
           class="my-library-empty"
         >
@@ -301,12 +335,15 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
           <I18nText k="sidebar.resource.searchEmpty" />
         </p>
         <template v-else-if="hasVisible">
+          <MyLibraryListHeader v-if="viewMode === 'list'" />
           <div class="my-library-grid my-library-grid--all">
             <MyLibraryResourceCard
               v-for="item in visibleMixedResources"
               :key="`${item.kind}:${item.id}`"
               :kind="item.kind"
               :title="itemTitle(item)"
+              :type-label="itemType(item)"
+              :updated-at="item.updatedAt"
               :meta="itemMeta(item)"
               :members="itemMembers(item)"
               :icon-class="cardIconClass(item)"
@@ -314,6 +351,7 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
               :can-manage="canManage(item)"
               :pinned="item.pinned"
               :sheet-actions="item.kind === 'learning_sheet'"
+              :clip-actions="item.kind === 'conversation_clip'"
               :diagram-type="item.diagramType"
               :show-copy="canCopyDiagram(item)"
               :folders="item.kind === 'conversation' ? conversationFolderOptions : []"
@@ -392,25 +430,27 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
           >
             <I18nText k="sidebar.resource.sectionEmpty" />
           </p>
-          <div
-            v-else
-            class="my-library-grid"
-          >
-            <MyLibraryResourceCard
-              v-for="item in visibleSeminarItems"
-              :key="`${item.kind}:${item.id}`"
-              :kind="item.kind"
-              :title="itemTitle(item)"
-              :meta="itemMeta(item)"
-              :members="itemMembers(item)"
-              :icon-class="cardIconClass(item)"
-              :icon-label="cardIconLabel(item)"
-              :can-manage="canManage(item)"
-              :pinned="item.pinned"
-              @open="openItem(item)"
-              @command="(command: string) => onCardCommand(item, command)"
-            />
-          </div>
+          <template v-else>
+            <MyLibraryListHeader v-if="viewMode === 'list'" />
+            <div class="my-library-grid">
+              <MyLibraryResourceCard
+                v-for="item in visibleSeminarItems"
+                :key="`${item.kind}:${item.id}`"
+                :kind="item.kind"
+                :title="itemTitle(item)"
+                :type-label="itemType(item)"
+                :updated-at="item.updatedAt"
+                :meta="itemMeta(item)"
+                :members="itemMembers(item)"
+                :icon-class="cardIconClass(item)"
+                :icon-label="cardIconLabel(item)"
+                :can-manage="canManage(item)"
+                :pinned="item.pinned"
+                @open="openItem(item)"
+                @command="(command: string) => onCardCommand(item, command)"
+              />
+            </div>
+          </template>
           <MyLibraryScrollSentinel
             v-if="seminarHasMore"
             :stamp="visibleSeminarItems.length"
@@ -426,6 +466,11 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
       :blob="viewerBlob"
       @close="closeViewer"
       @failed="onViewerFailed"
+    />
+    <LibraryConversationClipViewer
+      v-if="clipViewer"
+      :clip="clipViewer"
+      @close="closeViewer"
     />
   </div>
 </template>

@@ -39,7 +39,14 @@ from utils.auth.admin_panel_permissions import (
     CAP_TAB_SHOWCASE_VIEW,
     user_panel_capabilities,
 )
-from utils.auth.admin_scope import AdminScope, assert_panel_org_readable, panel_read_only_for_user
+from utils.auth.admin_scope import (
+    AdminScope,
+    assert_panel_org_readable,
+    invitation_code_for_panel_scope,
+    panel_read_only_for_user,
+)
+from utils.auth.expert_invited_org_ids import load_bound_org_ids
+from utils.auth.roles import is_regional_expert
 from utils.auth.mindbot_token_stats import (
     add_service_period,
     add_token_period,
@@ -73,6 +80,16 @@ from .stats_helpers import top_users_by_tokens_today as _top_users_by_tokens_tod
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
+
+
+def _school_invitation_code_for_scope(scope: AdminScope, org: Organization) -> str:
+    """Regional experts see invitation codes for bound schools and schools they invited."""
+    return invitation_code_for_panel_scope(
+        scope,
+        org.invitation_code,
+        getattr(org, "invited_by_user_id", None),
+        int(org.id),
+    )
 
 
 @router.get("/admin/status")
@@ -109,17 +126,30 @@ async def get_admin_capabilities(
     sq_caps = showcase_panel_capabilities(sq_perms)
     caps |= sq_caps
     org_id = getattr(current_user, "organization_id", None)
+    bound_ids: list[int] | None = None
+    if is_regional_expert(current_user) and getattr(current_user, "id", None) is not None:
+        bound_ids = sorted(await load_bound_org_ids(int(current_user.id)))
     # Recommend-only Showcase grants must not open the management panel.
     panel_access = (
         CAP_PANEL_ACCESS in caps or is_management_panel_user(current_user) or CAP_TAB_SHOWCASE_VIEW in sq_caps
     )
     read_only = panel_read_only_for_user(current_user) if panel_access else False
+    default_org_id = int(org_id) if org_id is not None else None
+    if bound_ids:
+        default_org_id = bound_ids[0]
+    payload_org_ids: list[int] | None
+    if bound_ids is not None:
+        payload_org_ids = bound_ids
+    elif org_id is not None and caps:
+        payload_org_ids = [int(org_id)]
+    else:
+        payload_org_ids = None
     return {
         "role": role,
         "capabilities": sorted(caps),
-        "org_ids": [int(org_id)] if org_id is not None and caps else None,
+        "org_ids": payload_org_ids,
         "read_only": read_only,
-        "default_org_id": int(org_id) if org_id is not None else None,
+        "default_org_id": default_org_id,
         "panel_access": panel_access,
         "showcase_permissions": sorted(sq_perms),
     }
@@ -368,7 +398,7 @@ async def get_school_stats(
             "id": org.id,
             "name": org.name,
             "code": org.code,
-            "invitation_code": org.invitation_code or "",
+            "invitation_code": _school_invitation_code_for_scope(scope, org),
             **public_subdomain_list_field(org),
         },
         "total_users": total_users,

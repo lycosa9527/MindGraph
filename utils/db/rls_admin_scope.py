@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Optional
 
 from utils.auth.admin_panel_permissions import (
+    CAP_SCOPE_BOUND_ORGS,
     CAP_SCOPE_GLOBAL,
     CAP_SCOPE_INVITED_ORGS,
     CAP_SCOPE_ORG,
@@ -27,9 +28,18 @@ def _is_scope_superadmin(actor: Any) -> bool:
     return role_in(actor, SUPERADMIN_ROLES)
 
 
+def _uses_bound_org_panel_scope(scope: Any) -> bool:
+    """Uses bound-school panel scope."""
+    if _is_scope_superadmin(scope.actor):
+        return False
+    return CAP_SCOPE_BOUND_ORGS in scope.capabilities
+
+
 def _uses_invited_org_panel_scope(scope: Any) -> bool:
     """Uses invited org panel scope."""
     if _is_scope_superadmin(scope.actor):
+        return False
+    if _uses_bound_org_panel_scope(scope):
         return False
     return CAP_SCOPE_INVITED_ORGS in scope.capabilities
 
@@ -84,6 +94,19 @@ def admin_scope_to_session_vars(scope: Any) -> dict[str, Any]:
             "role": role,
             "actor_user_id": int(actor_id) if actor_id is not None else None,
             "panel_global_read": True,
+        }
+
+    if _uses_bound_org_panel_scope(scope):
+        bound = scope.bound_org_ids if scope.bound_org_ids is not None else frozenset()
+        invited = scope.invited_org_ids if scope.invited_org_ids is not None else frozenset()
+        readable = frozenset(bound) | frozenset(invited)
+        return {
+            "mode": MODE_PANEL,
+            "user_id": int(actor_id) if actor_id is not None else None,
+            "organization_id": (int(scope.effective_org_id) if scope.effective_org_id is not None else None),
+            "role": role,
+            "readable_org_ids": _comma_join_org_ids(readable),
+            "actor_user_id": int(actor_id) if actor_id is not None else None,
         }
 
     if _uses_invited_org_panel_scope(scope):

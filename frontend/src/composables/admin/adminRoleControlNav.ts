@@ -5,13 +5,14 @@ import type { UserRole } from '@/types'
 
 export type RoleControlTab = Extract<
   UserRole,
-  'superadmin' | 'platform_bd' | 'expert' | 'school_admin'
+  'superadmin' | 'platform_bd' | 'expert' | 'regional_expert' | 'school_admin'
 >
 
 export const ROLE_CONTROL_TABS: readonly RoleControlTab[] = [
   'superadmin',
   'platform_bd',
   'expert',
+  'regional_expert',
   'school_admin',
 ]
 

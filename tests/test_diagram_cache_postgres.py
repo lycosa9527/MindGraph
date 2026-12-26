@@ -27,6 +27,7 @@ def _metadata() -> dict[str, object]:
         "is_deleted": False,
         "is_pinned": True,
         "folder_id": "folder-2",
+        "library_saved_at": None,
         "knowledge_package_id": 91,
     }
 

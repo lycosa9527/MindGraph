@@ -100,6 +100,8 @@ const props = defineProps<{
   orgUserCount?: number
   orgExpiresAt?: string | null
   orgSchoolTier?: string | null
+  orgCity?: string | null
+  orgCityInferred?: boolean
   orgExtraMemberSeats?: number
   orgCustomLlmApiType?: string | null
   orgCustomLlmBaseUrl?: string | null
@@ -156,6 +158,9 @@ const schoolModalHeaderTitle = computed(() =>
 )
 
 const canEditOrgGeneral = computed(() => can('tab.organizations.edit'))
+const canEditExpertBindings = computed(
+  () => can('scope.global') && (can('tab.organizations.edit') || can('tab.users.view'))
+)
 
 const orgGeneralReadOnly = computed(() => !canEditOrgGeneral.value)
 
@@ -329,6 +334,7 @@ const deleteLoading = ref(false)
 const expiresAtEdit = ref<string | null>(null)
 const schoolTierEdit = ref<SchoolTier>('trial')
 const extraMemberSeatsEdit = ref(0)
+const cityEdit = ref('')
 
 const selectedTierLimits = computed(() => SCHOOL_TIER_LIMITS[schoolTierEdit.value])
 
@@ -614,38 +620,43 @@ async function saveGeneralSettings() {
   }
   generalTabSaving.value = true
   try {
-    const dateVal = expiresAtEdit.value?.trim() || null
-    const expiresAtPayload = dateVal ? `${dateVal}T23:59:59+08:00` : null
-    const updated = await updateOrganizationMutation.mutateAsync({
-      orgId: props.orgId,
-      body: {
-        display_name: displayNameEdit.value.trim() || null,
-        public_subdomain: publicSubdomainEdit.value.trim().toLowerCase() || null,
-        expires_at: expiresAtPayload,
-        school_tier: schoolTierEdit.value,
-        extra_member_seats: schoolTierEdit.value === 'trial' ? 0 : extraMemberSeatsEdit.value,
-        ...(orgGeneralTabRef.value?.getCustomLlmPayload() ?? {}),
-      },
-    })
-    const savedTier = updated.school_tier
-    if (typeof savedTier === 'string' && savedTier.trim()) {
-      schoolTierEdit.value = normalizeSchoolTier(savedTier)
+    if (canEditOrgGeneral.value) {
+      const dateVal = expiresAtEdit.value?.trim() || null
+      const expiresAtPayload = dateVal ? `${dateVal}T23:59:59+08:00` : null
+      const updated = await updateOrganizationMutation.mutateAsync({
+        orgId: props.orgId,
+        body: {
+          display_name: displayNameEdit.value.trim() || null,
+          public_subdomain: publicSubdomainEdit.value.trim().toLowerCase() || null,
+          expires_at: expiresAtPayload,
+          school_tier: schoolTierEdit.value,
+          extra_member_seats: schoolTierEdit.value === 'trial' ? 0 : extraMemberSeatsEdit.value,
+          city: schoolTierEdit.value === 'trial' ? null : cityEdit.value.trim() || null,
+          ...(orgGeneralTabRef.value?.getCustomLlmPayload() ?? {}),
+        },
+      })
+      const savedTier = updated.school_tier
+      if (typeof savedTier === 'string' && savedTier.trim()) {
+        schoolTierEdit.value = normalizeSchoolTier(savedTier)
+      }
+      const savedExtra = updated.extra_member_seats
+      if (typeof savedExtra === 'number' && Number.isFinite(savedExtra)) {
+        extraMemberSeatsEdit.value = Math.max(0, Math.trunc(savedExtra))
+      }
+      const savedSubdomain = updated.public_subdomain
+      publicSubdomainEdit.value =
+        typeof savedSubdomain === 'string' && savedSubdomain.trim() ? savedSubdomain.trim() : ''
     }
-    const savedExtra = updated.extra_member_seats
-    if (typeof savedExtra === 'number' && Number.isFinite(savedExtra)) {
-      extraMemberSeatsEdit.value = Math.max(0, Math.trunc(savedExtra))
-    }
-    const savedSubdomain = updated.public_subdomain
-    publicSubdomainEdit.value =
-      typeof savedSubdomain === 'string' && savedSubdomain.trim() ? savedSubdomain.trim() : ''
     if (orgGeneralTabRef.value) {
       const bindingOk = await orgGeneralTabRef.value.saveExpertBindings()
       if (!bindingOk) {
         return
       }
-      const oauthOk = await orgGeneralTabRef.value.saveOauthSettings()
-      if (!oauthOk) {
-        return
+      if (canEditOrgGeneral.value) {
+        const oauthOk = await orgGeneralTabRef.value.saveOauthSettings()
+        if (!oauthOk) {
+          return
+        }
       }
     }
     notify.successKey('notification.saved')
@@ -753,6 +764,7 @@ watch(
         expiresAtEdit.value = parseExpiresAtToDate(props.orgExpiresAt)
         schoolTierEdit.value = normalizeSchoolTier(props.orgSchoolTier)
         extraMemberSeatsEdit.value = Math.max(0, Math.trunc(props.orgExtraMemberSeats ?? 0))
+        cityEdit.value = props.orgCity?.trim() ?? ''
         loadGeneralTabData()
       }
     } else {
@@ -803,6 +815,7 @@ watch(
       props.orgIsActive,
       props.orgExpiresAt,
       props.orgSchoolTier,
+      props.orgCity,
       props.orgExtraMemberSeats,
       props.userId,
       props.userName,
@@ -823,6 +836,7 @@ watch(
       expiresAtEdit.value = parseExpiresAtToDate(props.orgExpiresAt)
       schoolTierEdit.value = normalizeSchoolTier(props.orgSchoolTier)
       extraMemberSeatsEdit.value = Math.max(0, Math.trunc(props.orgExtraMemberSeats ?? 0))
+      cityEdit.value = props.orgCity?.trim() ?? ''
       if (schoolDialogTab.value === 'general') {
         loadGeneralTabData()
       }
@@ -1007,6 +1021,7 @@ onBeforeUnmount(() => {
               v-model:expires-at-edit="expiresAtEdit"
               v-model:school-tier-edit="schoolTierEdit"
               v-model:extra-member-seats-edit="extraMemberSeatsEdit"
+              v-model:city-edit="cityEdit"
               v-model:pending-manager-ids="pendingManagerIds"
               :org-id="orgId"
               :org-name="orgName"
@@ -1023,6 +1038,7 @@ onBeforeUnmount(() => {
               :custom-llm-base-url="orgCustomLlmBaseUrl"
               :custom-llm-api-key-masked="orgCustomLlmApiKeyMasked"
               :custom-llm-model="orgCustomLlmModel"
+              :city-inferred="props.orgCityInferred === true"
               @toggleLock="toggleLock"
               @addManagers="addManagers"
               @removeManager="removeManager"
@@ -1058,11 +1074,16 @@ onBeforeUnmount(() => {
           />
         </div>
         <div
-          v-if="!panelReadOnly || (schoolDialogTab === 'general' && canEditOrgGeneral)"
+          v-if="
+            !panelReadOnly ||
+            (schoolDialogTab === 'general' && (canEditOrgGeneral || canEditExpertBindings))
+          "
           class="flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end sm:flex-wrap sm:ml-auto"
         >
           <el-button
-            v-if="schoolDialogTab === 'general' && orgId && canEditOrgGeneral"
+            v-if="
+              schoolDialogTab === 'general' && orgId && (canEditOrgGeneral || canEditExpertBindings)
+            "
             type="primary"
             class="mindbot-pill mindbot-pill--footer-save w-full sm:w-auto"
             :loading="generalTabSaving"

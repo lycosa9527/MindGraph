@@ -136,7 +136,7 @@ async function saveDefaults(): Promise<void> {
       </el-table>
       <p
         v-else
-        class="text-sm text-gray-500"
+        class="text-sm text-[#7a8ca6]"
       >
         <I18nText k="admin.kittyDevicesEmpty" />
       </p>
@@ -187,7 +187,7 @@ async function saveDefaults(): Promise<void> {
       </el-table>
       <p
         v-else
-        class="text-sm text-gray-500"
+        class="text-sm text-[#7a8ca6]"
       >
         <I18nText k="admin.kittySessionsEmpty" />
       </p>
@@ -228,10 +228,10 @@ async function saveDefaults(): Promise<void> {
       </div>
     </el-card>
 
-    <p class="text-sm text-gray-600">
+    <p class="text-sm text-[#4c6285]">
       Read-only map of Kitty modules and MindGraphAgentHub responsibilities. For operational details
       see
-      <code class="text-xs bg-gray-100 px-1 rounded">services/agent_hub/README.md</code>.
+      <code class="text-xs bg-[#eaf2fe] px-1 rounded">services/agent_hub/README.md</code>.
     </p>
 
     <div v-loading="loading">
@@ -329,7 +329,7 @@ async function saveDefaults(): Promise<void> {
               <code
                 v-for="p in row.paths"
                 :key="p"
-                class="block text-xs text-gray-700"
+                class="block text-xs text-[#2c4467]"
                 >{{ p }}</code
               >
             </template>
@@ -341,7 +341,7 @@ async function saveDefaults(): Promise<void> {
             <template #default="{ row }">
               <span
                 v-if="!row.hub_calls.length"
-                class="text-gray-400 text-sm"
+                class="text-[#8a9ab5] text-sm"
                 >—</span
               >
               <ul

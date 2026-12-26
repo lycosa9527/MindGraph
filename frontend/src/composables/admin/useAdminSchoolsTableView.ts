@@ -15,6 +15,7 @@ export function useAdminSchoolsTableView(
   dateLocale: ComputedRef<string>
 ) {
   const privatizedFilter = ref<PrivatizedFilterValue>('')
+  const nameQuery = ref('')
   const tokenSortOrder = ref<ColumnSortOrder>('none')
   const expiresAtSortOrder = ref<ColumnSortOrder>('none')
   const userCountSortOrder = ref<ColumnSortOrder>('none')
@@ -133,6 +134,14 @@ export function useAdminSchoolsTableView(
     } else if (privatizedFilter.value === 'no') {
       list = list.filter((row) => !isOrgPrivatized(row))
     }
+    const needle = nameQuery.value.trim().toLowerCase()
+    if (needle) {
+      list = list.filter((row) => {
+        const name = String(row.name ?? '').toLowerCase()
+        const displayName = String(row.display_name ?? '').toLowerCase()
+        return name.includes(needle) || displayName.includes(needle)
+      })
+    }
     if (tokenSortOrder.value === 'asc') {
       list.sort((a, b) => tokenTotal(a) - tokenTotal(b))
     } else if (tokenSortOrder.value === 'desc') {
@@ -178,6 +187,10 @@ export function useAdminSchoolsTableView(
     privatizedFilter.value = value
   }
 
+  function setNameQuery(value: string): void {
+    nameQuery.value = value.trim()
+  }
+
   function cycleTokenSort(): void {
     cycleColumnSort(tokenSortOrder)
   }
@@ -200,6 +213,7 @@ export function useAdminSchoolsTableView(
 
   return {
     privatizedFilter,
+    nameQuery,
     tokenSortOrder,
     expiresAtSortOrder,
     userCountSortOrder,
@@ -220,6 +234,7 @@ export function useAdminSchoolsTableView(
     resourceUsageSortAriaSort,
     displayedSchools,
     setPrivatizedFilter,
+    setNameQuery,
     cycleTokenSort,
     cycleExpiresAtSort,
     cycleUserCountSort,

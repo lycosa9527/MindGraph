@@ -84,7 +84,7 @@ defineExpose({
     <template v-else>
       <div
         v-if="!trendChartHasData"
-        class="flex justify-center items-center h-64 text-gray-500 dark:text-gray-400"
+        class="flex justify-center items-center h-64 text-[#7a8ca6] dark:text-[#8a9ab5]"
       >
         <I18nText k="admin.trendChartNoData" />
       </div>
@@ -97,7 +97,7 @@ defineExpose({
           class="block w-full h-full"
         />
       </div>
-      <div class="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+      <div class="mt-4 pt-4 border-t border-[#e3edfa] dark:border-gray-700">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
           <AdminSwissPeriodCard
             label-key="admin.today"

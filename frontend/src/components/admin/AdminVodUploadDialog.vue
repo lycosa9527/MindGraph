@@ -162,7 +162,7 @@ async function submit(): Promise<void> {
   font-size: 0.875rem;
 }
 .vod-input {
-  border: 1px solid #d6d3d1;
+  border: 1px solid #d6e5f7;
   border-radius: 0.375rem;
   padding: 0.4rem 0.6rem;
 }

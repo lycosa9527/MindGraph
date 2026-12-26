@@ -4,7 +4,7 @@
  */
 import { computed } from 'vue'
 
-import { Edit, Loading } from '@element-plus/icons-vue'
+import { CaretBottom, CaretTop, Edit, Loading } from '@element-plus/icons-vue'
 
 import { useLanguage } from '@/composables'
 import { formatBeijingDateTime } from '@/utils/formatBeijingDateTime'
@@ -17,17 +17,29 @@ const props = withDefaults(
     showSchoolColumn?: boolean
     linkNameAndTokens?: boolean
     readOnly?: boolean
+    allowRegionalBindingEdit?: boolean
+    createdAtSort?: 'asc' | 'desc' | ''
   }>(),
   {
     showSchoolColumn: true,
     linkNameAndTokens: true,
     readOnly: false,
+    allowRegionalBindingEdit: false,
+    createdAtSort: '',
   }
 )
+
+function canEditRow(row: Record<string, unknown>): boolean {
+  if (!props.readOnly) {
+    return true
+  }
+  return props.allowRegionalBindingEdit && row.role === 'regional_expert'
+}
 
 const emit = defineEmits<{
   edit: [row: Record<string, unknown>]
   openTrend: [row: Record<string, unknown>]
+  sortCreatedAt: [order: 'asc' | 'desc']
 }>()
 
 const { t, isZh } = useLanguage()
@@ -103,6 +115,13 @@ function registrationTimeLabel(row: Record<string, unknown>): string {
     return '—'
   }
   return formatBeijingDateTime(created, dateTimeLocale.value)
+}
+
+function toggleCreatedAtSort(): void {
+  emit(
+    'sortCreatedAt',
+    props.createdAtSort === 'asc' ? 'desc' : props.createdAtSort === 'desc' ? 'asc' : 'desc'
+  )
 }
 </script>
 
@@ -228,11 +247,27 @@ function registrationTimeLabel(row: Record<string, unknown>): string {
       </template>
     </el-table-column>
     <el-table-column
-      min-width="132"
+      min-width="148"
       show-overflow-tooltip
+      class-name="admin-users-created-col"
+      label-class-name="admin-users-created-header"
     >
       <template #header>
-        <I18nText k="admin.registrationTime" />
+        <button
+          type="button"
+          class="admin-users-sort-header"
+          :aria-label="t('admin.sortRegistrationTime')"
+          @click="toggleCreatedAtSort"
+        >
+          <I18nText k="admin.registrationTime" />
+          <span
+            class="admin-users-sort-btn"
+            :class="{ 'is-active': createdAtSort === 'asc' || createdAtSort === 'desc' }"
+          >
+            <el-icon v-if="createdAtSort === 'asc'"><CaretTop /></el-icon>
+            <el-icon v-else><CaretBottom /></el-icon>
+          </span>
+        </button>
       </template>
       <template #default="{ row }">
         <span class="tabular-nums">{{ registrationTimeLabel(row) }}</span>
@@ -252,7 +287,7 @@ function registrationTimeLabel(row: Record<string, unknown>): string {
           :row="row"
         >
           <el-button
-            v-if="!props.readOnly"
+            v-if="canEditRow(row)"
             type="primary"
             plain
             size="small"

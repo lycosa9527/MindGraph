@@ -189,6 +189,7 @@ async def annotate_library_shares(
                     "updated_at": updated_at.isoformat() if updated_at is not None else None,
                     "is_pinned": bool(row.is_pinned),
                     "folder_id": row.folder_id,
+                    "library_saved_at": updated_at.isoformat() if updated_at is not None else None,
                     "is_learning_sheet": (row.learning_sheet_flag is True or row.learning_sheet_camel is True),
                     "source_channel": channel,
                     "workshop_code": row.workshop_code or None,

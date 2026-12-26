@@ -219,15 +219,15 @@ function folderValue(row: unknown): string {
 }
 .vod-card {
   text-align: left;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.75rem;
   overflow: hidden;
   background: #fff;
 }
 .vod-card-cover {
   height: 7.5rem;
-  background: #1c1917;
-  color: #e7e5e4;
+  background: #1e3358;
+  color: #e3edfa;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -239,12 +239,12 @@ function folderValue(row: unknown): string {
 }
 .vod-card-title {
   font-weight: 600;
-  color: #1c1917;
+  color: #1e3358;
 }
 .vod-card-meta {
   margin-top: 0.25rem;
   font-size: 0.75rem;
-  color: #78716c;
+  color: #7a8ca6;
 }
 .vod-card-actions {
   margin-top: 0.6rem;
@@ -253,7 +253,7 @@ function folderValue(row: unknown): string {
   font-size: 0.75rem;
 }
 .vod-link {
-  color: #57534e;
+  color: #4c6285;
   background: none;
   border: none;
   padding: 0;

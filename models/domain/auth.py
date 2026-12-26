@@ -58,6 +58,7 @@ class Organization(Base):
     code: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     display_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    city: Mapped[str | None] = mapped_column(String(64), nullable=True)
     public_subdomain: Mapped[str | None] = mapped_column(String(63), unique=True, nullable=True)
     invitation_code: Mapped[str | None] = mapped_column(String(50), unique=True, nullable=True)
     invited_by_user_id: Mapped[int | None] = mapped_column(
@@ -115,6 +116,7 @@ class User(Base):
     - 'superadmin': Full platform admin (超级管理员)
     - 'platform_bd': Teaching researcher (教研员) — read-only global dashboard
     - 'expert': Platform expert — B2B school invites (own orgs)
+    - 'regional_expert': Invited regional expert (特邀专家) — bound-school operations
     - 'school_admin': Organization manager (学校管理员) — own-school dashboard + user mgmt
     - 'teacher': B2B school member (教师用户)
     - 'student': Classroom Learning Space student (学生账号, pilot)

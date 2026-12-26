@@ -31,7 +31,12 @@ from services.admin.org_public_subdomain import public_subdomain_list_field
 from services.auth.org_mindmate_avatar_cos import mindmate_avatar_url_for_client
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth.admin_panel_permissions import CAP_TAB_INVITES_VIEW
-from utils.auth.admin_scope import AdminScope, invite_org_filter, mobile_created_orgs_filter
+from utils.auth.admin_scope import (
+    AdminScope,
+    invitation_code_for_panel_scope,
+    invite_org_filter,
+    mobile_created_orgs_filter,
+)
 from utils.auth.org_privatization import org_privatization_list_field
 from utils.auth.role_constants import SCHOOL_ADMIN_ROLES
 
@@ -49,6 +54,7 @@ async def _list_invite_organizations(
     db: AsyncSession,
     org_clause: ColumnElement,
     user_org_clause: ColumnElement,
+    scope: AdminScope,
 ) -> list[dict]:
     """Serialize scoped organizations with invitation codes and member counts."""
     org_rows = await db.execute(select(Organization).where(org_clause).order_by(Organization.id))
@@ -107,6 +113,15 @@ async def _list_invite_organizations(
         except DATABASE_ERRORS as exc:
             logger.debug("TokenUsage query failed: %s", exc)
 
+    creator_ids = sorted(
+        {int(invited_by) for org in orgs if (invited_by := getattr(org, "invited_by_user_id", None)) is not None}
+    )
+    creators_by_id: dict[int, str] = {}
+    if creator_ids:
+        creator_rows = await db.execute(select(User.id, User.name).where(User.id.in_(creator_ids)))
+        for creator in creator_rows.all():
+            creators_by_id[cast(int, creator.id)] = str(creator.name or "")
+
     result = []
     for org in orgs:
         org_id = cast(int, org.id)
@@ -119,15 +134,27 @@ async def _list_invite_organizations(
         )
         expires_at_val = cast(Optional[datetime], org.expires_at)
         created_at_val = cast(Optional[datetime], org.created_at)
-        invite_raw = cast(Optional[str], org.invitation_code)
+        invited_by_raw = getattr(org, "invited_by_user_id", None)
+        invited_by_id = None if invited_by_raw is None else int(invited_by_raw)
+        creator_name = ""
+        if invited_by_id is not None:
+            creator_name = creators_by_id.get(invited_by_id, "")
+        invite_raw = invitation_code_for_panel_scope(
+            scope,
+            cast(Optional[str], org.invitation_code),
+            invited_by_raw,
+            org_id,
+        )
         result.append(
             {
                 "id": org_id,
                 "code": org.code,
                 "name": org.name,
                 "display_name": getattr(org, "display_name", None),
+                "invited_by_user_id": invited_by_id,
+                "invited_by_name": creator_name.strip() or None,
                 **public_subdomain_list_field(org),
-                "invitation_code": invite_raw or "",
+                "invitation_code": invite_raw,
                 "user_count": user_count,
                 "manager_count": manager_count,
                 "expires_at": utc_to_beijing_iso(expires_at_val),
@@ -236,6 +263,7 @@ async def list_invite_organizations_admin(
         db,
         invite_org_filter(scope, Organization.id),
         invite_org_filter(scope, User.organization_id),
+        scope,
     )
 
 

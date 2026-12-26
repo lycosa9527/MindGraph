@@ -383,7 +383,7 @@ function onNextPage(): void {
       <div class="grid gap-4 md:grid-cols-2">
         <div
           v-if="severityBreakdown.length > 0"
-          class="rounded-lg border border-stone-200 dark:border-stone-600 p-3"
+          class="rounded-lg border border-[#e3edfa] dark:border-slate-600 p-3"
         >
           <p class="text-xs font-medium text-(--swiss-muted) mb-2 uppercase tracking-wide">
             <I18nText k="admin.errors.bySeverity24h" />
@@ -401,7 +401,7 @@ function onNextPage(): void {
         </div>
         <div
           v-if="sourceBreakdown.length > 0"
-          class="rounded-lg border border-stone-200 dark:border-stone-600 p-3"
+          class="rounded-lg border border-[#e3edfa] dark:border-slate-600 p-3"
         >
           <p class="text-xs font-medium text-(--swiss-muted) mb-2 uppercase tracking-wide">
             <I18nText k="admin.errors.bySource24h" />
@@ -497,17 +497,17 @@ function onNextPage(): void {
       <div
         v-if="viewMode === 'events' && events.length > 0"
         v-loading="loading"
-        class="rounded-lg border border-stone-200 dark:border-stone-600 overflow-hidden"
+        class="rounded-lg border border-[#e3edfa] dark:border-slate-600 overflow-hidden"
       >
         <div
-          class="divide-y divide-stone-100 dark:divide-stone-700 max-h-[min(420px,55vh)] overflow-y-auto"
+          class="divide-y divide-[#e3edfa] dark:divide-slate-700 max-h-[min(420px,55vh)] overflow-y-auto"
         >
           <div
             v-for="row in events"
             :key="row.id"
             role="button"
             tabindex="0"
-            class="admin-error-log-line w-full text-left px-3 py-1.5 font-mono text-[11px] leading-snug hover:bg-stone-50 dark:hover:bg-stone-800/80 transition-colors cursor-pointer select-text"
+            class="admin-error-log-line w-full text-left px-3 py-1.5 font-mono text-[11px] leading-snug hover:bg-[#f5f9fe] dark:hover:bg-slate-800/80 transition-colors cursor-pointer select-text"
             :class="severityLineClass(row.severity)"
             @click="openEventDetail(row.id)"
             @keydown="onEventLogKeydown($event, row.id)"
@@ -521,7 +521,7 @@ function onNextPage(): void {
       <div
         v-else-if="viewMode === 'groups' && groups.length > 0"
         v-loading="loading"
-        class="rounded-lg border border-stone-200 dark:border-stone-600 overflow-hidden"
+        class="rounded-lg border border-[#e3edfa] dark:border-slate-600 overflow-hidden"
       >
         <ElTable
           :data="groups"
@@ -671,11 +671,11 @@ html.dark .admin-error-log-line--warn {
 }
 
 .admin-error-log-line--muted {
-  color: #57534e;
+  color: #4c6285;
 }
 
 html.dark .admin-error-log-line--muted {
-  color: #a8a29e;
+  color: #8a9ab5;
 }
 
 .admin-error-groups-table :deep(.el-table__cell) {

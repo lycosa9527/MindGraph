@@ -77,10 +77,25 @@ describe('adminCapabilities', () => {
     expect(caps).not.toContain('tab.data_center.view')
   })
 
+  it('regional expert sees bound-school dashboard, users, orgs, and invites', () => {
+    const caps = fallbackCapabilitiesForRole('regional_expert')
+    expect(caps).toContain('tab.school_dashboard.view')
+    expect(caps).toContain('tab.users.view')
+    expect(caps).not.toContain('tab.users.edit')
+    expect(caps).toContain('tab.organizations.view')
+    expect(caps).not.toContain('tab.organizations.edit')
+    expect(caps).toContain('tab.invites.edit')
+    expect(caps).toContain('scope.bound_orgs')
+    expect(caps).not.toContain('scope.global')
+    expect(canViewUsersTab(caps)).toBe(true)
+    expect(visibleDataCenterViews(caps)).toEqual(['school_dashboard'])
+  })
+
   it('roleHasPanelAccess matches panel roles only', () => {
     expect(roleHasPanelAccess('teacher')).toBe(false)
     expect(roleHasPanelAccess('school_admin')).toBe(true)
     expect(roleHasPanelAccess('expert')).toBe(true)
+    expect(roleHasPanelAccess('regional_expert')).toBe(true)
     expect(roleHasPanelAccess('platform_bd')).toBe(true)
   })
 

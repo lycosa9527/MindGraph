@@ -3,7 +3,7 @@
  */
 import { setEmbeddedCollabRoomCode } from '@/composables/mindmate/mindmateSeminarEmbeddedBridge'
 import router from '@/router'
-import { useMindMateStore } from '@/stores/mindmate'
+import { type MindMateConversationRoute, useMindMateStore } from '@/stores/mindmate'
 import { authFetch } from '@/utils/api'
 import { formatMindmateSeminarCode } from '@/utils/mindmateSeminarSessions'
 import { releaseMindmateSeminarClientState } from '@/utils/mindmateSeminarTeardown'
@@ -55,6 +55,15 @@ export function openSavedMindmateSeminar(sessionId: string): void {
   void router.push({ path: '/mindmate', query: { saved_seminar: id } })
 }
 
+/**
+ * Live library seminars reopen inside MindMate so the toolbar matches a room
+ * started there, including 开启新对话. The standalone seminar page is only for
+ * joins that never entered MindMate.
+ */
+export function libraryLiveSeminarStaysOnMindmate(path: string): boolean {
+  return path.startsWith('/mindmate') && !isStandaloneMindmateSeminarPath(path)
+}
+
 /** Open a library seminar: live rooms rejoin, ended rooms open the transcript. */
 export function openLibraryMindmateSeminar(seminar: {
   session_id: string
@@ -66,11 +75,10 @@ export function openLibraryMindmateSeminar(seminar: {
   if (live && code) {
     const formatted = formatMindmateSeminarCode(code)
     leaveSavedMindmateSeminar()
-    if (router.currentRoute.value.path.startsWith('/mindmate')) {
-      setEmbeddedCollabRoomCode(formatted)
-      return
+    setEmbeddedCollabRoomCode(formatted)
+    if (!libraryLiveSeminarStaysOnMindmate(router.currentRoute.value.path)) {
+      void router.push({ path: '/mindmate' })
     }
-    void router.push({ path: '/mindmate/seminar', query: { code: formatted } })
     return
   }
   openSavedMindmateSeminar(seminar.session_id)
@@ -110,13 +118,21 @@ export function focusPersonalMindmateThread(): void {
 }
 
 /** Open a personal MindMate conversation from library or recent history. */
-export function openLibraryConversation(conversationId: string, title: string): void {
+export function openLibraryConversation(
+  conversationId: string,
+  title: string,
+  route?: MindMateConversationRoute
+): void {
   const id = conversationId.trim()
   if (!id) {
     return
   }
   focusPersonalMindmateThread()
-  useMindMateStore().setCurrentConversation(id, title)
+  const store = useMindMateStore()
+  if (route) {
+    store.rememberConversationRoute(id, route)
+  }
+  store.setCurrentConversation(id, title)
   if (!router.currentRoute.value.path.startsWith('/mindmate')) {
     void router.push('/mindmate')
   }

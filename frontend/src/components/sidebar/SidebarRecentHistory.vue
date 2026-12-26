@@ -29,10 +29,12 @@ import {
   selectRecentHistory,
 } from '@/composables/sidebar/recentHistory'
 import { appSidebarInjectionKey } from '@/composables/sidebar/useAppSidebar'
+import { useLibraryConversationMembership } from '@/composables/sidebar/useLibraryConversationMembership'
 import { useSidebarRecentHistoryActions } from '@/composables/sidebar/useSidebarRecentHistoryActions'
 import { useAuthStore, useMindMateStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import type { DiagramType } from '@/types'
+import { diagramInMyLibrary } from '@/utils/libraryMembership'
 import {
   MINDMATE_COLLAB_LIBRARY_CHANGED_EVENT,
   openLibraryConversation,
@@ -210,7 +212,8 @@ function itemTitle(item: RecentHistoryRecord): string {
   return title || t('sidebar.history.untitled')
 }
 
-const { itemIsRecipient, onRowCommand } = useSidebarRecentHistoryActions({
+const { conversationKeptInLibrary } = useLibraryConversationMembership()
+const { itemIsRecipient, onRowCommand, saveHistoryItemToLibrary } = useSidebarRecentHistoryActions({
   seminars,
   conversations: conversationsData,
   route,
@@ -285,6 +288,17 @@ function diagramOf(item: RecentHistoryRecord) {
     return undefined
   }
   return savedDiagramsStore.diagrams.find((row) => String(row.id) === item.id)
+}
+
+function itemCanSaveToLibrary(item: RecentHistoryRecord): boolean {
+  if (item.kind === 'seminar') {
+    return false
+  }
+  if (item.kind === 'diagram') {
+    const diagram = diagramOf(item)
+    return diagram != null && !diagramInMyLibrary(diagram)
+  }
+  return !conversationKeptInLibrary(item.id)
 }
 
 function itemCollabLive(item: RecentHistoryRecord): boolean {
@@ -540,8 +554,10 @@ watch(
           :seminar-live="itemSeminarLive(item)"
           :seminar-owned="itemSeminarOwned(item)"
           :unread-count="item.kind === 'seminar' ? unreadForSession(item.id) : 0"
+          :can-save-to-library="itemCanSaveToLibrary(item)"
           @open="openItem(item)"
           @command="(command: string) => onRowCommand(item, command)"
+          @save-library="saveHistoryItemToLibrary(item)"
         />
         <button
           v-if="hiddenCount > 0"

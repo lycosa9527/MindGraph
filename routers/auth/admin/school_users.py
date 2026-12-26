@@ -90,6 +90,7 @@ async def list_school_users(
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=100),
     search: str = Query(""),
+    sort_order: Optional[str] = Query(None),
     scope: AdminScope = Depends(require_panel_capability(CAP_TAB_USERS_VIEW)),
     db: AsyncSession = Depends(_panel_mutate_db),
     lang: Language = Depends(get_language_dependency),
@@ -107,16 +108,26 @@ async def list_school_users(
         search_term = f"%{search}%"
         conditions.append((User.name.like(search_term)) | (User.phone.like(search_term)))
 
+    if sort_order not in (None, "", "asc", "desc"):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=f"Invalid sort_order: {sort_order}",
+        )
+
     filt = and_(*conditions)
     total_stmt = select(sa_count()).select_from(User).where(filt)
-    list_stmt = (
-        select(User)
-        .where(filt)
-        .order_by(
-            org_member_role_sort_key(),
-            User.created_at.desc(),
+    if sort_order in ("asc", "desc"):
+        created_at_order = User.created_at.asc() if sort_order == "asc" else User.created_at.desc()
+        list_stmt = select(User).where(filt).order_by(created_at_order)
+    else:
+        list_stmt = (
+            select(User)
+            .where(filt)
+            .order_by(
+                org_member_role_sort_key(),
+                User.created_at.desc(),
+            )
         )
-    )
     total = (await db.execute(total_stmt)).scalar_one()
     skip = (page - 1) * page_size
     total_pages = (total + page_size - 1) // page_size

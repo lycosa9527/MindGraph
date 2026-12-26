@@ -154,7 +154,7 @@ onMounted(() => {
     v-loading="isLoading"
     class="space-y-4"
   >
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-[#7a8ca6]">
       <I18nText k="admin.showcase.fieldsIntro" />
     </p>
 
@@ -172,36 +172,36 @@ onMounted(() => {
       {{ loadError }}
     </p>
 
-    <div class="rounded-xl border border-gray-200 bg-white p-4">
-      <h3 class="mb-3 text-sm font-semibold text-gray-900">
+    <div class="rounded-xl border border-[#e3edfa] bg-white p-4">
+      <h3 class="mb-3 text-sm font-semibold text-[#1e3358]">
         <I18nText k="admin.showcase.fieldsAdd" />
       </h3>
       <div class="flex flex-wrap items-end gap-3">
         <div class="min-w-35 flex-1">
-          <label class="mb-1 block text-xs text-gray-500"
+          <label class="mb-1 block text-xs text-[#7a8ca6]"
             ><I18nText k="admin.showcase.fields.value"
           /></label>
           <input
             v-model="newValue"
             type="text"
             maxlength="100"
-            class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400"
+            class="w-full rounded-lg border border-[#e3edfa] px-3 py-2 text-sm outline-none focus:border-gray-400"
           />
         </div>
         <div class="min-w-35 flex-1">
-          <label class="mb-1 block text-xs text-gray-500"
+          <label class="mb-1 block text-xs text-[#7a8ca6]"
             ><I18nText k="admin.showcase.fields.label"
           /></label>
           <input
             v-model="newLabel"
             type="text"
             maxlength="100"
-            class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400"
+            class="w-full rounded-lg border border-[#e3edfa] px-3 py-2 text-sm outline-none focus:border-gray-400"
           />
         </div>
         <button
           type="button"
-          class="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+          class="rounded-md bg-[#1b6be3] px-4 py-2 text-sm font-medium text-white hover:bg-[#247aeb] disabled:opacity-50"
           :disabled="isSaving"
           @click="createOption"
         >
@@ -211,9 +211,9 @@ onMounted(() => {
     </div>
 
     <div class="flex items-center justify-between">
-      <h3 class="text-sm font-semibold text-gray-900">
+      <h3 class="text-sm font-semibold text-[#1e3358]">
         <I18nText k="admin.showcase.fieldsExisting" />
-        <span class="ml-1 text-xs font-normal text-gray-400">({{ filteredOptions.length }})</span>
+        <span class="ml-1 text-xs font-normal text-[#8a9ab5]">({{ filteredOptions.length }})</span>
       </h3>
     </div>
 
@@ -276,14 +276,14 @@ onMounted(() => {
         <template #default="{ row }">
           <button
             type="button"
-            class="mr-3 text-sm text-gray-700 hover:text-gray-900"
+            class="mr-3 text-sm text-[#2c4467] hover:text-[#1e3358]"
             @click="openEdit(row as ShowcaseFieldOptionRow)"
           >
             <I18nText k="admin.edit" />
           </button>
           <button
             type="button"
-            class="mr-3 text-sm text-gray-700 hover:text-gray-900"
+            class="mr-3 text-sm text-[#2c4467] hover:text-[#1e3358]"
             @click="toggleActive(row as ShowcaseFieldOptionRow)"
           >
             <I18nText
@@ -307,7 +307,7 @@ onMounted(() => {
 
     <div
       v-else-if="!isLoading"
-      class="rounded-xl border border-dashed border-gray-200 bg-white px-6 py-12 text-center text-sm text-gray-400"
+      class="rounded-xl border border-dashed border-[#e3edfa] bg-white px-6 py-12 text-center text-sm text-[#8a9ab5]"
     >
       <I18nText k="admin.showcase.fields.empty" />
     </div>
@@ -330,39 +330,39 @@ onMounted(() => {
         class="space-y-4"
       >
         <div>
-          <label class="mb-1 block text-xs text-gray-500"
+          <label class="mb-1 block text-xs text-[#7a8ca6]"
             ><I18nText k="admin.showcase.fields.value"
           /></label>
           <input
             :value="editingRow.value"
             type="text"
             disabled
-            class="w-full rounded-lg border border-gray-100 bg-gray-50 px-3 py-2 text-sm text-gray-500"
+            class="w-full rounded-lg border border-[#e3edfa] bg-[#f5f9fe] px-3 py-2 text-sm text-[#7a8ca6]"
           />
         </div>
         <div>
-          <label class="mb-1 block text-xs text-gray-500"
+          <label class="mb-1 block text-xs text-[#7a8ca6]"
             ><I18nText k="admin.showcase.fields.label"
           /></label>
           <input
             v-model="editLabel"
             type="text"
             maxlength="100"
-            class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400"
+            class="w-full rounded-lg border border-[#e3edfa] px-3 py-2 text-sm outline-none focus:border-gray-400"
           />
         </div>
         <div>
-          <label class="mb-1 block text-xs text-gray-500"
+          <label class="mb-1 block text-xs text-[#7a8ca6]"
             ><I18nText k="admin.showcase.fields.sortOrder"
           /></label>
           <input
             v-model.number="editSortOrder"
             type="number"
             min="0"
-            class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400"
+            class="w-full rounded-lg border border-[#e3edfa] px-3 py-2 text-sm outline-none focus:border-gray-400"
           />
         </div>
-        <label class="flex cursor-pointer items-center gap-2 text-sm text-gray-700">
+        <label class="flex cursor-pointer items-center gap-2 text-sm text-[#2c4467]">
           <input
             v-model="editActive"
             type="checkbox"

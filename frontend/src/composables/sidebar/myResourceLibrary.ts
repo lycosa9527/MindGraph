@@ -3,13 +3,22 @@
  * Category tabs stay grouped; the All tab mixes every kind by time.
  */
 
-export type ResourceKind = 'conversation' | 'seminar' | 'diagram' | 'learning_sheet'
+export type ResourceKind =
+  'conversation' | 'conversation_clip' | 'seminar' | 'diagram' | 'learning_sheet'
 
 export type ResourceFilter = ResourceKind | 'all'
 
 export type DiagramSheetKind = 'all' | 'canvas' | 'learning_sheet'
 
 export const DIAGRAM_SHEET_KINDS: readonly DiagramSheetKind[] = ['all', 'canvas', 'learning_sheet']
+
+export type ConversationLibraryKind = 'all' | 'conversation' | 'conversation_clip'
+
+export const CONVERSATION_LIBRARY_KINDS: readonly ConversationLibraryKind[] = [
+  'all',
+  'conversation',
+  'conversation_clip',
+]
 
 export interface LibraryResource {
   kind: ResourceKind

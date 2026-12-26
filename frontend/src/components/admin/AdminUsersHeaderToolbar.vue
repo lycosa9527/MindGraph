@@ -43,7 +43,7 @@ const roleFilter = computed({
 const showSchoolFilter = computed(() => usersToolbar.value?.showSchoolFilter === true)
 const showRoleFilter = computed(() => usersToolbar.value?.showRoleFilter === true)
 
-const SCHOOL_SELECT_POPPER_CLASS = 'admin-swiss-school-select-popper'
+const SCHOOL_SELECT_POPPER_CLASS = 'admin-users-school-select-popper'
 const ROLE_SELECT_POPPER_CLASS = 'admin-swiss-role-select-popper'
 
 onMounted(() => {
@@ -86,95 +86,104 @@ function onRoleFilterChange(value: string): void {
 <template>
   <div
     v-if="usersToolbar"
-    class="admin-swiss-toolbar admin-swiss-toolbar--header"
+    class="admin-users-filter-bar"
   >
-    <el-input
-      v-model="searchQuery"
-      :placeholder="t('admin.search')"
-      clearable
-      size="small"
-      class="admin-swiss-input"
-      @keyup.enter="onSearch"
-    >
-      <template #prefix>
-        <el-icon><Search /></el-icon>
-      </template>
-    </el-input>
-    <el-select
+    <label class="admin-users-filter-field admin-users-filter-field--keyword">
+      <span class="admin-users-filter-label"><I18nText k="admin.usersFilterKeyword" /></span>
+      <el-input
+        v-model="searchQuery"
+        :placeholder="t('admin.usersFilterKeywordPlaceholder')"
+        clearable
+        class="admin-swiss-input"
+        @keyup.enter="onSearch"
+      >
+        <template #suffix>
+          <el-icon><Search /></el-icon>
+        </template>
+      </el-input>
+    </label>
+    <label
       v-if="showSchoolFilter"
-      v-model="orgFilter"
-      filterable
-      :placeholder="t('admin.filterBySchool')"
-      clearable
-      size="small"
-      class="admin-swiss-select admin-swiss-select--school"
-      :popper-class="SCHOOL_SELECT_POPPER_CLASS"
-      @change="onOrgFilterChange"
+      class="admin-users-filter-field admin-users-filter-field--school"
     >
-      <el-option
-        value=""
-        :label="t('admin.allSchools')"
-        ><span class="admin-swiss-school-option__label"><I18nText k="admin.allSchools" /></span>
-      </el-option>
-      <el-option
-        v-for="org in organizations"
-        :key="org.id"
-        :label="org.name"
-        :value="org.id"
-      >
-        <span class="admin-swiss-school-option__label">{{ org.name }}</span>
-      </el-option>
-    </el-select>
-    <el-select
-      v-if="showRoleFilter"
-      v-model="roleFilter"
-      filterable
-      :placeholder="t('admin.filterByUserType')"
-      clearable
-      size="small"
-      class="admin-swiss-select admin-swiss-select--role"
-      :popper-class="ROLE_SELECT_POPPER_CLASS"
-      @change="onRoleFilterChange"
-    >
-      <el-option
-        value=""
-        :label="t('admin.allUserTypes')"
-      >
-        <I18nText k="admin.allUserTypes" />
-      </el-option>
-      <el-option-group
-        v-for="tier in roleSelectTiers"
-        :key="tier.tierLabelKey"
-        :label="t(tier.tierLabelKey)"
+      <span class="admin-users-filter-label"><I18nText k="admin.usersFilterSchool" /></span>
+      <el-select
+        v-model="orgFilter"
+        filterable
+        :placeholder="t('admin.allSchools')"
+        class="admin-swiss-select admin-swiss-select--school"
+        :fit-input-width="false"
+        :popper-class="SCHOOL_SELECT_POPPER_CLASS"
+        @change="onOrgFilterChange"
       >
         <el-option
-          v-for="role in tier.roles"
-          :key="role"
-          :label="userRoleLabel(t, role)"
-          :value="role"
-        >
-          <I18nText
-            v-if="userRoleLabelKey(role)"
-            :k="userRoleLabelKey(role) ?? ''"
-          />
+          value=""
+          :label="t('admin.allSchools')"
+          ><span class="admin-swiss-school-option__label"><I18nText k="admin.allSchools" /></span>
         </el-option>
-      </el-option-group>
-    </el-select>
-    <el-button
-      size="small"
-      class="admin-swiss-btn"
-      @click="onSearch"
+        <el-option
+          v-for="org in organizations"
+          :key="org.id"
+          :label="org.name"
+          :value="org.id"
+        >
+          <span class="admin-swiss-school-option__label">{{ org.name }}</span>
+        </el-option>
+      </el-select>
+    </label>
+    <label
+      v-if="showRoleFilter"
+      class="admin-users-filter-field"
     >
-      <I18nText k="admin.search" />
-    </el-button>
-    <el-button
-      v-if="usersToolbar?.hasResetFilters"
-      size="small"
-      class="admin-swiss-btn admin-swiss-btn--ghost"
-      @click="onReset"
-    >
-      <I18nText k="admin.reset" />
-    </el-button>
+      <span class="admin-users-filter-label"><I18nText k="admin.usersFilterRole" /></span>
+      <el-select
+        v-model="roleFilter"
+        filterable
+        :placeholder="t('admin.usersAllRoles')"
+        class="admin-swiss-select admin-swiss-select--role"
+        :popper-class="ROLE_SELECT_POPPER_CLASS"
+        @change="onRoleFilterChange"
+      >
+        <el-option
+          value=""
+          :label="t('admin.usersAllRoles')"
+        >
+          <I18nText k="admin.usersAllRoles" />
+        </el-option>
+        <el-option-group
+          v-for="tier in roleSelectTiers"
+          :key="tier.tierLabelKey"
+          :label="t(tier.tierLabelKey)"
+        >
+          <el-option
+            v-for="role in tier.roles"
+            :key="role"
+            :label="userRoleLabel(t, role)"
+            :value="role"
+          >
+            <I18nText
+              v-if="userRoleLabelKey(role)"
+              :k="userRoleLabelKey(role) ?? ''"
+            />
+          </el-option>
+        </el-option-group>
+      </el-select>
+    </label>
+    <div class="admin-users-filter-actions">
+      <el-button
+        class="admin-swiss-btn admin-swiss-btn--primary"
+        @click="onSearch"
+      >
+        <I18nText k="admin.usersQuery" />
+      </el-button>
+      <el-button
+        v-if="usersToolbar?.hasResetFilters"
+        class="admin-swiss-btn admin-swiss-btn--ghost"
+        @click="onReset"
+      >
+        <I18nText k="admin.reset" />
+      </el-button>
+    </div>
   </div>
 </template>
 

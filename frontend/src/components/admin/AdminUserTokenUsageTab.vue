@@ -43,7 +43,7 @@ defineExpose({ chartRef })
     <template v-else>
       <div
         v-if="!chartHasData"
-        class="flex justify-center items-center h-56 text-gray-500 dark:text-gray-400"
+        class="flex justify-center items-center h-56 text-[#7a8ca6] dark:text-[#8a9ab5]"
       >
         <I18nText k="admin.trendChartNoData" />
       </div>

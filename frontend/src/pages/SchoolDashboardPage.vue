@@ -253,9 +253,9 @@ onMounted(async () => {
   >
     <div
       v-if="!embedded"
-      class="school-header h-14 px-4 flex items-center justify-between gap-3 bg-white border-b border-stone-200 shrink-0"
+      class="school-header h-16 px-4 flex items-center justify-between gap-3 bg-white shadow-[0_2px_8px_rgba(38,89,178,0.08)] shrink-0"
     >
-      <h1 class="text-sm font-semibold text-stone-900 truncate min-w-0">
+      <h1 class="text-sm font-semibold text-[#1e3358] truncate min-w-0">
         <I18nText k="admin.schoolDashboard" />
       </h1>
       <div class="flex items-center gap-2 shrink-0">
@@ -284,7 +284,7 @@ onMounted(async () => {
     >
       <div
         v-if="effectiveOrgId == null && !isLoading"
-        class="text-center py-20 text-gray-500"
+        class="text-center py-20 text-[#7a8ca6]"
       >
         <p><I18nText k="admin.schoolDashboardNoOrg" /></p>
       </div>
@@ -472,7 +472,7 @@ onMounted(async () => {
                   <I18nText k="common.refresh" />
                 </el-button>
               </div>
-              <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 mb-0">
+              <p class="text-sm text-[#7a8ca6] dark:text-gray-400 mt-2 mb-0">
                 <I18nText k="admin.rankingBeijingTodayHint" />
               </p>
             </template>
@@ -525,10 +525,10 @@ onMounted(async () => {
         <!-- Token Usage Tab -->
         <template v-else-if="activeTab === 'tokens'">
           <div class="mt-4 mb-6">
-            <h2 class="text-lg font-semibold text-gray-800 dark:text-white mb-2">
+            <h2 class="text-lg font-semibold text-[#1e3358] dark:text-white mb-2">
               <I18nText k="admin.tokenUsageByService" /> - {{ stats.organization?.name }}
             </h2>
-            <p class="text-sm text-gray-500">
+            <p class="text-sm text-[#7a8ca6]">
               <I18nText k="admin.tokenUsageCompare" />
             </p>
           </div>
@@ -610,11 +610,14 @@ onMounted(async () => {
 }
 
 .school-add-member-btn.el-button {
-  --el-button-bg-color: #1c1917;
-  --el-button-border-color: #1c1917;
-  --el-button-text-color: #fafaf9;
-  --el-button-hover-bg-color: #292524;
-  --el-button-hover-border-color: #292524;
+  --el-button-bg-color: #247aeb;
+  --el-button-border-color: #247aeb;
+  --el-button-text-color: #ffffff;
+  --el-button-hover-bg-color: #1b6be3;
+  --el-button-hover-border-color: #1b6be3;
+  background: linear-gradient(90deg, #247aeb 0%, #47adfa 100%);
+  box-shadow: 0 4px 10px rgb(38 115 217 / 0.25);
+  border-radius: 6px;
 }
 </style>
 

@@ -26,6 +26,7 @@ from utils.auth.config import ADMIN_PHONES, ADMIN_USER_IDS
 from utils.auth.role_constants import (
     ROLE_EXPERT,
     ROLE_PLATFORM_BD,
+    ROLE_REGIONAL_EXPERT,
     ROLE_SCHOOL_ADMIN,
     ROLE_SUPERADMIN,
     SUPERADMIN_ROLES,
@@ -168,7 +169,7 @@ async def list_admins(
     }
 
 
-PLATFORM_ROLE_TAB_SLUGS = frozenset({ROLE_PLATFORM_BD, ROLE_EXPERT})
+PLATFORM_ROLE_TAB_SLUGS = frozenset({ROLE_PLATFORM_BD, ROLE_EXPERT, ROLE_REGIONAL_EXPERT})
 
 
 def _mask_user_phone(phone: str | None) -> str:
@@ -180,11 +181,11 @@ def _mask_user_phone(phone: str | None) -> str:
 
 @router.get("/admin/platform-role-members", dependencies=[Depends(require_settings_roles)])
 async def list_platform_role_members(
-    role: str = Query(..., description="platform_bd or expert"),
+    role: str = Query(..., description="platform_bd, expert, or regional_expert"),
     db: AsyncSession = Depends(get_async_db, scope="function"),
 ):
     """
-    List users with a platform-tier role (platform_bd or expert) for role control.
+    List users with a platform-tier role (platform_bd, expert, or regional_expert).
     """
     if role not in PLATFORM_ROLE_TAB_SLUGS:
         raise HTTPException(
@@ -222,8 +223,8 @@ async def update_user_role(
     """
     Update user role (SUPERADMIN ONLY).
 
-    Valid roles: all seven canonical slugs (superadmin, platform_bd, expert,
-    school_admin, teacher, personal_trial, personal_paid).
+    Valid roles: all canonical slugs (superadmin, platform_bd, expert,
+    regional_expert, school_admin, teacher, personal_trial, personal_paid).
     """
     if role not in VALID_ROLES:
         raise HTTPException(

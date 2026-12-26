@@ -29,6 +29,7 @@ import {
   Presentation,
   Redo2,
   RotateCcw,
+  Save,
   School,
   Share2,
   Sparkles,
@@ -849,6 +850,25 @@ watch(
       <template v-if="ribbonTab === 'file'">
         <div class="mm-btn-group">
           <CanvasToolbarMindMapSave :short-labels="shortLabels" />
+          <I18nTooltip
+            k="canvas.ribbon.tip.save"
+            placement="bottom"
+          >
+            <button
+              type="button"
+              class="mm-btn"
+              data-testid="mindmap-ribbon-save-now"
+              :aria-label="t('common.save')"
+              @click="ribbon.requestSave()"
+            >
+              <Save class="w-4 h-4" />
+              <MmToolbarLabel
+                class="mm-btn__label"
+                k="common.save"
+                :short="shortLabels"
+              />
+            </button>
+          </I18nTooltip>
           <CanvasToolbarMindMapHistoryVersions :compact="props.compact" />
         </div>
         <span class="mm-sep" />

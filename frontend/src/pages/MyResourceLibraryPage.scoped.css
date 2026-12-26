@@ -191,7 +191,11 @@
   margin-top: 20px;
 }
 
+.my-library.is-list .my-library-grid--all {
+  margin-top: 0;
+}
+
 .my-library.is-list .my-library-grid {
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: 0;
 }

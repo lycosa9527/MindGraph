@@ -175,7 +175,7 @@ useSchoolActivityChart(canvasRef, chartSpec)
 .module-stat-card__value-label {
   margin: 0 0 0.2rem;
   font-size: 0.6875rem;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 
 .module-stat-card__chips {
@@ -195,14 +195,14 @@ useSchoolActivityChart(canvasRef, chartSpec)
 
 .module-stat-card__chip-label {
   font-size: 0.6875rem;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 
 .module-stat-card__chip-value {
   font-size: 0.875rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--swiss-ink, #1c1917);
+  color: var(--swiss-ink, #1e3358);
 }
 
 .module-stat-card__chart {
@@ -220,6 +220,6 @@ useSchoolActivityChart(canvasRef, chartSpec)
   text-align: center;
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 </style>

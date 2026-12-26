@@ -13,8 +13,8 @@ export default {
   'canvas.export.noDiagramData': 'Nincs exportálandó adat',
   'canvas.export.docxError': 'A dokumentum exportálása nem sikerült, próbálkozzon újra',
   'canvas.export.docxSuccess': 'A dokumentum exportálása sikeres volt',
-  'canvas.export.librarySaveFailed': 'Exported, but could not save to the library',
-  'canvas.export.librarySaved': 'Saved to My outcomes',
+  'canvas.export.librarySaveFailed': 'Az exportálás sikeres volt, de nem sikerült menteni az erőforráskönyvtárba',
+  'canvas.export.librarySaved': 'Mentve a jutalomkönyvtáramba',
   'canvas.export.pdfError': 'A PDF-exportálás sikertelen, próbálkozzon újra',
   'canvas.export.pdfSuccess': 'Sikeres PDF-exportálás',
   'canvas.export.clipboardFallback': 'Nem lehet vágólapra írni, helyette letöltötte a PNG-t',
@@ -23,11 +23,9 @@ export default {
   'canvas.export.svgError': 'Az SVG-exportálás nem sikerült, próbálkozzon újra',
   'canvas.export.svgSuccess': 'SVG export sikeres',
   'canvas.export.unknownFormat': 'Ismeretlen exportformátum: {format}',
-  'canvas.export.checkBrowserDownloads':
-    'The file download has started. Open the browser downloads list to find it.',
-  'canvas.export.checkMobileDownloads':
-    'The file download has started. Check the browser downloads or the Files app.',
-  'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
+  'canvas.export.checkBrowserDownloads': 'A fájl letöltése megkezdődött. A megtekintéséhez nyissa meg böngészője letöltési listáját.',
+  'canvas.export.checkMobileDownloads': 'A fájl letöltése megkezdődött. A megtekintéséhez lépjen a böngésző letöltéséhez vagy a fájlalkalmazáshoz.',
+  'canvas.export.checkShareSheet': 'A fájl megosztásra került. Ha elmentette, nézze meg a fényképalbumban vagy fájlban.',
   'canvas.exportOptions.answerExclude': 'Nincs benne válasz',
   'canvas.exportOptions.answerInclude': 'válaszokkal',
   'canvas.exportOptions.answerLabel': 'Válasz',
@@ -38,10 +36,8 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Vízszintes',
   'canvas.exportOptions.layoutPortrait': 'portré',
   'canvas.worksheetText.cancel': 'Mégsem',
-  'canvas.worksheetText.defaultInstruction':
-    'Adjon hozzá megfelelő tartalmat az üres helyre, hogy javítsa a diagram általános szerkezetét.',
-  'canvas.worksheetText.dragDiagramHint':
-    'Húzza a pozíció beállításához · Húzza a sarkokat a nagyításhoz',
+  'canvas.worksheetText.defaultInstruction': 'Adjon hozzá megfelelő tartalmat az üres helyre, hogy javítsa a diagram általános szerkezetét.',
+  'canvas.worksheetText.dragDiagramHint': 'Húzza a pozíció beállításához · Húzza a sarkokat a nagyításhoz',
   'canvas.worksheetText.alignGroup': 'Az ikonok igazítása',
   'canvas.worksheetText.alignLeft': 'balra igazítva',
   'canvas.worksheetText.alignRight': 'Igazítsa jobbra',
@@ -49,10 +45,8 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Jelenítse meg a QR-kódot a tanulmánylap jobb alsó sarkában',
   'canvas.worksheetText.sheetQrFailed': 'A QR-kód generálása nem sikerült, próbálkozzon újra',
   'canvas.worksheetText.classPersonal': 'Osztály személyre szabása',
-  'canvas.worksheetText.classPersonalHint':
-    'Exportálás osztálylétszám szerint, személyenként egy oldal, QR-kód sorozatszámmal',
-  'canvas.worksheetText.classPersonalFailed':
-    'Nem sikerült előállítani az osztály tanulmányi lapot, próbálkozzon újra',
+  'canvas.worksheetText.classPersonalHint': 'Exportálás osztálylétszám szerint, személyenként egy oldal, QR-kód sorozatszámmal',
+  'canvas.worksheetText.classPersonalFailed': 'Nem sikerült előállítani az osztály tanulmányi lapot, próbálkozzon újra',
   'canvas.worksheetText.classPersonalEmpty': 'Ebben az osztályban még nincsenek tanulók',
   'canvas.worksheetText.classPersonalNone': 'Még nincsenek exportálható osztályok',
   'canvas.worksheetText.centerDiagram': 'központ',
@@ -66,29 +60,25 @@ export default {
   'canvas.worksheetText.hide': 'elrejt',
   'canvas.worksheetText.instructionLabel': 'Leíró szöveg',
   'canvas.worksheetText.instructionPrefix': 'Követelmény:',
-  'canvas.worksheetText.modalHint':
-    'A PDF exportálása egyszerű a nyomtatáshoz; a dokumentum exportálásakor a mezők, például a név szerkeszthetők, és az ikon kép marad.',
-  'canvas.worksheetText.headerCaptureFailed':
-    'A tanulmánylap fejlécének generálása meghiúsult, és a fejléc nélküli PDF exportálása megtörtént.',
+  'canvas.worksheetText.modalHint': 'A PDF exportálása egyszerű a nyomtatáshoz; a dokumentum exportálásakor a mezők, például a név szerkeszthetők, és az ikon kép marad.',
+  'canvas.worksheetText.headerCaptureFailed': 'A tanulmánylap fejlécének generálása meghiúsult, és a fejléc nélküli PDF exportálása megtörtént.',
   'canvas.worksheetText.modalTitle': 'Exportálás DOC/PDF-be',
   'canvas.worksheetText.learningSheetMode': 'Egymódú tanulmányozás',
   'canvas.worksheetText.learningSheetModeOn': 'bekapcsol',
   'canvas.worksheetText.learningSheetModeOff': 'bezárás',
   'canvas.worksheetText.learningSheetPanelTitle': 'Egyetlen fejléc tanulmányozása',
-  'canvas.worksheetText.learningSheetPanelHint':
-    'A következő opciók csak tanulmánylap módban érhetők el, és az ikon felett jelennek meg.',
+  'canvas.worksheetText.learningSheetPanelHint': 'A következő opciók csak tanulmánylap módban érhetők el, és az ikon felett jelennek meg.',
   'canvas.worksheetText.exportSettings': 'Exportálási lehetőségek',
   'canvas.worksheetText.previewDiagram': 'Ábra',
-  'canvas.worksheetText.previewEmpty':
-    'A mező bekapcsolása után megtekintheti a tanulmányi lap fejlécének előnézetét.',
+  'canvas.worksheetText.previewEmpty': 'A mező bekapcsolása után megtekintheti a tanulmányi lap fejlécének előnézetét.',
   'canvas.worksheetText.previewFailed': 'Nem lehet grafikus előnézetet létrehozni.',
   'canvas.worksheetText.previewLabel': 'Előnézet',
   'canvas.worksheetText.previewLoading': 'Ikon rögzítése…',
   'canvas.worksheetText.exportDocx': 'Dokumentum exportálása',
   'canvas.worksheetText.exportPdf': 'PDF exportálása',
-  'canvas.worksheetText.saveToLibrary': 'Save to library',
-  'canvas.worksheetText.librarySaved': 'Saved to library',
-  'canvas.worksheetText.librarySaveFailed': 'Could not save to the library. Please try again.',
+  'canvas.worksheetText.saveToLibrary': 'Mentés az eredmények könyvtárába',
+  'canvas.worksheetText.librarySaved': 'Mentve az eredmények könyvtárába',
+  'canvas.worksheetText.librarySaveFailed': 'Nem sikerült menteni az eredménykönyvtárba. Kérjük, próbálja újra',
   'canvas.worksheetText.reset': 'Alapértelmezés visszaállítása',
   'canvas.worksheetText.save': 'Exportálás',
   'canvas.worksheetText.saved': 'A tanulmánylap szövegbeállításai el lettek mentve',
@@ -112,27 +102,18 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Kontraszt fel és le',
   'canvas.worksheetText.compareSourceCurrent': 'aktuális vászon',
   'canvas.worksheetText.compareSnapshotOption': '{n} verzió · {when}',
-  'canvas.worksheetText.compareSourcesHint':
-    'Kiválaszthatja az aktuális vásznat; ha több modelleredmény vagy történeti verzió van, azok is megjelennek a listában.',
-  'canvas.worksheetText.compareCaptureFailed':
-    'A kettős kép-összehasonlítás exportálása nem sikerült. Próbálkozzon újra később.',
+  'canvas.worksheetText.compareSourcesHint': 'Kiválaszthatja az aktuális vásznat; ha több modelleredmény vagy történeti verzió van, azok is megjelennek a listában.',
+  'canvas.worksheetText.compareCaptureFailed': 'A kettős kép-összehasonlítás exportálása nem sikerült. Próbálkozzon újra később.',
   'canvas.worksheetText.compareNeedTwo': 'Kérjük, válasszon egy ikonforrást minden oldalhoz.',
-  'canvas.import.invalidFile':
-    'Érvénytelen diagramfájl. Válasszon MindGraph .mg, .cmap, .xmind, .mm vagy .emmx fájlt.',
-  'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
+  'canvas.import.invalidFile': 'Érvénytelen diagramfájl. Válasszon MindGraph .mg, .cmap, .xmind, .mm vagy .emmx fájlt.',
+  'canvas.import.invalidMgFile': 'Érvénytelen .mg fájl. Kérjük, válasszon ki egy MindGraphból exportált grafikonfájlt.',
   'canvas.import.parseError': 'Nem sikerült elemezni a képfájlt, próbálkozzon újra',
-  'canvas.import.cmapHeuristicSemantics':
-    'Ez a CmapTools fájl szövegsorozat regressziót használ a kapcsolati kapcsolat kikövetkeztetésére. Kérjük, ellenőrizze a vásznon lévő eredeti képhez képest.',
-  'canvas.import.cmapConnectionFallback':
-    'A szemantikai relációk helyreállítása IHMC gráfkapcsolatok, nem pedig propozíciós objektumok alapján történik.',
-  'canvas.import.cmapEmptyLayout':
-    'A csomóponti koordináták nem lettek visszaállítva, és az elrendezés újra automatikusan létrejött.',
-  'canvas.import.cmapLayoutLabelCollision':
-    'Az ismétlődő koncepciócímkék elrendezési horgonyokat osztanak meg, és egyes importálási pozíciók pontatlanok lehetnek.',
-  'canvas.import.cmapLayoutFailed':
-    'Kivétel történt az elrendezés elemzése során, és helyette a rendszer automatikusan generálta a koordinátákat.',
-  'canvas.reset.confirmBody':
-    'Biztosan vissza szeretné állítani? A jelenlegi ábrázolás, csomópontpaletta és minden más elvész, és nem állítható vissza.',
+  'canvas.import.cmapHeuristicSemantics': 'Ez a CmapTools fájl szövegsorozat regressziót használ a kapcsolati kapcsolat kikövetkeztetésére. Kérjük, ellenőrizze a vásznon lévő eredeti képhez képest.',
+  'canvas.import.cmapConnectionFallback': 'A szemantikai relációk helyreállítása IHMC gráfkapcsolatok, nem pedig propozíciós objektumok alapján történik.',
+  'canvas.import.cmapEmptyLayout': 'A csomóponti koordináták nem lettek visszaállítva, és az elrendezés újra automatikusan létrejött.',
+  'canvas.import.cmapLayoutLabelCollision': 'Az ismétlődő koncepciócímkék elrendezési horgonyokat osztanak meg, és egyes importálási pozíciók pontatlanok lehetnek.',
+  'canvas.import.cmapLayoutFailed': 'Kivétel történt az elrendezés elemzése során, és helyette a rendszer automatikusan generálta a koordinátákat.',
+  'canvas.reset.confirmBody': 'Biztosan vissza szeretné állítani? A jelenlegi ábrázolás, csomópontpaletta és minden más elvész, és nem állítható vissza.',
   'canvas.reset.confirmButton': 'reset',
   'canvas.reset.confirmTitle': 'Visszaállítás az alapértelmezett sablonra',
   'canvas.reset.warnSelectType': 'Nem lehet visszaállítani: először válassza ki az ikon típusát',
@@ -140,22 +121,17 @@ export default {
   'canvas.shortcutGuide.shortLabel': 'gyorsbillentyű',
   'canvas.shortcutGuide.collapse': 'Parancsikon-útmutató összecsukása',
   'canvas.shortcutGuide.addChild': 'Gyermek csomópont hozzáadása',
-  'canvas.shortcutGuide.addChildDesc':
-    'Gyermek csomópontok gyors hozzáadása az aktuálisan kiválasztott csomóponthoz.',
+  'canvas.shortcutGuide.addChildDesc': 'Gyermek csomópontok gyors hozzáadása az aktuálisan kiválasztott csomóponthoz.',
   'canvas.shortcutGuide.addSibling': 'Testvér csomópont hozzáadása',
-  'canvas.shortcutGuide.addSiblingDesc':
-    'Gyorsan beszúrhat testvércsomópontokat az aktuálisan kiválasztott csomóponthoz.',
+  'canvas.shortcutGuide.addSiblingDesc': 'Gyorsan beszúrhat testvércsomópontokat az aktuálisan kiválasztott csomóponthoz.',
   'canvas.shortcutGuide.editText': 'Szöveg szerkesztése',
-  'canvas.shortcutGuide.editTextDesc':
-    'Közvetlenül hívja elő a helyén lévő beviteli mezőt a szöveg módosításához, nyomja meg az Enter billentyűt, vagy veszítse el a fókuszt az új méret automatikus mentéséhez és azonnali kiszámításához.',
+  'canvas.shortcutGuide.editTextDesc': 'Közvetlenül hívja elő a helyén lévő beviteli mezőt a szöveg módosításához, nyomja meg az Enter billentyűt, vagy veszítse el a fókuszt az új méret automatikus mentéséhez és azonnali kiszámításához.',
   'canvas.shortcutGuide.doubleClick': 'Kattintson duplán a szöveg módosításához',
   'canvas.shortcutGuide.deleteNode': 'Csomópont törlése',
-  'canvas.shortcutGuide.deleteNodeDesc':
-    'Gyorsan távolítsa el a kiválasztott csomópontot és annak alágait (a gyökércsomópont védett a véletlen törlés ellen).',
+  'canvas.shortcutGuide.deleteNodeDesc': 'Gyorsan távolítsa el a kiválasztott csomópontot és annak alágait (a gyökércsomópont védett a véletlen törlés ellen).',
   'canvas.shortcutGuide.arrowNav': 'Nyílgombos navigáció',
   'canvas.shortcutGuide.selectNav': 'Válassza a navigációt',
-  'canvas.shortcutGuide.arrowNavDesc':
-    'Az iparág vezető euklideszi geometriai számítási motorja. A szedési módtól függetlenül a nyílbillentyűk automatikusan a legközelebbi legjobb csomópontra ugranak, és kiválasztják a vásznon lévő csomópont tényleges fizikai kétdimenziós koordinátái alapján, és olyan zökkenőmentes transzfer érzést keltenek, mintha natív szoftvert működtetnének az asztalon.',
+  'canvas.shortcutGuide.arrowNavDesc': 'Az iparág vezető euklideszi geometriai számítási motorja. A szedési módtól függetlenül a nyílbillentyűk automatikusan a legközelebbi legjobb csomópontra ugranak, és kiválasztják a vásznon lévő csomópont tényleges fizikai kétdimenziós koordinátái alapján, és olyan zökkenőmentes transzfer érzést keltenek, mintha natív szoftvert működtetnének az asztalon.',
   'canvas.shortcutGuide.cancel': 'Törölje a bejelölést/Szerkesztés',
   'canvas.shortcutGuide.cancelDesc': 'Egy kattintással törölje a bejelölést vagy szerkessze.',
   'canvas.shortcutGuide.undo': 'Változtatások visszavonása',
@@ -167,7 +143,7 @@ export default {
   'canvas.shortcutGuide.multiSelect': 'Csomópont többszörös kijelölése',
   'canvas.shortcutGuide.multiSelectDesc': 'Húzással jelölhet ki több csomópontot mutató módban.',
   'canvas.shortcutGuide.multiSelectHint': 'Ctrl + húzás',
-  'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
+  'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag and drop kijelölés',
   'canvas.shortcutGuide.canvasPan': 'Vászonhúzás',
   'canvas.shortcutGuide.canvasPanDesc': 'Pásztázás a vászonnézetben.',
   'canvas.gestureGuide.title': 'Gesztus útmutató',
@@ -175,19 +151,19 @@ export default {
   'canvas.gestureGuide.collapse': 'Kézmozdulat-útmutató összecsukása',
   'canvas.gestureGuide.tap': 'Kattintson a kiválasztáshoz',
   'canvas.gestureGuide.tapHint': 'Koppintson egy ujjal',
-  'canvas.gestureGuide.tapHintMouse': 'Click',
-  'canvas.gestureGuide.tapHintLaptop': 'Click',
+  'canvas.gestureGuide.tapHintMouse': 'kattintson',
+  'canvas.gestureGuide.tapHintLaptop': 'kattintson',
   'canvas.gestureGuide.dragDrop': 'Húzással állítsa be a pozíciót',
   'canvas.gestureGuide.dragDropHintLaptop': 'Drag csomópont, kék pontozott doboz',
   'canvas.gestureGuide.dragDropHintTouch': 'Hosszan nyomja meg és húzza, kék pontozott mező',
-  'canvas.gestureGuide.boxSelect': 'Box-select nodes',
-  'canvas.gestureGuide.boxSelectHint': 'Drag to select',
-  'canvas.gestureGuide.boxSelectHintCtrl': 'Hold Ctrl and drag',
-  'canvas.gestureGuide.boxSelectHintBoard': 'One-finger drag on empty',
+  'canvas.gestureGuide.boxSelect': 'Keret kiválasztott csomópont',
+  'canvas.gestureGuide.boxSelectHint': 'Drag and drop kijelölés',
+  'canvas.gestureGuide.boxSelectHintCtrl': 'Ctrl húzás',
+  'canvas.gestureGuide.boxSelectHintBoard': 'Húzza egy ujjal az üres helyre',
   'canvas.gestureGuide.panHintMobile': 'Egyujjas húzás',
   'canvas.gestureGuide.panHintMouse': 'Tartsa lenyomva a görgőt, és húzza',
   'canvas.gestureGuide.pinchHintMouse': 'görgő',
-  'canvas.gestureGuide.pinchHintLaptop': 'Wheel or two-finger pinch',
+  'canvas.gestureGuide.pinchHintLaptop': 'Görgető kerék vagy csípje össze két ujjal',
   'canvas.gestureGuide.slashDeleteBoardHint': 'Balra és jobbra keresztezve',
   'canvas.gestureGuide.slashDeleteMouseHint': 'Húzza balra vagy jobbra',
   'canvas.gestureGuide.slashSiblingBoardHint': 'Karcolj fel és le',
@@ -196,22 +172,22 @@ export default {
   'canvas.gestureGuide.pinchHint': 'Csípje meg két ujjal',
   'canvas.gestureGuide.pan': 'Pásztáztassa a vásznat',
   'canvas.gestureGuide.panHint': 'Kétujjas húzás',
-  'canvas.gestureGuide.panHintWithWheel': 'Hold the wheel, or two-finger drag',
-  'canvas.gestureGuide.panHintLaptop': 'Two-finger swipe',
-  'canvas.gestureGuide.panHintBoard': 'Two-finger swipe, or hold the wheel',
+  'canvas.gestureGuide.panHintWithWheel': 'Nyomja meg és tartsa lenyomva a görgőt, vagy húzza két ujjal',
+  'canvas.gestureGuide.panHintLaptop': 'Kétujjas csúsztatás',
+  'canvas.gestureGuide.panHintBoard': 'Csúsztassa két ujját, vagy tartsa lenyomva a görgőt',
   'canvas.gestureGuide.editNode': 'Csomópont szerkesztése',
   'canvas.gestureGuide.editNodeHint': 'Kattintson duplán a csomópontra',
-  'canvas.gestureGuide.editNodeHintMouse': 'Double-click node',
-  'canvas.gestureGuide.editNodeHintLaptop': 'Double-click node',
+  'canvas.gestureGuide.editNodeHintMouse': 'Kattintson duplán a csomópontra',
+  'canvas.gestureGuide.editNodeHintLaptop': 'Kattintson duplán a csomópontra',
   'canvas.gestureGuide.fitView': 'Alkalmazkodni a képernyőhöz',
   'canvas.gestureGuide.fitViewHint': 'Kattintson duplán az üres helyre',
-  'canvas.gestureGuide.fitViewHintLaptop': 'Double-click empty',
+  'canvas.gestureGuide.fitViewHintLaptop': 'Kattintson duplán az üres helyre',
   'canvas.gestureGuide.resetZoom': '100%-os helyreállítás',
   'canvas.gestureGuide.resetZoomHint': 'Koppintson két ujjal',
   'canvas.gestureGuide.contextMenu': 'Menü megnyitása',
   'canvas.gestureGuide.contextMenuHint': 'Hosszan nyomja meg',
-  'canvas.gestureGuide.contextMenuHintMouse': 'Right-click',
-  'canvas.gestureGuide.contextMenuHintLaptop': 'Right-click',
+  'canvas.gestureGuide.contextMenuHintMouse': 'Kattintson a jobb gombbal',
+  'canvas.gestureGuide.contextMenuHintLaptop': 'Kattintson a jobb gombbal',
   'canvas.gestureGuide.slideSwipe': 'Csúszda váltása',
   'canvas.gestureGuide.slideSwipeHint': 'Csúsztasson balra vagy jobbra két ujjal',
   'canvas.gestureGuide.slashDelete': 'Csomópont törlése',
@@ -223,76 +199,70 @@ export default {
   'canvas.toolbar.addSiblingNode': 'egyenrangú csomópont',
   'canvas.toolbar.cannotAddSibling': 'Nem lehet testvércsomópontot hozzáadni',
   'canvas.toolbar.export': 'Exportálás',
-  'canvas.share.button': 'Share',
-  'canvas.share.ribbon': 'Collaborate',
-  'canvas.share.linkPermission': 'Link permission',
-  'canvas.share.copyLink': 'Copy link',
-  'canvas.share.copied': 'Link copied',
-  'canvas.share.copyFailed': 'Could not copy the link',
-  'canvas.share.qr': 'QR code',
-  'canvas.share.email': 'Email',
-  'canvas.share.emailTo': 'Recipient email',
-  'canvas.share.emailPlaceholder': 'Enter their email',
-  'canvas.share.emailSend': 'Send email',
-  'canvas.share.emailSent': 'Email sent',
-  'canvas.share.emailFailed': 'Could not send the email',
-  'canvas.share.emailInvalid': 'Enter a valid email',
-  'canvas.share.emailNotConfigured': 'Email is not configured',
-  'canvas.share.emailSelf': 'You cannot email the share link to yourself',
-  'canvas.share.emailRateLimited': 'Too many emails. Try again shortly',
-  'canvas.share.owner': 'Diagram owner',
-  'canvas.share.canEdit': 'Can edit',
-  'canvas.share.canView': 'Can view',
-  'canvas.share.search': 'Search colleagues',
-  'canvas.share.send': 'Send',
-  'canvas.share.sent': 'Sent',
-  'canvas.share.loadFailed': 'Could not open the share panel',
-  'canvas.share.saveFailed': 'Could not save share settings',
-  'canvas.share.needSave': 'Save this diagram first',
-  'canvas.share.needLogin': 'Sign in to share',
-  'canvas.share.ownerOnly': 'Only the owner can manage sharing',
-  'canvas.share.offline': 'Sharing is unavailable offline',
-  'canvas.share.opening': 'Opening the shared diagram…',
-  'canvas.share.openForbidden': 'This link is limited to specified people',
-  'canvas.share.openMissing': 'This share link is invalid or expired',
-  'canvas.share.loading': 'Loading share settings',
-  'canvas.share.scanHint': 'Scan to open this link',
-  'canvas.share.emptyCandidates': 'No colleagues to add',
-  'canvas.share.remove': 'Remove',
-  'canvas.share.removed': 'Removed',
-  'canvas.share.collabToggle': 'View or edit with others',
-  'canvas.share.audience.org': 'People in this school',
-  'canvas.share.audience.anyone': 'Anyone with the link',
-  'canvas.share.managePeople': 'Manage collaborators',
-  'canvas.share.sendFile': 'Send file',
+  'canvas.share.button': 'részesedés',
+  'canvas.share.ribbon': 'együttműködés',
+  'canvas.share.linkPermission': 'Link engedélyek',
+  'canvas.share.copyLink': 'Link másolása',
+  'canvas.share.copied': 'Link másolva',
+  'canvas.share.copyFailed': 'A másolás nem sikerült, próbálkozzon újra',
+  'canvas.share.qr': 'QR kód',
+  'canvas.share.email': 'Felad',
+  'canvas.share.emailTo': 'Címzett e-mail',
+  'canvas.share.emailPlaceholder': 'Adja meg a másik fél e-mail-címét',
+  'canvas.share.emailSend': 'E-mail küldése',
+  'canvas.share.emailSent': 'E-mail elküldve',
+  'canvas.share.emailFailed': 'Az e-mail küldés sikertelen',
+  'canvas.share.emailInvalid': 'Kérjük, adjon meg egy érvényes e-mail címet',
+  'canvas.share.emailNotConfigured': 'A levelezési szolgáltatás nincs konfigurálva',
+  'canvas.share.emailSelf': 'Nem tudok megosztott e-maileket küldeni magamnak',
+  'canvas.share.emailRateLimited': 'Túl gyakori küldés, próbálkozzon újra később',
+  'canvas.share.owner': 'Ikon készítő',
+  'canvas.share.canEdit': 'Szerkeszthető',
+  'canvas.share.canView': 'Megtekinthető',
+  'canvas.share.search': 'Keress kollégákat',
+  'canvas.share.send': 'elküld',
+  'canvas.share.sent': 'Küldött',
+  'canvas.share.loadFailed': 'Nem lehet megnyitni a megosztási panelt',
+  'canvas.share.saveFailed': 'Nem sikerült menteni a megosztási beállításokat',
+  'canvas.share.needSave': 'Kérjük, először mentse el ezt a képet',
+  'canvas.share.needLogin': 'A megosztáshoz be kell jelentkezned',
+  'canvas.share.ownerOnly': 'Csak az alkotó kezelheti a megosztást',
+  'canvas.share.offline': 'Offline állapotban nem lehet megosztani',
+  'canvas.share.opening': 'Megosztott ikon megnyitása...',
+  'canvas.share.openForbidden': 'Ezt a linket csak a kijelölt személyek érhetik el',
+  'canvas.share.openMissing': 'A megosztási link érvénytelen vagy lejárt',
+  'canvas.share.loading': 'Megosztási beállítások betöltése',
+  'canvas.share.scanHint': 'Olvassa be a kódot a link megnyitásához',
+  'canvas.share.emptyCandidates': 'Nincsenek hozzáfűznivalók',
+  'canvas.share.remove': 'Távolítsa el',
+  'canvas.share.removed': 'Eltávolítva',
+  'canvas.share.collabToggle': 'Megtekintés/szerkesztés másokkal együtt',
+  'canvas.share.audience.org': 'Iskolánk tagjai',
+  'canvas.share.audience.anyone': 'Az a személy, aki megkapta a linket',
+  'canvas.share.managePeople': 'Együttműködők kezelése',
+  'canvas.share.sendFile': 'Fájlok küldése',
   'canvas.share.sendFileDocx': '(.docx)',
   'canvas.share.sendFileMg': '(.mg)',
   'canvas.toolbar.import': 'import',
+  'canvas.toolbar.importExisting': 'Meglévő ikonok importálása',
+  'canvas.toolbar.importExistingHanddrawn': 'Képek/kézi rajzok importálása',
+  'canvas.toolbar.importExistingMg': 'import .mg',
+  'canvas.toolbar.importExistingOther': 'Importálás más szoftverből',
   'canvas.toolbar.importMg': 'Diagramfájl importálása',
   'canvas.toolbar.importHanddrawn': 'Képek/kézi rajzok',
-  'canvas.toolbar.importExisting': 'Import existing diagram',
-  'canvas.toolbar.importExistingHanddrawn': 'Import hand-drawn / image',
-  'canvas.toolbar.importExistingMg': 'Import .mg',
-  'canvas.toolbar.importExistingOther': 'Import from other software',
   'canvas.toolbar.importHanddrawnInvalidType': 'Kérjük, válasszon JPG, PNG vagy WebP képet',
   'canvas.toolbar.importHanddrawnTooLarge': 'A kép túl nagy, maximum 10 MB',
   'canvas.toolbar.importHanddrawnProgress': 'Kézi rajzok felismerése...',
-  'canvas.toolbar.importHanddrawnSuccess':
-    'Azonosítva és szerkeszthető gondolattérképpé rekonstruálva',
-  'canvas.toolbar.importHanddrawnNotDetected':
-    'A kézzel rajzolt gondolattérképet a rendszer nem ismerte fel, kérjük, módosítsa egy áttekinthetőbb szerkezetű képre.',
-  'canvas.toolbar.importHanddrawnFailed':
-    'A kézi rajz felismerése nem sikerült. Kérjük, próbálja újra',
-  'canvas.toolbar.importHanddrawnApiUnauthorized':
-    'A Vision modell hitelesítése nem sikerült: Ellenőrizze, hogy a QWEN_API_KEY a .env-ben érvényes DashScope-kulcs-e',
+  'canvas.toolbar.importHanddrawnSuccess': 'Azonosítva és szerkeszthető gondolattérképpé rekonstruálva',
+  'canvas.toolbar.importHanddrawnNotDetected': 'A kézzel rajzolt gondolattérképet a rendszer nem ismerte fel, kérjük, módosítsa egy áttekinthetőbb szerkezetű képre.',
+  'canvas.toolbar.importHanddrawnFailed': 'A kézi rajz felismerése nem sikerült. Kérjük, próbálja újra',
+  'canvas.toolbar.importHanddrawnApiUnauthorized': 'A Vision modell hitelesítése nem sikerült: Ellenőrizze, hogy a QWEN_API_KEY a .env-ben érvényes DashScope-kulcs-e',
   'canvas.toolbar.importHanddrawnManualTitle': 'Kézi megerősítés',
-  'canvas.toolbar.importHanddrawnManualHint':
-    'Erősítse meg a felismert ikontípust és csomópont szövegét, majd importálja a vászonra.',
+  'canvas.toolbar.importHanddrawnManualHint': 'Erősítse meg a felismert ikontípust és csomópont szövegét, majd importálja a vászonra.',
   'canvas.toolbar.importHanddrawnManualType': 'Illusztráció típusa',
   'canvas.toolbar.importHanddrawnManualImport': 'Vászon importálása',
   'canvas.toolbar.importHanddrawnManualCancel': 'Mégsem',
-  'canvas.toolbar.importHanddrawnManualEmpty':
-    'Kérjük, tartsa meg legalább a témát és egy csomópontot',
+  'canvas.toolbar.importHanddrawnManualEmpty': 'Kérjük, tartsa meg legalább a témát és egy csomópontot',
   'canvas.toolbar.importHanddrawnFieldTopic': 'téma',
   'canvas.toolbar.importHanddrawnFieldTitle': 'cím',
   'canvas.toolbar.importHanddrawnFieldWhole': 'átfogó',
@@ -308,8 +278,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'ok',
   'canvas.toolbar.importHanddrawnFieldEffects': 'eredmény',
   'canvas.toolbar.importHanddrawnFieldOutline': 'ág',
-  'canvas.toolbar.importHanddrawnOutlineHint':
-    'Soronként egy csomópont van, és a sor első két szóköze a következő szintet jelenti.',
+  'canvas.toolbar.importHanddrawnOutlineHint': 'Soronként egy csomópont van, és a sor első két szóköze a következő szintet jelenti.',
   'canvas.toolbar.importHanddrawnFieldStep': 'lépés',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'részlépés',
   'canvas.toolbar.importHanddrawnAddStep': 'Adjon hozzá lépéseket',
@@ -318,8 +287,7 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'analógia pár',
   'canvas.toolbar.importHanddrawnPairsHint': 'Minden sor „balra | jobbra” van írva.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'kapcsolat',
-  'canvas.toolbar.importHanddrawnRelationshipsHint':
-    'Minden sor úgy van írva, hogy "kezdőpont | kapcsolat | végpont".',
+  'canvas.toolbar.importHanddrawnRelationshipsHint': 'Minden sor úgy van írva, hogy "kezdőpont | kapcsolat | végpont".',
   'canvas.toolbar.importSuccess': 'Az ikon sikeresen importálva',
   'canvas.toolbar.flowStructureApplied': 'Szerkezeti mód átkapcsolva',
   'canvas.toolbar.flowStructureVertical': 'függőleges elrendezés',
@@ -355,20 +323,15 @@ export default {
   'canvas.toolbar.mindMapThemeVibrantRose': 'Lila',
   'canvas.toolbar.mindMapThemeRainbow': 'szivárvány ág',
   'canvas.toolbar.mindMapDiagramStyleClassic': 'klasszikus',
-  'canvas.toolbar.mindMapDiagramStyleClassicDesc':
-    'Derékszögű középpont · Lekerekített sarok 1. szint · Aláhúzás 2. szint',
+  'canvas.toolbar.mindMapDiagramStyleClassicDesc': 'Derékszögű középpont · Lekerekített sarok 1. szint · Aláhúzás 2. szint',
   'canvas.toolbar.mindMapDiagramStyleFormal': 'derékszög',
-  'canvas.toolbar.mindMapDiagramStyleFormalDesc':
-    'Derékszög középpontja · Derékszög 1. szintje · Derékszög 2. szintje',
+  'canvas.toolbar.mindMapDiagramStyleFormalDesc': 'Derékszög középpontja · Derékszög 1. szintje · Derékszög 2. szintje',
   'canvas.toolbar.mindMapDiagramStyleBubble': 'buborék',
-  'canvas.toolbar.mindMapDiagramStyleBubbleDesc':
-    'Buborék közepén · Buborék 1. szint · Aláhúzás 2. szint',
+  'canvas.toolbar.mindMapDiagramStyleBubbleDesc': 'Buborék közepén · Buborék 1. szint · Aláhúzás 2. szint',
   'canvas.toolbar.mindMapDiagramStyleUnderline': 'Aláhúzás',
-  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc':
-    'Derékszögű középpont · 1. aláhúzási szint · 2. aláhúzási szint',
+  'canvas.toolbar.mindMapDiagramStyleUnderlineDesc': 'Derékszögű középpont · 1. aláhúzási szint · 2. aláhúzási szint',
   'canvas.toolbar.mindMapDiagramStyleSoft': 'Lágyan lekerekített sarkok',
-  'canvas.toolbar.mindMapDiagramStyleSoftDesc':
-    'Filézés középpontja · Ellipszis 1. szint · Aláhúzás 3. szint',
+  'canvas.toolbar.mindMapDiagramStyleSoftDesc': 'Filézés középpontja · Ellipszis 1. szint · Aláhúzás 3. szint',
   'canvas.toolbar.mindMapThemeMorandi': 'Elegáns Morandi',
   'canvas.toolbar.mindMapThemeNordicBlue': 'Klasszikus Nordic Blue',
   'canvas.toolbar.mindMapThemeObsidianDark': 'Geek Dark',
@@ -404,19 +367,14 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI generált',
   'canvas.toolbar.aiGenerateTooltip': 'Generálás központi téma alapján',
   'canvas.toolbar.personalKnowledge': 'személyes tudásbázis',
-  'canvas.toolbar.personalKnowledgeTooltip':
-    'Válasszon egy személyes tudásbázis mappát ehhez a diagramhoz. Az új ikonok alapértelmezés szerint nem használatosak.',
-  'canvas.knowledge.emptyIgnored':
-    'Az üres mappák vagy a még fel nem dolgozott fájlok nem vesznek részt a generálásban.',
+  'canvas.toolbar.personalKnowledgeTooltip': 'Válasszon egy személyes tudásbázis mappát ehhez a diagramhoz. Az új ikonok alapértelmezés szerint nem használatosak.',
+  'canvas.knowledge.emptyIgnored': 'Az üres mappák vagy a még fel nem dolgozott fájlok nem vesznek részt a generálásban.',
   'canvas.toolbar.aiGenerating': 'Létrehozás…',
   'canvas.toolbar.professionalContent.label': 'Professzionális tartalom',
-  'canvas.toolbar.professionalContent.tooltip':
-    'Válassza ki a közönség nehézségét az AI által generált tartalomhoz',
-  'canvas.toolbar.professionalContent.panelTitle':
-    'A mesterséges intelligencia által generált tartalom kívánt professzionalizmusa',
+  'canvas.toolbar.professionalContent.tooltip': 'Válassza ki a közönség nehézségét az AI által generált tartalomhoz',
+  'canvas.toolbar.professionalContent.panelTitle': 'A mesterséges intelligencia által generált tartalom kívánt professzionalizmusa',
   'canvas.toolbar.professionalContent.guideTitle': 'Először válassza ki a közönség nehézségét',
-  'canvas.toolbar.professionalContent.guideBody':
-    'Kattintson ide egy színpad vagy jelenet kiválasztásához. A mesterséges intelligencia generálása, a párbeszédek változásai stb. a nehézségek szerint rendezi a tartalmat. A kiválasztás után a gomb megkapja az akadémiai szakasz címkét.',
+  'canvas.toolbar.professionalContent.guideBody': 'Kattintson ide egy színpad vagy jelenet kiválasztásához. A mesterséges intelligencia generálása, a párbeszédek változásai stb. a nehézségek szerint rendezi a tartalmat. A kiválasztás után a gomb megkapja az akadémiai szakasz címkét.',
   'canvas.toolbar.professionalContent.guideAction': 'választani',
   'canvas.toolbar.professionalContent.guideDismiss': 'tudta',
   'canvas.toolbar.professionalContent.level.general.title': 'Egyetemes',
@@ -433,17 +391,12 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Gyakorlati forgatókönyvek',
   'canvas.toolbar.professionalContent.level.expert.title': 'szakértő',
   'canvas.toolbar.professionalContent.level.expert.description': 'Mélyen kifinomult',
-  'canvas.toolbar.professionalContent.notify.preference':
-    'A későbbi mesterséges intelligencia által generált tartalom jobban megfelel a közönség „{level}” ismertségi szintjének',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
-    'A későbbi mesterséges intelligencia által generált tartalom "univerzális" stílusú lesz, további nehézségi megkötések nélkül.',
-  'canvas.toolbar.professionalContent.notify.afterGenerated':
-    'Az aktuális tartalom „{current}” nehézségű; a jövőben megnyomom az "{next}" gombot, hogy segítsek a létrehozásában.',
-  'canvas.toolbar.professionalContent.audienceLine':
-    'Jelenlegi közönség: {level} (alulról [Professzionális tartalom])',
+  'canvas.toolbar.professionalContent.notify.preference': 'A későbbi mesterséges intelligencia által generált tartalom jobban megfelel a közönség „{level}” ismertségi szintjének',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'A későbbi mesterséges intelligencia által generált tartalom "univerzális" stílusú lesz, további nehézségi megkötések nélkül.',
+  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Az aktuális tartalom „{current}” nehézségű; a jövőben megnyomom az "{next}" gombot, hogy segítsek a létrehozásában.',
+  'canvas.toolbar.professionalContent.audienceLine': 'Jelenlegi közönség: {level} (alulról [Professzionális tartalom])',
   'canvas.toolbar.educationStage': 'tanulmányi időszak',
-  'canvas.toolbar.educationStageTooltip':
-    'Válassza ki a tanulmányi szakaszt az AI által generált tartalom mélységének befolyásolásához.',
+  'canvas.toolbar.educationStageTooltip': 'Válassza ki a tanulmányi szakaszt az AI által generált tartalom mélységének befolyásolásához.',
   'canvas.toolbar.educationStageClear': 'Egyetemes',
   'canvas.toolbar.educationStagePrimary': 'általános iskola',
   'canvas.toolbar.educationStageMiddle': 'alsó középiskola',
@@ -469,15 +422,12 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'A téma csomópontja nem törölhető',
   'canvas.toolbar.keepOneDifference': 'Tartson legalább egy különbséget',
   'canvas.toolbar.keepOneSimilarity': 'Maradjon meg legalább egy hasonlóság',
-  'canvas.toolbar.keepOneSimilarityAndDifference':
-    'Tartson legalább egy hasonlóságot és egy különbséget',
+  'canvas.toolbar.keepOneSimilarityAndDifference': 'Tartson legalább egy hasonlóságot és egy különbséget',
   'canvas.toolbar.cannotGenerate': 'Nem lehet generálni',
   'canvas.toolbar.causeAdded': 'Ok csomópont hozzáadva',
   'canvas.toolbar.childAdded': 'Gyermek hozzá',
-  'canvas.toolbar.collabAiBlocked':
-    'Együttműködési módban csak az ikon tulajdonosa használhatja a mesterséges intelligencia generálását',
-  'canvas.toolbar.collabGuestFeatureBlocked':
-    'Ez a funkció nem érhető el, ha együttműködő vendégként csatlakozik.',
+  'canvas.toolbar.collabAiBlocked': 'Együttműködési módban csak az ikon tulajdonosa használhatja a mesterséges intelligencia generálását',
+  'canvas.toolbar.collabGuestFeatureBlocked': 'Ez a funkció nem érhető el, ha együttműködő vendégként csatlakozik.',
   'canvas.toolbar.colorLabel': 'szín',
   'canvas.toolbar.conceptGeneration': 'fogalmakat generálni',
   'canvas.toolbar.conceptMapModesDev': 'A koncepciótérkép mód funkció fejlesztés alatt áll',
@@ -498,13 +448,11 @@ export default {
   'canvas.toolbar.exit': 'kilép',
   'canvas.toolbar.exitFullscreen': 'Kilépés a teljes képernyőről',
   'canvas.toolbar.highlighter': 'kiemelő toll',
-  'canvas.toolbar.highlighterTooltip':
-    'Alkalmazzon megjegyzéseket a vászonra, és automatikusan törölje azokat, amikor kilép a demóból',
+  'canvas.toolbar.highlighterTooltip': 'Alkalmazzon megjegyzéseket a vászonra, és automatikusan törölje azokat, amikor kilép a demóból',
   'canvas.toolbar.highlighterChooseColor': 'kiemelő szín',
   'canvas.toolbar.highlighterPaletteAria': 'Válasszon kiemelő színt',
   'canvas.toolbar.insertEquation': 'Képlet beszúrása',
-  'canvas.toolbar.insertEquationTooltip':
-    'Szúrjon be egy soron belüli képletet ($...$) a kurzorba; ha nem szerkeszti, fűzze hozzá a kiválasztott csomóponthoz',
+  'canvas.toolbar.insertEquationTooltip': 'Szúrjon be egy soron belüli képletet ($...$) a kurzorba; ha nem szerkeszti, fűzze hozzá a kiválasztott csomóponthoz',
   'canvas.toolbar.insertEquationSelectNode': 'Kérjük, először válasszon egy csomópontot',
   'canvas.toolbar.insertEquationDialogTitle': 'Képlet beszúrása',
   'canvas.toolbar.insertEquationLoading': 'Egyenletszerkesztő betöltése...',
@@ -538,7 +486,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'felezőpont',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
+  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=1/2bh',
@@ -559,7 +507,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Szinusztétel',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Koszinusz (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Szinusz(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Dupla szög',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Aritmetikai passz kifejezés',
@@ -625,12 +573,10 @@ export default {
   'canvas.presentationTimer.exitTimer': 'kilép',
   'canvas.presentationTimer.startPresenting': 'kezdje el a beszédet',
   'canvas.presentationTimer.closeHud': 'Időzítő bezárása',
-  'canvas.cachedResult.notice':
-    'Gyorsítótárazza az eredményeket, és használja újra a függvényt új eredmények eléréséhez',
+  'canvas.cachedResult.notice': 'Gyorsítótárazza az eredményeket, és használja újra a függvényt új eredmények eléréséhez',
   'canvas.classroomRemote.ariaLabel': 'Tanteremben lebegő eszköz',
   'canvas.classroomRemote.formatPainter': 'Formátumfestő',
-  'canvas.classroomRemote.resetPosition':
-    'Kattintson duplán a címsorra a pozíció és a méret visszaállításához',
+  'canvas.classroomRemote.resetPosition': 'Kattintson duplán a címsorra a pozíció és a méret visszaállításához',
   'canvas.classroomRemote.resize': 'Húzza az átméretezéshez',
   'canvas.classroomRemote.tabTopics': 'téma',
   'canvas.classroomRemote.tabView': 'kilátás',
@@ -645,8 +591,7 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Alapértelmezés visszaállítása',
   'canvas.classroomRemote.topicsTitle': 'Előre beállított témák',
   'canvas.presentation.learningSheetConfirmTitle': 'Belépés a vetítésre?',
-  'canvas.presentation.learningSheetConfirmBody':
-    'Még mindig szerkeszted a kiütési zárójel diagramot. A műsorba való belépéssel a kiürített szerkesztés véget ér, és a kiürített tartalom megmarad. Folytatja?',
+  'canvas.presentation.learningSheetConfirmBody': 'Még mindig szerkeszted a kiütési zárójel diagramot. A műsorba való belépéssel a kiürített szerkesztés véget ér, és a kiürített tartalom megmarad. Folytatja?',
   'canvas.presentation.learningSheetConfirmProceed': 'Menj a bemutatóhoz',
   'canvas.presentationContextMenu.laserPointer': 'lézermutató',
   'canvas.presentationContextMenu.spotlight': 'reflektorfény',
@@ -668,8 +613,7 @@ export default {
   'canvas.floatingToolbar.textColor': 'szöveg színe',
   'canvas.floatingToolbar.typography': 'betűszedés',
   'canvas.floatingToolbar.explain': 'Csomópont magyarázata',
-  'canvas.floatingToolbar.explainNeedsConfirm':
-    'Kérjük, először erősítse meg a csomópont tartalmát',
+  'canvas.floatingToolbar.explainNeedsConfirm': 'Kérjük, először erősítse meg a csomópont tartalmát',
   'canvas.floatingToolbar.fontDefault': 'Alapértelmezett betűtípus',
   'canvas.floatingToolbar.fontSimSun': 'Song-dinasztia',
   'canvas.floatingToolbar.fontKaiTi': 'szabályos szkript',
@@ -701,81 +645,59 @@ export default {
   'canvas.subgraphPreview.discarded': 'Elavult AI részgráf',
   'canvas.subgraphPreview.generationFailed': 'A részgráf generálása nem sikerült',
   'canvas.subgraphPreview.emptyResult': 'Az AI nem adott vissza elérhető gyermekcsomópontokat',
-  'canvas.subgraphPreview.mergeFailed':
-    'Nem sikerült egyesíteni a részgráfot az aktuális csomópontba',
-  'canvas.subgraphPreview.enterNodeTextFirst':
-    'Kérjük, először adjon meg érvényes témaszöveget a csomóponthoz',
-  'canvas.subgraphPreview.topicNodeNotSupported':
-    'Kérjük, válasszon elágazó csomópontokat az algráfok generálásához',
+  'canvas.subgraphPreview.mergeFailed': 'Nem sikerült egyesíteni a részgráfot az aktuális csomópontba',
+  'canvas.subgraphPreview.enterNodeTextFirst': 'Kérjük, először adjon meg érvényes témaszöveget a csomóponthoz',
+  'canvas.subgraphPreview.topicNodeNotSupported': 'Kérjük, válasszon elágazó csomópontokat az algráfok generálásához',
   'canvas.subgraphPreview.historyLabel': 'Részgráfok intelligens generálása',
-  'canvas.toolbar.formatBrushActivated':
-    'A stílus másolása megtörtént, az alkalmazáshoz kattintson egyszer a célcsomópontra. Kattintson duplán a Formátumfestőre a folyamatos alkalmazáshoz (Esc vagy kattintson az üres helyre a megszakításhoz)',
+  'canvas.toolbar.formatBrushActivated': 'A stílus másolása megtörtént, az alkalmazáshoz kattintson egyszer a célcsomópontra. Kattintson duplán a Formátumfestőre a folyamatos alkalmazáshoz (Esc vagy kattintson az üres helyre a megszakításhoz)',
   'canvas.toolbar.formatBrushApplied': 'Formátum alkalmazva {count} csomópontokhoz',
-  'canvas.toolbar.formatBrushApplyFailed':
-    'Nem lehet formázást alkalmazni a kiválasztott csomópontokra',
+  'canvas.toolbar.formatBrushApplyFailed': 'Nem lehet formázást alkalmazni a kiválasztott csomópontokra',
   'canvas.toolbar.formatBrushCancelled': 'Az ecset formázása megszakítva',
-  'canvas.toolbar.formatBrushSelectSource':
-    'Kérjük, először válasszon egy csomópontot stílusforrásként',
+  'canvas.toolbar.formatBrushSelectSource': 'Kérjük, először válasszon egy csomópontot stílusforrásként',
   'canvas.toolbar.formatBrushStyleEmpty': 'A kiválasztott csomópont stílusa nem olvasható',
   'canvas.toolbar.formatLabel': 'Formátum',
   'canvas.toolbar.formatPainter': 'Formátumfestő (kattintson duplán a folyamatos alkalmazáshoz)',
   'canvas.toolbar.layoutDirectionToggled': 'Az elrendezés iránya megváltozott',
   'canvas.toolbar.learningSheetRestored': 'A tanulmánylapot helyreállították',
   'canvas.toolbar.moreAppConceptMapModes': 'koncepció térkép minta',
-  'canvas.toolbar.moreAppConceptMapModesDesc':
-    'Jelenleg a standard mód, hamarosan több mód is megjelenik',
+  'canvas.toolbar.moreAppConceptMapModesDesc': 'Jelenleg a standard mód, hamarosan több mód is megjelenik',
   'canvas.toolbar.moreAppLearningSheet': 'Vágott zárójel diagram',
-  'canvas.toolbar.moreAppLearningSheetDesc':
-    'Hagyja üresen véletlenszerűen, ez egy jó módszer a tanulmányozásra és az áttekintésre',
+  'canvas.toolbar.moreAppLearningSheetDesc': 'Hagyja üresen véletlenszerűen, ez egy jó módszer a tanulmányozásra és az áttekintésre',
   'canvas.toolbar.moreAppWaterfall': 'AI brainstorming',
-  'canvas.toolbar.moreAppWaterfallDesc':
-    'Válasszon a kötegelt csomópontok közül a divergens és konvergens gondolkodás explicitté tételéhez',
+  'canvas.toolbar.moreAppWaterfallDesc': 'Válasszon a kötegelt csomópontok közül a divergens és konvergens gondolkodás explicitté tételéhez',
   'canvas.toolbar.moreAppSnapshot': 'Pillanatkép',
   'canvas.toolbar.moreAppSnapshotDesc': 'Mentse el az aktuális ikon verzióját (legfeljebb 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'lefordítani',
-  'canvas.toolbar.moreAppTranslateLabelDesc':
-    'Az AI segítségével fordítsa le a diagram összes csomópont- és kapcsolatcímkéjét az aktuális interfész nyelvnek megfelelően',
+  'canvas.toolbar.moreAppTranslateLabelDesc': 'Az AI segítségével fordítsa le a diagram összes csomópont- és kapcsolatcímkéjét az aktuális interfész nyelvnek megfelelően',
   'canvas.toolbar.translateLabelTitle': 'Fordítás ikonra',
   'canvas.toolbar.translateLabelSource': 'Lefordítandó címkék ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'célnyelv',
   'canvas.toolbar.translateLabelCancel': 'Mégsem',
   'canvas.toolbar.translateLabelConfirm': 'lefordítani',
-  'canvas.toolbar.translateLabelSelectOne':
-    'Kérjük, csak egy csomópontot válasszon a fordítás előtt',
+  'canvas.toolbar.translateLabelSelectOne': 'Kérjük, csak egy csomópontot válasszon a fordítás előtt',
   'canvas.toolbar.translateLabelEmpty': 'A kiválasztott csomópontnak nincs lefordítható szövege',
   'canvas.toolbar.translateLabelDiagramEmpty': 'Az aktuális ikonnak nincs lefordítható szövege',
   'canvas.toolbar.translateLabelAndMore': '{n} elem nincs megjelenítve...',
   'canvas.toolbar.translateLabelInProgress': 'Ikon fordítása…',
   'canvas.toolbar.translateLabelBannerTitle': 'Fordítás ikon',
-  'canvas.toolbar.translateLabelFallbackEnInfo':
-    'A jelenlegi felület nyelve nem támogatott fordítási célként, és az angol kimenet kerül felhasználásra.',
+  'canvas.toolbar.translateLabelFallbackEnInfo': 'A jelenlegi felület nyelve nem támogatott fordítási célként, és az angol kimenet kerül felhasználásra.',
   'canvas.toolbar.translateLabelFailed': 'A fordítás nem sikerült, próbálkozzon újra később',
   'canvas.toolbar.translateLabelDone': 'A fordítás befejeződött',
   'canvas.toolbar.moreAppVirtualKeyboard': 'virtuális billentyűzet',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc':
-    'angol képernyő-billentyűzet; kínai és más nyelvek esetén használja a rendszerbeviteli módot',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'angol képernyő-billentyűzet; kínai és más nyelvek esetén használja a rendszerbeviteli módot',
   'canvas.toolbar.virtualKeyboardClose': 'Zárja be a billentyűzetet',
-  'canvas.toolbar.virtualKeyboardFocusHint':
-    'Egy csomópont kiválasztása és közvetlen bevitele törli az eredeti tartalmat; a címkére duplán kattintva is beléphet a szerkesztésbe.',
+  'canvas.toolbar.virtualKeyboardFocusHint': 'Egy csomópont kiválasztása és közvetlen bevitele törli az eredeti tartalmat; a címkére duplán kattintva is beléphet a szerkesztésbe.',
   'canvas.toolbar.virtualKeyboardIme': 'Rendszer beviteli mód',
-  'canvas.toolbar.virtualKeyboardImeHint':
-    'Kérjük, használja a fizikai billentyűzetet vagy a rendszer billentyűzetét a bevitelhez. A jelölt ablakot a rendszer beviteli módja biztosítja.',
-  'canvas.toolbar.snapshotSaveFirst':
-    'Először mentse el az ikont, majd készítsen egy pillanatképet',
+  'canvas.toolbar.virtualKeyboardImeHint': 'Kérjük, használja a fizikai billentyűzetet vagy a rendszer billentyűzetét a bevitelhez. A jelölt ablakot a rendszer beviteli módja biztosítja.',
+  'canvas.toolbar.snapshotSaveFirst': 'Először mentse el az ikont, majd készítsen egy pillanatképet',
   'canvas.toolbar.snapshotTaken': 'A {n} pillanatfelvétel mentve',
   'canvas.toolbar.snapshotFailed': 'A pillanatkép mentése nem sikerült, próbálkozzon újra',
-  'canvas.toolbar.snapshotTooLarge':
-    'A pillanatkép túl nagy (maximum {max} KB). Kérjük, egyszerűsítse a kép tartalmát, és próbálja újra.',
-  'canvas.toolbar.snapshotRateLimited':
-    'A pillanatfelvételi művelet túl gyakori, kérjük, próbálja újra később.',
-  'canvas.toolbar.snapshotDiagramNotFound':
-    'Nem található ikon. Kérjük, frissítse az oldalt, vagy nyissa meg a könyvtárból.',
-  'canvas.library.diagramNotFound':
-    'Az ikon nem található, lehet, hogy törölték. Kérjük, nyissa meg a többi térképet a galériából.',
-  'canvas.library.saveBeforeSwitchFailed':
-    'Az aktuális térképet nem lehet elmenteni a váltás előtt. Kérjük, maradjon itt, és próbálja újra.',
-  'canvas.toolbar.snapshotConflict':
-    'Nem sikerült menteni a pillanatképet (ütközés). Kérjük, próbálja újra.',
+  'canvas.toolbar.snapshotTooLarge': 'A pillanatkép túl nagy (maximum {max} KB). Kérjük, egyszerűsítse a kép tartalmát, és próbálja újra.',
+  'canvas.toolbar.snapshotRateLimited': 'A pillanatfelvételi művelet túl gyakori, kérjük, próbálja újra később.',
+  'canvas.toolbar.snapshotDiagramNotFound': 'Nem található ikon. Kérjük, frissítse az oldalt, vagy nyissa meg a könyvtárból.',
+  'canvas.library.diagramNotFound': 'Az ikon nem található, lehet, hogy törölték. Kérjük, nyissa meg a többi térképet a galériából.',
+  'canvas.library.saveBeforeSwitchFailed': 'Az aktuális térképet nem lehet elmenteni a váltás előtt. Kérjük, maradjon itt, és próbálja újra.',
+  'canvas.toolbar.snapshotConflict': 'Nem sikerült menteni a pillanatképet (ütközés). Kérjük, próbálja újra.',
   'canvas.toolbar.newAssociation': 'Új asszociáció',
   'canvas.toolbar.newAttribute': 'új ingatlanok',
   'canvas.toolbar.newBranch': 'új ág',
@@ -801,29 +723,19 @@ export default {
   'canvas.toolbar.delete': 'töröl',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Kérjük, először válasszon egy ágat vagy alcsomópontot',
-  'canvas.toolbar.selectCategoryOrLeafDelete':
-    'Kérjük, válasszon egy kategóriát vagy altétel-csomópontot (a téma csomópontjai nem törölhetők)',
-  'canvas.toolbar.selectCauseOrEffectForAdd':
-    'Kérjük, először válassza ki az ok- vagy eredménycsomópontot (ne válassza ki a köztes eseményt), majd nyomja meg az Enter billentyűt a hozzáadáshoz ugyanabba az oszlopba',
-  'canvas.toolbar.selectTreeBranchForChild':
-    'Alelemek hozzáadásához válasszon egy kategóriát vagy egy kategória alatti bejegyzést, vagy válasszon egy témát új kategória hozzáadásához',
+  'canvas.toolbar.selectCategoryOrLeafDelete': 'Kérjük, válasszon egy kategóriát vagy altétel-csomópontot (a téma csomópontjai nem törölhetők)',
+  'canvas.toolbar.selectCauseOrEffectForAdd': 'Kérjük, először válassza ki az ok- vagy eredménycsomópontot (ne válassza ki a köztes eseményt), majd nyomja meg az Enter billentyűt a hozzáadáshoz ugyanabba az oszlopba',
+  'canvas.toolbar.selectTreeBranchForChild': 'Alelemek hozzáadásához válasszon egy kategóriát vagy egy kategória alatti bejegyzést, vagy válasszon egy témát új kategória hozzáadásához',
   'canvas.toolbar.selectNodesFirst': 'Kérjük, válassza ki a csomópontot és működtesse',
   'canvas.toolbar.nodeStyleFollow': 'kövesse a csomópontot',
-  'canvas.toolbar.nodeStyleFollowHint':
-    'Bekapcsolt állapotban a csomópont stílussávja követi a kiválasztott csomópontot; kikapcsolt állapotban el van rejtve.',
+  'canvas.toolbar.nodeStyleFollowHint': 'Bekapcsolt állapotban a csomópont stílussávja követi a kiválasztott csomópontot; kikapcsolt állapotban el van rejtve.',
   'canvas.toolbar.selectNodesToDelete': 'Kérjük, először válassza ki a törölni kívánt csomópontot',
-  'canvas.toolbar.selectPartForSubpart':
-    'Kérjük, először válassza ki azt a csomópontot, amelyhez alszakaszt szeretne hozzáadni',
-  'canvas.toolbar.selectNodeForNextLevel':
-    'Kérjük, válassza ki a csomópontot a következő szint hozzáadásához',
-  'canvas.toolbar.selectPartThenEnter':
-    'Kérjük, válasszon néhány csomópontot, és nyomja meg az Enter billentyűt alrészek hozzáadásához',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
-    'Kérjük, válasszon hasonlósági vagy különbségi csomópontot (a téma csomópontjai nem törölhetők)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
-    'Kérjük, először válassza ki a hasonlósági vagy különbségi csomópontot',
-  'canvas.toolbar.selectStepForSubstep':
-    'Kérjük, először válassza ki azt a lépéscsomópontot, amelyhez részlépéseket szeretne hozzáadni',
+  'canvas.toolbar.selectPartForSubpart': 'Kérjük, először válassza ki azt a csomópontot, amelyhez alszakaszt szeretne hozzáadni',
+  'canvas.toolbar.selectNodeForNextLevel': 'Kérjük, válassza ki a csomópontot a következő szint hozzáadásához',
+  'canvas.toolbar.selectPartThenEnter': 'Kérjük, válasszon néhány csomópontot, és nyomja meg az Enter billentyűt alrészek hozzáadásához',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Kérjük, válasszon hasonlósági vagy különbségi csomópontot (a téma csomópontjai nem törölhetők)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Kérjük, először válassza ki a hasonlósági vagy különbségi csomópontot',
+  'canvas.toolbar.selectStepForSubstep': 'Kérjük, először válassza ki azt a lépéscsomópontot, amelyhez részlépéseket szeretne hozzáadni',
   'canvas.toolbar.similarityWithIndex': 'Hasonlóságok {n}',
   'canvas.toolbar.stepAdded': 'lépés hozzáadva',
   'canvas.toolbar.styleApplied': 'Stílus alkalmazva',
@@ -852,7 +764,7 @@ export default {
   'canvas.toolbar.updateTextStyle': 'Szövegstílus frissítése',
   'canvas.toolbar.wireframe': 'Vonalrajz mód',
   'canvas.topBar.autoSaveTitleSave': 'Kattintson a Mentés gombra',
-  'canvas.topBar.autoSaveTitleSaveVersion': 'Click to save and record a version',
+  'canvas.topBar.autoSaveTitleSaveVersion': 'Kattintson a Mentés gombra, és rögzítse a korábbi verziót',
   'canvas.topBar.autoSaveTitleSlotFull': 'Kattintson ide a galériaterület kezeléséhez',
   'canvas.topBar.addWorksheetText': 'Exportálás DOC/PDF-be',
   'canvas.topBar.back': 'visszatérés',
@@ -873,8 +785,7 @@ export default {
   'canvas.topBar.schoolCollab': 'Az egyetemen belüli együttműködés',
   'canvas.topBar.zhihuiUnavailable': 'Az intelligens rajzdiagramok jelenleg nem érhetők el',
   'canvas.topBar.zhihuiNeedMindmap': 'Az illusztráció csak a gondolattérképet támogatja',
-  'canvas.topBar.zhihuiSaveFailed':
-    'Nem sikerült menteni a térképet, és nem lehet megnyitni a generált térképet.',
+  'canvas.topBar.zhihuiSaveFailed': 'Nem sikerült menteni a térképet, és nem lehet megnyitni a generált térképet.',
   'canvas.topBar.sharedCollab': 'Együttműködni',
   'canvas.topBar.teachingDesign': 'MindMate AI',
   'canvas.subtitles.tooltip': 'Élő feliratozás (mikrofon)',
@@ -882,37 +793,29 @@ export default {
   'canvas.subtitles.listening': 'Hallgat…',
   'canvas.subtitles.micFailed': 'A mikrofon nem használható.',
   'canvas.subtitles.micUnavailable': 'A jelenlegi böngésző nem tudja használni a mikrofont.',
-  'canvas.subtitles.wsError':
-    'Nem sikerült a feliratozás, ellenőrizze a hálózatot és a bejelentkezési állapotot.',
+  'canvas.subtitles.wsError': 'Nem sikerült a feliratozás, ellenőrizze a hálózatot és a bejelentkezési állapotot.',
   'canvas.subtitles.genericError': 'Felirat hiba',
   'canvas.translation.tooltip': 'Élő fordítás (mikrofon)',
   'canvas.translation.aria': 'Váltás a valós idejű fordításra',
   'canvas.translation.listening': 'Fordítás hallgatása…',
   'canvas.translation.micFailed': 'A mikrofon nem használható.',
   'canvas.translation.micUnavailable': 'A jelenlegi böngésző nem tudja használni a mikrofont.',
-  'canvas.translation.wsError':
-    'A fordítási kapcsolat nem sikerült, ellenőrizze a hálózatot és a bejelentkezési állapotot.',
+  'canvas.translation.wsError': 'A fordítási kapcsolat nem sikerült, ellenőrizze a hálózatot és a bejelentkezési állapotot.',
   'canvas.translation.genericError': 'Fordítási hiba',
   'canvas.translation.start': 'Indítsa el a fordítást',
   'canvas.translation.stop': 'Állítsa le a fordítást',
   'canvas.topBar.snapshotRecallTooltip': 'Pillanatkép visszaállítása {n}',
   'canvas.topBar.snapshotRecallTitle': 'Pillanatkép visszaállítása',
-  'canvas.topBar.snapshotRecallConfirm':
-    'Visszaállítja a {n} pillanatképet? A jelenlegi módosítások lecserélésre kerülnek.',
+  'canvas.topBar.snapshotRecallConfirm': 'Visszaállítja a {n} pillanatképet? A jelenlegi módosítások lecserélésre kerülnek.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'visszaszerez',
   'canvas.topBar.snapshotRecallCancelBtn': 'Mégsem',
   'canvas.topBar.snapshotRecallHistory': 'Pillanatkép {n} a visszaállítás előtt',
-  'canvas.topBar.snapshotRecallFailed':
-    'A pillanatkép helyreállítása nem sikerült, próbálkozzon újra',
-  'canvas.topBar.snapshotRecallNoDiagram':
-    'Először mentse el az ikont a galériába, majd állítsa vissza a pillanatképet.',
-  'canvas.topBar.snapshotRecallNoType':
-    'Az ikontípus még nincs készen, kérjük, próbálja újra később.',
+  'canvas.topBar.snapshotRecallFailed': 'A pillanatkép helyreállítása nem sikerült, próbálkozzon újra',
+  'canvas.topBar.snapshotRecallNoDiagram': 'Először mentse el az ikont a galériába, majd állítsa vissza a pillanatképet.',
+  'canvas.topBar.snapshotRecallNoType': 'Az ikontípus még nincs készen, kérjük, próbálja újra később.',
   'canvas.topBar.snapshotDeleted': 'Pillanatkép törölve {n}',
-  'canvas.topBar.snapshotDeleteFailed':
-    'Nem sikerült törölni a pillanatképet. Kérjük, próbálja újra',
-  'canvas.topBar.snapshotBadgeTooltip':
-    'Kattintson a pillanatkép visszaállításához {n} · Ctrl+kattintás a törléshez',
+  'canvas.topBar.snapshotDeleteFailed': 'Nem sikerült törölni a pillanatképet. Kérjük, próbálja újra',
+  'canvas.topBar.snapshotBadgeTooltip': 'Kattintson a pillanatkép visszaállításához {n} · Ctrl+kattintás a törléshez',
   'canvas.topBar.snapshotRecallingTooltip': 'Pillanatkép visszaállítása {n}…',
   'canvas.zoomControls.exitFullscreen': 'Kilépés a teljes képernyőről',
   'canvas.zoomControls.fitCanvas': 'Alkalmazkodj a vászonhoz',
@@ -966,8 +869,7 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'ág',
   'canvas.mindMapSlideOverlay.region': 'Diavetítés vezérlése',
   'canvas.mindMapSlideOverlay.progress': 'Dia folyamat, kattintson az ugráshoz',
-  'canvas.mindMapSlideOverlay.shortcuts':
-    'Kattintson a vászonra, vagy nyomja meg a Space/→ Következő oldal · ← Előző oldal · Kezdőlap/Befejezés Kezdőlap/Befejezés · Esc a diavetítésből való kilépéshez',
+  'canvas.mindMapSlideOverlay.shortcuts': 'Kattintson a vászonra, vagy nyomja meg a Space/→ Következő oldal · ← Előző oldal · Kezdőlap/Befejezés Kezdőlap/Befejezés · Esc a diavetítésből való kilépéshez',
   'canvas.mindMapSlideOverlay.exit': 'Kilépés a diavetítésből',
   'canvas.mindMapSlideOverlay.collapse': 'Vezérlősáv összecsukása',
   'canvas.mindMapSlideOverlay.expand': 'Vezérlősáv kibontása',
@@ -978,23 +880,17 @@ export default {
   'canvas.zoomControls.collabTurnOff': 'Szoros online együttműködés',
   'canvasPage.collaborationFooter': 'Online együttműködés',
   'canvasPage.collaborationFooterOwner': 'Online együttműködés a {username} számára',
-  'canvasPage.collaborationFooterOwnerDiagram':
-    '{username} diagramja «{diagramTitle}» — együttműködés',
+  'canvasPage.collaborationFooterOwnerDiagram': '{username} diagramja «{diagramTitle}» — együttműködés',
   'canvasPage.collaborationFooterNetworkDiagramTitle': '「{diagramTitle}」Online együttműködés',
-  'canvasPage.collaborationFooterSchool':
-    'Az egyetemen belüli együttműködés folyamatban van – a kollégák a beszélgetéslistából csatlakozhatnak.',
-  'canvasPage.collaborationFooterSchoolDiagram':
-    'A "{diagramTitle}" egyetemi együttműködés folyamatban van - a kollégák a beszélgetéslistából csatlakozhatnak.',
-  'canvasPage.collabRoomIdleEnding':
-    'Az ikonok együttműködése automatikusan véget ér, miután körülbelül {seconds} másodpercig tétlen volt – az ikonok szerkesztése késleltethet',
+  'canvasPage.collaborationFooterSchool': 'Az egyetemen belüli együttműködés folyamatban van – a kollégák a beszélgetéslistából csatlakozhatnak.',
+  'canvasPage.collaborationFooterSchoolDiagram': 'A "{diagramTitle}" egyetemi együttműködés folyamatban van - a kollégák a beszélgetéslistából csatlakozhatnak.',
+  'canvasPage.collabRoomIdleEnding': 'Az ikonok együttműködése automatikusan véget ér, miután körülbelül {seconds} másodpercig tétlen volt – az ikonok szerkesztése késleltethet',
   'conceptMap.focus.noResult': 'Nincs eredmény',
   'conceptMap.focus.validationRequestFailed': 'Az ellenőrzési kérés sikertelen',
   'diagram.aiGenerating': 'AI...',
   'diagram.alternativeDimensions.braceTitle': 'A téma további lehetséges dimenziói:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
-    'További lehetséges analógiák ehhez a témához:',
-  'diagram.alternativeDimensions.treeMapTitle':
-    'További lehetséges osztályozási dimenziók ehhez a témához:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'További lehetséges analógiák ehhez a témához:',
+  'diagram.alternativeDimensions.treeMapTitle': 'További lehetséges osztályozási dimenziók ehhez a témához:',
   'diagram.bridgeMap.alternativesEmpty': '[Az alternatív kapcsolatok itt jelennek meg]',
   'diagram.conceptMap.focusQuestionPrefix': 'Fókuszkérdés: ',
   'diagram.conceptMap.focusQuestionSuffix': 'Kérjük, lépjen be',
@@ -1019,8 +915,7 @@ export default {
   'diagram.contextMenu.infoAddNodeSoon': 'A csomópont funkció hozzáadása fejlesztés alatt áll',
   'diagram.contextMenu.paste': 'Paszta',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Kérjük, először hozzon létre egy ikont',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff':
-    'Kérjük, először válassza ki a hasonlósági vagy különbségi csomópontot',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Kérjük, először válassza ki a hasonlósági vagy különbségi csomópontot',
   'diagram.defaultNewConcept': 'új koncepció',
   'diagram.dimension.classificationAz': 'Osztályozási alap',
   'diagram.dimension.classificationEn': 'Osztályozási alap',
@@ -1045,47 +940,31 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Az eszköztár összecsukása',
   'canvas.mindMapSideToolbar.outline': 'hierarchikus vázlat',
   'canvas.mindMapSideToolbar.waterfall': 'AI brainstorming',
-  'canvas.mindMapWaterfall.panelHint':
-    'Válassza ki a csomópontot az ágjavaslatok generálásához, és húzza őket a vászonra a beszúráshoz.',
-  'canvas.mindMapWaterfall.emptyHint':
-    'Még nincsenek javaslatok, kérjük, először válassza ki a csomópontot a vásznon, vagy kattintson az újrageneráláshoz.',
-  'canvas.mindMapWaterfall.dragHint':
-    'Kattintson a többszörös kijelölésre, és húzza a térképcsomópontra a beszúráshoz; húzza egy üres helyre, hogy hozzáadja első szintű ágként.',
-  'canvas.mindMapWaterfall.historyAddFromPalette':
-    'Húzza be a csomópontokat az AI brainstormingból',
-  'canvas.mindMapOneSentence.intro':
-    'Adja meg a témát, vagy írja le a szerkezeti követelményeket, például az elágazások számát, az osztályozási méreteket, lépcsőket stb.',
-  'canvas.mindMapOneSentence.requirementsPlaceholder':
-    'Például: Peking három napos túraterv, négy ág: ruházat, élelmiszer, szállás és szállítás',
+  'canvas.mindMapWaterfall.panelHint': 'Válassza ki a csomópontot az ágjavaslatok generálásához, és húzza őket a vászonra a beszúráshoz.',
+  'canvas.mindMapWaterfall.emptyHint': 'Még nincsenek javaslatok, kérjük, először válassza ki a csomópontot a vásznon, vagy kattintson az újrageneráláshoz.',
+  'canvas.mindMapWaterfall.dragHint': 'Kattintson a többszörös kijelölésre, és húzza a térképcsomópontra a beszúráshoz; húzza egy üres helyre, hogy hozzáadja első szintű ágként.',
+  'canvas.mindMapWaterfall.historyAddFromPalette': 'Húzza be a csomópontokat az AI brainstormingból',
+  'canvas.mindMapOneSentence.intro': 'Adja meg a témát, vagy írja le a szerkezeti követelményeket, például az elágazások számát, az osztályozási méreteket, lépcsőket stb.',
+  'canvas.mindMapOneSentence.requirementsPlaceholder': 'Például: Peking három napos túraterv, négy ág: ruházat, élelmiszer, szállás és szállítás',
   'canvas.mindMapOneSentence.examplesTitle': 'Ajánlott inspiráció',
   'canvas.mindMapOneSentence.generateButton': 'Kezdje el a generálást',
-  'canvas.mindMapOneSentence.example1':
-    'Peking háromnapos utazási terv, négy ág: ruházat, élelmiszer, szállás és szállítás',
-  'canvas.mindMapOneSentence.example2':
-    'Használja a SWOT-ot az „új termék bevezetése” elemzéséhez: erősségek, gyengeségek, lehetőségek, veszélyek',
-  'canvas.mindMapOneSentence.example3':
-    'Általános iskolai természettudományos óra "A víz három állapotváltozása", egyszerű nyelv, szintenként legfeljebb 6 szó',
+  'canvas.mindMapOneSentence.example1': 'Peking háromnapos utazási terv, négy ág: ruházat, élelmiszer, szállás és szállítás',
+  'canvas.mindMapOneSentence.example2': 'Használja a SWOT-ot az „új termék bevezetése” elemzéséhez: erősségek, gyengeségek, lehetőségek, veszélyek',
+  'canvas.mindMapOneSentence.example3': 'Általános iskolai természettudományos óra "A víz három állapotváltozása", egyszerű nyelv, szintenként legfeljebb 6 szó',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Adjon hozzá egy kínai ágat',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Italelemzés módosítása italelemzésre',
-  'canvas.mindMapOneSentence.suggestion.update_node.by_number':
-    'Változtasd meg a 2.1-et zöld teára',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint':
-    'A szám aktiválása után kimondhatja, hogy "Change 2.1 to..." "Change the 2nd to..."',
+  'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Változtasd meg a 2.1-et zöld teára',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'A szám aktiválása után kimondhatja, hogy "Change 2.1 to..." "Change the 2nd to..."',
   'canvas.mindMapOneSentence.suggestion.update_center': 'A téma teára változik',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Italelemzési ág törlése',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Töltse ki Kína ágát',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Segíts kitölteni a térképet',
-  'canvas.mindMapOneSentence.suggestion.set_content_level':
-    'Módosítsa a szakmai tartalmat általános, általános iskolai, középiskolai, középiskolai, főiskolai, felnőtt vagy szakértői tartalomra',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase':
-    'A professzionális tartalom a következőre módosult: {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
-    'A hetedik szint összhangban van az alján található „Professzionális tartalommal”.',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
-    'Számok, kínai, körök, betűk vagy fejezetszámok engedélyezése',
+  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Módosítsa a szakmai tartalmat általános, általános iskolai, középiskolai, középiskolai, főiskolai, felnőtt vagy szakértői tartalomra',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'A professzionális tartalom a következőre módosult: {level}',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'A hetedik szint összhangban van az alján található „Professzionális tartalommal”.',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Számok, kínai, körök, betűk vagy fejezetszámok engedélyezése',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': '{style} szám engedélyezése',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
-    'Kimondhatja, hogy „digitális számozás engedélyezése”, „kínai számozás engedélyezése”',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Kimondhatja, hogy „digitális számozás engedélyezése”, „kínai számozás engedélyezése”',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'szám',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'kínai',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'kör',
@@ -1095,8 +974,7 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Rejtett szám',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Magyarázza el Kína ezen ágát',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Mutassa be ezt a csomópontot',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
-    'Mondhatja, hogy „magyarázza meg Kínát” és „Introduce this node”; egy csomópont kiválasztása után azt is mondhatja, hogy "Introduce this".',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Mondhatja, hogy „magyarázza meg Kínát” és „Introduce this node”; egy csomópont kiválasztása után azt is mondhatja, hogy "Introduce this".',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Csomópont kezelési útmutató',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Csomópont műveleti útmutató összecsukása',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'név szerint',
@@ -1107,89 +985,55 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Hangbemenet',
   'canvas.mindMapOneSentence.photoButton': 'Tölts fel képeket',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Fotók',
-  'canvas.mindMapOneSentence.photoNeedsDiagram':
-    'Kérjük, a kép feltöltése előtt mentse el az ikont a galériába.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Kérjük, a kép feltöltése előtt mentse el az ikont a galériába.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Kérjük, válasszon JPG, PNG vagy WebP képet.',
   'canvas.mindMapOneSentence.photoTooLarge': 'A kép túl nagy, maximum 10 MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'gondolattérkép',
-  'canvas.mindMapOneSentence.photoHanddrawnReply':
-    'Kézzel rajzolt gondolattérkép "{topic}" észlelve. Átépítve vászonra, a szerkezet vázlata a dokumentum-összefoglalóba mentve.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
-    'Kézzel rajzolt gondolattérkép "{topic}" észlelve. Natív vászonra átépítve, a szerkezet vázlata a dokumentum-összefoglalóba mentve. A galéria szinkronizálása nem fejeződött be, mentse el, vagy próbálja újra.',
-  'canvas.mindMapOneSentence.photoOcrReply':
-    'Felismert képszöveg:\n{excerpt}\n\nA teljes szöveget elmentettük a dokumentum-összefoglalóba.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Kézzel rajzolt gondolattérkép "{topic}" észlelve. Átépítve vászonra, a szerkezet vázlata a dokumentum-összefoglalóba mentve.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Kézzel rajzolt gondolattérkép "{topic}" észlelve. Natív vászonra átépítve, a szerkezet vázlata a dokumentum-összefoglalóba mentve. A galéria szinkronizálása nem fejeződött be, mentse el, vagy próbálja újra.',
+  'canvas.mindMapOneSentence.photoOcrReply': 'Felismert képszöveg:\n{excerpt}\n\nA teljes szöveget elmentettük a dokumentum-összefoglalóba.',
   'canvas.mindMapOneSentence.photoFailed': 'A kép nem feldolgozható.',
-  'canvas.mindMapOneSentence.micDenied':
-    'A mikrofon nem elérhető, ellenőrizze a böngésző engedélyeit',
-  'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
-  'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
-  'canvas.mindMapOneSentence.kittyWelcome':
-    'Helló, mondja meg, milyen gondolatdiagramot szeretne rajzolni, vagy hadd segítsek később módosítani.',
+  'canvas.mindMapOneSentence.micDenied': 'A mikrofon nem elérhető, ellenőrizze a böngésző engedélyeit',
+  'canvas.mindMapOneSentence.ttsMute': 'A hangos olvasás kikapcsolása',
+  'canvas.mindMapOneSentence.ttsUnmute': 'Kezdje el a hangos olvasást',
+  'canvas.mindMapOneSentence.kittyWelcome': 'Helló, mondja meg, milyen gondolatdiagramot szeretne rajzolni, vagy hadd segítsek később módosítani.',
   'canvas.mindMapOneSentence.switchDiagramType': 'OK, váltás {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'OK, térkép generálása...',
-  'canvas.mindMapOneSentence.kittyGenerateDone':
-    'A térkép létrejött. Az ág vagy csomópont módosításához folytassa a gépelést.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed':
-    'A térkép generálása nem sikerült, próbálkozzon újra, vagy módosítsa a leírást.',
-  'canvas.mindMapOneSentence.kittyEditFailed':
-    'Nem sikerült befejezni a módosítást, próbálja újra egy másik szóval.',
-  'canvas.mindMapOneSentence.kittyEditStale':
-    'Ez a módosítás nem lépett érvénybe a vásznon (lehet, hogy lejárt, vagy nincs változás), próbálkozzon újra.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
-    'A Canvas nem tudta megerősíteni ezt a változtatást, és a térkép változatlan maradt.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed':
-    'A helyi fájl módosult, de a szinkronizálás nem sikerült. Kérjük, próbálja újra később.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed':
-    'A vászon szinkronizálása nem sikerült, próbálkozzon újra később.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
-    'A vászon szinkronizálása nem sikerült ({detail}), próbálkozzon újra később.',
-  'canvas.mindMapOneSentence.kittyEditBusy':
-    'A térkép generálása folyamatban van. Kérjük, várja meg, amíg elkészül, mielőtt változtatásokat hajtana végre.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued':
-    'A {models} eredményei még mindig generálás alatt állnak, és a kérésed a befejezés után automatikusan végrehajtásra kerül.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
-    'Más modellek eredményei még mindig generálás alatt állnak, és az Ön kérése a teljesítés után automatikusan végrehajtásra kerül.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming':
-    'Más modellek elkészültek, és továbbra is teljesítik kérését...',
+  'canvas.mindMapOneSentence.kittyGenerateDone': 'A térkép létrejött. Az ág vagy csomópont módosításához folytassa a gépelést.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed': 'A térkép generálása nem sikerült, próbálkozzon újra, vagy módosítsa a leírást.',
+  'canvas.mindMapOneSentence.kittyEditFailed': 'Nem sikerült befejezni a módosítást, próbálja újra egy másik szóval.',
+  'canvas.mindMapOneSentence.kittyEditStale': 'Ez a módosítás nem lépett érvénybe a vásznon (lehet, hogy lejárt, vagy nincs változás), próbálkozzon újra.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'A Canvas nem tudta megerősíteni ezt a változtatást, és a térkép változatlan maradt.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'A helyi fájl módosult, de a szinkronizálás nem sikerült. Kérjük, próbálja újra később.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'A vászon szinkronizálása nem sikerült, próbálkozzon újra később.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'A vászon szinkronizálása nem sikerült ({detail}), próbálkozzon újra később.',
+  'canvas.mindMapOneSentence.kittyEditBusy': 'A térkép generálása folyamatban van. Kérjük, várja meg, amíg elkészül, mielőtt változtatásokat hajtana végre.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued': 'A {models} eredményei még mindig generálás alatt állnak, és a kérésed a befejezés után automatikusan végrehajtásra kerül.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Más modellek eredményei még mindig generálás alatt állnak, és az Ön kérése a teljesítés után automatikusan végrehajtásra kerül.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Más modellek elkészültek, és továbbra is teljesítik kérését...',
   'canvas.mindMapOneSentence.requestQueued': 'Sorbaállás',
   'canvas.mindMapOneSentence.requestFailed': 'Nem fejeződött be',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied':
-    'Jelenleg nincs engedélye a térkép módosítására.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision':
-    'A térkép frissült, és ez a módosítás lejárt. Kérjük, adja meg újra a módosítást.',
-  'canvas.mindMapOneSentence.kittyEditTimeout':
-    'Ez a módosítás lejárt, és előfordulhat, hogy a térképet nem frissítették. Kérjük, próbálja újra.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner':
-    'A szerkeszthető vászon jelenleg nem található. Kérjük, erősítse meg, hogy a vászon nyitva van, és próbálja újra.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed':
-    'Sajnáljuk, a csomópontot nem sikerült hozzáadni. Kérjük, erősítse meg a nevet, és próbálja újra.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
-    'Sajnáljuk, a csomópont nem módosítható. Kérjük, erősítse meg a nevet, és próbálja újra.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed':
-    'Sajnáljuk, a témát nem sikerült frissíteni. Kérjük, próbálja újra.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
-    'Sajnáljuk, a csomópontot nem lehetett törölni. Kérjük, erősítse meg a nevet, és próbálja újra.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
-    'Sajnos ehhez az ághoz nincs automatikus kiegészítés. Újra kimondhatja, hogy „autocomplete”.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'Jelenleg nincs engedélye a térkép módosítására.',
+  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'A térkép frissült, és ez a módosítás lejárt. Kérjük, adja meg újra a módosítást.',
+  'canvas.mindMapOneSentence.kittyEditTimeout': 'Ez a módosítás lejárt, és előfordulhat, hogy a térképet nem frissítették. Kérjük, próbálja újra.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner': 'A szerkeszthető vászon jelenleg nem található. Kérjük, erősítse meg, hogy a vászon nyitva van, és próbálja újra.',
+  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Sajnáljuk, a csomópontot nem sikerült hozzáadni. Kérjük, erősítse meg a nevet, és próbálja újra.',
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Sajnáljuk, a csomópont nem módosítható. Kérjük, erősítse meg a nevet, és próbálja újra.',
+  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Sajnáljuk, a témát nem sikerült frissíteni. Kérjük, próbálja újra.',
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Sajnáljuk, a csomópontot nem lehetett törölni. Kérjük, erősítse meg a nevet, és próbálja újra.',
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Sajnos ehhez az ághoz nincs automatikus kiegészítés. Újra kimondhatja, hogy „autocomplete”.',
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'Ez az ág elkészült.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Ezek az ágak elkészültek.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
-    'Néhány ág elkészült, míg mások nem. Újra kimondhatja, hogy „autocomplete”.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Néhány ág elkészült, míg mások nem. Újra kimondhatja, hogy „autocomplete”.',
   'canvas.mindMapOneSentence.kittyWorking': 'OK, feldolgozás...',
-  'canvas.mindMapOneSentence.kittyUnavailable':
-    'Kitty jelenleg nem elérhető, kérjük, ellenőrizze, hogy a FEATURE_KITTY_AGENT be van-e kapcsolva.',
-  'canvas.mindMapOneSentence.kittyConnectFailed':
-    'Jelenleg nem lehet csatlakozni a vászonhoz Kitty. Kérjük, ellenőrizze, hogy a térkép meg van-e nyitva a számítógépen, és próbálja újra.',
+  'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty jelenleg nem elérhető, kérjük, ellenőrizze, hogy a FEATURE_KITTY_AGENT be van-e kapcsolva.',
+  'canvas.mindMapOneSentence.kittyConnectFailed': 'Jelenleg nem lehet csatlakozni a vászonhoz Kitty. Kérjük, ellenőrizze, hogy a térkép meg van-e nyitva a számítógépen, és próbálja újra.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Kérjük, válasszon egyet',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
-    'Kitty mobiltelefont észleltük, és csatlakozik ehhez a képhez. Nyomja meg és tartsa lenyomva, hogy beszéljen vagy gépeljen mobiltelefonján. A számítógépen történő gépelés szünetel.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint':
-    'Kitty kinyitott egy másik térképet a mobiltelefonján. Kérjük, szinkronizálja telefonján, vagy nyissa meg a térképet itt.',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder':
-    'Kérjük, írja be a Kitty-t a telefonján…',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Kitty mobiltelefont észleltük, és csatlakozik ehhez a képhez. Nyomja meg és tartsa lenyomva, hogy beszéljen vagy gépeljen mobiltelefonján. A számítógépen történő gépelés szünetel.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Kitty kinyitott egy másik térképet a mobiltelefonján. Kérjük, szinkronizálja telefonján, vagy nyissa meg a térképet itt.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Kérjük, írja be a Kitty-t a telefonján…',
   'canvas.mindMapNodeExplain.titleFallback': 'Csomópont magyarázata',
-  'canvas.mindMapNodeExplain.requestFailed':
-    'Jelenleg nem tudom megmagyarázni, kérjük, próbálja újra később.',
+  'canvas.mindMapNodeExplain.requestFailed': 'Jelenleg nem tudom megmagyarázni, kérjük, próbálja újra később.',
   'canvas.mindMapNodeExplain.thinking': 'Gondolkodás',
   'canvas.mindMapNodeExplain.thinkingDone': 'Befejezett gondolkodás',
   'canvas.mindMapNodeExplain.pageStats': 'Talált {found} oldalt, olvasott {fetched} oldalt',
@@ -1206,22 +1050,17 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Csevegés előzményei',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'Fájl feltöltése',
   'canvas.mindMapDocumentSummary.tabPaste': 'Szöveg beillesztése',
-  'canvas.mindMapDocumentSummary.pasteHintLite':
-    'Illesszen be papírokat, jegyzeteket vagy ülés jegyzőkönyvét, mi pedig finomítjuk a szerkezetet, és gondolattérképet készítünk.',
+  'canvas.mindMapDocumentSummary.pasteHintLite': 'Illesszen be papírokat, jegyzeteket vagy ülés jegyzőkönyvét, mi pedig finomítjuk a szerkezetet, és gondolattérképet készítünk.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Csevegés előzményei',
-  'canvas.mindMapDocumentSummary.intro':
-    'Az alapvető pontok finomítása és pontosabb gondolattérképek létrehozása',
+  'canvas.mindMapDocumentSummary.intro': 'Az alapvető pontok finomítása és pontosabb gondolattérképek létrehozása',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Kattintson a fájl feltöltéséhez',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint':
-    'Támogatja a PDF, Word, PPT, Excel, szöveget, képeket, hangot; csak a kivont Markdown marad meg',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'Támogatja a PDF, Word, PPT, Excel, szöveget, képeket, hangot; csak a kivont Markdown marad meg',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Ez a fájltípus nem támogatott',
   'canvas.mindMapDocumentSummary.saveContent': 'Tartalom mentése',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Fogja meg és mentse el',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Webtartalom feltérképezése...',
-  'canvas.mindMapDocumentSummary.webLinkHintLite':
-    'Illessze be a nyilvános weboldal hivatkozását, és mi mindent megteszünk, hogy feltérképezzük a szöveget, és elmentsük Markdown néven.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
-    'A hivatkozás közvetlen beillesztését a szerver feltérképezi, és a bejelentkezési állapota nem használható. Előfordulhat, hogy egyes oldalak, amelyek bejelentkezést vagy engedélyeket igényelnek, nem rögzíthetők teljesen. A teljes weboldal-pillanatkép megtekintéséhez használja a Chrome-bővítményt.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Illessze be a nyilvános weboldal hivatkozását, és mi mindent megteszünk, hogy feltérképezzük a szöveget, és elmentsük Markdown néven.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'A hivatkozás közvetlen beillesztését a szerver feltérképezi, és a bejelentkezési állapota nem használható. Előfordulhat, hogy egyes oldalak, amelyek bejelentkezést vagy engedélyeket igényelnek, nem rögzíthetők teljesen. A teljes weboldal-pillanatkép megtekintéséhez használja a Chrome-bővítményt.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Töltse le a Chrome-bővítményt',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Kibontás…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Előkészületben…',
@@ -1230,25 +1069,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Képszöveg felismerése...',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Hang átírása…',
   'canvas.mindMapDocumentSummary.stageStoring': 'A kivonási eredmények mentése…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint':
-    'Az újbóli feltöltés lecseréli a kép jelenlegi egyetlen forrását',
+  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Az újbóli feltöltés lecseréli a kép jelenlegi egyetlen forrását',
   'canvas.mindMapDocumentSummary.fromSource': '{name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Távolítsa el a forrást',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'A forrást törölték, és újra feltölthető',
   'canvas.mindMapDocumentSummary.extractStarted': 'Tartalom kibontása...',
   'canvas.mindMapDocumentSummary.extractFailed': 'Nem lehet szöveget kivonni ebből a fájlból',
-  'canvas.mindMapDocumentSummary.sourceBoundHint':
-    'A Markdown készen áll. Gondolattérképek generálhatók, vagy a forrás törölhető és újra feltölthető.',
-  'canvas.mindMapDocumentSummary.deleteToRetry':
-    'Kérjük, törölje ezt a forrást, mielőtt újra feltölti, beilleszti vagy beilleszti a webes hivatkozást.',
-  'canvas.mindMapDocumentSummary.chatIntroLite':
-    'Töltse le a fájlolvasó eszközt, írja be a párosítási kódot, és küldje el a WeChat vagy DingTalk csevegési előzményeket erre a diagramra.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint': 'A Markdown készen áll. Gondolattérképek generálhatók, vagy a forrás törölhető és újra feltölthető.',
+  'canvas.mindMapDocumentSummary.deleteToRetry': 'Kérjük, törölje ezt a forrást, mielőtt újra feltölti, beilleszti vagy beilleszti a webes hivatkozást.',
+  'canvas.mindMapDocumentSummary.chatIntroLite': 'Töltse le a fájlolvasó eszközt, írja be a párosítási kódot, és küldje el a WeChat vagy DingTalk csevegési előzményeket erre a diagramra.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'A csevegési előzmények érkeztek',
-  'canvas.mindMapDocumentSummary.chatDoneLite':
-    'A csevegési előzmények mentésre kerültek, és kattintással generálhatók',
+  'canvas.mindMapDocumentSummary.chatDoneLite': 'A csevegési előzmények mentésre kerültek, és kattintással generálhatók',
   'canvas.mindMapDocumentSummary.corpusStatus': 'Indexelt {completed}/{total} forrás',
-  'canvas.mindMapDocumentSummary.noSources':
-    'Még nincs forrás, kérjük, adja hozzá az alábbi fülre.',
+  'canvas.mindMapDocumentSummary.noSources': 'Még nincs forrás, kérjük, adja hozzá az alábbi fülre.',
   'canvas.mindMapDocumentSummary.noPackageYet': 'Még nem jött létre adatbázis',
   'canvas.mindMapDocumentSummary.addSource': 'forrás hozzáadása',
   'canvas.mindMapDocumentSummary.addToCorpus': 'Hozzáadás az adatbázishoz',
@@ -1257,106 +1090,72 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indexelés…',
   'canvas.mindMapDocumentSummary.statusFailed': 'nem sikerül',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'A tudástér nincs engedélyezve',
-  'canvas.mindMapDocumentSummary.featureDisabledHint':
-    'A dokumentum-összefoglalók akkor érhetők el, ha a Tudástér funkció engedélyezve van.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint':
-    'Kérjük, először mentse el a diagramot a csomag társításához és a RAG lekérésének engedélyezéséhez.',
-  'canvas.mindMapDocumentSummary.chatIntro':
-    'Töltse le a fájlolvasó eszközt, írja be alább a párosítási kódot, és küldje el a WeChat vagy DingTalk csevegési rekordokat ebbe az adatbázisba.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint': 'A dokumentum-összefoglalók akkor érhetők el, ha a Tudástér funkció engedélyezve van.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Kérjük, először mentse el a diagramot a csomag társításához és a RAG lekérésének engedélyezéséhez.',
+  'canvas.mindMapDocumentSummary.chatIntro': 'Töltse le a fájlolvasó eszközt, írja be alább a párosítási kódot, és küldje el a WeChat vagy DingTalk csevegési rekordokat ebbe az adatbázisba.',
   'canvas.mindMapDocumentSummary.pairingCode': 'párosítási kód',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Párosítási kód beszerzése',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Érvényes {minutes} percen belül',
   'canvas.mindMapDocumentSummary.downloadReader': 'Fájlolvasó eszköz letöltése (Windows)',
   'canvas.mindMapDocumentSummary.chatWaiting': 'Várakozás a feltöltésre…',
-  'canvas.mindMapDocumentSummary.chatReceived':
-    'A csevegési előzményeket megkaptuk és hozzáadtuk az adatbázishoz',
+  'canvas.mindMapDocumentSummary.chatReceived': 'A csevegési előzményeket megkaptuk és hozzáadtuk az adatbázishoz',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Csevegési előzmények indexelése...',
   'canvas.mindMapDocumentSummary.chatDone': 'A csevegési előzmények hozzáadva az adatbázishoz',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed':
-    'A feltöltés vagy indexelés nem sikerült. Kérjük, frissítse a párosítási kódot, és próbálja újra',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'A feltöltés vagy indexelés nem sikerült. Kérjük, frissítse a párosítási kódot, és próbálja újra',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Nem sikerült létrehozni a párosítási kódot',
-  'canvas.mindMapDocumentSummary.chatExpired':
-    'A párosítási kód lejárt. Kérjük, frissítse az új kódot',
+  'canvas.mindMapDocumentSummary.chatExpired': 'A párosítási kód lejárt. Kérjük, frissítse az új kódot',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'A párosítási kód frissítése',
-  'canvas.mindMapDocumentSummary.sessionStartFailed':
-    'Nem lehet elindítani a dokumentum-összefoglaló munkamenetet',
-  'canvas.mindMapDocumentSummary.imageTooLarge':
-    'A kép túl nagy, kérjük, töltsön fel egy 10 MB-on belüli fájlt',
-  'canvas.mindMapDocumentSummary.generateNoCorpus':
-    'Kérjük, először adjon meg legalább egy forrást, majd kattintson a Generálás gombra',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
-    'Kérjük, először töltse fel, illessze be vagy térképezze fel a webes tartalmat, majd kattintson a Generálás gombra',
+  'canvas.mindMapDocumentSummary.sessionStartFailed': 'Nem lehet elindítani a dokumentum-összefoglaló munkamenetet',
+  'canvas.mindMapDocumentSummary.imageTooLarge': 'A kép túl nagy, kérjük, töltsön fel egy 10 MB-on belüli fájlt',
+  'canvas.mindMapDocumentSummary.generateNoCorpus': 'Kérjük, először adjon meg legalább egy forrást, majd kattintson a Generálás gombra',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Kérjük, először töltse fel, illessze be vagy térképezze fel a webes tartalmat, majd kattintson a Generálás gombra',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Élő együttműködés során nem érhető el',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'A forrás bekerült az adatbázisba',
-  'canvas.mindMapDocumentSummary.ingestSuccessLite':
-    'A tartalom mentése megtörtént, kattintson a gondolattérkép létrehozásához',
+  'canvas.mindMapDocumentSummary.ingestSuccessLite': 'A tartalom mentése megtörtént, kattintson a gondolattérkép létrehozásához',
   'canvas.mindMapDocumentSummary.ingestFailed': 'Nem sikerült hozzáadni a forrást',
   'canvas.mindMapDocumentSummary.localDocumentLabel': 'Helyi dokumentáció:',
-  'canvas.mindMapDocumentSummary.uploadDocHint':
-    'Kattintson ide Word vagy PDF dokumentumok feltöltéséhez',
-  'canvas.mindMapDocumentSummary.uploadDocSubhint':
-    'Automatikusan elemezzük a dokumentum tartalmát és finomítjuk a szerkezetet',
-  'canvas.mindMapDocumentSummary.pasteLabel':
-    'Vagy illesszen be közvetlenül egy hosszú szöveges megjegyzést:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder':
-    'Ide szabadon beilleszthet esszétöredékeket, olvasási összefoglalókat, munkamegbeszélési jegyzőkönyveket, követelménydokumentumokat stb. Rétegről rétegre leválogatjuk Önnek!',
+  'canvas.mindMapDocumentSummary.uploadDocHint': 'Kattintson ide Word vagy PDF dokumentumok feltöltéséhez',
+  'canvas.mindMapDocumentSummary.uploadDocSubhint': 'Automatikusan elemezzük a dokumentum tartalmát és finomítjuk a szerkezetet',
+  'canvas.mindMapDocumentSummary.pasteLabel': 'Vagy illesszen be közvetlenül egy hosszú szöveges megjegyzést:',
+  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Ide szabadon beilleszthet esszétöredékeket, olvasási összefoglalókat, munkamegbeszélési jegyzőkönyveket, követelménydokumentumokat stb. Rétegről rétegre leválogatjuk Önnek!',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Képek feltöltése:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Kattintson a JPG, PNG képek feltöltéséhez',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint':
-    'A kézzel rajzolt gondolattérképek automatikusan a vászonra lesznek rekonstruálva; a közönséges képek kivonják a szöveget.',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
-    'Kézzel rajzolt gondolattérképek azonosítva és vászonra rekonstruálva',
-  'canvas.mindMapDocumentSummary.visionProgressDetecting':
-    'Kézzel rajzolt gondolattérképek felismerése...',
-  'canvas.mindMapDocumentSummary.imageOcrHint':
-    'Támogatja a szöveget tartalmazó képeket, például a jegyzet képernyőképeit, a táblás fényképeket és a beszkennelt dokumentumokat.',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'A kézzel rajzolt gondolattérképek automatikusan a vászonra lesznek rekonstruálva; a közönséges képek kivonják a szöveget.',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Kézzel rajzolt gondolattérképek azonosítva és vászonra rekonstruálva',
+  'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Kézzel rajzolt gondolattérképek felismerése...',
+  'canvas.mindMapDocumentSummary.imageOcrHint': 'Támogatja a szöveget tartalmazó képeket, például a jegyzet képernyőképeit, a táblás fényképeket és a beszkennelt dokumentumokat.',
   'canvas.mindMapDocumentSummary.removeImage': 'Kép eltávolítása',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Web link:',
-  'canvas.mindMapDocumentSummary.webUrlPlaceholder':
-    'Illessze be a cikkre, blogra vagy híroldalra mutató hivatkozást',
-  'canvas.mindMapDocumentSummary.webLinkHint':
-    'Feltérképezzük a weboldal szövegét, és indexelés céljából hozzáadjuk az adatbázishoz.',
+  'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Illessze be a cikkre, blogra vagy híroldalra mutató hivatkozást',
+  'canvas.mindMapDocumentSummary.webLinkHint': 'Feltérképezzük a weboldal szövegét, és indexelés céljából hozzáadjuk az adatbázishoz.',
   'canvas.mindMapDocumentSummary.generateButton': 'Gondolattérképek létrehozása',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Gondolattérkép létrejött',
-  'canvas.mindMapDocumentSummary.generateFailed':
-    'A generálás nem sikerült, próbálkozzon újra később',
+  'canvas.mindMapDocumentSummary.generateFailed': 'A generálás nem sikerült, próbálkozzon újra később',
   'canvas.mindMapDocumentSummary.loadFailed': 'Nem sikerült betölteni a generált térképet',
-  'canvas.mindMapDocumentSummary.emptyDocument':
-    'Kérjük, töltsön fel egy dokumentumot, vagy illesszen be szöveget',
+  'canvas.mindMapDocumentSummary.emptyDocument': 'Kérjük, töltsön fel egy dokumentumot, vagy illesszen be szöveget',
   'canvas.mindMapDocumentSummary.emptyUrl': 'Kérjük, adja meg a web linket',
   'canvas.mindMapDocumentSummary.invalidDocType': 'Csak a Word (.docx) és a PDF fájlokat támogatja',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Csak a JPG és PNG képeket támogatja',
-  'canvas.mindMapDocumentSummary.docTooLarge':
-    'A dokumentum túl nagy, kérjük, töltsön fel egy 20 MB-on belüli fájlt',
-  'canvas.mindMapDocumentSummary.pasteTooLong':
-    'A beillesztett szöveg meghaladja a modellbeviteli korlátot (körülbelül 900 000 karakter), kérjük, rövidítse le, és próbálja újra',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel':
-    'A kivonatolt szöveg meghaladja a modellbeviteli korlátot (körülbelül 900 000 karakter), kérjük, használjon rövidebb dokumentumot.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel':
-    'Az ebből a fájlból kivont szöveg túl hosszú, és nem küldhető el a modellnek. Kérjük, töltsön fel egy rövidebb dokumentumot (kb. 900 000 karakteres kivonatolt szöveg)',
-  'canvas.mindMapDocumentSummary.storageConflictCleared':
-    'A mentett kivonat hiányzott vagy nincs szinkronban a tárhellyel, ezért a rendszer automatikusan törli. Kérjük, töltse fel újra vagy illessze be a dokumentumot.',
-  'canvas.mindMapDocumentSummary.contentFiltered':
-    'A tartalom nem ment át a biztonsági ellenőrzésen. Kérjük, módosítsa a szöveget, és próbálja újra.',
+  'canvas.mindMapDocumentSummary.docTooLarge': 'A dokumentum túl nagy, kérjük, töltsön fel egy 20 MB-on belüli fájlt',
+  'canvas.mindMapDocumentSummary.pasteTooLong': 'A beillesztett szöveg meghaladja a modellbeviteli korlátot (körülbelül 900 000 karakter), kérjük, rövidítse le, és próbálja újra',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'A kivonatolt szöveg meghaladja a modellbeviteli korlátot (körülbelül 900 000 karakter), kérjük, használjon rövidebb dokumentumot.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'Az ebből a fájlból kivont szöveg túl hosszú, és nem küldhető el a modellnek. Kérjük, töltsön fel egy rövidebb dokumentumot (kb. 900 000 karakteres kivonatolt szöveg)',
+  'canvas.mindMapDocumentSummary.storageConflictCleared': 'A mentett kivonat hiányzott vagy nincs szinkronban a tárhellyel, ezért a rendszer automatikusan törli. Kérjük, töltse fel újra vagy illessze be a dokumentumot.',
+  'canvas.mindMapDocumentSummary.contentFiltered': 'A tartalom nem ment át a biztonsági ellenőrzésen. Kérjük, módosítsa a szöveget, és próbálja újra.',
   'canvas.mindMapSideToolbar.learningSheet': 'Vágott zárójel diagram',
   'canvas.mobile.learningSheet': 'tanulmányi lap',
-  'canvas.mobile.learningSheetCustomDesc':
-    'Kattintson a csomópontra a kiürítéshez, majd kattintson újra a visszaállításhoz.',
+  'canvas.mobile.learningSheetCustomDesc': 'Kattintson a csomópontra a kiürítéshez, majd kattintson újra a visszaállításhoz.',
   'canvas.mindMapSideToolbar.oneSentence': 'Beszélgetésmódosítás',
   'canvas.mindMapSideToolbar.mindClassroom': 'Gondolkodó előadóterem',
   'canvas.mindClassroom.title': 'Gondolkodó előadóterem',
-  'canvas.mindClassroom.intro':
-    'Magyarázza el a térképet: Választhat vászonbemutató hangos bemutatót vagy kétoszlopos diamagyarázatot.',
-  'canvas.mindClassroom.lead':
-    'Hagyja, hogy a mesterséges intelligencia tanár beszéljen veled ezen a gondolattérképen',
+  'canvas.mindClassroom.intro': 'Magyarázza el a térképet: Választhat vászonbemutató hangos bemutatót vagy kétoszlopos diamagyarázatot.',
+  'canvas.mindClassroom.lead': 'Hagyja, hogy a mesterséges intelligencia tanár beszéljen veled ezen a gondolattérképen',
   'canvas.mindClassroom.mascotBubble': 'Itt a gondolkodó előadóterem!',
   'canvas.mindClassroom.mascotDismiss': 'Tedd le az aljára',
-  'canvas.mindClassroom.audienceLine':
-    'Jelenlegi közönség: {level} (alulról [Professzionális tartalom])',
+  'canvas.mindClassroom.audienceLine': 'Jelenlegi közönség: {level} (alulról [Professzionális tartalom])',
   'canvas.mindClassroom.start': 'Kezdje el magyarázni',
   'canvas.mindClassroom.startComingSoon': 'Még nincs nyitva, kérjük, maradjon velünk',
-  'canvas.mindClassroom.startPreview':
-    'Kijelölve: „{mastery}” · „{presentation}” · „{tone}” · Közönség: „{audience}”. Bejelentkezés után álljon sorba az előadási jegyzetek/oktatási tervek elkészítéséhez; a látogatók helyi sablonokat használnak.',
+  'canvas.mindClassroom.startPreview': 'Kijelölve: „{mastery}” · „{presentation}” · „{tone}” · Közönség: „{audience}”. Bejelentkezés után álljon sorba az előadási jegyzetek/oktatási tervek elkészítéséhez; a látogatók helyi sablonokat használnak.',
   'canvas.mindClassroom.queue.queued': 'Már csatlakozott az oktatóprogramok sorához…',
   'canvas.mindClassroom.queue.planning': 'Előadási jegyzetek/tanítási tervek generálása...',
   'canvas.mindClassroom.queue.transcriptBranch': 'Óratervek írása a {name} fiókhoz',
@@ -1365,17 +1164,13 @@ export default {
   'canvas.mindClassroom.queue.generating': 'Diavetítés generálása…',
   'canvas.mindClassroom.queue.loadingVoice': 'Hangok betöltése…',
   'canvas.mindClassroom.queue.ready': 'Indíthat előadást',
-  'canvas.mindClassroom.queue.readyHint':
-    'Elkészültek az előadásjegyzetek/óratervek és kezdődhet az előadás.',
+  'canvas.mindClassroom.queue.readyHint': 'Elkészültek az előadásjegyzetek/óratervek és kezdődhet az előadás.',
   'canvas.mindClassroom.queue.failed': 'Magyarázza el az előkészítés hibáját',
   'canvas.mindClassroom.queue.cancel': 'Várólista törlése',
   'canvas.mindClassroom.queue.restart': 'Írd át az óraterveket',
-  'canvas.mindClassroom.queue.restartHint':
-    'Az előadási jegyzetek/óratervek újragenerálása az aktuális kijelölésekkel',
-  'canvas.mindClassroom.queue.guestHint':
-    'A látogatók helyi sablonokat használnak a magyarázatokhoz; bejelentkezés után a motor előadói jegyzeteket/tanítási terveket generál.',
-  'canvas.mindClassroom.queue.loginRequired':
-    'Kérjük, először jelentkezzen be, mielőtt elkezdi a magyarázatot.',
+  'canvas.mindClassroom.queue.restartHint': 'Az előadási jegyzetek/óratervek újragenerálása az aktuális kijelölésekkel',
+  'canvas.mindClassroom.queue.guestHint': 'A látogatók helyi sablonokat használnak a magyarázatokhoz; bejelentkezés után a motor előadói jegyzeteket/tanítási terveket generál.',
+  'canvas.mindClassroom.queue.loginRequired': 'Kérjük, először jelentkezzen be, mielőtt elkezdi a magyarázatot.',
   'canvas.mindClassroom.queue.preparing': 'Magyarázni készül...',
   'canvas.mindClassroom.settings.masteryTitle': 'Mennyire ismerem ezt a képet',
   'canvas.mindClassroom.settings.mastery.first_look.title': 'Első ismerkedés',
@@ -1383,20 +1178,15 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Óra előkészítés és tanítás',
   'canvas.mindClassroom.settings.presentationTitle': 'Hogyan szeretném a magyarázatot bemutatni',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas Voice Tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
-    'Fókuszáljon a hangos magyarázatra a térképvásznon, válassza ki a fő ágat vagy csomópontot csomópontonként.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Fókuszáljon a hangos magyarázatra a térképvásznon, válassza ki a fő ágat vagy csomópontot csomópontonként.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Diamagyarázat',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
-    'A mesterséges intelligencia diákat generál, a bal oldalon egy térképpel az összehasonlításhoz, a jobb oldalon pedig egy lapozgató magyarázattal.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
-    'Fejlesztés alatt, hamarosan online lesz',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'A mesterséges intelligencia diákat generál, a bal oldalon egy térképpel az összehasonlításhoz, a jobb oldalon pedig egy lapozgató magyarázattal.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'Fejlesztés alatt, hamarosan online lesz',
   'canvas.mindClassroom.settings.tourScopeTitle': 'A túra részletessége',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Mesterág szerint',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
-    'Az első szintű ágakat lépésről lépésre tanítják, és a ritmus is stabilabb.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Az első szintű ágakat lépésről lépésre tanítják, és a ritmus is stabilabb.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Csomópontról csomópontra',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc':
-    'Menjen mélyen minden csomópontba, amely alkalmas intenzív olvasásra.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Menjen mélyen minden csomópontba, amely alkalmas intenzív olvasásra.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Diavetítés stílus',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'Univerzális csúszdák',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'tábla jelentés',
@@ -1414,13 +1204,10 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'intenzív olvasás',
   'canvas.mindClassroom.settings.tone.examples': 'Gazdag példák',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Vizsgavázlat',
-  'canvas.mindClassroom.lecture.needDiagram':
-    'Kérjük, készítsen gondolattérképet a vásznon, mielőtt elkezdi a magyarázatot.',
-  'canvas.mindClassroom.lecture.emptySteps':
-    'Az aktuális térképen nincsenek magyarázható csomópontok.',
+  'canvas.mindClassroom.lecture.needDiagram': 'Kérjük, készítsen gondolattérképet a vásznon, mielőtt elkezdi a magyarázatot.',
+  'canvas.mindClassroom.lecture.emptySteps': 'Az aktuális térképen nincsenek magyarázható csomópontok.',
   'canvas.mindClassroom.lecture.cancelled': 'Az oktatóprogramok sorát törölték.',
-  'canvas.mindClassroom.lecture.queueFailed':
-    'Az oktatóprogram előkészítése nem sikerült, kérjük, próbálja újra később.',
+  'canvas.mindClassroom.lecture.queueFailed': 'Az oktatóprogram előkészítése nem sikerült, kérjük, próbálja újra később.',
   'canvas.mindClassroom.lecture.pause': 'szünet',
   'canvas.mindClassroom.lecture.resume': 'folytassa',
   'canvas.mindClassroom.lecture.prev': 'Előző szakasz',
@@ -1428,61 +1215,39 @@ export default {
   'canvas.mindClassroom.lecture.stop': 'A magyarázat vége',
   'canvas.mindClassroom.lecture.mute': 'A hangos felolvasás kikapcsolása',
   'canvas.mindClassroom.lecture.unmute': 'Kezdje el a hangos olvasást',
+  'canvas.mindClassroom.lecture.captionShort': 'Feliratok rövidítése',
+  'canvas.mindClassroom.lecture.captionExpand': 'Feliratok kibontása',
+  'canvas.mindClassroom.lecture.captionHide': 'zárt feliratok',
+  'canvas.mindClassroom.lecture.captionShow': 'Feliratok megjelenítése',
   'canvas.mindClassroom.lecture.script.noBranches': 'Néhány pont',
-  'canvas.mindClassroom.lecture.script.leafNode':
-    'Erről az ágról egyelőre nincsenek további részletek.',
-  'canvas.mindClassroom.lecture.script.overview.classroom':
-    'Sziasztok osztálytársak. Ma a „{topic}” körül tanulunk, szembenézünk a „{audience}” közönséggel, és a „{mastery}” ritmusában bontakozunk ki. A teljes kép főleg a következőket tartalmazza: {branches}. Először nézze meg az összképet, majd rendezze szét darabonként.',
-  'canvas.mindClassroom.lecture.script.overview.story':
-    'Először gondoljon arra, hogy „{topic}” egy történet címe. A "{audience}"-val szemben a teljes képtől a részletekig megyünk: ezek a fejezetek vannak a történetben-{branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue':
-    'Először nézzük meg együtt a "{topic}"-t. Ha te lennél "{audience}", mely részeket vennéd észre először? A teljes kép nagyjából a következőket tartalmazza: {branches}. Lementünk kérdezősködni és kérdésekre válaszolni.',
-  'canvas.mindClassroom.lecture.script.overview.socratic':
-    'Még ne rohanjon a következtetés memorizálásával. "{topic}"-val szembesülve szerinted miért érdemes képet készíteni? Követjük az "{mastery}" mélységét, és ezekből az ágakból kérdezünk: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast':
-    'Vessen egy pillantást a következőre: "{topic}" ({audience}). Csomagtartó: {branches}. Ezután egyenként érje el a pontot.',
-  'canvas.mindClassroom.lecture.script.overview.close_read':
-    'Intenzív olvasási nyitás: A téma "{topic}". Kérjük, először fogja meg a teljes szerkezetet - {branches} -, majd olvassa el figyelmesen minden ágban. Közönségbeállítás: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples':
-    'Kezdje egy példával. A „{topic}” témát úgy tekinthetjük, mint egy jelenetet az életben vagy az osztályteremben; a teljes kép ágai olyanok, mint a különböző jelenetek: {branches}. Közönség: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline':
-    'A vizsgálati pontok áttekintése: "{topic}". Rögzítse a főbb pontokat a vázlat szerint——{branches}. A nehézség a "{audience}"-hoz igazodik, a ritmus pedig "{mastery}".',
-  'canvas.mindClassroom.lecture.script.branch.classroom':
-    '{index}/{total} ág: Nézze meg "{title}". Alatta is: {children}. Kérjük, tekintse meg a térkép helyzetét, hogy megértse ennek a szakasznak az egészben betöltött szerepét.',
-  'canvas.mindClassroom.lecture.script.branch.story':
-    'A történet eléri a {index} "{title}" fejezetet. Ebben a fejezetben jelent meg: {children}. Gondolj bele, hogyan mozdítják elő a kép általános cselekményét.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue':
-    'Hadd tegyek fel egy kérdést: amikor megemlíti, hogy "{title}", mire gondol? A diagram a következőt mutatja: {children}. Hasonlítsuk össze ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic':
-    'Következő kérdés: Miért kell a „{title}”-nak külön ágnak lennie? Mi a kapcsolata a "{children}" alponttal? Kérjük, először válaszoljon rá, majd nézze meg a térképet ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.leafNode': 'Erről az ágról egyelőre nincsenek további részletek.',
+  'canvas.mindClassroom.lecture.script.overview.classroom': 'Sziasztok osztálytársak. Ma a „{topic}” körül tanulunk, szembenézünk a „{audience}” közönséggel, és a „{mastery}” ritmusában bontakozunk ki. A teljes kép főleg a következőket tartalmazza: {branches}. Először nézze meg az összképet, majd rendezze szét darabonként.',
+  'canvas.mindClassroom.lecture.script.overview.story': 'Először gondoljon arra, hogy „{topic}” egy történet címe. A "{audience}"-val szemben a teljes képtől a részletekig megyünk: ezek a fejezetek vannak a történetben-{branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Először nézzük meg együtt a "{topic}"-t. Ha te lennél "{audience}", mely részeket vennéd észre először? A teljes kép nagyjából a következőket tartalmazza: {branches}. Lementünk kérdezősködni és kérdésekre válaszolni.',
+  'canvas.mindClassroom.lecture.script.overview.socratic': 'Még ne rohanjon a következtetés memorizálásával. "{topic}"-val szembesülve szerinted miért érdemes képet készíteni? Követjük az "{mastery}" mélységét, és ezekből az ágakból kérdezünk: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast': 'Vessen egy pillantást a következőre: "{topic}" ({audience}). Csomagtartó: {branches}. Ezután egyenként érje el a pontot.',
+  'canvas.mindClassroom.lecture.script.overview.close_read': 'Intenzív olvasási nyitás: A téma "{topic}". Kérjük, először fogja meg a teljes szerkezetet - {branches} -, majd olvassa el figyelmesen minden ágban. Közönségbeállítás: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples': 'Kezdje egy példával. A „{topic}” témát úgy tekinthetjük, mint egy jelenetet az életben vagy az osztályteremben; a teljes kép ágai olyanok, mint a különböző jelenetek: {branches}. Közönség: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'A vizsgálati pontok áttekintése: "{topic}". Rögzítse a főbb pontokat a vázlat szerint——{branches}. A nehézség a "{audience}"-hoz igazodik, a ritmus pedig "{mastery}".',
+  'canvas.mindClassroom.lecture.script.branch.classroom': '{index}/{total} ág: Nézze meg "{title}". Alatta is: {children}. Kérjük, tekintse meg a térkép helyzetét, hogy megértse ennek a szakasznak az egészben betöltött szerepét.',
+  'canvas.mindClassroom.lecture.script.branch.story': 'A történet eléri a {index} "{title}" fejezetet. Ebben a fejezetben jelent meg: {children}. Gondolj bele, hogyan mozdítják elő a kép általános cselekményét.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Hadd tegyek fel egy kérdést: amikor megemlíti, hogy "{title}", mire gondol? A diagram a következőt mutatja: {children}. Hasonlítsuk össze ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic': 'Következő kérdés: Miért kell a „{title}”-nak külön ágnak lennie? Mi a kapcsolata a "{children}" alponttal? Kérjük, először válaszoljon rá, majd nézze meg a térképet ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read':
-    'Olvassa el intenzíven a „{title}” című részt. Kérjük, egyenként olvassa el az alárendelt információkat: {children}. Ez az ág a {index}/{total} bekezdésben található. Ügyeljen a megfogalmazásra és a szintre.',
-  'canvas.mindClassroom.lecture.script.branch.examples':
-    'Mondjon egy példát a „{title}” megértéséhez: felfoghatja úgy, mint egy konkrét jelenetet, amelyben {children} szerepel. A fiókban vagyunk: {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline':
-    'Tesztpont {index}/{total}: "{title}". Alárendelt pontok: {children}. Áttekintéskor először jegyezze meg a címet, majd írja be a részleteket.',
-  'canvas.mindClassroom.lecture.script.closing.first_look':
-    'Áttekintés: Most ismerkedtünk meg a "{topic}" csontvázával. Javasoljuk, hogy szkennelje be újra a teljes képet, jelöljön ki két-három olyan pontot, amely még ismeretlen az Ön számára, és legközelebb ott kezdje.',
-  'canvas.mindClassroom.lecture.script.closing.review':
-    'Az áttekintés következtetése: El tudod mondani a főbb pontokat a „{topic}” könyv bezárásával? Ha egy szakasz elakad, csak menjen vissza a szakaszhoz a térképen, és menjen át rajta újra.',
-  'canvas.mindClassroom.lecture.script.closing.teach':
-    'Óra előkészítése és zárása: A "{topic}" "{audience}" tanításánál követheti a térkép sorrendjét: nyitás - bővítés - zárás. Egy bizonyos ágat osztálykérdésekre is feloszthat.',
-  'canvas.mindClassroom.lecture.captionShort': 'Shorten captions',
-  'canvas.mindClassroom.lecture.captionExpand': 'Expand captions',
-  'canvas.mindClassroom.lecture.captionHide': 'Hide captions',
-  'canvas.mindClassroom.lecture.captionShow': 'Show captions',
-  'canvas.mindMapSideToolbar.oneSentenceIntro':
-    'Egy mondattal írja le a témát vagy a módosítási követelményeket, és intelligensen hozza létre és állítsa be a térképet',
+  'canvas.mindClassroom.lecture.script.branch.close_read': 'Olvassa el intenzíven a „{title}” című részt. Kérjük, egyenként olvassa el az alárendelt információkat: {children}. Ez az ág a {index}/{total} bekezdésben található. Ügyeljen a megfogalmazásra és a szintre.',
+  'canvas.mindClassroom.lecture.script.branch.examples': 'Mondjon egy példát a „{title}” megértéséhez: felfoghatja úgy, mint egy konkrét jelenetet, amelyben {children} szerepel. A fiókban vagyunk: {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Tesztpont {index}/{total}: "{title}". Alárendelt pontok: {children}. Áttekintéskor először jegyezze meg a címet, majd írja be a részleteket.',
+  'canvas.mindClassroom.lecture.script.closing.first_look': 'Áttekintés: Most ismerkedtünk meg a "{topic}" csontvázával. Javasoljuk, hogy szkennelje be újra a teljes képet, jelöljön ki két-három olyan pontot, amely még ismeretlen az Ön számára, és legközelebb ott kezdje.',
+  'canvas.mindClassroom.lecture.script.closing.review': 'Az áttekintés következtetése: El tudod mondani a főbb pontokat a „{topic}” könyv bezárásával? Ha egy szakasz elakad, csak menjen vissza a szakaszhoz a térképen, és menjen át rajta újra.',
+  'canvas.mindClassroom.lecture.script.closing.teach': 'Óra előkészítése és zárása: A "{topic}" "{audience}" tanításánál követheti a térkép sorrendjét: nyitás - bővítés - zárás. Egy bizonyos ágat osztálykérdésekre is feloszthat.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Egy mondattal írja le a témát vagy a módosítási követelményeket, és intelligensen hozza létre és állítsa be a térképet',
   'canvas.mindMapSideToolbar.documentSummary': 'Dokumentum összefoglaló',
-  'fileCenter.intro':
-    'A csomag az aktuális diagramhoz rendszerezett források gyűjteménye. Amikor fájlokat, jegyzeteket vagy weboldalakat ad hozzá, a diagram ezeknek a forrásoknak megfelelően automatikusan kiegészíti az elágazásokat.',
+  'fileCenter.intro': 'A csomag az aktuális diagramhoz rendszerezett források gyűjteménye. Amikor fájlokat, jegyzeteket vagy weboldalakat ad hozzá, a diagram ezeknek a forrásoknak megfelelően automatikusan kiegészíti az elágazásokat.',
   'fileCenter.defaultPackageName': 'Névtelen adatcsomag',
   'fileCenter.packageNameLabel': 'Csomag neve',
   'fileCenter.createPackage': 'Hozzon létre egy csomagot',
   'fileCenter.deletePackage': 'Csomag törlése',
-  'fileCenter.confirmDeletePackage':
-    'Törli ezt a csomagot és az összes forrását? Ez a művelet nem vonható vissza.',
+  'fileCenter.confirmDeletePackage': 'Törli ezt a csomagot és az összes forrását? Ez a művelet nem vonható vissza.',
   'fileCenter.corpusStatus': 'Indexelt {completed}/{total} forrás',
   'fileCenter.noSources': 'Még nincs forrás, kérjük, adja meg alább.',
   'fileCenter.addSource': 'forrás hozzáadása',
@@ -1494,8 +1259,7 @@ export default {
   'fileCenter.pastePlaceholder': 'Jegyzetek vagy szöveg beillesztése forrásként…',
   'fileCenter.webUrlPlaceholder': 'https://example.com/article',
   'fileCenter.webContentPlaceholder': 'Illessze be vagy írja be a weboldal szövegét forrásként…',
-  'fileCenter.saveDiagramForRag':
-    'Kérjük, először mentse el a diagramot a csomag társításához és a RAG lekérésének engedélyezéséhez.',
+  'fileCenter.saveDiagramForRag': 'Kérjük, először mentse el a diagramot a csomag társításához és a RAG lekérésének engedélyezéséhez.',
   'fileCenter.statusReady': 'Kész · RAG engedélyezve',
   'fileCenter.statusPending': 'Hozzáadva',
   'fileCenter.statusIndexing': 'Indexelés…',
@@ -1503,8 +1267,7 @@ export default {
   'fileCenter.statusFailed': 'nem sikerül',
   'fileCenter.chunkingTooltip': 'Motorok és üzemmódok felosztása (H = hierarchia)',
   'fileCenter.featureDisabledTitle': 'A tudástér nincs engedélyezve',
-  'fileCenter.featureDisabledHint':
-    'A dokumentum-összefoglalók akkor érhetők el, ha a Tudástér funkció engedélyezve van.',
+  'fileCenter.featureDisabledHint': 'A dokumentum-összefoglalók akkor érhetők el, ha a Tudástér funkció engedélyezve van.',
   'fileCenter.createFailed': 'Nem sikerült létrehozni a csomagot',
   'fileCenter.updateFailed': 'Nem sikerült frissíteni a csomagot',
   'fileCenter.deleteFailed': 'A törlés nem sikerült',
@@ -1513,14 +1276,10 @@ export default {
   'canvas.mindMapSideToolbar.closeOutline': 'Vázlat bezárása',
   'canvas.mindMapSideToolbar.outlineEmpty': 'Még nincs csomóponttartalom',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI intelligens generáció',
-  'canvas.mindMapSideToolbar.outlineEditHint':
-    'Kattintson duplán a csomópont szövegére, hogy közvetlenül, valós időben módosítsa azt.',
-  'canvas.mindMapSideToolbar.outlineIntro':
-    'Használja a körvonalat a térkép szerkezetének szerkesztéséhez, húzással módosítsa a sorrendet, és illesszen be több sort a kötegelt hozzáadáshoz.',
-  'canvas.mindMapSideToolbar.outlineDragHint':
-    'Drag and drop a sorrend módosításához; tedd a csomópont fölé/alatt a testvértranszponáláshoz, és tedd középre a gyermek csomóponthoz',
-  'canvas.mindMapSideToolbar.outlinePasteHint':
-    'A csomópont kiválasztása és több sor szöveg beillesztése után az azonos szintű csomópontok kötegenként adhatók hozzá',
+  'canvas.mindMapSideToolbar.outlineEditHint': 'Kattintson duplán a csomópont szövegére, hogy közvetlenül, valós időben módosítsa azt.',
+  'canvas.mindMapSideToolbar.outlineIntro': 'Használja a körvonalat a térkép szerkezetének szerkesztéséhez, húzással módosítsa a sorrendet, és illesszen be több sort a kötegelt hozzáadáshoz.',
+  'canvas.mindMapSideToolbar.outlineDragHint': 'Drag and drop a sorrend módosításához; tedd a csomópont fölé/alatt a testvértranszponáláshoz, és tedd középre a gyermek csomóponthoz',
+  'canvas.mindMapSideToolbar.outlinePasteHint': 'A csomópont kiválasztása és több sor szöveg beillesztése után az azonos szintű csomópontok kötegenként adhatók hozzá',
   'canvas.mindMapPaste.inserted': '{count} testvércsomópont beszúrva',
   'canvas.mindMapPaste.truncated': 'A korlát túllépve, csak az első 50 sor beszúrva',
   'canvas.mindMapSideToolbar.realtimeSync': 'Valós idejű szinkronizálás',
@@ -1530,54 +1289,40 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'ág törlése',
   'canvas.mindMapSideToolbar.expandBranch': 'Elágazás bővítése',
   'canvas.mindMapSideToolbar.collapseBranch': 'bezárni az ágat',
-  'canvas.mindMapSideToolbar.aiGenerateDesc':
-    'Az aktuális téma alapján intelligensen bővítse egy mondatban a gondolattérkép szerkezetét.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Az aktuális téma alapján intelligensen bővítse egy mondatban a gondolattérkép szerkezetét.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Nyissa meg az üreges konzol diagramját',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Lépjen ki a kivágott zárójeles diagramból',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Teljes kép visszaállítása',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'visszaállítás ikonra',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
-    'A visszaállítás felülírja az aktuális képet a képpel, mielőtt üresbe lépne. A kiürített csomópontok kitöltésre kerülnek, és a módosított szöveget elfedik. Folytatja?',
-  'canvas.mindMapSideToolbar.learningSheetIntro':
-    'Válasszon egy módszert egy üreges állványdiagram létrehozásához, amely alkalmas tantermi gyakorlatra és felülvizsgálatra.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'A visszaállítás felülírja az aktuális képet a képpel, mielőtt üresbe lépne. A kiürített csomópontok kitöltésre kerülnek, és a módosított szöveget elfedik. Folytatja?',
+  'canvas.mindMapSideToolbar.learningSheetIntro': 'Válasszon egy módszert egy üreges állványdiagram létrehozásához, amely alkalmas tantermi gyakorlatra és felülvizsgálatra.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Hagyja az összeset üresen',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
-    'A központi téma kivételével az összes többi csomópont ki van ürítve, és a hivatkozási válaszok a diagram alatt jelennek meg.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'A központi téma kivételével az összes többi csomópont ki van ürítve, és a hivatkozási válaszok a diagram alatt jelennek meg.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Vágja ki az összes csomópontot',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Véletlenszerűen üresen hagyva',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
-    'A rendszer automatikusan véletlenszerűen kiüríti a csomópontok körülbelül 20%-át, és a referencia válasz megjelenik a diagram alatt.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
-    '{count} csomópontok kiürültek · Esc a bezáráshoz',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'A rendszer automatikusan véletlenszerűen kiüríti a csomópontok körülbelül 20%-át, és a referencia válasz megjelenik a diagram alatt.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} csomópontok kiürültek · Esc a bezáráshoz',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Egyedi kivágás',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
-    'Az egér kalapáccsá változik, kattintson a csomópontra, hogy kiürítse; kattintson újra a visszaállításhoz.',
-  'canvas.mindMapSideToolbar.learningSheetActiveStatus':
-    'Megnyílt · Kilyukasztott {count} csomópont',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
-    'Üreges módban · Kérjük, kattintson a vásznon lévő csomópontra',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Az egér kalapáccsá változik, kattintson a csomópontra, hogy kiürítse; kattintson újra a visszaállításhoz.',
+  'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Megnyílt · Kilyukasztott {count} csomópont',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Üreges módban · Kérjük, kattintson a vásznon lévő csomópontra',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Egyedi kiütési mód',
-  'canvas.mindMapSideToolbar.learningSheetPickHint':
-    'Kattintson a csomópontra a kiürítéshez, kattintson újra a visszaállításhoz · {count} kiürült · Esc a kilépéshez',
+  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Kattintson a csomópontra a kiürítéshez, kattintson újra a visszaállításhoz · {count} kiürült · Esc a kilépéshez',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Befejezés',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
-    'A központi csomópontot és a szerkezeti csomópontot nem lehet kiüríteni',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'A központi csomópontot és a szerkezeti csomópontot nem lehet kiüríteni',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Vágja ki a csomópontokat',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Véletlenszerűen üreges csomópontok',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Csomópont szövegének visszaállítása',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Referencia válaszok elrejtése',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Tartsa meg a referencia válaszokat',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
-    'Bezáráskor a válasz nem jelenik meg a vásznon a kiütési területen',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'Bezáráskor a válasz nem jelenik meg a vásznon a kiütési területen',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Válaszok vászonra',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'megmutat',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'elrejt',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Gyorsbillentyűk: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Nyissa meg a MindMate-et',
-  'canvas.toolbar.learningSheetExportNudgeTitle':
-    'Hozzon létre tanulmányi lapokat egyetlen kattintással, hogy az áttekintés hatékonyabb legyen',
-  'canvas.toolbar.learningSheetExportNudgeDesc':
-    'Exportáld PNG vagy PDF formátumba, nyomtasd ki és oszd meg a tanulókkal a gyakorlathoz.',
+  'canvas.toolbar.learningSheetExportNudgeTitle': 'Hozzon létre tanulmányi lapokat egyetlen kattintással, hogy az áttekintés hatékonyabb legyen',
+  'canvas.toolbar.learningSheetExportNudgeDesc': 'Exportáld PNG vagy PDF formátumba, nyomtasd ki és oszd meg a tanulókkal a gyakorlathoz.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'tudta',
   'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Ne emlékeztesse újra',
   'diagram.flow.newCause': 'új okok',
@@ -1657,10 +1402,8 @@ export default {
   'editor.savedSuccess': 'mentve',
   'editor.saveNeedsLogin': 'Kérjük, jelentkezzen be és mentse el',
   'editor.saveWaitForGeneration': 'Mentés előtt várja meg, amíg az AI generálása befejeződik.',
-  'editor.saveBlockedSubgraphPreview':
-    'Mentés előtt fogadja el vagy dobja el az AI-alkép előnézetét.',
-  'editor.saveBlockedCollabActive':
-    'Mentse el a változtatásokat együttműködési munkamenettel az élő együttműködés során',
+  'editor.saveBlockedSubgraphPreview': 'Mentés előtt fogadja el vagy dobja el az AI-alkép előnézetét.',
+  'editor.saveBlockedCollabActive': 'Mentse el a változtatásokat együttműködési munkamenettel az élő együttműködés során',
   'editor.saveBlockedCollabGuest': 'Csak a gazdagép menthet az együttműködés során',
   'editor.saveNothingToSave': 'Nothing to save yet',
   'editor.saveFailed': 'A mentés nem sikerült, próbálkozzon újra',
@@ -1670,8 +1413,7 @@ export default {
   'editor.redo': 'Újra',
   'editor.saveDiagram': 'Diagram mentése',
   'editor.selectDiagramType': 'Válassza ki a diagram típusát',
-  'editor.slotsFull':
-    'A hely megtelt, és az automatikus mentés nem lehetséges. Kérjük, törölje a meglévő ikonokat, hogy helyet szabadítson fel.',
+  'editor.slotsFull': 'A hely megtelt, és az automatikus mentés nem lehetséges. Kérjük, törölje a meglévő ikonokat, hogy helyet szabadítson fel.',
   'editor.undo': 'Mégsem',
   'editor.zoomIn': 'nagyít',
   'editor.zoomOut': 'kicsinyítés',
@@ -1696,7 +1438,7 @@ export default {
   'landing.diagramGrid.bubble_map.title': 'buborék diagram',
   'landing.diagramGrid.circle_map.desc': 'Asszociál',
   'landing.diagramGrid.circle_map.title': 'kör diagram',
-  'landing.diagramGrid.comingSoon': 'Not available yet',
+  'landing.diagramGrid.comingSoon': 'Még nincs nyitva',
   'landing.diagramGrid.concept_map.desc': 'Tudásrendszer felépítése',
   'landing.diagramGrid.concept_map.title': 'fogalomtérkép',
   'landing.diagramGrid.double_bubble_map.desc': 'összehasonlítani és szembeállítani',
@@ -1712,8 +1454,7 @@ export default {
   'landing.diagramGrid.tree_map.title': 'fa diagram',
   'landing.diagramGrid.voice_notes.desc': 'A generált térkép rögzítése',
   'landing.diagramGrid.voice_notes.title': 'Hangjegyzetek',
-  'landing.template.freePlaceholder':
-    'Írja le a témát vagy a szerkezeti követelményeket, például ágak, lépések, kategóriák... vagy válasszon egy illusztrációs sablont alulról',
+  'landing.template.freePlaceholder': 'Írja le a témát vagy a szerkezeti követelményeket, például ágak, lépések, kategóriák... vagy válasszon egy illusztrációs sablont alulról',
   'landing.template.slot.criterion': 'Osztályozási kritériumok',
   'landing.template.slot.event': 'esemény',
   'landing.template.slot.itemA': 'A dolog',
@@ -1736,8 +1477,7 @@ export default {
   'mindgraphLanding.dialogSharedTitle': 'Együttműködni',
   'mindgraphLanding.import': 'import',
   'mindgraphLanding.languageMenuTitle': 'Nyelv (interfész szinkronizálva az AI kimenettel)',
-  'mindgraphLanding.inputPlaceholder':
-    'Írja le az ikonját, vagy válasszon egy adott ikonsablont alább...',
+  'mindgraphLanding.inputPlaceholder': 'Írja le az ikonját, vagy válasszon egy adott ikonsablont alább...',
   'mindgraphLanding.join': 'csatlakozik',
   'mindgraphLanding.joinFailed': 'Nem sikerült csatlakozni',
   'mindgraphLanding.joinPresentationFailed': 'Nem sikerült csatlakozni a bemutatóhoz',
@@ -1746,16 +1486,13 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Nem sikerült betölteni az egyetemi munkamenetet',
   'mindgraphLanding.networkError': 'hálózati hiba',
   'mindgraphLanding.networkErrorJoin': 'Hálózati hiba, a csatlakozás sikertelen',
-  'mindgraphLanding.orgSessionsEmpty':
-    'Jelenleg nincsenek az egyetemen belüli együttműködési szekciók, amelyekhez csatlakozni lehetne (a kollégáknak be kell kapcsolniuk az egyetemen belüli együttműködést).',
+  'mindgraphLanding.orgSessionsEmpty': 'Jelenleg nincsenek az egyetemen belüli együttműködési szekciók, amelyekhez csatlakozni lehetne (a kollégáknak be kell kapcsolniuk az egyetemen belüli együttműködést).',
   'mindgraphLanding.participantsOnline': '{n} ember online',
   'mindgraphLanding.schoolCollab': 'Az egyetemen belüli együttműködés',
-  'mindgraphLanding.sharedCodeHint':
-    'Írja be a meghívó kódot (xxx-xxx), hogy csatlakozzon a másik fél együttműködési munkamenetéhez.',
+  'mindgraphLanding.sharedCodeHint': 'Írja be a meghívó kódot (xxx-xxx), hogy csatlakozzon a másik fél együttműködési munkamenetéhez.',
   'mindgraphLanding.sharedCollab': 'Együttműködni',
   'mindgraphLanding.joinDiagramEdit': 'Ikonszerkesztő hozzáadása',
-  'mindgraphLanding.welcome':
-    '{username}Szia! MindGraph AI gondolkodási diagram asszisztens vagyok',
+  'mindgraphLanding.welcome': '{username}Szia! MindGraph AI gondolkodási diagram asszisztens vagyok',
   'canvasPage.collabReconnecting': 'Együttműködés újracsatlakozása...',
   'canvasPage.collabConnectionFailed': 'Az együttműködési kapcsolat megszakadt.',
   'canvasPage.collabRetryConnection': 'Próbáld újra',
@@ -1806,30 +1543,27 @@ export default {
   'canvas.ribbon.tabLearnHint': 'Csomópont magyarázat és gondolkodás óra',
   'canvas.ribbon.tabTeachingHint': 'Feladatlapok és bemutatók',
   'canvas.ribbon.tabResearchHint': 'Iskolán belüli és iskolák közötti együttműködés',
-  'canvas.ribbon.tip.structure':
-    'Váltás a kiegyensúlyozott vagy a jobbra növekvő elrendezés között',
+  'canvas.ribbon.tip.structure': 'Váltás a kiegyensúlyozott vagy a jobbra növekvő elrendezés között',
   'canvas.ribbon.tip.save': 'Mentse el ezt a gondolattérképet, és rögzítse a történelmi változatot',
-  'canvas.ribbon.saveMenu': 'Save options',
-  'canvas.ribbon.saveToFolder': 'Save to a specific folder',
-  'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
-  'canvas.ribbon.saveToFolderNew': 'New folder and save',
-  'canvas.ribbon.savedToFolder': 'Saved to {name}',
-  'canvas.ribbon.saveToFolderFailed':
-    'The diagram was saved, but it could not be placed in the folder',
-  'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
+  'canvas.ribbon.saveMenu': 'Mentse el az opciókat',
+  'canvas.ribbon.saveToLibrary': 'Mentés az eredmények könyvtárába',
+  'canvas.ribbon.saveToLibraryTip': 'Mentse ezt a képet az eredménykönyvtár mappájába',
+  'canvas.ribbon.saveToFolder': 'Mentés a megadott mappába',
+  'canvas.ribbon.saveToFolderEmpty': 'Még nincs mappa',
+  'canvas.ribbon.saveToFolderNew': 'Hozzon létre egy új mappát, és mentse el',
+  'canvas.ribbon.savedToFolder': 'Mentve ide: {name}',
+  'canvas.ribbon.saveToFolderFailed': 'Az ikon el lett mentve, de nem helyezhető el a mappába',
+  'canvas.ribbon.saveToFolderLoadFailed': 'Nem sikerült betölteni a mappát',
   'canvas.ribbon.tip.reset': 'Tisztítsa meg a vásznat, és térjen vissza az üres térképhez',
-  'canvas.ribbon.tip.formatPainter':
-    'Másolja ki a csomópont stílusát, és kattintson a többi csomópontra',
+  'canvas.ribbon.tip.formatPainter': 'Másolja ki a csomópont stílusát, és kattintson a többi csomópontra',
   'canvas.ribbon.tip.appearance': 'Változtassa meg a színeket és a térkép stílusát',
   'canvas.ribbon.tip.numbering': 'A fő ág számának megjelenítése vagy elrejtése',
   'canvas.ribbon.tip.insert': 'Adjon hozzá kapcsolatsorokat, összefoglalásokat vagy képleteket',
   'canvas.ribbon.tip.topicGenerate': 'Hozzon létre egy teljes térképet egy központi témából',
-  'canvas.ribbon.tip.docGenerate':
-    'Töltsön fel egy fájlt vagy illesszen be szöveget térkép létrehozásához',
+  'canvas.ribbon.tip.docGenerate': 'Töltsön fel egy fájlt vagy illesszen be szöveget térkép létrehozásához',
   'canvas.ribbon.tip.webGenerate': 'Weboldalak feltérképezése és térképek létrehozása',
   'canvas.ribbon.tip.voiceSummary': 'Térkép létrehozása a felvétel után',
-  'canvas.ribbon.tip.waterfall':
-    'Elágazások ajánlása a kiválasztott csomóponthoz - a vászonra húzható',
+  'canvas.ribbon.tip.waterfall': 'Elágazások ajánlása a kiválasztott csomóponthoz - a vászonra húzható',
   'canvas.ribbon.tip.oneSentence': 'Egy mondatban írja le a témát vagy a módosítást!',
   'canvas.ribbon.tip.aiSubgraph': 'Alág kibontása a kiválasztott csomópontból',
   'canvas.ribbon.tip.addChild': 'Adjon hozzá egy altémát a kiválasztott csomóponthoz',
@@ -1837,30 +1571,25 @@ export default {
   'canvas.ribbon.tip.deleteNode': 'Törölje a kiválasztott csomópontot és gyermekcsomópontjait',
   'canvas.ribbon.tip.import': 'Gondolattérképek importálása fájlokból',
   'canvas.ribbon.tip.export': 'Exportálás képként, dokumentumként vagy megosztásként',
-  'canvas.ribbon.tip.learningSheet':
-    'Tanulmánylap létrehozásához válasszon csomópontokat a térképről',
+  'canvas.ribbon.tip.learningSheet': 'Tanulmánylap létrehozásához válasszon csomópontokat a térképről',
   'canvas.ribbon.tip.presentation': 'Mutassa be ezt a térképet teljes képernyőn',
   'canvas.ribbon.tip.explain': 'Az AI értelmezze a kiválasztott csomópontokat',
-  'canvas.ribbon.tip.classroom':
-    'Hagyja, hogy a mesterséges intelligencia oktatója végigkalauzolja Önt ezen a térképen',
+  'canvas.ribbon.tip.classroom': 'Hagyja, hogy a mesterséges intelligencia oktatója végigkalauzolja Önt ezen a térképen',
   'canvas.ribbon.tip.collabOrg': 'Hívja meg iskolánk kollégáit közös szerkesztésre',
   'canvas.ribbon.tip.collabCross': 'A térkép szerkesztéséhez működjön együtt az iskolák között',
   'canvas.ribbon.tip.collabOff': 'Az aktuális együttműködési munkamenet befejezése',
   'canvas.ribbon.teachStudents': 'mondd el a diákoknak',
   'canvas.ribbon.teachStudentsTip': 'Hogyan tanítsd meg ezt a diagramot a diákoknak?',
   'canvas.ribbon.shareToSeminar': 'Oszd meg az Oktatói és Kutatói Egyesülettel',
-  'canvas.ribbon.shareToSeminarTip':
-    'Az aktuálisan mentett térkép elküldése egy folyamatban lévő szemináriumra',
+  'canvas.ribbon.shareToSeminarTip': 'Az aktuálisan mentett térkép elküldése egy folyamatban lévő szemináriumra',
   'canvas.ribbon.shareToSeminarEmpty': 'Még nincsenek folyamatban lévő oktatási szemináriumok',
-  'canvas.ribbon.shareToSeminarHint':
-    'Először indítson el vagy csatlakozzon egy tanítási szemináriumhoz a MindMate-en, majd térjen vissza a térkép megosztására.',
+  'canvas.ribbon.shareToSeminarHint': 'Először indítson el vagy csatlakozzon egy tanítási szemináriumhoz a MindMate-en, majd térjen vissza a térkép megosztására.',
   'canvas.ribbon.shareToSeminarConfirm': 'részesedés',
   'canvas.ribbon.shareToSeminarNote': 'PS (opcionális)',
   'canvas.ribbon.shareToSeminarDone': 'Megosztva ezzel: "{title}"',
   'canvas.ribbon.shareToSeminarFailed': 'A megosztás nem sikerült, próbálkozzon újra',
   'canvas.ribbon.shareToSeminarNeedSave': 'Kérjük, először mentse el ezt a térképet',
-  'canvas.ribbon.shareToSeminarLogin':
-    'Az oktatási és kutatási fórumon való megosztáshoz be kell jelentkeznie',
+  'canvas.ribbon.shareToSeminarLogin': 'Az oktatási és kutatási fórumon való megosztáshoz be kell jelentkeznie',
   'canvas.ribbon.tip.bold': 'Tegye félkövérre a kijelölt csomópont szövegét',
   'canvas.ribbon.tip.italic': 'A kijelölt csomópont szövegének beállítása dőltre',
   'canvas.ribbon.tip.alignLeft': 'A csomópont szövege balra igazítva',
@@ -1886,8 +1615,7 @@ export default {
   'canvas.ribbon.historyRenamed': 'A Pillanatkép átnevezve',
   'canvas.ribbon.historyRenameFailed': 'Az átnevezés sikertelen, próbálkozzon újra',
   'canvas.ribbon.historyDelete': 'Pillanatkép törlése',
-  'canvas.ribbon.historyDeleteConfirm':
-    'Biztosan törli a következőt: "{name}"? Ez a művelet nem vonható vissza.',
+  'canvas.ribbon.historyDeleteConfirm': 'Biztosan törli a következőt: "{name}"? Ez a művelet nem vonható vissza.',
   'canvas.ribbon.historyEmpty': 'Mentés után itt megjelenik a történeti verzió',
   'canvas.ribbon.historyRestoreUndo': 'Az aktuális verzió visszaállítása előtt',
   'canvas.ribbon.groupDanger': 'reset',
@@ -1920,36 +1648,28 @@ export default {
   'canvas.ribbon.docGenerate': 'Dokumentum generálás',
   'canvas.ribbon.webGenerate': 'Weblink generálás',
   'canvas.ribbon.voiceSummary': 'Felvétel összefoglalója',
-  'canvas.ribbon.sourceLocked':
-    'Az aktuális térkép {source} forrást használt. Kérjük, hozzon létre egy új térképet, mielőtt másik generációs módszerre váltana.',
+  'canvas.ribbon.sourceLocked': 'Az aktuális térkép {source} forrást használt. Kérjük, hozzon létre egy új térképet, mielőtt másik generációs módszerre váltana.',
   'canvas.ribbon.sourceKind.doc': 'dokumentum',
   'canvas.ribbon.sourceKind.web': 'Web link',
   'canvas.ribbon.sourceKind.voice': 'felvétel',
   'canvas.ribbon.assocLine': 'kapcsolódó sor',
-  'canvas.ribbon.assocLineHint':
-    'Kattintson egy másik csomópontra a csatlakozáshoz. Esc vagy üres vászon a törléshez.',
-  'canvas.ribbon.assocLineSameSide':
-    'Az asszociációs vonalak csak ugyanazon az oldalon lévő csomópontokat köthetik össze',
+  'canvas.ribbon.assocLineHint': 'Kattintson egy másik csomópontra a csatlakozáshoz. Esc vagy üres vászon a törléshez.',
+  'canvas.ribbon.assocLineSameSide': 'Az asszociációs vonalak csak ugyanazon az oldalon lévő csomópontokat köthetik össze',
   'canvas.ribbon.assocLineDelete': 'Társított sorok törlése',
   'canvas.ribbon.summary': 'összefoglaló',
   'canvas.ribbon.insertImage': 'kép',
   'canvas.ribbon.insertIcon': 'ikon',
   'canvas.ribbon.insertLink': 'Link',
   'canvas.ribbon.makeLearningSheet': 'Készíts egy tanulmánylapot',
-  'canvas.ribbon.makeLearningSheetHint':
-    'Hozzon létre tanulmányi lapokat egyetlen kattintással, hogy az áttekintés hatékonyabb legyen',
+  'canvas.ribbon.makeLearningSheetHint': 'Hozzon létre tanulmányi lapokat egyetlen kattintással, hogy az áttekintés hatékonyabb legyen',
   'canvas.dragPractice.toolbar': 'Drag and drop gyakorlat',
-  'canvas.dragPractice.toolbarTip':
-    'Tantermi fogd és vidd befejezés: független kiürítés, szódarabok visszahúzása a képbe ellenőrzés céljából',
+  'canvas.dragPractice.toolbarTip': 'Tantermi fogd és vidd befejezés: független kiürítés, szódarabok visszahúzása a képbe ellenőrzés céljából',
   'canvas.dragPractice.title': 'Drag and drop gyakorlat',
   'canvas.dragPractice.panelTitle': 'Fill challenge · drag into blanks to check mastery',
-  'canvas.dragPractice.setupHint':
-    'Choose how to blank nodes (does not enter learning-sheet mode).',
+  'canvas.dragPractice.setupHint': 'Choose how to blank nodes (does not enter learning-sheet mode).',
   'canvas.dragPractice.hint': 'Drag chips into the dashed blanks on the diagram',
-  'canvas.dragPractice.pickHint':
-    'Kattintson a csomópontra, hogy üres legyen · {count} kijelölve · Kattintson lentebb a kezdéshez, ha végzett',
-  'canvas.dragPractice.pickThenStart':
-    'Kattintson a csomópontra, hogy üres helyként állítsa be, majd kattintson a "Gyakorlat indítása" gombra a jobb oldalon',
+  'canvas.dragPractice.pickHint': 'Kattintson a csomópontra, hogy üres legyen · {count} kijelölve · Kattintson lentebb a kezdéshez, ha végzett',
+  'canvas.dragPractice.pickThenStart': 'Kattintson a csomópontra, hogy üres helyként állítsa be, majd kattintson a "Gyakorlat indítása" gombra a jobb oldalon',
   'canvas.dragPractice.start': 'Kezdj el gyakorolni',
   'canvas.dragPractice.restart': 'indítsa újra',
   'canvas.dragPractice.restarted': 'A gyakorlat újraindult',
@@ -1957,20 +1677,16 @@ export default {
   'canvas.dragPractice.allDone': 'Minden kész, fantasztikus!',
   'canvas.dragPractice.needBlanks': 'Kérjük, először válasszon ki legalább egy gyakorlóhelyet',
   'canvas.dragPractice.fullBlankTitle': 'ürítse ki az összeset',
-  'canvas.dragPractice.fullBlankDesc':
-    'Tartsa meg a központi csomópontot, a többit pedig állítsa üresre, mielőtt elkezdené',
+  'canvas.dragPractice.fullBlankDesc': 'Tartsa meg a központi csomópontot, a többit pedig állítsa üresre, mielőtt elkezdené',
   'canvas.dragPractice.randomTitle': 'véletlenszerű üregesedés',
-  'canvas.dragPractice.randomDesc':
-    'Kezdje azzal, hogy véletlenszerűen válasszon ki néhány csomópontot üresedésként.',
+  'canvas.dragPractice.randomDesc': 'Kezdje azzal, hogy véletlenszerűen válasszon ki néhány csomópontot üresedésként.',
   'canvas.dragPractice.customTitle': 'Kézi kattintás',
-  'canvas.dragPractice.customDesc':
-    'A gyakorlás megkezdéséhez kattintson a vásznon egy üres helyre',
+  'canvas.dragPractice.customDesc': 'A gyakorlás megkezdéséhez kattintson a vásznon egy üres helyre',
   'canvas.dragPractice.protectedNode': 'A középső csomópontok nem használhatók gyakorlótérként',
   'canvas.dragPractice.emptyNode': 'Az üres csomópontok nem használhatók gyakorlóhelyként',
   'canvas.ribbon.selectTwoNodes': 'Kérjük, először válasszon két csomópontot',
   'canvas.ribbon.insertComingSoon': 'A beillesztési lehetőség hamarosan elérhető lesz',
-  'canvas.ribbon.summaryNeedSiblings':
-    'Kérjük, válasszon egymás utáni csomópontokat ugyanazon szülőcsomópont alatt',
+  'canvas.ribbon.summaryNeedSiblings': 'Kérjük, válasszon egymás utáni csomópontokat ugyanazon szülőcsomópont alatt',
   'canvas.ribbon.summaryDelete': 'Összegzés törlése',
   'canvas.ribbon.linkName': 'név',
   'canvas.ribbon.linkUrl': 'Link címe',
@@ -1979,62 +1695,50 @@ export default {
   'canvas.ribbon.imageUrl': 'Kép címe',
   'canvas.ribbon.imagePick': 'Válasszon képet',
   'canvas.ribbon.imageInvalid': 'Adjon meg egy érvényes képcímet, vagy válasszon fájlt',
-  'canvas.ribbon.imageTooLarge':
-    'A kép túl nagy, kérjük, módosítsa kisebb fájlra, vagy használja az URL-t',
+  'canvas.ribbon.imageTooLarge': 'A kép túl nagy, kérjük, módosítsa kisebb fájlra, vagy használja az URL-t',
   'canvas.ribbon.imageConfirm': 'kép hozzáadása',
   'canvas.ribbon.clearIcon': 'ikon eltávolítása',
   'canvas.ribbon.openLink': 'link megnyitása',
   'canvas.ribbon.enlargeImage': 'Kattintson a kép nagyításához',
   'canvas.ribbon.aiHero.doc.ribbon': 'Dokumentum finomítás',
   'canvas.ribbon.aiHero.doc.title': 'Dokumentumok feltöltése',
-  'canvas.ribbon.aiHero.doc.line1':
-    'Konvertálja a dokumentumokat gondolattérképekké a kulcspontok intelligens finomításához',
+  'canvas.ribbon.aiHero.doc.line1': 'Konvertálja a dokumentumokat gondolattérképekké a kulcspontok intelligens finomításához',
   'canvas.ribbon.aiHero.doc.line2': '',
   'canvas.ribbon.aiHero.web.ribbon': 'Térkép olvasó weboldal',
   'canvas.ribbon.aiHero.web.title': 'Weblink átírása',
-  'canvas.ribbon.aiHero.web.line1':
-    'Adja meg a hálózati kapcsolatot, és intelligensen finomítsa az összefoglalót',
+  'canvas.ribbon.aiHero.web.line1': 'Adja meg a hálózati kapcsolatot, és intelligensen finomítsa az összefoglalót',
   'canvas.ribbon.aiHero.web.line2': '',
   'canvas.ribbon.aiHero.voice.ribbon': 'Találkozó műtárgy',
   'canvas.ribbon.aiHero.voice.title': 'Kapcsolja be a valós idejű felvételt',
   'canvas.ribbon.aiHero.voice.line1': 'Valós idejű beszéd szöveggé',
-  'canvas.ribbon.aiHero.voice.line2':
-    'Szinkronfordítás és a legfontosabb pontok intelligens összefoglalása',
+  'canvas.ribbon.aiHero.voice.line2': 'Szinkronfordítás és a legfontosabb pontok intelligens összefoglalása',
   'canvas.ribbon.aiHero.chat.ribbon': 'Csevegés importálása',
   'canvas.ribbon.aiHero.chat.title': 'Csevegési előzmények importálása',
   'canvas.ribbon.aiHero.chat.line1': 'Csatlakoztassa az olvasót a párosítási kód segítségével',
-  'canvas.ribbon.aiHero.chat.line2':
-    'Importáljon beszélgetéseket és készítsen térképeket egyetlen kattintással',
+  'canvas.ribbon.aiHero.chat.line2': 'Importáljon beszélgetéseket és készítsen térképeket egyetlen kattintással',
   'canvas.ribbon.aiHero.classroom.ribbon': 'tanulási műtárgy',
   'canvas.ribbon.aiHero.classroom.title': 'Nyissa meg a Gondolkodó Előadótermet',
-  'canvas.ribbon.aiHero.classroom.line1':
-    'Hagyja, hogy a mesterséges intelligencia tanár beszéljen veled ezen a gondolattérképen',
+  'canvas.ribbon.aiHero.classroom.line1': 'Hagyja, hogy a mesterséges intelligencia tanár beszéljen veled ezen a gondolattérképen',
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Vágja ki a konzolt',
   'canvas.ribbon.aiHero.learningSheet.title': 'Vágott zárójel diagram',
-  'canvas.ribbon.aiHero.learningSheet.line1':
-    'Válasszon véletlenszerű vagy testreszabott kiürítést, amely alkalmas az osztálytermi gyakorlásra és felülvizsgálatra',
+  'canvas.ribbon.aiHero.learningSheet.line1': 'Válasszon véletlenszerű vagy testreszabott kiürítést, amely alkalmas az osztálytermi gyakorlásra és felülvizsgálatra',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'ötletelés',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI brainstorming',
-  'canvas.ribbon.aiHero.brainstorm.line1':
-    'Válassza ki a csomópontot az ágjavaslatok generálásához',
-  'canvas.ribbon.aiHero.brainstorm.line2':
-    'Jelölje be, és alkalmazza a térképen, vagy húzza a vászonra.',
+  'canvas.ribbon.aiHero.brainstorm.line1': 'Válassza ki a csomópontot az ágjavaslatok generálásához',
+  'canvas.ribbon.aiHero.brainstorm.line2': 'Jelölje be, és alkalmazza a térképen, vagy húzza a vászonra.',
   'canvas.ribbon.aiHero.oneSentence.ribbon': 'Változtassa meg a párbeszédet',
   'canvas.ribbon.aiHero.oneSentence.title': 'Beszélgetésmódosítás',
-  'canvas.ribbon.aiHero.oneSentence.line1':
-    'Egy mondatban írja le a témát vagy a módosítási kérelmet!',
+  'canvas.ribbon.aiHero.oneSentence.line1': 'Egy mondatban írja le a témát vagy a módosítási kérelmet!',
   'canvas.ribbon.aiHero.oneSentence.line2': 'Intelligens térképek létrehozása és beállítása',
   'canvas.ribbon.aiHero.link.ribbon': 'betét',
   'canvas.ribbon.aiHero.link.title': 'Link hozzáadása',
-  'canvas.ribbon.aiHero.link.line1':
-    'A csomópont megjelenített neve, a teljes cím el van rejtve a link ikonban',
+  'canvas.ribbon.aiHero.link.line1': 'A csomópont megjelenített neve, a teljes cím el van rejtve a link ikonban',
   'canvas.ribbon.aiHero.link.line2': '',
   'canvas.hero.image.ribbon': 'betét',
   'canvas.hero.image.title': 'kép hozzáadása',
-  'canvas.hero.image.line1':
-    'Illessze be a kép címét, vagy válassza ki a fájlt a helyi számítógépéről',
+  'canvas.hero.image.line1': 'Illessze be a kép címét, vagy válassza ki a fájlt a helyi számítógépéről',
   'canvas.hero.image.line2': '',
   'canvas.hero.icon.ribbon': 'betét',
   'canvas.hero.icon.title': 'ikon hozzáadása',
@@ -2042,18 +1746,15 @@ export default {
   'canvas.hero.icon.line2': '',
   'canvas.hero.math.ribbon': 'betét',
   'canvas.hero.math.title': 'Képlet beszúrása',
-  'canvas.hero.math.line1':
-    'A képletbillentyűzet segítségével írja be a LaTeX-et, majd megerősítés után írja be a csomópontot.',
+  'canvas.hero.math.line1': 'A képletbillentyűzet segítségével írja be a LaTeX-et, majd megerősítés után írja be a csomópontot.',
   'canvas.hero.math.line2': '',
   'canvas.hero.collab.ribbon': 'együttműködés',
   'canvas.hero.collab.title': 'Online együttműködés',
-  'canvas.hero.collab.line1':
-    'Engedélyezze az iskolán belüli vagy a meghívókóddal való együttműködést, hogy meghívja kollégáit a képek közös módosítására',
+  'canvas.hero.collab.line1': 'Engedélyezze az iskolán belüli vagy a meghívókóddal való együttműködést, hogy meghívja kollégáit a képek közös módosítására',
   'canvas.hero.collab.line2': '',
   'canvas.hero.worksheet.ribbon': 'Exportálás',
   'canvas.hero.worksheet.title': 'Exportálás DOC/PDF-be',
-  'canvas.hero.worksheet.line1':
-    'A tanulmánylap fejlécének és papírbeállításainak megadása, előnézet és exportálás',
+  'canvas.hero.worksheet.line1': 'A tanulmánylap fejlécének és papírbeállításainak megadása, előnézet és exportálás',
   'canvas.hero.worksheet.line2': '',
   'canvas.hero.slotFull.ribbon': 'Galéria',
   'canvas.hero.slotFull.title': 'A galéria megtelt',
@@ -2068,25 +1769,20 @@ export default {
   'canvas.voiceCommandGuide.example.update_center': '„Témaváltás szakképzésre”',
   'canvas.voiceCommandGuide.example.delete_node': '"A kínai ág törlése"',
   'canvas.voiceCommandGuide.example.explain_node': '"magyarázd el Kínát"',
-  'canvas.voiceCommandGuide.example.start_inline_recommendations':
-    '"Tegyen társítási javaslatot ehhez a csomóponthoz."',
+  'canvas.voiceCommandGuide.example.start_inline_recommendations': '"Tegyen társítási javaslatot ehhez a csomóponthoz."',
   'canvas.gestureGuide.dragNode': 'mobil csomópont',
   'canvas.gestureGuide.dragNodeHint': 'Egyujjas húzás',
-  'canvas.gestureGuide.slashDeleteHint':
-    'Csúsztassa az ujját felülről lefelé egy ujjal vagy bal kattintással',
-  'canvas.gestureGuide.slashSiblingHint':
-    'Csúsztasson balra vagy jobbra egy ujjal vagy bal kattintással',
+  'canvas.gestureGuide.slashDeleteHint': 'Csúsztassa az ujját felülről lefelé egy ujjal vagy bal kattintással',
+  'canvas.gestureGuide.slashSiblingHint': 'Csúsztasson balra vagy jobbra egy ujjal vagy bal kattintással',
   'canvas.gestureGuide.slashChild': 'Gyermek csomópont hozzáadása',
-  'canvas.gestureGuide.slashChildHint':
-    'Csúsztassa alulról felfelé egy ujjal vagy bal kattintással',
+  'canvas.gestureGuide.slashChildHint': 'Csúsztassa alulról felfelé egy ujjal vagy bal kattintással',
   'canvas.inlineRecPicker.prevPage': 'Előző oldal',
   'canvas.inlineRecPicker.nextPage': 'Következő oldal',
   'canvas.toolbar.moreApps': 'További alkalmazások',
   'canvas.topBar.shareCommunity': 'Megosztás a közösséggel',
   'canvas.hero.communityExport.ribbon': 'részesedés',
   'canvas.hero.communityExport.title': 'Megosztás a közösséggel',
-  'canvas.hero.communityExport.line1':
-    'Töltse ki a címet és a kategóriát, hozzon létre egy indexképet, és tegye közzé',
+  'canvas.hero.communityExport.line1': 'Töltse ki a címet és a kategóriát, hozzon létre egy indexképet, és tegye közzé',
   'canvas.hero.communityExport.line2': '',
   'canvas.hero.communityExport.editTitle': 'Közösségi bejegyzés szerkesztése',
 } as const

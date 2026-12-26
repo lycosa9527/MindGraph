@@ -207,7 +207,7 @@ watch(
 }
 .vod-search,
 .vod-select {
-  border: 1px solid #d6d3d1;
+  border: 1px solid #d6e5f7;
   border-radius: 0.375rem;
   padding: 0.4rem 0.6rem;
 }
@@ -217,7 +217,7 @@ watch(
 .vod-ghost {
   border-radius: 0.375rem;
   padding: 0.4rem 0.85rem;
-  background: #f5f5f4;
-  color: #44403c;
+  background: #eaf2fe;
+  color: #2c4467;
 }
 </style>

@@ -13,7 +13,6 @@ import AdminFeaturesHeaderToolbar from '@/components/admin/AdminFeaturesHeaderTo
 import AdminMindMateExportHeaderToolbar from '@/components/admin/AdminMindMateExportHeaderToolbar.vue'
 import AdminRolesHeaderToolbar from '@/components/admin/AdminRolesHeaderToolbar.vue'
 import AdminTeachingDesignHeaderToolbar from '@/components/admin/AdminTeachingDesignHeaderToolbar.vue'
-import AdminUsersHeaderToolbar from '@/components/admin/AdminUsersHeaderToolbar.vue'
 import I18nText from '@/components/common/I18nText.vue'
 import SchoolDashboardOrgPicker from '@/components/school/SchoolDashboardOrgPicker.vue'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
@@ -69,12 +68,18 @@ const headerBreadcrumb = useAdminHeaderBreadcrumb({
   hasGlobalScope,
 })
 
-const showSchoolDashboardPicker = computed(
-  () =>
-    activeTab.value === 'data_center' &&
-    route.query.view === 'school_dashboard' &&
-    can('scope.global')
-)
+const showSchoolDashboardPicker = computed(() => {
+  if (activeTab.value !== 'data_center') {
+    return false
+  }
+  if (!(can('scope.global') || can('scope.bound_orgs'))) {
+    return false
+  }
+  if (route.query.view === 'school_dashboard') {
+    return true
+  }
+  return can('scope.bound_orgs') && !can('scope.global')
+})
 
 const showSchoolAddMemberButton = computed(
   () =>
@@ -85,15 +90,6 @@ const showSchoolAddMemberButton = computed(
     (can('tab.users.edit') ||
       (can('scope.org') && (can('tab.school_dashboard.view') || can('tab.data_center.view'))))
 )
-
-const showSchoolsCreateButton = computed(() => {
-  const onCreateTab = activeTab.value === 'invites' || activeTab.value === 'organizations'
-  if (!onCreateTab) {
-    return false
-  }
-  const canCreate = canEditTab('invites') || canEditTab('organizations')
-  return canCreate && (can('scope.global') || can('scope.invited_orgs'))
-})
 
 const showFeaturesApplyButton = computed(
   () =>
@@ -123,13 +119,6 @@ const isPublicDashboardFullscreen = computed(
   () => isAdminPublicDashboardRoute(route) && canViewSettingsSubtab('public_dashboard')
 )
 
-function onHeaderCreateSchool(): void {
-  emitAdminEvent('admin:toolbar_action', {
-    action: 'open_create_school',
-    tab: activeTab.value === 'organizations' ? 'organizations' : 'invites',
-  })
-}
-
 function onHeaderAddSchoolMember(): void {
   emitAdminEvent('admin:toolbar_action', {
     action: 'open_add_school_member',
@@ -149,7 +138,7 @@ onMounted(async () => {
   >
     <div
       v-if="!isPublicDashboardFullscreen"
-      class="admin-header min-h-14 px-4 py-1.5 flex items-center justify-between gap-3 bg-white border-b border-gray-200 shrink-0"
+      class="admin-header min-h-16 px-4 py-2 flex items-center justify-between gap-3 shrink-0"
     >
       <nav
         aria-label="breadcrumb"
@@ -170,8 +159,8 @@ onMounted(async () => {
             class="admin-breadcrumb-segment"
             :class="
               index === headerBreadcrumb.length - 1
-                ? 'admin-breadcrumb-current font-semibold text-gray-900'
-                : 'admin-breadcrumb-parent text-gray-500'
+                ? 'admin-breadcrumb-current font-semibold'
+                : 'admin-breadcrumb-parent'
             "
           >
             <I18nText
@@ -184,7 +173,7 @@ onMounted(async () => {
         </template>
         <span
           v-if="showTabReadOnlyBadge"
-          class="text-gray-400 font-normal ml-2"
+          class="text-[#8a9ab5] font-normal ml-2"
         >
           (<I18nText
             k="admin.readOnly"
@@ -197,7 +186,6 @@ onMounted(async () => {
         <AdminRolesHeaderToolbar v-if="showRolesHeaderToolbar" />
         <AdminTeachingDesignHeaderToolbar v-if="showTeachingDesignHeaderToolbar" />
         <AdminMindMateExportHeaderToolbar v-if="showMindMateExportHeaderToolbar" />
-        <AdminUsersHeaderToolbar v-if="activeTab === 'users'" />
         <SchoolDashboardOrgPicker
           v-if="showSchoolDashboardPicker"
           compact
@@ -212,18 +200,6 @@ onMounted(async () => {
           <el-icon class="mr-1"><Plus /></el-icon>
           <I18nText
             k="admin.schoolAddMemberButton"
-            dense
-          />
-        </el-button>
-        <el-button
-          v-if="showSchoolsCreateButton"
-          size="small"
-          class="admin-new-school-btn shrink-0"
-          @click="onHeaderCreateSchool"
-        >
-          <el-icon class="mr-1"><Plus /></el-icon>
-          <I18nText
-            k="admin.createOrganization"
             dense
           />
         </el-button>
@@ -267,6 +243,15 @@ onMounted(async () => {
   min-height: 0;
 }
 
+.admin-header {
+  background: var(--swiss-surface, #fff);
+  box-shadow: var(--swiss-header-shadow, 0 2px 8px rgb(38 89 178 / 0.08));
+}
+
+:global(html.dark) .admin-header {
+  background: #0f172a;
+}
+
 .admin-body {
   min-height: 0;
 }
@@ -302,9 +287,17 @@ onMounted(async () => {
 }
 
 .admin-breadcrumb-sep {
-  color: #d6d3d1;
+  color: var(--swiss-border-strong, #d6e5f7);
   font-weight: 300;
   user-select: none;
+}
+
+.admin-breadcrumb-parent {
+  color: var(--swiss-subtle, #8a9ab5);
+}
+
+.admin-breadcrumb-current {
+  color: var(--swiss-ink, #1e3358);
 }
 
 .admin-breadcrumb-segment {
@@ -327,28 +320,30 @@ onMounted(async () => {
 }
 
 .admin-new-school-btn {
-  --el-button-bg-color: #e7e5e4;
-  --el-button-border-color: #d6d3d1;
-  --el-button-hover-bg-color: #d6d3d1;
-  --el-button-hover-border-color: #a8a29e;
-  --el-button-hover-text-color: #1c1917;
-  --el-button-active-bg-color: #a8a29e;
-  --el-button-active-border-color: #78716c;
-  --el-button-text-color: #1c1917;
+  --el-button-bg-color: #ffffff;
+  --el-button-border-color: #d6e5f7;
+  --el-button-hover-bg-color: #f5f9fe;
+  --el-button-hover-border-color: #d6e5f7;
+  --el-button-hover-text-color: #1e3358;
+  --el-button-active-bg-color: #eaf2fe;
+  --el-button-active-border-color: #1b6be3;
+  --el-button-text-color: #2c4467;
   font-weight: 500;
-  border-radius: 9999px;
+  border-radius: 6px;
 }
 
 .admin-add-member-btn {
-  --el-button-bg-color: #1c1917;
-  --el-button-border-color: #1c1917;
-  --el-button-text-color: #fafaf9;
-  --el-button-hover-bg-color: #292524;
-  --el-button-hover-border-color: #292524;
-  --el-button-hover-text-color: #fafaf9;
-  --el-button-active-bg-color: #44403c;
-  --el-button-active-border-color: #44403c;
+  --el-button-bg-color: #247aeb;
+  --el-button-border-color: #247aeb;
+  --el-button-text-color: #ffffff;
+  --el-button-hover-bg-color: #1b6be3;
+  --el-button-hover-border-color: #1b6be3;
+  --el-button-hover-text-color: #ffffff;
+  --el-button-active-bg-color: #1b6be3;
+  --el-button-active-border-color: #1b6be3;
+  background: linear-gradient(90deg, #247aeb 0%, #47adfa 100%);
+  box-shadow: 0 4px 10px rgb(38 115 217 / 0.25);
   font-weight: 500;
-  border-radius: 9999px;
+  border-radius: 6px;
 }
 </style>

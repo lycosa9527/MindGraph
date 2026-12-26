@@ -3,17 +3,24 @@
  * Conversation section of My library: folders on top, unfiled chats below.
  * Folder tiles follow the diagram library.
  */
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
 
 import { ChevronLeft, MoreHorizontal, Plus } from '@lucide/vue'
 
+import LibraryConversationClipViewer from '@/components/library/LibraryConversationClipViewer.vue'
 import LibraryFolderCreateDialog from '@/components/library/LibraryFolderCreateDialog.vue'
 import LibraryFolderIcon from '@/components/library/LibraryFolderIcon.vue'
+import MyLibraryListHeader from '@/components/library/MyLibraryListHeader.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
 import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
+import {
+  type ConversationLibraryKind,
+  matchesSearchQuery,
+} from '@/composables/sidebar/myResourceLibrary'
 import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
+import { useMyLibraryConversationClips } from '@/composables/sidebar/useMyLibraryConversationClips'
 import { useMyLibraryConversationPane } from '@/composables/sidebar/useMyLibraryConversationPane'
 import { useMyLibraryListView } from '@/composables/sidebar/useMyLibraryViewMode'
 
@@ -23,9 +30,13 @@ const FOLDER_OVERLAY_BRAND = ''
 const props = withDefaults(
   defineProps<{
     searchQuery?: string
+    conversationKind?: ConversationLibraryKind
   }>(),
-  { searchQuery: '' }
+  { searchQuery: '', conversationKind: 'all' }
 )
+
+const showConversations = computed(() => props.conversationKind !== 'conversation_clip')
+const showClips = computed(() => props.conversationKind !== 'conversation')
 
 const {
   t,
@@ -65,8 +76,27 @@ const {
   onFolderDrop,
 } = useMyLibraryConversationPane(() => props.searchQuery)
 
+const {
+  clips,
+  clipsLoading,
+  clipsLoadFailed,
+  clipViewer,
+  clipTitle,
+  openClip,
+  closeClipViewer,
+  onClipCommand,
+} = useMyLibraryConversationClips()
+
+const visibleClips = computed(() =>
+  clips.value.filter((clip) =>
+    matchesSearchQuery(
+      [clipTitle(clip), t('sidebar.resource.conversationClip')].join(' '),
+      props.searchQuery
+    )
+  )
+)
+
 const isListView = useMyLibraryListView()
-const folderIconSize = computed(() => (isListView.value ? 36 : 120))
 const folderConversations = computed(() =>
   enteredFolder.value ? conversationsFor(enteredFolder.value.id) : []
 )
@@ -87,6 +117,33 @@ const {
   () => props.searchQuery
 )
 const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catalogComplete.value)
+const paneLoading = computed(() => {
+  if (props.conversationKind === 'conversation_clip') {
+    return clipsLoading.value && clips.value.length === 0
+  }
+  if (props.conversationKind === 'conversation') {
+    return isLoading.value && !hasContent.value
+  }
+  return isLoading.value && !hasContent.value && clips.value.length === 0
+})
+const paneHasContent = computed(() => {
+  if (props.conversationKind === 'conversation_clip') {
+    return visibleClips.value.length > 0
+  }
+  if (props.conversationKind === 'conversation') {
+    return hasContent.value
+  }
+  return hasContent.value || clips.value.length > 0
+})
+
+watch(
+  () => props.conversationKind,
+  () => {
+    if (enteredFolder.value) {
+      leaveFolder()
+    }
+  }
+)
 </script>
 
 <template>
@@ -95,25 +152,31 @@ const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catal
     :class="{ 'is-list': isListView }"
   >
     <p
-      v-if="conversationsLoadFailed"
+      v-if="showConversations && conversationsLoadFailed"
       class="conversation-pane-empty"
     >
       <I18nText k="sidebar.chatHistory.loadFailed" />
     </p>
     <p
-      v-if="foldersLoadFailed"
+      v-if="showConversations && foldersLoadFailed"
       class="conversation-pane-empty"
     >
       <I18nText k="sidebar.chatHistory.foldersLoadFailed" />
     </p>
     <p
-      v-if="isLoading && !hasContent"
+      v-if="showClips && clipsLoadFailed"
+      class="conversation-pane-empty"
+    >
+      <I18nText k="sidebar.resource.conversationClipLoadFailed" />
+    </p>
+    <p
+      v-if="paneLoading"
       class="conversation-pane-empty"
     >
       <I18nText k="common.loading" />
     </p>
     <section
-      v-else-if="enteredFolder"
+      v-else-if="showConversations && enteredFolder"
       class="conversation-pane-block"
     >
       <button
@@ -146,11 +209,13 @@ const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catal
         v-else
         class="conversation-pane-list"
       >
+        <MyLibraryListHeader v-if="isListView" />
         <MyLibraryResourceCard
           v-for="conversation in visibleFolderConversations"
           :key="conversation.id"
           kind="conversation"
           :title="conversationTitle(conversation)"
+          :updated-at="conversation.updated_at * 1000"
           :meta="itemMeta(conversation)"
           members=""
           icon-class="is-conversation"
@@ -170,8 +235,11 @@ const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catal
       </div>
     </section>
 
-    <template v-else-if="!isLoading || hasContent">
-      <section class="conversation-pane-block">
+    <template v-else-if="!paneLoading || paneHasContent">
+      <section
+        v-if="showConversations"
+        class="conversation-pane-block"
+      >
         <h2><I18nText k="sidebar.chatHistory.foldersSection" /></h2>
         <div class="conversation-pane-folders">
           <div
@@ -186,7 +254,6 @@ const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catal
             <LibraryFolderIcon
               :folder-style="folder.style"
               artwork="conversation"
-              :size="folderIconSize"
               :label="FOLDER_OVERLAY_LABEL"
               :brand="FOLDER_OVERLAY_BRAND"
               @open="enterFolder(folder.id)"
@@ -249,7 +316,10 @@ const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catal
         </div>
       </section>
 
-      <section class="conversation-pane-block">
+      <section
+        v-if="showConversations"
+        class="conversation-pane-block"
+      >
         <h2>
           <I18nText k="sidebar.resource.conversation" />
           <span>{{ unfiled.length }}</span>
@@ -276,11 +346,13 @@ const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catal
           v-else
           class="conversation-pane-list"
         >
+          <MyLibraryListHeader v-if="isListView" />
           <MyLibraryResourceCard
             v-for="conversation in visibleUnfiled"
             :key="conversation.id"
             kind="conversation"
             :title="conversationTitle(conversation)"
+            :updated-at="conversation.updated_at * 1000"
             :meta="itemMeta(conversation)"
             members=""
             icon-class="is-conversation"
@@ -301,6 +373,52 @@ const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catal
           />
         </div>
       </section>
+
+      <section
+        v-if="
+          showClips && (visibleClips.length > 0 || props.conversationKind === 'conversation_clip')
+        "
+        class="conversation-pane-block"
+      >
+        <h2>
+          <I18nText k="sidebar.resource.conversationClip" />
+          <span>{{ visibleClips.length }}</span>
+        </h2>
+        <p
+          v-if="visibleClips.length === 0"
+          class="conversation-pane-empty"
+        >
+          <I18nText
+            v-if="props.searchQuery.trim()"
+            k="sidebar.resource.searchEmpty"
+          /><I18nText
+            v-else
+            k="sidebar.resource.sectionEmpty"
+          />
+        </p>
+        <div
+          v-else
+          class="conversation-pane-list"
+        >
+          <MyLibraryListHeader v-if="isListView" />
+          <MyLibraryResourceCard
+            v-for="clip in visibleClips"
+            :key="clip.id"
+            kind="conversation_clip"
+            :title="clipTitle(clip)"
+            :updated-at="Date.parse(clip.updated_at) || Date.parse(clip.created_at) || 0"
+            :meta="t('sidebar.resource.conversationClip')"
+            members=""
+            icon-class="is-conversation"
+            icon-label=""
+            :can-manage="true"
+            :pinned="false"
+            clip-actions
+            @open="openClip(clip)"
+            @command="(command: string) => onClipCommand(clip, command)"
+          />
+        </div>
+      </section>
     </template>
     <LibraryFolderCreateDialog
       v-model="createDialogOpen"
@@ -317,6 +435,11 @@ const searchPending = computed(() => Boolean(props.searchQuery.trim()) && !catal
       :overlay-label="FOLDER_OVERLAY_LABEL"
       :overlay-brand="FOLDER_OVERLAY_BRAND"
       @confirm="onChangeFolderStyle"
+    />
+    <LibraryConversationClipViewer
+      v-if="clipViewer"
+      :clip="clipViewer"
+      @close="closeClipViewer"
     />
   </div>
 </template>

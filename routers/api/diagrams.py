@@ -365,6 +365,7 @@ async def create_diagram(
         knowledge_package_id=_knowledge_package_id(diagram),
         created_at=created_at,
         updated_at=updated_at,
+        library_saved_at=_list_updated_at(diagram.get("library_saved_at")) if diagram.get("library_saved_at") else None,
     )
     if coins_footer.get("eligible"):
         return {**response.model_dump(), "thinking_coins": coins_footer}
@@ -431,6 +432,7 @@ async def list_diagrams(
                 is_pinned=d.get("is_pinned", False),
                 workshop_active=workshop_active,
                 folder_id=d.get("folder_id"),
+                library_saved_at=_list_updated_at(d.get("library_saved_at")) if d.get("library_saved_at") else None,
                 is_learning_sheet=bool(d.get("is_learning_sheet")),
                 source_channel=d.get("source_channel"),
                 shared=bool(d.get("shared")),
@@ -502,6 +504,7 @@ async def get_diagram(
         knowledge_package_id=_knowledge_package_id(diagram),
         created_at=datetime.fromisoformat(diagram["created_at"]) if diagram.get("created_at") else datetime.now(UTC),
         updated_at=datetime.fromisoformat(diagram["updated_at"]) if diagram.get("updated_at") else datetime.now(UTC),
+        library_saved_at=_list_updated_at(diagram.get("library_saved_at")) if diagram.get("library_saved_at") else None,
     )
 
 
@@ -620,6 +623,7 @@ async def update_diagram(
         knowledge_package_id=_knowledge_package_id(diagram),
         created_at=datetime.fromisoformat(diagram["created_at"]) if diagram.get("created_at") else datetime.now(UTC),
         updated_at=datetime.fromisoformat(diagram["updated_at"]) if diagram.get("updated_at") else datetime.now(UTC),
+        library_saved_at=_list_updated_at(diagram.get("library_saved_at")) if diagram.get("library_saved_at") else None,
     )
 
 
@@ -727,6 +731,7 @@ async def duplicate_diagram(
         knowledge_package_id=_knowledge_package_id(diagram),
         created_at=datetime.fromisoformat(diagram["created_at"]) if diagram.get("created_at") else datetime.now(UTC),
         updated_at=datetime.fromisoformat(diagram["updated_at"]) if diagram.get("updated_at") else datetime.now(UTC),
+        library_saved_at=_list_updated_at(diagram.get("library_saved_at")) if diagram.get("library_saved_at") else None,
     )
 
 
@@ -775,6 +780,31 @@ async def pin_diagram(
         "message": f"Diagram {action.lower()}",
         "is_pinned": pinned,
     }
+
+
+@router.post("/diagrams/{diagram_id}/library")
+async def save_diagram_to_library(
+    diagram_id: str,
+    request: Request,
+    current_user: User = Depends(get_current_user),
+):
+    """Add a saved diagram to My library. Recent records keep the row either way."""
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit("diagrams", identifier, max_requests=100, window_seconds=60)
+
+    access = await _library_access_or_unavailable(int(current_user.id), diagram_id)
+    if access.role == "recipient":
+        return {"success": True, "library_saved_at": datetime.now(UTC).isoformat()}
+
+    cache = get_diagram_cache()
+    saved_at, error = await cache.save_diagram_to_library(current_user.id, diagram_id)
+    if saved_at is None:
+        if "not found" in (error or "").lower():
+            raise HTTPException(status_code=404, detail=error)
+        raise HTTPException(status_code=400, detail=error or "Failed to save diagram to library")
+
+    logger.info("[Diagrams] Saved diagram %s to library for user %s", diagram_id, current_user.id)
+    return {"success": True, "library_saved_at": saved_at}
 
 
 @router.post("/diagrams/{diagram_id}/folder")
