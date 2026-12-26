@@ -16,6 +16,7 @@ import type { DifyConversation } from '@/composables/queries/useDifyQueries'
 import type { LibrarySeminarRow } from '@/composables/sidebar/librarySeminars'
 import { promptSwissGlassName } from '@/composables/sidebar/promptSwissGlassName'
 import type { RecentHistoryRecord } from '@/composables/sidebar/recentHistory'
+import { useTeachingWorkspaceStore } from '@/interactivePages/workspaceSessions'
 import { useMindMateStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { authFetch } from '@/utils/api'
@@ -41,6 +42,7 @@ export function useSidebarRecentHistoryActions(options: {
   const notify = useNotifications()
   const mindMateStore = useMindMateStore()
   const savedDiagramsStore = useSavedDiagramsStore()
+  const workspace = useTeachingWorkspaceStore()
   const { mutate: pinConversation } = usePinConversation()
   const { mutate: renameConversation } = useRenameConversation()
   const { mutate: deleteConversation } = useDeleteConversation()
@@ -154,12 +156,15 @@ export function useSidebarRecentHistoryActions(options: {
   }
 
   async function deleteHistoryItem(item: RecentHistoryRecord): Promise<void> {
+    const owner = workspace.owner
     const message =
       item.kind === 'conversation'
         ? t('sidebar.chatHistory.deleteConfirm')
         : item.kind === 'seminar'
           ? t('mindmate.collabSavedDeleteConfirm')
-          : options.itemTitle(item)
+          : item.kind === 'task'
+            ? t('canvas.web.removeTask', { name: options.itemTitle(item) })
+            : options.itemTitle(item)
     const titleKey =
       item.kind === 'conversation'
         ? 'sidebar.chatHistory.deleteTitle'
@@ -207,6 +212,12 @@ export function useSidebarRecentHistoryActions(options: {
         leaveSavedMindmateSeminar()
       }
       notify.successKey('mindmate.collabSavedDeleted')
+      return
+    }
+    if (item.kind === 'task') {
+      if (owner !== workspace.owner) return
+      const result = await workspace.removeConfirmed(item)
+      if (result !== 'removed' && result !== 'cancelled') notify.errorKey(result)
       return
     }
     mindMateStore.deleteConversation(item.id)

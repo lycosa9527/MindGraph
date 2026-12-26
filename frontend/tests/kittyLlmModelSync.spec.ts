@@ -9,10 +9,11 @@ import {
 import { useLLMResultsStore } from '../src/stores/llmResults'
 
 describe('normalizeKittyLlmModel', () => {
-  it('accepts the three desktop models', () => {
+  it('accepts legacy desktop models and maps Kimi to the GLM slot', () => {
     expect(normalizeKittyLlmModel('qwen')).toBe('qwen')
     expect(normalizeKittyLlmModel('DeepSeek')).toBe('deepseek')
     expect(normalizeKittyLlmModel('DOUBAO')).toBe('doubao')
+    expect(normalizeKittyLlmModel(' Kimi ')).toBe('glm')
   })
 
   it('treats empty/null sentinels as clear', () => {
@@ -41,6 +42,19 @@ describe('applyKittyRemoteLlmModel during auto-complete', () => {
       }))
     )
     setActivePinia(createPinia())
+  })
+
+  it('switches to the cached GLM result once for repeated legacy selections', async () => {
+    const store = useLLMResultsStore()
+    store.storeResult('glm', { success: true, spec: { topic: 'saved' } })
+    const switchModel = vi.spyOn(store, 'switchToModel').mockImplementation(async (model) => {
+      store.setSelectedModel(model)
+      return true
+    })
+
+    expect(await applyKittyRemoteLlmModel('kimi')).toBe(true)
+    expect(await applyKittyRemoteLlmModel('kimi')).toBe(false)
+    expect(switchModel).toHaveBeenCalledExactlyOnceWith('glm')
   })
 
   it('does not reclaim the previous model slot while generating', async () => {

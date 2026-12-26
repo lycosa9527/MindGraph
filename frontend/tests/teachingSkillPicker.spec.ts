@@ -219,6 +219,7 @@ describe('Installed teaching skills', () => {
       .mockResolvedValueOnce(Response.json({ items }))
       .mockResolvedValueOnce(new Response(new Uint8Array(zip)))
       .mockResolvedValueOnce(new Response(null, { status: 204 }))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }))
       .mockResolvedValueOnce(page([]))
     await mount()
     await click('header button:nth-child(2)')
@@ -230,7 +231,9 @@ describe('Installed teaching skills', () => {
       slug: 'pptx',
       publisher: 'org-two',
       version: '1.0.0',
+      namespace: 'org-two',
     })
+    expect(paths()[4]).toBe(`skills/${select.mock.calls[0][0].id}/package`)
     expect(select.mock.calls[0][0].skill).toEqual(installed.skill)
   })
 

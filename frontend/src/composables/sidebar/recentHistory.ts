@@ -1,12 +1,12 @@
 /**
  * Flat recent-work list under the sidebar modules.
- * MindGraph canvases, MindMate conversations, and saved seminars share one
+ * Canvases, conversations, saved seminars and teaching tasks share one
  * timeline and can be narrowed by product or diagram type.
  * Folder membership from My library does not hide or group these records.
- * Opening MindMate or MindGraph pins the list to that module.
  */
+import { isTeachingWorkspacePath } from '@/interactivePages/workspaceRoute'
 
-export type RecentCategory = 'all' | 'mindgraph' | 'mindmate'
+export type RecentCategory = 'all' | 'mindgraph' | 'mindmate' | 'workspace'
 
 export interface RecentDiagramRecord {
   kind: 'diagram'
@@ -33,8 +33,17 @@ export interface RecentSeminarRecord {
   pinned: boolean
 }
 
+export interface RecentTaskRecord {
+  kind: 'task'
+  id: string
+  title: string
+  updatedAt: number
+  pinned: boolean
+  version: number
+}
+
 export type RecentHistoryRecord =
-  RecentDiagramRecord | RecentConversationRecord | RecentSeminarRecord
+  RecentDiagramRecord | RecentConversationRecord | RecentSeminarRecord | RecentTaskRecord
 
 const MIND_MAP_TYPES = new Set(['mindmap', 'mind_map'])
 
@@ -61,7 +70,7 @@ export function diagramTypeMatches(diagramType: string, filterType: string): boo
   return diagramType === filterType
 }
 
-/** MindMate and MindGraph pages pin the recent list to that module. */
+/** Opening a module pins the recent list to that product. */
 export function recentCategoryForModulePath(path: string): RecentCategory | null {
   if (path.startsWith('/mindmate')) {
     return 'mindmate'
@@ -69,7 +78,30 @@ export function recentCategoryForModulePath(path: string): RecentCategory | null
   if (path.startsWith('/mindgraph') || path.startsWith('/canvas')) {
     return 'mindgraph'
   }
+  if (isTeachingWorkspacePath(path)) {
+    return 'workspace'
+  }
   return null
+}
+
+export function recentHistoryFilter(
+  category: RecentCategory,
+  diagramType: string,
+  command: string
+) {
+  if (command.startsWith('cat:')) {
+    const next = command.slice(4)
+    if (next === 'mindmate' || next === 'workspace') {
+      category = next
+      diagramType = ''
+    } else if (next === 'all' || next === 'mindgraph') {
+      category = next
+    }
+  } else if (command.startsWith('type:')) {
+    diagramType = command === 'type:all' ? '' : command.slice(5)
+    if (diagramType && (category === 'mindmate' || category === 'workspace')) category = 'mindgraph'
+  }
+  return { category, diagramType }
 }
 
 export function selectRecentHistory(
@@ -78,10 +110,13 @@ export function selectRecentHistory(
   diagramType: string
 ): RecentHistoryRecord[] {
   const filtered = items.filter((item) => {
-    if (category === 'mindmate' && item.kind === 'diagram') {
+    if (category === 'mindmate' && item.kind !== 'conversation' && item.kind !== 'seminar') {
       return false
     }
     if (category === 'mindgraph' && item.kind !== 'diagram') {
+      return false
+    }
+    if (category === 'workspace' && item.kind !== 'task') {
       return false
     }
     if (item.kind !== 'diagram') {

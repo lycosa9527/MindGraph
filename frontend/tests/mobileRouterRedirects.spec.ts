@@ -12,6 +12,9 @@ describe('mobileRouteRedirect', () => {
     expect(resolveMobileRouteRedirect('/mindmate')).toBe('/m/mindmate')
     expect(resolveMobileRouteRedirect('/mindgraph')).toBe('/m/mindgraph')
     expect(resolveMobileRouteRedirect('/canvas')).toBe('/m/canvas')
+    expect(resolveMobileRouteRedirect('/teaching-workspace/task-1')).toBe(
+      '/m/teaching-workspace/task-1'
+    )
     expect(resolveMobileRouteRedirect('/voice-notes')).toBe('/m/voice-notes')
     expect(resolveMobileRouteRedirect('/')).toBe('/m')
   })
@@ -54,6 +57,9 @@ describe('mobileRouteRedirect', () => {
     expect(pathForLockedClientShell('/mindmate', 'mobile')).toBe('/m/mindmate')
     expect(pathForLockedClientShell('/m/mindmate', 'mobile')).toBeNull()
     expect(pathForLockedClientShell('/m/canvas', 'desktop')).toBe('/canvas')
+    expect(pathForLockedClientShell('/m/teaching-workspace/task-1', 'desktop')).toBe(
+      '/teaching-workspace/task-1'
+    )
     expect(pathForLockedClientShell('/canvas', 'desktop')).toBeNull()
     expect(pathForLockedClientShell('/admin', 'mobile')).toBeNull()
     expect(pathForLockedClientShell('/m/account', 'desktop')).toBe('/mindmate')

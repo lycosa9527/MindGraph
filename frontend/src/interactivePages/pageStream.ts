@@ -15,19 +15,44 @@ import {
 } from './workspaceState'
 
 type Plan = ReturnType<typeof buildPlanRequest>
-type Progress = (step: { tool: AgentTool } | { status: AgentStatus }) => void
+type Progress = (
+  step: { tool: AgentTool } | { status: AgentStatus } | { page: number; total: number }
+) => void
 const endpoint = '/api/interactive-pages/page'
 
 function page(data: Record<string, unknown>, fallback: string) {
   if (!isPageHtml(data.html)) throw new Error('Incomplete page')
   const title = pageTitle(data.html, typeof data.title === 'string' ? data.title : fallback)
   applyThinkingCoinMutation(extractThinkingCoinsFooter(data))
-  return { html: data.html, title }
+  const tokens = data.tokens
+  return {
+    html: data.html,
+    title,
+    ...(typeof tokens === 'number' && Number.isSafeInteger(tokens) && tokens > 0 ? { tokens } : {}),
+  }
+}
+
+export class SkillEnvRequired extends Error {
+  missing: string[]
+  constructor(missing: string[]) {
+    super('skill_env_required')
+    this.missing = missing
+  }
 }
 
 function fail(errorType: unknown): never {
   if (errorType === 'thinking_coin_insufficient') {
     eventBus.emit('thinking_coins:insufficient', {})
+  }
+  if (
+    errorType &&
+    typeof errorType === 'object' &&
+    'code' in errorType &&
+    errorType.code === 'skill_env_required' &&
+    'missing' in errorType &&
+    Array.isArray(errorType.missing)
+  ) {
+    throw new SkillEnvRequired(errorType.missing.filter((name) => typeof name === 'string'))
   }
   throw new Error('Page generation failed')
 }
@@ -68,6 +93,21 @@ async function consumePage(
         } else if (data.event === 'text') {
           const status = agentStatuses.find((code) => code === data.text)
           if (status) progress({ status })
+        } else if (data.event === 'progress') {
+          const page = data.page
+          const total = data.total
+          if (
+            typeof page === 'number' &&
+            typeof total === 'number' &&
+            Number.isInteger(page) &&
+            Number.isInteger(total) &&
+            page >= 0 &&
+            total >= 1 &&
+            total <= 8 &&
+            page <= total
+          ) {
+            progress({ page, total })
+          }
         } else if (data.event === 'page') {
           return page(data, title)
         } else if (data.event === 'error') {

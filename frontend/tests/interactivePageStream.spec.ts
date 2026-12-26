@@ -59,6 +59,10 @@ describe('AgentScope teaching page stream', () => {
       frame({ event: 'tool', name: 'read_prompt' }),
       frame({ event: 'tool', name: 'arbitrary tool' }),
       frame({ event: 'text', text: '<script>model text</script>' }),
+      frame({ event: 'text', text: 'planning' }),
+      frame({ event: 'progress', page: 0, total: 2 }),
+      frame({ event: 'progress', page: 1, total: 2 }),
+      frame({ event: 'progress', page: 9, total: 2 }),
       frame({ event: 'text', text: 'revising' }),
       frame({ event: 'text', text: 'ready' }),
       terminal,
@@ -75,6 +79,9 @@ describe('AgentScope teaching page stream', () => {
     expect(await generatePage(plan, new AbortController().signal, progress)).toEqual(page)
     expect(progress.mock.calls).toEqual([
       [{ tool: 'read_prompt' }],
+      [{ status: 'planning' }],
+      [{ page: 0, total: 2 }],
+      [{ page: 1, total: 2 }],
       [{ status: 'revising' }],
       [{ status: 'ready' }],
     ])
@@ -229,12 +236,23 @@ describe('Teaching conversation snapshots', () => {
       { role: 'assistant', tools: ['read_diagram'], status: 'failed' }
     )
     const selected = state.messages[5]
-    if (selected.role === 'assistant') selected.tools.push('read_prompt', 'read_skill')
+    if (selected.role === 'assistant') {
+      selected.tools.push('read_prompt', 'read_skill')
+      selected.elapsedMs = 18200
+      selected.tokens = 12345
+    }
     expect(compactState(state).messages).toEqual(state.messages)
     const copy = restoreState(compactState(state, true))
     expect(copy.messages).toEqual([
       { role: 'user', text: 'Mars', parent: -1 },
-      { role: 'assistant', tools: ['read_prompt', 'read_skill'], status: 'ready', revision: 0 },
+      {
+        role: 'assistant',
+        tools: ['read_prompt', 'read_skill'],
+        status: 'ready',
+        revision: 0,
+        elapsedMs: 18200,
+        tokens: 12345,
+      },
     ])
     expect(copy.active).toBe(0)
     expect(copy.revisions).toEqual([{ ...state.revisions[1], parent: -1 }])
@@ -248,6 +266,9 @@ describe('Teaching conversation snapshots', () => {
     { status: 'failed' },
     { tools: ['unknown'] },
     { tools: ['read_prompt', 'read_prompt'] },
+    { elapsedMs: -1 },
+    { elapsedMs: '120' },
+    { tokens: -1 },
     { revision: -1 },
     { revision: 1 },
     { revision: '0' },

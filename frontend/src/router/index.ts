@@ -136,13 +136,13 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, layout: 'main', ...pageTitle('mindgraph') },
   },
   {
-    path: '/teaching-workspace',
+    path: '/teaching-workspace/:taskId?',
     name: 'TeachingWorkspace',
     component: () => import('@/interactivePages/TeachingWorkspacePage.vue'),
     meta: { requiresAuth: true, layout: 'main', titleKey: 'canvas.web.workspace' },
   },
   {
-    path: '/m/teaching-workspace',
+    path: '/m/teaching-workspace/:taskId?',
     name: 'MobileTeachingWorkspace',
     component: () => import('@/interactivePages/TeachingWorkspacePage.vue'),
     meta: { requiresAuth: true, layout: 'mobile', titleKey: 'canvas.web.workspace' },
@@ -485,7 +485,7 @@ router.beforeEach(async (to, from) => {
       }
     }
     const mobilePath = resolveMobileRouteRedirect(to.path)
-    return { path: mobilePath, query: to.query as Record<string, string> }
+    return { path: mobilePath, query: to.query, hash: to.hash }
   }
 
   // Fetch feature flags if needed (for router guard - doesn't use vue-query)

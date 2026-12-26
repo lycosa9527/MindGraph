@@ -10,9 +10,10 @@ from agentscope.tool import ToolChoice
 
 from services.kitty.agent_loop.messages import extract_assistant_text, extract_tool_calls
 from services.llm import llm_service
+from services.llm.manual_usage import usage_token_fields
 
 PAGE_REQUEST_TYPE = "interactive_page_html"
-MAX_PAGE_ROUNDS = 8
+MAX_PAGE_ROUNDS = 24
 
 
 class PageCredential(CredentialBase):
@@ -22,6 +23,7 @@ class PageCredential(CredentialBase):
     user_id: int
     organization_id: int | None
     endpoint_path: str
+    tokens: int = 0
 
     @classmethod
     def get_chat_model_class(cls) -> Type[ChatModelBase]:
@@ -77,6 +79,8 @@ class MindGraphChatModel(ChatModelBase):
             request_type=PAGE_REQUEST_TYPE,
             endpoint_path=self.account.endpoint_path,
         )
+        usage = result.get("usage") if isinstance(result, dict) else None
+        self.account.tokens += usage_token_fields(usage if isinstance(usage, dict) else None)[2]
         calls = extract_tool_calls(result)
         if calls:
             return ChatResponse(

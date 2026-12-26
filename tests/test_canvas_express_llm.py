@@ -25,12 +25,17 @@ def test_volcengine_v4_thinking_switch() -> None:
     assert volcengine_thinking_extra("ark-deepseek", False) == {"thinking": {"type": "disabled"}}
     assert volcengine_thinking_extra("ark-deepseek", True) == {"thinking": {"type": "enabled"}}
     assert not volcengine_thinking_extra("ark-doubao", False)
-    assert volcengine_thinking_extra("ark-kimi", True) == {"enable_thinking": True}
+    assert volcengine_thinking_extra("ark-kimi", False) == {"thinking": {"type": "disabled"}}
+    assert volcengine_thinking_extra("ark-kimi", True) == {
+        "thinking": {"type": "enabled"},
+        "reasoning_effort": "high",
+    }
     assert volcengine_thinking_extra("ark-doubao21", False) == {"thinking": {"type": "disabled"}}
     assert LLMLoadBalancer.FIXED_MODEL_MAP["doubao21"] == "ark-doubao21"
     assert LLMLoadBalancer.FIXED_MODEL_MAP["qwen3.7-plus"] == "qwen3.7-plus"
     assert LLMLoadBalancer.FIXED_MODEL_MAP["qwen3-max"] == "qwen3-max"
     assert LLMLoadBalancer.FIXED_MODEL_MAP["kimi"] == "ark-kimi"
+    assert LLMLoadBalancer.FIXED_MODEL_MAP["glm"] == "ark-kimi"
     assert LLMLoadBalancer.FIXED_MODEL_MAP["qwen3.8-flash"] == "qwen3.8-flash"
 
 
@@ -48,6 +53,7 @@ def test_canvas_menu_model_ids_follow_config(monkeypatch: pytest.MonkeyPatch) ->
             "express": "deepseek-v4.1-flash",
             "qwen3.8-flash": "qwen3.8-flash",
             "qwen3-max": "qwen3.8-max",
+            "glm": "glm-5-3-flash-260828",
             "kimi": "glm-5-3-flash-260828",
             "doubao21": "doubao-seed-2-1-turbo-260628",
         }

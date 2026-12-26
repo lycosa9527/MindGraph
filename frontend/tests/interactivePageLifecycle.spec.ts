@@ -91,12 +91,20 @@ async function attach(name: string, contents: string) {
   await vi.waitFor(() => expect(document.querySelector('textarea')?.disabled).toBe(false))
 }
 
+function connectorList(url: string) {
+  return url.includes('/connectors') && !url.includes('/catalog')
+    ? Response.json({ items: [], total: 0 })
+    : undefined
+}
+
 function mockOperations() {
   const plans: { instruction: string; previous: string; outline: string; model: string }[] = []
   const template = '<html><head></head><body><div id="app"></div></body></html>'
   vi.mocked(authFetch)
     .mockReset()
     .mockImplementation(async (url, init) => {
+      const listed = connectorList(url)
+      if (listed) return listed
       if (url.endsWith('/canvas-template')) return new Response(template)
       if (init?.method === 'PUT') {
         const { title, version } = JSON.parse(String(init.body))
@@ -254,14 +262,14 @@ it('restores the model, resources and preview of the chosen parent before branch
   try {
     await nextTick()
     const canvas = useLLMResultsStore(pinia)
-    canvas.selectedModel = 'kimi'
+    canvas.selectedModel = 'glm'
     await attach('lesson.md', 'The red planet')
     await send('Original')
     const original = document.querySelector<HTMLIFrameElement>('iframe.preview')
     expect(original?.getAttribute('sandbox')).toBe('allow-scripts')
     const html = original?.srcdoc
     expect(plans[0].outline).toContain('lesson.md\nThe red planet')
-    expect(plans[0].model).toBe('kimi')
+    expect(plans[0].model).toBe('glm')
     click('button.chip')
     canvas.selectedModel = 'doubao21'
     await nextTick()
@@ -271,7 +279,7 @@ it('restores the model, resources and preview of the chosen parent before branch
         document
           .querySelector('dialog .studio-model-menu [aria-current="true"]')
           ?.getAttribute('data-llm')
-      ).toBe('kimi')
+      ).toBe('glm')
     )
     click('.studio-model-menu [data-llm="express"]')
     await nextTick()
@@ -284,9 +292,9 @@ it('restores the model, resources and preview of the chosen parent before branch
     await nextTick()
     expect(document.querySelector<HTMLIFrameElement>('iframe.preview')?.srcdoc).toBe(html)
     expect(document.querySelector('button.chip')?.textContent).toContain('lesson.md')
-    expect(document.querySelector('.model-trigger')?.getAttribute('data-llm')).toBe('kimi')
+    expect(document.querySelector('.model-trigger')?.getAttribute('data-llm')).toBe('glm')
     await send('Branch')
-    expect(plans[2]).toMatchObject({ previous: html, model: 'kimi', outline: plans[0].outline })
+    expect(plans[2]).toMatchObject({ previous: html, model: 'glm', outline: plans[0].outline })
     expect(canvas.canvasModelChoice).toBe('doubao21')
     click('.draft')
     await nextTick()
@@ -377,22 +385,26 @@ it('unlocks the original editor when a new diagram supersedes a history load', a
   const late = Promise.withResolvers<Response>()
   const entry = { id: 'external', title: 'Remote', version: 1, updated_at: '' }
   const api = vi.mocked(authFetch).mockReset()
-  api.mockResolvedValueOnce(Response.json({ items: [entry], total: 1 }))
-  api.mockReturnValueOnce(late.promise)
-  api.mockResolvedValueOnce(Response.json({ ...entry, id: 'other', state: freshState(null) }))
+  api.mockImplementation(async (url) => {
+    const listed = connectorList(url)
+    if (listed) return listed
+    if (url.includes('/tasks/other'))
+      return Response.json({ ...entry, id: 'other', state: freshState(null) })
+    return late.promise
+  })
   const { diagramId, pinia, dispose } = mountStudio('A')
   try {
     await nextTick()
     const store = useTeachingWorkspaceStore(pinia)
     const first = store.active
-    click('.history-trigger')
-    await vi.waitFor(() => expect(document.querySelector('.task-link')).toBeTruthy())
-    click('.task-link')
-    await vi.waitFor(() => expect(api).toHaveBeenCalledTimes(2))
+    void store.open(entry)
+    await vi.waitFor(() =>
+      expect(api.mock.calls.some(([url]) => url.includes('/tasks/external'))).toBe(true)
+    )
     sessionStorage.setItem('mg:teaching:123:diagram:B', 'other')
     diagramId.value = 'B'
     await vi.waitFor(() => expect(store.active?.current.value?.id).toBe('other'))
-    expect(api.mock.calls[1][1]?.signal?.aborted).toBe(true)
+    expect(api.mock.calls.find(([url]) => url.includes('/tasks/'))?.[1]?.signal?.aborted).toBe(true)
     diagramId.value = 'A'
     await nextTick()
     expect(store.active).toBe(first)
@@ -410,7 +422,10 @@ it('unlocks the original editor when a new diagram supersedes a history load', a
 
 it('disposes minimized preview and picker resources without losing task or playback', async () => {
   const pending = Promise.withResolvers<Response>()
-  const api = vi.mocked(authFetch).mockReset().mockReturnValue(pending.promise)
+  const api = vi
+    .mocked(authFetch)
+    .mockReset()
+    .mockImplementation(async (url) => connectorList(url) ?? pending.promise)
   const { visible, pinia, dispose } = mountStudio()
   try {
     await nextTick()
@@ -462,6 +477,8 @@ it('keeps live steps across minimize, stops the reader and retries only on a new
   vi.mocked(authFetch)
     .mockReset()
     .mockImplementation(async (url, init) => {
+      const listed = connectorList(url)
+      if (listed) return listed
       if (init?.method === 'PUT') {
         const { state, title, version } = JSON.parse(String(init.body))
         snapshots.push(state)
@@ -484,7 +501,16 @@ it('keeps live steps across minimize, stops the reader and retries only on a new
     emit({ event: 'tool', name: 'read_diagram' })
     emit({ event: 'tool', name: 'read_prompt' })
     emit({ event: 'text', text: 'not a status' })
+    await vi.waitFor(() =>
+      expect(document.querySelector('.thinking-toggle')?.getAttribute('aria-expanded')).toBe(
+        'false'
+      )
+    )
+    expect(document.querySelector('.thinking-toggle .elapsed')).toBeTruthy()
+    expect(document.querySelector('.steps')).toBeNull()
+    click('.thinking-toggle')
     await vi.waitFor(() => expect(document.querySelectorAll('.steps li')).toHaveLength(2))
+    click('.thinking-toggle')
     expect(document.querySelector('.bubble')?.textContent).toContain('Teach Mars')
     expect(document.querySelector('.progress')?.textContent).toContain('canvas.web.agent.building')
     visible.value = false
@@ -497,6 +523,9 @@ it('keeps live steps across minimize, stops the reader and retries only on a new
         'canvas.web.agent.retrying'
       )
     )
+    expect(document.querySelector('.steps')).toBeNull()
+    click('.thinking-toggle')
+    await nextTick()
     expect(document.querySelectorAll('.steps li')).toHaveLength(3)
     expect(snapshots).toHaveLength(1)
     document.querySelector<HTMLButtonElement>('.stop')?.click()
@@ -531,6 +560,8 @@ it('cancels during preparation, ignores a stale response and saves a disconnecte
     .mocked(authFetch)
     .mockReset()
     .mockImplementation(async (url, init) => {
+      const listed = connectorList(url)
+      if (listed) return listed
       if (init?.method !== 'PUT') {
         const response = posts.shift()
         if (!response) throw new Error('Unexpected repeated POST')
@@ -550,7 +581,10 @@ it('cancels during preparation, ignores a stale response and saves a disconnecte
     task.state.value.prompt = 'First'
     const cancelled = task.generate()
     task.cancel()
-    const id = api.mock.calls[0][0].split('/').pop()
+    const id = api.mock.calls
+      .find(([, init]) => init?.method === 'PUT')?.[0]
+      .split('/')
+      .pop()
     preparation.resolve(Response.json({ id, version: 1, title: 'First' }))
     await cancelled
     expect(posts).toHaveLength(2)

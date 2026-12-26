@@ -228,7 +228,7 @@ describe('menu choice survives reopen', () => {
     expect(saved?.results?.kimi).toBeUndefined()
     expect(saved?.results?.express).toBeDefined()
     expect(restoredLlmView(saved ?? {})).toEqual({
-      menuModel: 'kimi',
+      menuModel: 'glm',
       canvasOwner: 'doubao21',
     })
   })

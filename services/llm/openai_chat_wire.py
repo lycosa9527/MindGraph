@@ -16,6 +16,26 @@ def take_openai_extras(kwargs: Dict[str, Any]) -> Dict[str, Any]:
     return extra
 
 
+def assistant_text(message: Any) -> str:
+    """Return assistant text. Tool-call turns often send ``content: null``."""
+    if message is None:
+        return ""
+    raw = message.get("content") if isinstance(message, dict) else getattr(message, "content", None)
+    return raw if isinstance(raw, str) else ""
+
+
+def chat_raw_result(message: Any, usage: Any) -> Dict[str, Any]:
+    """Shape a provider message as ``chat_raw`` already returns it."""
+    result: Dict[str, Any] = {
+        "content": assistant_text(message),
+        "usage": usage if isinstance(usage, dict) else {},
+    }
+    tool_calls = dump_tool_calls(message)
+    if tool_calls:
+        result["tool_calls"] = tool_calls
+    return result
+
+
 def dump_tool_calls(message: Any) -> Optional[List[Dict[str, Any]]]:
     """Normalize SDK tool calls to the dict shape Kitty already reads."""
     raw = getattr(message, "tool_calls", None)

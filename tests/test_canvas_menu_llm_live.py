@@ -30,7 +30,7 @@ CANVAS_MENU_MODELS = (
     "express",
     "qwen3.8-flash",
     "qwen3-max",
-    "kimi",
+    "glm",
     "doubao21",
 )
 

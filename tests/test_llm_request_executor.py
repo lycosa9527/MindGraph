@@ -17,7 +17,11 @@ def test_is_no_retry_model_doubao_only() -> None:
     assert LLMUtils.is_no_retry_model("doubao", "ark-doubao") is True
     assert LLMUtils.is_no_retry_model("doubao21", "ark-doubao21") is True
     assert LLMUtils.is_no_retry_model("kimi", "ark-kimi") is False
+    assert LLMUtils.is_no_retry_model("glm", "ark-kimi") is False
     assert LLMUtils.is_no_retry_model("qwen", "qwen") is False
+    assert LLMUtils.get_default_timeout("glm") == 180.0
+    assert LLMUtils.get_default_timeout("qwen") == 180.0
+    assert LLMUtils.get_default_timeout("express") == 180.0
 
 
 @pytest.mark.asyncio

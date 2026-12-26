@@ -41,6 +41,20 @@ describe('importPresentationSkill', () => {
     expect(plain.guidance).toBe('One idea per slide.')
   })
 
+  it('keeps the shallowest GitHub SKILL.md when nested examples also ship one', async () => {
+    const result = await importPresentationSkill([
+      zip({
+        'html-ppt-skill-main/SKILL.md':
+          '---\nname: html-ppt\ndescription: Classroom slides.\n---\n# Deck\nUse cards.',
+        'html-ppt-skill-main/examples/demo/SKILL.md': '---\nname: nested\n---\n# Nested',
+        'html-ppt-skill-main/references/scenario-routing.md': 'Pick a classroom scene.',
+      }),
+    ])
+    expect(result.name).toBe('html-ppt')
+    expect(result.guidance).toContain('Classroom slides.')
+    expect(result.guidance).toContain('Use cards.')
+  })
+
   it('imports only the selected skill’s references and Luobo presets from an archive', async () => {
     const file = zip({
       'luobo-ppt-main/SKILL.md': '---\nname: luobo-ppt\n---\n# 萝卜 PPT',

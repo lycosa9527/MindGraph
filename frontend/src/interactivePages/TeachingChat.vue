@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onScopeDispose, ref, watch } from 'vue'
 
 import {
   ArrowUp,
   BookMarked,
   Bot,
+  Cable,
   Check,
-  CircleHelp,
-  Columns2,
   FileText,
   GitFork,
+  Info,
   Library,
   LoaderCircle,
   PanelsTopLeft,
@@ -22,22 +22,37 @@ import {
 
 import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
+import { CANVAS_LLM_MENU, canonicalCanvasLlmModel } from '@/config/canvasLlmMenu'
+import { authFetch } from '@/utils/api'
 
+import AgentOutcome from './AgentOutcome.vue'
+import AgentThinking from './AgentThinking.vue'
+import ComposerPlus from './ComposerPlus.vue'
 import PublicationLink from './PublicationLink.vue'
 import TeachingModelSelect from './TeachingModelSelect.vue'
+import WorkspaceWelcome from './WorkspaceWelcome.vue'
+import { readSkill } from './useSkillBrowser'
 import type { WorkspaceSession } from './workspaceSessions'
 import { conversation, revisionTitle, selectedSkills } from './workspaceState'
 
-const props = defineProps<{ session: WorkspaceSession; split: boolean; canPublish: boolean }>()
+const props = defineProps<{
+  session: WorkspaceSession
+  split: boolean
+  canPublish: boolean
+  query?: string
+}>()
 const emit = defineEmits<{
-  pick: [picker: 'market' | 'installed' | 'diagrams']
+  pick: [picker: 'market' | 'installed' | 'diagrams' | 'connectors' | 'connector-market']
   output: [index: number]
+  inspect: []
 }>()
 const { t } = useLanguage()
 const {
   state,
   busy,
+  generationStartedAt,
   problem,
+  error,
   pane,
   title,
   hasInput,
@@ -49,25 +64,81 @@ const {
   toggleSkill,
   submit,
   publish,
+  restore,
   offerSave,
   savedLink,
   cancel,
 } = props.session
-const turns = computed(() => conversation(state.value))
-const inTask = computed(() => props.split || !!turns.value.length)
+const turns = computed(() => {
+  const rows = conversation(state.value).map((turn, index) => ({ ...turn, index }))
+  const term = props.query?.trim().toLocaleLowerCase()
+  if (!term) return rows
+  return rows.filter(({ user, version }) => {
+    const title = version ? revisionTitle(version) : ''
+    return `${user.text} ${title}`.toLocaleLowerCase().includes(term)
+  })
+})
+const running = computed(() => {
+  const { messages } = state.value
+  return busy.value === 'generate' ? messages[messages.length - 1] : undefined
+})
+const compact = computed(() => state.value.messages.length > 0)
+const inTask = computed(() => props.split || compact.value || !!props.query?.trim())
 const draft = computed({
   get: () => (busy.value === 'generate' ? '' : state.value.prompt),
   set: (value: string) => {
     state.value.prompt = value
   },
 })
-const suggestions = { lesson: Presentation, quiz: CircleHelp, compare: Columns2 }
 const prompt = ref<HTMLTextAreaElement>()
 const attachment = ref<HTMLInputElement>()
 const chat = ref<HTMLElement>()
 const selectedFiles = computed(() =>
   state.value.resources.filter((file) => state.value.selection.files.includes(file.id))
 )
+const connectors = ref<{ id: string; name: string }[]>([])
+const selectedIds = computed(() => state.value.selection.skills.map((item) => item.id))
+let connectorRequest: AbortController | undefined
+const lifetime = new AbortController()
+onScopeDispose(() => {
+  lifetime.abort()
+  connectorRequest?.abort()
+})
+
+async function refreshConnectors() {
+  connectorRequest?.abort()
+  const request = new AbortController()
+  connectorRequest = request
+  try {
+    const response = await authFetch('/api/interactive-pages/connectors?limit=8&offset=0', {
+      signal: request.signal,
+    })
+    const body = response.ok ? await response.json() : { items: [] }
+    if (request.signal.aborted) return
+    connectors.value = Array.isArray(body?.items)
+      ? body.items.filter(
+          (item: { id?: string; name?: string }) =>
+            typeof item?.id === 'string' && typeof item?.name === 'string'
+        )
+      : []
+  } catch {
+    if (!request.signal.aborted) connectors.value = []
+  }
+}
+
+async function chooseSkill(id: string) {
+  const current = state.value.packages.find((item) => item.id === id)
+  if (current) {
+    toggleSkill(current)
+    return
+  }
+  try {
+    const skill = await readSkill(lifetime.signal, id)
+    if (!busy.value) toggleSkill(skill)
+  } catch {
+    if (!lifetime.signal.aborted) error.value = t('canvas.web.loadFailed')
+  }
+}
 
 function focusPrompt() {
   void nextTick(() => prompt.value?.focus())
@@ -80,6 +151,7 @@ function scrollToLatest() {
 onMounted(() => {
   focusPrompt()
   scrollToLatest()
+  void refreshConnectors()
 })
 
 watch(savedLink, (receipt) => {
@@ -108,11 +180,28 @@ watch(
 function pickFile() {
   attachment.value?.click()
 }
-defineExpose({ focusPrompt, pickFile })
+defineExpose({ focusPrompt, pickFile, refreshConnectors })
 
 function showDiagram(tab: 'resources' | 'preview') {
   previewDraft.value = true
   pane.value = tab
+  emit('inspect')
+}
+
+function modelLabel(id?: string) {
+  const canonical = id ? canonicalCanvasLlmModel(id) : ''
+  const row = CANVAS_LLM_MENU.find((item) => item.id === canonical)
+  return row ? t(row.labelKey) : ''
+}
+
+function useRevision(index: number, action: 'download' | 'publish') {
+  restore(index)
+  void publish(action)
+}
+
+function showOutputs() {
+  pane.value = 'outputs'
+  emit('inspect')
 }
 
 function shortcut(key: string) {
@@ -137,25 +226,11 @@ function onKey(event: KeyboardEvent) {
 
 <template>
   <main :class="{ start: !inTask, narrow: split }">
-    <div
+    <WorkspaceWelcome
       v-if="!inTask"
-      class="welcome"
-    >
-      <h1><I18nText k="canvas.web.start" /></h1>
-      <div class="suggestions">
-        <button
-          v-for="(icon, key) in suggestions"
-          :key="key"
-          :disabled="!!busy"
-          @click="shortcut(key)"
-        >
-          <component
-            :is="icon"
-            :size="15"
-          /><I18nText :k="`canvas.web.${key}`" />
-        </button>
-      </div>
-    </div>
+      :disabled="!!busy"
+      @choose="shortcut"
+    />
     <div
       v-else
       ref="chat"
@@ -175,9 +250,16 @@ function onKey(event: KeyboardEvent) {
       >
         <GitFork :size="16" /><I18nText k="canvas.web.draft" />
       </button>
+      <p
+        v-if="query?.trim() && !turns.length"
+        class="hint"
+        role="status"
+      >
+        <I18nText k="canvas.web.noChatMatches" />
+      </p>
       <article
-        v-for="({ user, assistant, version }, i) in turns"
-        :key="i"
+        v-for="{ user, assistant, version, index } in turns"
+        :key="index"
         class="turn"
       >
         <div class="bubble">
@@ -200,38 +282,34 @@ function onKey(event: KeyboardEvent) {
         <div class="agent">
           <span class="avatar"><Bot :size="17" /></span>
           <strong><I18nText k="canvas.web.agent.name" /></strong>
-          <ol
-            v-if="assistant.tools.length"
-            class="steps"
+          <AgentThinking
+            :tools="assistant.tools"
+            :started-at="assistant === running ? generationStartedAt : undefined"
+            :elapsed-ms="assistant.elapsedMs"
+          />
+          <p
+            v-if="assistant.tokens && !version?.html"
+            class="usage"
           >
-            <li
-              v-for="tool in assistant.tools"
-              :key="tool"
-            >
-              <CircleHelp
-                v-if="tool === 'mindmate_unavailable'"
-                :size="14"
-              />
-              <Check
-                v-else
-                :size="14"
-              />
-              <I18nText :k="`canvas.web.agent.${tool}`" />
-            </li>
-          </ol>
+            <I18nText
+              k="canvas.web.tokensUsed"
+              :params="{ n: assistant.tokens }"
+            />
+          </p>
           <p
             class="reply"
             :class="{
               failed: assistant.status === 'failed',
-              progress: busy === 'generate' && i === turns.length - 1,
+              progress: assistant === running,
             }"
           >
-            <LoaderCircle
-              v-if="busy === 'generate' && i === turns.length - 1"
-              :size="15"
-              class="spin"
+            <I18nText
+              v-if="assistant.total && assistant === running && assistant.status !== 'ready'"
+              :k="assistant.page ? 'canvas.web.agent.page' : 'canvas.web.agent.planned'"
+              :params="{ n: assistant.page || 0, total: assistant.total }"
             />
             <I18nText
+              v-else
               :k="
                 assistant.status === 'failed'
                   ? 'canvas.web.failed'
@@ -240,13 +318,13 @@ function onKey(event: KeyboardEvent) {
             />
           </p>
           <button
-            v-if="version && assistant.revision !== undefined"
+            v-if="version && assistant.revision !== undefined && !version.html"
             class="revision"
             :aria-current="assistant.revision === state.active"
             :disabled="!!busy"
             @click="emit('output', assistant.revision)"
           >
-            <PanelsTopLeft :size="19" />
+            <PanelsTopLeft :size="16" />
             <span
               >{{ revisionTitle(version)
               }}<small>
@@ -266,6 +344,22 @@ function onKey(event: KeyboardEvent) {
               :size="16"
             />
           </button>
+          <AgentOutcome
+            v-else-if="version?.html && assistant.revision !== undefined"
+            :html="version.html"
+            :title="revisionTitle(version)"
+            :current="assistant.revision === state.active"
+            :disabled="!!busy"
+            :count="state.revisions.length"
+            :model="modelLabel(version.selection.model)"
+            :tokens="assistant.tokens"
+            :can-share="canPublish"
+            @open="emit('output', assistant.revision)"
+            @outputs="showOutputs"
+            @copy-failed="error = t('canvas.share.copyFailed')"
+            @share="useRevision(assistant.revision, 'publish')"
+            @download="useRevision(assistant.revision, 'download')"
+          />
           <template v-if="canPublish && version?.publication">
             <p><I18nText k="canvas.web.saved" /></p>
             <PublicationLink
@@ -305,9 +399,12 @@ function onKey(event: KeyboardEvent) {
         </div>
       </article>
     </div>
-    <div class="composer">
+    <div
+      class="composer"
+      :class="{ compact }"
+    >
       <div
-        v-if="state.source || skills.length || selectedFiles.length"
+        v-if="state.source || skills.length || selectedFiles.length || connectors.length"
         class="chips"
       >
         <span
@@ -340,11 +437,26 @@ function onKey(event: KeyboardEvent) {
           <FileText :size="14" />{{ item.name }}<X :size="13" />
         </button>
         <span
+          v-for="item in connectors"
+          :key="item.id"
+          class="chip connector"
+        >
+          <Cable :size="14" /><span>{{ item.name }}</span>
+          <Check
+            class="loaded"
+            :size="13"
+          />
+        </span>
+        <span
           v-for="(item, i) in skills"
           :key="item.id"
           class="chip skill"
         >
           <Puzzle :size="14" /><span>{{ item.name }}</span>
+          <Check
+            class="loaded"
+            :size="13"
+          />
           <select
             v-if="item.skill.styles.length"
             v-model="state.selection.skills[i].preset"
@@ -372,25 +484,13 @@ function onKey(event: KeyboardEvent) {
         ref="prompt"
         v-model="draft"
         :disabled="!!busy"
-        :placeholder="t(inTask ? 'canvas.web.prompt' : 'canvas.web.intro')"
+        :placeholder="t(compact ? 'canvas.web.prompt' : 'canvas.web.intro')"
         :aria-label="t('canvas.web.intro')"
         maxlength="2000"
-        rows="3"
+        :rows="compact ? 2 : 3"
         @keydown="onKey"
       />
       <div class="tools">
-        <button
-          v-if="!state.revisions.length"
-          :disabled="!!busy"
-          :aria-label="t('canvas.web.addDiagram')"
-          :title="t('canvas.web.addDiagram')"
-          @click="emit('pick', 'diagrams')"
-        >
-          <Library :size="18" /><I18nText
-            class="tool-label"
-            k="canvas.web.addDiagram"
-          />
-        </button>
         <input
           ref="attachment"
           type="file"
@@ -398,55 +498,111 @@ function onKey(event: KeyboardEvent) {
           accept=".txt,.md"
           @change="attachText($event.target as HTMLInputElement)"
         />
-        <button
+        <ComposerPlus
+          v-if="compact"
           :disabled="!!busy"
-          :aria-label="t('canvas.web.attach')"
-          :title="t('canvas.web.textFiles')"
-          @click="attachment?.click()"
-        >
-          <Paperclip :size="17" /><I18nText
-            class="tool-label"
-            k="canvas.web.attach"
-          />
-        </button>
-        <button
-          :disabled="!!busy"
-          :aria-label="t('canvas.web.installed')"
-          :title="t('canvas.web.installed')"
-          @click="emit('pick', 'installed')"
-        >
-          <Puzzle :size="17" /><I18nText
-            class="optional"
-            k="canvas.web.skill"
-          />
-        </button>
-        <TeachingModelSelect
-          :selection="state.selection"
-          :disabled="!!busy"
-          @change="state.selection.model = $event"
+          :diagram="!state.revisions.length"
+          :selected="selectedIds"
+          :connectors="connectors"
+          @diagrams="emit('pick', 'diagrams')"
+          @attach="attachment?.click()"
+          @skill="chooseSkill"
+          @manage="emit('pick', $event)"
         />
-        <button
-          v-if="busy === 'generate'"
-          class="stop"
-          :title="t('common.cancel')"
-          :aria-label="t('common.cancel')"
-          @click="cancel"
-        >
-          <X :size="18" />
-        </button>
-        <button
-          v-else
-          class="primary send"
-          :title="t(state.active >= 0 ? 'canvas.web.revise' : 'canvas.web.generate')"
-          :aria-label="t(state.active >= 0 ? 'canvas.web.revise' : 'canvas.web.generate')"
-          :disabled="!!busy || !hasInput || !!problem"
-          @click="submit(canPublish)"
-        >
-          <ArrowUp :size="19" />
-        </button>
+        <template v-else>
+          <button
+            v-if="!state.revisions.length"
+            :disabled="!!busy"
+            :aria-label="t('canvas.web.addDiagram')"
+            :title="t('canvas.web.addDiagram')"
+            @click="emit('pick', 'diagrams')"
+          >
+            <Library :size="16" /><I18nText
+              class="tool-label"
+              k="canvas.web.addDiagram"
+            />
+          </button>
+          <button
+            :disabled="!!busy"
+            :aria-label="t('canvas.web.attach')"
+            :title="t('canvas.web.textFiles')"
+            @click="attachment?.click()"
+          >
+            <Paperclip :size="16" /><I18nText
+              class="tool-label"
+              k="canvas.web.attach"
+            />
+          </button>
+          <button
+            :disabled="!!busy"
+            :aria-label="t('canvas.web.installed')"
+            :title="t('canvas.web.installed')"
+            @click="emit('pick', 'installed')"
+          >
+            <Puzzle :size="16" /><I18nText
+              class="tool-label"
+              k="canvas.web.skill"
+            />
+            <Check
+              v-if="skills.length"
+              class="loaded"
+              :size="14"
+            />
+          </button>
+          <button
+            :disabled="!!busy"
+            :aria-label="t('canvas.web.connectors')"
+            :title="t('canvas.web.connectors')"
+            @click="emit('pick', 'connectors')"
+          >
+            <Cable :size="16" /><I18nText
+              class="tool-label"
+              k="canvas.web.connectors"
+            />
+            <Check
+              v-if="connectors.length"
+              class="loaded"
+              :size="14"
+            />
+          </button>
+        </template>
+        <div class="submit-group">
+          <TeachingModelSelect
+            :selection="state.selection"
+            :disabled="!!busy"
+            @change="state.selection.model = $event"
+          />
+          <button
+            v-if="busy === 'generate'"
+            class="stop"
+            :title="t('common.cancel')"
+            :aria-label="t('common.cancel')"
+            @click="cancel"
+          >
+            <X :size="18" />
+          </button>
+          <button
+            v-else
+            class="primary send"
+            :title="t(state.active >= 0 ? 'canvas.web.revise' : 'canvas.web.generate')"
+            :aria-label="t(state.active >= 0 ? 'canvas.web.revise' : 'canvas.web.generate')"
+            :disabled="!!busy || !hasInput || !!problem"
+            @click="submit(canPublish)"
+          >
+            <I18nText
+              v-if="!compact"
+              class="send-label"
+              k="canvas.web.generate"
+            />
+            <ArrowUp :size="18" />
+          </button>
+        </div>
       </div>
     </div>
-    <div class="below">
+    <div
+      v-if="!compact"
+      class="below"
+    >
       <button
         :disabled="!!busy"
         @click="emit('pick', 'market')"
@@ -454,14 +610,29 @@ function onKey(event: KeyboardEvent) {
         <Store :size="15" /><I18nText k="canvas.web.market" />
       </button>
       <button
-        v-if="state.source && !inTask"
+        :disabled="!!busy"
+        @click="emit('pick', 'connector-market')"
+      >
+        <Cable :size="15" /><I18nText k="canvas.web.connectorMarket" />
+      </button>
+      <button
+        v-if="state.source"
         :disabled="!!busy"
         @click="showDiagram('preview')"
       >
         <Presentation :size="15" /><I18nText k="canvas.web.draft" />
       </button>
     </div>
-    <p class="hint"><I18nText k="canvas.web.context" /></p>
+    <p
+      v-if="!compact"
+      class="hint"
+    >
+      <Info
+        :size="15"
+        aria-hidden="true"
+      />
+      <I18nText k="canvas.web.generationNotice" />
+    </p>
   </main>
 </template>
 
@@ -471,8 +642,8 @@ function onKey(event: KeyboardEvent) {
 .chat {
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #ced7e6 transparent;
-  gap: 20px;
+  scrollbar-color: #c8d3e2 transparent;
+  gap: 28px;
 }
 .chat:focus-visible {
   outline: 2px solid var(--focus);
@@ -480,7 +651,8 @@ function onKey(event: KeyboardEvent) {
 }
 .bubble {
   background: var(--wash);
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.6;
 }
 .bubble p {
   white-space: pre-wrap;
@@ -508,25 +680,13 @@ function onKey(event: KeyboardEvent) {
   font-size: 14px;
   font-weight: 600;
 }
-.steps {
-  list-style: none;
+.usage {
   color: var(--muted);
-  padding-inline-start: 12px;
-  border-inline-start: 2px solid var(--line);
-  font-size: 13px;
-}
-.steps li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-block: 3px;
-}
-.steps svg {
-  flex-shrink: 0;
-  color: #26745e;
+  font-size: 12px;
 }
 .reply {
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.6;
 }
 .reply.failed {
   color: #a73523;
@@ -551,6 +711,21 @@ function onKey(event: KeyboardEvent) {
 .draft {
   font-size: 13px;
   padding: 7px 12px;
+}
+.hint :deep(.i18n-label) {
+  line-height: 1.55;
+}
+.hint svg {
+  flex: none;
+  margin-top: 3px;
+}
+.loaded {
+  color: #1f8a4c;
+  flex-shrink: 0;
+}
+.chip.connector {
+  color: #1f6b45;
+  background: #eef8f2;
 }
 @media (prefers-reduced-motion: reduce) {
   .spin {

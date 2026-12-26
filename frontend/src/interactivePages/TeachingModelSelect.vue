@@ -111,9 +111,8 @@ function onChange(next: unknown) {
 
 <style scoped>
 .model {
-  margin-inline-start: auto;
   min-width: 0;
-  max-width: min(180px, 40cqw);
+  max-width: min(176px, 38cqi);
   display: flex;
 }
 .model :deep(.el-dropdown) {
@@ -124,15 +123,15 @@ function onChange(next: unknown) {
   align-items: center;
   gap: 7px;
   min-width: 0;
-  min-height: 34px;
+  min-height: 40px;
   padding: 0 10px;
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: #f5f7fa;
-  color: #394961;
+  background: white;
+  color: var(--ink);
   font-family: inherit;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   transition:
     background 0.15s,
@@ -153,7 +152,7 @@ button.model-trigger:hover:not(:disabled),
   border-color: #d4e2fc;
 }
 .model-trigger:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 3px solid var(--ring);
   outline-offset: 2px;
 }
 .model-trigger:disabled {
@@ -168,13 +167,19 @@ button.model-trigger:hover:not(:disabled),
 .model-trigger .open {
   transform: rotate(180deg);
 }
+@container (width < 420px) {
+  .model-trigger {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
 </style>
 
 <style>
 .studio-model-menu.el-popper {
   width: min(272px, calc(100vw - 32px));
   padding: 0;
-  border: 1px solid #e2e7ef;
+  border: 1px solid #dfe6f0;
   border-radius: 14px;
   background: #fff;
   box-shadow:
@@ -195,17 +200,17 @@ button.model-trigger:hover:not(:disabled),
   padding: 9px 11px;
   border-radius: 9px;
   line-height: 1.35;
-  color: #1d293b;
+  color: #152440;
   font-size: 14px;
   font-weight: 600;
 }
 .studio-model-menu .el-dropdown-menu__item:not(.is-disabled):is(:hover, :focus) {
-  background: #f3f6fa;
-  color: #1d293b;
+  background: #f5f7fb;
+  color: #152440;
 }
 .studio-model-menu .el-dropdown-menu__item[aria-current='true']:not(.is-disabled) {
-  background: #eef4ff;
-  color: #2855be;
+  background: #eaf1ff;
+  color: #2055cf;
 }
 .studio-model-menu .model-copy {
   display: grid;
@@ -218,6 +223,6 @@ button.model-trigger:hover:not(:disabled),
 .studio-model-menu small {
   font-size: 12px;
   font-weight: 400;
-  color: #5c697c;
+  color: #556783;
 }
 </style>

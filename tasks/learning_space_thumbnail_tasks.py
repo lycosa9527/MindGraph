@@ -46,7 +46,6 @@ async def _render_submission(submission_id: int, token: str) -> bool:
 @celery_app.task(
     bind=True,
     name="learning_space.render_submit_thumbnail",
-    queue="default",
     max_retries=0,
     soft_time_limit=_SOFT_TIME_LIMIT_SECONDS,
     time_limit=_HARD_TIME_LIMIT_SECONDS,

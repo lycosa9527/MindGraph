@@ -47,6 +47,9 @@ const s = reactive(_raw)
 
 const { seminarUnreadTotal } = useSeminarUnreadSummary()
 const showMindmateHistory = computed(() => !teacherOffline && !s.isLearningSpaceStudent)
+const showTeachingTasks = computed(
+  () => !teacherOffline && s.isAuthenticated && s.authStore.user?.role !== 'student'
+)
 const mindmateUnreadLabel = computed(() => {
   const n = seminarUnreadTotal.value
   if (n <= 0) {
@@ -219,7 +222,7 @@ function openMyLibrary(): void {
         }"
       >
         <I18nTooltip
-          v-if="s.isAuthenticated && s.authStore.user?.role !== 'student'"
+          v-if="showTeachingTasks"
           k="canvas.web.workspace"
           primary-only
           placement="right"
@@ -737,6 +740,7 @@ function openMyLibrary(): void {
     <SidebarRecentHistory
       v-if="!s.isCollapsed"
       :show-mindmate="showMindmateHistory"
+      :show-tasks="showTeachingTasks"
     />
   </div>
 </template>

@@ -14,7 +14,7 @@ from typing import Optional, Dict, Any, List, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from models.common import CANVAS_LLM_MODEL_KEYS
+from models.common import CANVAS_LLM_MODEL_KEYS, canonical_canvas_llm_model
 from services.utils.ai_content_level import is_valid_ai_content_level
 from utils.prompt_output_languages import is_prompt_output_language
 
@@ -25,7 +25,7 @@ def _canvas_llm_models(value: Optional[List[str]]) -> Optional[List[str]]:
         return value
     resolved: List[str] = []
     for item in value:
-        key = str(item).strip().lower()
+        key = canonical_canvas_llm_model(str(item).strip().lower())
         if key in CANVAS_LLM_MODEL_KEYS and key not in resolved:
             resolved.append(key)
     return resolved or None

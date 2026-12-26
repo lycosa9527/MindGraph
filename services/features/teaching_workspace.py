@@ -23,6 +23,7 @@ from services.utils.error_types import COS_SDK_ERRORS
 
 logger = logging.getLogger(__name__)
 ITEM_PATTERN = r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+SKILL_ENV_BYTES = 64 * 1024
 LOCAL_ROOT = Path.home() / ".mindgraph" / "teaching-workspace"
 _PENDING = ".workspace-pending"
 
@@ -37,7 +38,7 @@ class Summary(BaseModel):
 class Collection[T: Summary]:
     """Define how to read a summary from a record and validate a cached list."""
 
-    name: Literal["tasks", "skills"]
+    name: Literal["tasks", "skills", "connectors"]
     summary_bytes: int
     summarize: Callable[[bytes], T]
     schema: TypeAdapter[list[T]]
@@ -75,6 +76,7 @@ class WorkspaceFiles:
     """Select a storage backend once for this authenticated account and request."""
 
     def __init__(self, owner_id: int) -> None:
+        self.owner_id = int(owner_id)
         self.local = is_development_environment()
         self.root = LOCAL_ROOT / str(owner_id)
         self.prefix = f"{cos_env_root()}/teaching-workspace/{owner_id}"
@@ -82,13 +84,13 @@ class WorkspaceFiles:
             raise OSError("Private workspace storage unavailable")
 
     @contextmanager
-    def writing(self, collection: Collection) -> Iterator[None]:
+    def writing(self, collection: Collection | Literal["secrets"]) -> Iterator[None]:
         """Serialize local read/check/write across workers; COS uses a DB advisory lock."""
         if not self.local:
             yield
             return
         self.root.mkdir(parents=True, mode=0o700, exist_ok=True)
-        folder = self.root / collection.name
+        folder = self.root / (collection.name if isinstance(collection, Collection) else collection)
         folder.mkdir(mode=0o700, exist_ok=True)
         descriptor = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
         try:
@@ -99,10 +101,12 @@ class WorkspaceFiles:
         finally:
             os.close(descriptor)
 
-    def _ids(self, collection: Collection) -> Iterator[str]:
+    def record_ids(self, collection: Collection) -> Iterator[str]:
         """Only enumerate canonical direct children, never other accounts or temporary files."""
         if self.local:
             folder = self.root / collection.name
+            if not folder.is_dir():
+                return
             names = (entry.name for entry in folder.iterdir() if entry.is_file())
         else:
             prefix = f"{self.prefix}/{collection.name}/"
@@ -170,7 +174,7 @@ class WorkspaceFiles:
             except ValidationError:
                 logger.warning("Rebuilding malformed teaching workspace %s index", collection.name)
         items: list[T] = []
-        for key in self._ids(collection):
+        for key in self.record_ids(collection):
             try:
                 item = self.summary(collection, key)
             except ValueError:
@@ -188,6 +192,34 @@ class WorkspaceFiles:
             if not cached:
                 self._publish(collection, items)
             return items
+
+    def package_path(self, item_id: str) -> str:
+        """Original skill archives sit beside the inert JSON record."""
+        if not re.fullmatch(ITEM_PATTERN, item_id):
+            raise ValueError("Invalid workspace ID")
+        return f"skills/{item_id}.zip"
+
+    def read_package(self, item_id: str, limit: int) -> bytes | None:
+        """Read one stored skill archive for this account only."""
+        return self._read(self.package_path(item_id), limit)
+
+    def write_package(self, item_id: str, data: bytes) -> None:
+        """Store a private skill archive. JSON listing ignores the zip suffix."""
+        if self.local:
+            (self.root / "skills").mkdir(mode=0o700, exist_ok=True)
+        self._write(self.package_path(item_id), data, "application/zip")
+
+    def delete_package(self, item_id: str) -> None:
+        """Drop the archive when the skill is uninstalled."""
+        self._delete(self.package_path(item_id))
+
+    def read_skill_env(self) -> bytes | None:
+        """Read the sealed account skill-environment map."""
+        return self._read("secrets/env.sealed", SKILL_ENV_BYTES)
+
+    def write_skill_env(self, data: bytes) -> None:
+        """Store the sealed account skill-environment map."""
+        self._write("secrets/env.sealed", data, "application/json")
 
     def replace[T: Summary](self, collection: Collection[T], item_id: str, data: bytes | None) -> None:
         """Replace or delete under the caller's lock, after checking the current revision.

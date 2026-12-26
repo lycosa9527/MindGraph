@@ -8,7 +8,7 @@ import { type PageSource, type PlayerData, themes } from './deck'
 import { makeHandout } from './handout'
 import { type Publication, isPublication, libraryReply } from './librarySave'
 import { pageFile } from './pageHtml'
-import { generatePage } from './pageStream'
+import { SkillEnvRequired, generatePage } from './pageStream'
 import type { PlayerPosition } from './player'
 import { teachingPlanModel } from './teachingModel'
 import { type SavedTask, createWorkspacePersistence } from './workspacePersistence'
@@ -32,10 +32,11 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
   const state = ref(snapshot)
   const lifetime = new AbortController()
   const busy = ref<
-    'generate' | 'open' | 'save' | 'delete' | 'download' | 'publish' | 'attach' | ''
+    'prepare' | 'generate' | 'open' | 'save' | 'delete' | 'download' | 'publish' | 'attach' | ''
   >('')
   const error = ref(interrupted ? t('canvas.web.interrupted') : '')
   const success = ref('')
+  const pendingSkillEnv = ref<string[]>([])
   const savedLink = ref<Publication>()
   const previewDraft = ref(
     snapshot.active === -1 && !!snapshot.source && snapshot.revisions.length > 0
@@ -110,6 +111,7 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
     }
   })
   let generation: AbortController | undefined
+  const generationStartedAt = ref<number>()
   const downloads = new Map<string, number>()
   const hasDraft = computed(
     () =>
@@ -229,13 +231,22 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
     }
   }
 
+  function finishTiming(assistant: AssistantMessage) {
+    if (generationStartedAt.value === undefined) return
+    assistant.elapsedMs = Math.round(performance.now() - generationStartedAt.value)
+    generationStartedAt.value = undefined
+  }
+
   function cancel() {
     if (!generation || busy.value !== 'generate') return
     generation.abort()
     generation = undefined
     const { messages } = state.value
     const last = messages[messages.length - 1]
-    if (last?.role === 'assistant' && last.revision === undefined) last.status = 'stopped'
+    if (last?.role === 'assistant' && last.revision === undefined) {
+      last.status = 'stopped'
+      finishTiming(last)
+    }
     delete state.value.pendingGeneration
     // Let the single writer clear the marker even if the preparation PUT is still in flight.
     void flushDraft()
@@ -247,7 +258,8 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
     const plan = buildPlanRequest(
       state.value,
       promptLanguage.value,
-      teachingPlanModel(state.value.selection.model)
+      teachingPlanModel(state.value.selection.model),
+      persistence.taskId.value
     )
     if (plan.outline.length > 20000) {
       error.value = t('canvas.web.invalidResource')
@@ -255,7 +267,33 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
     }
     error.value = ''
     success.value = ''
+    if (plan.skill_ids.length) {
+      busy.value = 'prepare'
+      try {
+        const needed = await authFetch(
+          `/api/interactive-pages/skill-env/needed?skill_ids=${plan.skill_ids.join(',')}`,
+          { signal: lifetime.signal }
+        )
+        if (!needed.ok) throw new Error('Skill lookup failed')
+        const { missing } = await needed.json()
+        lifetime.signal.throwIfAborted()
+        if (!Array.isArray(missing) || !missing.every((name) => typeof name === 'string' && name)) {
+          throw new Error('Invalid skill requirements')
+        }
+        if (missing.length) {
+          pendingSkillEnv.value = missing
+          return
+        }
+      } catch {
+        if (!lifetime.signal.aborted) error.value = t('canvas.web.loadFailed')
+        return
+      } finally {
+        busy.value = ''
+      }
+    }
+    pendingSkillEnv.value = []
     busy.value = 'generate'
+    generationStartedAt.value = performance.now()
     const controller = new AbortController()
     generation = controller
     const { signal } = controller
@@ -285,13 +323,18 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
       const result = await generatePage(plan, signal, (step) => {
         if (generation !== controller || signal.aborted) return
         if ('status' in step) assistant.status = step.status
-        else if (!assistant.tools.includes(step.tool)) assistant.tools.push(step.tool)
+        else if ('page' in step) {
+          assistant.page = step.page
+          assistant.total = step.total
+        } else if (!assistant.tools.includes(step.tool)) assistant.tools.push(step.tool)
       })
       if (signal.aborted) return
       const s = state.value
       if (!s.source && !s.topic) s.topic = plan.instruction || result.title
+      if (result.tokens) assistant.tokens = result.tokens
       s.revisions.push({
-        ...result,
+        html: result.html,
+        title: result.title,
         request: plan.instruction,
         parent,
         selection,
@@ -301,13 +344,17 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
       assistant.status = 'ready'
       if (s.prompt === prompt) s.prompt = ''
       pane.value = 'preview'
-    } catch {
+    } catch (cause) {
       if (!signal.aborted) {
         assistant.status = 'failed'
-        error.value = t('canvas.web.failed')
+        if (cause instanceof SkillEnvRequired) {
+          pendingSkillEnv.value = cause.missing
+          state.value.messages.splice(-2)
+        } else error.value = t('canvas.web.failed')
       }
     } finally {
       if (generation === controller && !lifetime.signal.aborted) {
+        finishTiming(assistant)
         busy.value = 'save'
         delete state.value.pendingGeneration
         if (prepared) await flushDraft()
@@ -406,8 +453,10 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
     playback,
     current,
     busy,
+    generationStartedAt,
     error,
     success,
+    pendingSkillEnv,
     savedLink,
     offerSave,
     dirty,

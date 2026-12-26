@@ -35,7 +35,6 @@ _TASK_ERRORS = (
 @celery_app.task(
     bind=True,
     name="zhihui.run_diagram_lesson",
-    queue="default",
     max_retries=0,
     soft_time_limit=_SOFT_TIME_LIMIT_SECONDS,
     time_limit=_HARD_TIME_LIMIT_SECONDS,

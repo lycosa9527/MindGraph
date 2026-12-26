@@ -79,7 +79,7 @@ class ClientManager:
                 )
                 self._clients["qwen3.8-flash"] = QwenClient(
                     "classification",
-                    pinned_dashscope_model=config.QWEN_FLASH_MODEL,
+                    pinned_dashscope_model=lambda: config.QWEN_FLASH_MODEL,
                 )
                 self._clients["qwen3.7-plus"] = QwenClient(
                     "generation",
@@ -87,7 +87,7 @@ class ClientManager:
                 )
                 self._clients["qwen3-max"] = QwenClient(
                     "generation",
-                    pinned_dashscope_model=config.QWEN_MAX_MODEL,
+                    pinned_dashscope_model=lambda: config.QWEN_MAX_MODEL,
                 )
 
                 # Initialize other LLM clients
@@ -104,6 +104,8 @@ class ClientManager:
                 # Doubao 1.5 uses the Volcengine endpoint. Canvas Doubao uses DOUBAO_MODEL.
                 self._clients["ark-deepseek"] = VolcengineClient("ark-deepseek")
                 self._clients["ark-kimi"] = VolcengineClient("ark-kimi")
+                # Without balancing, GLM must still use Ark, not DashScope's Kimi.
+                self._clients["glm"] = self._clients["ark-kimi"]
                 self._clients["ark-doubao"] = VolcengineClient("ark-doubao")
                 # Map logical 'doubao' to 'ark-doubao' for consistency
                 self._clients["doubao"] = self._clients["ark-doubao"]

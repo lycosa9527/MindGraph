@@ -8,11 +8,23 @@ import { authFetch } from '@/utils/api'
 
 import type { PageSource } from './deck'
 import { createTeachingWorkspace } from './useTeachingWorkspace'
-import { type SavedTask, readTask, tasksUrl } from './workspacePersistence'
+import {
+  type SavedTask,
+  notifyTeachingTasksChanged,
+  readTask,
+  tasksUrl,
+} from './workspacePersistence'
 import type { TaskEntry } from './workspaceState'
 
 const recent = 'recent'
 const maxIdle = 4
+
+type RemovalResult =
+  | 'removed'
+  | 'cancelled'
+  | 'canvas.web.running'
+  | 'canvas.web.deleteConflict'
+  | 'canvas.web.loadFailed'
 
 function makeSession(source: PageSource | null, saved?: SavedTask) {
   // Scope belongs to this task, not whichever route first requested it.
@@ -75,6 +87,7 @@ export const useTeachingWorkspaceStore = defineStore('teachingWorkspace', () => 
   const deletions = new Map<string, Promise<Response>>()
   const historyQuery = ref('')
   const historyScroll = ref(0)
+  const pendingOpen = ref('')
   let pointers = bookmarks(owner.value)
   let loading: AbortController | undefined
   let account = new AbortController()
@@ -97,6 +110,7 @@ export const useTeachingWorkspaceStore = defineStore('teachingWorkspace', () => 
     loading?.abort()
     deletions.clear()
     for (const session of entries) drop(session)
+    pendingOpen.value = ''
     historyQuery.value = ''
     historyScroll.value = 0
     context = recent
@@ -219,7 +233,7 @@ export const useTeachingWorkspaceStore = defineStore('teachingWorkspace', () => 
     loading?.abort()
     for (const pending of placeholders) drop(pending)
     context = key ?? recent
-    if (context === recent) {
+    if (context === recent && !pendingOpen.value) {
       // A failed first save has no history entry. Recover an unbound page draft
       // before following a more recent canvas binding.
       const bound = new Set(bindings.values())
@@ -231,8 +245,11 @@ export const useTeachingWorkspaceStore = defineStore('teachingWorkspace', () => 
         return
       }
     }
-    const id = pointers.read(context)
-    const cached = bindings.get(context) ?? (id ? find(id) : undefined)
+    const requested = context === recent ? pendingOpen.value : ''
+    if (requested) pendingOpen.value = ''
+    const id = requested || pointers.read(context)
+    const bound = requested ? undefined : bindings.get(context)
+    const cached = bound ?? (id ? find(id) : undefined)
     const taskId = cached?.current.value?.id ?? id
     if (cached && !(taskId && deletions.has(taskId))) {
       activate(cached)
@@ -276,7 +293,7 @@ export const useTeachingWorkspaceStore = defineStore('teachingWorkspace', () => 
     if (from?.dirty.value) drop(from)
   }
 
-  async function open(entry: TaskEntry) {
+  async function open(entry: Pick<TaskEntry, 'id' | 'version'>) {
     const from = active.value
     const started = visit
     if (!from || !(await finishEditing(from, started)) || started !== visit) return
@@ -302,40 +319,50 @@ export const useTeachingWorkspaceStore = defineStore('teachingWorkspace', () => 
   async function remove(entry: TaskEntry, snapshot?: () => PageSource | null) {
     const from = active.value
     if (!from || from.busy.value) return false
-    const target = find(entry.id)
-    if (deletions.has(entry.id) || (target && protectedSession(target))) {
-      from.error.value = t('canvas.web.running')
-      return false
-    }
     if (!window.confirm(t('canvas.web.removeTask', { name: entry.title }))) return false
+    const result = await removeConfirmed(entry, snapshot)
+    if (result === 'removed') return true
+    if (result !== 'cancelled') from.error.value = t(result)
+    return false
+  }
+
+  /** Both history menus share the account lifetime, deletion lock and session cleanup. */
+  async function removeConfirmed(
+    entry: Pick<TaskEntry, 'id' | 'version'>,
+    snapshot?: () => PageSource | null
+  ): Promise<RemovalResult> {
+    const from = active.value
+    const target = find(entry.id)
+    if (!owner.value) return 'cancelled'
+    if (from?.busy.value || deletions.has(entry.id) || (target && protectedSession(target))) {
+      return 'canvas.web.running'
+    }
     const signal = account.signal
-    from.busy.value = 'delete'
+    if (from) from.busy.value = 'delete'
     try {
-      const deletion = authFetch(`${tasksUrl}/${entry.id}?version=${entry.version}`, {
-        method: 'DELETE',
-        signal,
-      })
+      const deletion = authFetch(
+        `${tasksUrl}/${encodeURIComponent(entry.id)}?version=${entry.version}`,
+        { method: 'DELETE', signal }
+      )
       deletions.set(entry.id, deletion)
       const result = await deletion
-      if (signal.aborted) return false
-      if (result.status === 409) {
-        from.error.value = t('canvas.web.deleteConflict')
-        return false
-      }
+      if (signal.aborted) return 'cancelled'
+      if (result.status === 409) return 'canvas.web.deleteConflict'
       if (!result.ok) throw new Error('Delete failed')
       for (const [key, session] of bindings) {
         if (session === target) pointers.write(key)
       }
+      if (pointers.read(recent) === entry.id) pointers.write(recent)
       pointers.write(`view:${entry.id}`)
       if (target) drop(target)
-      if (from === target && !active.value) create(snapshot?.() ?? null)
-      return true
+      if (target && from === target && !active.value) create(snapshot?.() ?? null)
+      notifyTeachingTasksChanged()
+      return 'removed'
     } catch {
-      if (!signal.aborted) from.error.value = t('canvas.web.loadFailed')
-      return false
+      return signal.aborted ? 'cancelled' : 'canvas.web.loadFailed'
     } finally {
       if (!signal.aborted) deletions.delete(entry.id)
-      from.busy.value = ''
+      if (from) from.busy.value = ''
     }
   }
 
@@ -363,5 +390,22 @@ export const useTeachingWorkspaceStore = defineStore('teachingWorkspace', () => 
     window.removeEventListener('beforeunload', onUnload)
     document.removeEventListener('visibilitychange', onHidden)
   })
-  return { owner, active, historyQuery, historyScroll, enter, adopt, start, open, remove }
+  function requestOpen(id: string) {
+    pendingOpen.value = id
+  }
+
+  return {
+    owner,
+    active,
+    historyQuery,
+    historyScroll,
+    pendingOpen,
+    enter,
+    adopt,
+    start,
+    open,
+    remove,
+    removeConfirmed,
+    requestOpen,
+  }
 })

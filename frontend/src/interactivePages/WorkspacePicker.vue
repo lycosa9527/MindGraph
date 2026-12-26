@@ -14,6 +14,7 @@ import {
   Trash2,
   X,
 } from '@lucide/vue'
+import { zipSync } from 'fflate'
 
 import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
@@ -269,8 +270,44 @@ function choose(id: string) {
   })
 }
 
-async function install(signal: AbortSignal, skill: ImportedSkill, entry?: CatalogEntry) {
-  const catalog = entry && { slug: entry.slug, publisher: entry.publisher, version: entry.version }
+async function storePackage(signal: AbortSignal, id: string, archive?: Uint8Array) {
+  const body = new FormData()
+  if (archive) {
+    body.append(
+      'file',
+      new Blob([new Uint8Array(archive)], { type: 'application/zip' }),
+      'skill.zip'
+    )
+  }
+  await skillApi(signal, `skills/${encodeURIComponent(id)}/package`, { method: 'PUT', body })
+}
+
+async function archiveOf(files: File[]) {
+  if (files.length === 1 && /\.zip$/i.test(files[0].name) && !files[0].webkitRelativePath) {
+    return new Uint8Array(await files[0].arrayBuffer())
+  }
+  if (files.length === 1 && /\.md$/i.test(files[0].name) && !files[0].webkitRelativePath) {
+    return undefined
+  }
+  const entries: Record<string, Uint8Array> = {}
+  for (const file of files) {
+    entries[file.webkitRelativePath || file.name] = new Uint8Array(await file.arrayBuffer())
+  }
+  return zipSync(entries)
+}
+
+async function install(
+  signal: AbortSignal,
+  skill: ImportedSkill,
+  entry?: CatalogEntry,
+  archive?: Uint8Array
+) {
+  const catalog = entry && {
+    slug: entry.slug,
+    publisher: entry.publisher,
+    version: entry.version,
+    namespace: entry.namespace,
+  }
   const item: InstalledSkill = {
     id: crypto.randomUUID(),
     name: skill.name,
@@ -280,6 +317,9 @@ async function install(signal: AbortSignal, skill: ImportedSkill, entry?: Catalo
     method: 'PUT',
     body: JSON.stringify({ name: item.name, skill: item.skill }),
   })
+  signal.throwIfAborted()
+  if (entry) await storePackage(signal, item.id)
+  else if (archive) await storePackage(signal, item.id, archive)
   signal.throwIfAborted()
   switchTab('installed')
   if (canSelect(item.id)) emit('select', item)
@@ -292,13 +332,15 @@ function upload(event: Event) {
   if (!files.length) return
   void run(async (signal) => {
     let skill: ImportedSkill
+    let archive: Uint8Array | undefined
     try {
       skill = await importPresentationSkill(files, signal)
+      archive = await archiveOf(files)
     } catch {
       if (!signal.aborted) error.value = t('canvas.web.invalidSkill')
       return
     }
-    await install(signal, skill)
+    await install(signal, skill, undefined, archive)
   }, 'editor.saveFailed')
 }
 
@@ -369,7 +411,10 @@ function remove(item: SkillSummary) {
         <X :size="18" />
       </button>
     </header>
-    <form @submit.prevent="search">
+    <form
+      class="search"
+      @submit.prevent="search"
+    >
       <Search :size="16" />
       <input
         v-model="query"
@@ -532,158 +577,19 @@ function remove(item: SkillSummary) {
   </dialog>
 </template>
 
+<style scoped src="./workspaceDialog.css"></style>
+
 <style scoped>
 .picker {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  width: min(620px, 94vw);
-  max-height: 84dvh;
   min-height: min(420px, 75dvh);
-  padding: 20px;
-  border: 0;
-  border-radius: 16px;
-  color: #202838;
-  box-shadow: 0 24px 72px #101f4333;
-  background: white;
-  font: 14px/1.5 system-ui;
-}
-.picker[open] {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.picker::backdrop {
-  background: #14203b50;
-  backdrop-filter: blur(3px);
-}
-header,
-form,
-.imports,
-.row,
-button,
-[role='status'] {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.imports {
-  flex-wrap: wrap;
-}
-.imports button {
-  border: 1px solid #dde4ef;
-  padding-inline: 12px;
-  font-size: 13px;
-}
-header button {
-  font-weight: 600;
-  color: #57657b;
-}
-form {
-  border: 1px solid #d6dcea;
-  border-radius: 10px;
-  padding: 5px 10px;
-}
-form:focus-within {
-  border-color: #92afe8;
-  box-shadow: 0 0 0 3px #edf3ff;
-}
-input[type='search'] {
-  flex: 1;
-  min-width: 0;
-  background: white;
-  border: 0;
-  outline: 0;
-  padding: 6px 0;
-}
-button {
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  border: 0;
-  border-radius: 9px;
-  min-height: 36px;
-  padding: 8px;
-  text-align: start;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition:
-    background 140ms,
-    color 140ms;
-}
-button:focus-visible {
-  outline: 2px solid #2855be;
-  outline-offset: -2px;
-}
-svg {
-  flex: none;
-}
-button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-button:hover:not(:disabled),
-header button[aria-pressed='true'] {
-  background: #edf3ff;
-  color: #2455b8;
-}
-.install,
-form button {
-  background: #2855be;
-  color: white;
-  font-size: 13px;
-  font-weight: 550;
-  padding: 7px 12px;
-}
-.install:hover:not(:disabled),
-form button:hover:not(:disabled) {
-  background: #2046a0;
-  color: white;
-}
-.delete {
-  color: #6a778b;
-}
-.delete:hover:not(:disabled) {
-  background: #fff0ef;
-  color: #b93232;
-}
-.close {
-  margin-inline-start: auto;
 }
 .load-more {
   margin-inline: auto;
-  color: #2455b8;
-}
-p,
-small {
-  color: #5f6d80;
-  font-size: 13px;
-}
-[role='alert'] {
-  color: #ad3425;
-}
-.results {
-  min-height: 72px;
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-.results > p,
-[role='status'] {
-  text-align: center;
-  justify-content: center;
-  padding: 32px 12px;
-}
-.row {
-  width: 100%;
-  border: 1px solid #e4e9f1;
-  border-radius: 12px;
-  margin-bottom: 8px;
-  padding: 6px 10px;
-  overflow-wrap: anywhere;
+  color: var(--focus);
 }
 button.row {
   padding: 12px 14px;
-  gap: 12px;
+  justify-content: start;
 }
 .row:has(.install) {
   padding: 14px;
@@ -692,9 +598,9 @@ button.row {
   border-color: #cbdaee;
 }
 .row.selected {
-  border-color: #b4cbf6;
-  background: #f3f7ff;
-  color: #244fa9;
+  border-color: var(--focus);
+  background: var(--wash);
+  color: var(--focus);
 }
 .indicator {
   display: grid;
@@ -706,35 +612,19 @@ button.row {
   border-radius: 5px;
 }
 .selected .indicator {
-  background: #2855be;
-  border-color: #2855be;
+  background: var(--focus);
+  border-color: var(--focus);
   color: white;
 }
 .name {
   flex: 1;
   min-width: 0;
+  justify-content: start;
   gap: 12px;
 }
 .name p {
   margin-top: 7px;
   line-height: 1.6;
-}
-small {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
-}
-@media (max-width: 480px) {
-  .picker {
-    padding: 14px;
-  }
-  .row:has(.install) {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .install {
-    justify-content: center;
-  }
 }
 .spin {
   animation: spin 1s linear infinite;

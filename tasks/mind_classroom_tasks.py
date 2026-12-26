@@ -135,7 +135,6 @@ def _run_named_task(
 @celery_app.task(
     bind=True,
     name="mind_classroom.run_script",
-    queue="default",
     max_retries=0,
     soft_time_limit=_SCRIPT_SOFT,
     time_limit=_SCRIPT_HARD,
@@ -156,7 +155,6 @@ def run_script_task(self, job_id: str) -> bool:
 @celery_app.task(
     bind=True,
     name="mind_classroom.run_slides",
-    queue="default",
     max_retries=0,
     soft_time_limit=_SLIDE_SOFT,
     time_limit=_SLIDE_HARD,

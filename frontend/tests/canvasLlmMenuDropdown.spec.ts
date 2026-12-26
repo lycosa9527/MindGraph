@@ -14,7 +14,7 @@ vi.mock('@/utils/apiClient', () => ({
       express: 'deepseek-v4.1-flash',
       'qwen3.8-flash': 'qwen3.8-flash',
       'qwen3-max': 'qwen3.8-max',
-      kimi: 'glm-5-3-flash',
+      glm: 'glm-5-3-flash',
       doubao21: 'doubao-seed-2-1-turbo',
     },
   })),

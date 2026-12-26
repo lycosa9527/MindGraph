@@ -5,6 +5,7 @@ import { authFetch } from '@/utils/api'
 import { type TaskEntry, type WorkspaceState, compactState, restoreState } from './workspaceState'
 
 export const tasksUrl = '/api/interactive-pages/tasks'
+export const TEACHING_TASKS_CHANGED = 'mg:teaching-tasks-changed'
 const maxBytes = 5 * 1024 * 1024
 const autosaveMs = 1200
 const retryDelays = [500, 2000]
@@ -13,8 +14,12 @@ export interface SavedTask extends TaskEntry {
   state: WorkspaceState
 }
 
+export function notifyTeachingTasksChanged(): void {
+  window.dispatchEvent(new Event(TEACHING_TASKS_CHANGED))
+}
+
 export async function readTask(id: string, signal: AbortSignal): Promise<SavedTask | null> {
-  const response = await authFetch(`${tasksUrl}/${id}`, { signal })
+  const response = await authFetch(`${tasksUrl}/${encodeURIComponent(id)}`, { signal })
   signal.throwIfAborted()
   if (response.status === 404) return null
   if (!response.ok) throw new Error('Task unavailable')
@@ -51,6 +56,7 @@ export function createWorkspacePersistence(
   const saving = ref(false)
   const problem = ref<'' | 'conflict' | 'tooLarge' | 'saveProblem'>('')
   let id = initial?.id ?? crypto.randomUUID()
+  const taskId = ref(id)
   let edit = 0
   let timer: ReturnType<typeof setTimeout> | undefined
   let writing: Promise<boolean> | undefined
@@ -118,7 +124,7 @@ export function createWorkspacePersistence(
     }
     for (let attempt = 0; !signal.aborted; attempt++) {
       try {
-        const response = await authFetch(`${tasksUrl}/${target}`, {
+        const response = await authFetch(`${tasksUrl}/${encodeURIComponent(target)}`, {
           method: 'PUT',
           body: request.body,
           signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
@@ -132,6 +138,7 @@ export function createWorkspacePersistence(
           // Don't swap the live draft or discard revisions until the fork is committed.
           if (copy) {
             id = target
+            taskId.value = target
             replacing = true
             try {
               state.value = compactState(state.value, copy.currentOnly)
@@ -143,6 +150,7 @@ export function createWorkspacePersistence(
           current.value = saved
           dirty.value = request.edit !== edit
           problem.value = ''
+          notifyTeachingTasksChanged()
           return true
         }
         if (response.status < 500 && response.status !== 408) {
@@ -207,5 +215,5 @@ export function createWorkspacePersistence(
     return writing
   }
 
-  return { current, dirty, saving, problem, flush, saveCopy }
+  return { current, dirty, saving, problem, flush, saveCopy, taskId }
 }

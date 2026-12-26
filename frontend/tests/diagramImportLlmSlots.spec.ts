@@ -50,8 +50,8 @@ describe('loadImportedDiagramSpec', () => {
 
     expect(loaded).toBe(true)
     const llm = useLLMResultsStore()
-    expect(llm.canvasModelChoice).toBe('kimi')
-    expect(llm.getValidResult('kimi')?.spec).toMatchObject({ topic: 'Open' })
+    expect(llm.canvasModelChoice).toBe('glm')
+    expect(llm.getValidResult('glm')?.spec).toMatchObject({ topic: 'Open' })
     expect(llm.getValidResult('express')?.spec).toEqual({ topic: 'express' })
 
     const saved = useDiagramStore().getSpecForSave()

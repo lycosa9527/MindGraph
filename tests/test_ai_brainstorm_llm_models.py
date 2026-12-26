@@ -31,7 +31,8 @@ def test_resolve_batch_llm_models_honors_canvas_menu():
     resolver = getattr(generator, "_resolve_batch_llm_models")
     assert resolver(["qwen3-max"]) == ["qwen3-max"]
     assert resolver(["qwen3.8-flash"]) == ["qwen3.8-flash"]
-    assert resolver(["kimi"]) == ["kimi"]
+    assert resolver(["kimi"]) == ["glm"]
+    assert resolver(["glm"]) == ["glm"]
     assert resolver(["doubao21"]) == ["doubao21"]
 
 
@@ -54,4 +55,4 @@ def test_palette_requests_keep_the_canvas_model() -> None:
             "llm_models": ["Kimi"],
         }
     )
-    assert nxt.llm_models == ["kimi"]
+    assert nxt.llm_models == ["glm"]

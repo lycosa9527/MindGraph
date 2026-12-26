@@ -75,8 +75,12 @@ function selectEntries(entries: Entry[], standalone: boolean) {
   const mains = [...paths.keys()].filter((path) =>
     standalone ? path.endsWith('.md') && !privateFile.test(path) : /(^|\/)skill\.md$/.test(path)
   )
-  if (mains.length !== 1) invalid()
-  const main = mains[0]
+  if (!mains.length) invalid()
+  const depth = (path: string) => path.split('/').length
+  const shallowest = Math.min(...mains.map(depth))
+  const chosen = mains.filter((path) => depth(path) === shallowest)
+  if (chosen.length !== 1) invalid()
+  const main = chosen[0]
   const root = main.slice(0, main.lastIndexOf('/') + 1)
   const references: string[] = []
   const styles: string[] = []
@@ -185,13 +189,14 @@ function parseStyle(text: string, path: string): ImportedStyle {
   return { name, guidance, palette }
 }
 
-// Read only a scalar name; discard other front matter, including any tool configuration.
+// Read scalar name and description. Discard tool configuration and other front matter.
 function markdown(text: string) {
   const header = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(text)
   const name = cleanName(header?.[1].match(/^name:[ \t]*(.+)$/im)?.[1])
+  const description = cleanName(header?.[1].match(/^description:[ \t]*(.+)$/im)?.[1])
   const body = text.slice(header?.[0].length ?? 0).trim()
   if (!body) invalid()
-  return { name, body }
+  return { name, description, body }
 }
 
 export async function importPresentationSkill(
@@ -248,7 +253,7 @@ export async function importPresentationSkill(
     cleanName(selected.get(main)?.name.split(/[/\\]/).pop()?.slice(0, -3))
   if (!name) invalid()
 
-  let guidance = source.body
+  let guidance = source.description ? `${source.description}\n\n${source.body}` : source.body
   for (const path of references) {
     const { body } = markdown(documents.get(path) ?? invalid())
     guidance += `\n\n## ${path}\n${body}`

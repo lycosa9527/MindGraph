@@ -54,7 +54,12 @@ vi.mock('@/composables/mindmate/useSeminarUnreadSummary', () => ({
   useSeminarUnreadSummary: () => ({ seminarUnreadTotal: { value: 0 } }),
 }))
 vi.mock('@/composables/training/useTrainingRemoteSync', () => ({ useTrainingRemoteSync: vi.fn() }))
-vi.mock('@/components/sidebar/SidebarRecentHistory.vue', () => ({ default: () => null }))
+vi.mock('@/components/sidebar/SidebarRecentHistory.vue', () => ({
+  default: {
+    props: ['showTasks'],
+    template: '<div v-if="showTasks" data-task-history />',
+  },
+}))
 vi.mock('@/components/common/I18nTooltip.vue', () => ({
   default: { template: '<div><slot /></div>' },
 }))
@@ -98,6 +103,7 @@ describe('AI Teaching Workspace navigation', () => {
     mountSidebar()
     const button = host.querySelector<HTMLButtonElement>(selector)
     assert.isNotNull(button)
+    expect(host.querySelector('[data-task-history]')).not.toBeNull()
     expect(button.textContent).toContain('canvas.web.workspace')
     expect(button.classList.contains('is-active')).toBe(false)
     button.click()
@@ -123,6 +129,7 @@ describe('AI Teaching Workspace navigation', () => {
     vi.spyOn(teacherRuntime, 'isTeacherOffline').mockReturnValue(true)
     mountSidebar()
     expect(host.querySelector(selector)).toBeNull()
+    expect(host.querySelector('[data-task-history]')).toBeNull()
     expect(teacherRouter.hasRoute('TeachingWorkspace')).toBe(false)
   })
 
@@ -144,7 +151,8 @@ describe('AI Teaching Workspace navigation', () => {
       mobile.value = phone
       mountSidebar()
       expect(host.querySelector(selector)).toBeNull()
-      await router.push('/teaching-workspace')
+      expect(host.querySelector('[data-task-history]')).toBeNull()
+      await router.push('/teaching-workspace/task-1')
       expect(router.currentRoute.value.path).toBe(phone ? '/m/learning-space' : '/learning-space')
     }
   )
@@ -158,6 +166,14 @@ describe('AI Teaching Workspace navigation', () => {
       meta: { requiresAuth: true, layout: 'mobile', titleKey: 'canvas.web.workspace' },
     })
     expect(pathForLockedClientShell('/m/teaching-workspace', 'desktop')).toBe('/teaching-workspace')
+    await router.push('/teaching-workspace/task-1?draft=1#preview')
+    expect(router.currentRoute.value).toMatchObject({
+      fullPath: '/m/teaching-workspace/task-1?draft=1#preview',
+      name: 'MobileTeachingWorkspace',
+    })
+    expect(pathForLockedClientShell('/m/teaching-workspace/task-1', 'desktop')).toBe(
+      '/teaching-workspace/task-1'
+    )
   })
 
   it('offers the mobile hub card only to signed-in non-students', async () => {

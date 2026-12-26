@@ -36,6 +36,9 @@ export function resolveMobileRouteRedirect(
   if (desktopPath.startsWith('/training/')) {
     return '/m'
   }
+  if (desktopPath.startsWith('/teaching-workspace/')) {
+    return `/m${desktopPath}`
+  }
   return MOBILE_ROUTE_MAP[desktopPath] ?? '/m'
 }
 
@@ -78,6 +81,7 @@ export function pathForLockedClientShell(
 ): string | null {
   if (shell === 'desktop') {
     if (!isMobileRoutePath(path)) return null
+    if (path.startsWith('/m/teaching-workspace/')) return path.slice(2)
     return DESKTOP_SHELL_PATHS[path] ?? '/mindmate'
   }
   if (isMobileRoutePath(path) || shouldSkipMobileRouteRedirect(path)) return null

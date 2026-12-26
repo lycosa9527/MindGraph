@@ -24,7 +24,7 @@ from abc import ABC, abstractmethod
 from difflib import SequenceMatcher
 from typing import Any, AsyncGenerator, Dict, List, Optional, Tuple
 
-from models.common import CANVAS_LLM_MODEL_KEYS
+from models.common import CANVAS_LLM_MODEL_KEYS, canonical_canvas_llm_model
 from services.llm import llm_service
 from utils.chinese_language_policy import canonical_generation_language, simplified_chinese_forbidden
 from utils.prompt_locale import is_chinese_prompt_shell_language, output_language_instruction
@@ -85,7 +85,7 @@ class BaseBrainstormGenerator(ABC):
             return self.llm_models.copy()
         resolved: List[str] = []
         for raw in llm_models:
-            key = str(raw).strip().lower()
+            key = canonical_canvas_llm_model(str(raw).strip().lower())
             if key in _PALETTE_LLM_WHITELIST and key not in resolved:
                 resolved.append(key)
         if not resolved:

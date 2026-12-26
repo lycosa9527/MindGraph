@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Recent MindGraph canvases, MindMate chats, and seminars under the sidebar modules.
+ * Recent MindGraph canvases, MindMate chats, seminars, and AI工作坊 tasks under the sidebar modules.
  * Leading marks match My library. Filed items stay in this flat list; filing happens in the library.
  * The title toggles the list. The filter icon narrows by product and diagram type.
  * My library sits just left of that filter.
@@ -26,10 +26,14 @@ import {
   type RecentCategory,
   type RecentHistoryRecord,
   recentCategoryForModulePath,
+  recentHistoryFilter,
   selectRecentHistory,
 } from '@/composables/sidebar/recentHistory'
 import { appSidebarInjectionKey } from '@/composables/sidebar/useAppSidebar'
+import { useRecentTeachingTasks } from '@/composables/sidebar/useRecentTeachingTasks'
 import { useSidebarRecentHistoryActions } from '@/composables/sidebar/useSidebarRecentHistoryActions'
+import { teachingWorkspacePath } from '@/interactivePages/workspaceRoute'
+import { useTeachingWorkspaceStore } from '@/interactivePages/workspaceSessions'
 import { useAuthStore, useMindMateStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import type { DiagramType } from '@/types'
@@ -61,6 +65,7 @@ const RECENT_LIMIT = 12
 
 const props = defineProps<{
   showMindmate: boolean
+  showTasks: boolean
 }>()
 
 const rawSidebar = inject(appSidebarInjectionKey)
@@ -80,6 +85,10 @@ const { data: pinnedData } = usePinnedConversations()
 const { unreadForSession, refreshSeminarUnread } = useSeminarUnreadSummary()
 const seminars = ref<LibrarySeminarRow[]>([])
 const seminarsLoading = ref(false)
+const workspace = useTeachingWorkspaceStore()
+const teachingTasks = useRecentTeachingTasks(
+  computed(() => (props.showTasks ? workspace.owner : ''))
+)
 
 const libraryOpen = computed(() => router.currentRoute.value.path === '/my-library')
 
@@ -141,8 +150,18 @@ const records = computed((): RecentHistoryRecord[] => {
     pinned: Boolean(diagram.is_pinned),
     diagramType: diagram.diagram_type,
   }))
+  const tasks: RecentHistoryRecord[] = props.showTasks
+    ? teachingTasks.tasks.value.map((task) => ({
+        kind: 'task',
+        id: task.id,
+        title: task.title,
+        updatedAt: Date.parse(task.updated_at) || 0,
+        pinned: false,
+        version: task.version,
+      }))
+    : []
   if (!props.showMindmate) {
-    return diagrams
+    return diagrams.concat(tasks)
   }
   const pinnedIds = pinnedData.value?.ids
   const chats: RecentHistoryRecord[] = (conversationsData.value ?? []).map((conversation) => ({
@@ -162,7 +181,7 @@ const records = computed((): RecentHistoryRecord[] => {
       Date.parse(seminar.library_saved_at || seminar.ended_at || seminar.started_at || '') || 0,
     pinned: Boolean(seminar.pinned),
   }))
-  return diagrams.concat(chats, rooms)
+  return diagrams.concat(chats, rooms, tasks)
 })
 
 const filtered = computed(() =>
@@ -175,33 +194,14 @@ const hiddenCount = computed(() => Math.max(0, filtered.value.length - visible.v
 const isLoading = computed(
   () =>
     savedDiagramsStore.isLoading ||
-    (props.showMindmate && (conversationsLoading.value || seminarsLoading.value))
+    (props.showMindmate && (conversationsLoading.value || seminarsLoading.value)) ||
+    (props.showTasks && teachingTasks.loading.value)
 )
 
-function chooseCategory(command: string): void {
-  if (command !== 'all' && command !== 'mindgraph' && command !== 'mindmate') {
-    return
-  }
-  category.value = command
-  if (command === 'mindmate') {
-    diagramType.value = ''
-  }
-  showAll.value = false
-}
-
 function chooseFilter(command: string): void {
-  if (command === 'cat:all' || command === 'cat:mindgraph' || command === 'cat:mindmate') {
-    chooseCategory(command.slice(4))
-    return
-  }
-  if (!command.startsWith('type:')) {
-    return
-  }
-  const nextType = command.slice(5)
-  diagramType.value = nextType === 'all' ? '' : nextType
-  if (diagramType.value && category.value === 'mindmate') {
-    category.value = 'mindgraph'
-  }
+  const next = recentHistoryFilter(category.value, diagramType.value, command)
+  category.value = next.category
+  diagramType.value = next.diagramType
   showAll.value = false
 }
 
@@ -232,6 +232,9 @@ function itemMarkClass(item: RecentHistoryRecord): string {
   if (item.kind === 'conversation') {
     return 'is-conversation'
   }
+  if (item.kind === 'task') {
+    return 'is-task'
+  }
   return 'is-diagram'
 }
 
@@ -254,6 +257,11 @@ function isActive(item: RecentHistoryRecord): boolean {
   if (item.kind === 'seminar') {
     return route.query.saved_seminar === item.id
   }
+  if (item.kind === 'task') {
+    return (
+      route.params.taskId === item.id && recentCategoryForModulePath(route.path) === 'workspace'
+    )
+  }
   return mindMateStore.currentConversationId === item.id
 }
 
@@ -275,6 +283,15 @@ function openItem(item: RecentHistoryRecord): void {
       openSavedMindmateSeminar(item.id)
     }
     void refreshSeminarUnread()
+    return
+  }
+  if (item.kind === 'task') {
+    const path = teachingWorkspacePath(item.id, route.path.startsWith('/m/'))
+    if (route.path !== path) {
+      void router.push(path)
+      return
+    }
+    if (workspace.active?.current.value?.id !== item.id) workspace.requestOpen(item.id)
     return
   }
   openLibraryConversation(item.id, item.title)
@@ -342,6 +359,7 @@ function refreshRecent(): void {
   }
   void savedDiagramsStore.fetchDiagrams(1, 50, { force: true })
   void loadSeminars()
+  void teachingTasks.load()
   void refreshSeminarUnread()
 }
 
@@ -378,41 +396,27 @@ watch(
   (show) => {
     if (show) {
       void loadSeminars()
-    }
-  }
-)
-
-watch(
-  () => props.showMindmate,
-  (show) => {
-    if (!show && category.value === 'mindmate') {
+    } else if (category.value === 'mindmate') {
       category.value = 'all'
     }
   }
 )
 
-function applyModuleHistoryFilter(path: string): void {
-  const next = recentCategoryForModulePath(path)
-  if (next === 'mindmate') {
-    category.value = 'mindmate'
-    diagramType.value = ''
-    showAll.value = false
-    return
+watch(
+  () => props.showTasks,
+  (show) => {
+    if (!show && category.value === 'workspace') {
+      category.value = 'all'
+    }
   }
-  if (next === 'mindgraph') {
-    category.value = 'mindgraph'
-    showAll.value = false
-    return
-  }
-  category.value = 'all'
-  diagramType.value = ''
-  showAll.value = false
-}
+)
 
 watch(
   () => route.path,
   (path) => {
-    applyModuleHistoryFilter(path)
+    category.value = recentCategoryForModulePath(path) ?? 'all'
+    if (category.value !== 'mindgraph') diagramType.value = ''
+    showAll.value = false
   },
   { immediate: true }
 )
@@ -480,6 +484,12 @@ watch(
                 command="cat:mindmate"
               >
                 <I18nText k="sidebar.mindMate" />
+              </ElDropdownItem>
+              <ElDropdownItem
+                v-if="showTasks"
+                command="cat:workspace"
+              >
+                <I18nText k="canvas.web.workspace" />
               </ElDropdownItem>
               <ElDropdownItem
                 divided

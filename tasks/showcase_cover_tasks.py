@@ -99,7 +99,6 @@ def _should_retry(self, snapshot: Optional[dict], reason: Optional[str]) -> bool
 @celery_app.task(
     bind=True,
     name="showcase.generate_cover",
-    queue="default",
     max_retries=_MAX_RETRIES,
     soft_time_limit=_SOFT_TIME_LIMIT_SECONDS,
     time_limit=_HARD_TIME_LIMIT_SECONDS,

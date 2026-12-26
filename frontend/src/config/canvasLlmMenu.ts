@@ -1,6 +1,6 @@
 /**
  * New-canvas model menu. One choice runs at a time. Express stays the default.
- * Legacy deepseek/doubao keys stay valid for saved diagrams and are not listed.
+ * Custom and legacy keys stay valid for saved diagrams and are not listed.
  */
 import type { LlmLogoName } from '@/config/llmLogos'
 
@@ -24,7 +24,8 @@ export function canvasMenuModelLabel(
   live: Readonly<Record<string, string>> | null | undefined,
   fallback: string
 ): string {
-  const name = live?.[id]
+  const slot = canonicalCanvasLlmModel(id)
+  const name = live?.[slot] ?? (slot === 'glm' ? live?.kimi : undefined)
   if (typeof name === 'string' && name.trim()) {
     return canvasMenuModelDisplayName(name.trim())
   }
@@ -51,7 +52,7 @@ export const CANVAS_LLM_MENU: readonly CanvasLlmMenuItem[] = [
     logo: 'qwen',
   },
   {
-    id: 'kimi',
+    id: 'glm',
     labelKey: 'aiModel.menu.kimi',
     modelKey: 'aiModel.menu.kimiModel',
     logo: 'zhipu',
@@ -66,8 +67,13 @@ export const CANVAS_LLM_MENU: readonly CanvasLlmMenuItem[] = [
 
 const MENU_IDS = CANVAS_LLM_MENU.map((item) => item.id)
 
+/** Saved diagrams and older clients still name the GLM Flash slot ``kimi``. */
+export function canonicalCanvasLlmModel(value: string): string {
+  return value === 'kimi' ? 'glm' : value
+}
+
 /** Menu ids plus older canvas keys still stored on diagrams. */
-export const CANVAS_LLM_MODELS = [...MENU_IDS, 'deepseek', 'doubao'] as const
+export const CANVAS_LLM_MODELS = [...MENU_IDS, 'qwen', 'deepseek', 'doubao', 'kimi'] as const
 
 export type CanvasLlmModel = (typeof CANVAS_LLM_MODELS)[number]
 
@@ -82,8 +88,9 @@ export function canvasRunModel(selected: string | null | undefined, customLlm: b
   if (customLlm) {
     return 'qwen'
   }
-  if (selected && CANVAS_LLM_MENU.some((item) => item.id === selected)) {
-    return selected
+  const canonical = selected ? canonicalCanvasLlmModel(selected) : ''
+  if (canonical && CANVAS_LLM_MENU.some((item) => item.id === canonical)) {
+    return canonical
   }
   return 'express'
 }

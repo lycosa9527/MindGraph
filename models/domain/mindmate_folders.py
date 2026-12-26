@@ -71,7 +71,7 @@ class MindmateFolder(Base):
         onupdate=lambda: datetime.now(UTC),
     )
 
-    user: Mapped["User"] = relationship("User", back_populates="mindmate_folders", lazy="selectin")
+    user: Mapped["User"] = relationship("User", back_populates="mindmate_folders", lazy="raise")
     placements: Mapped[list["MindmateConversationFolder"]] = relationship(
         "MindmateConversationFolder",
         back_populates="folder",

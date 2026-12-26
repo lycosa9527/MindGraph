@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.300] - 2026-12-27
+
+> **AI工作坊 now supports multi-page lessons, task links, skill packages and MCP connectors.**
+
+### Added
+
+- **互动网页** — The teaching assistant can plan a lesson, build its pages in order and assemble them into one downloadable HTML file. Each result shows a preview, its model and reported token usage. Expand the single-line 思考过程 timer to see the steps.
+- **技能与连接器** — Import skill folders and packages, provide required environment values, and use declared scripts in an isolated sandbox when available. Browse the ModelScope connector marketplace, add a remote MCP server or import connector JSON.
+- **最近任务** — Reopen a task from the sidebar or a direct link on desktop and mobile. Search a conversation, switch versions and view the selected version’s token count beside Share.
+
+### Changed
+
+- **AI工作坊** — Illustrated lesson starters, a compact follow-up composer and an adaptive conversation width match the Training Center. Closing the preview gives the conversation more room.
+- **模型选择** — The canvas and workspace use the same GLM Flash slot. Existing diagrams using `kimi` still open. Provider tool calls retain their arguments even when the response has no text.
+
+### Fixed
+
+- **任务与生成** — Keep drafts and running tasks across navigation, clear history on account changes and stop duplicate generation requests during skill checks. Interrupted streams release their pending work.
+- **服务启动** — Removed deprecated SQLAlchemy relationship loading, HTTP connector options and redundant Celery queue declarations.
+
+### Deployment
+
+- Keep the workspace COS bucket private and the JWT signing secret consistent across workers. Skill scripts require a supported sandbox runtime; if unavailable, generation falls back to skill instructions.
+
 ## [5.180.299] - 2026-12-26
 
 > **Teachers can open AI工作坊, generate an interactive page from a diagram or a topic, and save it to 我的成果库.**

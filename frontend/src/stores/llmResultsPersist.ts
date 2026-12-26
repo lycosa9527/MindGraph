@@ -7,6 +7,7 @@
  * fit is dropped, largest first. The open diagram stays.
  */
 import { SAVE } from '@/config'
+import { canonicalCanvasLlmModel } from '@/config/canvasLlmMenu'
 
 import type { LLMResult } from './llmResults'
 
@@ -85,9 +86,11 @@ export function restoredLlmView(saved: SavedLlmResultsPayload): {
 } {
   const menu = typeof saved.selectedModel === 'string' ? saved.selectedModel.trim() : ''
   const explicit = typeof saved.canvasModel === 'string' ? saved.canvasModel.trim() : ''
+  const menuModel = menu ? canonicalCanvasLlmModel(menu) : ''
+  const canvasOwner = explicit ? canonicalCanvasLlmModel(explicit) : menuModel
   return {
-    menuModel: menu || null,
-    canvasOwner: explicit || menu || null,
+    menuModel: menuModel || null,
+    canvasOwner: canvasOwner || null,
   }
 }
 

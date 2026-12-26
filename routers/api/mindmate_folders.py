@@ -8,7 +8,6 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import noload
 
 from config.database import get_async_db
 from models.domain.mindmate_folders import (
@@ -95,7 +94,6 @@ async def list_mindmate_folders(
             count_expr = func.count(MindmateConversationFolder.id)
             result = await db.execute(
                 select(MindmateFolder, count_expr)
-                .options(noload(MindmateFolder.user))
                 .outerjoin(
                     MindmateConversationFolder,
                     MindmateConversationFolder.folder_id == MindmateFolder.id,
@@ -175,9 +173,7 @@ async def update_mindmate_folder(
     await check_endpoint_rate_limit("mindmate_folders", identifier, max_requests=60, window_seconds=60)
 
     result = await db.execute(
-        select(MindmateFolder)
-        .options(noload(MindmateFolder.user))
-        .where(
+        select(MindmateFolder).where(
             MindmateFolder.id == folder_id,
             MindmateFolder.user_id == current_user.id,
         )
@@ -212,9 +208,7 @@ async def delete_mindmate_folder(
     await check_endpoint_rate_limit("mindmate_folders", identifier, max_requests=60, window_seconds=60)
 
     result = await db.execute(
-        select(MindmateFolder)
-        .options(noload(MindmateFolder.user))
-        .where(
+        select(MindmateFolder).where(
             MindmateFolder.id == folder_id,
             MindmateFolder.user_id == current_user.id,
         )
@@ -254,9 +248,7 @@ async def move_mindmate_conversation(
     folder_id = _clean_folder_id(req.folder_id)
     if folder_id is not None:
         folder = await db.scalar(
-            select(MindmateFolder)
-            .options(noload(MindmateFolder.user))
-            .where(
+            select(MindmateFolder).where(
                 MindmateFolder.id == folder_id,
                 MindmateFolder.user_id == current_user.id,
             )

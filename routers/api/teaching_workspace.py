@@ -1,20 +1,42 @@
 """Signed-in task history and immutable style imports under /interactive-pages."""
 
+import asyncio
 import json
 from collections.abc import Awaitable, Callable, Iterator
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
+import httpx2
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    File,
+    HTTPException,
+    Path,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+)
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter, ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from config.database import get_async_db
 from models.domain.auth import User
+from services.features.interactive_page_sandbox import SandboxError, drop_skill_cache, warm_skill_cache
+from services.features.teaching_skill_catalog import CatalogUnavailable, download_runtime
+from services.features.teaching_skill_package import (
+    MAX_SKILL_PACKAGE_BYTES,
+    SkillPackageError,
+    inspect_skill_package,
+)
 from services.features.teaching_workspace import ITEM_PATTERN, Collection, Summary, WorkspaceFiles
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, COS_SDK_ERRORS, SQLAlchemyError
 from utils.auth import get_current_user
+
+from .helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 
 # The interactive_pages parent supplies the prefix and tags.
 router = APIRouter()
@@ -122,20 +144,27 @@ def _workspace(response: Response, user: User = Depends(get_current_user)) -> It
 Files = Annotated[WorkspaceFiles, Depends(_workspace, scope="function")]
 
 
-def _locked(collection: Collection) -> Callable[..., Awaitable[WorkspaceFiles]]:
+async def _lock_workspace(files: WorkspaceFiles, db: AsyncSession, name: str) -> None:
+    """Serialize remote writes across workers until the request transaction ends."""
+    if not files.local:
+        key = func.hashtextextended(f"{files.prefix}/{name}", 0)
+        await db.scalar(select(func.pg_advisory_xact_lock(key)))
+
+
+def locked_workspace(name: str) -> Callable[..., Awaitable[WorkspaceFiles]]:
+    """Build a dependency for a single collection or secret-map transaction."""
+
     # A list can rebuild the same index that two different item writes would update.
     # Keep the transaction open until the synchronous handler finishes its COS operations.
     async def acquire(files: Files, db: AsyncSession = Depends(get_async_db, scope="function")) -> WorkspaceFiles:
-        if not files.local:
-            key = func.hashtextextended(f"{files.prefix}/{collection.name}", 0)
-            await db.scalar(select(func.pg_advisory_xact_lock(key)))
+        await _lock_workspace(files, db, name)
         return files
 
     return acquire
 
 
-LockedTasks = Annotated[WorkspaceFiles, Depends(_locked(_TASKS))]
-LockedSkills = Annotated[WorkspaceFiles, Depends(_locked(_SKILLS))]
+LockedTasks = Annotated[WorkspaceFiles, Depends(locked_workspace(_TASKS.name))]
+LockedSkills = Annotated[WorkspaceFiles, Depends(locked_workspace(_SKILLS.name))]
 
 
 def _encode(data: dict, limit: int, *, sort_keys: bool = False) -> bytes:
@@ -247,8 +276,100 @@ def install_skill(item_id: ItemId, body: SkillWrite, files: LockedSkills) -> Ins
     return item
 
 
+def _store_package(files: WorkspaceFiles, item_id: str, raw: bytes, payload: bytes) -> None:
+    """Commit only if the installation still matches the one selected before download."""
+    with files.writing(_SKILLS):
+        if files.read(_SKILLS, item_id, _SKILL_BYTES) != raw:
+            raise HTTPException(status_code=409, detail="Skill installation changed")
+        existing = files.read_package(item_id, MAX_SKILL_PACKAGE_BYTES)
+        if existing is None:
+            files.write_package(item_id, payload)
+        elif existing != payload:
+            raise HTTPException(status_code=409, detail="Skill package already stored")
+
+
+def _warm_package(files: WorkspaceFiles, item_id: str, payload: bytes) -> None:
+    """Install after the response, outside the collection transaction."""
+    try:
+        warm_skill_cache(files.owner_id, item_id, payload)
+    except (SandboxError, SkillPackageError, OSError):
+        # Guidance remains usable when the isolated install cannot finish.
+        pass
+
+
+@router.put("/skills/{item_id}/package", status_code=204)
+async def store_skill_package(
+    item_id: ItemId,
+    request: Request,
+    files: Files,
+    background: BackgroundTasks,
+    db: AsyncSession = Depends(get_async_db, scope="function"),
+    user: User = Depends(get_current_user),
+    file: UploadFile | None = File(default=None),
+) -> None:
+    """Keep the original archive private so the sandbox can install declared packages."""
+    await check_endpoint_rate_limit(
+        "teaching_skill_package",
+        get_rate_limit_identifier(user, request),
+        max_requests=12,
+        window_seconds=60,
+    )
+    raw = await asyncio.to_thread(files.read, _SKILLS, item_id, _SKILL_BYTES)
+    if raw is None:
+        raise HTTPException(status_code=404, detail="Skill not found")
+    if file is None and await asyncio.to_thread(files.read_package, item_id, 1):
+        return
+    payload = await _package_bytes(file, raw)
+    if payload is None:
+        return
+    try:
+        await asyncio.to_thread(inspect_skill_package, payload)
+    except SkillPackageError as exc:
+        raise HTTPException(status_code=422, detail="Invalid skill package") from exc
+    await _lock_workspace(files, db, _SKILLS.name)
+    await asyncio.to_thread(_store_package, files, item_id, raw, payload)
+    background.add_task(_warm_package, files, item_id, payload)
+
+
 @router.delete("/skills/{item_id}", status_code=204)
 def delete_skill(item_id: ItemId, files: LockedSkills) -> None:
     """Uninstall one bundle from the signed-in account."""
     with files.writing(_SKILLS):
         files.replace(_SKILLS, item_id, None)
+        files.delete_package(item_id)
+    drop_skill_cache(files.owner_id, item_id)
+
+
+async def _package_bytes(file: UploadFile | None, skill_raw: bytes) -> bytes | None:
+    """Use the uploaded archive, or fetch the catalog skill tree for a marketplace install."""
+    if file is not None:
+        payload = await file.read(MAX_SKILL_PACKAGE_BYTES + 1)
+        if len(payload) > MAX_SKILL_PACKAGE_BYTES:
+            raise HTTPException(status_code=413, detail="Skill package too large")
+        return payload
+    item = InstalledSkill.model_validate_json(skill_raw)
+    catalog = item.skill.get("catalog")
+    if not isinstance(catalog, dict):
+        return None
+    slug, version = catalog.get("slug"), catalog.get("version")
+    namespace = catalog.get("namespace")
+    if not isinstance(slug, str) or not isinstance(version, str):
+        return None
+    handle = namespace if isinstance(namespace, str) and namespace else None
+    try:
+        async with (
+            asyncio.timeout(45.0),
+            httpx2.AsyncClient(
+                timeout=httpx2.Timeout(45.0, connect=3.0),
+                headers={"Accept-Encoding": "identity"},
+                follow_redirects=False,
+                trust_env=False,
+            ) as client,
+        ):
+            return await download_runtime(client, slug, version, handle)
+    except (TimeoutError, httpx2.TimeoutException) as exc:
+        raise HTTPException(status_code=504, detail="Skill catalog timed out") from exc
+    except (ValueError, RecursionError) as exc:
+        raise HTTPException(status_code=422, detail="Incompatible skill or version") from exc
+    except (CatalogUnavailable, httpx2.HTTPError, httpx2.InvalidURL, OSError) as exc:
+        raise HTTPException(status_code=502, detail="Skill catalog unavailable") from exc

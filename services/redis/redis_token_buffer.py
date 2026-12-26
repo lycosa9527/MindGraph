@@ -81,7 +81,7 @@ def token_model_display_name(model_alias: str) -> str:
         return config.EXPRESS_MODEL or model_alias
     if model_alias == "deepseek":
         return config.DEEPSEEK_MODEL or model_alias
-    if model_alias == "kimi":
+    if model_alias in ("kimi", "glm"):
         return config.GLM_FLASH_MODEL or model_alias
     if model_alias == "doubao21":
         return config.DOUBAO_MODEL or model_alias

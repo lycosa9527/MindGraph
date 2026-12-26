@@ -8,7 +8,9 @@ import { isTeachingModel } from './teachingModel'
 export interface InstalledSkill {
   id: string
   name: string
-  skill: ImportedSkill & { catalog?: { slug: string; version: string; publisher: string } }
+  skill: ImportedSkill & {
+    catalog?: { slug: string; version: string; publisher: string; namespace?: string }
+  }
 }
 
 export interface TaskEntry {
@@ -49,8 +51,21 @@ export const agentTools = [
   'read_skill',
   'consult_mindmate',
   'mindmate_unavailable',
+  'list_skill_files',
+  'run_skill_script',
+  'read_skill_file',
+  'skill_install_unavailable',
+  'connector_tool',
 ] as const
-export const agentStatuses = ['building', 'revising', 'consulting', 'retrying', 'ready'] as const
+export const agentStatuses = [
+  'building',
+  'revising',
+  'consulting',
+  'planning',
+  'retrying',
+  'installing',
+  'ready',
+] as const
 export type AgentTool = (typeof agentTools)[number]
 export type AgentStatus = (typeof agentStatuses)[number]
 
@@ -64,8 +79,15 @@ export interface AssistantMessage {
   role: 'assistant'
   tools: AgentTool[]
   status: AgentStatus | 'stopped' | 'failed'
+  /** Page-by-page generation progress. Omitted until the planner names the pages. */
+  page?: number
+  total?: number
   /** The HTML lives only in revisions, never in the conversation. */
   revision?: number
+  /** Total tokens spent on this turn. Omitted when the provider reported none. */
+  tokens?: number
+  /** Wall time for this generation, excluding the final draft save. */
+  elapsedMs?: number
 }
 
 export interface WorkspaceState {
@@ -139,7 +161,12 @@ export function contextText(state: WorkspaceState) {
 }
 
 /** Reserve room for every selected skill and its preset within the page request limit. */
-export function buildPlanRequest(state: WorkspaceState, language: string, model = 'qwen3.8-flash') {
+export function buildPlanRequest(
+  state: WorkspaceState,
+  language: string,
+  model = 'qwen3.8-flash',
+  sessionId?: string
+) {
   const skills = selectedSkills(state)
   const budget = Math.floor(23000 / Math.max(1, skills.length))
   const guidance = skills.map(({ skill, style }) => {
@@ -160,6 +187,8 @@ export function buildPlanRequest(state: WorkspaceState, language: string, model 
     outline,
     language,
     skill: guidance.join('\n\n'),
+    skill_ids: skills.map(({ id }) => id),
+    ...(sessionId ? { session_id: sessionId } : {}),
     instruction,
     previous: previous.slice(0, PAGE_HTML_LIMIT),
     has_diagram: !!state.source?.outline.trim(),
@@ -236,7 +265,11 @@ function restoreMessages(state: WorkspaceState) {
       user.parent >= next ||
       !Array.isArray(assistant.tools) ||
       !assistant.tools.every((tool) => agentTools.includes(tool)) ||
-      new Set(assistant.tools).size !== assistant.tools.length
+      new Set(assistant.tools).size !== assistant.tools.length ||
+      (assistant.tokens !== undefined &&
+        (!Number.isSafeInteger(assistant.tokens) || assistant.tokens < 1)) ||
+      (assistant.elapsedMs !== undefined &&
+        (!Number.isSafeInteger(assistant.elapsedMs) || assistant.elapsedMs < 0))
     )
       throw new Error('Invalid workspace message')
     if (assistant.revision !== undefined) {

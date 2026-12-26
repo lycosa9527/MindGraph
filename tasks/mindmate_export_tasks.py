@@ -13,7 +13,7 @@ from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 logger = logging.getLogger(__name__)
 
 
-@celery_app.task(bind=True, name="mindmate_export.run_job", queue="default")
+@celery_app.task(bind=True, name="mindmate_export.run_job")
 def run_mindmate_export_job(self, job_id: int, user_id: int) -> None:
     """Run a MindMate export job asynchronously."""
     logger.info(

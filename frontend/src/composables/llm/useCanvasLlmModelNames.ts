@@ -11,7 +11,7 @@ export const CANVAS_LLM_MODEL_DEFAULTS: Readonly<Record<string, string>> = {
   express: 'deepseek-v4.1-flash',
   'qwen3.8-flash': 'qwen3.8-flash',
   'qwen3-max': 'qwen3.8-max',
-  kimi: 'glm-5-3-flash-260828',
+  glm: 'glm-5-3-flash-260828',
   doubao21: 'doubao-seed-2-1-turbo-260628',
 }
 

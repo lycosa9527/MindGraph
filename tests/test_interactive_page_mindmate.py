@@ -61,6 +61,7 @@ def fixture_studio(monkeypatch: pytest.MonkeyPatch):
     chat = AsyncMock()
     stream = AsyncMock()
     monkeypatch.setattr(interactive_pages, "check_endpoint_rate_limit", AsyncMock())
+    monkeypatch.setattr(interactive_pages, "_prepare_connectors", AsyncMock(return_value=[]))
     monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
     monkeypatch.setattr(interactive_page_mindmate, "mindmate_stream_response", stream)
     return TestClient(app), chat, stream

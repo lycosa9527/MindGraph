@@ -59,6 +59,7 @@ class LLMLoadBalancer:
         "express": "express",
         # Kimi stays on Volcengine. DashScope Moonshot-Kimi-K2-Instruct is 500 RPM / 1,000,000 TPM.
         "kimi": "ark-kimi",
+        "glm": "ark-kimi",
         "doubao": "ark-doubao",  # Volcengine doubao_1.5pro_32k endpoint, not Doubao-Seed-2.0-mini
         # Canvas Doubao: model id from DOUBAO_MODEL, not the 1.5 pro endpoint.
         "doubao21": "ark-doubao21",
@@ -327,9 +328,9 @@ class LLMLoadBalancer:
         # All other models use fixed mapping
         physical = self.FIXED_MODEL_MAP.get(logical_model, logical_model)
 
-        if logical_model == "kimi" and physical != "ark-kimi":
+        if logical_model in ("kimi", "glm") and physical != "ark-kimi":
             logger.warning(
-                "[LoadBalancer] Kimi mapped to %s instead of ark-kimi. Force routing to Volcengine.",
+                "[LoadBalancer] GLM Flash mapped to %s instead of ark-kimi. Force routing to Volcengine.",
                 physical,
             )
             physical = "ark-kimi"

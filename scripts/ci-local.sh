@@ -274,6 +274,7 @@ run_backend() {
     tests/test_showcase_helpers.py \
     tests/test_celery_manager_stale.py \
     tests/services/test_celery_health_check.py \
+    tests/test_startup_deprecations.py \
     tests/test_showcase_create_response.py \
     tests/test_showcase_storage_cos.py \
     tests/test_showcase_withdraw_reason.py \
@@ -293,10 +294,15 @@ run_backend() {
     tests/test_library_course_share_access.py \
     tests/test_library_course_resource_routes.py \
     tests/test_workspace_publication_storage.py \
+    tests/test_ai_brainstorm_llm_models.py tests/test_canvas_express_llm.py \
+    tests/test_llm_request_executor.py tests/test_chat_raw_tool_wire.py \
     tests/test_interactive_pages.py \
     tests/test_interactive_page_mindmate.py \
     tests/test_teaching_workspace.py \
     tests/test_teaching_skill_catalog.py \
+    tests/test_teaching_connector_catalog.py \
+    tests/test_interactive_page_sandbox.py \
+    tests/test_teaching_skill_runtime.py \
     tests/test_local_conversation_fallback.py \
     tests/test_mindmate_folder_style.py \
     tests/test_diagram_spec_size.py \
@@ -409,6 +415,11 @@ run_frontend() {
   log "Vitest (MindSchool)"
   npx vitest run tests/trainingCenter*.spec.ts tests/certification*.spec.ts tests/studioReports.spec.ts
 
+  log "Vitest (model selection and teaching task routes)"
+  npx vitest run tests/canvasLlmMenu.spec.ts tests/canvasLlmMenuDropdown.spec.ts \
+    tests/resolveDiagramLlmModel.spec.ts tests/kittyLlmModelSync.spec.ts \
+    tests/llmExportWatermark.spec.ts tests/teachingWorkspaceRoutes.spec.ts
+
   log "Vitest (diagram layout and live canvas editing)"
   npx vitest run tests/mindMapBranchAsDiagramSpec.spec.ts tests/mindMapLayoutOverrides.spec.ts \
     tests/thinkingMapLayoutKnobs.spec.ts tests/thinkingMapLayoutOverrides.spec.ts \
@@ -500,7 +511,7 @@ run_frontend() {
     tests/teacherBootPage.spec.ts \
     tests/interactivePage.spec.ts tests/interactivePageLifecycle.spec.ts \
     tests/interactivePageSkillImport.spec.ts tests/interactivePageStream.spec.ts \
-    tests/interactivePageStudio.spec.ts tests/teachingSkillPicker.spec.ts \
+    tests/interactivePageStudio.spec.ts tests/teachingSkillPicker.spec.ts tests/workspaceConnectors.spec.ts \
     tests/teachingWorkspaceNavigation.spec.ts tests/settingsWorkbuddyPlugin.spec.ts \
     tests/workbuddyCanvasCommands.spec.ts tests/workbuddyCanvasAck.spec.ts tests/workbuddyDiagramSpecific.spec.ts \
     tests/mindMateActiveThread.spec.ts \

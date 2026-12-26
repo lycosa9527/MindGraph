@@ -64,11 +64,11 @@ class DiagramFolder(Base):
         onupdate=lambda: datetime.now(UTC),
     )
 
-    user: Mapped["User"] = relationship("User", back_populates="diagram_folders", lazy="selectin")
+    user: Mapped["User"] = relationship("User", back_populates="diagram_folders", lazy="raise")
     diagrams: Mapped[list["Diagram"]] = relationship(
         "Diagram",
         back_populates="folder",
-        lazy="selectin",
+        lazy="raise",
     )
 
     __table_args__ = (Index("ix_diagram_folders_user_sort", "user_id", "sort_order"),)

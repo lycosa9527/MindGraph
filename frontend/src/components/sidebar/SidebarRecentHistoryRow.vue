@@ -7,7 +7,16 @@ import { computed, ref } from 'vue'
 
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
 
-import { Edit3, LogOut, MoreHorizontal, Pin, Power, Share2, Trash2 } from '@lucide/vue'
+import {
+  Edit3,
+  LogOut,
+  MoreHorizontal,
+  PanelsTopLeft,
+  Pin,
+  Power,
+  Share2,
+  Trash2,
+} from '@lucide/vue'
 
 import ConversationSparkleIcon from '@/components/library/ConversationSparkleIcon.vue'
 import DiagramPreviewSvg from '@/components/mindgraph/DiagramPreviewSvg.vue'
@@ -47,6 +56,9 @@ const menuKind = computed(() => {
   if (props.item.kind === 'seminar') {
     return props.seminarOwned ? 'manage' : 'none'
   }
+  if (props.item.kind === 'task') {
+    return 'task'
+  }
   return 'manage'
 })
 
@@ -78,6 +90,10 @@ function onMenuCommand(command: string): void {
         class="sidebar-recent-mode"
         >{{ props.modeLabel }}</span
       >
+      <PanelsTopLeft
+        v-else-if="props.item.kind === 'task'"
+        :size="16"
+      />
       <DiagramPreviewSvg
         v-else
         :type="props.diagramType"
@@ -107,7 +123,7 @@ function onMenuCommand(command: string): void {
       <button
         type="button"
         class="sidebar-recent-more-btn"
-        :aria-label="t('sidebar.actions.rename')"
+        :aria-label="t(menuKind === 'task' ? 'sidebar.actions.delete' : 'sidebar.actions.rename')"
         @click.stop
       >
         <MoreHorizontal :size="16" />
@@ -134,6 +150,18 @@ function onMenuCommand(command: string): void {
                 class="sidebar-recent-menu-icon"
               />
               <I18nText k="mindmate.collabLeaveSeminar" />
+            </ElDropdownItem>
+          </template>
+          <template v-else-if="menuKind === 'task'">
+            <ElDropdownItem
+              divided
+              command="delete"
+            >
+              <Trash2
+                :size="14"
+                class="sidebar-recent-menu-icon"
+              />
+              <I18nText k="sidebar.actions.delete" />
             </ElDropdownItem>
           </template>
           <template v-else>
@@ -239,6 +267,10 @@ function onMenuCommand(command: string): void {
 
 .sidebar-recent-mark.is-conversation {
   color: #ec4899;
+}
+
+.sidebar-recent-mark.is-task {
+  color: #2855be;
 }
 
 .sidebar-recent-mark.is-seminar-org {

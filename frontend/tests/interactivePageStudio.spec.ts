@@ -1,4 +1,5 @@
 import { createApp, h, nextTick, ref } from 'vue'
+import { createMemoryHistory, createRouter } from 'vue-router'
 
 import { createPinia, disposePinia } from 'pinia'
 
@@ -92,6 +93,7 @@ const api = vi.mocked(authFetch)
 const publish = vi.mocked(saveLibraryCourseResource)
 let app: ReturnType<typeof createApp> | undefined
 let pinia: ReturnType<typeof createPinia>
+let router: ReturnType<typeof createRouter>
 const visible = ref(true)
 const owner = ref(7)
 const canvasTitle = ref('Solar system')
@@ -119,7 +121,12 @@ async function mount(modal = false) {
           })
         : h(TeachingWorkspacePage),
   })
-  app.use(pinia).mount(document.body.appendChild(document.createElement('div')))
+  app
+    .use(pinia)
+    .use(router)
+    .mount(document.body.appendChild(document.createElement('div')))
+  await router.push('/teaching-workspace')
+  await router.isReady()
   await nextTick()
 }
 
@@ -158,6 +165,15 @@ function snapshots() {
 
 beforeEach(() => {
   pinia = createPinia()
+  router = createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      {
+        path: '/teaching-workspace/:taskId?',
+        component: TeachingWorkspacePage,
+      },
+    ],
+  })
   owner.value = 7
   canvasTitle.value = 'Solar system'
   sessionStorage.clear()
@@ -210,6 +226,13 @@ beforeEach(() => {
     }
     if (route === 'skills' || route.startsWith('skills?'))
       return Response.json({ items: installed, total: installed.length })
+    if (route.startsWith('skill-env'))
+      return Response.json({ required: [], missing: [], saved: [] })
+    if (route === 'connectors' || route.startsWith('connectors?'))
+      return Response.json({ items: [], total: 0 })
+    if (route === 'connectors/catalog' || route.startsWith('connectors/catalog?'))
+      return Response.json({ items: [] })
+    if (route.endsWith('/package')) return new Response(null, { status: 204 })
     if (route.startsWith('skills/')) {
       const skill = { ...JSON.parse(String(options?.body)), id: route.split('/')[1] }
       installed.push(skill)
@@ -302,6 +325,7 @@ describe('AI Teaching Workspace', () => {
   it('autosaves edits without blocking typing or allowing overlapping versions', async () => {
     vi.useFakeTimers()
     await mount()
+    await nextTick()
     const first = Promise.withResolvers<Response>()
     api.mockReturnValueOnce(first.promise)
     await input('first draft')
@@ -311,7 +335,10 @@ describe('AI Teaching Workspace', () => {
     await input('second draft')
     await vi.advanceTimersByTimeAsync(1500)
     expect(snapshots()).toHaveLength(1)
-    const id = api.mock.calls[0][0].split('/').pop()
+    const id = api.mock.calls
+      .find(([url]) => url.includes('/tasks/'))?.[0]
+      .split('/')
+      .pop()
     api.mockResolvedValueOnce(Response.json({ id, version: 2, title: 'second draft' }))
     first.resolve(Response.json({ id, version: 1, title: 'first draft' }))
     await vi.advanceTimersByTimeAsync(10)
@@ -323,7 +350,7 @@ describe('AI Teaching Workspace', () => {
     expect(requests()).toHaveLength(0)
   })
 
-  it('flushes unsent edits on close, keeps the draft on reopen and filters dated history', async () => {
+  it('flushes unsent edits on close and keeps the draft on reopen', async () => {
     await mount(true)
     await input('Start with a question')
     click('.close-workspace')
@@ -332,14 +359,7 @@ describe('AI Teaching Workspace', () => {
     visible.value = true
     await nextTick()
     expect(document.querySelector('textarea')?.value).toBe('Start with a question')
-    click('[aria-label="canvas.web.recent"]')
-    await vi.waitFor(() =>
-      expect(document.querySelector('.task-link time')?.textContent).toContain('2026')
-    )
-    await input('not in the list', '.history-search input')
-    expect(document.querySelector('.history')?.textContent).toContain('canvas.web.noMatches')
-    await input('SOLAR', '.history-search input')
-    expect(document.querySelectorAll('.task-link')).toHaveLength(1)
+    expect(document.querySelector('[aria-label="canvas.web.recent"]')).toBeNull()
     expect(snapshots()).toHaveLength(1)
   })
 
@@ -347,7 +367,7 @@ describe('AI Teaching Workspace', () => {
     await mount(true)
     expect(document.querySelector('.chip')?.textContent).toContain('Solar system')
     expect(document.querySelector('.preview')).toBeNull()
-    expect(api).not.toHaveBeenCalled()
+    expect(requests()).toHaveLength(0)
     click('[aria-label="canvas.web.installed"]')
     await vi.waitFor(() =>
       expect(document.querySelector('.picker .imports button:enabled')).toBeTruthy()
@@ -383,7 +403,7 @@ describe('AI Teaching Workspace', () => {
       'express',
       'qwen3.8-flash',
       'qwen3-max',
-      'kimi',
+      'glm',
       'doubao21',
     ])
     expect(options[0].getAttribute('aria-current')).toBe('true')
@@ -392,7 +412,11 @@ describe('AI Teaching Workspace', () => {
     await nextTick()
     expect(model?.getAttribute('data-llm')).toBe('qwen3-max')
     click('.send')
+    // A second click can arrive before Vue has rendered the disabled state.
+    click('.send')
     await vi.waitFor(() => expect(previewTitle()).toBe(plan.title))
+    expect(api.mock.calls.filter(([url]) => url.includes('/skill-env/needed'))).toHaveLength(1)
+    expect(requests()).toHaveLength(1)
     expect(requests()[0]).toMatchObject({
       language: 'en',
       instruction: 'Ask the class',
@@ -406,13 +430,8 @@ describe('AI Teaching Workspace', () => {
 
     await mount()
     expect(document.querySelector('.chip')?.textContent).toContain('Solar system')
-    click('[aria-label="canvas.web.recent"]')
-    await vi.waitFor(() =>
-      expect(document.querySelector('.task-link')?.textContent).toContain('Solar system')
-    )
-    click('.task-link')
-    await vi.waitFor(() => expect(document.querySelector('.history')).toBeNull())
-    expect(previewTitle()).toBe(plan.title)
+    expect(document.querySelector('[aria-label="canvas.web.recent"]')).toBeNull()
+    await vi.waitFor(() => expect(previewTitle()).toBe(plan.title))
     expect(document.querySelectorAll('.skill')).toHaveLength(2)
     await input('Ask a second question')
     click('.send')
@@ -440,12 +459,79 @@ describe('AI Teaching Workspace', () => {
     expect(document.querySelectorAll('.skill')).toHaveLength(2)
   })
 
-  it('starts with a topic alone and exports standalone interactive HTML without a canvas template', async () => {
+  it('adds a starter to the draft without submitting or replacing the topic', async () => {
+    await mount()
+    await input('Mars')
+    click('.suggestions .quiz')
+    await nextTick()
+    const prompt = document.querySelector('textarea')
+    expect(prompt?.value).toContain('Mars\n')
+    expect(prompt?.value).toContain('canvas.web.quizPrompt')
+    expect(document.activeElement).toBe(prompt)
+    expect(requests()).toHaveLength(0)
+  })
+
+  it('shows an empty search result and restores the conversation when search closes', async () => {
     await mount()
     await input('Teach Mars')
     click('.send')
     await vi.waitFor(() => expect(previewTitle()).toBe(plan.title))
+    expect(document.querySelectorAll('.close-preview')).toHaveLength(1)
+    click('.preview-exit')
+    await nextTick()
+    const trigger = '[aria-label="canvas.web.searchChat"].icon-action'
+    click(trigger)
+    await nextTick()
+    await input('xyz-not-found', '.chat-search input')
+    expect(document.querySelector('.welcome')).toBeNull()
+    expect(document.querySelector('.chat')?.textContent).toContain('canvas.web.noChatMatches')
+    click(trigger)
+    await nextTick()
+    expect(document.querySelector('.turn')?.textContent).toContain('Teach Mars')
+    expect(document.querySelector('.chat-search')).toBeNull()
+  })
+
+  it('starts with a topic alone and exports standalone interactive HTML without a canvas template', async () => {
+    await mount()
+    expect(document.querySelector('.below')?.textContent).toContain('canvas.web.market')
+    expect(document.querySelector('main > .hint')?.textContent).toContain(
+      'canvas.web.generationNotice'
+    )
+    expect(document.querySelector('.plus-trigger')).toBeNull()
+    await input('Teach Mars')
+    click('.send')
+    await vi.waitFor(() => expect(previewTitle()).toBe(plan.title))
+    expect(document.querySelector('.preview-exit')).toBeTruthy()
+    click('.preview-exit')
+    await nextTick()
+    expect(document.querySelector('.inspector')).toBeNull()
+    expect(document.querySelector('textarea')).toBeTruthy()
+    click('.turn .revision')
+    await nextTick()
+    expect(previewTitle()).toBe(plan.title)
     expect(requests()[0].outline).toBe('Teach Mars')
+    expect(document.querySelector('.turn .revision')?.textContent).toContain(plan.title)
+    expect(document.querySelector('.outputs-link')?.textContent).toContain('canvas.web.viewOutputs')
+    expect(document.querySelector('.thinking-toggle')?.textContent).toContain('canvas.web.thinking')
+    expect(document.querySelector('.steps')).toBeNull()
+    click('.thinking-toggle')
+    await nextTick()
+    expect(document.querySelector('.steps')?.textContent).toContain('canvas.web.agent.read_prompt')
+    expect(document.querySelector('.plus-trigger')).toBeTruthy()
+    expect(document.querySelector('.below')).toBeNull()
+    expect(document.querySelector('main > .hint')).toBeNull()
+    expect(document.querySelector('[aria-label="canvas.web.attach"]')).toBeNull()
+    click('.plus-trigger')
+    await nextTick()
+    expect(document.querySelector('.plus-menu')?.textContent).toContain('canvas.web.attach')
+    expect(document.querySelector('.plus-menu')?.textContent).toContain('canvas.web.skill')
+    expect(document.querySelector('.plus-menu')?.textContent).toContain('canvas.web.connectors')
+    click('.plus-menu [data-item="skills"]')
+    await vi.waitFor(() => expect(document.querySelector('.plus-flyout')).toBeTruthy())
+    click('.plus-flyout [data-manage="skills"]')
+    await vi.waitFor(() => expect(document.querySelector('.picker')).toBeTruthy())
+    click('.picker .close')
+    await nextTick()
     click('.actions .primary')
     await vi.waitFor(() => expect(publish).toHaveBeenCalledOnce())
     const html = await publish.mock.calls[0][0].file.text()
@@ -464,6 +550,8 @@ describe('AI Teaching Workspace', () => {
     )
     expect(requests()).toHaveLength(0)
     expect(document.querySelector('textarea')?.value).toBe('Explain Mars')
+    expect(document.querySelector('.work.split')).toBeNull()
+    expect(document.querySelector('.welcome')).toBeTruthy()
     click('.problem button')
     await vi.waitFor(() => expect(document.querySelector('.save-task.saved')).toBeTruthy())
     expect(api.mock.calls[0][0]).not.toBe(api.mock.calls[1][0])
@@ -471,6 +559,7 @@ describe('AI Teaching Workspace', () => {
   })
 
   it('hands a running task to the full page without aborting, replaying, or fetching a stale draft', async () => {
+    const clock = vi.spyOn(performance, 'now').mockReturnValue(1000)
     const response = Promise.withResolvers<Response>()
     await mount(true)
     const handler = api.getMockImplementation()
@@ -482,13 +571,18 @@ describe('AI Teaching Workspace', () => {
     click('.send')
     await vi.waitFor(() => expect(requests()).toHaveLength(1))
     const signal = api.mock.calls.find(([url]) => url.endsWith('/page/stream'))?.[1]?.signal
+    clock.mockReturnValue(66000)
     await mount()
     expect(signal?.aborted).toBe(false)
     expect(document.querySelector('.progress')).toBeTruthy()
+    expect(document.querySelector('.elapsed')?.textContent).toContain('01:05')
+    clock.mockReturnValue(69000)
     response.resolve(pageResponse())
     await vi.waitFor(() => expect(previewTitle()).toBe(plan.title))
     expect(requests()).toHaveLength(1)
     expect(snapshots().map((item) => item.version)).toEqual([0, 1])
+    expect(snapshots()[1].state.messages[1].elapsedMs).toBe(68000)
+    expect(document.querySelector('.elapsed')?.textContent).toContain('01:08')
   })
 
   it('restores the saved task and pane across a fresh Pinia without caching lesson content in tab storage', async () => {
@@ -547,7 +641,8 @@ describe('AI Teaching Workspace', () => {
     click('.send')
     await vi.advanceTimersByTimeAsync(700)
     expect(snapshots()[1]).toEqual(snapshots()[0])
-    expect(api.mock.calls[0][0]).toEqual(api.mock.calls[1][0])
+    const saves = api.mock.calls.filter(([url]) => url.includes('/tasks/')).map(([url]) => url)
+    expect(saves[0]).toEqual(saves[1])
     expect(requests()).toHaveLength(1)
   })
 
@@ -580,21 +675,29 @@ describe('AI Teaching Workspace', () => {
     expect(snapshots().map(({ version }) => version)).toEqual([0, 1, 0])
     click('.new-task')
     await vi.waitFor(() => expect(document.querySelector('textarea')?.value).toBe(''))
-    click('.history-trigger')
-    await vi.waitFor(() => expect(document.querySelectorAll('.task-row')).toHaveLength(2))
-    click('.task-link')
+    const store = useTeachingWorkspaceStore(pinia)
+    const writes = [...api.mock.calls]
+      .filter(([path, init]) => String(path).includes('/tasks/') && init?.method === 'PUT')
+      .map(([path, init]) => {
+        const body = JSON.parse(String(init?.body))
+        return {
+          id: String(path).split('/').pop() as string,
+          title: body.title as string,
+          updated_at: '',
+          version: body.version + 1,
+        }
+      })
+    const first = writes.filter((item) => item.title === 'Original').at(-1)
+    const copy = writes.filter((item) => item.title === 'Independent copy').at(-1)
+    if (!first || !copy) throw new Error('Missing saved tasks')
+    await store.open(first)
     await vi.waitFor(() => expect(document.querySelector('textarea')?.value).toBe('Original'))
-    click('.history-trigger')
-    await vi.waitFor(() => expect(document.querySelector('.selected .delete')).toBeTruthy())
     vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
-    click('.selected .delete')
-    await nextTick()
+    expect(await store.remove(first)).toBe(false)
     expect(api.mock.calls.some(([, init]) => init?.method === 'DELETE')).toBe(false)
-    click('.selected .delete')
+    expect(await store.remove(first)).toBe(true)
     await vi.waitFor(() => expect(document.querySelector('textarea')?.value).toBe(''))
-    click('.history-trigger')
-    await vi.waitFor(() => expect(document.querySelectorAll('.task-row')).toHaveLength(1))
-    click('.task-link')
+    await store.open(copy)
     await vi.waitFor(() =>
       expect(document.querySelector('textarea')?.value).toBe('Independent copy')
     )
@@ -602,29 +705,26 @@ describe('AI Teaching Workspace', () => {
     expect(snapshots()).toHaveLength(3)
   })
 
-  it('pages history and ignores a stale response after a different search', async () => {
-    const slow = Promise.withResolvers<Response>()
+  it('opens a saved task from the recent-record request', async () => {
     await mount()
-    const task = { id: 'first', title: 'First', updated_at: '', version: 1 }
-    const second = { ...task, id: 'second', title: 'Second' }
-    api.mockResolvedValueOnce(Response.json({ items: [task], total: 2 }))
-    click('.history-trigger')
-    await vi.waitFor(() => expect(document.querySelector('.task-list > button')).toBeTruthy())
-    api.mockResolvedValueOnce(Response.json({ items: [second], total: 2 }))
-    click('.task-list > button')
-    await vi.waitFor(() => expect(document.querySelectorAll('.task-link')).toHaveLength(2))
-    expect(api.mock.calls[1][0]).toContain('offset=1')
-    vi.useFakeTimers()
-    api.mockReturnValueOnce(slow.promise)
-    await input('First', '.history-search input')
-    await vi.advanceTimersByTimeAsync(250)
-    api.mockResolvedValueOnce(Response.json({ items: [second], total: 1 }))
-    await input('Second', '.history-search input')
-    await vi.advanceTimersByTimeAsync(250)
-    expect(api.mock.calls[2][1]?.signal?.aborted).toBe(true)
-    slow.resolve(Response.json({ items: [task], total: 1 }))
-    await vi.advanceTimersByTimeAsync(1)
-    expect(document.querySelector('.task-link')?.textContent).toContain('Second')
+    await input('Saved workshop')
+    click('.save-task')
+    await vi.waitFor(() => expect(document.querySelector('.save-task.saved')).toBeTruthy())
+    const id = String(
+      api.mock.calls.find(
+        ([path, init]) => String(path).includes('/tasks/') && init?.method === 'PUT'
+      )?.[0]
+    )
+      .split('/')
+      .pop() as string
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe(`/teaching-workspace/${id}`))
+    click('.new-task')
+    await vi.waitFor(() => expect(document.querySelector('textarea')?.value).toBe(''))
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe('/teaching-workspace'))
+    const store = useTeachingWorkspaceStore(pinia)
+    store.requestOpen(id)
+    await vi.waitFor(() => expect(document.querySelector('textarea')?.value).toBe('Saved workshop'))
+    await vi.waitFor(() => expect(router.currentRoute.value.path).toBe(`/teaching-workspace/${id}`))
   })
 
   it('distinguishes first save from a library teardown and isolates the running diagram', async () => {
@@ -731,7 +831,8 @@ describe('AI Teaching Workspace', () => {
     await vi.waitFor(() =>
       expect(document.querySelector('.problem')?.textContent).toContain('canvas.web.tooLarge')
     )
-    expect(api).not.toHaveBeenCalled()
+    expect(requests()).toHaveLength(0)
+    expect(snapshots()).toHaveLength(0)
     expect(session.state.value.revisions).toHaveLength(2)
     expect(compactState({ ...session.state.value, active: -1 }, true).revisions).toMatchObject([
       { request: 'second', parent: -1 },
@@ -752,7 +853,11 @@ describe('AI Teaching Workspace', () => {
     await mount()
     const handler = api.getMockImplementation()
     if (!handler) throw new Error('Missing API mock')
-    const revised = { title: 'Venus', html: '<html><title>Venus</title><body>Venus</body></html>' }
+    const revised = {
+      title: 'Venus',
+      html: '<html><title>Venus</title><body>Venus</body></html>',
+      tokens: 12345,
+    }
     api.mockImplementation((url, init) =>
       url.endsWith('/page/stream') && JSON.parse(String(init?.body)).instruction === 'Compare'
         ? Promise.resolve(pageResponse(revised))
@@ -764,16 +869,29 @@ describe('AI Teaching Workspace', () => {
     await input('Compare')
     click('.send')
     await vi.waitFor(() => expect(previewTitle()).toBe(revised.title))
+    expect(document.querySelector('.top .token-usage')?.getAttribute('title')).toBe('12,345')
+    expect(
+      document
+        .querySelector('.turn:last-child .share-usage button + .token-usage')
+        ?.getAttribute('title')
+    ).toBe('12,345')
     click('.turn .revision')
     await nextTick()
     expect(previewTitle()).toBe(page.title)
+    expect(document.querySelector('.top .token-usage')?.getAttribute('title')).toBe('—')
     await input('Quiz')
     click('.send')
     await vi.waitFor(() => expect(document.querySelectorAll('.turn .revision')).toHaveLength(3))
     expect(requests().map(({ previous }) => previous)).toEqual(['', page.html, page.html])
     expect(snapshots().pop().state.messages.slice(-2)).toEqual([
       { role: 'user', text: 'Quiz', parent: 0 },
-      { role: 'assistant', tools: ['read_prompt'], status: 'ready', revision: 2 },
+      {
+        role: 'assistant',
+        tools: ['read_prompt'],
+        status: 'ready',
+        revision: 2,
+        elapsedMs: expect.any(Number),
+      },
     ])
     expect(document.querySelector('.turn:last-child .revision')?.getAttribute('aria-current')).toBe(
       'true'

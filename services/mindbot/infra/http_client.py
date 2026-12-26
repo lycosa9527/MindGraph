@@ -118,7 +118,6 @@ def get_dingtalk_api_session() -> aiohttp.ClientSession:
             limit_per_host=60,
             ttl_dns_cache=300,
             keepalive_timeout=30,
-            enable_cleanup_closed=True,
         )
         _MindbotHttpSessions.dingtalk = aiohttp.ClientSession(connector=connector)
         logger.debug("[MindBot] dingtalk_api_session created")
@@ -142,7 +141,6 @@ def get_outbound_session() -> aiohttp.ClientSession:
             limit_per_host=30,
             ttl_dns_cache=60,
             keepalive_timeout=20,
-            enable_cleanup_closed=True,
         )
         _MindbotHttpSessions.outbound = aiohttp.ClientSession(connector=connector)
         logger.debug("[MindBot] outbound_session created")
@@ -199,7 +197,6 @@ async def get_pinned_outbound_session(
         limit=20,
         limit_per_host=10,
         keepalive_timeout=30,
-        enable_cleanup_closed=True,
     )
     session = aiohttp.ClientSession(connector=connector)
     _pinned_sessions[key] = session

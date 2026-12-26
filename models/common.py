@@ -37,6 +37,7 @@ class LLMModel(str, Enum):
     DEEPSEEK = "deepseek"
     EXPRESS = "express"
     KIMI = "kimi"
+    GLM = "glm"
     DOUBAO = "doubao"
     QWEN36_FLASH = "qwen3.6-flash"
     QWEN37_PLUS = "qwen3.7-plus"
@@ -53,11 +54,19 @@ CANVAS_LLM_MODEL_KEYS = frozenset(
         LLMModel.DEEPSEEK.value,
         LLMModel.DOUBAO.value,
         LLMModel.KIMI.value,
+        LLMModel.GLM.value,
         LLMModel.QWEN38_FLASH.value,
         LLMModel.QWEN3_MAX.value,
         LLMModel.DOUBAO21.value,
     }
 )
+
+
+def canonical_canvas_llm_model(value: str) -> str:
+    """Saved diagrams and older clients still name the GLM Flash slot ``kimi``."""
+    if value == LLMModel.KIMI.value:
+        return LLMModel.GLM.value
+    return value
 
 
 class Language(str, Enum):

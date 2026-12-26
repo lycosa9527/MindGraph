@@ -6,7 +6,7 @@ from typing import Any
 
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import noload
+from sqlalchemy.orm import raiseload
 
 from models.domain.learning_space import LearningAssignment, LearningSubmission
 from services.learning_space.thumbnail_backfill import (
@@ -97,7 +97,7 @@ async def _assignment_page(db: AsyncSession, offset: int) -> list[LearningAssign
         select(LearningAssignment)
         .where(ASSIGNMENT_THUMBNAIL_OPEN)
         .order_by(LearningAssignment.id.asc())
-        .options(noload(LearningAssignment.learning_class))
+        .options(raiseload(LearningAssignment.learning_class))
         .offset(offset)
         .limit(THUMBNAIL_BATCH_LIMIT)
     )
@@ -136,8 +136,8 @@ async def _load_submission_window(db: AsyncSession, skip: set[str]) -> list[Lear
         stmt = stmt.where(LearningSubmission.id.notin_(tuple(skipped)))
     rows = await db.execute(
         stmt.options(
-            noload(LearningSubmission.assignment),
-            noload(LearningSubmission.student),
+            raiseload(LearningSubmission.assignment),
+            raiseload(LearningSubmission.student),
         ).limit(THUMBNAIL_BATCH_LIMIT)
     )
     return list(rows.scalars().all())

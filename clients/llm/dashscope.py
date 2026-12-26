@@ -15,7 +15,7 @@ Proprietary License
 
 import json
 import logging
-from typing import Any, AsyncGenerator, Dict, List, Optional, Union
+from typing import Any, AsyncGenerator, Callable, Dict, List, Optional, Union
 
 import httpx2
 
@@ -23,6 +23,7 @@ from clients.llm.http_client_manager import get_httpx_manager
 from clients.llm.openai_extra_body import hoist_openai_extra_body
 from clients.llm.structured_output import apply_structured_output
 from config.dashscope_urls import build_dashscope_headers
+from config.llm_config import CHAT_TIMEOUT_SECONDS
 from config.settings import config
 from services.infrastructure.http.error_handler import (
     LLMAccessDeniedError,
@@ -33,6 +34,7 @@ from services.infrastructure.http.error_handler import (
 from services.llm.error_parsers.dashscope_error_parser import (
     parse_and_raise_dashscope_error,
 )
+from services.llm.openai_chat_wire import chat_raw_result, take_openai_extras
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -53,7 +55,7 @@ class QwenClient:
         self,
         model_type: str = "classification",
         *,
-        pinned_dashscope_model: Optional[str] = None,
+        pinned_dashscope_model: Optional[Union[str, Callable[[], str]]] = None,
     ):
         """
         Initialize QwenClient with specific model type
@@ -61,19 +63,15 @@ class QwenClient:
         Args:
             model_type (str): 'classification' uses ``QWEN_MODEL_CLASSIFICATION``;
                 'generation' uses ``QWEN_MODEL_GENERATION``
-            pinned_dashscope_model: When set, always send this DashScope model id
-                unless ``dashscope_model`` is passed per request.
+            pinned_dashscope_model: Fixed id or live routing setting, unless
+                ``dashscope_model`` is passed per request.
         """
         self.api_url = config.QWEN_API_URL
         self.api_key = config.QWEN_API_KEY
-        self.timeout = 30  # seconds
-        self.stream_timeout = 120  # Longer timeout for streaming (thinking models)
+        self.timeout = CHAT_TIMEOUT_SECONDS
+        self.stream_timeout = CHAT_TIMEOUT_SECONDS
         self.model_type = model_type
-        self._pinned_dashscope_model = (
-            pinned_dashscope_model.strip()
-            if isinstance(pinned_dashscope_model, str) and pinned_dashscope_model.strip()
-            else None
-        )
+        self._pinned_dashscope_model = pinned_dashscope_model
         # DIVERSITY FIX: Use higher temperature for generation to increase variety
         self.default_temperature = 0.9 if model_type == "generation" else 0.7
 
@@ -82,8 +80,11 @@ class QwenClient:
         dashscope_model = kwargs.pop("dashscope_model", None)
         if isinstance(dashscope_model, str) and dashscope_model.strip():
             return dashscope_model.strip()
-        if self._pinned_dashscope_model:
-            return self._pinned_dashscope_model
+        pinned = self._pinned_dashscope_model
+        if callable(pinned):
+            pinned = pinned()
+        if pinned and pinned.strip():
+            return pinned.strip()
         if self.model_type == "classification":
             return config.QWEN_MODEL_CLASSIFICATION
         return config.QWEN_MODEL_GENERATION
@@ -248,11 +249,7 @@ class QwenClient:
                         "usage": usage,
                     }
                 message = choices[0].get("message", {}) if choices else {}
-                content = message.get("content", "")
-                tool_calls = message.get("tool_calls")
-                result = {"content": content, "usage": usage}
-                if tool_calls:
-                    result["tool_calls"] = tool_calls
+                result = chat_raw_result(message, usage)
                 if choices and logprobs and "logprobs" in choices[0]:
                     result["logprobs"] = choices[0].get("logprobs")
                 return result
@@ -517,8 +514,8 @@ class DeepSeekClient:
         """
         self.api_url = config.QWEN_API_URL  # Dashscope uses same endpoint
         self.api_key = config.QWEN_API_KEY
-        self.timeout = 60  # seconds (DeepSeek R1 can be slower for reasoning)
-        self.stream_timeout = 180  # Longer timeout for streaming (DeepSeek thinking can be slow)
+        self.timeout = CHAT_TIMEOUT_SECONDS
+        self.stream_timeout = CHAT_TIMEOUT_SECONDS
         self.model_id = model_id
         if model_name:
             self.model_name = model_name
@@ -547,10 +544,11 @@ class DeepSeekClient:
             messages: List of message dictionaries with 'role' and 'content'
             temperature: Sampling temperature (0.0 to 1.0), None uses default
             max_tokens: Maximum tokens in response
-            **kwargs: Optional extras (e.g. response_format for JSON mode)
+            **kwargs: Optional extras (tools, tool_choice, response_format)
 
         Returns:
-            Dict with 'content' and 'usage' keys
+            Dict with 'content' and 'usage' keys.
+            If tool_calls are present, includes 'tool_calls' key.
         """
         try:
             # Use instance default if not specified
@@ -561,6 +559,7 @@ class DeepSeekClient:
             payload["messages"] = messages
             payload["temperature"] = temperature
             payload["max_tokens"] = max_tokens
+            payload.update(take_openai_extras(kwargs))
             wire_model = payload.get("model")
             apply_structured_output(
                 payload,
@@ -578,10 +577,11 @@ class DeepSeekClient:
 
             if response.status_code == 200:
                 data = response.json()
-                content = data.get("choices", [{}])[0].get("message", {}).get("content", "")
-                logger.debug("DeepSeek response length: %d chars", len(content))
-                usage = data.get("usage", {})
-                return {"content": content, "usage": usage}
+                choices = data.get("choices", [])
+                message = choices[0].get("message", {}) if choices else {}
+                result = chat_raw_result(message, data.get("usage", {}))
+                logger.debug("DeepSeek response length: %d chars", len(result["content"]))
+                return result
 
             error_text = response.text
             logger.error("DeepSeek API error %d: %s", response.status_code, error_text)
@@ -769,8 +769,8 @@ class KimiClient:
         """Initialize Kimi client"""
         self.api_url = config.QWEN_API_URL  # Dashscope uses same endpoint
         self.api_key = config.QWEN_API_KEY
-        self.timeout = 60  # seconds
-        self.stream_timeout = 180  # Longer timeout for streaming (Kimi K2 thinking)
+        self.timeout = CHAT_TIMEOUT_SECONDS
+        self.stream_timeout = CHAT_TIMEOUT_SECONDS
         self.model_id = "kimi"
         self.model_name = config.KIMI_MODEL
         # DIVERSITY FIX: Higher temperature for Kimi to increase creative variation
@@ -782,6 +782,7 @@ class KimiClient:
         messages: List[Dict],
         temperature: Optional[float] = None,
         max_tokens: int = 2000,
+        **kwargs: Any,
     ) -> Dict[str, Any]:
         """Async chat completion for Kimi"""
         try:
@@ -793,6 +794,13 @@ class KimiClient:
             payload["messages"] = messages
             payload["temperature"] = temperature
             payload["max_tokens"] = max_tokens
+            payload.update(take_openai_extras(kwargs))
+            wire_model = payload.get("model")
+            apply_structured_output(
+                payload,
+                kwargs.pop("response_format", None),
+                model=wire_model if isinstance(wire_model, str) else None,
+            )
 
             headers = _dashscope_headers(self.api_key)
             hoist_openai_extra_body(payload)
@@ -804,10 +812,11 @@ class KimiClient:
 
             if response.status_code == 200:
                 data = response.json()
-                content = data.get("choices", [{}])[0].get("message", {}).get("content", "")
-                logger.debug("Kimi response length: %d chars", len(content))
-                usage = data.get("usage", {})
-                return {"content": content, "usage": usage}
+                choices = data.get("choices", [])
+                message = choices[0].get("message", {}) if choices else {}
+                result = chat_raw_result(message, data.get("usage", {}))
+                logger.debug("Kimi response length: %d chars", len(result["content"]))
+                return result
 
             error_text = response.text
             logger.error("Kimi API error %d: %s", response.status_code, error_text)
@@ -846,9 +855,10 @@ class KimiClient:
         messages: List[Dict],
         temperature: Optional[float] = None,
         max_tokens: int = 2000,
+        **kwargs: Any,
     ) -> Dict[str, Any]:
         """Alias for async_chat_completion for API consistency"""
-        return await self.async_chat_completion(messages, temperature, max_tokens)
+        return await self.async_chat_completion(messages, temperature, max_tokens, **kwargs)
 
     async def async_stream_chat_completion(
         self,

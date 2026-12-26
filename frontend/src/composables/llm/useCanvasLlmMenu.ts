@@ -8,7 +8,12 @@ import { useCanvasDiagramTranslate } from '@/composables/canvasToolbar/useCanvas
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useCanvasLlmModelNames } from '@/composables/llm/useCanvasLlmModelNames'
 import { useOrgCustomLlm } from '@/composables/llm/useOrgCustomLlm'
-import { CANVAS_LLM_MENU, type CanvasLlmLogo, canvasMenuModelLabel } from '@/config/canvasLlmMenu'
+import {
+  CANVAS_LLM_MENU,
+  type CanvasLlmLogo,
+  canvasMenuModelLabel,
+  canvasRunModel,
+} from '@/config/canvasLlmMenu'
 import { useLLMResultsStore } from '@/stores'
 import { selectCanvasLlmModel } from '@/stores/llmMenuChoice'
 
@@ -58,11 +63,7 @@ export function useCanvasLlmMenu(): CanvasLlmMenuApi {
   const llmMenu = useCanvasLlmMenuRows()
   const selectedLlm = computed(() => {
     if (llmMenu.value.length === 1) return llmMenu.value[0].id
-    const current = llmResultsStore.canvasModelChoice
-    if (current && llmMenu.value.some((item) => item.id === current)) {
-      return current
-    }
-    return 'express'
+    return canvasRunModel(llmResultsStore.canvasModelChoice, false)
   })
 
   const selectedLlmRow = computed(

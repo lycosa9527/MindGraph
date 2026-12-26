@@ -18,6 +18,7 @@ import { computed, nextTick, ref } from 'vue'
 import { defineStore } from 'pinia'
 
 import { resolvePaintDiagramSession } from '@/composables/diagram/useDiagramSession'
+import { canonicalCanvasLlmModel } from '@/config/canvasLlmMenu'
 import { attachLlmExportAttribution } from '@/utils/llmExportWatermark'
 import {
   isMindMapDiagramType,
@@ -31,6 +32,7 @@ import {
   shouldStampCanvasOntoLlmResult,
 } from './llmResultsPaint'
 import {
+  type PersistedLlmResults,
   type SavedLlmResultsPayload,
   clonePersistedLlmResults,
   resolvePersistedSelectedModel,
@@ -59,15 +61,6 @@ export interface LLMResult {
   errorType?: string
   elapsed?: number
   timestamp: number
-}
-
-export interface LLMResultsState {
-  results: Record<string, LLMResult>
-  modelStates: Record<string, ModelState>
-  selectedModel: string | null
-  isGenerating: boolean
-  sessionId: string | null
-  expectedDiagramType: string | null
 }
 
 // Constants
@@ -145,55 +138,54 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
   })
 
   /** A successful spec stays until that model is replaced or the diagram session clears. */
-  function isResultValid(model: string): boolean {
-    const result = results.value[model]
-    return Boolean(result?.success && result.spec)
+  function getValidResult(model: string): LLMResult | null {
+    const result = results.value[canonicalCanvasLlmModel(model)]
+    return result?.success && result.spec ? result : null
   }
 
-  function getValidResult(model: string): LLMResult | null {
-    if (!isResultValid(model)) {
-      return null
-    }
-    return results.value[model]
+  function isResultValid(model: string): boolean {
+    return getValidResult(model) !== null
   }
 
   // Store a result
   function storeResult(model: string, result: Omit<LLMResult, 'timestamp'>): void {
-    results.value[model] = {
+    const slot = canonicalCanvasLlmModel(model)
+    results.value[slot] = {
       ...result,
       timestamp: Date.now(),
     }
-    modelStates.value[model] = result.success ? 'ready' : 'error'
-    modelPhases.value[model] = result.success ? 'ready' : 'error'
+    modelStates.value[slot] = result.success ? 'ready' : 'error'
+    modelPhases.value[slot] = result.success ? 'ready' : 'error'
   }
 
   function setModelPhase(model: string, phase: ModelLoadPhase): void {
-    modelPhases.value[model] = phase
+    modelPhases.value[canonicalCanvasLlmModel(model)] = phase
   }
 
   function resetModelPhases(modelsToReset?: string[]): void {
     const target = modelsToReset ?? [...MODELS]
     target.forEach((model) => {
-      modelPhases.value[model] = 'idle'
+      setModelPhase(model, 'idle')
     })
   }
 
   // Set model state
   function setModelState(model: string, state: ModelState): void {
-    modelStates.value[model] = state
+    modelStates.value[canonicalCanvasLlmModel(model)] = state
   }
 
   // Set all models to a state
   function setAllModelsState(state: ModelState, modelsToSet?: string[]): void {
     const targetModels = modelsToSet || [...MODELS]
     targetModels.forEach((model) => {
-      modelStates.value[model] = state
+      setModelState(model, state)
     })
   }
 
   // Switch to a different model's result
   async function switchToModel(model: string): Promise<boolean> {
-    const result = getValidResult(model)
+    const slot = canonicalCanvasLlmModel(model)
+    const result = getValidResult(slot)
     if (!result || !result.success || !result.spec) {
       return false
     }
@@ -255,11 +247,11 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
       }
     )
     if (loaded) {
-      selectedModel.value = model
-      canvasSlotModel.value = model
-      rememberPreferredModel(model)
+      selectedModel.value = slot
+      canvasSlotModel.value = slot
+      rememberPreferredModel(slot)
       if (isGenerating.value) {
-        pinnedDuringRun.value = model
+        pinnedDuringRun.value = slot
       }
       // Defer stamp so getSpecForSave does not block first paint after soft load.
       void nextTick(() => {
@@ -282,6 +274,12 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
 
   // Clear cached model results without aborting in-flight AutoComplete streams.
   function clearCachedResultsOnly(): void {
+    for (const model of Object.keys(modelStates.value)) {
+      if (modelStates.value[model] !== 'loading') {
+        modelStates.value[model] = 'idle'
+        modelPhases.value[model] = 'idle'
+      }
+    }
     results.value = {}
     selectedModel.value = null
     canvasSlotModel.value = null
@@ -331,14 +329,15 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
 
   // Menu choice. Stamp the painted model first so a later switch still has its edits.
   function setSelectedModel(model: string | null): void {
-    if (model !== selectedModel.value && !isGenerating.value) {
+    const slot = model ? canonicalCanvasLlmModel(model) : model
+    if (slot !== selectedModel.value && !isGenerating.value) {
       const spec = paintSession().getSpecForSave()
       if (spec) {
         updateCurrentModelSpec(spec)
       }
     }
-    selectedModel.value = model
-    preferredModel.value = model
+    selectedModel.value = slot
+    preferredModel.value = slot
   }
 
   function abortInFlightRequests(): void {
@@ -400,7 +399,7 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
     }
     expectedDiagramType.value = normalizedType
 
-    const targetModels = modelsToRun || [...MODELS]
+    const targetModels = [...new Set((modelsToRun ?? MODELS).map(canonicalCanvasLlmModel))]
     totalModels.value = targetModels.length
     if (selectedModel.value && targetModels.includes(selectedModel.value)) {
       selectedModel.value = null
@@ -419,6 +418,7 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
     elapsed: number,
     forSessionId?: string | null
   ): Promise<boolean> {
+    const slot = canonicalCanvasLlmModel(model)
     if (!isLlmResultForCurrentSession(sessionId.value, forSessionId)) {
       return false
     }
@@ -441,36 +441,36 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
     const generatedLevel = aiLevelStore.getGeneratedLevel(
       aiLevelStore.diagramKey(savedDiagramsStore.activeDiagramId)
     )
-    storeResult(model, {
+    storeResult(slot, {
       success: true,
-      spec: attachLlmExportAttribution(spec, model, generatedLevel ?? aiLevelStore.level),
+      spec: attachLlmExportAttribution(spec, slot, generatedLevel ?? aiLevelStore.level),
       diagramType,
       elapsed,
     })
-    acceptedThisRun.value = { ...acceptedThisRun.value, [model]: true }
+    acceptedThisRun.value = { ...acceptedThisRun.value, [slot]: true }
 
     const isFirstPaint = paintedThisSession.value === null
     if (
       !shouldPaintCompletedLlmModel({
         paintedModel: paintedThisSession.value,
         selectedModel: selectedModel.value,
-        completedModel: model,
+        completedModel: slot,
         pinnedModel: pinnedDuringRun.value,
       })
     ) {
       return true
     }
     if (isFirstPaint) {
-      selectedModel.value = model
-      rememberPreferredModel(model)
+      selectedModel.value = slot
+      rememberPreferredModel(slot)
     }
-    const loaded = await switchToModel(model)
+    const loaded = await switchToModel(slot)
     if (!isLlmResultForCurrentSession(sessionId.value, forSessionId)) {
       return false
     }
     if (loaded) {
-      paintedThisSession.value = model
-    } else if (isFirstPaint && selectedModel.value === model) {
+      paintedThisSession.value = slot
+    } else if (isFirstPaint && selectedModel.value === slot) {
       selectedModel.value = null
     }
     return loaded
@@ -483,20 +483,21 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
     errorType?: string,
     forSessionId?: string | null
   ): void {
+    const slot = canonicalCanvasLlmModel(model)
     if (!isLlmResultForCurrentSession(sessionId.value, forSessionId)) {
       return
     }
     runErrors.value = {
       ...runErrors.value,
-      [model]: { error, errorType },
+      [slot]: { error, errorType },
     }
-    const previous = results.value[model]
+    const previous = results.value[slot]
     if (previous?.success && previous.spec) {
-      modelStates.value[model] = 'ready'
-      modelPhases.value[model] = 'ready'
+      modelStates.value[slot] = 'ready'
+      modelPhases.value[slot] = 'ready'
       return
     }
-    storeResult(model, {
+    storeResult(slot, {
       success: false,
       error,
       errorType,
@@ -505,11 +506,12 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
   }
 
   function runSuccessCount(models: string[]): number {
-    return models.filter((model) => acceptedThisRun.value[model]).length
+    const slots = new Set(models.map(canonicalCanvasLlmModel))
+    return Object.keys(acceptedThisRun.value).filter((model) => slots.has(model)).length
   }
 
   function runErrorFor(model: string): { error: string; errorType?: string } | null {
-    return runErrors.value[model] ?? null
+    return runErrors.value[canonicalCanvasLlmModel(model)] ?? null
   }
 
   // Complete generation (called when all models finish)
@@ -538,22 +540,17 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
 
   // Reset store
   function reset(): void {
-    cancelAllRequests()
     clearCache()
     preferredModel.value = null
     sessionId.value = null
     expectedDiagramType.value = null
-    totalModels.value = null
   }
 
   /**
    * Manual work saves the canvas alone. One or more model diagrams record
    * which model owns that canvas. Extra models are separate slots.
    */
-  function getResultsForPersistence(): {
-    results: Record<string, LLMResult>
-    selectedModel: string
-  } | null {
+  function getResultsForPersistence(): PersistedLlmResults | null {
     const successResults: Record<string, LLMResult> = {}
     Object.entries(results.value).forEach(([model, r]) => {
       if (r.success && r.spec) {
@@ -616,12 +613,16 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
 
     const normalizedType = diagramType === 'mind_map' ? 'mindmap' : diagramType
     expectedDiagramType.value = normalizedType
-    results.value = {}
+    clearCachedResultsOnly()
     Object.entries(saved.results).forEach(([model, r]) => {
       if (r && r.success && r.spec) {
-        results.value[model] = { ...r, timestamp: Date.now() }
-        modelStates.value[model] = 'ready'
-        modelPhases.value[model] = 'ready'
+        const slot = canonicalCanvasLlmModel(model)
+        if (slot !== model && results.value[slot]?.spec) {
+          return
+        }
+        results.value[slot] = { ...r, timestamp: Date.now() }
+        modelStates.value[slot] = 'ready'
+        modelPhases.value[slot] = 'ready'
       }
     })
     const view = restoredLlmView(saved)

@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 
 from routers.api import interactive_pages, router
 from services.admin.school_feature_usage_catalog import resolve_token_module
+from services.features.interactive_page_assemble import assemble_lesson_pages
 from services.infrastructure.http import feature_gate
 from services.infrastructure.http.error_handler import ThinkingCoinInsufficientError, UserDailyTokenCapExceededError
 from services.infrastructure.http.exception_handlers import setup_exception_handlers
@@ -39,6 +40,12 @@ _REQUEST = {
 _SLIDE = {"layout": "question", "title": "标准大气压下，水的沸点是多少？", "items": ["100 °C"], "notes": ""}
 _DECK = {"title": "水的沸点", "subtitle": "", "slides": [_SLIDE]}
 _PALETTE = {"primary": "#AABBCC", "accent": "#98ab21", "background": "#FFFFFF", "text": "#000000"}
+
+
+@pytest.fixture(autouse=True)
+def isolated_connectors(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Both direct stream tests and HTTP tests must avoid the real workspace."""
+    monkeypatch.setattr(interactive_pages, "_prepare_connectors", AsyncMock(return_value=[]))
 
 
 @pytest.fixture(name="api")
@@ -257,7 +264,7 @@ def test_selected_canvas_model_is_not_sent_as_lesson_data(client: TestClient, mo
     response = client.post(_PLAN_URL, json={**_REQUEST, "model": "kimi"})
     assert response.status_code == 200
     assert chat.await_args is not None
-    assert chat.await_args.kwargs["model"] == "kimi"
+    assert chat.await_args.kwargs["model"] == "glm"
     assert "model" not in json.loads(chat.await_args.kwargs["prompt"])
 
 
@@ -317,6 +324,8 @@ def test_page_agent_reads_prompt_diagram_and_skill(client: TestClient, monkeypat
         "read_prompt",
         "read_diagram",
         "read_skill",
+        "plan_pages",
+        "write_page",
         "consult_mindmate",
     ]
     first_text = "\n".join(str(message.get("content") or "") for message in first["messages"])
@@ -393,6 +402,123 @@ def _stream_events(client: TestClient, **overrides: str) -> list[dict]:
     return [json.loads(line[6:]) for line in response.text.splitlines() if line.startswith("data: ")]
 
 
+def _plan_turn(titles: list[str]) -> dict:
+    """Ask the builder to name the lesson pages before writing them."""
+    return {
+        "tool_calls": [
+            {
+                "id": "call_plan",
+                "function": {
+                    "name": "plan_pages",
+                    "arguments": json.dumps({"pages": [{"title": title} for title in titles]}),
+                },
+            }
+        ]
+    }
+
+
+def _write_turn(index: int) -> dict:
+    """Write one planned page section. The studio only sees the page count."""
+    return {
+        "tool_calls": [
+            {
+                "id": f"call_write_{index}",
+                "function": {
+                    "name": "write_page",
+                    "arguments": json.dumps({"index": index, "html": f"<section>page {index}</section>"}),
+                },
+            }
+        ]
+    }
+
+
+def test_stream_reports_page_progress(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Planning and each finished page become progress events. Page HTML stays private."""
+    chat = AsyncMock(
+        side_effect=[
+            _tool_turn(),
+            _plan_turn(["导入", "练习"]),
+            _write_turn(1),
+            _write_turn(2),
+        ]
+    )
+    monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
+    events = _stream_events(client)
+    progress = [step for step in events if step["event"] == "progress"]
+    assert {"event": "text", "text": "planning"} in events
+    assert {"event": "progress", "page": 0, "total": 2} in events
+    assert {"event": "progress", "page": 1, "total": 2} in events
+    assert {"event": "progress", "page": 2, "total": 2} in events
+    assert events[-1]["event"] == "page"
+    assert events[-1]["title"] == "水的沸点"
+    assert "page 1" in events[-1]["html"] and "page 2" in events[-1]["html"]
+    assert "page 1" not in str(progress) and "<section>" not in str(progress)
+    assert chat.await_count == 4
+
+
+@pytest.mark.parametrize("incomplete", [True, False])
+def test_invalid_planned_lesson_is_retried(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, incomplete: bool
+) -> None:
+    """Neither a partial plan nor writes without material reads count as a finished lesson."""
+    invalid = (
+        [_tool_turn(), _plan_turn(["First", "Missing"]), _write_turn(1)]
+        if incomplete
+        else [_plan_turn(["First"]), _write_turn(1)]
+    )
+    chat = AsyncMock(side_effect=[*invalid, {"content": "done"}, _tool_turn(), {"content": _PAGE_HTML}])
+    monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
+    events = _stream_events(client)
+    assert {"event": "text", "text": "retrying"} in events
+    assert events[-1]["html"] == _PAGE_HTML
+
+
+@pytest.mark.asyncio
+async def test_close_during_heartbeat_cancels_pending_turn(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Closing at a heartbeat drains the pending advance before closing the inner stream."""
+    pending: asyncio.Future[dict] = asyncio.get_running_loop().create_future()
+
+    async def respond(**_kwargs: object) -> dict:
+        if chat.await_count == 1:
+            return _tool_turn()
+        return await pending
+
+    chat = AsyncMock(side_effect=respond)
+    monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
+    monkeypatch.setattr(interactive_pages, "_PAGE_HEARTBEAT_SECONDS", 0.03)
+    account = interactive_pages.PageCredential(user_id=42, organization_id=7, endpoint_path=_STREAM_URL)
+    response = await interactive_pages.stream_interactive_page(
+        interactive_pages.InteractivePageHtmlRequest.model_validate(_REQUEST), account
+    )
+    stream = response.body_iterator
+    assert isinstance(stream, AsyncGenerator)
+    async with asyncio.timeout(5):
+        async for frame in stream:
+            if chat.await_count == 2 and str(frame).startswith(": heartbeat"):
+                await stream.aclose()
+                break
+    assert pending.cancelled()
+
+
+@pytest.mark.parametrize("url", [_PAGE_URL, _STREAM_URL])
+def test_page_reports_token_usage(client: TestClient, monkeypatch: pytest.MonkeyPatch, url: str) -> None:
+    """Both page transports include the tokens spent across the agent turns."""
+    usage = {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}
+    chat = AsyncMock(
+        side_effect=[
+            {**_tool_turn(), "usage": usage},
+            {"content": _PAGE_HTML, "usage": usage},
+        ]
+    )
+    monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
+    if url == _STREAM_URL:
+        page = _stream_events(client)[-1]
+        assert page["event"] == "page"
+    else:
+        page = client.post(url, json=_REQUEST).json()
+    assert page["tokens"] == 30
+
+
 def test_stream_reads_then_revises(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """The stream exposes actual completed reads, not tool data, provider prose or HTML deltas."""
     previous = "<html><body>" + "练习" * 80_000 + "末尾</body></html>"
@@ -405,7 +531,7 @@ def test_stream_reads_then_revises(client: TestClient, monkeypatch: pytest.Monke
         ]
     )
     monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
-    events = _stream_events(client, previous=previous, skill="private", instruction="继续修改", model="kimi")
+    events = _stream_events(client, previous=previous, skill="private", instruction="继续修改", model="glm")
     assert events[0] == {"event": "tool", "name": "read_diagram"}
     assert {step["name"] for step in events[1:3] if step["event"] == "tool"} == {"read_prompt", "read_skill"}
     assert events[3:] == [
@@ -416,7 +542,7 @@ def test_stream_reads_then_revises(client: TestClient, monkeypatch: pytest.Monke
     assert chat.await_count == 3
     for call in chat.await_args_list:
         assert call.kwargs["endpoint_path"] == _STREAM_URL
-        assert call.kwargs["model"] == "kimi"
+        assert call.kwargs["model"] == "glm"
         assert call.kwargs["request_type"] == "interactive_page_html"
     messages = chat.await_args_list[-1].kwargs["messages"]
     prompt = next(row for row in messages if row.get("tool_call_id") == "call_prompt")
@@ -457,7 +583,7 @@ def test_agent_tool_loop_stops_at_budget(client: TestClient, monkeypatch: pytest
     chat = AsyncMock(return_value=_tool_turn())
     monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
     events = _stream_events(client)
-    assert chat.await_count == 8
+    assert chat.await_count == 24
     assert events[-1]["event"] == "error"
     assert len([step for step in events if step["event"] == "tool"]) == 3
 
@@ -510,6 +636,31 @@ async def test_cancel_in_flight_generation(monkeypatch: pytest.MonkeyPatch) -> N
             await asyncio.wait_for(task, timeout=5)
     assert pending.cancelled()
     assert chat.await_count == 2
+
+
+@pytest.mark.asyncio
+async def test_stream_heartbeats_during_slow_html(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A long HTML turn keeps the SSE connection alive without leaking model text."""
+
+    async def respond(**_kwargs: object) -> dict:
+        if chat.await_count == 1:
+            return _tool_turn()
+        await asyncio.sleep(0.05)
+        return {"content": _PAGE_HTML}
+
+    chat = AsyncMock(side_effect=respond)
+    monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
+    monkeypatch.setattr(interactive_pages, "_PAGE_HEARTBEAT_SECONDS", 0.01)
+    account = interactive_pages.PageCredential(user_id=42, organization_id=7, endpoint_path=_STREAM_URL)
+    response = await interactive_pages.stream_interactive_page(
+        interactive_pages.InteractivePageHtmlRequest.model_validate(_REQUEST), account
+    )
+    frames = [
+        chunk if isinstance(chunk, str) else bytes(chunk).decode("utf-8") async for chunk in response.body_iterator
+    ]
+    assert any(chunk.startswith(": heartbeat") for chunk in frames)
+    assert any('"event": "page"' in chunk for chunk in frames)
+    assert "private" not in "".join(frames)
 
 
 @pytest.mark.parametrize("url", [_PAGE_URL, _STREAM_URL])
@@ -565,6 +716,42 @@ def test_page_quota_after_tool_calls(client: TestClient, monkeypatch: pytest.Mon
     assert _stream_events(client)[-1]["error_type"] == "thinking_coin_insufficient"
     assert _stream_events(client)[-1]["error_type"] == "daily_token_cap"
     assert chat.await_count == 4
+
+
+def test_assembled_pages_keep_scripts_apart() -> None:
+    """Each written page keeps its own ids and handlers after the deck is assembled."""
+    html = assemble_lesson_pages(
+        "斜面",
+        "zh",
+        ["导入", "练习"],
+        {
+            1: (
+                "<html><body><button id='bReset'>重置</button>"
+                "<script>document.getElementById('bReset')</script></body></html>"
+            ),
+            2: "<button id='bReset'>重做</button><script>document.getElementById('bReset')</script>",
+        },
+    )
+    assert html.count("srcdoc=") == 2
+    assert "id='bReset'" not in html
+    assert "mg-next" in html
+    assert "&lt;button id=&#x27;bReset&#x27;&gt;" in html
+
+
+def test_long_plan_titles_are_clipped(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A long classroom title still plans. The assembler keeps the first 40 characters."""
+    chat = AsyncMock(
+        side_effect=[
+            _tool_turn(),
+            _plan_turn(["情境导入 · 受力分析（30° 光滑斜面，点击显示重力分解）"]),
+            _write_turn(1),
+        ]
+    )
+    monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
+    events = _stream_events(client)
+    assert {"event": "progress", "page": 0, "total": 1} in events
+    assert events[-1]["event"] == "page"
+    assert "情境导入" in events[-1]["html"]
 
 
 def test_quota_errors_use_shared_handlers(api: FastAPI, client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:

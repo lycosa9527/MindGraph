@@ -16,6 +16,9 @@ from services.infrastructure.utils.llm_routing_store import peek_override
 
 logger = logging.getLogger(__name__)
 
+# Per attempt, shared by the platform clients and the request executor.
+CHAT_TIMEOUT_SECONDS = 180.0
+
 
 class LLMConfigMixin:
     """Mixin class for LLM configuration properties.
@@ -174,6 +177,7 @@ class LLMConfigMixin:
             "express": self.EXPRESS_MODEL,
             "qwen3.8-flash": self.QWEN_FLASH_MODEL,
             "qwen3-max": self.QWEN_MAX_MODEL,
+            "glm": self.GLM_FLASH_MODEL,
             "kimi": self.GLM_FLASH_MODEL,
             "doubao21": self.DOUBAO_MODEL,
         }

@@ -15,6 +15,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 
 from routers.api import teaching_skill_catalog as catalog
+from services.features import teaching_skill_catalog as runtime
 from utils.auth import get_current_user
 
 _ROOT = "/api/interactive-pages/catalog"
@@ -373,3 +374,42 @@ def test_total_deadline(client: TestClient, upstream: AsyncMock, monkeypatch: py
     monkeypatch.setattr(catalog, "_TIME_LIMIT", 0.01)
     upstream.side_effect = stalled
     assert client.get(_ZIP).status_code == 504
+
+
+@pytest.mark.asyncio
+async def test_runtime_keeps_companion_files(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The sandbox package keeps templates, CSS, scripts, and non-topic references."""
+    documents = {
+        "SKILL.md": b"# Deck rules",
+        "viewport-base.css": b"body { color: #111; }",
+        "references/scenario-routing.md": b"Pick a classroom scene.",
+        "scripts/extract-pptx.py": b"print('extract')\n",
+        "scripts/check_env.py": b"print('ok')\n",
+        "assets/blank-starter.html": b"<html></html>",
+        ".env": b"SECRET=1",
+        "secrets.txt": b"hidden!!",
+    }
+
+    async def metadata(_client: object, _url: str, _selection: dict[str, str]) -> dict:
+        files = [{"path": path, "size": len(body)} for path, body in documents.items()]
+        return {"version": "1.0.2", "count": len(files), "files": files}
+
+    async def fetch_bytes(_client: object, _slug: str, _selection: dict[str, str], doc: object) -> bytes:
+        path = getattr(doc, "path")
+        if not isinstance(path, str):
+            raise AssertionError("missing path")
+        return documents[path]
+
+    monkeypatch.setattr(runtime, "_metadata", metadata)
+    monkeypatch.setattr(runtime, "_fetch_bytes", fetch_bytes)
+    payload = await runtime.download_runtime(AsyncMock(), "deck", "1.0.2")
+    assert payload is not None
+    with ZipFile(io.BytesIO(payload)) as archive:
+        assert set(archive.namelist()) == {
+            "SKILL.md",
+            "viewport-base.css",
+            "references/scenario-routing.md",
+            "scripts/extract-pptx.py",
+            "scripts/check_env.py",
+            "assets/blank-starter.html",
+        }

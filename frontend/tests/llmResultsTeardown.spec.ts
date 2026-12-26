@@ -91,8 +91,45 @@ describe('llmResults teardown', () => {
     expect(aborted).toBe(false)
     expect(store.isGenerating).toBe(true)
     expect(store.hasAnyResults).toBe(false)
+    expect(store.readyModels).toEqual([])
+    expect(store.modelStates.doubao).toBe('loading')
+    expect(store.modelPhases.doubao).toBe('sending')
     expect(store.selectedModel).toBeNull()
-    expect(store.canvasModelChoice).toBe('kimi')
+    expect(store.canvasModelChoice).toBe('glm')
+  })
+
+  it('uses one GLM state and phase for both aliases', () => {
+    const store = useLLMResultsStore()
+    store.startGeneration('session-glm', 'mindmap', ['kimi', 'glm'])
+    expect(store.totalModels).toBe(1)
+    store.setModelState('kimi', 'error')
+    expect(store.modelStates.glm).toBe('error')
+    store.setAllModelsState('loading', ['kimi'])
+    expect(store.modelStates.glm).toBe('loading')
+    store.resetModelPhases(['kimi'])
+    expect(store.modelPhases.glm).toBe('idle')
+    expect(store.modelStates).not.toHaveProperty('kimi')
+    expect(store.modelPhases).not.toHaveProperty('kimi')
+  })
+
+  it('drops stale model statuses on reset or restore and prefers a canonical saved result', () => {
+    const store = useLLMResultsStore()
+    store.storeResult('express', { success: true, spec: { topic: 'old diagram' } })
+    store.restoreFromSaved(
+      {
+        selectedModel: 'kimi',
+        results: {
+          glm: { success: true, timestamp: 1, spec: { topic: 'current' } },
+          kimi: { success: true, timestamp: 1, spec: { topic: 'legacy' } },
+        },
+      },
+      'mindmap'
+    )
+    expect(store.readyModels).toEqual(['glm'])
+    expect(store.getValidResult('kimi')?.spec).toEqual({ topic: 'current' })
+    store.reset()
+    expect(store.readyModels).toEqual([])
+    expect(store.modelPhases.glm).toBe('idle')
   })
 })
 
@@ -201,27 +238,27 @@ describe('llmResults regenerate paint / stamp', () => {
     const one = store.getResultsForPersistence()
     expect(one?.selectedModel).toBe('')
     expect(one?.canvasOwnsSelected).toBe(false)
-    expect(one?.results.kimi.spec).toEqual({ topic: 'only' })
+    expect(one?.results.glm.spec).toEqual({ topic: 'only' })
   })
 
   it('saves every model and the menu choice that was open when the diagram closed', () => {
     setActivePinia(createPinia())
     const store = useLLMResultsStore()
-    const ids = ['express', 'qwen3.8-flash', 'qwen3-max', 'kimi', 'doubao21']
+    const ids = ['express', 'qwen3.8-flash', 'qwen3-max', 'glm', 'doubao21']
     ids.forEach((id) => {
       store.storeResult(id, { success: true, spec: { topic: id }, elapsed: 1 })
     })
-    store.setSelectedModel('kimi')
-    store.startGeneration('gen_next', 'mindmap', ['kimi'])
+    store.setSelectedModel('glm')
+    store.startGeneration('gen_next', 'mindmap', ['glm'])
 
     const persisted = store.getResultsForPersistence()
-    expect(persisted?.selectedModel).toBe('kimi')
+    expect(persisted?.selectedModel).toBe('glm')
     expect(Object.keys(persisted?.results ?? {}).sort()).toEqual([...ids].sort())
 
     const reopened = useLLMResultsStore()
     reopened.reset()
-    reopened.restoreFromSaved(persisted ?? { results: {} }, 'mindmap', { topic: 'kimi' })
-    expect(reopened.canvasModelChoice).toBe('kimi')
+    reopened.restoreFromSaved(persisted ?? { results: {} }, 'mindmap', { topic: 'glm' })
+    expect(reopened.canvasModelChoice).toBe('glm')
     expect(reopened.modelStates.express).toBe('ready')
     expect(reopened.getValidResult('doubao21')?.spec).toEqual({ topic: 'doubao21' })
   })
@@ -286,7 +323,7 @@ describe('llmResults regenerate paint / stamp', () => {
       results: Record<string, unknown>
       selectedModel: string
     }
-    expect(oneLlm.selectedModel).toBe('kimi')
+    expect(oneLlm.selectedModel).toBe('glm')
     expect(oneLlm.results).toEqual({})
 
     const ids = ['express', 'qwen3.8-flash', 'qwen3-max', 'kimi', 'doubao21']
@@ -312,8 +349,8 @@ describe('llmResults regenerate paint / stamp', () => {
     const reopened = useLLMResultsStore()
     reopened.reset()
     reopened.restoreFromSaved(saved ?? { results: {} }, 'mindmap', specForLoad)
-    expect(reopened.canvasModelChoice).toBe('kimi')
-    expect(reopened.getValidResult('kimi')?.spec).toEqual({ topic: 'kimi' })
+    expect(reopened.canvasModelChoice).toBe('glm')
+    expect(reopened.getValidResult('glm')?.spec).toEqual({ topic: 'kimi' })
     expect(reopened.getValidResult('express')?.spec).toEqual({ topic: 'express' })
     expect(reopened.getValidResult('doubao21')?.spec).toEqual({ topic: 'doubao21' })
   })

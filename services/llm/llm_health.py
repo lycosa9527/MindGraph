@@ -51,13 +51,12 @@ class LLMHealthChecker:
         """
         all_models = self.llm_service.client_manager.get_available_models()
 
-        # Filter out physical models when load balancing is enabled
-        # This prevents health_check() from checking both 'deepseek' and 'ark-deepseek'
+        # With balancing, both the legacy 'kimi' and 'glm' route to ark-kimi.
         if self.llm_service.load_balancer and self.llm_service.load_balancer.enabled:
-            logical_models = [m for m in all_models if not m.startswith("ark-")]
-            return logical_models
+            return [m for m in all_models if not m.startswith("ark-") and m != "kimi"]
 
-        return all_models
+        # Without balancing, 'kimi' is a distinct DashScope client.
+        return [m for m in all_models if m != "ark-kimi"]
 
     def _categorize_error(self, e: Exception) -> Dict[str, Any]:
         """

@@ -159,7 +159,7 @@ def token_bucket(alias: Optional[str], provider: Optional[str]) -> Optional[str]
         return "express"
     if name in ("doubao", "ark-doubao", "doubao21", "ark-doubao21"):
         return "doubao"
-    if name in ("kimi", "ark-kimi"):
+    if name in ("kimi", "glm", "ark-kimi"):
         return "kimi"
     if name.startswith("qwen3.8"):
         return "qwen38"

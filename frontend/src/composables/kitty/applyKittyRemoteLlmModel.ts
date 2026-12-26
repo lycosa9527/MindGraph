@@ -1,26 +1,17 @@
 /**
  * Apply remote Kitty LLM model choice onto desktop llmResults (+ switch when ready).
  */
-import { isCanvasLlmModel } from '@/config/canvasLlmMenu'
-import { requestLlmMenuPersist } from '@/stores/llmMenuChoice'
+import { canonicalCanvasLlmModel, isCanvasLlmModel } from '@/config/canvasLlmMenu'
+import { requestLlmMenuPersist, selectCanvasLlmModel } from '@/stores/llmMenuChoice'
 import type { LLMModel } from '@/stores/llmResults'
 import { useLLMResultsStore } from '@/stores/llmResults'
 
 export function normalizeKittyLlmModel(raw: unknown): LLMModel | null {
-  if (raw == null) {
-    return null
-  }
   if (typeof raw !== 'string') {
     return null
   }
   const key = raw.trim().toLowerCase()
-  if (key === '' || key === 'null' || key === 'none') {
-    return null
-  }
-  if (!isCanvasLlmModel(key)) {
-    return null
-  }
-  return key
+  return isCanvasLlmModel(key) ? canonicalCanvasLlmModel(key) : null
 }
 
 /**
@@ -36,35 +27,14 @@ export async function applyKittyRemoteLlmModel(rawModel: unknown): Promise<boole
   }
   const model = normalizeKittyLlmModel(rawModel)
 
-  if (model == null) {
-    if (llmResultsStore.selectedModel != null) {
-      llmResultsStore.setSelectedModel(null)
-      requestLlmMenuPersist()
-      return true
-    }
-    return false
-  }
-
-  if (llmResultsStore.selectedModel === model && llmResultsStore.modelStates[model] !== 'ready') {
-    return false
-  }
-
-  if (llmResultsStore.modelStates[model] === 'ready') {
-    if (llmResultsStore.selectedModel === model) {
-      return false
-    }
-    const switched = await llmResultsStore.switchToModel(model)
-    if (!switched) {
-      llmResultsStore.setSelectedModel(model)
-    }
-    requestLlmMenuPersist()
-    return true
-  }
-
   if (llmResultsStore.selectedModel === model) {
     return false
   }
-  llmResultsStore.setSelectedModel(model)
-  requestLlmMenuPersist()
+  if (model == null) {
+    llmResultsStore.setSelectedModel(null)
+    requestLlmMenuPersist()
+  } else {
+    await selectCanvasLlmModel(model)
+  }
   return true
 }

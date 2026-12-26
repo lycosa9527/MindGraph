@@ -1,4 +1,4 @@
-"""Read public Tencent SkillHub metadata and repackage only inert presentation documents."""
+"""Read public Tencent SkillHub metadata and rebuild guidance or runtime skill archives."""
 
 import asyncio
 import hashlib
@@ -10,7 +10,9 @@ from urllib.parse import unquote
 from zipfile import ZipFile
 
 import httpx2
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
+
+from services.features.teaching_skill_package import skill_file_suffix_allowed
 
 _API = "https://api.skillhub.cn/api"
 _CDN_ORIGIN = "https://skillhub-1388575217.cos.accelerate.myqcloud.com/"
@@ -58,6 +60,22 @@ class CatalogItem(BaseModel):
 class _Document(BaseModel):
     path: str = Field(max_length=512)
     size: int = Field(strict=True, gt=0, le=_MAX_DOCUMENT)
+    sha256: str | None = Field(default=None, pattern=r"^[a-fA-F0-9]{64}$")
+
+
+_MAX_RUNTIME_FILE = 1024 * 1024
+_MAX_RUNTIME_TOTAL = 8 * 1024 * 1024
+_MAX_RUNTIME_FILES = 256
+_RUNTIME_PRIVATE = re.compile(
+    r"(?:^|/)(?:secrets?|credentials?|passwords?|密钥|密码)(?:[./_-]|$)"
+    r"|(?:^|/)(?:api[-_]?keys?|tokens?)(?:[./_-]|$)"
+    r"|(?:^|/)\.env(?:$|[./_-])"
+)
+
+
+class _RuntimeDocument(BaseModel):
+    path: str = Field(max_length=512)
+    size: int = Field(strict=True, gt=0, le=_MAX_RUNTIME_FILE)
     sha256: str | None = Field(default=None, pattern=r"^[a-fA-F0-9]{64}$")
 
 
@@ -232,7 +250,9 @@ def _official_object(location: str, slug: str, version: str, path: str) -> bool:
     )
 
 
-async def _fetch(client: httpx2.AsyncClient, slug: str, selection: dict[str, str], doc: _Document) -> bytes:
+async def _fetch_bytes(
+    client: httpx2.AsyncClient, slug: str, selection: dict[str, str], doc: _Document | _RuntimeDocument
+) -> bytes:
     params = {**selection, "path": doc.path}
     async with client.stream("GET", f"{_API}/v1/skills/{slug}/file", params=params) as response:
         location = response.headers.get("location", "")
@@ -246,8 +266,55 @@ async def _fetch(client: httpx2.AsyncClient, slug: str, selection: dict[str, str
     actual = hashlib.sha256(body).hexdigest()
     if len(body) != doc.size or any(value is not None and actual != value.lower() for value in (doc.sha256, digest)):
         raise ValueError("Document mismatch")
+    return body
+
+
+async def _fetch(client: httpx2.AsyncClient, slug: str, selection: dict[str, str], doc: _Document) -> bytes:
+    body = await _fetch_bytes(client, slug, selection, doc)
     _validate_document(doc.path, body)
     return body
+
+
+def _select_runtime(manifest: dict, version: str) -> list[_RuntimeDocument]:
+    """Keep the Agent Skills tree: instructions, references, scripts, assets, and templates."""
+    files = manifest.get("files")
+    if manifest.get("version") != version or not isinstance(files, list) or len(files) > 2048:
+        raise ValueError("Invalid version or inventory")
+    if manifest.get("count", len(files)) != len(files):
+        raise ValueError("Incomplete inventory")
+    selected: list[_RuntimeDocument] = []
+    seen: set[str] = set()
+    for entry in files:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            raise ValueError("Invalid inventory")
+        path = entry["path"]
+        lowered = path.lower()
+        if len(path) > 512 or _RUNTIME_PRIVATE.search(lowered) or not skill_file_suffix_allowed(path):
+            continue
+        if any(part.startswith(".") for part in path.replace("\\", "/").split("/")):
+            continue
+        if path in seen:
+            raise ValueError("Ambiguous document")
+        seen.add(path)
+        try:
+            selected.append(_RuntimeDocument.model_validate(entry))
+        except ValidationError:
+            if lowered.endswith("skill.md"):
+                raise ValueError("Skill too large") from None
+            seen.remove(path)
+    if not any(doc.path.lower().endswith("skill.md") for doc in selected):
+        return []
+    if sum(doc.size for doc in selected) > _MAX_RUNTIME_TOTAL or len(selected) > _MAX_RUNTIME_FILES:
+        raise ValueError("Skill too large")
+    return selected
+
+
+def _validate_runtime(path: str, body: bytes) -> None:
+    text = body.decode("utf-8-sig")
+    if "\0" in text:
+        raise ValueError("Binary document")
+    if path.lower().endswith(".json"):
+        json.loads(text)
 
 
 async def download(client: httpx2.AsyncClient, slug: str, version: str, namespace: str | None = None) -> bytes:
@@ -270,5 +337,34 @@ async def download(client: httpx2.AsyncClient, slug: str, version: str, namespac
             for doc, body in zip(batch, results, strict=True):
                 if isinstance(body, BaseException):
                     raise body
+                archive.writestr(doc.path, body)
+    return output.getvalue()
+
+
+async def download_runtime(
+    client: httpx2.AsyncClient, slug: str, version: str, namespace: str | None = None
+) -> bytes | None:
+    """Build a private ZIP of the skill tree the session sandbox can read and run."""
+    if not re.fullmatch(SLUG_PATTERN, slug) or not re.fullmatch(VERSION_PATTERN, version):
+        raise ValueError("Invalid selection")
+    selection = {"version": version}
+    if namespace is not None:
+        if not re.fullmatch(NAMESPACE_PATTERN, namespace):
+            raise ValueError("Invalid namespace")
+        selection["namespace"] = namespace
+    manifest = await _metadata(client, f"{_API}/v1/skills/{slug}/files", selection)
+    documents = _select_runtime(manifest, version)
+    if not documents:
+        return None
+    output = io.BytesIO()
+    with ZipFile(output, "w") as archive:
+        for batch in batched(documents, 4):
+            results = await asyncio.gather(
+                *(_fetch_bytes(client, slug, selection, doc) for doc in batch), return_exceptions=True
+            )
+            for doc, body in zip(batch, results, strict=True):
+                if isinstance(body, BaseException):
+                    raise body
+                _validate_runtime(doc.path, body)
                 archive.writestr(doc.path, body)
     return output.getvalue()

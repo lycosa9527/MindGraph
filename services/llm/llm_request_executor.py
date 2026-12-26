@@ -69,7 +69,7 @@ class LLMRequestExecutor:
                 **kwargs,
             )
             request_duration = time.time() - request_start
-            if model == "kimi" or request_duration > 2.0:
+            if model in ("kimi", "glm") or request_duration > 2.0:
                 logger.info(
                     "[LLMRequestExecutor] Rate-limited request duration: %.2fs for %s (%s)",
                     request_duration,
@@ -200,7 +200,7 @@ class LLMRequestExecutor:
             async with rate_limiter:
                 rate_limit_duration = time.time() - rate_limit_start
                 # Log rate limiter timing for debugging
-                if model == "kimi" or rate_limit_duration > 0.1:
+                if model in ("kimi", "glm") or rate_limit_duration > 0.1:
                     logger.info(
                         "[LLMRequestExecutor] Rate limiter acquire: %.3fs for %s (%s) [stream]",
                         rate_limit_duration,

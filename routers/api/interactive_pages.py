@@ -1,13 +1,16 @@
 """Authenticated interactive teaching pages, independent of the course library."""
 
+import asyncio
 import hashlib
 import json
 import logging
 import re
-from collections.abc import AsyncGenerator
-from contextlib import aclosing
+from collections.abc import AsyncGenerator, AsyncIterator
+from contextlib import aclosing, asynccontextmanager
+from html import unescape
 from typing import Annotated
 
+import httpx2
 from anyio import EndOfStream
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import PlainTextResponse, StreamingResponse
@@ -23,6 +26,17 @@ from models.requests.requests_interactive_pages import (
 from services.features.interactive_page_agent import PageDraft, page_agent_events
 from services.features.interactive_page_mindmate import AskMindMate, PageConsultation
 from services.features.interactive_page_model import PAGE_REQUEST_TYPE, PageCredential
+from services.features.interactive_page_sandbox import SandboxError, UserSandbox
+from services.features.teaching_mcp_connector import ConnectorError, list_connector_tools
+from services.features.teaching_skill_env import (
+    missing_skill_env,
+    required_skills_env,
+    sandbox_skill_env,
+)
+from services.features.teaching_skill_package import MAX_SKILL_PACKAGE_BYTES
+from services.features.teaching_workspace import WorkspaceFiles
+from services.features.teaching_workspace_secret import open_workspace_map
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS, COS_SDK_ERRORS
 from services.infrastructure.http.error_handler import (
     LLMServiceError,
     ThinkingCoinInsufficientError,
@@ -41,9 +55,13 @@ from utils.chinese_language_policy import coerce_generation_language, guard_json
 
 from .helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 from .interactive_page_mindmate import page_mindmate
+from .teaching_skill_runtime import CONNECTORS, connector_records
+from .teaching_skill_runtime import router as skill_runtime_router
 from .teaching_workspace import router as teaching_workspace_router
 
 logger = logging.getLogger(__name__)
+_PAGE_HEARTBEAT_SECONDS = 15.0
+_SSE_HEARTBEAT = ": heartbeat\n\n"
 
 
 def require_teaching_workspace(user: User = Depends(get_current_user)) -> None:
@@ -58,6 +76,7 @@ router = APIRouter(
     dependencies=[Depends(require_teaching_workspace)],
 )
 router.include_router(teaching_workspace_router)
+router.include_router(skill_runtime_router)
 _PLAN_REQUEST_TYPE = "interactive_page_plan"
 _PAGE_HTML_LIMIT = 180_000
 _SYSTEM_MESSAGE = """你是互动教学幻灯片的内容策划。只返回一个 JSON 对象，不要解释或 Markdown。
@@ -112,7 +131,7 @@ def _page_title(html: str, fallback: str) -> str:
     """Prefer the document title, then the teacher's title."""
     match = re.search(r"<title[^>]*>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
     title = re.sub(r"<[^>]+>", "", match.group(1) if match else "")
-    title = re.sub(r"\s+", " ", title).strip()
+    title = re.sub(r"\s+", " ", unescape(title)).strip()
     return (title or fallback or "MindGraph")[:200]
 
 
@@ -224,16 +243,122 @@ async def _page_account(request: Request, current_user: User = Depends(get_curre
     )
 
 
+def _load_skill_packages(user_id: int, skill_ids: list[str]) -> list[tuple[str, bytes]]:
+    """Load only this account's stored archives. Missing packages stay guidance-only."""
+    if not skill_ids:
+        return []
+    packages: list[tuple[str, bytes]] = []
+    try:
+        files = WorkspaceFiles(user_id)
+        for skill_id in dict.fromkeys(skill_ids):
+            raw = files.read_package(skill_id, MAX_SKILL_PACKAGE_BYTES)
+            if raw:
+                packages.append((skill_id, raw))
+    except (*BACKGROUND_INFRA_ERRORS, *COS_SDK_ERRORS):
+        logger.warning("Teaching skill storage unavailable")
+    return packages
+
+
+def _account_skill_env(user_id: int) -> dict[str, str]:
+    """Open this account's sealed skill environment. Failures look like no saved keys."""
+    try:
+        files = WorkspaceFiles(user_id)
+        return open_workspace_map(files.read_skill_env())
+    except (*BACKGROUND_INFRA_ERRORS, *COS_SDK_ERRORS, OSError):
+        return {}
+
+
+def _load_connectors(user_id: int) -> list[dict[str, str]]:
+    """Load this account's stored MCP connectors, including sealed tokens."""
+    try:
+        files = WorkspaceFiles(user_id)
+        return connector_records(files, sorted(files.record_ids(CONNECTORS)))
+    except (*BACKGROUND_INFRA_ERRORS, *COS_SDK_ERRORS, OSError):
+        return []
+
+
+async def _prepare_connectors(user_id: int) -> list[dict[str, object]]:
+    """List tools for each stored connector. A failed connector is skipped."""
+
+    async def discover(record: dict[str, str]) -> dict[str, object] | None:
+        try:
+            tools = await list_connector_tools(record["url"], record["token"])
+        except (ConnectorError, *BACKGROUND_INFRA_ERRORS, httpx2.HTTPError):
+            logger.warning("Teaching connector unavailable")
+            return None
+        return {**record, "tools": tools} if tools else None
+
+    records = await asyncio.to_thread(_load_connectors, user_id)
+    ready = await asyncio.gather(*(discover(record) for record in records))
+    return [item for item in ready if item is not None]
+
+
+@asynccontextmanager
+async def _prepare_sandbox(
+    user_id: int,
+    packages: list[tuple[str, bytes]],
+    session_id: str | None,
+    env: dict[str, str],
+) -> AsyncIterator[UserSandbox | None]:
+    """Warm isolated installs for this teaching session. Failures fall back to guidance."""
+    if not packages:
+        yield None
+        return
+    sandbox = None
+    try:
+        try:
+            sandbox = UserSandbox(user_id, session_id, env)
+            await asyncio.to_thread(sandbox.prepare, packages)
+        except (SandboxError, OSError):
+            logger.warning("Teaching sandbox unavailable")
+        yield sandbox if sandbox and sandbox.prepared else None
+    finally:
+        if sandbox is not None:
+            await asyncio.to_thread(sandbox.close)
+
+
 async def _page_events(
     req: InteractivePageHtmlRequest, account: PageCredential, ask: AskMindMate | None
-) -> AsyncGenerator[dict[str, str] | InteractivePageHtml]:
+) -> AsyncGenerator[dict[str, str | int] | InteractivePageHtml]:
     """One retry for invalid documents only. Never forward unvalidated model text."""
     advice = PageConsultation(req, ask) if ask else None
+    packages: list[tuple[str, bytes]] = []
+    env: dict[str, str] = {}
+    if req.skill_ids:
+        packages = await asyncio.to_thread(_load_skill_packages, account.user_id, req.skill_ids)
+        required = await asyncio.to_thread(required_skills_env, (payload for _, payload in packages))
+        saved = await asyncio.to_thread(_account_skill_env, account.user_id) if required else {}
+        missing = missing_skill_env(required, saved)
+        if missing:
+            raise HTTPException(
+                status_code=409,
+                detail={"code": "skill_env_required", "missing": missing},
+            )
+        env = sandbox_skill_env(saved, required)
+        if packages:
+            yield {"event": "text", "text": "installing"}
+    async with _prepare_sandbox(account.user_id, packages, req.session_id, env) as sandbox:
+        if packages and sandbox is None:
+            yield {"event": "tool", "name": "skill_install_unavailable"}
+        connectors = await _prepare_connectors(account.user_id)
+        async with aclosing(_page_attempts(req, account, advice, sandbox, connectors)) as attempts:
+            async for event in attempts:
+                yield event
+
+
+async def _page_attempts(
+    req: InteractivePageHtmlRequest,
+    account: PageCredential,
+    advice: PageConsultation | None,
+    sandbox: UserSandbox | None,
+    connectors: list[dict[str, object]] | None = None,
+) -> AsyncGenerator[dict[str, str | int] | InteractivePageHtml]:
+    """Run the page agent, retrying one invalid document."""
     for attempt in range(2):
         if attempt:
             yield {"event": "text", "text": "retrying"}
         try:
-            async with aclosing(page_agent_events(req, account, advice)) as events:
+            async with aclosing(page_agent_events(req, account, advice, sandbox, connectors)) as events:
                 async for event in events:
                     if advice and advice.failure and advice.failure != "mindmate_unavailable":
                         raise HTTPException(status_code=429, detail=advice.failure)
@@ -242,7 +367,9 @@ async def _page_events(
                         continue
                     html = _page_html(event.raw)
                     if html:
-                        page = InteractivePageHtml(title=_page_title(html, req.title), html=html)
+                        page = InteractivePageHtml(
+                            title=_page_title(html, req.title), html=html, tokens=account.tokens or None
+                        )
                         yield {"event": "text", "text": "ready"}
                         yield page
                         return
@@ -260,7 +387,44 @@ async def _page_events(
     raise HTTPException(status_code=502, detail="Invalid interactive page")
 
 
-@router.post("/page")
+async def _anext_page_event(
+    iterator: AsyncIterator[dict[str, str | int] | InteractivePageHtml],
+) -> dict[str, str | int] | InteractivePageHtml:
+    """Advance the page stream. ``anext`` is typed as Awaitable, not Coroutine."""
+    return await anext(iterator)
+
+
+async def _page_sse_frames(
+    events: AsyncGenerator[dict[str, str | int] | InteractivePageHtml],
+) -> AsyncGenerator[str]:
+    """Keep proxies and the studio connection alive while a model turn is in flight."""
+    iterator = aiter(events)
+    while True:
+        pending = asyncio.create_task(_anext_page_event(iterator))
+        try:
+            while True:
+                done, _unfinished = await asyncio.wait({pending}, timeout=_PAGE_HEARTBEAT_SECONDS)
+                if pending in done:
+                    break
+                yield _SSE_HEARTBEAT
+            try:
+                event = pending.result()
+            except StopAsyncIteration:
+                return
+        finally:
+            if not pending.done():
+                pending.cancel()
+                try:
+                    await pending
+                except (asyncio.CancelledError, StopAsyncIteration):
+                    pass
+        if isinstance(event, InteractivePageHtml):
+            yield sse_data({"event": "page", **event.model_dump(exclude_none=True)})
+        else:
+            yield sse_data(event)
+
+
+@router.post("/page", response_model_exclude_none=True)
 async def build_interactive_page(
     req: InteractivePageHtmlRequest,
     account: PageCredential = Depends(_page_account),
@@ -287,13 +451,14 @@ async def stream_interactive_page(
 
     async def stream() -> AsyncGenerator[str]:
         async with aclosing(events):
-            yield sse_data(first)
+            if isinstance(first, InteractivePageHtml):
+                yield sse_data({"event": "page", **first.model_dump(exclude_none=True)})
+            else:
+                yield sse_data(first)
             try:
-                async for event in events:
-                    if isinstance(event, InteractivePageHtml):
-                        yield sse_data({"event": "page", **event.model_dump()})
-                    else:
-                        yield sse_data(event)
+                async with aclosing(_page_sse_frames(events)) as frames:
+                    async for frame in frames:
+                        yield frame
             except ThinkingCoinInsufficientError as exc:
                 yield sse_data(
                     {

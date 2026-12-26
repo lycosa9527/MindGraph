@@ -13,6 +13,7 @@ import asyncio
 import logging
 from typing import Any, Optional
 
+from config.llm_config import CHAT_TIMEOUT_SECONDS
 from config.settings import config
 from services.infrastructure.http.error_handler import LLMTimeoutError
 from services.infrastructure.rate_limiting.dashscope_model_limiters import (
@@ -38,7 +39,7 @@ class LLMUtils:
         ml = (model or "").strip().lower()
         if not ml:
             return False
-        if ml in ("kimi", "express"):
+        if ml in ("kimi", "glm", "express"):
             return False
         # qwen, qwen-plus, qwen3.7-flash/plus, etc. — keep thinking off app-wide.
         if ml == "qwen" or ml.startswith("qwen-") or ml.startswith("qwen3"):
@@ -47,34 +48,9 @@ class LLMUtils:
 
     @staticmethod
     def get_default_timeout(model: str) -> float:
-        """
-        Get default timeout for model (in seconds).
-
-        Args:
-            model: Model name
-
-        Returns:
-            Timeout in seconds
-        """
-        # Generous timeouts for complex diagrams. Qwen3.6+ generation can exceed 70s
-        # on large prompts (matches httpx read timeout on the DashScope client).
-        timeouts = {
-            "qwen": 120.0,
-            "qwen-turbo": 120.0,
-            "qwen-plus": 120.0,
-            "qwen3.6-flash": 120.0,
-            "qwen3.7-flash": 120.0,
-            "qwen3.8-flash": 120.0,
-            "qwen3.7-plus": 120.0,
-            "qwen3-max": 120.0,
-            "deepseek": 70.0,
-            "express": 120.0,
-            "ark-deepseek": 70.0,  # Volcengine DeepSeek (Route B)
-            "ark-kimi": 70.0,  # Volcengine Kimi (both routes)
-            "kimi": 70.0,
-            "doubao": 70.0,
-        }
-        return timeouts.get(model, 120.0)
+        """All models now use the same per-attempt deadline."""
+        del model
+        return CHAT_TIMEOUT_SECONDS
 
     @staticmethod
     def is_no_retry_model(model: str, actual_model: str) -> bool:
@@ -136,7 +112,7 @@ class LLMUtils:
                 return rate_limiter
 
         # For Kimi: use Volcengine endpoint-specific rate limiter
-        if model == "kimi" or actual_model == "ark-kimi":
+        if model in ("kimi", "glm") or actual_model == "ark-kimi":
             if kimi_rate_limiter and kimi_rate_limiter.enabled:
                 return kimi_rate_limiter
 

@@ -24,6 +24,7 @@ from clients.llm.base import (
     raise_openai_transport_error,
 )
 from clients.llm.structured_output import apply_structured_output
+from config.llm_config import CHAT_TIMEOUT_SECONDS
 from config.settings import config
 from services.infrastructure.http.error_handler import (
     LLMProviderError,
@@ -31,6 +32,7 @@ from services.infrastructure.http.error_handler import (
 )
 from services.infrastructure.utils.ark_thinking import volcengine_thinking_extra
 from services.llm.error_parsers.doubao_error_parser import parse_and_raise_doubao_error
+from services.llm.openai_chat_wire import chat_raw_result, take_openai_extras
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 
 logger = logging.getLogger(__name__)
@@ -81,7 +83,7 @@ class VolcengineClient:
         self.api_key = config.ARK_API_KEY
         self.base_url = config.ARK_BASE_URL
         self.model_alias = model_alias
-        self.timeout = 60
+        self.timeout = CHAT_TIMEOUT_SECONDS
 
         # Validate API key is configured
         if not self.api_key:
@@ -96,7 +98,12 @@ class VolcengineClient:
         self.default_temperature = 0.8
 
         # Initialize AsyncOpenAI client
-        self.client = AsyncOpenAI(api_key=self.api_key, base_url=self.base_url, timeout=self.timeout)
+        self.client = AsyncOpenAI(
+            api_key=self.api_key,
+            base_url=self.base_url,
+            timeout=self.timeout,
+            max_retries=0,
+        )
 
         logger.debug(
             "[VolcengineClient] VolcengineClient initialized: %s → endpoint=%s",
@@ -163,6 +170,7 @@ class VolcengineClient:
         Returns:
             Dict with 'content' and 'usage' keys
         """
+        extras = take_openai_extras(kwargs)
         response_format = kwargs.pop("response_format", None)
         enable_thinking = bool(kwargs.pop("enable_thinking", False))
         try:
@@ -172,6 +180,7 @@ class VolcengineClient:
                 max_tokens=max_tokens,
                 response_format=response_format,
                 enable_thinking=enable_thinking,
+                extras=extras,
             )
         except LLMProviderError as exc:
             if response_format is None or not _is_unsupported_structured_output_error(exc):
@@ -187,6 +196,7 @@ class VolcengineClient:
                 max_tokens=max_tokens,
                 response_format=None,
                 enable_thinking=enable_thinking,
+                extras=extras,
             )
 
     async def _chat_completion_once(
@@ -197,6 +207,7 @@ class VolcengineClient:
         max_tokens: int,
         response_format: Optional[Any],
         enable_thinking: bool,
+        extras: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Single non-streaming Volcengine chat completion attempt."""
         try:
@@ -212,6 +223,8 @@ class VolcengineClient:
                 "temperature": temperature,
                 "max_tokens": max_tokens,
             }
+            if extras:
+                create_kwargs.update(extras)
             thinking_extra = volcengine_thinking_extra(self.model_alias, enable_thinking)
             if thinking_extra:
                 create_kwargs["extra_body"] = thinking_extra
@@ -219,12 +232,8 @@ class VolcengineClient:
 
             completion = await self.client.chat.completions.create(**create_kwargs)
 
-            content = completion.choices[0].message.content
-
-            # Extract usage
-            usage = extract_usage_from_openai_completion(completion)
-
-            return {"content": content, "usage": usage}
+            message = completion.choices[0].message if completion.choices else None
+            return chat_raw_result(message, extract_usage_from_openai_completion(completion))
 
         except APIConnectionError as e:
             logger.error("Volcengine %s transport error: %s", self.model_alias, e)

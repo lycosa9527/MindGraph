@@ -5,14 +5,15 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
-from models.common import CANVAS_LLM_MODEL_KEYS
+from models.common import CANVAS_LLM_MODEL_KEYS, canonical_canvas_llm_model
+from services.features.teaching_workspace import ITEM_PATTERN
 
 
 def _canvas_model(value: str) -> str:
     """Accept only the canvas menu keys, including the school override."""
     if value not in CANVAS_LLM_MODEL_KEYS:
         raise ValueError("Unsupported model")
-    return value
+    return canonical_canvas_llm_model(value)
 
 
 CanvasModel = Annotated[str, AfterValidator(_canvas_model)]
@@ -45,6 +46,8 @@ class InteractivePageHtmlRequest(BaseModel):
     previous: str = Field(default="", max_length=180_000)
     model: CanvasModel = "qwen3.8-flash"
     has_diagram: bool = Field(default=False, strict=True)
+    skill_ids: list[Annotated[str, Field(pattern=ITEM_PATTERN)]] = Field(default_factory=list, max_length=3)
+    session_id: str | None = Field(default=None, pattern=ITEM_PATTERN)
 
 
 class InteractivePageHtml(BaseModel):
@@ -54,6 +57,7 @@ class InteractivePageHtml(BaseModel):
 
     title: str = Field(min_length=1, max_length=200)
     html: str = Field(min_length=1, max_length=180_000)
+    tokens: int | None = Field(default=None, gt=0)
 
 
 def _plain_text(value: str) -> str:

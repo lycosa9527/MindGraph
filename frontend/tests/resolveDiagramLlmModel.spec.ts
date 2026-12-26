@@ -8,7 +8,8 @@ describe('resolveDiagramLlmModel', () => {
   })
 
   it('keeps a menu id and defaults when unset or unknown', () => {
-    expect(resolveDiagramLlmModel('kimi')).toBe('kimi')
+    expect(resolveDiagramLlmModel('glm')).toBe('glm')
+    expect(resolveDiagramLlmModel('kimi')).toBe('glm')
     expect(resolveDiagramLlmModel(null)).toBe('express')
     expect(resolveDiagramLlmModel('not-a-model')).toBe('express')
   })
