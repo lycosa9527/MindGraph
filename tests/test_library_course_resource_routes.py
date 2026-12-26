@@ -31,10 +31,11 @@ def fixture_world(monkeypatch: pytest.MonkeyPatch) -> MagicMock:
     world.user = Mock(spec=User, id=42, organization_id=7, role="teacher")
     world.request = MagicMock(spec=Request)
     world.request.is_disconnected.return_value = False
-    world.db = MagicMock(spec=AsyncSession)
-    world.db.__aenter__.return_value = world.db
-    world.db.scalar.return_value = 0
-    monkeypatch.setattr(routes, "user_rls_session", Mock(return_value=world.db))
+    db = MagicMock(spec=AsyncSession)
+    db.__aenter__.return_value = db
+    db.scalar.return_value = 0
+    world.db = db
+    monkeypatch.setattr(routes, "user_rls_session", Mock(return_value=db))
     monkeypatch.setattr(routes, "generate_course_resource_uuid", lambda: "lesson")
     for name in ("store_course_site", "replace_course_site", "delete_course_site", "check_endpoint_rate_limit"):
         dependency = AsyncMock()
@@ -112,7 +113,8 @@ async def test_upload_closed_before_storage(world: MagicMock) -> None:
     async def store(prefix: str, files: dict[str, bytes]) -> None:
         assert prefix == _PREFIX and files["index.html"] == _HTML
         assert upload.file.closed
-        world.db.__aexit__.assert_awaited_once()
+        db = world.db
+        db.__aexit__.assert_awaited_once()
 
     world.store_course_site.side_effect = store
     await routes.save_library_course_resource(world.request, world.user, upload, workspace=True)
@@ -236,5 +238,7 @@ def test_site_change_failure_rolls_back(world: MagicMock, replace: bool) -> None
         result = world.client.delete(f"{_URL}/lesson")
         world.delete_course_site.assert_awaited_once_with(_PREFIX)
     assert result.status_code == 500
-    world.db.flush.assert_awaited_once()
-    assert world.db.begin.return_value.__aexit__.await_args.args[0] is RuntimeError
+    db = world.db
+    db.flush.assert_awaited_once()
+    begin = db.begin.return_value
+    assert begin.__aexit__.await_args.args[0] is RuntimeError
