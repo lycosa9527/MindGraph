@@ -40,13 +40,14 @@ _METADATA = (
     Diagram.is_deleted,
     Diagram.is_pinned,
     Diagram.folder_id,
+    Diagram.library_saved_at,
     Diagram.knowledge_package_id,
 )
 
 
 def _detail(metadata: Any, title: str, spec: Dict[str, Any], thumbnail: Optional[str]) -> Dict[str, Any]:
     data = dict(metadata)
-    for field in ("created_at", "updated_at"):
+    for field in ("created_at", "updated_at", "library_saved_at"):
         if data[field] is not None:
             data[field] = data[field].isoformat()
     data.update(title=title, spec=spec, thumbnail=thumbnail)

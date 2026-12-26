@@ -196,6 +196,10 @@ class DiagramResponse(BaseModel):
     )
     created_at: datetime = Field(..., description="Creation timestamp")
     updated_at: datetime = Field(..., description="Last update timestamp")
+    library_saved_at: Optional[datetime] = Field(
+        None,
+        description="When the owner added this diagram to My library. Null means recent records only.",
+    )
 
     model_config = ConfigDict(
         json_schema_extra={
@@ -224,6 +228,10 @@ class DiagramListItem(BaseModel):
     is_pinned: bool = Field(False, description="Whether diagram is pinned to top")
     workshop_active: bool = Field(False, description="Whether diagram has a live collab session")
     folder_id: Optional[str] = Field(None, description="Archive folder UUID, if assigned")
+    library_saved_at: Optional[datetime] = Field(
+        None,
+        description="When the owner added this diagram to My library. Null means recent records only.",
+    )
     is_learning_sheet: bool = Field(False, description="True when the saved spec is a learning sheet")
     source_channel: Optional[str] = Field(None, description="Provenance channel")
     shared: bool = Field(False, description="True when this diagram is in more than one library")
@@ -279,6 +287,35 @@ class LibraryLearningSheetListResponse(BaseModel):
     """List of saved learning-sheet files."""
 
     sheets: List[LibraryLearningSheetItem] = Field(default_factory=list)
+
+
+class LibraryConversationClipMessage(BaseModel):
+    """One stored turn in a conversation excerpt."""
+
+    role: str = Field(..., description="user or assistant")
+    content: str = Field(..., description="Visible message text")
+
+
+class LibraryConversationClipItem(BaseModel):
+    """Saved MindMate conversation excerpt in My library."""
+
+    id: str = Field(..., description="Conversation excerpt UUID")
+    title: str = Field(..., description="Display title")
+    message_count: int = Field(..., description="Number of stored turns")
+    created_at: datetime = Field(..., description="Creation timestamp")
+    updated_at: datetime = Field(..., description="Last update timestamp")
+
+
+class LibraryConversationClipDetail(LibraryConversationClipItem):
+    """Conversation excerpt with stored turns."""
+
+    messages: List[LibraryConversationClipMessage] = Field(default_factory=list)
+
+
+class LibraryConversationClipListResponse(BaseModel):
+    """List of saved conversation excerpts."""
+
+    clips: List[LibraryConversationClipItem] = Field(default_factory=list)
 
 
 class LibraryCourseResourceItem(BaseModel):

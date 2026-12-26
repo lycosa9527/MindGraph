@@ -60,7 +60,7 @@ from services.online_collab.redis.online_collab_redis_keys import (
 )
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
-from utils.auth.roles import is_expert
+from utils.auth.roles import is_bound_school_account
 from utils.db.session_open import user_rls_session
 
 logger = logging.getLogger(__name__)
@@ -113,7 +113,7 @@ async def _refresh_one(user_id: int) -> None:
     """Load current schools, then update sockets and Redis."""
     async with user_rls_session(user_id) as db:
         user = (await db.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
-        if user is None or not is_expert(user):
+        if user is None or not is_bound_school_account(user):
             return
         presence_ids = await presence_org_ids_for_user(db, user)
         bound = await list_bound_org_ids(db, user_id)

@@ -71,6 +71,7 @@ export const useMindMateStore = defineStore('mindmate', () => {
   const conversations = ref<MindMateConversation[]>([])
   const pinnedConversationIds = ref<Set<string>>(new Set())
   const pinnedConversationRoutes = ref<Record<string, MindMateConversationRoute>>({})
+  const openedConversationRoutes = ref<Record<string, MindMateConversationRoute>>({})
   const currentConversationId = ref<string | null>(null)
   const conversationTitle = ref<string>('MindMate')
   const isLoadingConversations = ref(false)
@@ -279,21 +280,48 @@ export const useMindMateStore = defineStore('mindmate', () => {
    */
   function getConversationRoute(convId: string): MindMateConversationRoute {
     const conv = conversations.value.find((item) => item.id === convId)
+    const opened = openedConversationRoutes.value[convId]
     const pinned = pinnedConversationRoutes.value[convId]
-    const difyUser = conv?.dify_user?.trim() || pinned?.difyUser?.trim() || undefined
+    const difyUser =
+      conv?.dify_user?.trim() || opened?.difyUser?.trim() || pinned?.difyUser?.trim() || undefined
     const server =
       typeof conv?.server === 'number' && conv.server >= 1
         ? conv.server
-        : typeof pinned?.server === 'number' && pinned.server >= 1
-          ? pinned.server
-          : undefined
+        : typeof opened?.server === 'number' && opened.server >= 1
+          ? opened.server
+          : typeof pinned?.server === 'number' && pinned.server >= 1
+            ? pinned.server
+            : undefined
     const mindbotConfigId =
       typeof conv?.mindbot_config_id === 'number' && conv.mindbot_config_id >= 1
         ? conv.mindbot_config_id
-        : typeof pinned?.mindbotConfigId === 'number' && pinned.mindbotConfigId >= 1
-          ? pinned.mindbotConfigId
-          : undefined
+        : typeof opened?.mindbotConfigId === 'number' && opened.mindbotConfigId >= 1
+          ? opened.mindbotConfigId
+          : typeof pinned?.mindbotConfigId === 'number' && pinned.mindbotConfigId >= 1
+            ? pinned.mindbotConfigId
+            : undefined
     return { difyUser, server, mindbotConfigId }
+  }
+
+  /** Keep Dify routing for a conversation opened from library or recent history. */
+  function rememberConversationRoute(convId: string, route: MindMateConversationRoute): void {
+    const id = convId.trim()
+    if (!id) {
+      return
+    }
+    const difyUser = route.difyUser?.trim() || undefined
+    const server = typeof route.server === 'number' && route.server >= 1 ? route.server : undefined
+    const mindbotConfigId =
+      typeof route.mindbotConfigId === 'number' && route.mindbotConfigId >= 1
+        ? route.mindbotConfigId
+        : undefined
+    if (!difyUser && server === undefined && mindbotConfigId === undefined) {
+      return
+    }
+    openedConversationRoutes.value = {
+      ...openedConversationRoutes.value,
+      [id]: { difyUser, server, mindbotConfigId },
+    }
   }
 
   /**
@@ -542,6 +570,7 @@ export const useMindMateStore = defineStore('mindmate', () => {
     conversations.value = []
     pinnedConversationIds.value.clear()
     pinnedConversationRoutes.value = {}
+    openedConversationRoutes.value = {}
     currentConversationId.value = null
     conversationTitle.value = 'MindMate'
     isLoadingConversations.value = false
@@ -600,6 +629,7 @@ export const useMindMateStore = defineStore('mindmate', () => {
     clearMessageCache,
     getConversationDifyUser,
     getConversationRoute,
+    rememberConversationRoute,
     setActiveThread,
     clearActiveThread,
     getActiveThread,

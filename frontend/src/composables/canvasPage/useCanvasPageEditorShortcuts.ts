@@ -337,6 +337,9 @@ export function useCanvasPageEditorShortcuts(options: {
     recordManualSaveSnapshot(result)
     if (!filing) return
     const diagramId = result.diagramId ?? savedDiagramsStore.activeDiagramId
+    if (diagramId) {
+      await savedDiagramsStore.saveDiagramToLibrary(diagramId)
+    }
     const currentFolderId =
       savedDiagramsStore.diagrams.find((diagram) => diagram.id === diagramId)?.folder_id ?? null
     await fileCanvasDiagramInFolder({

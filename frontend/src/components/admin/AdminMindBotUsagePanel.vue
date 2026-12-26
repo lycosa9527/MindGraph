@@ -396,7 +396,7 @@ function onMonitorRowClick(row: ThreadGroup): void {
   <div class="mindbot-usage-panel">
     <p
       v-if="!canLoad"
-      class="text-sm text-gray-600 dark:text-gray-400"
+      class="text-sm text-[#4c6285] dark:text-[#8a9ab5]"
     >
       <I18nText k="admin.mindbot.usageNeedSave" />
     </p>
@@ -407,19 +407,19 @@ function onMonitorRowClick(row: ThreadGroup): void {
     >
       <p
         v-if="mode === 'log'"
-        class="text-xs text-gray-500 dark:text-gray-400"
+        class="text-xs text-[#7a8ca6] dark:text-[#8a9ab5]"
       >
         <I18nText k="admin.mindbot.logTabHint" />
       </p>
       <p
         v-else
-        class="text-xs text-gray-500 dark:text-gray-400"
+        class="text-xs text-[#7a8ca6] dark:text-[#8a9ab5]"
       >
         <I18nText k="admin.mindbot.monitorTabHint" />
       </p>
 
       <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:flex-wrap">
-        <span class="text-xs text-gray-500 dark:text-gray-400 shrink-0"
+        <span class="text-xs text-[#7a8ca6] dark:text-[#8a9ab5] shrink-0"
           ><I18nText k="admin.mindbot.monitorFilterStaff"
         /></span>
         <el-select
@@ -450,16 +450,16 @@ function onMonitorRowClick(row: ThreadGroup): void {
       <!-- Log: single scrollable block (newest-first order from API) -->
       <div
         v-if="mode === 'log' && events.length > 0"
-        class="rounded-lg border border-stone-200 dark:border-stone-600 overflow-hidden"
+        class="rounded-lg border border-[#e3edfa] dark:border-slate-600 overflow-hidden"
       >
         <div
-          class="divide-y divide-stone-100 dark:divide-stone-700 max-h-[min(360px,50vh)] overflow-y-auto"
+          class="divide-y divide-[#e3edfa] dark:divide-slate-700 max-h-[min(360px,50vh)] overflow-y-auto"
         >
           <button
             v-for="row in events"
             :key="row.id"
             type="button"
-            class="mindbot-log-line w-full text-left px-3 py-1.5 font-mono text-[11px] leading-snug hover:bg-stone-50 dark:hover:bg-stone-800/80 transition-colors"
+            class="mindbot-log-line w-full text-left px-3 py-1.5 font-mono text-[11px] leading-snug hover:bg-[#f5f9fe] dark:hover:bg-slate-800/80 transition-colors"
             :class="
               isMindbotUsageSuccess(row.error_code)
                 ? 'text-emerald-800 dark:text-emerald-200'
@@ -527,7 +527,7 @@ function onMonitorRowClick(row: ThreadGroup): void {
 
       <p
         v-else-if="!loading"
-        class="text-sm text-gray-500 dark:text-gray-400 py-4 text-center"
+        class="text-sm text-[#7a8ca6] dark:text-[#8a9ab5] py-4 text-center"
       >
         <I18nText k="admin.mindbot.usageEmpty" />
       </p>
@@ -565,12 +565,12 @@ function onMonitorRowClick(row: ThreadGroup): void {
         v-loading="threadLoading"
         class="mindbot-thread-drawer__inner flex min-h-0 flex-col gap-3"
       >
-        <p class="m-0 shrink-0 text-xs text-gray-500 dark:text-gray-400">
+        <p class="m-0 shrink-0 text-xs text-[#7a8ca6] dark:text-[#8a9ab5]">
           <I18nText k="admin.mindbot.conversationDrawerHint" />
         </p>
         <div
           v-if="threadEvents.length > 0"
-          class="min-h-0 flex-1 overflow-x-auto overflow-y-hidden rounded-lg border border-stone-200 dark:border-stone-600"
+          class="min-h-0 flex-1 overflow-x-auto overflow-y-hidden rounded-lg border border-[#e3edfa] dark:border-slate-600"
         >
           <el-table
             :data="threadEvents"
@@ -624,7 +624,7 @@ function onMonitorRowClick(row: ThreadGroup): void {
         </div>
         <p
           v-else-if="!threadLoading"
-          class="m-0 shrink-0 text-sm text-gray-500 dark:text-gray-400"
+          class="m-0 shrink-0 text-sm text-[#7a8ca6] dark:text-[#8a9ab5]"
         >
           <I18nText k="admin.mindbot.threadEmpty" />
         </p>

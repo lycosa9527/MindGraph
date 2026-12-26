@@ -22,8 +22,10 @@ _ALL_USER_ROLES = frozenset(
         "superadmin",
         "platform_bd",
         "expert",
+        "regional_expert",
         "school_admin",
         "teacher",
+        "student",
         "personal_trial",
         "personal_paid",
     }
@@ -36,6 +38,7 @@ _LEGACY_TO_CANONICAL = {
 _CAP_SCOPE_GLOBAL = "scope.global"
 _CAP_SCOPE_ORG = "scope.org"
 _CAP_SCOPE_INVITED_ORGS = "scope.invited_orgs"
+_CAP_SCOPE_BOUND_ORGS = "scope.bound_orgs"
 
 
 def _normalize_role(role: str | None) -> str:
@@ -101,6 +104,19 @@ def _admin_scope_to_session_vars(scope: Any) -> dict[str, Any]:
             "role": role,
             "actor_user_id": int(actor_id) if actor_id is not None else None,
             "panel_global_read": True,
+        }
+
+    if not _role_in(actor, _SUPERADMIN_ROLES) and _CAP_SCOPE_BOUND_ORGS in scope.capabilities:
+        bound = getattr(scope, "bound_org_ids", None)
+        invited = scope.invited_org_ids if scope.invited_org_ids is not None else frozenset()
+        readable = frozenset(bound if bound is not None else ()) | frozenset(invited)
+        return {
+            "mode": MODE_PANEL,
+            "user_id": int(actor_id) if actor_id is not None else None,
+            "organization_id": (int(scope.effective_org_id) if scope.effective_org_id is not None else None),
+            "role": role,
+            "readable_org_ids": _comma_join_org_ids(readable),
+            "actor_user_id": int(actor_id) if actor_id is not None else None,
         }
 
     if not _role_in(actor, _SUPERADMIN_ROLES) and _CAP_SCOPE_INVITED_ORGS in scope.capabilities:

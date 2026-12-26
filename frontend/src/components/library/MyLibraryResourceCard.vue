@@ -15,8 +15,10 @@ import DiagramPreviewSvg from '@/components/mindgraph/DiagramPreviewSvg.vue'
 import MindMapNavIcon from '@/components/sidebar/MindMapNavIcon.vue'
 import { useLanguage } from '@/composables'
 import type { ResourceKind } from '@/composables/sidebar/myResourceLibrary'
+import { useMyLibraryOwner } from '@/composables/sidebar/useMyLibraryOwner'
 import { useMyLibraryListView } from '@/composables/sidebar/useMyLibraryViewMode'
 import type { DiagramType } from '@/types'
+import { formatMyLibraryListTime } from '@/utils/myLibraryListTime'
 
 const KNOWN_DIAGRAM_TYPES = new Set<DiagramType>([
   'circle_map',
@@ -46,18 +48,24 @@ const props = withDefaults(
     filed?: boolean
     draggable?: boolean
     sheetActions?: boolean
+    clipActions?: boolean
     courseActions?: boolean
     diagramType?: string
     showCopy?: boolean
+    typeLabel?: string
+    updatedAt?: number
   }>(),
   {
     folders: () => [],
     filed: false,
     draggable: false,
     sheetActions: false,
+    clipActions: false,
     courseActions: false,
     diagramType: '',
     showCopy: false,
+    typeLabel: '',
+    updatedAt: 0,
   }
 )
 
@@ -68,14 +76,43 @@ const emit = defineEmits<{
   dragend: []
 }>()
 
-const { t } = useLanguage()
+const { t, currentLanguage } = useLanguage()
 const isListView = useMyLibraryListView()
-const markSize = computed(() => (isListView.value ? 20 : 26))
+const { ownerName, ownerAvatar } = useMyLibraryOwner()
+const markSize = computed(() => (isListView.value ? 18 : 26))
 
 const previewType = computed((): DiagramType => {
   const mapped = props.diagramType === 'mind_map' ? 'mindmap' : props.diagramType
   return KNOWN_DIAGRAM_TYPES.has(mapped as DiagramType) ? (mapped as DiagramType) : 'mindmap'
 })
+
+const listType = computed(() => {
+  if (props.typeLabel) {
+    return props.typeLabel
+  }
+  if (props.kind === 'diagram') {
+    const mapped = props.diagramType === 'mind_map' ? 'mindmap' : props.diagramType
+    if (KNOWN_DIAGRAM_TYPES.has(mapped as DiagramType)) {
+      return t(`sidebar.diagramType.${mapped}`)
+    }
+    return t('sidebar.resource.diagram')
+  }
+  if (props.kind === 'learning_sheet') {
+    return t('sidebar.resource.learningSheetKind')
+  }
+  if (props.kind === 'conversation_clip') {
+    return t('sidebar.resource.conversationClip')
+  }
+  if (props.kind === 'course_resource') {
+    return t('sidebar.resource.courseResource')
+  }
+  if (props.kind === 'seminar') {
+    return t('sidebar.resource.seminar')
+  }
+  return t('sidebar.resource.conversation')
+})
+
+const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, currentLanguage.value))
 </script>
 
 <template>
@@ -87,45 +124,80 @@ const previewType = computed((): DiagramType => {
     @dragstart="emit('dragstart', $event)"
     @dragend="emit('dragend')"
   >
+    <span class="my-library-card-name">
+      <span
+        class="my-library-card-icon"
+        :class="props.iconClass"
+      >
+        <ConversationSparkleIcon
+          v-if="props.kind === 'conversation' || props.kind === 'conversation_clip'"
+          :size="markSize"
+        />
+        <span
+          v-else-if="props.kind === 'seminar'"
+          class="my-library-card-mode"
+          >{{ props.iconLabel }}</span
+        >
+        <FileText
+          v-else-if="props.kind === 'learning_sheet' || props.kind === 'course_resource'"
+          :size="markSize"
+          trigger="none"
+        />
+        <DiagramPreviewSvg
+          v-else-if="props.kind === 'diagram'"
+          :type="previewType"
+        />
+        <MindMapNavIcon
+          v-else
+          :size="18"
+        />
+      </span>
+      <span class="my-library-card-copy">
+        <span class="my-library-card-title">{{ props.title }}</span>
+        <span
+          v-if="!isListView"
+          class="my-library-card-meta"
+          >{{ props.meta }}</span
+        >
+        <span
+          v-if="props.members"
+          class="my-library-card-members"
+          :title="props.members"
+          >{{ props.members }}</span
+        >
+      </span>
+    </span>
     <span
-      class="my-library-card-icon"
-      :class="props.iconClass"
+      v-if="isListView"
+      class="my-library-card-type"
+      >{{ listType }}</span
     >
-      <ConversationSparkleIcon
-        v-if="props.kind === 'conversation'"
-        :size="markSize"
-      />
-      <span
-        v-else-if="props.kind === 'seminar'"
-        class="my-library-card-mode"
-        >{{ props.iconLabel }}</span
-      >
-      <FileText
-        v-else-if="props.kind === 'learning_sheet' || props.kind === 'course_resource'"
-        :size="markSize"
-        trigger="none"
-      />
-      <DiagramPreviewSvg
-        v-else-if="props.kind === 'diagram'"
-        :type="previewType"
-      />
-      <MindMapNavIcon
-        v-else
-        :size="18"
-      />
+    <span
+      v-if="isListView"
+      class="my-library-card-owner"
+    >
+      <span class="my-library-card-avatar">
+        <img
+          v-if="ownerAvatar.kind === 'image'"
+          :src="ownerAvatar.src"
+          alt=""
+        />
+        <span v-else>{{ ownerAvatar.text }}</span>
+      </span>
+      <span class="my-library-card-owner-name">{{ ownerName }}</span>
     </span>
-    <span class="my-library-card-copy">
-      <span class="my-library-card-title">{{ props.title }}</span>
-      <span class="my-library-card-meta">{{ props.meta }}</span>
-      <span
-        v-if="props.members"
-        class="my-library-card-members"
-        >{{ props.members }}</span
-      >
-    </span>
+    <span
+      v-if="isListView"
+      class="my-library-card-time"
+      >{{ listTime }}</span
+    >
     <slot name="actions">
+      <span
+        v-if="isListView && !props.canManage"
+        class="my-library-card-more-spacer"
+      />
       <ElDropdown
-        v-if="props.canManage"
+        v-else-if="props.canManage"
         trigger="click"
         popper-class="user-dropdown-popper library-conversation-card-menu"
         @command="(command: string) => emit('command', command)"
@@ -147,6 +219,14 @@ const previewType = computed((): DiagramType => {
               </ElDropdownItem>
               <ElDropdownItem command="delete">
                 <I18nText k="sidebar.resource.learningSheetDelete" />
+              </ElDropdownItem>
+            </template>
+            <template v-else-if="props.clipActions">
+              <ElDropdownItem command="rename">
+                <I18nText k="sidebar.actions.rename" />
+              </ElDropdownItem>
+              <ElDropdownItem command="delete">
+                <I18nText k="sidebar.actions.delete" />
               </ElDropdownItem>
             </template>
             <template v-else-if="props.courseActions">
@@ -278,6 +358,10 @@ const previewType = computed((): DiagramType => {
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
 }
 
+.my-library-card-name {
+  display: contents;
+}
+
 .my-library-card-icon {
   display: inline-flex;
   align-items: center;
@@ -378,38 +462,115 @@ const previewType = computed((): DiagramType => {
 }
 
 .my-library-card.is-list {
+  display: grid;
+  grid-template-columns:
+    minmax(220px, 1.8fr) minmax(88px, 0.55fr) minmax(120px, 0.7fr) minmax(112px, 0.55fr)
+    36px;
   align-items: center;
-  padding: 10px 14px;
-  border-radius: 12px;
+  gap: 12px;
+  padding: 10px 8px;
+  border: 0;
+  border-bottom: 1px solid #f3f4f6;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.my-library-card.is-list:hover {
+  border-color: #f3f4f6;
+  background: #f8fafc;
+  box-shadow: none;
+}
+
+.my-library-card.is-list .my-library-card-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .my-library-card.is-list .my-library-card-icon {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
+  background: transparent;
 }
 
 .my-library-card.is-list .my-library-card-icon :deep(.diagram-preview) {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
+}
+
+.my-library-card.is-list .my-library-card-mode {
+  font-size: 13px;
 }
 
 .my-library-card.is-list .my-library-card-copy {
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
+  gap: 2px;
 }
 
 .my-library-card.is-list .my-library-card-title {
-  flex: 1 1 auto;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.my-library-card.is-list .my-library-card-members {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.my-library-card-type,
+.my-library-card-time,
+.my-library-card-owner-name {
+  overflow: hidden;
+  color: #6b7280;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.my-library-card-owner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
 }
 
-.my-library-card.is-list .my-library-card-meta,
-.my-library-card.is-list .my-library-card-members {
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 42%;
+.my-library-card-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.my-library-card-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.my-library-card-more-spacer {
+  width: 28px;
+  height: 28px;
+}
+
+.my-library-card.is-list .my-library-card-more,
+.my-library-card.is-list :deep(.diagram-card-more) {
+  background: transparent;
+  border-radius: 6px;
+}
+
+.my-library-card.is-list .my-library-card-more:hover,
+.my-library-card.is-list :deep(.diagram-card-more:hover) {
+  background: #eef2f7;
 }
 </style>
 

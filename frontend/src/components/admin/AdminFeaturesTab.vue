@@ -465,7 +465,7 @@ onUnmounted(() => {
   <div class="admin-features-tab max-w-3xl">
     <div
       v-if="loading"
-      class="py-12 text-center text-gray-500"
+      class="py-12 text-center text-[#7a8ca6]"
     >
       <I18nText k="common.loading" />
     </div>
@@ -474,21 +474,21 @@ onUnmounted(() => {
       v-else
       class="space-y-4"
     >
-      <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">
+      <p class="text-sm text-[#4c6285] dark:text-[#8a9ab5] mb-2">
         <I18nText k="admin.featuresIntro" />
       </p>
-      <p class="text-xs text-gray-500 dark:text-gray-500 mb-4">
+      <p class="text-xs text-[#7a8ca6] dark:text-[#7a8ca6] mb-4">
         <I18nText k="admin.featuresIntroAccess" />
       </p>
       <div
         v-for="row in ROWS"
         :key="row.apiKey"
-        class="flex flex-col gap-2 py-3 border-b border-stone-200 dark:border-stone-700"
+        class="flex flex-col gap-2 py-3 border-b border-[#e3edfa] dark:border-slate-700"
       >
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-sm font-medium text-gray-900 dark:text-gray-100">
+              <span class="text-sm font-medium text-[#1e3358] dark:text-gray-100">
                 <I18nText :k="row.labelKey" />
               </span>
               <el-tag
@@ -499,7 +499,7 @@ onUnmounted(() => {
                 <I18nText k="admin.featurePermissionsRestrictedBadge" />
               </el-tag>
             </div>
-            <div class="text-xs text-gray-500 mt-0.5">
+            <div class="text-xs text-[#7a8ca6] mt-0.5">
               <I18nText :k="row.hintKey" />
             </div>
           </div>
@@ -541,10 +541,10 @@ onUnmounted(() => {
         class="space-y-4"
       >
         <div>
-          <div class="text-sm font-medium text-gray-900 dark:text-gray-100 mb-1">
+          <div class="text-sm font-medium text-[#1e3358] dark:text-gray-100 mb-1">
             <I18nText k="admin.featurePermissionsRestrict" />
           </div>
-          <p class="text-xs text-gray-500 mb-2">
+          <p class="text-xs text-[#7a8ca6] mb-2">
             <I18nText k="admin.featurePermissionsRestrictHint" />
           </p>
           <el-switch
@@ -553,7 +553,7 @@ onUnmounted(() => {
           />
         </div>
         <div>
-          <div class="text-sm font-medium text-gray-900 dark:text-gray-100 mb-1">
+          <div class="text-sm font-medium text-[#1e3358] dark:text-gray-100 mb-1">
             <I18nText k="admin.featurePermissionsOrgs" />
           </div>
           <el-select
@@ -574,10 +574,10 @@ onUnmounted(() => {
           </el-select>
         </div>
         <div>
-          <div class="text-sm font-medium text-gray-900 dark:text-gray-100 mb-1">
+          <div class="text-sm font-medium text-[#1e3358] dark:text-gray-100 mb-1">
             <I18nText k="admin.featurePermissionsUserIds" />
           </div>
-          <p class="text-xs text-gray-500 mb-2">
+          <p class="text-xs text-[#7a8ca6] mb-2">
             <I18nText k="admin.featurePermissionsUserIdsHint" />
           </p>
           <el-input

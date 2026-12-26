@@ -5,6 +5,7 @@ from fastapi import HTTPException
 
 from utils.auth.admin_panel_permissions import (
     CAP_PANEL_ACCESS,
+    CAP_SCOPE_BOUND_ORGS,
     CAP_SCOPE_GLOBAL,
     CAP_SCOPE_INVITED_ORGS,
     CAP_SETTINGS_ADMIN_ACTIVITIES,
@@ -30,6 +31,7 @@ from utils.auth.admin_panel_permissions import (
     CAP_TAB_DATA_CENTER_VIEW,
     CAP_TAB_INVITES_EDIT,
     CAP_TAB_INVITES_VIEW,
+    CAP_TAB_ORGANIZATIONS_EDIT,
     CAP_TAB_ORGANIZATIONS_VIEW,
     CAP_TAB_SCHOOL_DASHBOARD_ACTIVITY_VIEW,
     CAP_TAB_SCHOOL_DASHBOARD_FEATURE_USAGE_VIEW,
@@ -50,7 +52,12 @@ from utils.auth.admin_panel_permissions import (
     user_panel_capabilities,
     validate_role_panel_config,
 )
-from utils.auth.admin_scope import build_admin_scope, resolve_effective_org_id
+from utils.auth.admin_scope import (
+    build_admin_scope,
+    invitation_code_for_panel_scope,
+    panel_invitation_code_rotatable,
+    resolve_effective_org_id,
+)
 from utils.auth.role_constants import ALL_USER_ROLES
 
 
@@ -214,6 +221,44 @@ def test_platform_bd_invited_orgs_still_loaded_in_scope():
     assert scope.invited_org_ids == frozenset({101, 102})
 
 
+def test_regional_expert_has_bound_school_dashboard_and_invite_edit():
+    """Regional experts manage bound schools and may invite new ones."""
+    caps = capabilities_for_role("regional_expert")
+    assert CAP_PANEL_ACCESS in caps
+    assert CAP_TAB_SCHOOL_DASHBOARD_VIEW in caps
+    assert CAP_TAB_USERS_VIEW in caps
+    assert CAP_TAB_USERS_EDIT not in caps
+    assert CAP_TAB_ORGANIZATIONS_VIEW in caps
+    assert CAP_TAB_ORGANIZATIONS_EDIT not in caps
+    assert CAP_TAB_INVITES_VIEW in caps
+    assert CAP_TAB_INVITES_EDIT in caps
+    assert CAP_SCOPE_BOUND_ORGS in caps
+    assert CAP_SCOPE_INVITED_ORGS in caps
+    assert CAP_SCOPE_GLOBAL not in caps
+    assert CAP_TAB_DATA_CENTER_VIEW not in caps
+
+
+def test_regional_expert_scope_uses_bound_orgs_for_rls():
+    """Bound schools plus invited schools are readable under panel RLS."""
+    user = _User("regional_expert", user_id=8)
+    scope = build_admin_scope(
+        user,
+        lang="en",
+        invited_org_ids=frozenset({30}),
+        bound_org_ids=frozenset({10, 20}),
+    )
+    assert scope.org_ids == frozenset({10, 20})
+    vars_map = scope.to_rls_session_vars()
+    assert vars_map["rls_mode"] == "panel"
+    assert vars_map.get("readable_org_ids") == "10,20,30"
+    assert "panel_global_read" not in vars_map
+    assert invitation_code_for_panel_scope(scope, "INVITE-A", 8, 30) == "INVITE-A"
+    assert invitation_code_for_panel_scope(scope, "INVITE-B", 9, 10) == "INVITE-B"
+    assert invitation_code_for_panel_scope(scope, "INVITE-C", 9, 99) == ""
+    assert panel_invitation_code_rotatable(scope, 8) is True
+    assert panel_invitation_code_rotatable(scope, 9) is False
+
+
 def test_expert_still_uses_readable_org_ids_not_global():
     """Test expert still uses readable org ids not global."""
     user = _User("expert", user_id=5)
@@ -230,6 +275,20 @@ def test_platform_bd_partial_read_only_flag():
     scope = build_admin_scope(user, lang="en")
     assert scope.read_only is True
     assert scope.has_capability(CAP_TAB_INVITES_EDIT)
+
+
+def test_regional_expert_panel_is_read_only_except_invites():
+    """Regional experts view bound schools; invite edits stay on the invite tab."""
+    user = _User("regional_expert", user_id=8)
+    scope = build_admin_scope(
+        user,
+        lang="en",
+        invited_org_ids=frozenset({30}),
+        bound_org_ids=frozenset({10, 20}),
+    )
+    assert scope.read_only is True
+    assert scope.has_capability(CAP_TAB_INVITES_EDIT)
+    assert not scope.has_capability(CAP_TAB_USERS_EDIT)
 
 
 def test_superadmin_not_read_only():
@@ -259,8 +318,8 @@ def test_personal_paid_rejected():
     assert exc.value.status_code == 403
 
 
-def test_all_seven_roles_have_capability_config():
-    """Test all seven roles have capability config."""
+def test_all_canonical_roles_have_capability_config():
+    """Test all canonical roles have capability config."""
     validate_role_panel_config()
     assert len(ROLE_PANEL_CAPABILITIES) == len(ALL_USER_ROLES)
 

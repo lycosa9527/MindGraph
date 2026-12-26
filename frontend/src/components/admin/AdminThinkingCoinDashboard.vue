@@ -162,14 +162,14 @@ onMounted(() => {
 <style scoped>
 .tc-dash-group h3 {
   margin: 0;
-  color: #1c1917;
+  color: #1e3358;
 }
 
 .tc-dash-state {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #78716c;
+  color: #7a8ca6;
 }
 
 .tc-dash-state.is-error {
@@ -200,7 +200,7 @@ onMounted(() => {
 }
 
 .tc-metric span {
-  color: #78716c;
+  color: #7a8ca6;
   font-size: 0.75rem;
 }
 
@@ -214,7 +214,7 @@ onMounted(() => {
 
 .tc-table-wrap {
   overflow-x: auto;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.9rem;
   background: #fff;
 }
@@ -229,14 +229,14 @@ th,
 td {
   padding: 0.7rem 0.85rem;
   text-align: left;
-  border-bottom: 1px solid #f5f5f4;
+  border-bottom: 1px solid #eaf2fe;
 }
 
 th {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #78716c;
-  background: #fafaf9;
+  color: #7a8ca6;
+  background: #f5f9fe;
 }
 
 td.is-num {

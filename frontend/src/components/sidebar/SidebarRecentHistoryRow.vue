@@ -7,7 +7,7 @@ import { computed, ref } from 'vue'
 
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
 
-import { Edit3, LogOut, MoreHorizontal, Pin, Power, Share2, Trash2 } from '@lucide/vue'
+import { Edit3, FolderPlus, LogOut, MoreHorizontal, Pin, Power, Share2, Trash2 } from '@lucide/vue'
 
 import ConversationSparkleIcon from '@/components/library/ConversationSparkleIcon.vue'
 import DiagramPreviewSvg from '@/components/mindgraph/DiagramPreviewSvg.vue'
@@ -30,11 +30,13 @@ const props = defineProps<{
   seminarLive: boolean
   seminarOwned: boolean
   unreadCount: number
+  canSaveToLibrary: boolean
 }>()
 
 const emit = defineEmits<{
   open: []
   command: [command: string]
+  saveLibrary: []
 }>()
 
 const { t } = useLanguage()
@@ -95,6 +97,16 @@ function onMenuCommand(command: string): void {
       v-if="props.collabLive"
       :title="t('sidebar.diagramHistory.collabLive')"
     />
+    <button
+      v-if="props.canSaveToLibrary"
+      type="button"
+      class="sidebar-recent-library-btn"
+      :aria-label="t('sidebar.actions.saveToLibrary')"
+      :title="t('sidebar.actions.saveToLibrary')"
+      @click.stop="emit('saveLibrary')"
+    >
+      <FolderPlus :size="16" />
+    </button>
     <ElDropdown
       v-if="menuKind !== 'none'"
       trigger="click"
@@ -289,6 +301,31 @@ function onMenuCommand(command: string): void {
 
 .sidebar-recent-more-menu {
   flex-shrink: 0;
+}
+
+.sidebar-recent-library-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #78716c;
+  opacity: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sidebar-recent-item:hover .sidebar-recent-library-btn,
+.sidebar-recent-item.is-active .sidebar-recent-library-btn {
+  opacity: 1;
+}
+
+.sidebar-recent-library-btn:hover {
+  background: #e7e5e4;
+  color: #1c1917;
 }
 
 .sidebar-recent-more-btn {

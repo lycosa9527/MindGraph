@@ -4,9 +4,9 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { ElButton, ElIcon, ElInput } from 'element-plus'
 
-import { CopyDocument, Edit, RefreshRight, Share } from '@element-plus/icons-vue'
+import { CopyDocument, Edit } from '@element-plus/icons-vue'
 
-import { Download, ThumbsDown, ThumbsUp } from '@lucide/vue'
+import { Download } from '@lucide/vue'
 
 import mindgraphLogo from '@/assets/mindgraph-logo-md.png'
 import I18nText from '@/components/common/I18nText.vue'
@@ -41,6 +41,8 @@ import { isTeachingInstructionReply } from '@/utils/mindmateTeachingDesignFlag'
 import { resolveUserAvatarEmoji, userAvatarImageSrc } from '@/utils/userAvatarEmoji'
 
 import MindmateAgentAvatar from './MindmateAgentAvatar.vue'
+import MindmateMessageActionBar from './MindmateMessageActionBar.vue'
+import MindmateShareArrowIcon from './MindmateShareArrowIcon.vue'
 
 const props = defineProps<{
   message: MindMateMessage
@@ -53,6 +55,7 @@ const props = defineProps<{
   isLoading?: boolean
   agentLoadPhase?: ModelLoadPhase
   exportingWordTemplate?: boolean
+  savingToLibrary?: boolean
   selectMode?: boolean
   selected?: boolean
 }>()
@@ -67,6 +70,8 @@ const emit = defineEmits<{
   (e: 'share', messageId: string): void
   (e: 'toggleSelect'): void
   (e: 'exportWordTemplate', message: MindMateMessage): void
+  (e: 'saveToLibrary', message: MindMateMessage): void
+  (e: 'delete', messageId: string): void
   (e: 'mouseenter'): void
   (e: 'mouseleave'): void
 }>()
@@ -676,128 +681,38 @@ function handleMarkdownClick(event: MouseEvent) {
                 circle
                 @click="emit('share', message.id)"
               >
-                <ElIcon :size="16"><Share /></ElIcon>
+                <MindmateShareArrowIcon :size="15" />
               </ElButton>
             </I18nTooltip>
           </div>
 
           <!-- AI message action bar -->
-          <div
+          <MindmateMessageActionBar
             v-if="message.role === 'assistant' && !message.isStreaming"
-            class="action-bar mt-3 flex flex-wrap items-center gap-1"
             :class="{
               'action-bar-visible': isLastAssistant,
               'action-bar-hover': !isLastAssistant,
             }"
-            @click.stop
-          >
-            <!-- Copy -->
-            <I18nTooltip
-              k="mindmate.tooltip.copy"
-              placement="top"
-            >
-              <ElButton
-                text
-                class="action-btn-lg"
-                @click="emit('copy', message.content)"
-              >
-                <ElIcon :size="18"><CopyDocument /></ElIcon>
-              </ElButton>
-            </I18nTooltip>
-
-            <!-- Regenerate -->
-            <I18nTooltip
-              v-if="hasPreviousUserMessage"
-              k="mindmate.tooltip.regenerate"
-              placement="top"
-            >
-              <ElButton
-                text
-                class="action-btn-lg"
-                :disabled="isLoading"
-                @click="emit('regenerate', message.id)"
-              >
-                <ElIcon :size="18"><RefreshRight /></ElIcon>
-              </ElButton>
-            </I18nTooltip>
-
-            <!-- Like -->
-            <I18nTooltip
-              k="mindmate.tooltip.like"
-              placement="top"
-            >
-              <ElButton
-                text
-                class="action-btn-lg"
-                :class="{ 'is-active': message.feedback === 'like' }"
-                @click="emit('feedback', message.id, message.feedback === 'like' ? null : 'like')"
-              >
-                <ThumbsUp :size="16" />
-              </ElButton>
-            </I18nTooltip>
-
-            <!-- Dislike -->
-            <I18nTooltip
-              k="mindmate.tooltip.dislike"
-              placement="top"
-            >
-              <ElButton
-                text
-                class="action-btn-lg"
-                :class="{ 'is-active-dislike': message.feedback === 'dislike' }"
-                @click="
-                  emit('feedback', message.id, message.feedback === 'dislike' ? null : 'dislike')
-                "
-              >
-                <ThumbsDown :size="16" />
-              </ElButton>
-            </I18nTooltip>
-
-            <!-- Share -->
-            <I18nTooltip
-              k="mindmate.tooltip.share"
-              placement="top"
-            >
-              <ElButton
-                text
-                class="action-btn-lg"
-                @click="emit('share', message.id)"
-              >
-                <ElIcon :size="18"><Share /></ElIcon>
-              </ElButton>
-            </I18nTooltip>
-
-            <button
-              v-if="showWordTemplateExport"
-              type="button"
-              class="mindmate-stone-btn action-bar-canvas-btn"
-              :class="{ 'is-busy': exportingWordTemplate }"
-              :disabled="exportingWordTemplate"
-              :title="t('mindmate.tooltip.exportWordTemplate')"
-              @click="emit('exportWordTemplate', message)"
-            >
-              <span class="mindmate-stone-btn__label">
-                <I18nText
-                  k="mindmate.exportWordTemplate"
-                  dense
-                />
-              </span>
-            </button>
-
-            <!-- Open in canvas -->
-            <ElButton
-              v-if="showCanvasButton"
-              size="small"
-              class="mindmate-canvas-btn action-bar-canvas-btn"
-              :loading="openingCanvas"
-              @click="openInCanvas"
-            >
-              <I18nText
-                k="mindmate.openInCanvas"
-                dense
-              />
-            </ElButton>
-          </div>
+            :feedback="message.feedback"
+            :can-regenerate="Boolean(hasPreviousUserMessage)"
+            :regenerate-disabled="Boolean(isLoading)"
+            :show-word-template-export="showWordTemplateExport"
+            :exporting-word-template="Boolean(exportingWordTemplate)"
+            :show-canvas-button="showCanvasButton"
+            :opening-canvas="openingCanvas"
+            :saving-to-library="Boolean(savingToLibrary)"
+            @copy="emit('copy', message.content)"
+            @like="emit('feedback', message.id, message.feedback === 'like' ? null : 'like')"
+            @dislike="
+              emit('feedback', message.id, message.feedback === 'dislike' ? null : 'dislike')
+            "
+            @share="emit('share', message.id)"
+            @regenerate="emit('regenerate', message.id)"
+            @save-to-library="emit('saveToLibrary', message)"
+            @delete="emit('delete', message.id)"
+            @export-word-template="emit('exportWordTemplate', message)"
+            @open-canvas="openInCanvas"
+          />
         </template>
       </div>
     </div>

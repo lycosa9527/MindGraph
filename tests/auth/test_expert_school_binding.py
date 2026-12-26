@@ -22,8 +22,9 @@ def test_clearing_this_school_does_not_invent_other_rows() -> None:
 
 
 def test_expert_created_orgs_auto_bind() -> None:
-    """Only the expert role auto-binds a school they create."""
+    """Experts and regional experts auto-bind a school they create."""
     assert creator_should_auto_bind("expert")
+    assert creator_should_auto_bind("regional_expert")
     assert not creator_should_auto_bind("teacher")
     assert not creator_should_auto_bind("superadmin")
     assert not creator_should_auto_bind(None)

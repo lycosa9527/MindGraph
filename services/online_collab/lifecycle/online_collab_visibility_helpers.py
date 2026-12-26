@@ -20,7 +20,7 @@ from models.domain.auth import User
 from models.domain.diagrams import Diagram
 from services.auth.expert_school_binding import user_is_bound_to_org
 from utils.auth.role_constants import SCHOOL_ADMIN_ROLES, SUPERADMIN_ROLES
-from utils.auth.roles import is_expert
+from utils.auth.roles import is_bound_school_account
 
 ONLINE_COLLAB_VISIBILITY_ORGANIZATION = "organization"
 ONLINE_COLLAB_VISIBILITY_NETWORK = "network"
@@ -85,8 +85,8 @@ async def user_may_join_diagram_online_collab(
 
 async def _bound_expert_shares_school(db: AsyncSession, joiner_row: Any, owner_row: Any) -> bool:
     """A bound expert may join the other person's school session."""
-    joiner_expert = is_expert(joiner_row)
-    owner_expert = is_expert(owner_row)
+    joiner_expert = is_bound_school_account(joiner_row)
+    owner_expert = is_bound_school_account(owner_row)
     if not joiner_expert and not owner_expert:
         return False
     if joiner_expert and owner_row.organization_id is not None:

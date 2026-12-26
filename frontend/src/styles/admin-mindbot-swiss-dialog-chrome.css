@@ -634,9 +634,9 @@
 }
 
 .mindbot-swiss-dialog .mindbot-dify-status-btn--pending {
-  --el-button-bg-color: #f5f5f4;
-  --el-button-border-color: #e7e5e4;
-  --el-button-text-color: #57534e;
+  --el-button-bg-color: #eaf2fe;
+  --el-button-border-color: #e3edfa;
+  --el-button-text-color: #4c6285;
 }
 
 .mindbot-swiss-dialog .mindbot-dify-status-btn--online {

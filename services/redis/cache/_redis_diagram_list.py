@@ -17,6 +17,7 @@ from sqlalchemy import select
 
 from models.domain.diagrams import Diagram
 from services.diagram.learning_sheet_flag import list_items_missing_learning_sheet_field
+from services.diagram.library_saved_flag import list_items_missing_library_saved_field
 from services.diagram.source_channel import list_items_missing_source_channel_field
 from services.diagram_shares.access import annotate_library_shares, items_missing_share_role
 from services.redis import keys as _keys
@@ -69,6 +70,7 @@ def _list_item(row: Any) -> Dict[str, Any]:
         "updated_at": updated_at.isoformat() if updated_at is not None else None,
         "is_pinned": row.is_pinned,
         "folder_id": row.folder_id,
+        "library_saved_at": (row.library_saved_at.isoformat() if row.library_saved_at is not None else None),
         "is_learning_sheet": row.learning_sheet_flag is True or row.learning_sheet_camel is True,
         "source_channel": row.source_channel,
         "workshop_code": row.workshop_code or None,
@@ -101,6 +103,7 @@ async def load_diagram_list_result(
                     Diagram.updated_at,
                     Diagram.is_pinned,
                     Diagram.folder_id,
+                    Diagram.library_saved_at,
                     Diagram.source_channel,
                     Diagram.workshop_code,
                     Diagram.workshop_expires_at,
@@ -212,6 +215,7 @@ async def read_cached_list(redis: Any, user_id: int) -> Optional[List[Dict[str, 
             or items_missing_share_role(items)
             or list_items_missing_source_channel_field(items)
             or list_items_missing_learning_sheet_field(items)
+            or list_items_missing_library_saved_field(items)
             or any(not {"id", "title", "diagram_type"}.issubset(item) for item in items)
         ):
             await redis.delete(key)

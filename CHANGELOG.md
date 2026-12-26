@@ -5,6 +5,48 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.300] - 2026-12-27
+
+> **My library keeps only what the teacher saves. A 特邀专家 can run bound schools. Admin lists, privatized-school maps, and invite filters show who owns each school.**
+
+### Added
+
+- **成果库手动入库** — New diagrams and private chats stay in recent records. The teacher adds them with 存至成果库, the mark left of the row menu. Canvas save, canvas 存至成果库, folder filing, library import, and history-version save still count as saved. Diagrams received by share stay in the library. Seminars still enter 我的成果库 by default. Deploy migrations `0219`–`0222`.
+- **会话摘录** — Multi-select MindMate turns can be saved as a 会话摘录. The 会话 tab filters 全部, 会话, and 会话摘录. Opening an excerpt uses the saved turns, not a live Dify reload. Deleting an excerpt asks for confirmation.
+- **特邀专家** — `regional_expert` is shown as 特邀专家. The role-control tab manages that role. Bound-school dashboards, seminars, read-only users, and the organization list stay in scope. Invite codes are visible for bound schools and for schools they invite. Rotating a code still requires that this account invited the school. Superadmin and 教研员 bind schools from school settings or the user editor; a 教研员 can open 关联学校 without a full user edit. Bound schools plus invited schools stay in the RLS readable set. A 特邀专家 cannot browse other schools when inviting to a seminar. 教研员 and 特邀专家 both count as bound-school accounts for collaboration start and seminar roster lookup. Deploy is application-only; school bindings reuse `organization_expert_bindings`.
+- **组织城市** — Privatized-school settings store a city. The picker accepts typed province or city text. Empty city is inferred from the organization name until saved. Deploy migration `0223`.
+- **全国合作分布** — The privatized-school list opens a cockpit: privatized count, city and province coverage, partner-school users, the partner-school list, and unmatched cities on the left; a larger China map in the center; city distribution and the province chart on the right.
+- **组织与邀请筛选** — 组织管理 shows 组织数 and 私有化组织数. Clicking the privatized count lists partner schools. Keyword, privatized status, and 创建组织 sit in the filter bar. 邀请用户 uses the same full-width bar. Platform roles filter by creator name. 特邀专家 can filter 我邀请的. Experts already see only schools they invited.
+- **区域管理员** — 组织管理 ends with the bound 特邀专家 names for that school.
+
+### Changed
+
+- **成果库列表** — List view uses shared columns for title, type, owner, and time. Folders and thumbnails stay consistent. Seminar rows show member names. History versions can save into the library. The learning-sheet modal keeps 保存至成果库 leftmost, renamed from 资源库. Library-only save keeps a PDF; 导出文档 still archives PDF and DOCX.
+- **画布保存** — 文件 keeps a one-click 保存. 存至成果库 is a separate control that files the diagram into a library folder.
+- **MindMate 操作栏** — Private-chat replies, including mobile, use a compact action bar: copy, like, share, regenerate, and more. Multi-select lines up with save. Share uses a linear arrow. Share cards show `MindMate·思维教研智能体` without the seminar meta block. Saving a reply or excerpt reports success. Deleting a reply asks for confirmation. Preview PNG uses the task notification.
+- **管理面板** — Admin tabs follow the Swiss panel layout on a white page. Data-center charts still open after a KPI click. User management puts search and 查询 above the full platform list, shows 用户列表 with the current count, sorts by 注册时间, and pages with numbered controls. School pickers show the full name. User rows keep the previous name column, without avatar, ID, or lock badges. The school dashboard header and add-member button follow the same white Swiss chrome. Activity log records 更新了关联学校. Graph export on the school dashboard stays available.
+- **私有化计数** — 思源智教 stays out of privatized partner counts, lists, and the cooperation map.
+- **邀请创建人** — New schools created in the panel store `invited_by_user_id`. The invite list returns the creator name without a phone number. Older, seeded, and school-SSO organizations stay under 未记录创建人.
+- **互动网页** — 我的成果库 still lists AI course resources beside diagrams, chats, excerpts, and seminars.
+- **类型检查堆** — `vue-tsc` and the production Vite build now use an 8192 MB heap. The merged frontend exceeds the previous 4096 MB CI limit.
+
+### Fixed
+
+- **成果库旧记录** — Diagrams and chats that were auto-filled into the library return to recent records until the teacher saves them again.
+- **会话加载** — Library excerpts no longer call the live conversation loader, so opening a saved clip does not show 加载对话失败.
+- **城市选项** — The city picker loads the local China city catalog, so the dropdown is not empty when the catalog request fails.
+
+### Deployment
+
+- Run Alembic through `0223`. `0219` stores conversation excerpts, `0220`–`0222` keep only teacher-saved diagrams and chats in 我的成果库, and `0223` adds organization city.
+
+### Tests
+
+- [`frontend/tests/libraryMembership.spec.ts`](frontend/tests/libraryMembership.spec.ts), [`frontend/tests/saveMindmateClipToLibrary.spec.ts`](frontend/tests/saveMindmateClipToLibrary.spec.ts), [`frontend/tests/saveMindmateReplyToLibrary.spec.ts`](frontend/tests/saveMindmateReplyToLibrary.spec.ts), [`frontend/tests/mindmateSharePairs.spec.ts`](frontend/tests/mindmateSharePairs.spec.ts), [`frontend/tests/mindmateHiddenMessages.spec.ts`](frontend/tests/mindmateHiddenMessages.spec.ts), [`frontend/tests/myLibraryListTime.spec.ts`](frontend/tests/myLibraryListTime.spec.ts), [`frontend/tests/mindMateStoreConversationRoute.spec.ts`](frontend/tests/mindMateStoreConversationRoute.spec.ts), [`frontend/tests/persistWorksheetLibrarySave.spec.ts`](frontend/tests/persistWorksheetLibrarySave.spec.ts), [`frontend/tests/mindmateSeminarLibrarySave.spec.ts`](frontend/tests/mindmateSeminarLibrarySave.spec.ts), [`frontend/tests/myResourceLibrary.spec.ts`](frontend/tests/myResourceLibrary.spec.ts), and [`frontend/tests/mindMapRibbonChrome.spec.ts`](frontend/tests/mindMapRibbonChrome.spec.ts) cover library opt-in, excerpts, reply save, share pairs, hidden messages, list time, conversation routing, seminar default save, worksheet save, and the separate canvas save / 存至成果库 controls.
+- [`frontend/tests/adminCapabilities.spec.ts`](frontend/tests/adminCapabilities.spec.ts) and [`frontend/tests/orgPrivatization.spec.ts`](frontend/tests/orgPrivatization.spec.ts) cover 特邀专家 capabilities and privatized partner counts.
+- [`tests/test_library_conversation_clip.py`](tests/test_library_conversation_clip.py), [`tests/test_diagram_library_saved_flag.py`](tests/test_diagram_library_saved_flag.py), [`tests/test_org_city.py`](tests/test_org_city.py), [`tests/auth/test_expert_invite_scope.py`](tests/auth/test_expert_invite_scope.py), [`tests/auth/test_expert_school_binding.py`](tests/auth/test_expert_school_binding.py), [`tests/auth/test_admin_scope.py`](tests/auth/test_admin_scope.py), [`tests/test_diagram_cache_postgres.py`](tests/test_diagram_cache_postgres.py), [`tests/services/test_admin_activity_log.py`](tests/services/test_admin_activity_log.py), [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py), [`tests/test_school_tier.py`](tests/test_school_tier.py), and [`tests/test_zhihui_access.py`](tests/test_zhihui_access.py) cover excerpt storage, library flags, city inference, invite scope, school bindings, diagram cache `library_saved_at`, school-binding activity, clip routes, org-cache city, and 智绘 remaining superadmin-only.
+
+
 ## [5.180.299] - 2026-12-26
 
 > **Teachers can open AI工作坊, generate an interactive page from a diagram or a topic, and save it to 我的成果库.**

@@ -8,6 +8,7 @@ import { ElMessageBox } from 'element-plus'
 
 import { Delete } from '@element-plus/icons-vue'
 
+import AdminUserSchoolBindings from '@/components/admin/AdminUserSchoolBindings.vue'
 import I18nText from '@/components/common/I18nText.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import {
@@ -42,11 +43,13 @@ const props = withDefaults(
     fullEdit?: boolean
     mode?: AdminUserEditMode
     schoolOrgId?: number | null
+    bindingsOnly?: boolean
   }>(),
   {
     fullEdit: false,
     mode: 'global',
     schoolOrgId: null,
+    bindingsOnly: false,
   }
 )
 
@@ -82,6 +85,10 @@ const organizationId = ref<number | null>(null)
 const roleEdit = ref<UserRole>('teacher')
 const detail = ref<Record<string, unknown> | null>(null)
 const initialRole = ref<UserRole>('teacher')
+const schoolBindingsRef = ref<InstanceType<typeof AdminUserSchoolBindings> | null>(null)
+const showSchoolBindings = computed(
+  () => props.mode === 'global' && (roleEdit.value === 'regional_expert' || props.bindingsOnly)
+)
 
 const headerNote = computed(() => {
   if (props.userId == null) {
@@ -345,15 +352,27 @@ async function confirmDeleteUser(): Promise<void> {
 }
 
 async function saveUser(): Promise<void> {
-  if (props.userId == null || saving.value || !validateBeforeSave()) {
+  if (props.userId == null || saving.value) {
+    return
+  }
+  if (!props.bindingsOnly && !validateBeforeSave()) {
     return
   }
   saving.value = true
   try {
-    const ok =
-      props.mode === 'school' && !props.fullEdit ? await saveSchoolUser() : await saveGlobalUser()
+    let ok = true
+    if (!props.bindingsOnly) {
+      ok =
+        props.mode === 'school' && !props.fullEdit ? await saveSchoolUser() : await saveGlobalUser()
+    }
     if (!ok) {
       return
+    }
+    if (showSchoolBindings.value && schoolBindingsRef.value) {
+      const bindingsOk = await schoolBindingsRef.value.saveBindings()
+      if (!bindingsOk) {
+        return
+      }
     }
     notify.successKey('notification.saved')
     emit('saved')
@@ -429,7 +448,7 @@ watch(visible, (open) => {
               :inputmode="phoneFieldInputMode"
               :maxlength="phoneFieldMaxLength"
               :placeholder="t('admin.phonePlaceholder')"
-              :disabled="!fullEdit && mode !== 'school'"
+              :disabled="props.bindingsOnly || (!fullEdit && mode !== 'school')"
             />
           </el-form-item>
 
@@ -454,10 +473,11 @@ watch(visible, (open) => {
               v-model="nameEdit"
               class="mindbot-swiss-input w-full max-w-md"
               :placeholder="t('auth.accountNamePlaceholder')"
+              :disabled="props.bindingsOnly"
             />
           </el-form-item>
 
-          <el-form-item v-if="fullEdit">
+          <el-form-item v-if="fullEdit && !props.bindingsOnly">
             <template #label>
               <I18nText k="admin.userType" />
             </template>
@@ -493,7 +513,7 @@ watch(visible, (open) => {
               <I18nText k="admin.organization" />
             </template>
             <el-select
-              v-if="fullEdit"
+              v-if="fullEdit && !props.bindingsOnly"
               v-model="organizationId"
               class="mindbot-swiss-select w-full max-w-md"
               teleported
@@ -518,6 +538,13 @@ watch(visible, (open) => {
               disabled
             />
           </el-form-item>
+
+          <AdminUserSchoolBindings
+            v-if="showSchoolBindings && userId != null"
+            ref="schoolBindingsRef"
+            :user-id="userId"
+            :active="visible"
+          />
 
           <el-form-item>
             <template #label>
@@ -544,7 +571,7 @@ watch(visible, (open) => {
         class="mindbot-dialog-footer flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
       >
         <el-button
-          v-if="userId != null"
+          v-if="userId != null && !props.bindingsOnly"
           type="danger"
           plain
           class="mindbot-pill mindbot-pill--footer-danger order-2 self-start sm:order-1"

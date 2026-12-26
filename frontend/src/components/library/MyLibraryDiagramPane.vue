@@ -14,6 +14,7 @@ import LibraryDiagramCardMenu from '@/components/library/LibraryDiagramCardMenu.
 import LibraryFileImportDialog from '@/components/library/LibraryFileImportDialog.vue'
 import LibraryFolderCreateDialog from '@/components/library/LibraryFolderCreateDialog.vue'
 import LibraryFolderIcon from '@/components/library/LibraryFolderIcon.vue'
+import MyLibraryListHeader from '@/components/library/MyLibraryListHeader.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
 import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
 import type { DiagramSheetKind } from '@/composables/sidebar/myResourceLibrary'
@@ -71,7 +72,6 @@ const {
 )
 
 const isListView = useMyLibraryListView()
-const folderIconSize = computed(() => (isListView.value ? 36 : 120))
 const folderDiagrams = computed(() =>
   enteredFolder.value ? diagramsFor(enteredFolder.value.id) : []
 )
@@ -177,11 +177,13 @@ const searchPending = computed(
         v-else
         class="diagram-pane-list"
       >
+        <MyLibraryListHeader v-if="isListView" />
         <MyLibraryResourceCard
           v-for="diagram in visibleFolderDiagrams"
           :key="diagram.id"
           kind="diagram"
           :title="diagram.title || t('sidebar.history.untitled')"
+          :updated-at="Date.parse(diagram.updated_at) || 0"
           :meta="itemMeta(diagram)"
           members=""
           icon-class="is-diagram"
@@ -234,7 +236,6 @@ const searchPending = computed(
           >
             <LibraryFolderIcon
               :folder-style="folder.style"
-              :size="folderIconSize"
               @open="enterFolder(folder.id)"
             />
             <div class="diagram-folder-caption">
@@ -333,11 +334,13 @@ const searchPending = computed(
           v-else
           class="diagram-pane-list"
         >
+          <MyLibraryListHeader v-if="isListView" />
           <MyLibraryResourceCard
             v-for="diagram in visibleUnfiled"
             :key="diagram.id"
             kind="diagram"
             :title="diagram.title || t('sidebar.history.untitled')"
+            :updated-at="Date.parse(diagram.updated_at) || 0"
             :meta="itemMeta(diagram)"
             members=""
             icon-class="is-diagram"

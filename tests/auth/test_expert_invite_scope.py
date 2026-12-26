@@ -143,6 +143,40 @@ def test_org_id_readable_blocks_foreign_owned_org():
     assert org_id_readable_in_panel_scope(scope, 10, 5) is True
 
 
+def test_regional_expert_org_list_uses_bound_schools_invite_list_uses_bound_and_invited():
+    """Regional experts list bound schools; invite rows include bound and invited schools."""
+    user = _User("regional_expert", user_id=8)
+    scope = build_admin_scope(
+        user,
+        lang="en",
+        invited_org_ids=frozenset({30}),
+        bound_org_ids=frozenset({10, 20}),
+    )
+    org_clause = panel_org_table_filter(scope)
+    invite_clause = invite_org_filter(scope, Organization.id)
+    assert org_clause is not None
+    assert invite_clause is not None
+    invite_sql = str(invite_clause.compile(compile_kwargs={"literal_binds": True}))
+    assert "10" in invite_sql
+    assert "20" in invite_sql
+    assert "30" in invite_sql
+    assert org_id_readable_in_panel_scope(scope, 10, 9) is True
+    assert org_id_readable_in_panel_scope(scope, 30, 8) is True
+    assert org_id_readable_in_panel_scope(scope, 99, 1) is False
+
+
+def test_regional_expert_invite_list_empty_when_no_bound_or_invited_schools():
+    """Regional experts with no bound or invited schools see no invite rows."""
+    user = _User("regional_expert", user_id=8)
+    scope = build_admin_scope(
+        user,
+        lang="en",
+        invited_org_ids=frozenset(),
+        bound_org_ids=frozenset(),
+    )
+    assert invite_org_filter(scope, Organization.id).compare(sql_false())
+
+
 def test_require_invite_org_create_allows_expert_scope():
     """Test require invite org create allows expert scope."""
     user = _User("expert", user_id=5)

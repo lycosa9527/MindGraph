@@ -32,6 +32,15 @@ def test_create_school_and_invite_rotation_are_classified() -> None:
     )
 
 
+def test_school_binding_writes_are_classified() -> None:
+    """Expert school binding writes map to stable admin actions."""
+    assert (
+        classify_admin_activity("PUT", "/api/auth/admin/organizations/4/expert-bindings")
+        == "organization.expert_binding"
+    )
+    assert classify_admin_activity("PUT", "/api/auth/admin/users/9/school-bindings") == "user.school_binding"
+
+
 def test_password_resets_are_classified_without_reading_a_body() -> None:
     """Superadmin and school-manager password resets are distinct actions."""
     assert classify_admin_activity("PUT", "/api/auth/admin/users/9/reset-password") == "user.password_reset"

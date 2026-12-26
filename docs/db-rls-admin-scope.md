@@ -13,6 +13,7 @@ See also [`alembic/README.md`](../alembic/README.md) for migration roles and ope
 | **superadmin** | Full read/write; RLS `panel_global_read=1` | Full | Full |
 | **platform_bd** | Read-only global; RLS `panel_global_read=1` | Invited orgs + legacy NULL `invited_by_user_id` | Read (data center) |
 | **expert** | Organizations tab: invited orgs only (no legacy); other global tabs Denied (403) | Invited orgs only (no legacy) | Denied |
+| **regional_expert** | Users and organizations: bound schools, read-only; RLS `readable_org_ids` = bound ∪ invited | Bound schools ∪ invited schools; invitation codes visible | Bound schools only; invitation codes visible for bound schools |
 | **school_admin** | Denied (403) | Denied | Own org only; RLS `readable_org_ids=<org>` |
 
 **Filter helpers (application layer):**
@@ -21,7 +22,7 @@ See also [`alembic/README.md`](../alembic/README.md) for migration roles and ope
 |--------|---------|--------|
 | `true()` / no filter | Superadmin global lists | All rows (RLS still applies) |
 | `panel_org_table_filter` | `GET /admin/organizations` | Global cap → all orgs; expert → invited-only |
-| `invite_org_filter` | `GET /admin/invites/organizations` | BD: invited + legacy; expert: invited only |
+| `invite_org_filter` | `GET /admin/invites/organizations` | BD: invited + legacy; expert: invited only; regional expert: bound ∪ invited |
 | `org_filter` | Token stats with org scope | Org ID subquery for invited-org roles |
 | IDOR guards | Detail/mutation routes | `assert_panel_org_readable`, `assert_resource_org_in_scope` |
 
@@ -35,6 +36,7 @@ Built by [`admin_scope_to_session_vars()`](../utils/db/rls_admin_scope.py) and a
 | `scope.global` (platform_bd) | `panel` | `panel_global_read=1` | Global admin reads short-circuit to true |
 | `scope.org` (school_admin) | `panel` | `readable_org_ids`, `organization_id` | `rls_org_id_in_readable_list()`, `rls_user_visible()` |
 | Expert / invited-only | `panel` | `readable_org_ids`, `role=expert` | `rls_org_id_in_readable_list()` only; `rls_org_visible()` has no legacy-org branch (rev 0169) |
+| Regional expert / bound schools | `panel` | `readable_org_ids` = bound ∪ invited, `role=regional_expert` | Bound schools for dashboard, users, org list, and invite-tab invitation codes |
 | `require_admin` routes | `panel_superadmin` | `panel_global_read=1` | Same effective access as global panel |
 | Normal API user | `authenticated` | `user_id`, `organization_id` | Same-org and owner checks |
 | Anonymous | `deny` | `rls_mode=deny` | Deny all |
@@ -45,6 +47,12 @@ Built by [`admin_scope_to_session_vars()`](../utils/db/rls_admin_scope.py) and a
 
 - **Global tabs:** `scope.global` → RLS `panel_global_read=1`; application lists do not restrict by invited orgs.
 - **Invite tab:** `invite_org_filter` uses `panel_readable_org_condition` (invited orgs + legacy NULL for BD, invited-only for expert).
+
+## 3a. Regional expert bound-school scope
+
+- **Dashboard, users, organizations:** `scope.bound_orgs` → schools in `organization_expert_bindings`. Users and organizations stay read-only.
+- **Invite tab:** bound schools plus schools this account invited. Invitation codes are visible for those schools; rotating a code still requires that this account invited the school.
+- Superadmin and teaching researchers assign bindings from school settings or the user editor.
 
 ## 4. Session lifecycle
 

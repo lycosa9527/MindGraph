@@ -2,7 +2,7 @@
 Classify management-panel writes into stable admin-activity action keys.
 
 Scope is privileged operators only (superadmin, platform_bd, expert,
-school_admin). Important actions by teachers, students, and personal users
+regional_expert, school_admin). Important actions by teachers, students, and personal users
 live in activity_member_catalog. Everyday edits and chat stay unlogged.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
@@ -101,6 +101,7 @@ _RULES: tuple[_Rule, ...] = (
     _rule("POST", r"^/api/auth/admin/mobile/organizations/\d+/mindmate-avatar$", "organization.avatar"),
     _rule("PUT", r"^/api/auth/admin/organizations/\d+/oauth-config$", "organization.oauth_update"),
     _rule("PUT", r"^/api/auth/admin/organizations/\d+/expert-bindings$", "organization.expert_binding"),
+    _rule("PUT", r"^/api/auth/admin/users/\d+/school-bindings$", "user.school_binding"),
     _rule("PATCH", r"^/api/auth/admin/mobile/organizations/\d+/branding$", "organization.branding"),
     _rule("POST", r"^/api/auth/admin/school/invitation-code/rotate$", "school.invitation_rotate"),
     _rule("POST", r"^/api/auth/admin/school/users/batch$", "school_user.batch_create"),

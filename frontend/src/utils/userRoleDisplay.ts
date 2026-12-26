@@ -8,6 +8,7 @@ export const USER_ROLES = [
   'superadmin',
   'platform_bd',
   'expert',
+  'regional_expert',
   'school_admin',
   'teacher',
   'student',
@@ -19,6 +20,7 @@ export const PLATFORM_USER_ROLES = [
   'superadmin',
   'platform_bd',
   'expert',
+  'regional_expert',
 ] as const satisfies readonly UserRole[]
 
 export const B2B_USER_ROLES = ['school_admin', 'teacher'] as const satisfies readonly UserRole[]
@@ -67,6 +69,12 @@ const ROLE_PILL_STYLES: Record<UserRole, RolePillStyle> = {
     bgClass: 'bg-violet-100',
     textClass: 'text-violet-800',
     borderClass: 'border-violet-200',
+  },
+  regional_expert: {
+    labelKey: 'sidebar.roleRegionalExpert',
+    bgClass: 'bg-fuchsia-100',
+    textClass: 'text-fuchsia-800',
+    borderClass: 'border-fuchsia-200',
   },
   school_admin: {
     labelKey: 'sidebar.roleSchoolAdmin',
@@ -171,7 +179,7 @@ export function userRoleLabelKey(
   return getRolePillStyle(role, schoolTier)?.labelKey ?? null
 }
 
-/** Options for role el-select (seven canonical roles). */
+/** Options for role el-select (canonical account roles). */
 export function userRoleSelectOptions(
   translate: (key: string) => string
 ): Array<{ value: UserRole; label: string }> {

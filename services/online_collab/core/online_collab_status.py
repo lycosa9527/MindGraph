@@ -36,8 +36,8 @@ from services.online_collab.lifecycle.session_meta_cache import get_session_meta
 from services.online_collab.participant.online_collab_participant_ops import participant_count_for_code
 from services.online_collab.redis.online_collab_redis_keys import participants_key
 from services.redis.redis_async_client import get_async_redis
-from utils.auth.role_constants import ROLE_EXPERT
-from utils.auth.roles import is_expert
+from utils.auth.role_constants import BOUND_SCHOOL_ROLES
+from utils.auth.roles import is_bound_school_account
 from utils.db.session_open import system_rls_session, user_rls_session
 
 logger = logging.getLogger(__name__)
@@ -80,7 +80,7 @@ async def _sql_list_org_sessions_by_org_id(
                         User.organization_id == org_id,
                         and_(
                             User.organization_id.is_(None),
-                            User.role != ROLE_EXPERT,
+                            User.role.notin_(tuple(BOUND_SCHOOL_ROLES)),
                         ),
                         User.id.in_(
                             select(OrganizationExpertBinding.user_id).where(
@@ -150,7 +150,7 @@ async def list_org_online_collab_sessions_for_user(
             org_ids: List[int] = []
             if viewer is not None and viewer.organization_id is not None:
                 org_ids.append(int(viewer.organization_id))
-            if viewer is not None and is_expert(viewer):
+            if viewer is not None and is_bound_school_account(viewer):
                 for bound_org_id in await list_bound_org_ids(db, int(viewer.id)):
                     if bound_org_id not in org_ids:
                         org_ids.append(bound_org_id)

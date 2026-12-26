@@ -16,6 +16,7 @@ import { useAdminPanelStore } from '@/stores'
 import AdminSwissPagination from './AdminSwissPagination.vue'
 import AdminTrendChartModal from './AdminTrendChartModal.vue'
 import AdminUserEditModal from './AdminUserEditModal.vue'
+import AdminUsersHeaderToolbar from './AdminUsersHeaderToolbar.vue'
 import AdminUsersTable from './AdminUsersTable.vue'
 
 const props = withDefaults(
@@ -28,6 +29,10 @@ const props = withDefaults(
 )
 
 const { can } = useAdminAccess()
+const canEditRegionalBindings = computed(
+  () => can('scope.global') && can('tab.users.view') && !can('tab.users.edit')
+)
+const editBindingsOnly = computed(() => props.readOnly && canEditRegionalBindings.value)
 const adminPanel = useAdminPanelStore()
 const { on: onAdminEvent } = useAdminEventBus('AdminUsersTab')
 const {
@@ -63,12 +68,14 @@ const pagination = ref({
 })
 const searchQuery = ref('')
 const roleFilter = ref('')
+const createdAtSort = ref<'asc' | 'desc'>('desc')
 
 function buildUsersQueryParams(): AdminUsersQuery {
   const params: AdminUsersQuery = {
     page: pagination.value.page,
     page_size: pagination.value.page_size,
     search: searchQuery.value,
+    sort_order: createdAtSort.value,
   }
   if (orgFilter.value !== '') {
     params.organization_id = orgFilter.value
@@ -131,6 +138,12 @@ watch(roleFilter, (value, oldValue) => {
   resetPaginationMeta()
 })
 
+function onCreatedAtSort(order: 'asc' | 'desc'): void {
+  createdAtSort.value = order
+  pagination.value.page = 1
+  resetPaginationMeta()
+}
+
 async function loadUsers() {
   try {
     await usersQuery.refetch()
@@ -184,16 +197,22 @@ function goToNextUserPage() {
   }
 }
 
+function goToUserPage(page: number): void {
+  const totalPages = apiPagination.value?.total_pages ?? pagination.value.total_pages
+  if (page < 1 || page > Math.max(totalPages, 1) || page === pagination.value.page) {
+    return
+  }
+  pagination.value.page = page
+}
+
+const listTotal = computed(() => apiPagination.value?.total ?? pagination.value.total)
+
 const pageInfo = computed(() => {
   const meta = apiPagination.value ?? pagination.value
   if (meta.total <= 0) {
     return t('admin.listRangeEmpty')
   }
-  const page = pagination.value.page
-  const pageSize = meta.page_size
-  const start = (page - 1) * pageSize + 1
-  const end = Math.min(page * pageSize, meta.total)
-  return t('admin.listRange', { start, end, total: meta.total })
+  return t('admin.usersListFooter', { total: meta.total, pageSize: meta.page_size })
 })
 
 const paginationPage = computed(() => pagination.value.page)
@@ -276,18 +295,38 @@ onBeforeUnmount(() => {
   <div class="admin-users-tab">
     <el-card
       shadow="never"
+      class="admin-users-filter-card"
+    >
+      <AdminUsersHeaderToolbar />
+    </el-card>
+    <el-card
+      shadow="never"
       class="admin-users-card"
     >
-      <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
+      <div class="admin-users-list-head">
+        <div class="admin-users-list-title">
+          <span class="admin-users-list-title__bar" />
+          <I18nText k="admin.usersListTitle" />
+          <span class="admin-users-list-title__count"
+            ><I18nText
+              k="admin.usersListCount"
+              :params="{ count: listTotal }"
+          /></span>
+        </div>
+      </div>
+      <p class="admin-users-hint mb-4">
         <I18nText k="admin.usersTokensAllTimeHint" />
       </p>
       <AdminUsersTable
         :users="users"
         :is-loading="isLoading"
         :read-only="props.readOnly"
+        :allow-regional-binding-edit="canEditRegionalBindings"
         show-school-column
+        :created-at-sort="createdAtSort"
         @edit="openEditModal"
         @open-trend="openTrendModal"
+        @sort-created-at="onCreatedAtSort"
       />
 
       <template
@@ -295,11 +334,13 @@ onBeforeUnmount(() => {
         #footer
       >
         <AdminSwissPagination
+          numbered
           :page-info="pageInfo"
           :page="paginationPage"
           :total-pages="paginationTotalPages"
           @previous="goToPreviousUserPage"
           @next="goToNextUserPage"
+          @goto="goToUserPage"
         />
       </template>
     </el-card>
@@ -313,10 +354,11 @@ onBeforeUnmount(() => {
     />
 
     <AdminUserEditModal
-      v-if="!props.readOnly"
+      v-if="!props.readOnly || canEditRegionalBindings"
       v-model:visible="editModalVisible"
       :user-id="editUserId"
-      full-edit
+      :full-edit="!editBindingsOnly"
+      :bindings-only="editBindingsOnly"
       mode="global"
       @saved="loadUsers"
       @deleted="loadUsers"

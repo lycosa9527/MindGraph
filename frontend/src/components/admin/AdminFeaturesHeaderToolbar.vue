@@ -35,15 +35,17 @@ function onApply(): void {
 
 <style scoped>
 .admin-features-apply-btn {
-  --el-button-bg-color: #1c1917;
-  --el-button-border-color: #1c1917;
-  --el-button-text-color: #fafaf9;
-  --el-button-hover-bg-color: #292524;
-  --el-button-hover-border-color: #292524;
-  --el-button-hover-text-color: #fafaf9;
-  --el-button-active-bg-color: #44403c;
-  --el-button-active-border-color: #44403c;
+  --el-button-bg-color: #247aeb;
+  --el-button-border-color: #247aeb;
+  --el-button-text-color: #ffffff;
+  --el-button-hover-bg-color: #1b6be3;
+  --el-button-hover-border-color: #1b6be3;
+  --el-button-hover-text-color: #ffffff;
+  --el-button-active-bg-color: #1b6be3;
+  --el-button-active-border-color: #1b6be3;
+  background: linear-gradient(90deg, #247aeb 0%, #47adfa 100%);
+  box-shadow: 0 4px 10px rgb(38 115 217 / 0.25);
   font-weight: 500;
-  border-radius: 9999px;
+  border-radius: 6px;
 }
 </style>

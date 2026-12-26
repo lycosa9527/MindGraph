@@ -190,6 +190,7 @@ export interface SavedDiagram {
   is_pinned: boolean
   workshop_active?: boolean
   folder_id?: string | null
+  library_saved_at?: string | null
   is_learning_sheet?: boolean
   source_channel?: string | null
   shared?: boolean
@@ -574,12 +575,43 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
     }
   }
 
+  async function saveDiagramToLibrary(diagramId: string): Promise<boolean> {
+    if (!authStore.isAuthenticated) return false
+    const entry = diagrams.value.find((d) => d.id === diagramId)
+    if (entry?.library_saved_at) {
+      return true
+    }
+    try {
+      const response = await authFetch(`/api/diagrams/${diagramId}/library`, {
+        method: 'POST',
+      })
+      if (!response.ok) {
+        if (response.status === 401) {
+          authStore.handleTokenExpired('您的登录已过期，请重新登录')
+        }
+        return false
+      }
+      const payload = (await response.json()) as { library_saved_at?: string }
+      if (entry) {
+        entry.library_saved_at = payload.library_saved_at ?? new Date().toISOString()
+        applyFolderCounts()
+      }
+      return true
+    } catch (e) {
+      console.error('[SavedDiagrams] Save to library error:', e)
+      return false
+    }
+  }
+
   async function moveDiagramToFolder(diagramId: string, folderId: string | null): Promise<boolean> {
     if (!authStore.isAuthenticated) return false
     const entry = diagrams.value.find((d) => d.id === diagramId)
     const previousFolderId = entry?.folder_id ?? null
     if (entry) {
       entry.folder_id = folderId
+      if (folderId) {
+        entry.library_saved_at = entry.library_saved_at ?? new Date().toISOString()
+      }
       applyFolderCounts()
     }
     try {
@@ -802,6 +834,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
         updated_at: saved.updated_at,
         is_pinned: false,
         folder_id: saved.folder_id ?? null,
+        library_saved_at: saved.library_saved_at ?? null,
         is_learning_sheet: spec.is_learning_sheet === true || spec.isLearningSheet === true,
         source_channel: sourceChannel,
       })
@@ -1013,6 +1046,8 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
         updated_at: duplicated.updated_at,
         is_pinned: false,
         folder_id: source?.folder_id ?? null,
+        library_saved_at:
+          source?.library_saved_at ?? (source?.folder_id ? duplicated.updated_at : null),
         share_role: 'owner',
         is_learning_sheet:
           duplicated.spec?.is_learning_sheet === true || duplicated.spec?.isLearningSheet === true,
@@ -1346,6 +1381,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
     renameFolder,
     updateFolderStyle,
     deleteFolder,
+    saveDiagramToLibrary,
     moveDiagramToFolder,
     stopDiagramOnlineCollab,
     getDiagram,

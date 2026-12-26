@@ -5,6 +5,8 @@
 import type { Ref } from 'vue'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 
+import { useQueryClient } from '@tanstack/vue-query'
+
 import { useLanguage, useNotifications } from '@/composables'
 import { swissGlassConfirm } from '@/composables/common/useSwissGlassConfirm'
 import {
@@ -12,7 +14,9 @@ import {
   usePinConversation,
   useRenameConversation,
 } from '@/composables/queries'
+import { difyKeys } from '@/composables/queries/difyKeys'
 import type { DifyConversation } from '@/composables/queries/useDifyQueries'
+import { saveLibraryConversation } from '@/composables/queries/useLibraryConversationQueries'
 import type { LibrarySeminarRow } from '@/composables/sidebar/librarySeminars'
 import { promptSwissGlassName } from '@/composables/sidebar/promptSwissGlassName'
 import type { RecentHistoryRecord } from '@/composables/sidebar/recentHistory'
@@ -44,6 +48,29 @@ export function useSidebarRecentHistoryActions(options: {
   const { mutate: pinConversation } = usePinConversation()
   const { mutate: renameConversation } = useRenameConversation()
   const { mutate: deleteConversation } = useDeleteConversation()
+  const queryClient = useQueryClient()
+
+  async function saveHistoryItemToLibrary(item: RecentHistoryRecord): Promise<void> {
+    if (item.kind === 'seminar') {
+      return
+    }
+    if (item.kind === 'diagram') {
+      const ok = await savedDiagramsStore.saveDiagramToLibrary(item.id)
+      if (ok) {
+        notify.successKey('sidebar.recent.savedToLibrary')
+        return
+      }
+      notify.errorKey('sidebar.recent.saveToLibraryFailed')
+      return
+    }
+    try {
+      await saveLibraryConversation(item.id)
+      await queryClient.invalidateQueries({ queryKey: difyKeys.libraryConversations() })
+      notify.successKey('sidebar.recent.savedToLibrary')
+    } catch {
+      notify.errorKey('sidebar.recent.saveToLibraryFailed')
+    }
+  }
 
   function seminarOf(item: RecentHistoryRecord): LibrarySeminarRow | undefined {
     if (item.kind !== 'seminar') {
@@ -264,6 +291,10 @@ export function useSidebarRecentHistoryActions(options: {
   }
 
   function onRowCommand(item: RecentHistoryRecord, command: string): void {
+    if (command === 'save-library') {
+      void saveHistoryItemToLibrary(item)
+      return
+    }
     if (command === 'pin') {
       void pinHistoryItem(item)
       return
@@ -289,5 +320,5 @@ export function useSidebarRecentHistoryActions(options: {
     }
   }
 
-  return { itemIsRecipient, onRowCommand }
+  return { itemIsRecipient, onRowCommand, saveHistoryItemToLibrary }
 }

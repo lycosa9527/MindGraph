@@ -74,7 +74,7 @@ onMounted(() => {
     </span>
     <span
       v-else
-      class="text-stone-500 text-xs font-medium uppercase tracking-wide whitespace-nowrap"
+      class="text-[#7a8ca6] text-xs font-medium uppercase tracking-wide whitespace-nowrap"
     >
       <I18nText k="admin.viewSchool" />
     </span>

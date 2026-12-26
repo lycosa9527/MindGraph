@@ -40,12 +40,14 @@ const pagination = ref({
   total_pages: 0,
 })
 const searchQuery = ref('')
+const createdAtSort = ref<'asc' | 'desc' | ''>('')
 
 const schoolUsersParams = computed(() => ({
   page: pagination.value.page,
   page_size: pagination.value.page_size,
   search: searchQuery.value,
   organization_id: props.orgId,
+  sort_order: createdAtSort.value || undefined,
 }))
 
 const schoolUsersQuery = useAdminSchoolUsers(schoolUsersParams)
@@ -91,6 +93,11 @@ function openEditModal(user: unknown): void {
 function doSearch() {
   pagination.value.page = 1
   loadUsers()
+}
+
+function onCreatedAtSort(order: 'asc' | 'desc'): void {
+  createdAtSort.value = order
+  pagination.value.page = 1
 }
 
 function goToPreviousUserPage() {
@@ -236,7 +243,9 @@ watch(
         :is-loading="isLoading"
         :show-school-column="false"
         :link-name-and-tokens="false"
+        :created-at-sort="createdAtSort"
         @edit="openEditModal"
+        @sort-created-at="onCreatedAtSort"
       />
 
       <template

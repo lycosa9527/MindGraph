@@ -1,7 +1,8 @@
 /**
- * Sync 用户管理 school filter with route organization_id (superadmin org context).
+ * Users tab school filter. Opening 用户管理 starts with all users;
+ * picking a school still syncs organization_id for superadmin.
  */
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useAuthStore } from '@/stores'
@@ -11,15 +12,6 @@ export function useAdminUsersSchoolFilterRoute() {
   const router = useRouter()
   const authStore = useAuthStore()
   const orgFilter = ref<number | ''>('')
-
-  function orgIdFromRoute(): number | '' {
-    const raw = route.query.organization_id
-    if (typeof raw === 'string' && raw.trim()) {
-      const parsed = Number(raw)
-      return Number.isFinite(parsed) ? parsed : ''
-    }
-    return ''
-  }
 
   function syncOrgFilterToRoute(value: number | ''): void {
     const current = route.query.organization_id
@@ -44,24 +36,9 @@ export function useAdminUsersSchoolFilterRoute() {
     }
   }
 
-  watch(
-    () => route.query.organization_id,
-    () => {
-      if (!authStore.isSuperAdmin) {
-        return
-      }
-      const normalized = orgIdFromRoute()
-      if (orgFilter.value !== normalized) {
-        orgFilter.value = normalized
-      }
-    },
-    { immediate: true }
-  )
-
   return {
     orgFilter,
     syncOrgFilterToRoute,
     onOrgFilterChange,
-    orgIdFromRoute,
   }
 }

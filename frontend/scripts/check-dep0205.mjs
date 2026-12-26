@@ -21,7 +21,7 @@ const steps = [
     label: 'vue-tsc',
     args: [
       ...TRACE,
-      '--max-old-space-size=4096',
+      '--max-old-space-size=8192',
       join(FRONTEND, 'node_modules/vue-tsc/bin/vue-tsc.js'),
       '--noEmit',
     ],
@@ -30,7 +30,7 @@ const steps = [
     label: 'vite build',
     args: [
       ...TRACE,
-      '--max-old-space-size=4096',
+      '--max-old-space-size=8192',
       join(FRONTEND, 'node_modules/vite/bin/vite.js'),
       'build',
     ],

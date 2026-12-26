@@ -63,6 +63,11 @@ export function useLibraryFileImport() {
       promptLanguage.value
     )
     if (!saved) return false
+    const kept = await savedDiagramsStore.saveDiagramToLibrary(saved.id)
+    if (!kept) {
+      notify.errorKey('sidebar.recent.saveToLibraryFailed')
+      return false
+    }
     if (folderId) {
       const moved = await savedDiagramsStore.moveDiagramToFolder(saved.id, folderId)
       if (!moved) {

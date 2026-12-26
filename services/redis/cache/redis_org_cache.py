@@ -47,7 +47,7 @@ logger = logging.getLogger(__name__)
 ORG_CACHE_TTL = _keys.TTL_ORG
 # Hashes written before this field existed must miss and reload, or school
 # hosts stay blank until the 24h TTL expires.
-_ORG_HASH_SCHEMA_FIELD = "public_subdomain"
+_ORG_HASH_SCHEMA_FIELD = "city"
 # Bumped when expires_at moved to UTC digits, so a hash from the old clock reloads.
 _ORG_EXPIRES_CLOCK_FIELD = "expires_clock"
 
@@ -88,6 +88,7 @@ class OrganizationCache:
             "code": str(getattr(org, "code", None) or ""),
             "name": str(getattr(org, "name", None) or ""),
             "display_name": str(getattr(org, "display_name", None) or ""),
+            "city": str(getattr(org, "city", None) or ""),
             "public_subdomain": str(getattr(org, "public_subdomain", None) or ""),
             "mindmate_agent_name": str(getattr(org, "mindmate_agent_name", None) or ""),
             "mindmate_agent_alias": str(getattr(org, "mindmate_agent_alias", None) or ""),
@@ -133,6 +134,8 @@ class OrganizationCache:
         display_name_val = normalized.get("display_name") or None
         if hasattr(Organization, "display_name"):
             setattr(org, "display_name", display_name_val)
+        if hasattr(Organization, "city"):
+            setattr(org, "city", normalized.get("city") or None)
         if hasattr(Organization, "public_subdomain"):
             setattr(org, "public_subdomain", normalized.get("public_subdomain") or None)
         if hasattr(Organization, "mindmate_agent_name"):

@@ -1179,7 +1179,7 @@ async function download(): Promise<void> {
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1218,7 +1218,7 @@ async function download(): Promise<void> {
 }
 
 .mindmate-export-card {
-  border: 1px solid var(--swiss-border, #e7e5e4);
+  border: 1px solid var(--swiss-border, #e3edfa);
   border-radius: 12px;
   background: var(--swiss-surface, #ffffff);
 }
@@ -1277,15 +1277,15 @@ async function download(): Promise<void> {
 .mindmate-export-preset {
   margin: 0;
   padding: 0.25rem 0.75rem;
-  border: 1px solid var(--swiss-border-strong, #d6d3d1);
+  border: 1px solid var(--swiss-border-strong, #d6e5f7);
   border-radius: 9999px;
-  background: var(--swiss-inset, #fafaf9);
+  background: var(--swiss-inset, #f5f9fe);
   font: inherit;
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.35;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
   cursor: pointer;
   transition:
     background 0.15s ease,
@@ -1294,20 +1294,20 @@ async function download(): Promise<void> {
 }
 
 .mindmate-export-preset.is-active {
-  background: var(--swiss-ink, #1c1917);
-  border-color: var(--swiss-ink, #1c1917);
+  background: var(--swiss-accent, #1b6be3);
+  border-color: var(--swiss-accent, #1b6be3);
   color: var(--swiss-surface, #ffffff);
   font-weight: 600;
 }
 
 .mindmate-export-preset:hover {
-  border-color: var(--swiss-subtle, #a8a29e);
-  color: var(--swiss-ink, #1c1917);
-  background: var(--swiss-hover, #f5f5f4);
+  border-color: var(--swiss-subtle, #8a9ab5);
+  color: var(--swiss-ink, #1e3358);
+  background: var(--swiss-hover, #eaf2fe);
 }
 
 .mindmate-export-preset:focus-visible {
-  outline: 2px solid var(--swiss-muted, #78716c);
+  outline: 2px solid var(--swiss-muted, #7a8ca6);
   outline-offset: 2px;
 }
 
@@ -1315,7 +1315,7 @@ async function download(): Promise<void> {
   margin: 0.375rem 0 0;
   font-size: 0.6875rem;
   line-height: 1.45;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 
 .mindmate-export-label {
@@ -1323,7 +1323,7 @@ async function download(): Promise<void> {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 
 .mindmate-export-label--inline {
@@ -1363,9 +1363,9 @@ async function download(): Promise<void> {
   padding-right: 0.5rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--swiss-ink, #1c1917);
-  background-color: var(--swiss-inset, #fafaf9);
-  border: 1px solid var(--swiss-border-strong, #d6d3d1);
+  color: var(--swiss-ink, #1e3358);
+  background-color: var(--swiss-inset, #f5f9fe);
+  border: 1px solid var(--swiss-border-strong, #d6e5f7);
   border-radius: 6px;
   box-shadow: none;
   box-sizing: border-box;
@@ -1378,14 +1378,14 @@ async function download(): Promise<void> {
   flex: 1 1 0;
   min-width: 0;
   width: 0;
-  color: var(--swiss-ink, #1c1917);
+  color: var(--swiss-ink, #1e3358);
   font-size: 0.75rem;
 }
 
 .mindmate-export-date :deep(.el-range-separator) {
   flex-shrink: 0;
   padding: 0 0.2rem;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
   font-size: 0.75rem;
 }
 
@@ -1395,17 +1395,17 @@ async function download(): Promise<void> {
 }
 
 .mindmate-export-date :deep(.el-input__wrapper:hover) {
-  border-color: var(--swiss-subtle, #a8a29e);
+  border-color: var(--swiss-subtle, #8a9ab5);
 }
 
 .mindmate-export-date :deep(.el-input__wrapper.is-focus) {
-  border-color: var(--swiss-muted, #78716c);
-  box-shadow: 0 0 0 1px var(--swiss-border-strong, #d6d3d1);
+  border-color: var(--swiss-muted, #7a8ca6);
+  box-shadow: 0 0 0 1px var(--swiss-border-strong, #d6e5f7);
 }
 
 .mindmate-export-date :deep(.el-input__inner),
 .mindmate-export-date :deep(.el-range-input) {
-  color: var(--swiss-ink, #1c1917);
+  color: var(--swiss-ink, #1e3358);
 }
 
 .mindmate-export-actions {
@@ -1458,13 +1458,13 @@ async function download(): Promise<void> {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--swiss-ink, #1c1917);
+  color: var(--swiss-ink, #1e3358);
 }
 
 .mindmate-export-count {
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 
 .mindmate-export-truncated {
@@ -1500,12 +1500,12 @@ async function download(): Promise<void> {
 }
 
 .mindmate-export-conv-item:hover {
-  background: var(--swiss-hover, #f5f5f4);
+  background: var(--swiss-hover, #eaf2fe);
 }
 
 .mindmate-export-conv-item.is-active {
-  background: var(--swiss-inset, #fafaf9);
-  border-color: var(--swiss-border-strong, #d6d3d1);
+  background: var(--swiss-inset, #f5f9fe);
+  border-color: var(--swiss-border-strong, #d6e5f7);
 }
 
 .mindmate-export-conv-main {
@@ -1518,7 +1518,7 @@ async function download(): Promise<void> {
 .mindmate-export-conv-name {
   font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--swiss-ink, #1c1917);
+  color: var(--swiss-ink, #1e3358);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1526,13 +1526,13 @@ async function download(): Promise<void> {
 
 .mindmate-export-conv-org {
   font-size: 0.6875rem;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
   font-weight: 500;
 }
 
 .mindmate-export-conv-user {
   font-size: 0.6875rem;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 
 .mindmate-export-conv-meta {
@@ -1607,7 +1607,7 @@ async function download(): Promise<void> {
 
 .mindmate-export-conv-time {
   font-size: 0.6875rem;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1632,7 +1632,7 @@ async function download(): Promise<void> {
 
 .mindmate-export-bubble.is-user {
   align-self: flex-end;
-  background: var(--swiss-ink, #1c1917);
+  background: var(--swiss-ink, #1e3358);
   color: var(--swiss-surface, #ffffff);
   border-bottom-right-radius: 2px;
 }
@@ -1644,9 +1644,9 @@ async function download(): Promise<void> {
 
 .mindmate-export-bubble.is-assistant {
   align-self: flex-start;
-  background: var(--swiss-inset, #fafaf9);
-  border: 1px solid var(--swiss-border, #e7e5e4);
-  color: var(--swiss-body, #44403c);
+  background: var(--swiss-inset, #f5f9fe);
+  border: 1px solid var(--swiss-border, #e3edfa);
+  color: var(--swiss-body, #2c4467);
   border-bottom-left-radius: 2px;
 }
 
@@ -1655,7 +1655,7 @@ async function download(): Promise<void> {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
   margin-bottom: 0.125rem;
 }
 
@@ -1668,7 +1668,7 @@ async function download(): Promise<void> {
 .mindmate-export-bubble-time {
   margin-top: 0.25rem;
   font-size: 0.625rem;
-  color: var(--swiss-subtle, #a8a29e);
+  color: var(--swiss-subtle, #8a9ab5);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -1677,6 +1677,6 @@ async function download(): Promise<void> {
   padding: 1.5rem;
   text-align: center;
   font-size: 0.8125rem;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 </style>

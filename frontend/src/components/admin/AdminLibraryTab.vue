@@ -330,15 +330,15 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
     <!-- Header -->
     <div class="flex items-start justify-between gap-4 mb-5">
       <div>
-        <h2 class="text-sm font-semibold text-stone-800 m-0 mb-0.5">
+        <h2 class="text-sm font-semibold text-[#1e3358] m-0 mb-0.5">
           <I18nText k="admin.library.tabTitle" />
         </h2>
-        <p class="text-xs text-stone-400 m-0"><I18nText k="admin.library.tabSubtitle" /></p>
+        <p class="text-xs text-[#8a9ab5] m-0"><I18nText k="admin.library.tabSubtitle" /></p>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <span
           v-if="scanData"
-          class="text-[11px] text-stone-400"
+          class="text-[11px] text-[#8a9ab5]"
         >
           <I18nText k="admin.library.lastScanned" />:
           {{ formatInBeijing(scanData.scanned_at, undefined, { timeStyle: 'medium' }) }}
@@ -385,20 +385,20 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
 
     <!-- Storage path strip (always visible) -->
     <div
-      class="flex items-center gap-1.5 mb-4 px-3 py-2 rounded-lg bg-stone-50 border border-stone-100"
+      class="flex items-center gap-1.5 mb-4 px-3 py-2 rounded-lg bg-[#f5f9fe] border border-[#e3edfa]"
     >
-      <el-icon class="text-stone-400 shrink-0"><FolderOpened /></el-icon>
-      <span class="text-[11px] text-stone-400 shrink-0"
+      <el-icon class="text-[#8a9ab5] shrink-0"><FolderOpened /></el-icon>
+      <span class="text-[11px] text-[#8a9ab5] shrink-0"
         ><I18nText k="admin.library.storageDir" />:</span
       >
       <span
         v-if="scanData"
-        class="font-mono text-[11px] text-stone-600 truncate"
+        class="font-mono text-[11px] text-[#4c6285] truncate"
         >{{ scanData.storage_dir }}</span
       >
       <span
         v-else
-        class="font-mono text-[11px] text-stone-300"
+        class="font-mono text-[11px] text-[#d6e5f7]"
         >storage/library/</span
       >
     </div>
@@ -438,7 +438,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
     <!-- Loading skeleton -->
     <div
       v-if="isScanning && !scanData"
-      class="text-center py-14 text-stone-400"
+      class="text-center py-14 text-[#8a9ab5]"
     >
       <el-icon
         class="is-loading"
@@ -451,11 +451,11 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
     <!-- Empty state -->
     <div
       v-else-if="scanData && scanData.total === 0"
-      class="text-center py-14 text-stone-400"
+      class="text-center py-14 text-[#8a9ab5]"
     >
       <el-icon :size="36"><FolderOpened /></el-icon>
       <p class="mt-3 text-sm font-medium"><I18nText k="admin.library.noFolders" /></p>
-      <p class="text-xs mt-1 font-mono text-stone-400">{{ scanData.storage_dir }}</p>
+      <p class="text-xs mt-1 font-mono text-[#8a9ab5]">{{ scanData.storage_dir }}</p>
     </div>
 
     <!-- Books table -->
@@ -503,12 +503,12 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
               </el-icon>
             </I18nTooltip>
             <div class="min-w-0">
-              <p class="text-[13px] font-medium text-stone-800 m-0 truncate">
+              <p class="text-[13px] font-medium text-[#1e3358] m-0 truncate">
                 {{ displayLabel(row as BookEntry) }}
               </p>
               <p
                 v-if="row.title && row.title !== row.folder_name"
-                class="book-folder text-[11px] text-stone-400 mt-px m-0 truncate"
+                class="book-folder text-[11px] text-[#8a9ab5] mt-px m-0 truncate"
               >
                 {{ row.folder_name }}
               </p>
@@ -526,7 +526,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
           <I18nText k="admin.library.colPages" />
         </template>
         <template #default="{ row }">
-          <span class="text-sm tabular-nums text-stone-500">{{ row.page_count || '—' }}</span>
+          <span class="text-sm tabular-nums text-[#7a8ca6]">{{ row.page_count || '—' }}</span>
         </template>
       </el-table-column>
 
@@ -544,7 +544,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
               class="status-dot"
               :class="STATUS_DOT_CLASS[getStatus(row as BookEntry)]"
             />
-            <span class="text-xs text-stone-500">
+            <span class="text-xs text-[#7a8ca6]">
               <I18nText :k="STATUS_LABEL_KEY[getStatus(row as BookEntry)]" />
             </span>
           </div>
@@ -570,7 +570,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
           />
           <span
             v-else
-            class="text-stone-300 text-xs"
+            class="text-[#d6e5f7] text-xs"
             >—</span
           >
         </template>
@@ -673,7 +673,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
       <div class="py-1">
         <!-- Book name prefix -->
         <div class="mb-5">
-          <label class="block text-[13px] font-medium text-stone-600 mb-1">
+          <label class="block text-[13px] font-medium text-[#4c6285] mb-1">
             <I18nText k="admin.library.renameBookNameLabel" />
           </label>
           <div class="flex gap-2">
@@ -690,9 +690,9 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
               <I18nText k="admin.library.renamePreview" />
             </el-button>
           </div>
-          <p class="mt-1.5 text-[11px] text-stone-400">
+          <p class="mt-1.5 text-[11px] text-[#8a9ab5]">
             <I18nText k="admin.library.renameBookNameHint" />:
-            <span class="font-mono text-stone-500">
+            <span class="font-mono text-[#7a8ca6]">
               {{ renameDialog.bookName || '…' }}_01.jpg, {{ renameDialog.bookName || '…' }}_02.jpg …
             </span>
           </p>
@@ -704,7 +704,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
           class="flex items-center py-5"
         >
           <el-icon class="is-loading"><Loading /></el-icon>
-          <span class="ml-2 text-sm text-stone-400"
+          <span class="ml-2 text-sm text-[#8a9ab5]"
             ><I18nText k="admin.library.renamePreviewLoading"
           /></span>
         </div>
@@ -721,12 +721,12 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
         <!-- Preview table -->
         <template v-else-if="renameDialog.result">
           <div class="flex items-center gap-2 mb-2">
-            <span class="text-[13px] font-semibold text-stone-800">
+            <span class="text-[13px] font-semibold text-[#1e3358]">
               {{ renameDialog.result.rename_count }}
               <I18nText k="admin.library.renameFilesToRename" />
             </span>
-            <span class="text-stone-300">·</span>
-            <span class="text-stone-400 text-sm">
+            <span class="text-[#d6e5f7]">·</span>
+            <span class="text-[#8a9ab5] text-sm">
               {{ renameDialog.result.skip_count }}
               <I18nText k="admin.library.renameFilesAlreadyOk" />
             </span>

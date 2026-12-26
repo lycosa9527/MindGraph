@@ -207,11 +207,11 @@ watch(
       >
         <Loading />
       </el-icon>
-      <p class="mt-4 text-gray-500"><I18nText k="admin.loadingTokenStats" /></p>
+      <p class="mt-4 text-[#7a8ca6]"><I18nText k="admin.loadingTokenStats" /></p>
     </div>
 
     <template v-else-if="!usesExternalStats && activeQuery.isError.value">
-      <div class="text-center py-12 text-gray-500 dark:text-gray-400">
+      <div class="text-center py-12 text-[#7a8ca6] dark:text-[#8a9ab5]">
         <p><I18nText k="admin.tokenStatsLoadError" /></p>
         <el-button
           class="mt-4"

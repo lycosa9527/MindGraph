@@ -22,6 +22,7 @@ import {
 } from '@/composables/queries/useMindmateFolderQueries'
 import { matchesSearchQuery } from '@/composables/sidebar/myResourceLibrary'
 import { promptLibraryName } from '@/composables/sidebar/promptLibraryName'
+import { useLibraryConversationMembership } from '@/composables/sidebar/useLibraryConversationMembership'
 import { useLibraryConversationPreview } from '@/composables/sidebar/useLibraryConversationPreview'
 import { useLibraryFolderDrag } from '@/composables/sidebar/useLibraryFolderDrag'
 import { conversationsInFolder } from '@/composables/sidebar/useMindmateArchiveHistory'
@@ -51,6 +52,7 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
   } = useConversations()
   const { preview: previewConversations, ensurePreview } = useLibraryConversationPreview()
   const conversationsData = computed(() => fullConversations.value ?? previewConversations.value)
+  const { conversationKeptInLibrary } = useLibraryConversationMembership()
   if (!fullConversations.value) {
     void ensurePreview()
   }
@@ -99,13 +101,15 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
     const folderByConversation = new Map(
       (folderData.value?.assignments ?? []).map((row) => [row.conversation_id, row.folder_id])
     )
-    return (conversationsData.value ?? []).map((conversation) => ({
-      ...conversation,
-      is_pinned:
-        Boolean(conversation.is_pinned) ||
-        (pinnedIds instanceof Set && pinnedIds.has(conversation.id)),
-      folder_id: folderByConversation.get(conversation.id) ?? null,
-    }))
+    return (conversationsData.value ?? [])
+      .filter((conversation) => conversationKeptInLibrary(conversation.id))
+      .map((conversation) => ({
+        ...conversation,
+        is_pinned:
+          Boolean(conversation.is_pinned) ||
+          (pinnedIds instanceof Set && pinnedIds.has(conversation.id)),
+        folder_id: folderByConversation.get(conversation.id) ?? null,
+      }))
   })
 
   const enteredFolder = computed(
@@ -219,7 +223,7 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
     if (dragMoved.value) {
       return
     }
-    openLibraryConversation(conversation.id, conversation.name)
+    openLibraryConversation(conversation.id, conversation.name, conversationRoute(conversation))
   }
 
   function enterFolder(folderId: string): void {

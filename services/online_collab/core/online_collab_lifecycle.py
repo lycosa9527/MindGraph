@@ -49,7 +49,7 @@ from services.online_collab.redis.online_collab_redis_locks import (
 )
 from services.redis.cache.redis_diagram_cache import get_diagram_cache
 from services.redis.redis_async_client import get_async_redis
-from utils.auth.roles import is_expert
+from utils.auth.roles import is_bound_school_account
 from utils.db.session_open import system_rls_session, user_rls_session
 
 logger = logging.getLogger(__name__)
@@ -312,7 +312,7 @@ async def start_online_collab_impl(
                 if owner:
                     owner_name = owner.name or ""
                     org_id = owner.organization_id
-                    if is_expert(owner):
+                    if is_bound_school_account(owner):
                         bound_org_ids = await list_bound_org_ids(db, int(owner.id))
             except SQLAlchemyError as user_exc:
                 await db.rollback()

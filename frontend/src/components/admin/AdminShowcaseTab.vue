@@ -113,10 +113,10 @@ watch(
     </p>
 
     <div>
-      <h2 class="mb-1 text-base font-semibold text-gray-900">
+      <h2 class="mb-1 text-base font-semibold text-[#1e3358]">
         <I18nText k="admin.showcase.title" />
       </h2>
-      <p class="text-sm text-gray-500">
+      <p class="text-sm text-[#7a8ca6]">
         <I18nText k="admin.showcase.intro" />
       </p>
     </div>

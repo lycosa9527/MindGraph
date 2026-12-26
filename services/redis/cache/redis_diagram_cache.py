@@ -431,6 +431,14 @@ class RedisDiagramCache:
                     new_id,
                     move_error,
                 )
+        elif original.get("library_saved_at"):
+            _saved_at, library_error = await self.save_diagram_to_library(user_id, new_id)
+            if library_error:
+                logger.warning(
+                    "[DiagramCache] Duplicated diagram %s but library copy failed: %s",
+                    new_id,
+                    library_error,
+                )
         return True, new_id, None
 
     async def pin_diagram(self, user_id: int, diagram_id: str, pinned: bool) -> Tuple[bool, Optional[str]]:
@@ -472,6 +480,48 @@ class RedisDiagramCache:
         await self.invalidate_diagram(user_id, diagram_id)
         return True, None
 
+    async def save_diagram_to_library(self, user_id: int, diagram_id: str) -> Tuple[Optional[str], Optional[str]]:
+        """Mark a diagram as kept in My library. Idempotent when already saved."""
+        saved_at = datetime.now(UTC)
+        try:
+            async with user_rls_session(user_id) as db:
+                try:
+                    current = (
+                        await db.execute(
+                            select(Diagram.library_saved_at).where(
+                                Diagram.id == diagram_id,
+                                Diagram.user_id == user_id,
+                                Diagram.is_deleted.is_(False),
+                            )
+                        )
+                    ).scalar_one_or_none()
+                    if current is None:
+                        stmt = (
+                            sa_update(Diagram)
+                            .where(
+                                Diagram.id == diagram_id,
+                                Diagram.user_id == user_id,
+                                Diagram.is_deleted.is_(False),
+                            )
+                            .values(library_saved_at=saved_at)
+                        )
+                        result = await db.execute(stmt)
+                        if result_rowcount(result) == 0:
+                            return None, "Diagram not found"
+                        await db.commit()
+                    else:
+                        saved_at = current if current.tzinfo is not None else current.replace(tzinfo=UTC)
+                except DATABASE_ERRORS as exc:
+                    await db.rollback()
+                    logger.error("[DiagramCache] Database library save failed: %s", exc)
+                    return None, "Failed to save diagram to library"
+        except DATABASE_ERRORS as exc:
+            logger.error("[DiagramCache] Library save connection failed: %s", exc)
+            return None, "Database error"
+
+        await self.invalidate_diagram(user_id, diagram_id)
+        return saved_at.isoformat(), None
+
     async def move_diagram_to_folder(
         self,
         user_id: int,
@@ -500,7 +550,10 @@ class RedisDiagramCache:
                             Diagram.user_id == user_id,
                             Diagram.is_deleted.is_(False),
                         )
-                        .values(folder_id=folder_id)
+                        .values(
+                            folder_id=folder_id,
+                            library_saved_at=(datetime.now(UTC) if folder_id is not None else Diagram.library_saved_at),
+                        )
                     )
                     result = await db.execute(stmt)
                     if result_rowcount(result) == 0:

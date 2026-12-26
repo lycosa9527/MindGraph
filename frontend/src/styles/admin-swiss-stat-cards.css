@@ -17,8 +17,11 @@
   border: 1px solid var(--swiss-border);
   border-radius: 12px;
   background: var(--swiss-surface);
-  box-shadow: 0 1px 2px rgb(28 25 23 / 0.04);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 1px 2px rgb(38 89 178 / 0.06);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .swiss-stat-card--stripe-left {
@@ -39,7 +42,9 @@
 .swiss-stat-card:hover {
   transform: translateY(-2px);
   border-color: var(--swiss-border-strong);
-  box-shadow: 0 4px 16px rgb(28 25 23 / 0.07), 0 0 20px var(--stat-glow);
+  box-shadow:
+    0 4px 16px rgb(38 89 178 / 0.08),
+    0 0 20px var(--stat-glow);
 }
 
 .swiss-stat-card--stripe-left.swiss-stat-card--clickable:hover,
@@ -165,11 +170,11 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 400;
   line-height: 1.35;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--swiss-muted);
 }
 
@@ -188,12 +193,12 @@
 
 .swiss-stat-card__title-period .i18n-label__primary::before,
 .swiss-stat-card__title-period .i18n-label__secondary::before {
-  content: "(";
+  content: '(';
 }
 
 .swiss-stat-card__title-period .i18n-label__primary::after,
 .swiss-stat-card__title-period .i18n-label__secondary::after {
-  content: ")";
+  content: ')';
 }
 
 .swiss-stat-card--compact .swiss-stat-card__title {
@@ -215,7 +220,7 @@
 }
 
 .swiss-stat-card__value {
-  font-size: 1.875rem;
+  font-size: 1.625rem;
   font-weight: 700;
   line-height: 1.1;
   color: var(--swiss-ink);
@@ -388,7 +393,9 @@
 .swiss-stat-card--period-active {
   border-color: var(--stat-accent);
   border-top-color: var(--stat-accent);
-  box-shadow: 0 0 0 1px var(--stat-accent-soft), 0 0 16px var(--stat-glow);
+  box-shadow:
+    0 0 0 1px var(--stat-accent-soft),
+    0 0 16px var(--stat-glow);
 }
 
 .swiss-stat-card__stat-item-grid {
@@ -480,14 +487,20 @@
 }
 
 html.dark .swiss-stat-card {
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.04);
 }
 
 html.dark .swiss-stat-card--clickable:hover,
 html.dark .swiss-stat-card:hover {
-  box-shadow: 0 4px 16px rgb(0 0 0 / 0.32), 0 0 24px var(--stat-glow);
+  box-shadow:
+    0 4px 16px rgb(0 0 0 / 0.32),
+    0 0 24px var(--stat-glow);
 }
 
 html.dark .swiss-stat-card--period-active {
-  box-shadow: 0 0 0 1px var(--stat-accent-soft), 0 0 20px var(--stat-glow);
+  box-shadow:
+    0 0 0 1px var(--stat-accent-soft),
+    0 0 20px var(--stat-glow);
 }

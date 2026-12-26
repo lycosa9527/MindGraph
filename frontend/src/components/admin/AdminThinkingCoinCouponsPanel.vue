@@ -58,7 +58,9 @@ const viewOptions = computed(() => [
   { value: 'redeemed' as const, labelKey: 'thinkingCoins.admin.couponSegmentRedeemed' },
 ])
 
-const previewTitle = computed(() => cardTitle.value.trim() || t('thinkingCoins.admin.couponCustomTitle'))
+const previewTitle = computed(
+  () => cardTitle.value.trim() || t('thinkingCoins.admin.couponCustomTitle')
+)
 const previewCoins = computed(() => Math.max(1, Math.floor(Number(cardCoins.value) || 0)))
 
 const metrics = computed(() => {
@@ -316,10 +318,10 @@ onBeforeUnmount(() => {
 <template>
   <section class="tc-coupons space-y-6">
     <div>
-      <h2 class="mb-1 text-base font-semibold text-gray-900">
+      <h2 class="mb-1 text-base font-semibold text-[#1e3358]">
         <I18nText k="thinkingCoins.admin.navCoupons" />
       </h2>
-      <p class="text-sm text-gray-500">
+      <p class="text-sm text-[#7a8ca6]">
         <I18nText k="thinkingCoins.admin.couponsLead" />
       </p>
     </div>
@@ -567,7 +569,7 @@ onBeforeUnmount(() => {
               v-model="cardTitle"
               type="text"
               maxlength="40"
-              class="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2"
+              class="mt-1 w-full rounded-lg border border-[#e3edfa] px-3 py-2"
               :placeholder="t('thinkingCoins.admin.couponCardTitlePlaceholder')"
             />
           </label>
@@ -578,7 +580,7 @@ onBeforeUnmount(() => {
               type="number"
               min="1"
               max="100000"
-              class="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2"
+              class="mt-1 w-full rounded-lg border border-[#e3edfa] px-3 py-2"
             />
           </label>
           <label class="block">
@@ -588,7 +590,7 @@ onBeforeUnmount(() => {
               type="number"
               min="1"
               max="100"
-              class="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2"
+              class="mt-1 w-full rounded-lg border border-[#e3edfa] px-3 py-2"
             />
           </label>
           <label class="block">
@@ -596,7 +598,7 @@ onBeforeUnmount(() => {
             <input
               v-model="expiresOn"
               type="date"
-              class="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2"
+              class="mt-1 w-full rounded-lg border border-[#e3edfa] px-3 py-2"
             />
           </label>
           <button
@@ -639,7 +641,7 @@ onBeforeUnmount(() => {
 }
 
 .tc-metric span {
-  color: #78716c;
+  color: #7a8ca6;
   font-size: 0.75rem;
 }
 
@@ -662,7 +664,7 @@ onBeforeUnmount(() => {
   width: min(100%, 22rem);
   height: 2.25rem;
   padding: 0 0.7rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.65rem;
   background: #fff;
   font-size: 0.875rem;
@@ -681,8 +683,9 @@ onBeforeUnmount(() => {
 }
 
 .tc-create {
-  background: #1c1917;
+  background: linear-gradient(90deg, #247aeb 0%, #47adfa 100%);
   color: #fff;
+  box-shadow: 0 4px 10px rgb(38 115 217 / 0.25);
 }
 
 .tc-create:disabled,
@@ -698,19 +701,19 @@ onBeforeUnmount(() => {
 }
 
 .tc-action {
-  background: #f5f5f4;
-  color: #1c1917;
+  background: #eaf2fe;
+  color: #1e3358;
 }
 
 .tc-void {
-  background: #f5f5f4;
-  color: #57534e;
+  background: #eaf2fe;
+  color: #4c6285;
 }
 
 .tc-state {
   margin: 0;
   font-size: 0.875rem;
-  color: #78716c;
+  color: #7a8ca6;
 }
 
 .tc-state.is-error {
@@ -719,7 +722,7 @@ onBeforeUnmount(() => {
 
 .tc-table-wrap {
   overflow-x: auto;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.9rem;
   background: #fff;
 }
@@ -734,15 +737,15 @@ th,
 td {
   padding: 0.7rem 0.85rem;
   text-align: left;
-  border-bottom: 1px solid #f5f5f4;
+  border-bottom: 1px solid #eaf2fe;
   white-space: nowrap;
 }
 
 th {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #78716c;
-  background: #fafaf9;
+  color: #7a8ca6;
+  background: #f5f9fe;
 }
 
 td.is-num {
@@ -759,8 +762,8 @@ td.is-mono {
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   font-size: 0.75rem;
-  background: #f5f5f4;
-  color: #57534e;
+  background: #eaf2fe;
+  color: #4c6285;
 }
 
 .tc-status.is-unused {
@@ -779,21 +782,21 @@ td.is-mono {
 }
 
 .tc-status.is-void {
-  background: #f5f5f4;
-  color: #78716c;
+  background: #eaf2fe;
+  color: #7a8ca6;
 }
 
 .tc-pager {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: #57534e;
+  color: #4c6285;
   font-size: 0.8125rem;
 }
 
 .tc-pager button {
-  background: #f5f5f4;
-  color: #1c1917;
+  background: #eaf2fe;
+  color: #1e3358;
 }
 
 .tc-create-grid {
@@ -805,7 +808,7 @@ td.is-mono {
 
 .tc-preview-label {
   margin: 0 0 0.55rem;
-  color: #78716c;
+  color: #7a8ca6;
   font-size: 0.75rem;
 }
 

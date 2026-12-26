@@ -4,7 +4,10 @@
 import { computed, onUnmounted } from 'vue'
 
 import { SEMINAR_LIBRARY_KINDS } from '@/composables/sidebar/librarySeminarPresentation'
-import { DIAGRAM_SHEET_KINDS } from '@/composables/sidebar/myResourceLibrary'
+import {
+  CONVERSATION_LIBRARY_KINDS,
+  DIAGRAM_SHEET_KINDS,
+} from '@/composables/sidebar/myResourceLibrary'
 import { useMyResourceLibraryActions } from '@/composables/sidebar/useMyResourceLibraryActions'
 import { useMyResourceLibraryCatalog } from '@/composables/sidebar/useMyResourceLibraryCatalog'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
@@ -22,8 +25,10 @@ export function useMyResourceLibraryPage() {
     conversationsData: catalog.conversationsData,
     seminars: catalog.seminars,
     sheets: catalog.sheets,
+    clips: catalog.clips,
     itemTitle: catalog.itemTitle,
     sheetOf: catalog.sheetOf,
+    clipOf: catalog.clipOf,
     courseOf: catalog.courseOf,
     canCopyDiagram: catalog.canCopyDiagram,
     onCourseSaved: catalog.upsertCourse,
@@ -38,10 +43,12 @@ export function useMyResourceLibraryPage() {
     t: catalog.t,
     DIAGRAM_SHEET_KINDS,
     SEMINAR_LIBRARY_KINDS,
+    CONVERSATION_LIBRARY_KINDS,
     filters: catalog.filters,
     filter: catalog.filter,
     sheetKind: catalog.sheetKind,
     seminarKind: catalog.seminarKind,
+    conversationKind: catalog.conversationKind,
     searchQuery: catalog.searchQuery,
     mixedResources: catalog.mixedResources,
     visibleGroups: catalog.visibleGroups,
@@ -54,8 +61,10 @@ export function useMyResourceLibraryPage() {
     filterLabel: catalog.filterLabel,
     sheetKindLabel: catalog.sheetKindLabel,
     seminarKindLabel: catalog.seminarKindLabel,
+    conversationKindLabel: catalog.conversationKindLabel,
     selectFilter: catalog.selectFilter,
     itemTitle: catalog.itemTitle,
+    itemType: catalog.itemType,
     itemMeta: catalog.itemMeta,
     itemMembers: catalog.itemMembers,
     cardIconClass: catalog.cardIconClass,
@@ -69,6 +78,7 @@ export function useMyResourceLibraryPage() {
     sheets: catalog.sheets,
     sheetsLoading: catalog.sheetsLoading,
     sheetsLoadFailed: catalog.sheetsLoadFailed,
+    clipsLoadFailed: catalog.clipsLoadFailed,
     courses: catalog.courses,
     coursesLoading: catalog.coursesLoading,
     coursesLoadFailed: catalog.coursesLoadFailed,
@@ -85,6 +95,7 @@ export function useMyResourceLibraryPage() {
     viewerTitle: actions.viewerTitle,
     viewerFormat: actions.viewerFormat,
     viewerBlob: actions.viewerBlob,
+    clipViewer: actions.clipViewer,
     onCardCommand: actions.onCardCommand,
     openItem: actions.openItem,
     closeViewer: actions.closeViewer,

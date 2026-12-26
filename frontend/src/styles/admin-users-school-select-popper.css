@@ -1,0 +1,77 @@
+/**
+ * Users-tab school filter dropdown — wide enough to show full school names.
+ */
+
+.el-select__popper.admin-users-school-select-popper.el-popper {
+  box-sizing: border-box !important;
+  min-width: min(280px, calc(100vw - 24px)) !important;
+  width: max-content !important;
+  max-width: min(420px, calc(100vw - 24px)) !important;
+  padding: 4px !important;
+  border: 1px solid #e3edfa !important;
+  border-radius: 10px !important;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.07),
+    0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+  background: #ffffff !important;
+}
+
+.el-select-dropdown.admin-users-school-select-popper {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.admin-users-school-select-popper .el-select-dropdown__list {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.admin-users-school-select-popper .el-select-dropdown__item {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto !important;
+  min-height: 2rem;
+  line-height: 1.35;
+  padding: 0 !important;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #2c4467;
+}
+
+.admin-users-school-select-popper .admin-swiss-school-option__label {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.4rem 12px;
+  text-align: left;
+  white-space: normal;
+  overflow: visible;
+  word-break: break-word;
+}
+
+.admin-users-school-select-popper .el-select-dropdown__item.is-hovering,
+.admin-users-school-select-popper .el-select-dropdown__item:hover {
+  background: #eaf2fe !important;
+  color: #1e3358 !important;
+}
+
+.admin-users-school-select-popper .el-select-dropdown__item.is-selected {
+  font-weight: 600 !important;
+  color: #1b6be3 !important;
+  background: #eaf2fe !important;
+}
+
+.admin-users-school-select-popper
+  .el-select-dropdown__item.is-selected
+  .admin-swiss-school-option__label {
+  color: #1b6be3;
+}
