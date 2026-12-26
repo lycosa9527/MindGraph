@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **私有化计数** — 思源智教 stays out of privatized partner counts, lists, and the cooperation map.
 - **邀请创建人** — New schools created in the panel store `invited_by_user_id`. The invite list returns the creator name without a phone number. Older, seeded, and school-SSO organizations stay under 未记录创建人.
 - **互动网页** — 我的成果库 still lists AI course resources beside diagrams, chats, excerpts, and seminars.
+- **类型检查堆** — `vue-tsc` and the production Vite build now use an 8192 MB heap. The merged frontend exceeds the previous 4096 MB CI limit.
 
 ### Fixed
 
