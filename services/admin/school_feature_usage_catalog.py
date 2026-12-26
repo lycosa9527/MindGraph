@@ -81,6 +81,8 @@ _TOKEN_TYPE_TO_MODULE: dict[str, str] = {
     "kitty_agent_loop_map_gen": "kitty",
     "kitty_agent_loop_audit": "kitty",
     "diagram_optimize": "canvas",
+    "interactive_page_html": "canvas",
+    "interactive_page_plan": "canvas",
     "clip_lesson_analysis": "knowledge",
     "clip_lesson_asr": "knowledge",
     "reply_docx_title": "mindmate",

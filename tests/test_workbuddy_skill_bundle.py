@@ -9,8 +9,10 @@ from pathlib import Path
 
 from services.auth.workbuddy_skill_bundle import (
     ACCOUNT_JSON_NAME,
+    CANVAS_HTML_NAME,
     DOTENV_NAME,
     MCP_JSON_NAME,
+    TEACHER_HTML_NAME,
     build_account_json_text,
     build_mcp_json_text,
     build_skill_dotenv_text,
@@ -92,11 +94,11 @@ def test_build_mcp_json_uses_workbuddy_client() -> None:
 
 
 def test_zip_skill_includes_canvas_html_example(tmp_path: Path) -> None:
-    """Download zip ships the canvas-only teacher handout when it is present."""
+    """Download zip ships the canvas-only teacher handout from the skill folder."""
     (tmp_path / "SKILL.md").write_text("# skill\n", encoding="utf-8")
     examples = tmp_path / "examples"
     examples.mkdir()
-    (examples / "mindgraph-canvas.html").write_text(
+    (examples / CANVAS_HTML_NAME).write_text(
         '<script type="application/json" id="mindgraph-teacher-boot">{}</script>\n',
         encoding="utf-8",
     )
@@ -108,14 +110,14 @@ def test_zip_skill_includes_canvas_html_example(tmp_path: Path) -> None:
         "mgat_filled",
     )
     with zipfile.ZipFile(BytesIO(raw)) as zf:
-        html = zf.read("mindgraph/examples/mindgraph-canvas.html").decode("utf-8")
+        html = zf.read(f"mindgraph/examples/{CANVAS_HTML_NAME}").decode("utf-8")
     assert "mindgraph-teacher-boot" in html
 
 
 def test_zip_skill_includes_teacher_html_when_present(tmp_path: Path) -> None:
-    """Download zip ships the full teacher handout when the skill folder has it."""
+    """Download zip ships the full teacher handout from the skill folder."""
     (tmp_path / "SKILL.md").write_text("# skill\n", encoding="utf-8")
-    (tmp_path / "mindgraph-teacher.html").write_text(
+    (tmp_path / TEACHER_HTML_NAME).write_text(
         "<html><body>teacher-handout</body></html>\n",
         encoding="utf-8",
     )
@@ -127,12 +129,28 @@ def test_zip_skill_includes_teacher_html_when_present(tmp_path: Path) -> None:
         "mgat_filled",
     )
     with zipfile.ZipFile(BytesIO(raw)) as zf:
-        html = zf.read("mindgraph/mindgraph-teacher.html").decode("utf-8")
+        html = zf.read(f"mindgraph/{TEACHER_HTML_NAME}").decode("utf-8")
     assert "teacher-handout" in html
 
 
-def test_repo_skill_zip_packs_built_teacher_html_when_present() -> None:
-    """Account download includes built canvas/teacher HTML from this checkout."""
+def test_tmp_skill_zip_does_not_pull_repo_teacher_html(tmp_path: Path) -> None:
+    """A skill folder without HTML stays without HTML."""
+    (tmp_path / "SKILL.md").write_text("# skill\n", encoding="utf-8")
+    raw = zip_skill_directory(
+        tmp_path,
+        "mindgraph",
+        "https://example.test",
+        "13800000000",
+        "mgat_filled",
+    )
+    with zipfile.ZipFile(BytesIO(raw)) as zf:
+        names = set(zf.namelist())
+    assert f"mindgraph/examples/{CANVAS_HTML_NAME}" not in names
+    assert f"mindgraph/{TEACHER_HTML_NAME}" not in names
+
+
+def test_repo_skill_zip_packs_html_from_the_skill_folder() -> None:
+    """Account download copies built HTML into the skill folder, then zips it."""
     raw = zip_skill_directory(
         _SKILL_DIR,
         "mindgraph",
@@ -141,15 +159,17 @@ def test_repo_skill_zip_packs_built_teacher_html_when_present() -> None:
         "mgat_filled",
     )
     repo = Path(__file__).resolve().parents[1]
-    canvas_ready = (_SKILL_DIR / "examples" / "mindgraph-canvas.html").is_file() or (
-        repo / "frontend" / "dist-teacher-canvas" / "mindgraph-canvas.html"
+    canvas_ready = (_SKILL_DIR / "examples" / CANVAS_HTML_NAME).is_file() or (
+        repo / "frontend" / "dist-teacher-canvas" / CANVAS_HTML_NAME
     ).is_file()
-    teacher_ready = (_SKILL_DIR / "mindgraph-teacher.html").is_file() or (
-        repo / "frontend" / "dist-teacher" / "mindgraph-teacher.html"
+    teacher_ready = (_SKILL_DIR / TEACHER_HTML_NAME).is_file() or (
+        repo / "frontend" / "dist-teacher" / TEACHER_HTML_NAME
     ).is_file()
     with zipfile.ZipFile(BytesIO(raw)) as zf:
         names = set(zf.namelist())
     if canvas_ready:
-        assert "mindgraph/examples/mindgraph-canvas.html" in names
+        assert (_SKILL_DIR / "examples" / CANVAS_HTML_NAME).is_file()
+        assert f"mindgraph/examples/{CANVAS_HTML_NAME}" in names
     if teacher_ready:
-        assert "mindgraph/mindgraph-teacher.html" in names
+        assert (_SKILL_DIR / TEACHER_HTML_NAME).is_file()
+        assert f"mindgraph/{TEACHER_HTML_NAME}" in names

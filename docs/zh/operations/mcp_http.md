@@ -58,7 +58,7 @@ FEATURE_MCP_HTTP=True
 
 WorkBuddy 实时画布和图库工具（`open_diagram`、`create_diagram`、`read_diagram`、节点操作、`canvas_command`、拖拽练习、学习单、文件夹），以及：
 
-- 互动网页：`save_course_resource`、`save_interactive_diagram`、`list_course_resources`、`open_course_resource`、`share_course_resource`。`save_course_resource` 写入与 **上传** 相同的我的成果库行，并返回与 **复制链接** 相同的 `/c/{token}` `share_url`。`save_interactive_diagram` 把 spec 写入已去掉图库的教师版画布页，由 `npm run build:teacher-canvas-html` 生成。完整教师版用 `npm run build:teacher-html`。未传入有效期或查看人数上限时，`share_course_resource` 保留剩余有效期和上限。
+- 互动网页：`save_course_resource`、`save_interactive_diagram`、`list_course_resources`、`open_course_resource`、`share_course_resource`。`save_course_resource` 写入与 **上传** 相同的我的成果库行，并返回与 **复制链接** 相同的 `/c/{token}` `share_url`。`save_interactive_diagram` 把 spec 写入技能文件夹里已去掉图库的教师版画布页 `examples/mindgraph-canvas.html`，由 `npm run build:teacher-canvas-html` 生成。完整教师版是同目录的 `mindgraph-teacher.html`，由 `npm run build:teacher-html` 生成。未传入有效期或查看人数上限时，`share_course_resource` 保留剩余有效期和上限。
 - `mindgraph_prompt_to_diagram_image(prompt, language="zh")` → markdown `![](url)`，与 `POST /api/generate_dingtalk` 相同。
 
 见 [`docs/architecture/workbuddy_connector.md`](../architecture/workbuddy_connector.md)。

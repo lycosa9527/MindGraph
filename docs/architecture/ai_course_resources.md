@@ -49,6 +49,6 @@ Unpacked HTML, CSS, JS, and assets count toward the school's 资源空间. The t
 - Set `ALLOWED_HOSTS` on test and production so a forged `Host` cannot become a login or return URL.
 - Keep the COS bucket private. Do not enable COS website hosting or a public-read ACL.
 - Every course shares the `course.mindspringedu.com` origin, so IndexedDB and `localStorage` are origin-wide. Pages should namespace keys.
-- Canvas-only teacher HTML comes from `npm run build:teacher-canvas-html` in `frontend/` (`dist-teacher-canvas/mindgraph-canvas.html`). The full handout is `npm run build:teacher-html`. Those folders are not committed. The skill zip includes `examples/mindgraph-canvas.html` and `mindgraph-teacher.html` when those files have been built.
+- Canvas-only teacher HTML comes from `npm run build:teacher-canvas-html` in `frontend/` (`dist-teacher-canvas/mindgraph-canvas.html`). The full handout is `npm run build:teacher-html`. Those builds copy `examples/mindgraph-canvas.html` and `mindgraph-teacher.html` into `openclaw/skills/mindgraph/`. The skill zip packs that folder. The HTML copies are not committed.
 
 Schema: Alembic `0214` (`library_course_resources`), `0215` (share expiry, viewer cap, `library_course_resource_viewers`).

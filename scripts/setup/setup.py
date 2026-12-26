@@ -259,6 +259,7 @@ CORE_DEPENDENCIES = {
     "langchain_openai": "langchain-openai",
     "langgraph": "langgraph",
     "langgraph_checkpoint": "langgraph-checkpoint",
+    "agentscope": "agentscope",
     "dashscope": "dashscope",
     # Configuration and environment
     "yaml": "PyYAML",

@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.299] - 2026-12-26
+
+> **Teachers can open AI工作坊, generate an interactive page from a diagram or a topic, and save it to 我的成果库.**
+
+### Added
+
+- **AI工作坊** — Signed-in teachers and staff open `/teaching-workspace` from the sidebar or the phone hub. Students stay out. Start from a topic, a saved diagram, text notes, or a skill. The teaching assistant reads the materials, may ask MindMate for pedagogy, and builds a self-contained interactive HTML page. Tasks keep versions, recover an interrupted generation, and stay private to the account. Development hosts store those files under `~/.mindgraph/teaching-workspace`; other hosts use private COS.
+- **画布互动网页** — The canvas toolbar opens the same studio on the current diagram. Preview, revise, download HTML, or save to 我的成果库 → 互动网页 when `FEATURE_AI_COURSE_RESOURCE` is on. A saved workspace page asks whether to keep a 24-hour share link.
+- **技能市场** — Search Tencent SkillHub, install a skill, or import `SKILL.md` / ZIP. Up to three skills can guide one generation. Skill scripts are not run.
+
+### Changed
+
+- **WorkBuddy技能包** — `npm run build:teacher-html` and `npm run build:teacher-canvas-html` copy `mindgraph-teacher.html` and `examples/mindgraph-canvas.html` into `openclaw/skills/mindgraph/`. The download zip packs that folder. The HTML copies stay uncommitted.
+- **互动网页存储** — Workspace publications stay on disk only when `ENVIRONMENT` is `dev` or `development`. Other hosts require private COS. Course-site replace and delete keep the last good copy if storage fails. COS reads and listings fail closed instead of returning a partial site.
+
+### Fixed
+
+- **课程 ZIP** — Duplicate paths, truncated archives, and damaged compression now return a 400 instead of unpacking a broken site.
+- **课程站点读取** — A COS read failure returns 503. A missing file still returns 404.
+
+### Deployment
+
+- Install `agentscope==2.0.13` from `requirements.txt`.
+- Keep the course-resource COS bucket private. Workspace publications on test and production need those credentials.
+- Run `npm run build:teacher-html` and `npm run build:teacher-canvas-html` so the skill folder has the teacher handout HTML.
+
+### Tests
+
+- [`tests/test_interactive_pages.py`](tests/test_interactive_pages.py), [`tests/test_interactive_page_mindmate.py`](tests/test_interactive_page_mindmate.py), [`tests/test_teaching_workspace.py`](tests/test_teaching_workspace.py), [`tests/test_teaching_skill_catalog.py`](tests/test_teaching_skill_catalog.py), [`tests/test_library_course_resource_routes.py`](tests/test_library_course_resource_routes.py), and [`tests/test_workspace_publication_storage.py`](tests/test_workspace_publication_storage.py) cover page generation, workspace files, SkillHub import, and course-site storage.
+- [`frontend/tests/interactivePage.spec.ts`](frontend/tests/interactivePage.spec.ts), [`frontend/tests/interactivePageLifecycle.spec.ts`](frontend/tests/interactivePageLifecycle.spec.ts), [`frontend/tests/interactivePageSkillImport.spec.ts`](frontend/tests/interactivePageSkillImport.spec.ts), [`frontend/tests/interactivePageStream.spec.ts`](frontend/tests/interactivePageStream.spec.ts), [`frontend/tests/interactivePageStudio.spec.ts`](frontend/tests/interactivePageStudio.spec.ts), [`frontend/tests/teachingSkillPicker.spec.ts`](frontend/tests/teachingSkillPicker.spec.ts), and [`frontend/tests/teachingWorkspaceNavigation.spec.ts`](frontend/tests/teachingWorkspaceNavigation.spec.ts) cover the studio, skill picker, and workspace routes.
+
 ## [5.180.298] - 2026-12-25
 
 > **迈特学院 teams can prepare multiple courses together. 媒体库 opens course folders, including existing COS courses, while 处理任务 tracks uploads and reviews.**

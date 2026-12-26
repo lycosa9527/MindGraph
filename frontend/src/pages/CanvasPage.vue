@@ -195,6 +195,7 @@ import { loadDiagramFontsForSpec } from '@/fonts/diagramSpecFonts'
 import { ensureFontsForLanguageCode } from '@/fonts/promptLanguageFonts'
 import { intlLocaleForUiCode } from '@/i18n'
 import type { LocaleCode } from '@/i18n/locales'
+import { InteractivePageStudio, provideCanvasStudio } from '@/interactivePages/canvasStudio'
 import {
   type DiagramSession,
   useAuthStore,
@@ -660,6 +661,7 @@ const showConceptMapRibbonPickers = computed(() => {
 })
 
 const { showCanvasAiFeatures } = useLearningAiGate()
+const teachingStudio = provideCanvasStudio()
 const teacherOffline = isTeacherOffline()
 const teacherCanvasOnly = isTeacherCanvasOnly()
 
@@ -1739,6 +1741,15 @@ onUnmounted(() => {
       />
       <LearningAssignmentCanvasBar v-if="!teacherOffline" />
     </CanvasChrome>
+
+    <InteractivePageStudio
+      v-if="teachingStudio.mode !== 'idle' && !isViewer"
+      :key="authStore.user?.id"
+      :visible="teachingStudio.mode === 'open'"
+      :diagram-id="currentDiagramId"
+      @generating="teachingStudio.generating = $event"
+      @close="teachingStudio.mode = 'hidden'"
+    />
 
     <LearningSheetExportNudge v-if="showLearningSheetExportNudge" />
     <LearningSheetFloatBar v-if="showLearningSheetExportNudge" />

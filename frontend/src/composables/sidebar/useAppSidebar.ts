@@ -107,6 +107,9 @@ export function useAppSidebar() {
     ) {
       return 'mindgraph'
     }
+    if (path.startsWith('/teaching-workspace') || path.startsWith('/m/teaching-workspace')) {
+      return 'teaching-workspace'
+    }
     if (path.startsWith('/learning-space') || path.startsWith('/m/learning-space')) {
       return 'learning-space'
     }
@@ -344,6 +347,7 @@ export function useAppSidebar() {
   const routeMap: Record<string, string> = {
     mindmate: '/mindmate',
     mindgraph: '/mindgraph',
+    'teaching-workspace': '/teaching-workspace',
     'learning-space': '/learning-space',
     showcase: '/showcase',
     zhihui: '/zhihui',

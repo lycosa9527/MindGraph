@@ -64,13 +64,18 @@ rmSync(htmlPath, { force: true })
 const mb = (statSync(out).size / (1024 * 1024)).toFixed(1)
 console.log(`teacher html ${out} (${mb} MB)`)
 
+const skillDir = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../openclaw/skills/mindgraph'
+)
 if (canvasOnly) {
-  const skillExamples = resolve(
-    dirname(fileURLToPath(import.meta.url)),
-    '../../openclaw/skills/mindgraph/examples'
-  )
+  const skillExamples = join(skillDir, 'examples')
   mkdirSync(skillExamples, { recursive: true })
   const skillCopy = join(skillExamples, 'mindgraph-canvas.html')
   copyFileSync(out, skillCopy)
   console.log(`skill canvas ${skillCopy}`)
+} else {
+  const skillCopy = join(skillDir, 'mindgraph-teacher.html')
+  copyFileSync(out, skillCopy)
+  console.log(`skill teacher ${skillCopy}`)
 }

@@ -26,14 +26,13 @@ export interface CanvasLlmMenuApi {
   selectLlm: (model: string) => void
 }
 
-export function useCanvasLlmMenu(): CanvasLlmMenuApi {
-  const llmResultsStore = useLLMResultsStore()
-  const { leaveTranslatePreview } = useCanvasDiagramTranslate()
+/** The studio shares the canvas choices but manages its own selection per revision. */
+export function useCanvasLlmMenuRows(): ComputedRef<CanvasLlmMenuRow[]> {
   const { t } = useLanguage()
   const { customLlmEnabled, customLlmLogo, displayNameForModel } = useOrgCustomLlm()
   const { names: canvasModelNames } = useCanvasLlmModelNames()
 
-  const llmMenu = computed<CanvasLlmMenuRow[]>(() => {
+  return computed<CanvasLlmMenuRow[]>(() => {
     if (customLlmEnabled.value) {
       return [
         {
@@ -51,11 +50,14 @@ export function useCanvasLlmMenu(): CanvasLlmMenuApi {
       logo: item.logo,
     }))
   })
+}
 
+export function useCanvasLlmMenu(): CanvasLlmMenuApi {
+  const llmResultsStore = useLLMResultsStore()
+  const { leaveTranslatePreview } = useCanvasDiagramTranslate()
+  const llmMenu = useCanvasLlmMenuRows()
   const selectedLlm = computed(() => {
-    if (customLlmEnabled.value) {
-      return 'qwen'
-    }
+    if (llmMenu.value.length === 1) return llmMenu.value[0].id
     const current = llmResultsStore.canvasModelChoice
     if (current && llmMenu.value.some((item) => item.id === current)) {
       return current

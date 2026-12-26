@@ -101,6 +101,8 @@ STANDARD_REQUEST_TYPES: Final[frozenset[str]] = frozenset(
         "clip_lesson_analysis",
         "diagram_optimize",
         "extension_video_teaching_design",
+        "interactive_page_html",
+        "interactive_page_plan",
         "kitty_agent_loop",
         "kitty_agent_loop_audit",
         "kitty_agent_loop_map_gen",

@@ -2,7 +2,7 @@
 
 This folder is versioned with the MindGraph app. It teaches WorkBuddy (OpenClaw) how to open the live canvas and library through the MindGraph MCP connector.
 
-**Agent behavior (`SKILL.md`):** Open the MindGraph tab, then edit the live canvas with MCP tools. When the user wants an interactive diagram instead of a picture, WorkBuddy builds it from `mindgraph-teacher.html`, copies `examples/mindgraph-canvas.html` when that stripped canvas is in the zip, replaces the boot spec, and saves the page. Interactive HTML courses should be self-contained when possible. `save_course_resource` uploads them into 我的成果库 and returns the same share link as 复制链接. PNG spec-authoring is only for when the user asks for a picture. Credentials come from **`account.json`** (filled when the user downloads the zip from 账户信息).
+**Agent behavior (`SKILL.md`):** Open the MindGraph tab, then edit the live canvas with MCP tools. When the user wants an interactive diagram instead of a picture, WorkBuddy builds it from `mindgraph-teacher.html`, copies `examples/mindgraph-canvas.html`, replaces the boot spec, and saves the page. Interactive HTML courses should be self-contained when possible. `save_course_resource` uploads them into 我的成果库 and returns the same share link as 复制链接. PNG spec-authoring is only for when the user asks for a picture. Credentials come from **`account.json`** (filled when the user downloads the zip from 账户信息).
 
 ## Install (end users)
 
@@ -19,8 +19,8 @@ If the user has **no token yet**, download **creates one** and writes it into `a
 | File | Role |
 |------|------|
 | `SKILL.md` | Live canvas + library playbook, teacher-handout interactive diagrams, PNG fallback cookbook, auth |
-| `examples/mindgraph-canvas.html` | Canvas-only teacher handout. WorkBuddy copies this file and replaces the boot spec. Built by `npm run build:teacher-canvas-html`; the download zip includes it when that file exists |
-| `mindgraph-teacher.html` | Full teacher handout with gallery. Built by `npm run build:teacher-html`; the download zip includes it when that file exists |
+| `examples/mindgraph-canvas.html` | Canvas-only teacher handout in this skill folder. WorkBuddy copies this file and replaces the boot spec. Built by `npm run build:teacher-canvas-html` |
+| `mindgraph-teacher.html` | Full teacher handout with gallery in this skill folder. Built by `npm run build:teacher-html` |
 | `account.json` | Credentials (JSON). Download zip is filled; the repo copy is placeholders |
 | `.env` | Same three keys, for hosts that load a skill-folder env file |
 | `mcp.json` | WorkBuddy connector snippet. Download zip is filled; the repo copy is placeholders |

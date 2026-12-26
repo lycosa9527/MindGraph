@@ -51,6 +51,8 @@ from . import (
     frontend_logging,
     image_generation,
     image_proxy,
+    interactive_pages,
+    teaching_skill_catalog,
     live_translate_ws,
     voice_notes_watch,
     voice_notes_ws,
@@ -131,6 +133,8 @@ router.include_router(extension_pdf_text.router)
 router.include_router(extension_video_lesson.router)
 router.include_router(png_export.router)
 router.include_router(image_generation.router)
+router.include_router(interactive_pages.router)
+router.include_router(teaching_skill_catalog.router)
 router.include_router(worksheet_docx_export.router)
 router.include_router(teaching_design_docx_export.router)
 router.include_router(mindmap_export_fonts.router)

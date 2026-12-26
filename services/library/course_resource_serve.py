@@ -201,7 +201,11 @@ async def _serve(request: Request, token: str, relative: str) -> Response:
         return Response(status_code=404, content=b"Not found")
     if PurePosixPath(path).suffix.lower() not in ALLOWED_COURSE_SUFFIXES:
         return Response(status_code=404, content=b"Not found")
-    data = await read_course_file(row.cos_prefix, path)
+    try:
+        data = await read_course_file(row.cos_prefix, path)
+    except (RuntimeError, OSError, ValueError) as exc:
+        logger.error("[CourseResource] site read failed id=%s: %s", row.id, exc)
+        return Response(status_code=503, content=b"Course site unavailable", headers={"Cache-Control": "no-store"})
     if data is None:
         return Response(status_code=404, content=b"Not found")
     return Response(

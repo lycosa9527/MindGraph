@@ -24,19 +24,30 @@ _BOOT_SCRIPT_RE = re.compile(
 
 
 def teacher_handout_html_path(*, canvas_only: bool = False) -> Path:
-    """Built teacher HTML. Override with TEACHER_HANDOUT_HTML."""
+    """Teacher HTML in the skill folder, then the frontend build output."""
     override = (os.environ.get("TEACHER_HANDOUT_HTML") or "").strip()
     if override:
         return Path(override)
     repo = Path(__file__).resolve().parents[2]
+    skill = repo / "openclaw" / "skills" / "mindgraph"
+    candidates: list[Path] = []
     if canvas_only:
-        canvas = repo / "frontend" / "dist-teacher-canvas" / "mindgraph-canvas.html"
-        if canvas.is_file():
-            return canvas
-        skill = repo / "openclaw" / "skills" / "mindgraph" / "examples" / "mindgraph-canvas.html"
-        if skill.is_file():
-            return skill
-    return repo / "frontend" / "dist-teacher" / "mindgraph-teacher.html"
+        candidates.extend(
+            [
+                skill / "examples" / "mindgraph-canvas.html",
+                repo / "frontend" / "dist-teacher-canvas" / "mindgraph-canvas.html",
+            ]
+        )
+    candidates.extend(
+        [
+            skill / "mindgraph-teacher.html",
+            repo / "frontend" / "dist-teacher" / "mindgraph-teacher.html",
+        ]
+    )
+    for path in candidates:
+        if path.is_file():
+            return path
+    return candidates[0]
 
 
 def load_teacher_handout_html(*, canvas_only: bool = False) -> str | None:

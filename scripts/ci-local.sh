@@ -291,6 +291,12 @@ run_backend() {
     tests/test_library_course_resource.py \
     tests/test_library_course_resource_serve.py \
     tests/test_library_course_share_access.py \
+    tests/test_library_course_resource_routes.py \
+    tests/test_workspace_publication_storage.py \
+    tests/test_interactive_pages.py \
+    tests/test_interactive_page_mindmate.py \
+    tests/test_teaching_workspace.py \
+    tests/test_teaching_skill_catalog.py \
     tests/test_local_conversation_fallback.py \
     tests/test_mindmate_folder_style.py \
     tests/test_diagram_spec_size.py \
@@ -491,7 +497,11 @@ run_frontend() {
     tests/myResourceLibrary.spec.ts tests/libraryCourseResources.spec.ts tests/courseResourceFolderPack.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
     tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \
     tests/libraryDiagramCopy.spec.ts tests/savedDiagramsDuplicate.spec.ts tests/displayedNodeFontSize.spec.ts \
-    tests/teacherBootPage.spec.ts tests/settingsWorkbuddyPlugin.spec.ts \
+    tests/teacherBootPage.spec.ts \
+    tests/interactivePage.spec.ts tests/interactivePageLifecycle.spec.ts \
+    tests/interactivePageSkillImport.spec.ts tests/interactivePageStream.spec.ts \
+    tests/interactivePageStudio.spec.ts tests/teachingSkillPicker.spec.ts \
+    tests/teachingWorkspaceNavigation.spec.ts tests/settingsWorkbuddyPlugin.spec.ts \
     tests/workbuddyCanvasCommands.spec.ts tests/workbuddyCanvasAck.spec.ts tests/workbuddyDiagramSpecific.spec.ts \
     tests/mindMateActiveThread.spec.ts \
     tests/mindmateSeminarLibrarySave.spec.ts \

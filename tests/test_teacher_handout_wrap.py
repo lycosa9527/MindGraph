@@ -9,6 +9,7 @@ import pytest
 from services.workbuddy.teacher_handout import (
     TEACHER_BOOT_SCRIPT_ID,
     inject_teacher_boot,
+    teacher_handout_html_path,
     wrap_teacher_diagram_html,
 )
 
@@ -54,3 +55,18 @@ def test_wrap_teacher_diagram_requires_built_handout(
     )
     assert html is None
     assert error == "teacher_html_missing"
+
+
+def test_teacher_handout_prefers_skill_folder_html(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Runtime wrap reads the skill-folder copies when they are present."""
+    monkeypatch.delenv("TEACHER_HANDOUT_HTML", raising=False)
+    repo = Path(__file__).resolve().parents[1]
+    skill = repo / "openclaw" / "skills" / "mindgraph"
+    canvas = skill / "examples" / "mindgraph-canvas.html"
+    teacher = skill / "mindgraph-teacher.html"
+    if canvas.is_file():
+        assert teacher_handout_html_path(canvas_only=True) == canvas
+    if teacher.is_file():
+        assert teacher_handout_html_path(canvas_only=False) == teacher

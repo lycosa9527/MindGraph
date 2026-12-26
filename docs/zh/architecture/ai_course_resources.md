@@ -49,6 +49,6 @@ WorkBuddy 做好 HTML 后，`save_course_resource` 一步写入 **我的成果�
 - 在测试和生产上设置 `ALLOWED_HOSTS`，使伪造的 `Host` 不能成为登录或返回 URL。
 - 保持 COS 桶私有。不要启用 COS 网站托管或公开读 ACL。
 - 每个课程共享 `course.mindspringedu.com` 源，因此 IndexedDB 和 `localStorage` 是源级范围。页面应对键做命名空间。
-- 仅画布教师页由 `frontend/` 下的 `npm run build:teacher-canvas-html` 生成（`dist-teacher-canvas/mindgraph-canvas.html`）。完整教师版用 `npm run build:teacher-html`。这些目录不入库。技能包在已构建时会带上 `examples/mindgraph-canvas.html` 和 `mindgraph-teacher.html`。
+- 仅画布教师页由 `frontend/` 下的 `npm run build:teacher-canvas-html` 生成（`dist-teacher-canvas/mindgraph-canvas.html`）。完整教师版用 `npm run build:teacher-html`。这两次构建会把 `examples/mindgraph-canvas.html` 和 `mindgraph-teacher.html` 复制进 `openclaw/skills/mindgraph/`。技能包打包该文件夹。这些 HTML 副本不入库。
 
 Schema：Alembic `0214`（`library_course_resources`），`0215`（分享有效期、查看者上限、`library_course_resource_viewers`）。

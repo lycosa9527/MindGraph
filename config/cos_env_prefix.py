@@ -42,6 +42,11 @@ def _environment_key(environment: str | None) -> str:
     return str(raw).strip().lower()
 
 
+def is_development_environment() -> bool:
+    """Only explicitly configured development hosts can use local workspace files."""
+    return _environment_key(None) in {"dev", "development"}
+
+
 def cos_env_root(environment: str | None = None) -> str:
     """Return ``dev`` / ``test`` / ``production`` (or ``COS_ENV_PREFIX``)."""
     if environment is None:

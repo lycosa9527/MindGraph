@@ -13,6 +13,7 @@ import {
   GraduationCap,
   LayoutGrid,
   MessagesSquare,
+  PanelsTopLeft,
   Settings,
   UserPlus,
   Wand2,
@@ -217,6 +218,37 @@ function openMyLibrary(): void {
           'sidebar-nav-rest--below-history': s.showZhihuiNav && s.showPanel('zhihui'),
         }"
       >
+        <I18nTooltip
+          v-if="s.isAuthenticated && s.authStore.user?.role !== 'student'"
+          k="canvas.web.workspace"
+          primary-only
+          placement="right"
+          :disabled="!s.isCollapsed"
+        >
+          <button
+            type="button"
+            class="nav-item"
+            :class="s.navItemClass('teaching-workspace')"
+            :aria-label="s.t('canvas.web.workspace')"
+            :aria-current="s.currentMode === 'teaching-workspace' ? 'page' : undefined"
+            @click="s.setMode('teaching-workspace')"
+          >
+            <PanelsTopLeft
+              class="nav-icon"
+              :size="navIconSize"
+            />
+            <span
+              v-if="!s.isCollapsed"
+              class="nav-label"
+            >
+              <I18nText
+                k="canvas.web.workspace"
+                primary-only
+              />
+            </span>
+          </button>
+        </I18nTooltip>
+
         <I18nTooltip
           v-if="s.showLearningSpaceNav"
           k="sidebar.learningSpace"
@@ -766,6 +798,16 @@ function openMyLibrary(): void {
 }
 
 /* Custom nav items (replaces el-menu for inline accordion support) */
+button.nav-item {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  line-height: inherit;
+  text-align: start;
+}
+
 .nav-item {
   display: flex;
   align-items: center;

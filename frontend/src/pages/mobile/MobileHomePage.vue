@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * MobileHomePage — Landing page for mobile.
- * MindGraph first (图示), then MindMate, learning space, Kitty,
+ * MindGraph first (图示), then MindMate, teaching workspace, learning space, Kitty,
  * Voice notes, organization management (create-org roles), account.
  * Flex scroll uses min-h-0 so cards stay reachable.
  */
@@ -15,6 +15,7 @@ import {
   GraduationCap,
   MessageSquare,
   Mic,
+  PanelsTopLeft,
   UserCog,
   Workflow,
 } from '@lucide/vue'
@@ -149,6 +150,25 @@ function goToLearningSpace() {
           <div class="text-sm text-gray-500 mt-0.5">
             <I18nText k="mobile.mindmateDesc" />
           </div>
+        </div>
+        <ChevronRight
+          :size="20"
+          class="text-gray-400 shrink-0"
+        />
+      </button>
+
+      <button
+        v-if="authStore.isAuthenticated && !isLearningSpaceStudent"
+        class="feature-card w-full flex items-center gap-4 p-5 bg-white rounded-2xl border border-gray-200 active:bg-gray-50 transition-colors text-left"
+        @click="router.push('/m/teaching-workspace')"
+      >
+        <div
+          class="flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 shrink-0"
+        >
+          <PanelsTopLeft :size="24" />
+        </div>
+        <div class="flex-1 min-w-0 text-base font-semibold text-gray-900">
+          <I18nText k="canvas.web.workspace" />
         </div>
         <ChevronRight
           :size="20"

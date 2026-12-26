@@ -24,7 +24,7 @@ FEATURE_MCP_HTTP=True
 
 `/api/auth/embed/complete?handoff=…&next=/canvas?diagramId=…&embed=workbuddy`
 
-Complete 保留 `diagramId` 和 `type`，允许列表包含 `/my-library`、`/l/` 和 `/c/`，并设置 `embed=workbuddy`，使应用内浏览器保持桌面布局。`open_share` 签发到 `/l/:token` 的交接。`save_course_resource` 把互动 HTML 页面存入 我的成果库，并返回与 **复制链接** 相同的 `/c/{token}` 分享链接。未传入有效期或查看人数上限时，`share_course_resource` 保留剩余有效期和上限。用户要互动图示而不是图片时，WorkBuddy 以 `mindgraph-teacher.html` 为底稿。服务器已构建时，技能包带上 `examples/mindgraph-canvas.html`（已去掉图库的同一画布）和 `mindgraph-teacher.html`。WorkBuddy 替换启动 spec，可去掉剩余无用外壳，再保存。示例缺失时由 `save_interactive_diagram` 写出同一页。
+Complete 保留 `diagramId` 和 `type`，允许列表包含 `/my-library`、`/l/` 和 `/c/`，并设置 `embed=workbuddy`，使应用内浏览器保持桌面布局。`open_share` 签发到 `/l/:token` 的交接。`save_course_resource` 把互动 HTML 页面存入 我的成果库，并返回与 **复制链接** 相同的 `/c/{token}` 分享链接。未传入有效期或查看人数上限时，`share_course_resource` 保留剩余有效期和上限。用户要互动图示而不是图片时，WorkBuddy 以 `mindgraph-teacher.html` 为底稿。技能文件夹和下载包都带上 `examples/mindgraph-canvas.html`（已去掉图库的同一画布）和 `mindgraph-teacher.html`。WorkBuddy 替换启动 spec，可去掉剩余无用外壳，再保存。示例缺失时由 `save_interactive_diagram` 写出同一页。
 
 ## 实时编辑
 

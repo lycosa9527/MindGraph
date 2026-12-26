@@ -10,11 +10,11 @@ import { useAuthStore } from '@/stores/auth'
 import { useFeatureFlagsStore } from '@/stores/featureFlags'
 import { useUIStore } from '@/stores/ui'
 import { canSeeMobileOrgManagement } from '@/utils/adminCapabilities'
-import { authPageBypassPath, siteRootPath } from '@/utils/authRedirect'
+import { authPageBypassPath, signedInHomePath, siteRootPath } from '@/utils/authRedirect'
 import { CANVAS_ENTRY_PATH_KEY } from '@/utils/canvasBackNavigation'
-import { isCourseShareDocumentPath } from '@/utils/libraryCourseResources'
 import { certExamLock, isCertExamPath, setCertExamLock } from '@/utils/certificationLock'
 import { clientShellLock } from '@/utils/clientShellLock'
+import { isCourseShareDocumentPath } from '@/utils/libraryCourseResources'
 import {
   isMobileRoutePath,
   pathForLockedClientShell,
@@ -134,6 +134,18 @@ const routes: RouteRecordRaw[] = [
     name: 'MindGraph',
     component: () => import('@/pages/MindGraphPage.vue'),
     meta: { requiresAuth: true, layout: 'main', ...pageTitle('mindgraph') },
+  },
+  {
+    path: '/teaching-workspace',
+    name: 'TeachingWorkspace',
+    component: () => import('@/interactivePages/TeachingWorkspacePage.vue'),
+    meta: { requiresAuth: true, layout: 'main', titleKey: 'canvas.web.workspace' },
+  },
+  {
+    path: '/m/teaching-workspace',
+    name: 'MobileTeachingWorkspace',
+    component: () => import('@/interactivePages/TeachingWorkspacePage.vue'),
+    meta: { requiresAuth: true, layout: 'mobile', titleKey: 'canvas.web.workspace' },
   },
   {
     path: '/canvas',
@@ -511,6 +523,13 @@ router.beforeEach(async (to, from) => {
       const required = await requiredTrainingRedirect(to.path, authStore.user?.id)
       if (required) return required
     }
+  }
+
+  if (
+    (to.name === 'TeachingWorkspace' || to.name === 'MobileTeachingWorkspace') &&
+    authStore.user?.role === 'student'
+  ) {
+    return { path: signedInHomePath(authStore.user.role, isMobile.value) }
   }
 
   if (to.name === 'MobileOrgs') {

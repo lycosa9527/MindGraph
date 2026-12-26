@@ -46,7 +46,7 @@ Keep the old PNG path only when the user asks for an image and does not want the
 
 When the user wants an **interactive diagram** (互动图示) instead of a picture, build it from the teacher handout `mindgraph-teacher.html`. That local HTML is the real MindGraph canvas. Do not invent a second canvas.
 
-The skill zip ships `examples/mindgraph-canvas.html` and `mindgraph-teacher.html` when those files have been built on the server. The canvas file is the same handout with gallery, sidebar, landing, and other unused chrome already stripped. Prefer that file. If you start from the full handout, strip that unused chrome yourself. Keep the canvas.
+This skill folder contains `examples/mindgraph-canvas.html` and `mindgraph-teacher.html`. The canvas file is the same handout with gallery, sidebar, landing, and other unused chrome already stripped. Prefer that file. If you start from the full handout, strip that unused chrome yourself. Keep the canvas.
 
 **Build a new diagram:**
 

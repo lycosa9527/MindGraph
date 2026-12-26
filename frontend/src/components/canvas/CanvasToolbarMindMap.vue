@@ -21,10 +21,12 @@ import {
   LayoutGrid,
   Lightbulb,
   Link2,
+  LoaderCircle,
   MessageSquare,
   Mic,
   MonitorPlay,
   Paintbrush,
+  PanelsTopLeft,
   Plus,
   Presentation,
   Redo2,
@@ -96,6 +98,7 @@ import {
   CANVAS_ZHIHUI_DIAGRAM_MENU_ITEM,
 } from '@/config/canvasExportMenu'
 import { DOC_SUMMARY_LITE_UI } from '@/config/docSummaryLite'
+import { InteractivePageStudio, useCanvasStudio } from '@/interactivePages/canvasStudio'
 import {
   useAuthStore,
   useCanvasExportStore,
@@ -137,6 +140,7 @@ const authStore = useAuthStore()
 const savedDiagramsStore = useSavedDiagramsStore()
 const shareSeminarOpen = ref(false)
 const knowledgeOpen = ref(false)
+const { studio, local: localStudio } = useCanvasStudio()
 const { buttonOn: knowledgeButtonOn } = useDiagramKnowledgeSelection()
 const { handdrawnManual, confirmHanddrawnManual, cancelHanddrawnManual } = useDiagramImport()
 const { resetToDefaultTemplate } = useCanvasReset()
@@ -418,6 +422,21 @@ function openVoiceSummary(): void {
 
 function openClassroom(): void {
   classroomStore.openModal()
+}
+
+function openInteractivePage(): void {
+  if (aiBlockedByCollab.value) {
+    notifyCollabGuestAiBlocked()
+    return
+  }
+  if (
+    studio.mode === 'idle' &&
+    (!diagramStore.type || !diagramStore.data?.nodes.some((node) => node.text?.trim()))
+  ) {
+    notify.warningKey('canvas.export.noDiagramData')
+    return
+  }
+  studio.mode = 'open'
 }
 
 function teachStudents(): void {
@@ -1198,6 +1217,42 @@ watch(
               />
             </button>
           </I18nTooltip>
+          <I18nTooltip
+            v-if="studio.enabled"
+            :k="
+              aiBlockedByCollab
+                ? 'canvas.toolbar.collabAiBlocked'
+                : studio.generating
+                  ? 'canvas.web.building'
+                  : 'sidebar.resource.courseResource'
+            "
+            placement="bottom"
+            :disabled="shortLabels && !aiBlockedByCollab && !studio.generating"
+          >
+            <button
+              type="button"
+              class="mm-btn"
+              :class="{ 'is-dimmed': aiBlockedByCollab }"
+              :aria-disabled="aiBlockedByCollab"
+              :aria-label="t('sidebar.resource.courseResource')"
+              :aria-busy="studio.generating"
+              aria-haspopup="dialog"
+              @click="openInteractivePage"
+            >
+              <LoaderCircle
+                v-if="studio.generating"
+                class="w-4 h-4 animate-spin text-blue-600"
+              />
+              <PanelsTopLeft
+                v-else
+                class="w-4 h-4"
+              />
+              <MmToolbarLabel
+                class="mm-btn__label"
+                k="sidebar.resource.courseResource"
+              />
+            </button>
+          </I18nTooltip>
         </div>
       </template>
 
@@ -1590,6 +1645,13 @@ watch(
     <CanvasFileShareButton />
     <CanvasShareToSeminarDialog v-model="shareSeminarOpen" />
     <CanvasKnowledgeModal v-model:open="knowledgeOpen" />
+    <InteractivePageStudio
+      v-if="localStudio && studio.mode !== 'idle'"
+      :key="authStore.user?.id"
+      :visible="studio.mode === 'open'"
+      @generating="studio.generating = $event"
+      @close="studio.mode = 'hidden'"
+    />
     <HanddrawnImportManualDialog
       v-if="!teacherOffline"
       v-model:draft="handdrawnManual"

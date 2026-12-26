@@ -131,13 +131,18 @@ export async function listLibraryCourseResources(): Promise<LibraryCourseResourc
 export async function saveLibraryCourseResource(input: {
   file: File
   title?: string
+  workspace?: boolean
+  signal?: AbortSignal
 }): Promise<LibraryCourseResource | null> {
   const formData = new FormData()
   formData.append('file', input.file, input.file.name)
+  if (input.workspace) formData.append('workspace', 'true')
   if (input.title) {
     formData.append('title', input.title)
   }
-  const response = await apiUpload('/api/library-course-resources', formData)
+  const response = await apiUpload('/api/library-course-resources', formData, {
+    signal: input.signal,
+  })
   if (!response.ok) {
     return null
   }

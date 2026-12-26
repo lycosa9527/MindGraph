@@ -8,8 +8,10 @@ Proprietary License
 from __future__ import annotations
 
 import io
+import lzma
 import re
 import zipfile
+import zlib
 from pathlib import PurePosixPath
 
 MAX_COURSE_ZIP_BYTES = 50 * 1024 * 1024
@@ -212,7 +214,7 @@ def unpack_course_zip(payload: bytes) -> dict[str, bytes]:
         raise CoursePackError("Course file is empty")
     try:
         archive = zipfile.ZipFile(io.BytesIO(payload))
-    except zipfile.BadZipFile as exc:
+    except (zipfile.BadZipFile, UnicodeDecodeError, NotImplementedError) as exc:
         raise CoursePackError("Course zip is invalid") from exc
     members: dict[str, zipfile.ZipInfo] = {}
     with archive:
@@ -229,6 +231,8 @@ def unpack_course_zip(payload: bytes) -> dict[str, bytes]:
                 raise CoursePackError("Course zip contains a blocked file type")
             if suffix not in ALLOWED_COURSE_SUFFIXES:
                 continue
+            if relative in members:
+                raise CoursePackError("Course zip has duplicate paths")
             members[relative] = info
         if not members:
             raise CoursePackError("Course zip is empty")
@@ -238,11 +242,9 @@ def unpack_course_zip(payload: bytes) -> dict[str, bytes]:
         files: dict[str, bytes] = {}
         total = 0
         for original, stored in mapping.items():
-            if stored in files:
-                raise CoursePackError("Course zip has duplicate paths")
             try:
                 data = _read_zip_member(archive, members[original], MAX_COURSE_UNPACKED_BYTES - total)
-            except (RuntimeError, NotImplementedError, zipfile.BadZipFile, OSError) as exc:
+            except (RuntimeError, zipfile.BadZipFile, OSError, EOFError, zlib.error, lzma.LZMAError) as exc:
                 raise CoursePackError("Course zip is invalid") from exc
             total += len(data)
             files[stored] = data

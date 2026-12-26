@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import secrets
+from collections.abc import Coroutine
 from datetime import UTC, datetime, timedelta
+from typing import Annotated, Any
 
+from anyio import CancelScope
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -30,8 +34,8 @@ from services.library.course_resource_storage import (
     replace_course_site,
     store_course_site,
 )
-from services.utils.typing_helpers import result_rowcount
 from utils.auth import get_current_user
+from utils.auth.roles import is_student
 from utils.db.session_open import user_rls_session
 
 from .helpers import check_endpoint_rate_limit, get_rate_limit_identifier
@@ -79,40 +83,90 @@ def _new_share_token() -> str:
     return secrets.token_urlsafe(24)
 
 
-async def _cleanup_saved_site(prefix: str) -> None:
-    """Drop files left behind when a save does not commit."""
-    try:
-        await delete_course_site(prefix)
-    except (RuntimeError, ValueError, OSError) as exc:
-        logger.error("[CourseResource] save cleanup failed prefix=%s: %s", prefix, exc)
+async def _finish_write[T](operation: Coroutine[Any, Any, T]) -> T:
+    """Resolve the storage/commit outcome before propagating request cancellation."""
+    finished: list[T] = []
+    with CancelScope(shield=True):
+        task = asyncio.create_task(operation)
+        try:
+            finished.append(await asyncio.shield(task))
+        except asyncio.CancelledError:
+            finished.append(await task)
+            raise
+    return finished[0]
+
+
+async def _check_capacity(db: AsyncSession, user_id: int) -> None:
+    count = await db.scalar(
+        select(func.count(LibraryCourseResource.id)).where(LibraryCourseResource.user_id == user_id)
+    )
+    if count is not None and count >= MAX_COURSE_RESOURCES_PER_USER:
+        raise HTTPException(status_code=400, detail="Course resource library is full")
 
 
 async def _commit_new_course(db: AsyncSession, row: LibraryCourseResource) -> None:
     """Insert a course row, retrying once when the share token collides."""
-    db.add(row)
+    for attempt in range(2):
+        # Lock the owner, not the current set of rows: concurrent inserts can
+        # otherwise both see the last free slot, even after SELECT FOR UPDATE.
+        key = func.hashtextextended(f"library-course-resources/{row.user_id}", 0)
+        await db.scalar(select(func.pg_advisory_xact_lock(key)))
+        await _check_capacity(db, row.user_id)
+        db.add(row)
+        try:
+            await db.commit()
+            return
+        except IntegrityError:
+            await db.rollback()
+            if attempt:
+                raise
+            row.share_token = _new_share_token()
+
+
+async def _publish_stored_course(request: Request, row: LibraryCourseResource) -> None:
+    """The storage layer cleans partial writes; we own a fully staged site."""
+    prefix = row.cos_prefix
+    committed = False
     try:
-        await db.commit()
-        return
-    except IntegrityError:
-        await db.rollback()
-    row.share_token = _new_share_token()
-    db.add(row)
-    await db.commit()
+        if await request.is_disconnected():
+            raise HTTPException(status_code=499, detail="Client disconnected")
+        async with user_rls_session(row.user_id) as db:
+            await _commit_new_course(db, row)
+            committed = True
+    finally:
+        if not committed:
+            try:
+                await delete_course_site(prefix)
+            except (RuntimeError, ValueError, OSError) as exc:
+                logger.error("[CourseResource] save cleanup failed prefix=%s: %s", prefix, exc)
 
 
-async def _read_upload(file: UploadFile) -> tuple[bytes, str]:
-    payload = await file.read(MAX_COURSE_ZIP_BYTES + 1)
+async def _read_upload(
+    request: Request, current_user: User, file: UploadFile, *, workspace: bool = False
+) -> tuple[dict[str, bytes], str]:
+    """Release the multipart spool before unpacking or waiting on DB/COS."""
+    try:
+        if workspace and is_student(current_user):
+            raise HTTPException(status_code=403, detail="Student access denied")
+        await check_endpoint_rate_limit(
+            "library_course_resources",
+            get_rate_limit_identifier(current_user, request),
+            max_requests=20,
+            window_seconds=60,
+        )
+        if file.size is not None and file.size > MAX_COURSE_ZIP_BYTES:
+            raise HTTPException(status_code=413, detail="Course file is too large")
+        payload = await file.read(MAX_COURSE_ZIP_BYTES + 1)
+    finally:
+        with CancelScope(shield=True):
+            await file.close()
     if len(payload) > MAX_COURSE_ZIP_BYTES:
         raise HTTPException(status_code=413, detail="Course file is too large")
     if not payload:
         raise HTTPException(status_code=400, detail="Course file is empty")
     filename = sanitize_course_filename(file.filename or "")
-    return payload, filename
-
-
-def _unpack_or_400(payload: bytes, filename: str) -> dict[str, bytes]:
     try:
-        return unpack_course_upload(payload, filename)
+        return await asyncio.to_thread(unpack_course_upload, payload, filename), filename
     except CoursePackError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -150,20 +204,13 @@ async def save_library_course_resource(
     request: Request,
     current_user: User = Depends(get_current_user),
     file: UploadFile = File(...),
-    title: str = Form(""),
+    title: Annotated[str, Form()] = "",
+    workspace: Annotated[bool, Form()] = False,
 ) -> LibraryCourseResourceItem:
-    """Save a WorkBuddy zip or HTML file into My library."""
-    identifier = get_rate_limit_identifier(current_user, request)
-    await check_endpoint_rate_limit(
-        "library_course_resources",
-        identifier,
-        max_requests=20,
-        window_seconds=60,
-    )
-    payload, filename = await _read_upload(file)
-    files = _unpack_or_400(payload, filename)
+    """Publish a workspace handout or save a legacy zip or HTML upload."""
+    files, filename = await _read_upload(request, current_user, file, workspace=workspace)
     resource_id = generate_course_resource_uuid()
-    prefix = logical_prefix_for(current_user.id, resource_id)
+    prefix = logical_prefix_for(current_user.id, resource_id, workspace=workspace)
     now = datetime.now(UTC)
     row = LibraryCourseResource(
         id=resource_id,
@@ -179,27 +226,15 @@ async def save_library_course_resource(
         created_at=now,
         updated_at=now,
     )
-    stored = False
     try:
+        # Avoid holding a connection or row locks through a multi-file upload.
         async with user_rls_session(current_user.id) as db:
-            locked = await db.execute(
-                select(LibraryCourseResource.id)
-                .where(LibraryCourseResource.user_id == current_user.id)
-                .with_for_update()
-            )
-            if len(list(locked.scalars().all())) >= MAX_COURSE_RESOURCES_PER_USER:
-                raise HTTPException(status_code=400, detail="Course resource library is full")
-            stored = True
-            await store_course_site(prefix, files)
-            await _commit_new_course(db, row)
-            stored = False
-            await db.refresh(row)
+            await _check_capacity(db, current_user.id)
+        await store_course_site(prefix, files)
+        await _finish_write(_publish_stored_course(request, row))
     except (SQLAlchemyError, RuntimeError, ValueError, OSError) as exc:
         logger.error("[CourseResource] save failed user=%s: %s", current_user.id, exc)
         raise HTTPException(status_code=500, detail="Failed to save course resource") from exc
-    finally:
-        if stored:
-            await _cleanup_saved_site(prefix)
     return _item(row, 0)
 
 
@@ -280,6 +315,31 @@ async def update_library_course_resource_share(
     return await _item_for(row)
 
 
+async def _change_course_site(
+    user_id: int, resource_id: str, replacement: tuple[dict[str, bytes], str] | None
+) -> LibraryCourseResource:
+    """Serialize replace/delete and keep the owner row retryable on storage failure."""
+    async with user_rls_session(user_id) as db, db.begin():
+        row = await db.scalar(
+            select(LibraryCourseResource)
+            .where(LibraryCourseResource.id == resource_id, LibraryCourseResource.user_id == user_id)
+            .with_for_update()
+        )
+        if row is None:
+            raise HTTPException(status_code=404, detail="Course resource not found")
+        if replacement is None:
+            await db.delete(row)
+            await db.flush()
+            await delete_course_site(row.cos_prefix)
+        else:
+            files, row.filename = replacement
+            row.byte_size = sum(len(data) for data in files.values())
+            row.updated_at = datetime.now(UTC)
+            await db.flush()
+            await replace_course_site(row.cos_prefix, files)
+        return row
+
+
 @router.post(
     "/library-course-resources/{resource_id}/replace",
     response_model=LibraryCourseResourceItem,
@@ -291,31 +351,9 @@ async def replace_library_course_resource(
     file: UploadFile = File(...),
 ) -> LibraryCourseResourceItem:
     """Replace the files of a saved course resource."""
-    identifier = get_rate_limit_identifier(current_user, request)
-    await check_endpoint_rate_limit(
-        "library_course_resources",
-        identifier,
-        max_requests=20,
-        window_seconds=60,
-    )
-    payload, filename = await _read_upload(file)
-    files = _unpack_or_400(payload, filename)
+    replacement = await _read_upload(request, current_user, file)
     try:
-        async with user_rls_session(current_user.id) as db:
-            row = await db.scalar(
-                select(LibraryCourseResource).where(
-                    LibraryCourseResource.id == resource_id,
-                    LibraryCourseResource.user_id == current_user.id,
-                )
-            )
-            if row is None:
-                raise HTTPException(status_code=404, detail="Course resource not found")
-            await replace_course_site(row.cos_prefix, files)
-            row.filename = filename
-            row.byte_size = sum(len(data) for data in files.values())
-            row.updated_at = datetime.now(UTC)
-            await db.commit()
-            await db.refresh(row)
+        row = await _finish_write(_change_course_site(current_user.id, resource_id, replacement))
     except (SQLAlchemyError, RuntimeError, ValueError, OSError) as exc:
         logger.error("[CourseResource] replace failed user=%s: %s", current_user.id, exc)
         raise HTTPException(status_code=500, detail="Failed to replace course resource") from exc
@@ -336,32 +374,9 @@ async def delete_library_course_resource(
         max_requests=40,
         window_seconds=60,
     )
-    prefix = ""
     try:
-        async with user_rls_session(current_user.id) as db:
-            row = await db.scalar(
-                select(LibraryCourseResource).where(
-                    LibraryCourseResource.id == resource_id,
-                    LibraryCourseResource.user_id == current_user.id,
-                )
-            )
-            if row is None:
-                raise HTTPException(status_code=404, detail="Course resource not found")
-            prefix = row.cos_prefix
-            result = await db.execute(
-                delete(LibraryCourseResource).where(
-                    LibraryCourseResource.id == resource_id,
-                    LibraryCourseResource.user_id == current_user.id,
-                )
-            )
-            if result_rowcount(result) == 0:
-                raise HTTPException(status_code=404, detail="Course resource not found")
-            await db.commit()
+        await _finish_write(_change_course_site(current_user.id, resource_id, None))
     except (SQLAlchemyError, RuntimeError, ValueError, OSError) as exc:
         logger.error("[CourseResource] delete failed user=%s: %s", current_user.id, exc)
         raise HTTPException(status_code=500, detail="Failed to delete course resource") from exc
-    try:
-        await delete_course_site(prefix)
-    except (RuntimeError, ValueError, OSError) as exc:
-        logger.error("[CourseResource] leftover files after delete prefix=%s: %s", prefix, exc)
     return {"ok": True}
