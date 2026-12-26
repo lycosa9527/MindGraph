@@ -40,6 +40,9 @@ _OUTPUT_LIMIT = 16_000
 _READ_LIMIT = 256 * 1024
 _TEMP_TTL = 24 * 60 * 60
 _DOCKER_IMAGE = os.environ.get("TEACHING_SANDBOX_IMAGE", "").strip()
+_UNSHARE_FLAGS = ("--user", "--map-root-user", "--mount", "--pid", "--fork", "--mount-proc")
+_OFFLINE_FLAGS = (*_UNSHARE_FLAGS, "--net")
+_UNSHARE_PATH = "/usr/sbin:/usr/bin:/sbin:/bin"
 _HTTPS_URL = re.compile(r"^https://[A-Za-z0-9][A-Za-z0-9.-]*(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~/-]*)?$")
 _DEFAULT_NPM_REGISTRY = "https://registry.npmmirror.com"
 _DEFAULT_NODE_DIST = "https://npmmirror.com/mirrors/node"
@@ -96,8 +99,20 @@ def _docker_ready() -> bool:
 
 
 def _unshare_ready() -> bool:
-    """User namespaces are the fallback when Docker is not installed."""
-    return os.name == "posix" and shutil.which("unshare") is not None
+    """Some hosts ship unshare but deny UID mapping or network namespaces."""
+    if os.name != "posix" or shutil.which("unshare", path=_UNSHARE_PATH) is None:
+        return False
+    try:
+        probe = subprocess.run(
+            ["unshare", *_OFFLINE_FLAGS, "true"],
+            capture_output=True,
+            check=False,
+            timeout=5,
+            env={"PATH": _UNSHARE_PATH},
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return probe.returncode == 0
 
 
 def _node_prefix() -> Path | None:
@@ -278,16 +293,14 @@ def _run_docker(workspace: Path, network: bool, timeout: float) -> subprocess.Co
 
 def _run_unshare(workspace: Path, network: bool, timeout: float) -> subprocess.CompletedProcess[str]:
     """Run the prepared command in a private-root user namespace."""
-    flags = ["--user", "--map-root-user", "--mount", "--pid", "--fork", "--mount-proc"]
-    if not network:
-        flags.append("--net")
+    flags = _UNSHARE_FLAGS if network else _OFFLINE_FLAGS
     return subprocess.run(
         ["unshare", *flags, "bash", "--noprofile", "--norc", "-c", _unshare_script(workspace)],
         capture_output=True,
         text=True,
         timeout=timeout + 5,
         check=False,
-        env={"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/tmp", "LANG": "C.UTF-8"},
+        env={"PATH": _UNSHARE_PATH, "HOME": "/tmp", "LANG": "C.UTF-8"},
     )
 
 

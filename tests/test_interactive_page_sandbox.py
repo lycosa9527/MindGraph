@@ -301,9 +301,9 @@ def test_page_tools_stay_guidance_only_without_packages(client: TestClient, monk
     ]
 
 
-@pytest.mark.skipif(not sandbox_available(), reason="Host cannot start an isolated sandbox")
 def test_page_agent_reads_sandbox_inventory(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """A stored package puts the skill ID and companion paths into read_skill."""
+    monkeypatch.setattr(sandbox, "sandbox_available", lambda: True)
     chat = AsyncMock(
         side_effect=[
             {
@@ -345,6 +345,22 @@ def test_page_agent_reads_sandbox_inventory(client: TestClient, monkeypatch: pyt
     assert "Use cards." in tool_text
     assert f"skill_id: {_SKILL}" in tool_text
     assert "references/scene.md" in tool_text
+
+
+def test_denied_user_namespace_disables_scripts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """An installed unshare binary does not guarantee permission to map the user."""
+    monkeypatch.setattr(sandbox, "_docker_ready", lambda: False)
+    monkeypatch.setattr("shutil.which", Mock(return_value="/usr/bin/unshare"))
+    probe = Mock(return_value=SimpleNamespace(returncode=1))
+    monkeypatch.setattr("subprocess.run", probe)
+    assert not sandbox_available()
+    with pytest.raises(SandboxError, match="Sandbox unavailable"):
+        run_isolated(tmp_path / "work", ["python", "lesson.py"], network=False, timeout=5)
+    assert not (tmp_path / "work").exists()
+    for call in probe.call_args_list:
+        assert "--map-root-user" in call.args[0]
+        assert call.args[0][-2:] == ["--net", "true"]
+    assert probe.called
 
 
 @pytest.mark.skipif(not sandbox_available(), reason="Host cannot start an isolated sandbox")
@@ -408,11 +424,11 @@ def test_user_sandbox_runs_only_indexed_scripts(tmp_path: Path, monkeypatch: pyt
         runtime.close()
 
 
-@pytest.mark.skipif(not sandbox_available(), reason="Host cannot start an isolated sandbox")
 def test_session_sandbox_reads_companion_files_and_stays_private(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Markdown and CSS skills stay readable. Another session cannot see them."""
+    monkeypatch.setattr(sandbox, "sandbox_available", lambda: True)
     monkeypatch.setattr(sandbox, "SANDBOX_ROOT", tmp_path / "sandbox")
     skill_id = str(uuid4())
     first_id = str(uuid4())

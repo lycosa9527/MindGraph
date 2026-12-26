@@ -88,6 +88,15 @@ def test_chat_raw_result_keeps_null_content_tool_calls() -> None:
     assert result["usage"] == {"total_tokens": 3}
 
 
+@pytest.fixture(name="dashscope_payload", autouse=True)
+def fixture_dashscope_payload(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    """Install the offline transport and its dummy key before clients read cached config."""
+    captured: dict[str, Any] = {}
+    monkeypatch.setattr("clients.llm.dashscope.config.__class__.QWEN_API_KEY", property(lambda _self: "test"))
+    monkeypatch.setattr("clients.llm.dashscope.get_httpx_manager", lambda: _CaptureManager(captured, _tool_body()))
+    return captured
+
+
 @pytest.fixture(name="canvas_clients")
 def fixture_canvas_clients(monkeypatch: pytest.MonkeyPatch) -> ClientManager:
     """Register platform aliases without constructing any external SDK clients."""
@@ -119,41 +128,33 @@ async def test_glm_without_balancing(canvas_clients: ClientManager) -> None:
 @pytest.mark.asyncio
 @pytest.mark.parametrize(("alias", "setting"), [("qwen3.8-flash", "QWEN_FLASH_MODEL"), ("qwen3-max", "QWEN_MAX_MODEL")])
 async def test_qwen_tool_turn_uses_live_model(
-    monkeypatch: pytest.MonkeyPatch, canvas_clients: ClientManager, alias: str, setting: str
+    dashscope_payload: dict[str, Any], canvas_clients: ClientManager, alias: str, setting: str
 ) -> None:
     """An override made after startup must match the next request, including tool-only turns."""
-    captured: dict[str, Any] = {}
-    monkeypatch.setattr("clients.llm.dashscope.get_httpx_manager", lambda: _CaptureManager(captured, _tool_body()))
     client = canvas_clients.get_client(alias)
     replace_overrides({setting: "qwen-live"})
     try:
         result = await client.chat_completion(_MESSAGES, tools=_TOOLS, tool_choice="auto")
-        assert captured["json"]["model"] == "qwen-live"
-        assert captured["json"]["tools"] == _TOOLS
+        assert dashscope_payload["json"]["model"] == "qwen-live"
+        assert dashscope_payload["json"]["tools"] == _TOOLS
         assert result["content"] == ""
         assert result["tool_calls"] == [_TOOL_CALL]
         await client.chat_completion(_MESSAGES, dashscope_model="qwen-one-off")
-        assert captured["json"]["model"] == "qwen-one-off"
+        assert dashscope_payload["json"]["model"] == "qwen-one-off"
     finally:
         clear_overrides_for_tests()
 
 
 @pytest.mark.asyncio
-async def test_express_forwards_tools_and_returns_tool_calls(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_express_forwards_tools_and_returns_tool_calls(dashscope_payload: dict[str, Any]) -> None:
     """Express must send the page-agent tools and surface the provider tool_calls."""
-    captured: dict[str, Any] = {}
-
-    def _manager() -> _CaptureManager:
-        return _CaptureManager(captured, _tool_body())
-
-    monkeypatch.setattr("clients.llm.dashscope.get_httpx_manager", _manager)
     result = await DeepSeekClient(model_id="express").async_chat_completion(
         _MESSAGES,
         tools=_TOOLS,
         tool_choice="auto",
         enable_thinking=False,
     )
-    body = captured["json"]
+    body = dashscope_payload["json"]
     assert isinstance(body, dict)
     assert body["tools"] == _TOOLS
     assert body["tool_choice"] == "auto"
@@ -162,21 +163,15 @@ async def test_express_forwards_tools_and_returns_tool_calls(monkeypatch: pytest
 
 
 @pytest.mark.asyncio
-async def test_dashscope_kimi_accepts_tool_kwargs(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_dashscope_kimi_accepts_tool_kwargs(dashscope_payload: dict[str, Any]) -> None:
     """DashScope Kimi must accept chat_raw tool kwargs instead of raising TypeError."""
-    captured: dict[str, Any] = {}
-
-    def _manager() -> _CaptureManager:
-        return _CaptureManager(captured, _tool_body())
-
-    monkeypatch.setattr("clients.llm.dashscope.get_httpx_manager", _manager)
     result = await KimiClient().async_chat_completion(
         _MESSAGES,
         tools=_TOOLS,
         tool_choice="auto",
         enable_thinking=False,
     )
-    body = captured["json"]
+    body = dashscope_payload["json"]
     assert isinstance(body, dict)
     assert body["tools"] == _TOOLS
     assert result["tool_calls"] == [_TOOL_CALL]
