@@ -19,12 +19,13 @@ from models.domain.auth import Organization
 from models.domain.messages import Language, Messages
 from utils.auth.admin_panel_permissions import (
     CAP_PANEL_ACCESS,
+    CAP_SCOPE_BOUND_ORGS,
     CAP_SCOPE_GLOBAL,
     CAP_SCOPE_INVITED_ORGS,
     CAP_SCOPE_ORG,
     user_panel_capabilities,
 )
-from utils.auth.expert_invited_org_ids import load_expert_invited_org_ids
+from utils.auth.expert_invited_org_ids import load_bound_org_ids, load_expert_invited_org_ids
 from utils.auth.role_constants import normalize_role
 from utils.auth.roles import is_superadmin
 from utils.db.rls_context import to_rls_session_vars as _admin_scope_to_rls_session_vars
@@ -47,6 +48,7 @@ class AdminScope:
     effective_org_id: int | None
     read_only: bool
     invited_org_ids: frozenset[int] | None = None
+    bound_org_ids: frozenset[int] | None = None
 
     def has_capability(self, capability: str) -> bool:
         """Has capability."""
@@ -96,6 +98,8 @@ def _read_only_for_role(role: str, capabilities: frozenset[str]) -> bool:
         return False
     if CAP_SCOPE_GLOBAL in capabilities and CAP_SCOPE_ORG not in capabilities:
         return True
+    if normalize_role(role) == "regional_expert":
+        return True
     return False
 
 
@@ -119,6 +123,7 @@ def _resolve_org_scope(
     organization_id: Optional[int],
     invited_org_ids: frozenset[int] | None,
     lang: Language,
+    bound_org_ids: frozenset[int] | None = None,
 ) -> tuple[frozenset[int] | None, int | None]:
     """Return (org_ids, effective_org_id) for the authenticated panel user."""
     if is_superadmin(current_user):
@@ -141,6 +146,10 @@ def _resolve_org_scope(
             )
         return frozenset({int(user_org)}), int(user_org)
 
+    if CAP_SCOPE_BOUND_ORGS in capabilities and CAP_SCOPE_GLOBAL not in capabilities:
+        org_ids = bound_org_ids if bound_org_ids is not None else frozenset()
+        return org_ids, organization_id
+
     if CAP_SCOPE_INVITED_ORGS in capabilities and CAP_SCOPE_GLOBAL not in capabilities:
         org_ids = invited_org_ids if invited_org_ids is not None else frozenset()
         return org_ids, organization_id
@@ -153,12 +162,14 @@ def build_admin_scope(
     organization_id: Optional[int] = None,
     lang: Language = "en",
     invited_org_ids: frozenset[int] | None = None,
+    bound_org_ids: frozenset[int] | None = None,
 ) -> AdminScope:
     """
     Build AdminScope for the authenticated user.
 
-    Raises 403 when the user has no panel access (roles 5–7).
+    Raises 403 when the user has no panel access.
     For expert roles, pass ``invited_org_ids`` from the DB (or omit for empty scope).
+    For regional experts, pass ``bound_org_ids`` from school bindings.
     """
     role = normalize_role(getattr(current_user, "role", None))
     capabilities = user_panel_capabilities(current_user)
@@ -179,6 +190,7 @@ def build_admin_scope(
         organization_id,
         invited_org_ids,
         lang,
+        bound_org_ids=bound_org_ids,
     )
 
     return AdminScope(
@@ -189,6 +201,7 @@ def build_admin_scope(
         effective_org_id=effective_org_id,
         read_only=read_only,
         invited_org_ids=invited_org_ids,
+        bound_org_ids=bound_org_ids,
     )
 
 
@@ -200,8 +213,16 @@ async def build_admin_scope_async(
     """Build AdminScope with DB-backed expert org resolution."""
     capabilities = user_panel_capabilities(current_user)
     invited_org_ids: frozenset[int] | None = None
-    if CAP_SCOPE_INVITED_ORGS in capabilities:
-        actor_id = getattr(current_user, "id", None)
+    bound_org_ids: frozenset[int] | None = None
+    actor_id = getattr(current_user, "id", None)
+    if CAP_SCOPE_BOUND_ORGS in capabilities:
+        if actor_id is not None:
+            bound_org_ids = await load_bound_org_ids(int(actor_id))
+            invited_org_ids = await load_expert_invited_org_ids(int(actor_id))
+        else:
+            bound_org_ids = frozenset()
+            invited_org_ids = frozenset()
+    elif CAP_SCOPE_INVITED_ORGS in capabilities:
         if actor_id is not None:
             invited_org_ids = await load_expert_invited_org_ids(int(actor_id))
         else:
@@ -211,6 +232,7 @@ async def build_admin_scope_async(
         organization_id=organization_id,
         lang=lang,
         invited_org_ids=invited_org_ids,
+        bound_org_ids=bound_org_ids,
     )
 
 
@@ -268,6 +290,11 @@ def org_filter(scope: AdminScope, column: Any) -> ColumnElement:
         return column.in_(scope.org_ids)
     if CAP_SCOPE_GLOBAL in scope.capabilities:
         return true()
+    if uses_bound_org_panel_scope(scope):
+        bound_ids = scope.bound_org_ids if scope.bound_org_ids is not None else frozenset()
+        if len(bound_ids) == 0:
+            return false()
+        return column.in_(bound_ids)
     if uses_invited_org_panel_scope(scope):
         return column.in_(panel_readable_org_id_subquery(scope))
     if scope.org_ids is not None:
@@ -277,9 +304,18 @@ def org_filter(scope: AdminScope, column: Any) -> ColumnElement:
     return true()
 
 
+def uses_bound_org_panel_scope(scope: AdminScope) -> bool:
+    """True when the actor reads schools via expert-school bindings."""
+    if is_superadmin(scope.actor):
+        return False
+    return CAP_SCOPE_BOUND_ORGS in scope.capabilities
+
+
 def uses_invited_org_panel_scope(scope: AdminScope) -> bool:
     """True when the actor reads orgs via invited-org scope (BD / expert)."""
     if is_superadmin(scope.actor):
+        return False
+    if uses_bound_org_panel_scope(scope):
         return False
     return CAP_SCOPE_INVITED_ORGS in scope.capabilities
 
@@ -316,6 +352,11 @@ def panel_org_table_filter(scope: AdminScope) -> ColumnElement:
     """Filter Organization rows for list endpoints (superadmin = all rows)."""
     if CAP_SCOPE_GLOBAL in scope.capabilities:
         return true()
+    if uses_bound_org_panel_scope(scope):
+        bound_ids = scope.bound_org_ids if scope.bound_org_ids is not None else frozenset()
+        if len(bound_ids) == 0:
+            return false()
+        return Organization.id.in_(bound_ids)
     if not uses_invited_org_panel_scope(scope):
         return true()
     return panel_readable_org_condition(scope)
@@ -323,6 +364,15 @@ def panel_org_table_filter(scope: AdminScope) -> ColumnElement:
 
 def invite_org_filter(scope: AdminScope, column: Any) -> ColumnElement:
     """SQLAlchemy filter for invite-tab org lists (includes teaching researcher invited scope)."""
+    if uses_bound_org_panel_scope(scope):
+        bound_ids = scope.bound_org_ids if scope.bound_org_ids is not None else frozenset()
+        invited_ids = scope.invited_org_ids if scope.invited_org_ids is not None else frozenset()
+        ids = bound_ids | invited_ids
+        if len(ids) == 0:
+            return false()
+        if column is Organization.id:
+            return Organization.id.in_(ids)
+        return column.in_(ids)
     if CAP_SCOPE_INVITED_ORGS not in scope.capabilities:
         return org_filter(scope, column)
     if column is Organization.id:
@@ -342,12 +392,51 @@ def mobile_created_orgs_filter(scope: AdminScope) -> ColumnElement:
     return Organization.invited_by_user_id == int(actor_id)
 
 
+def panel_invitation_code_visible(
+    scope: AdminScope,
+    invited_by_user_id: int | None,
+    org_id: int | None = None,
+) -> bool:
+    """Regional experts see invitation codes for bound schools and schools they invited."""
+    if not uses_bound_org_panel_scope(scope):
+        return True
+    bound_ids = scope.bound_org_ids if scope.bound_org_ids is not None else frozenset()
+    if org_id is not None and int(org_id) in bound_ids:
+        return True
+    actor_id = getattr(scope.actor, "id", None)
+    return invited_by_user_id is not None and actor_id is not None and int(invited_by_user_id) == int(actor_id)
+
+
+def panel_invitation_code_rotatable(scope: AdminScope, invited_by_user_id: int | None) -> bool:
+    """Regional experts may rotate invitation codes only for schools they invited."""
+    if not uses_bound_org_panel_scope(scope):
+        return True
+    actor_id = getattr(scope.actor, "id", None)
+    return invited_by_user_id is not None and actor_id is not None and int(invited_by_user_id) == int(actor_id)
+
+
+def invitation_code_for_panel_scope(
+    scope: AdminScope,
+    invitation_code: str | None,
+    invited_by_user_id: int | None,
+    org_id: int | None = None,
+) -> str:
+    """Return the invitation code when the actor may see it, else empty."""
+    if not panel_invitation_code_visible(scope, invited_by_user_id, org_id):
+        return ""
+    return invitation_code or ""
+
+
 def org_id_readable_in_panel_scope(
     scope: AdminScope,
     org_id: int,
     invited_by_user_id: int | None,
 ) -> bool:
     """Return True when org_id is readable for invited-org panel roles."""
+    if uses_bound_org_panel_scope(scope):
+        bound_ids = scope.bound_org_ids if scope.bound_org_ids is not None else frozenset()
+        invited_ids = scope.invited_org_ids if scope.invited_org_ids is not None else frozenset()
+        return int(org_id) in bound_ids or int(org_id) in invited_ids
     if not uses_invited_org_panel_scope(scope):
         return True
     invited_ids = scope.invited_org_ids if scope.invited_org_ids is not None else frozenset()
@@ -372,7 +461,7 @@ def assert_resource_org_in_scope(
                 detail=Messages.error("user_not_found", lang),
             )
         return
-    if uses_invited_org_panel_scope(scope):
+    if uses_bound_org_panel_scope(scope) or uses_invited_org_panel_scope(scope):
         if resource_org_id is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
@@ -403,7 +492,7 @@ async def assert_panel_org_readable(
     lang: Language,
 ) -> None:
     """Load org invited_by and enforce panel read scope for BD / expert."""
-    if not uses_invited_org_panel_scope(scope):
+    if not uses_bound_org_panel_scope(scope) and not uses_invited_org_panel_scope(scope):
         return
     row = (await db.execute(select(Organization.invited_by_user_id).where(Organization.id == org_id))).first()
     if row is None:
@@ -426,6 +515,14 @@ async def assert_panel_user_readable(
     lang: Language,
 ) -> None:
     """Ensure a user's org is readable under invited-org panel scope."""
+    if uses_bound_org_panel_scope(scope):
+        bound_ids = scope.bound_org_ids if scope.bound_org_ids is not None else frozenset()
+        if user_organization_id is None or int(user_organization_id) not in bound_ids:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail=Messages.error("user_not_found", lang),
+            )
+        return
     if not uses_invited_org_panel_scope(scope):
         return
     if user_organization_id is None:

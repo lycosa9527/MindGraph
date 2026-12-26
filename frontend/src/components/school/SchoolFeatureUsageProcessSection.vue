@@ -147,6 +147,6 @@ const bottleneckText = computed(() => {
   margin: 0.25rem 0 0;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: #44403c;
+  color: #2c4467;
 }
 </style>

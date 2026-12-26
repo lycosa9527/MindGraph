@@ -24,6 +24,7 @@ from utils.auth.role_constants import (
     LEGACY_ROLE_USER,
     PLATFORM_LEVEL_ROLES,
     ROLE_EXPERT,
+    ROLE_REGIONAL_EXPERT,
     ROLE_PERSONAL_PAID,
     ROLE_PERSONAL_TRIAL,
     ROLE_PLATFORM_BD,
@@ -101,8 +102,18 @@ def is_expert(current_user) -> bool:
     return role_in(current_user, frozenset({ROLE_EXPERT}))
 
 
+def is_regional_expert(current_user) -> bool:
+    """Invited regional expert (特邀专家) — bound-school operations."""
+    return role_in(current_user, frozenset({ROLE_REGIONAL_EXPERT}))
+
+
+def is_bound_school_account(current_user) -> bool:
+    """Expert or regional expert who may be bound to schools."""
+    return is_expert(current_user) or is_regional_expert(current_user)
+
+
 def is_platform_level(current_user) -> bool:
-    """Any platform-tier role: superadmin, teaching researcher (platform_bd), or expert."""
+    """Any platform-tier role: superadmin, 教研员, expert, or 特邀专家."""
     if is_superadmin(current_user):
         return True
     return role_in(current_user, PLATFORM_LEVEL_ROLES)

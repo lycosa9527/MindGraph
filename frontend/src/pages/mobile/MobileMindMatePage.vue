@@ -11,7 +11,7 @@ import { storeToRefs } from 'pinia'
 
 import { ElDrawer } from 'element-plus'
 
-import { Home, Menu, Plus } from '@lucide/vue'
+import { FolderPlus, Home, Menu, Plus, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import ShareExportModal from '@/components/panels/ShareExportModal.vue'
@@ -23,6 +23,7 @@ import { useLanguage, useNotifications } from '@/composables'
 import { useMindMate } from '@/composables/mindmate/useMindMate'
 import type { FeedbackRating } from '@/composables/mindmate/useMindMate'
 import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
+import { useMindmateBubbleLibraryActions } from '@/composables/mindmate/useMindmateBubbleLibraryActions'
 import { useConversations, usePinnedConversations } from '@/composables/queries'
 import {
   useAuthStore,
@@ -32,6 +33,7 @@ import {
 } from '@/stores'
 import type { MindMateMessage } from '@/stores/mindmateActiveThread'
 import { copyMindmateAssistantMessage } from '@/utils/copyMindmateMessage'
+import { mindmateSharePairIds, toggleMindmateSharePair } from '@/utils/mindmateSharePairs'
 
 const router = useRouter()
 const { t } = useLanguage()
@@ -56,6 +58,9 @@ const mindMate = useMindMate({
     animateTitleChange(title, oldTitle)
   },
 })
+const { savingToLibraryId, saveSelectedClip, deleteReply } = useMindmateBubbleLibraryActions({
+  deleteAssistantTurn: mindMate.deleteAssistantTurn,
+})
 
 const inputText = ref('')
 const editingMessageId = ref<string | null>(null)
@@ -63,6 +68,8 @@ const editingContent = ref('')
 const hoveredMessageId = ref<string | null>(null)
 const showHistoryDrawer = ref(false)
 const showShareModal = ref(false)
+const librarySelectMode = ref(false)
+const selectedMessageIds = ref<string[]>([])
 
 const isLoading = computed(
   () => mindMateStore.isGenerating || mindMate.isLoading.value || mindMate.isStreaming.value
@@ -151,6 +158,45 @@ function startNewConversation() {
   }
   mindMate.startNewConversation()
   displayTitle.value = displayName.value
+  librarySelectMode.value = false
+  selectedMessageIds.value = []
+}
+
+function beginLibrarySelect(message: MindMateMessage): void {
+  if (!authStore.isAuthenticated) {
+    notify.warningKey('mindmate.saveToLibraryNeedsLogin')
+    return
+  }
+  librarySelectMode.value = true
+  const pairIds = mindmateSharePairIds(mindMate.messages.value, message.id)
+  const selected = new Set(selectedMessageIds.value)
+  for (const id of pairIds) {
+    selected.add(id)
+  }
+  selectedMessageIds.value = [...selected]
+}
+
+function toggleLibrarySelect(messageId: string): void {
+  selectedMessageIds.value = toggleMindmateSharePair(
+    selectedMessageIds.value,
+    mindmateSharePairIds(mindMate.messages.value, messageId)
+  )
+}
+
+function cancelLibrarySelect(): void {
+  librarySelectMode.value = false
+  selectedMessageIds.value = []
+}
+
+async function saveSelectedLibraryClip(): Promise<void> {
+  const saved = await saveSelectedClip({
+    title: mindMate.conversationTitle.value || displayTitle.value,
+    messages: mindMate.messages.value,
+    selectedIds: selectedMessageIds.value,
+  })
+  if (saved) {
+    cancelLibrarySelect()
+  }
 }
 
 watch(
@@ -158,6 +204,9 @@ watch(
   (conversationId, previousId) => {
     if (showHistoryDrawer.value && conversationId && conversationId !== previousId) {
       showHistoryDrawer.value = false
+    }
+    if (conversationId !== previousId) {
+      cancelLibrarySelect()
     }
   }
 )
@@ -395,6 +444,9 @@ onUnmounted(() => {
         :is-last-assistant-message="isLastAssistantMessage"
         :has-previous-user-message="hasPreviousUserMessage"
         :exporting-word-template-id="exportingWordTemplateId"
+        :saving-to-library-id="savingToLibraryId"
+        :select-mode="librarySelectMode"
+        :selected-message-ids="selectedMessageIds"
         @edit="startEdit"
         @cancel-edit="cancelEdit"
         @save-edit="saveEdit"
@@ -403,8 +455,43 @@ onUnmounted(() => {
         @feedback="handleFeedback"
         @share="showShareModal = true"
         @export-word-template="exportWordTemplate"
+        @toggle-select="toggleLibrarySelect"
+        @save-to-library="beginLibrarySelect"
+        @delete="deleteReply"
         @message-hover="hoveredMessageId = $event"
       />
+
+      <div
+        v-if="librarySelectMode"
+        class="mobile-mm-select-bar"
+      >
+        <span
+          ><I18nText
+            k="mindmate.bubble.selected"
+            :params="{ n: selectedMessageIds.length }"
+        /></span>
+        <button
+          type="button"
+          :disabled="selectedMessageIds.length === 0 || Boolean(savingToLibraryId)"
+          @click="saveSelectedLibraryClip"
+        >
+          <FolderPlus
+            :size="14"
+            aria-hidden="true"
+          />
+          <I18nText k="mindmate.saveToLibrary" />
+        </button>
+        <button
+          type="button"
+          @click="cancelLibrarySelect"
+        >
+          <X
+            :size="14"
+            aria-hidden="true"
+          />
+          <I18nText k="mindmate.bubble.cancelSelect" />
+        </button>
+      </div>
 
       <div class="mobile-mm-input shrink-0">
         <MindmateInput
@@ -458,6 +545,29 @@ onUnmounted(() => {
 
 .mobile-mm-input {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+.mobile-mm-select-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  color: #44403c;
+  font-size: 13px;
+}
+
+.mobile-mm-select-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #e7e5e4;
+  border-radius: 999px;
+  background: #fff;
+  color: #44403c;
+  font-size: 12px;
 }
 
 /* Shrink avatars in conversation bubbles */

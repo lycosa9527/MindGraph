@@ -194,12 +194,12 @@ onMounted(() => {
     class="space-y-4"
   >
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="text-sm text-gray-500">
+      <p class="text-sm text-[#7a8ca6]">
         <I18nText k="admin.showcase.permissionsIntro" />
       </p>
       <button
         type="button"
-        class="rounded-xl bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800"
+        class="rounded-md bg-[#1b6be3] px-4 py-2 text-sm font-medium text-white hover:bg-[#247aeb]"
         @click="openCreateDialog"
       >
         <I18nText k="admin.showcase.permissions.add" />
@@ -290,7 +290,7 @@ onMounted(() => {
           <template v-if="row.editable !== false && row.source !== 'builtin'">
             <button
               type="button"
-              class="mr-3 text-sm text-gray-700 hover:text-gray-900"
+              class="mr-3 text-sm text-[#2c4467] hover:text-[#1e3358]"
               @click="openEditDialog(row as ShowcaseStaffGrantRow)"
             >
               <I18nText k="admin.edit" />
@@ -305,7 +305,7 @@ onMounted(() => {
           </template>
           <span
             v-else
-            class="text-xs text-gray-400"
+            class="text-xs text-[#8a9ab5]"
           >
             <I18nText k="admin.showcase.permissions.builtinLocked" />
           </span>
@@ -315,7 +315,7 @@ onMounted(() => {
 
     <div
       v-else-if="!isLoading"
-      class="rounded-xl border border-dashed border-gray-200 bg-white px-6 py-12 text-center text-sm text-gray-400"
+      class="rounded-xl border border-dashed border-[#e3edfa] bg-white px-6 py-12 text-center text-sm text-[#8a9ab5]"
     >
       <I18nText k="admin.showcase.permissions.empty" />
     </div>
@@ -338,14 +338,14 @@ onMounted(() => {
     >
       <div class="space-y-4">
         <div v-if="!editingGrant">
-          <label class="mb-1 block text-sm text-gray-700"
+          <label class="mb-1 block text-sm text-[#2c4467]"
             ><I18nText k="admin.showcase.permissions.searchUser"
           /></label>
           <input
             v-model="searchQuery"
             type="search"
             :placeholder="String(t('admin.showcase.permissions.searchPlaceholder'))"
-            class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400"
+            class="w-full rounded-lg border border-[#e3edfa] px-3 py-2 text-sm outline-none focus:border-gray-400"
           />
           <p
             v-if="
@@ -353,13 +353,13 @@ onMounted(() => {
               searchResults.length === 0 &&
               !userSearchQuery.isFetching.value
             "
-            class="mt-2 text-xs text-gray-400"
+            class="mt-2 text-xs text-[#8a9ab5]"
           >
             <I18nText k="admin.showcase.permissions.noSearchResults" />
           </p>
           <ul
             v-if="searchResults.length > 0"
-            class="mt-2 max-h-40 overflow-y-auto rounded-lg border border-gray-100"
+            class="mt-2 max-h-40 overflow-y-auto rounded-lg border border-[#e3edfa]"
           >
             <li
               v-for="user in searchResults"
@@ -368,27 +368,27 @@ onMounted(() => {
               <button
                 type="button"
                 :class="[
-                  'flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-gray-50',
-                  selectedUserId === user.id ? 'bg-gray-100 font-medium' : '',
+                  'flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-[#f5f9fe]',
+                  selectedUserId === user.id ? 'bg-[#eaf2fe] font-medium' : '',
                 ]"
                 @click="selectUser(user.id)"
               >
                 <span>{{ user.name || user.phone }}</span>
-                <span class="text-xs text-gray-400">{{ user.phone }}</span>
+                <span class="text-xs text-[#8a9ab5]">{{ user.phone }}</span>
               </button>
             </li>
           </ul>
         </div>
 
         <div>
-          <label class="mb-2 block text-sm font-medium text-gray-700"
+          <label class="mb-2 block text-sm font-medium text-[#2c4467]"
             ><I18nText k="admin.showcase.permissions.selectPerms"
           /></label>
           <div class="space-y-2">
             <label
               v-for="opt in permissionOptions"
               :key="opt.value"
-              class="flex cursor-pointer items-center gap-2 text-sm text-gray-700"
+              class="flex cursor-pointer items-center gap-2 text-sm text-[#2c4467]"
             >
               <input
                 type="checkbox"
@@ -401,14 +401,14 @@ onMounted(() => {
         </div>
 
         <div>
-          <label class="mb-1 block text-sm text-gray-700"
+          <label class="mb-1 block text-sm text-[#2c4467]"
             ><I18nText k="admin.showcase.permissions.note"
           /></label>
           <textarea
             v-model="grantNote"
             rows="2"
             maxlength="500"
-            class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-gray-400"
+            class="w-full rounded-lg border border-[#e3edfa] px-3 py-2 text-sm outline-none focus:border-gray-400"
           />
         </div>
       </div>

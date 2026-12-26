@@ -202,13 +202,13 @@ onUnmounted(() => {
 
     <p
       v-if="loading && templates.length === 0"
-      class="py-12 text-center text-gray-500"
+      class="py-12 text-center text-[#7a8ca6]"
     >
       <I18nText k="admin.loading" />
     </p>
     <p
       v-else-if="loadError"
-      class="py-12 text-center text-gray-500"
+      class="py-12 text-center text-[#7a8ca6]"
     >
       <I18nText k="admin.teachingDesignTemplate.loadFail" />
     </p>
@@ -304,7 +304,7 @@ onUnmounted(() => {
   background: none;
   font: inherit;
   font-weight: 500;
-  color: #1c1917;
+  color: #1e3358;
   cursor: pointer;
   text-align: left;
 }
@@ -317,6 +317,6 @@ onUnmounted(() => {
 .admin-teaching-design-default {
   margin-left: 0.5rem;
   font-size: 0.75rem;
-  color: #78716c;
+  color: #7a8ca6;
 }
 </style>

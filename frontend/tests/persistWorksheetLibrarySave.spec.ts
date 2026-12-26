@@ -99,6 +99,23 @@ describe('persistWorksheetLibrarySave', () => {
     expect(saveLibraryLearningSheet).not.toHaveBeenCalled()
   })
 
+  it('stores only the PDF when saving to the library', async () => {
+    const pdf = new Blob(['%PDF-1.4'], { type: 'application/pdf' })
+    const result = await persistWorksheetLibrarySave(
+      [{ blob: pdf, filename: 'sheet.pdf' }],
+      '光合作用',
+      { ...worksheetOptions, librarySave: 'only' }
+    )
+    expect(result).toBe('saved')
+    expect(saveLibraryLearningSheet).toHaveBeenCalledTimes(1)
+    expect(saveLibraryLearningSheet).toHaveBeenCalledWith({
+      blob: pdf,
+      filename: 'sheet.pdf',
+      title: '光合作用',
+      diagramId: 'diagram-1',
+    })
+  })
+
   it('rolls back the PDF when the DOCX fails to save', async () => {
     saveLibraryLearningSheet.mockResolvedValueOnce('pdf-1').mockResolvedValueOnce(null)
     const result = await persistWorksheetLibrarySave(

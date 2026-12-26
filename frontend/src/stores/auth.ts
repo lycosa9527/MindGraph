@@ -143,6 +143,7 @@ export const useAuthStore = defineStore('auth', () => {
   })
   const isPlatformBd = computed(() => userRole.value === 'platform_bd')
   const isExpert = computed(() => userRole.value === 'expert')
+  const isRegionalExpert = computed(() => userRole.value === 'regional_expert')
   const isSchoolAdmin = computed(() => userRole.value === 'school_admin')
   const isTeacher = computed(() => userRole.value === 'teacher')
   const isPersonalTrial = computed(() => userRole.value === 'personal_trial')
@@ -1215,6 +1216,7 @@ export const useAuthStore = defineStore('auth', () => {
     isSuperAdmin,
     isPlatformBd,
     isExpert,
+    isRegionalExpert,
     isSchoolAdmin,
     isTeacher,
     isPersonalTrial,

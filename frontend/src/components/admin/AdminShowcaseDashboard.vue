@@ -120,7 +120,7 @@ onMounted(() => {
 
     <template v-if="stats">
       <div>
-        <h3 class="mb-3 text-sm font-semibold text-gray-900">
+        <h3 class="mb-3 text-sm font-semibold text-[#1e3358]">
           <I18nText k="admin.showcase.stats.sectionOverview" />
         </h3>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -150,7 +150,7 @@ onMounted(() => {
       </div>
 
       <div>
-        <h3 class="mb-3 text-sm font-semibold text-gray-900">
+        <h3 class="mb-3 text-sm font-semibold text-[#1e3358]">
           <I18nText k="admin.showcase.stats.sectionRecent" />
         </h3>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -178,7 +178,7 @@ onMounted(() => {
       </div>
 
       <div>
-        <h3 class="mb-3 text-sm font-semibold text-gray-900">
+        <h3 class="mb-3 text-sm font-semibold text-[#1e3358]">
           <I18nText k="admin.showcase.stats.sectionPublish" />
         </h3>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -211,7 +211,7 @@ onMounted(() => {
       </div>
 
       <div>
-        <h3 class="mb-3 text-sm font-semibold text-gray-900">
+        <h3 class="mb-3 text-sm font-semibold text-[#1e3358]">
           <I18nText k="admin.showcase.stats.sectionCaseType" />
         </h3>
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">

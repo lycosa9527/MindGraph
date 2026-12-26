@@ -85,6 +85,12 @@ class Diagram(Base):
         index=True,
     )
 
+    # NULL = recent record only. Set when the user adds the diagram to My library.
+    library_saved_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+
     # Workshop support - shareable code for collaborative editing
     workshop_code: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
     # organization = 校内 (same-org / list join); network = 共同 (code + any authenticated user)

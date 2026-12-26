@@ -2,7 +2,7 @@
 /**
  * School modal — General tab: display name, status, expiry, managers, school version, OAuth.
  */
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 import AdminSchoolCustomLlmSettings from '@/components/admin/AdminSchoolCustomLlmSettings.vue'
 import AdminSchoolDomainSettings from '@/components/admin/AdminSchoolDomainSettings.vue'
@@ -10,6 +10,11 @@ import AdminSchoolExpertBinding from '@/components/admin/AdminSchoolExpertBindin
 import AdminSchoolOauthSettings from '@/components/admin/AdminSchoolOauthSettings.vue'
 import { useLanguage } from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
+import {
+  type AdminOrganizationCityOption,
+  fetchAdminOrganizationCities,
+} from '@/composables/queries'
+import { CHINA_ORG_CITIES, chinaOrgCityMatches } from '@/constants/chinaOrgCities'
 import {
   EXTRA_MEMBER_SEATS_MAX,
   EXTRA_MEMBER_SEAT_PRESETS,
@@ -25,6 +30,7 @@ const publicSubdomainEdit = defineModel<string>('publicSubdomainEdit', { require
 const expiresAtEdit = defineModel<string | null>('expiresAtEdit', { required: true })
 const schoolTierEdit = defineModel<SchoolTier>('schoolTierEdit', { required: true })
 const extraMemberSeatsEdit = defineModel<number>('extraMemberSeatsEdit', { required: true })
+const cityEdit = defineModel<string>('cityEdit', { required: true })
 
 const props = defineProps<{
   orgId: number
@@ -42,6 +48,7 @@ const props = defineProps<{
   customLlmBaseUrl?: string | null
   customLlmApiKeyMasked?: string | null
   customLlmModel?: string | null
+  cityInferred?: boolean
 }>()
 
 const pendingManagerIds = defineModel<number[]>('pendingManagerIds', { required: true })
@@ -56,6 +63,9 @@ const { t } = useLanguage()
 const { can } = useAdminAccess()
 
 const canEditOrgQuota = computed(() => can('tab.organizations.edit'))
+const canEditExpertBindings = computed(
+  () => can('scope.global') && (can('tab.organizations.edit') || can('tab.users.view'))
+)
 
 const quotaFieldsReadOnly = computed(() => props.readOnly || !canEditOrgQuota.value)
 
@@ -79,6 +89,43 @@ const effectiveMemberLimitValue = computed(() =>
 )
 
 const showExtraMemberSeats = computed(() => schoolTierEdit.value !== 'trial')
+const showCityField = computed(() => schoolTierEdit.value !== 'trial')
+const cityOptions = ref<AdminOrganizationCityOption[]>([...CHINA_ORG_CITIES])
+const cityFilterQuery = ref('')
+const cityOptionGroups = computed(() => {
+  const groups = new Map<string, AdminOrganizationCityOption[]>()
+  for (const option of cityOptions.value) {
+    const list = groups.get(option.province) ?? []
+    list.push(option)
+    groups.set(option.province, list)
+  }
+  return [...groups.entries()].map(([province, cities]) => ({ province, cities }))
+})
+const filteredCityOptions = computed(() =>
+  cityOptions.value.filter((city) => chinaOrgCityMatches(city, cityFilterQuery.value))
+)
+
+function onCityFilter(query: string) {
+  cityFilterQuery.value = query.trim()
+}
+
+function onCitySelectVisible(open: boolean) {
+  if (!open) {
+    cityFilterQuery.value = ''
+  }
+}
+
+onMounted(() => {
+  void fetchAdminOrganizationCities()
+    .then((rows) => {
+      if (Array.isArray(rows) && rows.length > 0) {
+        cityOptions.value = rows
+      }
+    })
+    .catch(() => {
+      cityOptions.value = [...CHINA_ORG_CITIES]
+    })
+})
 
 const schoolTierHint = computed(() => {
   const current = props.orgUserCount ?? 0
@@ -204,6 +251,64 @@ defineExpose({ saveOauthSettings, saveExpertBindings, getCustomLlmPayload })
           </el-select>
           <p class="mindbot-swiss-hint text-xs m-0 leading-relaxed">
             {{ schoolTierHint }}
+          </p>
+        </div>
+      </div>
+
+      <div
+        v-if="showCityField"
+        class="flex flex-col gap-3 sm:flex-row sm:items-start"
+      >
+        <span :class="labelClass"><I18nText k="admin.orgCityLabel" /></span>
+        <div class="flex-1 min-w-0 max-w-2xl space-y-1.5">
+          <el-select
+            v-model="cityEdit"
+            filterable
+            clearable
+            default-first-option
+            :filter-method="onCityFilter"
+            :disabled="quotaFieldsReadOnly"
+            :placeholder="t('admin.orgCityPlaceholder')"
+            class="mindbot-swiss-select w-full"
+            teleported
+            :popper-class="MINDBOT_SWISS_SELECT_POPPER_WIDE"
+            @visible-change="onCitySelectVisible"
+          >
+            <template v-if="cityFilterQuery">
+              <el-option
+                v-for="city in filteredCityOptions"
+                :key="city.name"
+                :label="city.name"
+                :value="city.name"
+              >
+                <span class="mindbot-swiss-select-option__label"
+                  >{{ city.name }} · {{ city.province }}</span
+                >
+              </el-option>
+            </template>
+            <template v-else>
+              <el-option-group
+                v-for="group in cityOptionGroups"
+                :key="group.province"
+                :label="group.province"
+              >
+                <el-option
+                  v-for="city in group.cities"
+                  :key="city.name"
+                  :label="city.name"
+                  :value="city.name"
+                />
+              </el-option-group>
+            </template>
+          </el-select>
+          <p class="mindbot-swiss-hint text-xs m-0 leading-relaxed">
+            <I18nText k="admin.orgCitySearchHint" />
+          </p>
+          <p
+            v-if="props.cityInferred && cityEdit"
+            class="mindbot-swiss-hint text-xs m-0 leading-relaxed"
+          >
+            <I18nText k="admin.orgCityInferredHint" />
           </p>
         </div>
       </div>
@@ -387,7 +492,7 @@ defineExpose({ saveOauthSettings, saveExpertBindings, getCustomLlmPayload })
     <AdminSchoolExpertBinding
       ref="expertBindingRef"
       :org-id="orgId"
-      :read-only="props.readOnly"
+      :read-only="!canEditExpertBindings"
       :active="props.generalTabActive !== false"
     />
 

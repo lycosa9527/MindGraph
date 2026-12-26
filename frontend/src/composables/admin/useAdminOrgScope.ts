@@ -23,7 +23,7 @@ export function useAdminOrgScope() {
     const caps =
       authStore.adminCapabilitiesPayload?.capabilities ??
       fallbackCapabilitiesForRole(authStore.userRole)
-    return caps.includes('scope.global')
+    return caps.includes('scope.global') || caps.includes('scope.bound_orgs')
   })
 
   const isOrgLocked = computed(() => userHasOrgOnlyPanelScope())

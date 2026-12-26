@@ -303,20 +303,20 @@ onMounted(() => {
       />
       <div class="relative min-w-55 flex-1 sm:max-w-xs">
         <Search
-          class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+          class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a9ab5]"
         />
         <input
           v-model="searchQuery"
           type="search"
           :placeholder="String(t('admin.showcase.searchPlaceholder'))"
-          class="w-full rounded-xl border border-gray-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-gray-400 focus:ring-2 focus:ring-gray-900/10"
+          class="w-full rounded-xl border border-[#e3edfa] bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-gray-400 focus:ring-2 focus:ring-gray-900/10"
         />
       </div>
     </div>
 
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-5">
       <div>
-        <label class="mb-1 block text-xs text-gray-500"
+        <label class="mb-1 block text-xs text-[#7a8ca6]"
           ><I18nText k="admin.showcase.colSubject"
         /></label>
         <ShowcaseFilterDropdown
@@ -329,7 +329,7 @@ onMounted(() => {
         />
       </div>
       <div>
-        <label class="mb-1 block text-xs text-gray-500"><I18nText k="showcase.grade" /></label>
+        <label class="mb-1 block text-xs text-[#7a8ca6]"><I18nText k="showcase.grade" /></label>
         <ShowcaseFilterDropdown
           v-model="filterGrade"
           block
@@ -340,7 +340,7 @@ onMounted(() => {
         />
       </div>
       <div>
-        <label class="mb-1 block text-xs text-gray-500"
+        <label class="mb-1 block text-xs text-[#7a8ca6]"
           ><I18nText k="admin.showcase.colType"
         /></label>
         <ShowcaseFilterDropdown
@@ -353,7 +353,7 @@ onMounted(() => {
         />
       </div>
       <div>
-        <label class="mb-1 block text-xs text-gray-500"
+        <label class="mb-1 block text-xs text-[#7a8ca6]"
           ><I18nText k="admin.showcase.colPublishSource"
         /></label>
         <ShowcaseFilterDropdown
@@ -366,7 +366,7 @@ onMounted(() => {
         />
       </div>
       <div>
-        <label class="mb-1 block text-xs text-gray-500"
+        <label class="mb-1 block text-xs text-[#7a8ca6]"
           ><I18nText k="admin.showcase.sortLabel"
         /></label>
         <ShowcaseFilterDropdown
@@ -402,7 +402,7 @@ onMounted(() => {
           <div class="flex items-center gap-3">
             <div
               v-if="row.thumbnail_url"
-              class="h-10 w-14 shrink-0 overflow-hidden rounded-md bg-gray-100"
+              class="h-10 w-14 shrink-0 overflow-hidden rounded-md bg-[#eaf2fe]"
             >
               <img
                 :src="row.thumbnail_url"
@@ -411,7 +411,7 @@ onMounted(() => {
               />
             </div>
             <div>
-              <span class="line-clamp-2 font-medium text-gray-900">{{ row.title }}</span>
+              <span class="line-clamp-2 font-medium text-[#1e3358]">{{ row.title }}</span>
               <span
                 v-if="row.publish_source === 'proxy'"
                 class="ml-1 text-xs text-amber-600"
@@ -427,10 +427,10 @@ onMounted(() => {
           <I18nText k="admin.showcase.colAuthor" />
         </template>
         <template #default="{ row }">
-          <div class="text-sm text-gray-900">{{ row.author.name }}</div>
+          <div class="text-sm text-[#1e3358]">{{ row.author.name }}</div>
           <div
             v-if="row.author.organization"
-            class="text-xs text-gray-400"
+            class="text-xs text-[#8a9ab5]"
           >
             {{ row.author.organization }}
           </div>
@@ -528,7 +528,7 @@ onMounted(() => {
           <div class="flex items-center gap-2">
             <button
               type="button"
-              class="text-sm font-medium text-gray-700"
+              class="text-sm font-medium text-[#2c4467]"
               @click.stop="openPost(row as ShowcasePost)"
             >
               <I18nText k="admin.showcase.review" />
@@ -538,7 +538,7 @@ onMounted(() => {
               type="button"
               :title="String(t('admin.showcase.refreshStatus'))"
               :disabled="refreshBusy(row as ShowcasePost)"
-              class="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
+              class="rounded-lg p-1.5 text-[#7a8ca6] transition-colors hover:bg-[#eaf2fe] hover:text-[#1e3358] disabled:cursor-not-allowed disabled:opacity-40"
               @click.stop="refreshCover(row as ShowcasePost)"
             >
               <RefreshCw
@@ -553,14 +553,14 @@ onMounted(() => {
 
     <div
       v-else-if="!isLoading"
-      class="rounded-xl border border-dashed border-gray-200 bg-white px-6 py-12 text-center text-sm text-gray-400"
+      class="rounded-xl border border-dashed border-[#e3edfa] bg-white px-6 py-12 text-center text-sm text-[#8a9ab5]"
     >
       <I18nText k="admin.showcase.empty" />
     </div>
 
     <div
       v-if="total > pageSize"
-      class="flex items-center justify-between text-sm text-gray-600"
+      class="flex items-center justify-between text-sm text-[#4c6285]"
     >
       <span
         ><I18nText k="admin.showcase.stats.page" /> {{ page }} / {{ totalPages }} ·
@@ -569,7 +569,7 @@ onMounted(() => {
       <div class="flex gap-2">
         <button
           type="button"
-          class="rounded-lg border border-gray-200 px-3 py-1.5 disabled:opacity-40"
+          class="rounded-lg border border-[#e3edfa] px-3 py-1.5 disabled:opacity-40"
           :disabled="page <= 1"
           @click="goPrevPage"
         >
@@ -577,7 +577,7 @@ onMounted(() => {
         </button>
         <button
           type="button"
-          class="rounded-lg border border-gray-200 px-3 py-1.5 disabled:opacity-40"
+          class="rounded-lg border border-[#e3edfa] px-3 py-1.5 disabled:opacity-40"
           :disabled="page >= totalPages"
           @click="goNextPage"
         >

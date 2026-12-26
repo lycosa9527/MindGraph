@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   isStandaloneMindmateSeminarPath,
+  libraryLiveSeminarStaysOnMindmate,
   shouldAutoSaveSeminarOnOwnerEnd,
   shouldRefreshSavedSeminarLibrary,
   withoutSavedSeminarQuery,
@@ -40,6 +41,17 @@ describe('withoutSavedSeminarQuery', () => {
   it('returns null when no saved seminar is open', () => {
     expect(withoutSavedSeminarQuery({ tab: 'chat' })).toBeNull()
     expect(withoutSavedSeminarQuery({})).toBeNull()
+  })
+})
+
+describe('libraryLiveSeminarStaysOnMindmate', () => {
+  it('keeps a live library seminar inside the MindMate page', () => {
+    expect(libraryLiveSeminarStaysOnMindmate('/mindmate')).toBe(true)
+  })
+
+  it('leaves the standalone seminar page so the MindMate toolbar can show', () => {
+    expect(libraryLiveSeminarStaysOnMindmate('/mindmate/seminar')).toBe(false)
+    expect(libraryLiveSeminarStaysOnMindmate('/library')).toBe(false)
   })
 })
 

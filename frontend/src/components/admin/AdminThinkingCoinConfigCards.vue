@@ -302,7 +302,7 @@ const {
           <input
             v-model="createForm.slug"
             type="text"
-            class="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2 font-mono text-sm"
+            class="mt-1 w-full rounded-lg border border-[#e3edfa] px-3 py-2 font-mono text-sm"
           />
         </label>
         <label class="block">
@@ -310,7 +310,7 @@ const {
           <input
             v-model="createForm.title"
             type="text"
-            class="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2"
+            class="mt-1 w-full rounded-lg border border-[#e3edfa] px-3 py-2"
           />
         </label>
         <label class="block">
@@ -319,14 +319,14 @@ const {
             v-model.number="createForm.reward_amount"
             type="number"
             min="0"
-            class="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2"
+            class="mt-1 w-full rounded-lg border border-[#e3edfa] px-3 py-2"
           />
         </label>
         <label class="block">
           <I18nText k="thinkingCoins.admin.handler" />
           <select
             v-model="createForm.handler_key"
-            class="mt-1 w-full rounded-lg border border-stone-200 px-3 py-2 bg-white"
+            class="mt-1 w-full rounded-lg border border-[#e3edfa] px-3 py-2 bg-white"
           >
             <option
               v-for="opt in handlerOptions"
@@ -362,7 +362,7 @@ const {
 
 <style scoped>
 .cfg {
-  color: #1c1917;
+  color: #1e3358;
 }
 
 .cfg-head {
@@ -384,7 +384,7 @@ const {
 .cfg-empty,
 .cfg-state {
   margin: 0.2rem 0 0;
-  color: #78716c;
+  color: #7a8ca6;
   font-size: 0.8125rem;
 }
 
@@ -457,7 +457,7 @@ const {
   width: 100%;
   height: 2rem;
   padding: 0 0.45rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.55rem;
   background: #fff;
   font-size: 0.8125rem;
@@ -482,7 +482,7 @@ const {
 .cfg-rule small {
   display: block;
   margin-top: 0.15rem;
-  color: #a8a29e;
+  color: #8a9ab5;
   font-size: 0.75rem;
 }
 
@@ -491,7 +491,7 @@ const {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  color: #78716c;
+  color: #7a8ca6;
   font-size: 0.75rem;
 }
 
@@ -499,7 +499,7 @@ const {
   width: 4.5rem;
   height: 2rem;
   padding: 0 0.45rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.55rem;
   background: #fff;
   font-size: 0.875rem;
@@ -516,8 +516,8 @@ const {
 }
 
 .cfg-shelf.is-off {
-  background: #f5f5f4;
-  color: #78716c;
+  background: #eaf2fe;
+  color: #7a8ca6;
 }
 
 button.cfg-shelf {
@@ -530,7 +530,7 @@ button.cfg-shelf {
   height: 1.35rem;
   border: 0;
   border-radius: 999px;
-  background: #e7e5e4;
+  background: #e3edfa;
   position: relative;
   cursor: pointer;
 }
@@ -557,10 +557,10 @@ button.cfg-shelf {
 .cfg-move,
 .cfg-text-btn,
 .cfg-discard {
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 999px;
   background: #fff;
-  color: #57534e;
+  color: #4c6285;
   font-size: 0.75rem;
   padding: 0.3rem 0.65rem;
   cursor: pointer;

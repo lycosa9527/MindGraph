@@ -12,6 +12,20 @@ export function isOrgPrivatized(row: Record<string, unknown>): boolean {
   return isPaidSchoolTier(normalizeSchoolTier(row.school_tier))
 }
 
+const PLATFORM_ORG_NAME = '思源智教'
+
+/** Platform home organization; paid, but not a partner school. */
+export function isPlatformOrganization(row: Record<string, unknown>): boolean {
+  const name = String(row.name ?? '').trim()
+  const displayName = String(row.display_name ?? '').trim()
+  return name === PLATFORM_ORG_NAME || displayName === PLATFORM_ORG_NAME
+}
+
+/** Privatized partner schools shown in counts, lists, and the cooperation map. */
+export function isPrivatizedPartnerOrg(row: Record<string, unknown>): boolean {
+  return isOrgPrivatized(row) && !isPlatformOrganization(row)
+}
+
 const PRIVATIZED_FILTER_VALUE_YES = 'yes'
 const PRIVATIZED_FILTER_VALUE_NO = 'no'
 

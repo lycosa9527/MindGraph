@@ -37,6 +37,8 @@ from . import (
     diagram_folders,
     diagram_shares,
     diagram_share_links,
+    library_conversation_clips,
+    library_conversations,
     library_learning_sheets,
     library_course_resources,
     diagram_share_ws,
@@ -150,6 +152,8 @@ router.include_router(mindmate_export_dumps.router)
 router.include_router(mindmate_export_jobs.router)
 router.include_router(diagrams.router)
 router.include_router(diagram_folders.router)
+router.include_router(library_conversation_clips.router)
+router.include_router(library_conversations.router)
 router.include_router(library_learning_sheets.router)
 router.include_router(library_course_resources.router)
 router.include_router(diagram_shares.router)

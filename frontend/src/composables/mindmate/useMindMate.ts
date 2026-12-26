@@ -56,6 +56,7 @@ import {
 } from '@/utils/mindmateDiagramPreviewPersist'
 import { mindmateDifyUserIdFromSession } from '@/utils/mindmateDifyUserId'
 import { displayMindmateUserQueryForUi } from '@/utils/mindmateExtensionPageContext'
+import { hideMindmateTurn, withoutHiddenMindmateMessages } from '@/utils/mindmateHiddenMessages'
 import {
   type MindmateStreamNoticeOptions,
   mindmateStreamNoticeKey,
@@ -376,11 +377,14 @@ export function useMindMate(options: MindMateOptions = {}) {
     }
 
     isRestoringThread.value = true
-    messages.value = structuredClone(snapshot.messages)
+    messages.value = withoutHiddenMindmateMessages(
+      snapshot.conversationId,
+      structuredClone(snapshot.messages)
+    )
     conversationId.value = snapshot.conversationId
     hasGreeted.value = snapshot.hasGreeted
     isRestoringThread.value = false
-    queueMindmateDiagramPreviewsForMessages(snapshot.messages)
+    queueMindmateDiagramPreviewsForMessages(messages.value)
 
     if (mindMateStore.currentConversationId !== snapshot.conversationId) {
       mindMateStore.setCurrentConversation(snapshot.conversationId)
@@ -786,6 +790,30 @@ export function useMindMate(options: MindMateOptions = {}) {
     sendMessage(userMessage, false, inputs)
   }
 
+  function deleteAssistantTurn(messageId: string): void {
+    const index = messages.value.findIndex((message) => message.id === messageId)
+    if (index < 0) {
+      return
+    }
+    const assistant = messages.value[index]
+    if (assistant.role !== 'assistant') {
+      return
+    }
+    const localIds = [assistant.id]
+    for (let cursor = index - 1; cursor >= 0; cursor -= 1) {
+      if (messages.value[cursor].role === 'user') {
+        localIds.push(messages.value[cursor].id)
+        break
+      }
+    }
+    hideMindmateTurn(conversationId.value, {
+      localIds,
+      difyMessageId: assistant.difyMessageId,
+    })
+    const hidden = new Set(localIds)
+    messages.value = messages.value.filter((message) => !hidden.has(message.id))
+  }
+
   async function submitFeedback(localMessageId: string, rating: FeedbackRating): Promise<boolean> {
     // Find the message to get its Dify message ID
     const msg = messages.value.find((m) => m.id === localMessageId)
@@ -1130,7 +1158,7 @@ export function useMindMate(options: MindMateOptions = {}) {
       return
     }
     isRestoringThread.value = true
-    messages.value = mapped
+    messages.value = withoutHiddenMindmateMessages(convId, mapped)
     conversationId.value = convId
     hasGreeted.value = true
     isRestoringThread.value = false
@@ -1148,7 +1176,7 @@ export function useMindMate(options: MindMateOptions = {}) {
       if (disposed.value) {
         return
       }
-      const mapped = mapDifyMessagesToMindMate(difyMessages)
+      const mapped = withoutHiddenMindmateMessages(convId, mapDifyMessagesToMindMate(difyMessages))
 
       if (conversationId.value !== convId) {
         return
@@ -1172,12 +1200,12 @@ export function useMindMate(options: MindMateOptions = {}) {
     const cached = resolveActiveThreadSnapshot(convId)
     if (cached && cached.conversationId === convId) {
       isRestoringThread.value = true
-      messages.value = structuredClone(cached.messages)
+      messages.value = withoutHiddenMindmateMessages(convId, structuredClone(cached.messages))
       conversationId.value = convId
       hasGreeted.value = cached.hasGreeted
       isRestoringThread.value = false
       mindMateStore.setCurrentConversation(convId)
-      queueMindmateDiagramPreviewsForMessages(cached.messages)
+      queueMindmateDiagramPreviewsForMessages(messages.value)
       void revalidateConversationInBackground(convId)
       return
     }
@@ -1192,22 +1220,22 @@ export function useMindMate(options: MindMateOptions = {}) {
       if (disposed.value) {
         return
       }
-      const mapped = mapDifyMessagesToMindMate(difyMessages)
+      const mapped = withoutHiddenMindmateMessages(convId, mapDifyMessagesToMindMate(difyMessages))
       const piniaFallback = resolveActiveThreadSnapshot(convId)
       if (
         mapped.length === 0 &&
         piniaFallback &&
         piniaFallback.conversationId === convId &&
-        piniaFallback.messages.length > 0
+        withoutHiddenMindmateMessages(convId, piniaFallback.messages).length > 0
       ) {
-        applyMappedMessages(convId, piniaFallback.messages)
+        applyMappedMessages(convId, withoutHiddenMindmateMessages(convId, piniaFallback.messages))
       } else {
         applyMappedMessages(convId, mapped)
       }
       mindMateStore.setCurrentConversation(convId)
     } catch {
       if (!disposed.value) {
-        onError?.('Failed to load conversation')
+        onError?.(t('sidebar.chatHistory.loadFailed'))
       }
     } finally {
       if (!disposed.value) {
@@ -1455,6 +1483,7 @@ export function useMindMate(options: MindMateOptions = {}) {
     clearMessages,
     resetConversation,
     regenerateMessage,
+    deleteAssistantTurn,
     stopGeneration,
     submitFeedback,
     openPanel,

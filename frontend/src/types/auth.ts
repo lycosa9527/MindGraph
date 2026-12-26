@@ -7,6 +7,7 @@
  * - superadmin: Full platform admin (超级管理员)
  * - platform_bd: Teaching researcher — read-only global dashboard (教研员)
  * - expert: Platform expert — B2B school invites (own orgs) (专家)
+ * - regional_expert: Invited regional expert — bound-school operations (特邀专家)
  * - school_admin: Organization manager — own-school dashboard + user mgmt (学校管理员)
  * - teacher: B2B school member (教师用户 / 学校版)
  * - student: Classroom Learning Space student (学生账号)
@@ -17,6 +18,7 @@ export type UserRole =
   | 'superadmin'
   | 'platform_bd'
   | 'expert'
+  | 'regional_expert'
   | 'school_admin'
   | 'teacher'
   | 'student'

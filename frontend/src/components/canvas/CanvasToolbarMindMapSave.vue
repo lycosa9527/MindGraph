@@ -1,12 +1,12 @@
 <script setup lang="ts">
 /**
- * File-tab save control: click Save to persist now; the chevron lists folders.
+ * File-tab library control: save this diagram into a 成果库 folder.
  */
 import { computed, ref, watch } from 'vue'
 
 import { ElDropdown } from 'element-plus'
 
-import { ChevronDown, FolderPlus, Save } from '@lucide/vue'
+import { ChevronDown, FolderPlus } from '@lucide/vue'
 
 import { useMindMapRibbonActions } from '@/canvas-ribbon/useMindMapRibbonActions'
 import MmToolbarLabel from '@/components/canvas/MmToolbarLabel.vue'
@@ -87,107 +87,99 @@ async function onCreateFolder(payload: { name: string; style: LibraryFolderStyle
 
 <template>
   <div
-    class="mm-save-split"
-    data-testid="mindmap-ribbon-save"
+    class="mm-save-library"
+    data-testid="mindmap-ribbon-save-to-library"
   >
     <I18nTooltip
-      k="canvas.ribbon.tip.save"
+      k="canvas.ribbon.saveToLibraryTip"
       placement="bottom"
       :disabled="dropdownOpen"
     >
       <span class="inline-flex shrink-0">
-        <button
-          type="button"
-          class="mm-btn mm-save-split__main"
-          data-testid="mindmap-ribbon-save-now"
-          :aria-label="t('common.save')"
-          @click="ribbon.requestSave()"
+        <ElDropdown
+          v-model:visible="dropdownOpen"
+          trigger="click"
+          placement="bottom-start"
+          popper-class="mm-toolbar-popper mm-toolbar-popper--save"
         >
-          <Save class="w-4 h-4" />
-          <MmToolbarLabel
-            class="mm-btn__label"
-            k="common.save"
-            :short="props.shortLabels"
-          />
-        </button>
-      </span>
-    </I18nTooltip>
-    <ElDropdown
-      v-model:visible="dropdownOpen"
-      trigger="click"
-      placement="bottom-start"
-      popper-class="mm-toolbar-popper mm-toolbar-popper--save"
-    >
-      <button
-        type="button"
-        class="mm-btn mm-save-split__menu"
-        data-testid="mindmap-ribbon-save-menu"
-        :aria-label="t('canvas.ribbon.saveMenu')"
-        :aria-expanded="dropdownOpen"
-      >
-        <ChevronDown
-          :size="12"
-          class="mm-btn__chevron"
-        />
-      </button>
-      <template #dropdown>
-        <div
-          class="mm-panel mm-panel--list"
-          role="menu"
-        >
-          <p class="mm-save-split__heading">
-            <I18nText k="canvas.ribbon.saveToFolder" />
-          </p>
-          <p
-            v-if="savedDiagramsStore.foldersLoadFailed"
-            class="mm-save-split__hint"
-          >
-            <I18nText k="canvas.ribbon.saveToFolderLoadFailed" />
-          </p>
-          <p
-            v-else-if="showFolderLoading"
-            class="mm-save-split__hint"
-          >
-            <I18nText k="common.loading" />
-          </p>
-          <p
-            v-else-if="showFolderEmpty"
-            class="mm-save-split__hint"
-          >
-            <I18nText k="canvas.ribbon.saveToFolderEmpty" />
-          </p>
-          <div
-            v-else-if="folders.length > 0"
-            class="mm-panel--scrollable mm-save-split__folders"
-          >
-            <button
-              v-for="folder in folders"
-              :key="folder.id"
-              type="button"
-              class="mm-list-item"
-              :class="{ 'is-active': currentFolderId === folder.id }"
-              role="menuitem"
-              :data-testid="`mindmap-ribbon-save-folder-${folder.id}`"
-              @click="saveToFolder(folder.id)"
-            >
-              <span class="mm-list-item__label">{{ folder.name }}</span>
-            </button>
-          </div>
           <button
             type="button"
-            class="mm-list-item mm-list-item--divided"
-            role="menuitem"
-            data-testid="mindmap-ribbon-save-folder-new"
-            @click="openCreateFolder"
+            class="mm-btn mm-save-library__main is-expanded"
+            data-testid="mindmap-ribbon-save-menu"
+            :aria-label="t('canvas.ribbon.saveToLibrary')"
+            :aria-expanded="dropdownOpen"
           >
             <FolderPlus class="w-4 h-4" />
-            <span class="mm-list-item__label">
-              <I18nText k="canvas.ribbon.saveToFolderNew" />
-            </span>
+            <MmToolbarLabel
+              class="mm-btn__label"
+              k="canvas.ribbon.saveToLibrary"
+              :short="props.shortLabels"
+            />
+            <ChevronDown
+              :size="12"
+              class="mm-btn__chevron"
+            />
           </button>
-        </div>
-      </template>
-    </ElDropdown>
+          <template #dropdown>
+            <div
+              class="mm-panel mm-panel--list"
+              role="menu"
+            >
+              <p class="mm-save-library__heading">
+                <I18nText k="canvas.ribbon.saveToFolder" />
+              </p>
+              <p
+                v-if="savedDiagramsStore.foldersLoadFailed"
+                class="mm-save-library__hint"
+              >
+                <I18nText k="canvas.ribbon.saveToFolderLoadFailed" />
+              </p>
+              <p
+                v-else-if="showFolderLoading"
+                class="mm-save-library__hint"
+              >
+                <I18nText k="common.loading" />
+              </p>
+              <p
+                v-else-if="showFolderEmpty"
+                class="mm-save-library__hint"
+              >
+                <I18nText k="canvas.ribbon.saveToFolderEmpty" />
+              </p>
+              <div
+                v-else-if="folders.length > 0"
+                class="mm-panel--scrollable mm-save-library__folders"
+              >
+                <button
+                  v-for="folder in folders"
+                  :key="folder.id"
+                  type="button"
+                  class="mm-list-item"
+                  :class="{ 'is-active': currentFolderId === folder.id }"
+                  role="menuitem"
+                  :data-testid="`mindmap-ribbon-save-folder-${folder.id}`"
+                  @click="saveToFolder(folder.id)"
+                >
+                  <span class="mm-list-item__label">{{ folder.name }}</span>
+                </button>
+              </div>
+              <button
+                type="button"
+                class="mm-list-item mm-list-item--divided"
+                role="menuitem"
+                data-testid="mindmap-ribbon-save-folder-new"
+                @click="openCreateFolder"
+              >
+                <FolderPlus class="w-4 h-4" />
+                <span class="mm-list-item__label">
+                  <I18nText k="canvas.ribbon.saveToFolderNew" />
+                </span>
+              </button>
+            </div>
+          </template>
+        </ElDropdown>
+      </span>
+    </I18nTooltip>
     <LibraryFolderCreateDialog
       v-model="createDialogOpen"
       @confirm="onCreateFolder"
@@ -196,27 +188,18 @@ async function onCreateFolder(payload: { name: string; style: LibraryFolderStyle
 </template>
 
 <style scoped>
-.mm-save-split {
+.mm-save-library {
   display: inline-flex;
   align-items: stretch;
   flex-shrink: 0;
 }
 
-.mm-save-split__main {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+.mm-save-library__main.is-expanded {
+  gap: 6px;
   padding-right: 6px;
 }
 
-.mm-save-split__menu {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  padding-left: 2px;
-  padding-right: 4px;
-  min-width: 18px;
-}
-
-.mm-save-split__heading {
+.mm-save-library__heading {
   margin: 0;
   padding: 8px 10px 4px;
   color: #6b7280;
@@ -224,22 +207,22 @@ async function onCreateFolder(payload: { name: string; style: LibraryFolderStyle
   font-weight: 600;
 }
 
-.mm-save-split__hint {
+.mm-save-library__hint {
   margin: 0;
   padding: 6px 10px 8px;
   color: #9ca3af;
   font-size: 12px;
 }
 
-.mm-save-split__folders {
+.mm-save-library__folders {
   max-height: min(240px, 50vh);
 }
 
-:global(.dark) .mm-save-split__heading {
+:global(.dark) .mm-save-library__heading {
   color: #a8a29e;
 }
 
-:global(.dark) .mm-save-split__hint {
+:global(.dark) .mm-save-library__hint {
   color: #78716c;
 }
 </style>

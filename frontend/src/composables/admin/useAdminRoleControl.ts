@@ -92,6 +92,10 @@ export function useAdminRoleControl() {
     computed(() => 'expert'),
     { enabled: computed(() => activeTab.value === 'expert') }
   )
+  const regionalExpertQuery = useAdminPlatformRoleMembers(
+    computed(() => 'regional_expert'),
+    { enabled: computed(() => activeTab.value === 'regional_expert') }
+  )
   const managersQuery = useAdminManagers({
     enabled: computed(() => activeTab.value === 'school_admin'),
   })
@@ -114,6 +118,7 @@ export function useAdminRoleControl() {
   const envAdmins = computed(() => adminsQuery.data.value?.env_admins ?? [])
   const platformBdMembers = computed(() => platformBdQuery.data.value ?? [])
   const expertMembers = computed(() => expertQuery.data.value ?? [])
+  const regionalExpertMembers = computed(() => regionalExpertQuery.data.value ?? [])
   const managers = computed(() => managersQuery.data.value ?? [])
 
   const isLoading = computed(() => {
@@ -124,6 +129,8 @@ export function useAdminRoleControl() {
         return platformBdQuery.isFetching.value
       case 'expert':
         return expertQuery.isFetching.value
+      case 'regional_expert':
+        return regionalExpertQuery.isFetching.value
       case 'school_admin':
         return managersQuery.isFetching.value
       default:
@@ -170,6 +177,8 @@ export function useAdminRoleControl() {
         return platformBdMembers.value
       case 'expert':
         return expertMembers.value
+      case 'regional_expert':
+        return regionalExpertMembers.value
       case 'school_admin':
         return managers.value
       default:
@@ -184,6 +193,7 @@ export function useAdminRoleControl() {
       superadmin: 'admin.roleControlDesc',
       platform_bd: 'admin.roleControlDescPlatformBd',
       expert: 'admin.roleControlDescExpert',
+      regional_expert: 'admin.roleControlDescRegionalExpert',
       school_admin: 'admin.roleControlDescManagers',
     }
     return keys[role]
@@ -200,6 +210,9 @@ export function useAdminRoleControl() {
           break
         case 'expert':
           await expertQuery.refetch()
+          break
+        case 'regional_expert':
+          await regionalExpertQuery.refetch()
           break
         case 'school_admin':
           await managersQuery.refetch()
@@ -220,6 +233,8 @@ export function useAdminRoleControl() {
         return new Set(platformBdMembers.value.map((row) => row.id))
       case 'expert':
         return new Set(expertMembers.value.map((row) => row.id))
+      case 'regional_expert':
+        return new Set(regionalExpertMembers.value.map((row) => row.id))
       case 'school_admin':
         return new Set(managers.value.map((row) => row.id))
       default:

@@ -19,7 +19,7 @@ from services.llm.personal_llm_config import (
 from services.redis.cache.redis_org_cache import org_cache
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth import get_user_role
-from utils.auth.roles import is_expert
+from utils.auth.roles import is_bound_school_account
 from utils.auth.thinking_coin_config import feature_thinking_coins_enabled
 from utils.auth.user_daily_token_quota import current_user_daily_token_payload
 
@@ -69,7 +69,7 @@ async def build_session_user_payload(
     """User object embedded in login/register JSON and flattened on /me."""
     resolved_org = await resolve_session_organization(user, org)
     bound_ids: list[int] = []
-    if is_expert(user):
+    if is_bound_school_account(user):
         bound_ids = await list_bound_org_ids(db, int(user.id))
         if resolved_org is None and bound_ids:
             try:

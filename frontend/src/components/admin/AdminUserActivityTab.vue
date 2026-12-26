@@ -193,7 +193,7 @@ watch(sourceFilter, () => {
 
     <div
       v-else-if="items.length === 0"
-      class="flex justify-center items-center h-40 text-gray-500 dark:text-gray-400 text-sm"
+      class="flex justify-center items-center h-40 text-[#7a8ca6] dark:text-[#8a9ab5] text-sm"
     >
       <I18nText k="admin.userActivityTab.empty" />
     </div>
@@ -205,7 +205,7 @@ watch(sourceFilter, () => {
       <table class="w-full text-sm border-collapse">
         <thead>
           <tr
-            class="text-left text-xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700"
+            class="text-left text-xs text-[#7a8ca6] dark:text-[#8a9ab5] border-b border-[#e3edfa] dark:border-gray-700"
           >
             <th class="py-2 pr-3 font-medium whitespace-nowrap">
               <I18nText k="admin.userActivityTab.colTime" />
@@ -225,22 +225,24 @@ watch(sourceFilter, () => {
           <tr
             v-for="row in items"
             :key="row.id"
-            class="border-b border-gray-100 dark:border-gray-800 align-top"
+            class="border-b border-[#e3edfa] dark:border-gray-800 align-top"
           >
-            <td class="py-2 pr-3 whitespace-nowrap text-xs text-gray-600 dark:text-gray-300">
+            <td class="py-2 pr-3 whitespace-nowrap text-xs text-[#4c6285] dark:text-[#d6e5f7]">
               {{ formatTime(row.createdAt) }}
             </td>
             <td class="py-2 pr-3 whitespace-nowrap">
               <span
-                class="inline-block text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200"
+                class="inline-block text-xs px-2 py-0.5 rounded-full bg-[#eaf2fe] dark:bg-gray-800 text-[#2c4467] dark:text-gray-200"
               >
                 {{ sourceBadge(row) }}
               </span>
             </td>
-            <td class="py-2 pr-3 text-gray-800 dark:text-gray-100 break-words">
+            <td class="py-2 pr-3 text-[#1e3358] dark:text-gray-100 break-words">
               {{ rowSummary(row) }}
             </td>
-            <td class="py-2 whitespace-nowrap text-right text-xs text-gray-600 dark:text-gray-300">
+            <td
+              class="py-2 whitespace-nowrap text-right text-xs text-[#4c6285] dark:text-[#d6e5f7]"
+            >
               {{ formatTokens(row.totalTokens) }}
             </td>
           </tr>
@@ -278,7 +280,7 @@ watch(sourceFilter, () => {
   margin: 0;
   font-size: 0.75rem;
   line-height: 1.45;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 
 .user-activity-tab-filter {

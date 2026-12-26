@@ -52,7 +52,11 @@ from services.admin.user_usage_activity import (
     list_org_usage_activities,
 )
 from services.auth.expert_live_membership import refresh_expert_live_membership
-from services.auth.expert_school_binding import bind_creating_expert, creator_should_auto_bind
+from services.auth.expert_school_binding import (
+    bind_creating_expert,
+    creator_should_auto_bind,
+    regional_admin_names_by_org_ids,
+)
 from services.auth.rotate_invitation_code import rotate_organization_invitation_code
 from services.auth.user_fk_cleanup import delete_user_fk_dependent_rows, evict_deleted_user
 from services.llm.org_custom_config import invalidate_org_custom_llm_cache
@@ -73,11 +77,18 @@ from utils.auth.admin_scope import (
     AdminScope,
     assert_panel_org_readable,
     assert_resource_org_in_scope,
+    invitation_code_for_panel_scope,
     org_filter,
+    panel_invitation_code_rotatable,
     panel_org_table_filter,
 )
 from utils.auth.datetime_compat import as_utc_naive
 from utils.auth.mindbot_token_stats import add_token_period, mindbot_totals_for_org_ids
+from utils.auth.org_city import (
+    normalize_org_city,
+    org_city_list_fields,
+    organization_city_catalog,
+)
 from utils.auth.token_stats_queries import token_usage_excluding_mindbot_copy
 from utils.auth.org_privatization import org_privatization_list_field
 from utils.auth.org_storage_estimate import storage_used_bytes_by_org_ids
@@ -229,6 +240,15 @@ async def list_organizations_admin(
         logger.debug("Organization storage usage query failed: %s", e)
         storage_used_by_org = {}
 
+    try:
+        regional_admins_by_org = await regional_admin_names_by_org_ids(
+            db,
+            [int(org.id) for org in orgs],
+        )
+    except DATABASE_ERRORS as e:
+        logger.debug("Organization regional admin query failed: %s", e)
+        regional_admins_by_org = {}
+
     for org in orgs:
         user_count = user_counts_by_org.get(org.id, 0)
         org_managers = managers_by_org.get(cast(int, org.id), [])
@@ -237,7 +257,12 @@ async def list_organizations_admin(
 
         expires_at_val = cast(Optional[datetime], org.expires_at)
         created_at_val = cast(Optional[datetime], org.created_at)
-        invite_raw = cast(Optional[str], org.invitation_code)
+        invite_raw = invitation_code_for_panel_scope(
+            scope,
+            cast(Optional[str], org.invitation_code),
+            getattr(org, "invited_by_user_id", None),
+            int(org.id),
+        )
         invite_masked = mask_invitation_code(invite_raw)
         result.append(
             {
@@ -252,6 +277,7 @@ async def list_organizations_admin(
                 "manager_count": manager_count,
                 "storage_used_bytes": storage_used_by_org.get(int(org.id), 0),
                 "managers": org_managers,
+                "regional_admin_names": regional_admins_by_org.get(int(org.id), []),
                 "expires_at": utc_to_beijing_iso(expires_at_val),
                 "is_active": org.is_active if hasattr(org, "is_active") else True,
                 "created_at": utc_to_beijing_iso(created_at_val),
@@ -259,12 +285,21 @@ async def list_organizations_admin(
                 **dify_list_fields(org),
                 **mindmate_branding_list_fields(org),
                 **org_privatization_list_field(org),
+                **org_city_list_fields(org),
                 **school_tier_list_fields(org, user_count),
                 **teaching_design_template_list_field(org),
                 **custom_llm_list_fields(org),
             }
         )
     return result
+
+
+@router.get("/admin/organization-cities")
+async def list_organization_cities_admin(
+    _scope: AdminScope = Depends(require_organizations_read),
+):
+    """City catalog for privatized organization settings."""
+    return organization_city_catalog()
 
 
 @router.get("/admin/mindmate/dify-default")
@@ -327,18 +362,26 @@ async def get_organization_invitation_code_admin(
     if not org:
         error_msg = Messages.error("organization_not_found", lang, org_id)
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=error_msg)
+    invited_by = getattr(org, "invited_by_user_id", None)
     assert_resource_org_in_scope(
         scope,
         org_id,
         lang,
-        resource_invited_by_user_id=getattr(org, "invited_by_user_id", None),
+        resource_invited_by_user_id=invited_by,
     )
     logger.info(
         "[Auth] Admin user_id=%s read full invitation code for org_id=%s",
         scope.actor.id,
         org_id,
     )
-    return {"invitation_code": cast(Optional[str], org.invitation_code) or ""}
+    return {
+        "invitation_code": invitation_code_for_panel_scope(
+            scope,
+            cast(Optional[str], org.invitation_code),
+            invited_by,
+            org_id,
+        )
+    }
 
 
 @router.post("/admin/organizations")
@@ -506,6 +549,18 @@ async def update_organization_admin(
         val = request.get("display_name")
         stripped = (val or "").strip() if val is not None else None
         setattr(org, "display_name", stripped if stripped else None)
+    if "city" in request:
+        raw_city = request.get("city")
+        if raw_city is None or str(raw_city).strip() == "":
+            setattr(org, "city", None)
+        else:
+            normalized_city = normalize_org_city(raw_city)
+            if not normalized_city:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Invalid city",
+                )
+            setattr(org, "city", normalized_city)
     previous_subdomain = cast(Optional[str], getattr(org, "public_subdomain", None))
     next_subdomain = previous_subdomain
     subdomain_changed = False
@@ -685,6 +740,7 @@ async def update_organization_admin(
         **dify_list_fields(org),
         **mindmate_branding_list_fields(org),
         **org_privatization_list_field(org),
+        **org_city_list_fields(org),
         **school_tier_list_fields(org, member_count),
         **teaching_design_template_list_field(org),
         **custom_llm_list_fields(org),
@@ -748,12 +804,18 @@ async def refresh_organization_invitation_code(
         error_msg = Messages.error("organization_not_found", org_id, lang=lang)
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=error_msg)
 
+    invited_by = getattr(org, "invited_by_user_id", None)
     assert_resource_org_in_scope(
         scope,
         org_id,
         lang,
-        resource_invited_by_user_id=getattr(org, "invited_by_user_id", None),
+        resource_invited_by_user_id=invited_by,
     )
+    if not panel_invitation_code_rotatable(scope, invited_by):
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=Messages.error("organization_not_found", org_id, lang=lang),
+        )
 
     new_code = await rotate_organization_invitation_code(db, org, lang)
     logger.info("Admin %s refreshed invitation code for org %s", current_user.phone, org.code)

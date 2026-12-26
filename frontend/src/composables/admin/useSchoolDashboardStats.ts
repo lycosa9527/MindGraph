@@ -28,6 +28,8 @@ export interface SchoolDashboardTopUser {
 
 export interface SchoolDashboardStats {
   totalTokens: number
+  totalUsers: number
+  recentRegistrations: number
   organization: SchoolDashboardOrganization
   quotas: SchoolDashboardQuotas
 }
@@ -44,6 +46,8 @@ function mapStats(data: Record<string, unknown> | undefined): SchoolDashboardSta
   if (!data) {
     return {
       totalTokens: 0,
+      totalUsers: 0,
+      recentRegistrations: 0,
       organization: emptyOrganization(),
       quotas: emptyQuotas(),
     }
@@ -52,6 +56,8 @@ function mapStats(data: Record<string, unknown> | undefined): SchoolDashboardSta
   const tokenStats = data.token_stats as { total_tokens?: number } | undefined
   return {
     totalTokens: tokenStats?.total_tokens ?? 0,
+    totalUsers: Number(data.total_users ?? 0),
+    recentRegistrations: Number(data.recent_registrations ?? 0),
     organization: {
       id: (org.id as number) ?? 0,
       name: (org.name as string) ?? '',

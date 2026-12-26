@@ -89,6 +89,7 @@ from utils.auth import (
     user_has_feature_access,
 )
 from utils.auth.admin_panel_permissions import (
+    CAP_SCOPE_BOUND_ORGS,
     CAP_SCOPE_GLOBAL,
     CAP_SCOPE_INVITED_ORGS,
     CAP_SETTINGS_DATABASE,
@@ -386,6 +387,8 @@ def _assert_invite_org_scope(scope: AdminScope, lang: Language) -> None:
         return
     if CAP_SCOPE_INVITED_ORGS in scope.capabilities:
         return
+    if CAP_SCOPE_BOUND_ORGS in scope.capabilities:
+        return
     error_msg = Messages.error("admin_access_required", lang)
     raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=error_msg)
 
@@ -496,6 +499,19 @@ def require_global_users_read(
     """Global user list (superadmin read, teaching researcher read-only)."""
     _assert_global_scope(scope, lang)
     return scope
+
+
+def require_users_read(
+    scope: AdminScope = Depends(require_panel_capability(CAP_TAB_USERS_VIEW)),
+    lang: Language = Depends(get_language_dependency),
+) -> AdminScope:
+    """User list: global readers, or regional experts limited to bound schools."""
+    if CAP_SCOPE_GLOBAL in scope.capabilities:
+        return scope
+    if CAP_SCOPE_BOUND_ORGS in scope.capabilities:
+        return scope
+    error_msg = Messages.error("admin_access_required", lang)
+    raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=error_msg)
 
 
 def require_global_users_edit(

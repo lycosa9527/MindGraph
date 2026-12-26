@@ -242,7 +242,7 @@ export default {
   'workshop.preferencesSettingsBlurb': 'Postavke jezika i sučelja odnose se na cijelu aplikaciju. Više opcija vezanih uz suradnju studijskih klubova bit će dano ovdje.',
   'workshop.presenceActive': 'online',
   'workshop.presenceIdle': 'otići',
-  'workshop.presenceOffline': 'Offline',
+  'workshop.presenceOffline': 'Izvan mreže',
   'workshop.privateChannels': 'privatni kanal',
   'workshop.profile': 'osobni podaci',
   'workshop.publicChannels': 'javni kanal',

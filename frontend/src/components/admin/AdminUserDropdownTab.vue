@@ -182,19 +182,19 @@ async function preview(row: unknown): Promise<void> {
 
     <p
       v-if="loading"
-      class="py-12 text-center text-gray-500"
+      class="py-12 text-center text-[#7a8ca6]"
     >
       <I18nText k="admin.loading" />
     </p>
     <p
       v-else-if="loadError"
-      class="py-12 text-center text-gray-500"
+      class="py-12 text-center text-[#7a8ca6]"
     >
       <I18nText k="admin.userDropdown.loadFail" />
     </p>
     <p
       v-else-if="items.length === 0"
-      class="py-12 text-center text-gray-500"
+      class="py-12 text-center text-[#7a8ca6]"
     >
       <I18nText k="admin.userDropdown.empty" />
     </p>
@@ -286,7 +286,7 @@ async function preview(row: unknown): Promise<void> {
 <style scoped>
 .admin-user-dropdown-intro {
   margin: 0 0 1rem;
-  color: #57534e;
+  color: #4c6285;
   font-size: 0.875rem;
   line-height: 1.5;
 }

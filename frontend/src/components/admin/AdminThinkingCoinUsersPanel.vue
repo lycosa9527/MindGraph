@@ -304,7 +304,7 @@ onBeforeUnmount(() => {
 .tc-users-state {
   margin: 0;
   font-size: 0.875rem;
-  color: #78716c;
+  color: #7a8ca6;
 }
 
 .tc-users-state.is-error,
@@ -321,7 +321,7 @@ onBeforeUnmount(() => {
   height: 2.25rem;
   margin-top: 0.85rem;
   padding: 0 0.75rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.65rem;
   background: #fff;
   font-size: 0.875rem;
@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
 .tc-table-wrap {
   margin-top: 1rem;
   overflow-x: auto;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.9rem;
   background: #fff;
 }
@@ -345,15 +345,15 @@ th,
 td {
   padding: 0.7rem 0.85rem;
   text-align: left;
-  border-bottom: 1px solid #f5f5f4;
+  border-bottom: 1px solid #eaf2fe;
   white-space: nowrap;
 }
 
 th {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #78716c;
-  background: #fafaf9;
+  color: #7a8ca6;
+  background: #f5f9fe;
 }
 
 td.is-num {
@@ -375,7 +375,7 @@ td.is-num {
   align-items: center;
   gap: 0.75rem;
   margin-top: 0.85rem;
-  color: #57534e;
+  color: #4c6285;
   font-size: 0.8125rem;
 }
 
@@ -383,8 +383,8 @@ td.is-num {
   height: 2rem;
   padding: 0 0.75rem;
   border-radius: 999px;
-  background: #f5f5f4;
-  color: #1c1917;
+  background: #eaf2fe;
+  color: #1e3358;
 }
 
 .tc-pager button:disabled {
@@ -426,6 +426,6 @@ td.is-num {
 }
 
 .tc-ledger header button {
-  color: #57534e;
+  color: #4c6285;
 }
 </style>

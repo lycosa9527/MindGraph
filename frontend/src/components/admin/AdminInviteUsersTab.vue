@@ -10,11 +10,13 @@ import mindmateAvatarMd from '@/assets/mindmate-avatar-md.png'
 import { schoolInviteSiteUrl, useLanguage, useNotifications, usePublicSiteUrl } from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
+import type { PrivatizedFilterValue } from '@/composables/admin/useAdminSchoolsTableView'
 import {
   resolveSchoolMindmateAgentName,
   resolveSchoolMindmateAvatarUrl,
 } from '@/composables/mindmate/useMindMateBranding'
 import { useAdminOrganizationInvites } from '@/composables/queries'
+import { useAuthStore } from '@/stores/auth'
 import '@/styles/admin-schools-swiss.css'
 import {
   buildPrivatizedColumnFilters,
@@ -22,6 +24,8 @@ import {
   isOrgPrivatized,
 } from '@/utils/orgPrivatization'
 
+import AdminInviteUsersFilterBar from './AdminInviteUsersFilterBar.vue'
+import type { InviteCreatorOption } from './AdminInviteUsersFilterBar.vue'
 import AdminSchoolCreateDialog from './AdminSchoolCreateDialog.vue'
 import AdminSchoolShareDialog from './AdminSchoolShareDialog.vue'
 
@@ -30,9 +34,11 @@ const notify = useNotifications()
 const { publicSiteUrl } = usePublicSiteUrl()
 const { can, canEditTab } = useAdminAccess()
 const { on: onAdminEvent } = useAdminEventBus('AdminInviteUsersTab')
+const authStore = useAuthStore()
 
 const showOrgInvites = computed(
-  () => can('scope.org') || can('scope.global') || can('scope.invited_orgs')
+  () =>
+    can('scope.org') || can('scope.global') || can('scope.invited_orgs') || can('scope.bound_orgs')
 )
 
 const invitesQuery = useAdminOrganizationInvites({
@@ -48,8 +54,114 @@ const createModalVisible = ref(false)
 const shareModalVisible = ref(false)
 const shareInvitationCode = ref('')
 const shareOrganizationName = ref('')
+const searchInput = ref('')
+const nameQuery = ref('')
+const privatizedFilter = ref<PrivatizedFilterValue>('')
+const mineOnly = ref(false)
+const creatorFilter = ref('')
 
-const canEditInvites = computed(() => canEditTab('invites'))
+const canCreateSchool = computed(
+  () =>
+    (canEditTab('invites') || canEditTab('organizations')) &&
+    (can('scope.global') || can('scope.invited_orgs'))
+)
+/** Platform roles filter by org creator; regional experts keep the mine-only control. */
+const showCreatorFilter = computed(() => can('scope.global'))
+const showMineFilter = computed(() => can('scope.bound_orgs') && !can('scope.global'))
+const currentUserId = computed(() => {
+  const raw = authStore.user?.id
+  const parsed = raw == null ? Number.NaN : Number(raw)
+  return Number.isFinite(parsed) ? parsed : null
+})
+
+function inviteCreatorId(row: Record<string, unknown>): number | null {
+  if (row.invited_by_user_id == null || row.invited_by_user_id === '') {
+    return null
+  }
+  const parsed = Number(row.invited_by_user_id)
+  return Number.isFinite(parsed) ? parsed : null
+}
+
+function inviteCreatorLabel(row: Record<string, unknown>): string {
+  const name = String(row.invited_by_name ?? '').trim()
+  if (name) {
+    return name
+  }
+  const creatorId = inviteCreatorId(row)
+  return creatorId == null ? '' : `#${creatorId}`
+}
+
+function inviteCreatorDisplay(row: Record<string, unknown>): string {
+  if (inviteCreatorId(row) == null) {
+    return t('admin.invitesFilterUnknownCreator') as string
+  }
+  return inviteCreatorLabel(row)
+}
+
+const creatorOptions = computed((): InviteCreatorOption[] => {
+  const seen = new Map<string, string>()
+  for (const row of organizations.value) {
+    const creatorId = inviteCreatorId(row)
+    if (creatorId == null) {
+      continue
+    }
+    const value = String(creatorId)
+    if (!seen.has(value)) {
+      seen.set(value, inviteCreatorLabel(row))
+    }
+  }
+  return [...seen.entries()]
+    .map(([value, label]) => ({ value, label }))
+    .sort((left, right) => left.label.localeCompare(right.label, 'zh-CN'))
+})
+
+const hasInviteFilters = computed(
+  () =>
+    searchInput.value.trim() !== '' ||
+    nameQuery.value !== '' ||
+    privatizedFilter.value !== '' ||
+    mineOnly.value ||
+    creatorFilter.value !== ''
+)
+const displayedOrganizations = computed(() => {
+  let list = [...organizations.value]
+  if (privatizedFilter.value === 'yes') {
+    list = list.filter((row) => isOrgPrivatized(row))
+  } else if (privatizedFilter.value === 'no') {
+    list = list.filter((row) => !isOrgPrivatized(row))
+  }
+  if (showMineFilter.value && mineOnly.value) {
+    const actorId = currentUserId.value
+    list = list.filter((row) => inviteCreatorId(row) === actorId)
+  }
+  if (showCreatorFilter.value && creatorFilter.value === 'unknown') {
+    list = list.filter((row) => inviteCreatorId(row) == null)
+  } else if (showCreatorFilter.value && creatorFilter.value !== '') {
+    const selectedId = Number(creatorFilter.value)
+    list = list.filter((row) => inviteCreatorId(row) === selectedId)
+  }
+  const needle = nameQuery.value.trim().toLowerCase()
+  if (needle) {
+    list = list.filter((row) => {
+      const name = String(row.name ?? '').toLowerCase()
+      const displayName = String(row.display_name ?? '').toLowerCase()
+      return name.includes(needle) || displayName.includes(needle)
+    })
+  }
+  return list
+})
+
+function applyInviteSearch(): void {
+  nameQuery.value = searchInput.value
+}
+
+function resetInviteFilters(): void {
+  searchInput.value = ''
+  nameQuery.value = ''
+  privatizedFilter.value = ''
+  mineOnly.value = false
+  creatorFilter.value = ''
+}
 
 const orgTableEmptyText = computed(() => {
   if (can('scope.invited_orgs')) {
@@ -159,6 +271,22 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
 <template>
   <div class="admin-schools-tab admin-invite-users-tab">
     <template v-if="showOrgInvites">
+      <div class="admin-schools-top-row">
+        <AdminInviteUsersFilterBar
+          v-model:search-query="searchInput"
+          v-model:privatized-filter="privatizedFilter"
+          v-model:mine-only="mineOnly"
+          v-model:creator-filter="creatorFilter"
+          :can-create="canCreateSchool"
+          :has-reset="hasInviteFilters"
+          :show-mine-filter="showMineFilter"
+          :show-creator-filter="showCreatorFilter"
+          :creator-options="creatorOptions"
+          @query="applyInviteSearch"
+          @reset="resetInviteFilters"
+          @create="openCreateModal"
+        />
+      </div>
       <el-card
         shadow="never"
         class="admin-schools-card"
@@ -177,7 +305,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
 
         <el-table
           v-else
-          :data="organizations"
+          :data="displayedOrganizations"
           row-key="id"
           class="admin-schools-table w-full"
           :empty-text="orgTableEmptyText"
@@ -192,6 +320,19 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
           >
             <template #header>
               <I18nText k="admin.organizationName" />
+            </template>
+          </el-table-column>
+          <el-table-column
+            v-if="showCreatorFilter"
+            min-width="120"
+            show-overflow-tooltip
+            class-name="admin-schools-col-text"
+          >
+            <template #header>
+              <I18nText k="admin.invitesFilterCreator" />
+            </template>
+            <template #default="{ row }">
+              <span class="text-[#2c4467]">{{ inviteCreatorDisplay(row) }}</span>
             </template>
           </el-table-column>
           <el-table-column
@@ -231,7 +372,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
               <I18nText k="admin.schoolMindmateAgentName" />
             </template>
             <template #default="{ row }">
-              <span class="text-stone-700">{{ agentDisplayName(row) }}</span>
+              <span class="text-[#2c4467]">{{ agentDisplayName(row) }}</span>
             </template>
           </el-table-column>
           <el-table-column
@@ -260,7 +401,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
               <I18nText k="admin.tokensUsed" />
             </template>
             <template #default="{ row }">
-              <span class="tabular-nums text-stone-700">
+              <span class="tabular-nums text-[#2c4467]">
                 {{
                   formatNumber((row.token_stats as { total_tokens?: number })?.total_tokens ?? 0)
                 }}
@@ -298,7 +439,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
               <I18nText k="admin.usersCount" />
             </template>
             <template #default="{ row }">
-              <span class="tabular-nums text-stone-700">{{ row.user_count ?? 0 }}</span>
+              <span class="tabular-nums text-[#2c4467]">{{ row.user_count ?? 0 }}</span>
             </template>
           </el-table-column>
           <el-table-column
@@ -310,7 +451,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
               <I18nText k="admin.managerCount" />
             </template>
             <template #default="{ row }">
-              <span class="tabular-nums text-stone-700">{{ row.manager_count ?? 0 }}</span>
+              <span class="tabular-nums text-[#2c4467]">{{ row.manager_count ?? 0 }}</span>
             </template>
           </el-table-column>
           <el-table-column
@@ -322,11 +463,11 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
             </template>
             <template #default="{ row }">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="font-mono text-sm text-stone-800 truncate">
+                <span class="font-mono text-sm text-[#1e3358] truncate">
                   {{ invitationCodeFor(row) || '—' }}
                 </span>
                 <el-button
-                  v-if="canEditInvites && invitationCodeFor(row)"
+                  v-if="invitationCodeFor(row)"
                   type="primary"
                   link
                   size="small"

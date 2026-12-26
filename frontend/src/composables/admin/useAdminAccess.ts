@@ -43,7 +43,9 @@ export function useAdminAccess() {
   })
 
   const isReadOnly = computed(
-    () => authStore.adminCapabilitiesPayload?.read_only ?? authStore.isPlatformBd
+    () =>
+      authStore.adminCapabilitiesPayload?.read_only ??
+      (authStore.isPlatformBd || authStore.isRegionalExpert)
   )
 
   function canEditTab(tabKey: string): boolean {

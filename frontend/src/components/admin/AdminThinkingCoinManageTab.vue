@@ -58,10 +58,10 @@ function setOverviewView(view: ThinkingCoinOverviewView): void {
     class="tc-overview space-y-6"
   >
     <div>
-      <h2 class="mb-1 text-base font-semibold text-gray-900">
+      <h2 class="mb-1 text-base font-semibold text-[#1e3358]">
         <I18nText k="thinkingCoins.admin.navDashboard" />
       </h2>
-      <p class="text-sm text-gray-500">
+      <p class="text-sm text-[#7a8ca6]">
         <I18nText k="thinkingCoins.admin.overviewLead" />
       </p>
     </div>
@@ -103,7 +103,7 @@ function setOverviewView(view: ThinkingCoinOverviewView): void {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 600;
-  color: #1c1917;
+  color: #1e3358;
 }
 
 .tc-admin-head p {
@@ -111,6 +111,6 @@ function setOverviewView(view: ThinkingCoinOverviewView): void {
   max-width: 40rem;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #78716c;
+  color: #7a8ca6;
 }
 </style>

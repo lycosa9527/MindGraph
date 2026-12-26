@@ -26,6 +26,7 @@ import {
   libraryExportSuccessKey,
 } from '@/utils/exportSavedDiagram'
 import type { LibraryFolderStyle } from '@/utils/libraryFolderStyle'
+import { diagramInMyLibrary } from '@/utils/libraryMembership'
 import { notifyCanvasExportDelivered } from '@/utils/notifyCanvasExportDelivered'
 
 export function useMyLibraryDiagramPane(
@@ -99,6 +100,7 @@ export function useMyLibraryDiagramPane(
 
   function diagramVisible(diagram: SavedDiagram): boolean {
     return (
+      diagramInMyLibrary(diagram) &&
       diagramMatchesSheetKind(diagram) &&
       matchesSearchQuery(diagramHaystack(diagram), searchQuery())
     )
@@ -137,7 +139,9 @@ export function useMyLibraryDiagramPane(
     formatDiagramCountLabel(savedDiagramsStore.savedDiagramCount, savedDiagramsStore.maxDiagrams)
   )
   const hasContent = computed(
-    () => savedDiagramsStore.diagrams.length > 0 || savedDiagramsStore.folders.length > 0
+    () =>
+      savedDiagramsStore.diagrams.some((diagram) => diagramInMyLibrary(diagram)) ||
+      savedDiagramsStore.folders.length > 0
   )
 
   onMounted(() => {

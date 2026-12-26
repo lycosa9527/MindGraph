@@ -318,7 +318,12 @@ run_backend() {
     tests/test_learning_space_images.py \
     tests/test_learning_space_rls.py \
     tests/auth/test_admin_scope.py \
+    tests/auth/test_expert_invite_scope.py \
+    tests/auth/test_expert_school_binding.py \
     tests/auth/test_admin_capabilities_frontend_sync.py \
+    tests/test_org_city.py \
+    tests/test_library_conversation_clip.py \
+    tests/test_diagram_library_saved_flag.py \
     tests/test_auth_login_hero.py \
     tests/test_auth_login_video.py \
     tests/test_cos_env_prefix.py \
@@ -505,7 +510,7 @@ run_frontend() {
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
     tests/mindmateWelcomeLayout.spec.ts \
     tests/mindmateHomeModeSwitch.spec.ts tests/recentHistory.spec.ts tests/sidebarNavIconMotion.spec.ts \
-    tests/myResourceLibrary.spec.ts tests/libraryCourseResources.spec.ts tests/courseResourceFolderPack.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
+    tests/myResourceLibrary.spec.ts tests/libraryMembership.spec.ts tests/saveMindmateClipToLibrary.spec.ts tests/saveMindmateReplyToLibrary.spec.ts tests/mindmateSharePairs.spec.ts tests/mindmateHiddenMessages.spec.ts tests/myLibraryListTime.spec.ts tests/mindMateStoreConversationRoute.spec.ts tests/orgPrivatization.spec.ts tests/persistWorksheetLibrarySave.spec.ts tests/adminCapabilities.spec.ts tests/libraryCourseResources.spec.ts tests/courseResourceFolderPack.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
     tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \
     tests/libraryDiagramCopy.spec.ts tests/savedDiagramsDuplicate.spec.ts tests/displayedNodeFontSize.spec.ts \
     tests/teacherBootPage.spec.ts \

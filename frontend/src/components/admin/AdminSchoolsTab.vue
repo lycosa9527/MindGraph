@@ -7,7 +7,11 @@ import { computed, ref } from 'vue'
 
 import { Edit, Loading } from '@element-plus/icons-vue'
 
+import { Building2, Handshake } from '@lucide/vue'
+
 import mindmateAvatarMd from '@/assets/mindmate-avatar-md.png'
+import AdminSchoolsFilterBar from '@/components/admin/AdminSchoolsFilterBar.vue'
+import AdminSchoolsKpiCard from '@/components/admin/AdminSchoolsKpiCard.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
@@ -16,11 +20,12 @@ import {
   resolveSchoolMindmateAgentName,
   resolveSchoolMindmateAvatarUrl,
 } from '@/composables/mindmate/useMindMateBranding'
-import { useAdminOrganizations } from '@/composables/queries'
+import { fetchAdminOrganizationInvitationCode, useAdminOrganizations } from '@/composables/queries'
 import '@/styles/admin-schools-swiss.css'
 import { formatStorageBytes } from '@/utils/formatStorageBytes'
-import { isOrgPrivatized } from '@/utils/orgPrivatization'
+import { isOrgPrivatized, isPrivatizedPartnerOrg } from '@/utils/orgPrivatization'
 
+import AdminPrivatizedSchoolsDialog from './AdminPrivatizedSchoolsDialog.vue'
 import AdminSchoolCreateDialog from './AdminSchoolCreateDialog.vue'
 import AdminSchoolShareDialog from './AdminSchoolShareDialog.vue'
 import AdminTrendChartModal from './AdminTrendChartModal.vue'
@@ -44,14 +49,20 @@ const { on: onAdminEvent } = useAdminEventBus('AdminSchoolsTab')
 const dateLocale = computed(() => (isZh.value ? 'zh-CN' : 'en-US'))
 
 const canEditOrganizations = computed(() => can('tab.organizations.edit'))
+const canEditExpertBindings = computed(
+  () => can('scope.global') && (can('tab.organizations.edit') || can('tab.users.view'))
+)
 /** Experts (invited-org scope, no global): usage / teachers / activity only. */
 const schoolDialogMode = computed<'manage' | 'insights'>(() =>
-  can('scope.invited_orgs') && !can('scope.global') ? 'insights' : 'manage'
+  (can('scope.invited_orgs') || can('scope.bound_orgs')) && !can('scope.global')
+    ? 'insights'
+    : 'manage'
 )
 const canCreateSchool = computed(
   () =>
     (can('tab.invites.edit') || can('tab.organizations.edit')) &&
-    (can('scope.global') || can('scope.invited_orgs'))
+    (can('scope.global') || can('scope.invited_orgs')) &&
+    !(can('scope.bound_orgs') && !can('scope.global'))
 )
 
 const organizationsQuery = useAdminOrganizations()
@@ -64,15 +75,21 @@ const createModalVisible = ref(false)
 const shareModalVisible = ref(false)
 const shareInvitationCode = ref('')
 const shareOrganizationName = ref('')
+const privatizedListVisible = ref(false)
+const orgCount = computed(() => schools.value.length)
+const privatizedSchools = computed(() => schools.value.filter((row) => isPrivatizedPartnerOrg(row)))
+const privatizedOrgCount = computed(() => privatizedSchools.value.length)
 
 const orgTableEmptyText = computed(() => {
-  if (can('scope.invited_orgs') && !can('scope.global')) {
+  if ((can('scope.invited_orgs') || can('scope.bound_orgs')) && !can('scope.global')) {
     return t('admin.inviteOrgsEmpty')
   }
   return t('admin.noData')
 })
+const searchInput = ref('')
 const {
   privatizedFilter,
+  nameQuery,
   tokenSortOrder,
   expiresAtSortOrder,
   userCountSortOrder,
@@ -93,6 +110,7 @@ const {
   resourceUsageSortAriaSort,
   displayedSchools,
   setPrivatizedFilter,
+  setNameQuery,
   cycleTokenSort,
   cycleExpiresAtSort,
   cycleUserCountSort,
@@ -100,6 +118,7 @@ const {
   cycleResourceUsageSort,
 } = useAdminSchoolsTableView(schools, t, dateLocale)
 const trendModalVisible = ref(false)
+const trendOrgInvitationCode = ref('')
 const trendOrg = ref<{
   name: string
   id?: number
@@ -109,6 +128,8 @@ const trendOrg = ref<{
   user_count?: number
   expires_at?: string | null
   school_tier?: string | null
+  city?: string | null
+  city_inferred?: boolean
   extra_member_seats?: number
   custom_llm_api_type?: string | null
   custom_llm_base_url?: string | null
@@ -129,6 +150,15 @@ const trendOrg = ref<{
   initial_tab?: 'usage' | 'teachers' | 'activity' | 'general'
   initial_trend_period?: 'today' | 'week' | 'month' | 'total'
 } | null>(null)
+
+function regionalAdminLabel(row: Record<string, unknown>): string {
+  const names = row.regional_admin_names
+  if (!Array.isArray(names)) {
+    return '—'
+  }
+  const labels = names.map((name) => String(name ?? '').trim()).filter((name) => name !== '')
+  return labels.length > 0 ? labels.join('、') : '—'
+}
 
 function agentDisplayName(row: Record<string, unknown>): string {
   const customName = resolveSchoolMindmateAgentName(
@@ -173,6 +203,8 @@ function openTrendModal(
     user_count: (row.user_count as number) ?? 0,
     expires_at: row.expires_at as string | null | undefined,
     school_tier: row.school_tier as string | null | undefined,
+    city: (row.city as string | null | undefined) ?? null,
+    city_inferred: row.city_inferred === true,
     extra_member_seats: (row.extra_member_seats as number | undefined) ?? 0,
     custom_llm_api_type: row.custom_llm_api_type as string | null | undefined,
     custom_llm_base_url: row.custom_llm_base_url as string | null | undefined,
@@ -195,6 +227,24 @@ function openTrendModal(
     initial_trend_period: initialTrendPeriod,
   }
   trendModalVisible.value = true
+  void loadTrendOrgInvitationCode(row.id as number | undefined)
+}
+
+async function loadTrendOrgInvitationCode(orgId: number | undefined): Promise<void> {
+  trendOrgInvitationCode.value = ''
+  if (orgId == null) {
+    return
+  }
+  try {
+    const payload = await fetchAdminOrganizationInvitationCode(orgId)
+    if (trendOrg.value?.id === orgId) {
+      trendOrgInvitationCode.value = String(payload.invitation_code ?? '').trim()
+    }
+  } catch {
+    if (trendOrg.value?.id === orgId) {
+      trendOrgInvitationCode.value = ''
+    }
+  }
 }
 
 function formatNumber(num: number): string {
@@ -220,6 +270,8 @@ function syncTrendOrgFromSchools() {
       user_count: (updated.user_count as number) ?? 0,
       expires_at: updated.expires_at as string | null | undefined,
       school_tier: updated.school_tier as string | null | undefined,
+      city: (updated.city as string | null | undefined) ?? null,
+      city_inferred: updated.city_inferred === true,
       extra_member_seats: (updated.extra_member_seats as number | undefined) ?? 0,
       dify_api_base_url: updated.dify_api_base_url as string | null | undefined,
       dify_api_key_masked: updated.dify_api_key_masked as string | null | undefined,
@@ -257,6 +309,29 @@ function openCreateModal(): void {
   createModalVisible.value = true
 }
 
+function openPrivatizedList(): void {
+  privatizedListVisible.value = true
+}
+
+const hasOrgFilters = computed(
+  () => searchInput.value.trim() !== '' || nameQuery.value !== '' || privatizedFilter.value !== ''
+)
+
+function applyOrgSearch(): void {
+  setNameQuery(searchInput.value)
+}
+
+function resetOrgFilters(): void {
+  searchInput.value = ''
+  setNameQuery('')
+  setPrivatizedFilter('')
+}
+
+function onPrivatizedOrgOpen(row: Record<string, unknown>): void {
+  privatizedListVisible.value = false
+  openTrendModal(row, 'usage')
+}
+
 function openShareModalWithCode(code: string, orgName = ''): void {
   shareInvitationCode.value = code
   shareOrganizationName.value = orgName
@@ -287,6 +362,35 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
 
 <template>
   <div class="admin-schools-tab">
+    <div class="admin-schools-top-row">
+      <div class="admin-schools-kpi-row">
+        <AdminSchoolsKpiCard
+          title-key="admin.orgCountKpi"
+          :value="orgCount"
+          :icon="Building2"
+          tone="org"
+        />
+        <AdminSchoolsKpiCard
+          title-key="admin.orgPrivatizedCountKpi"
+          :value="privatizedOrgCount"
+          :icon="Handshake"
+          tone="privatized"
+          clickable
+          :aria-label="t('admin.orgPrivatizedCountHint')"
+          @click="openPrivatizedList"
+        />
+      </div>
+      <AdminSchoolsFilterBar
+        v-model:search-query="searchInput"
+        v-model:privatized-filter="privatizedFilter"
+        :can-create="canCreateSchool"
+        :has-reset="hasOrgFilters"
+        @query="applyOrgSearch"
+        @reset="resetOrgFilters"
+        @create="openCreateModal"
+      />
+    </div>
+
     <el-card
       shadow="never"
       class="admin-schools-card"
@@ -393,7 +497,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
             <I18nText k="admin.schoolMindmateAgentName" />
           </template>
           <template #default="{ row }">
-            <span class="text-stone-700">{{ agentDisplayName(row) }}</span>
+            <span class="text-[#2c4467]">{{ agentDisplayName(row) }}</span>
           </template>
         </el-table-column>
         <el-table-column
@@ -501,8 +605,8 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
               class="tabular-nums"
               :class="
                 expiresAtDatePart(row.expires_at as string | null | undefined)
-                  ? 'text-stone-700'
-                  : 'text-stone-400'
+                  ? 'text-[#2c4467]'
+                  : 'text-[#8a9ab5]'
               "
             >
               {{ expiresAtLabel(row) }}
@@ -533,7 +637,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
             </button>
           </template>
           <template #default="{ row }">
-            <span class="tabular-nums text-stone-700">{{ userCountTotal(row) }}</span>
+            <span class="tabular-nums text-[#2c4467]">{{ userCountTotal(row) }}</span>
           </template>
         </el-table-column>
         <el-table-column
@@ -562,7 +666,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
             </button>
           </template>
           <template #default="{ row }">
-            <span class="tabular-nums text-stone-700">{{ managerCountTotal(row) }}</span>
+            <span class="tabular-nums text-[#2c4467]">{{ managerCountTotal(row) }}</span>
           </template>
         </el-table-column>
         <el-table-column
@@ -591,7 +695,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
             </button>
           </template>
           <template #default="{ row }">
-            <span class="tabular-nums text-stone-700">{{
+            <span class="tabular-nums text-[#2c4467]">{{
               formatStorageBytes(resourceUsageTotal(row))
             }}</span>
           </template>
@@ -607,7 +711,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
           </template>
           <template #default="{ row }">
             <el-button
-              v-if="canEditOrganizations"
+              v-if="canEditOrganizations || canEditExpertBindings"
               type="primary"
               plain
               size="small"
@@ -619,6 +723,21 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
             </el-button>
           </template>
         </el-table-column>
+        <el-table-column
+          min-width="120"
+          fixed="right"
+          align="center"
+          header-align="center"
+          show-overflow-tooltip
+          class-name="admin-schools-col-text"
+        >
+          <template #header>
+            <I18nText k="admin.orgRegionalAdmin" />
+          </template>
+          <template #default="{ row }">
+            <span class="text-[#2c4467]">{{ regionalAdminLabel(row) }}</span>
+          </template>
+        </el-table-column>
       </el-table>
     </el-card>
 
@@ -628,12 +747,15 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
       :school-dialog-mode="schoolDialogMode"
       :org-name="trendOrg?.name"
       :org-id="trendOrg?.id"
+      :org-invitation-code="trendOrgInvitationCode"
       :org-display-name="trendOrg?.display_name"
       :org-public-subdomain="trendOrg?.public_subdomain"
       :org-is-active="trendOrg?.is_active"
       :org-user-count="trendOrg?.user_count ?? 0"
       :org-expires-at="trendOrg?.expires_at"
       :org-school-tier="trendOrg?.school_tier"
+      :org-city="trendOrg?.city"
+      :org-city-inferred="trendOrg?.city_inferred === true"
       :org-extra-member-seats="trendOrg?.extra_member_seats ?? 0"
       :org-custom-llm-api-type="trendOrg?.custom_llm_api_type"
       :org-custom-llm-base-url="trendOrg?.custom_llm_base_url"
@@ -655,6 +777,12 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
       :initial-trend-period="trendOrg?.initial_trend_period ?? 'week'"
       :read-only="!canEditOrganizations"
       @refresh="() => loadSchools({ silent: true })"
+    />
+
+    <AdminPrivatizedSchoolsDialog
+      v-model="privatizedListVisible"
+      :schools="privatizedSchools"
+      @open-org="onPrivatizedOrgOpen"
     />
 
     <AdminSchoolCreateDialog

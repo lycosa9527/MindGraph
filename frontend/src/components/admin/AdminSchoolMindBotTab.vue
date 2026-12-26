@@ -172,7 +172,7 @@ defineExpose({
 <template>
   <div
     v-if="mindbotUnavailable"
-    class="text-sm text-gray-600 dark:text-gray-400 py-4"
+    class="text-sm text-[#4c6285] dark:text-[#8a9ab5] py-4"
   >
     <I18nText k="admin.feature.mindbotHint" />
   </div>

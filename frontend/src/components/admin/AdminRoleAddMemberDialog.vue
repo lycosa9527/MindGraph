@@ -74,7 +74,7 @@ watch(visible, async (open) => {
   >
     <div class="space-y-4">
       <label
-        class="block text-xs font-medium text-stone-500 tracking-wide mb-2"
+        class="block text-xs font-medium text-[#7a8ca6] tracking-wide mb-2"
         for="role-add-member-search"
       >
         <I18nText k="admin.searchUserByNameOrPhone" />
@@ -167,7 +167,7 @@ watch(visible, async (open) => {
   left: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #a8a29e;
+  color: #8a9ab5;
   pointer-events: none;
 }
 
@@ -176,8 +176,8 @@ watch(visible, async (open) => {
   padding: 0.75rem 1rem 0.75rem 2.75rem;
   border: 0;
   border-radius: 0.5rem;
-  background: #fafaf9;
-  color: #1c1917;
+  background: #f5f9fe;
+  color: #1e3358;
   font-size: 0.9375rem;
   transition:
     background-color 0.15s ease,
@@ -185,13 +185,13 @@ watch(visible, async (open) => {
 }
 
 .admin-role-add-modal__input::placeholder {
-  color: #a8a29e;
+  color: #8a9ab5;
 }
 
 .admin-role-add-modal__input:focus {
   outline: none;
   background: #fff;
-  box-shadow: 0 0 0 2px #1c1917;
+  box-shadow: 0 0 0 2px #1b6be3;
 }
 
 .admin-role-add-modal__empty {
@@ -201,7 +201,7 @@ watch(visible, async (open) => {
   justify-content: center;
   gap: 0.5rem;
   padding: 2.5rem 1rem;
-  color: #78716c;
+  color: #7a8ca6;
   font-size: 0.875rem;
 }
 
@@ -214,7 +214,7 @@ watch(visible, async (open) => {
   padding: 1.5rem 0.5rem;
   text-align: center;
   font-size: 0.8125rem;
-  color: #78716c;
+  color: #7a8ca6;
   line-height: 1.5;
 }
 
@@ -235,30 +235,30 @@ watch(visible, async (open) => {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.875rem 1rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.75rem;
-  background: #fafaf9;
+  background: #f5f9fe;
   transition:
     border-color 0.15s ease,
     background-color 0.15s ease;
 }
 
 .admin-role-add-modal__row:hover {
-  border-color: #d6d3d1;
-  background: #f5f5f4;
+  border-color: #d6e5f7;
+  background: #eaf2fe;
 }
 
 .admin-role-add-modal__name {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #1c1917;
+  color: #1e3358;
 }
 
 .admin-role-add-modal__meta {
   margin: 0.25rem 0 0;
   font-size: 0.75rem;
-  color: #78716c;
+  color: #7a8ca6;
 }
 
 .admin-role-add-modal__grant {

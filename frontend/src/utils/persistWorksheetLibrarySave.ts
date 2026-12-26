@@ -1,5 +1,6 @@
 /**
- * After a learning-sheet export, keep the PDF and DOCX copies in My library.
+ * After a learning-sheet export, keep copies in My library.
+ * Library-only save stores the PDF; a worksheet export stores PDF and DOCX.
  */
 import type { CanvasExportOptions } from '@/config/canvasExportOptions'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
@@ -46,7 +47,14 @@ export async function persistWorksheetLibrarySave(
   if (files.length === 0) {
     return 'failed'
   }
-  if (options?.worksheetText && !hasPdfAndDocx(files)) {
+  if (
+    worksheetLibrarySaveMode(options) === 'also' &&
+    options?.worksheetText &&
+    !hasPdfAndDocx(files)
+  ) {
+    return 'failed'
+  }
+  if (options?.librarySave === 'only' && !files[0]?.filename.toLowerCase().endsWith('.pdf')) {
     return 'failed'
   }
   const savedDiagramsStore = useSavedDiagramsStore()

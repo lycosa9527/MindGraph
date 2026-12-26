@@ -40,7 +40,7 @@ from utils.auth import (
     can_moderate_workshop_channel,
     is_admin,
     is_admin_or_manager,
-    is_expert,
+    is_bound_school_account,
     is_manager,
 )
 
@@ -79,7 +79,7 @@ async def resolve_social_org_id(
     home = current_user.organization_id
     if home is not None and (requested_org_id is None or requested_org_id == home):
         return int(home)
-    if is_expert(current_user):
+    if is_bound_school_account(current_user):
         bound = await list_bound_org_ids(db, int(current_user.id))
         if requested_org_id is not None and requested_org_id in bound:
             return requested_org_id
@@ -106,7 +106,7 @@ async def presence_org_ids_for_user(
     org_ids: list[int] = []
     if effective is not None:
         org_ids.append(effective)
-    if is_expert(current_user):
+    if is_bound_school_account(current_user):
         for org_id in await list_bound_org_ids(db, int(current_user.id)):
             if org_id not in org_ids:
                 org_ids.append(org_id)
@@ -155,7 +155,7 @@ async def access_channel(
     bound_expert = (
         not same_school
         and channel.organization_id is not None
-        and is_expert(current_user)
+        and is_bound_school_account(current_user)
         and await user_is_bound_to_org(db, int(current_user.id), int(channel.organization_id))
     )
     if not same_school and not bound_expert and not is_admin(current_user):

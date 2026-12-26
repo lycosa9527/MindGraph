@@ -4,6 +4,8 @@ import {
   buildPrivatizedColumnFilters,
   filterOrgByPrivatized,
   isOrgPrivatized,
+  isPlatformOrganization,
+  isPrivatizedPartnerOrg,
 } from '@/utils/orgPrivatization'
 
 describe('isOrgPrivatized', () => {
@@ -26,6 +28,27 @@ describe('isOrgPrivatized', () => {
     expect(isOrgPrivatized({ school_tier: 'lite' })).toBe(true)
     expect(isOrgPrivatized({ school_tier: 'standard' })).toBe(true)
     expect(isOrgPrivatized({ school_tier: 'professional' })).toBe(true)
+  })
+})
+
+describe('isPrivatizedPartnerOrg', () => {
+  it('excludes the platform organization from privatized partner counts', () => {
+    expect(isPlatformOrganization({ name: '思源智教' })).toBe(true)
+    expect(
+      isPrivatizedPartnerOrg({
+        name: '思源智教',
+        display_name: '北师大思维训练中心',
+        is_privatized: true,
+        school_tier: 'professional',
+      })
+    ).toBe(false)
+    expect(
+      isPrivatizedPartnerOrg({
+        name: '北京市八一学校',
+        is_privatized: true,
+        school_tier: 'professional',
+      })
+    ).toBe(true)
   })
 })
 

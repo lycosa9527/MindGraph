@@ -416,7 +416,7 @@ onMounted(() => {
         </div>
       </template>
 
-      <p class="text-gray-500 text-sm mb-4"><I18nText k="admin.database.pgExportImportDesc" /></p>
+      <p class="text-[#7a8ca6] text-sm mb-4"><I18nText k="admin.database.pgExportImportDesc" /></p>
 
       <template v-if="scanResult && scanResult.pg_dumps.length > 0">
         <el-table
@@ -477,7 +477,7 @@ onMounted(() => {
 
       <div
         v-else-if="scanResult"
-        class="text-gray-400 text-sm py-4 text-center"
+        class="text-[#8a9ab5] text-sm py-4 text-center"
       >
         <I18nText k="admin.database.noDumpFiles" />
       </div>
@@ -515,7 +515,7 @@ onMounted(() => {
 
         <div
           v-if="pgDumpAnalysis.skipped_tables.length > 0"
-          class="text-sm text-gray-500 mb-3"
+          class="text-sm text-[#7a8ca6] mb-3"
         >
           <I18nText k="admin.database.pgSkippedTables" />:
           <span class="font-mono">{{ pgDumpAnalysis.skipped_tables.join(', ') }}</span>
@@ -637,7 +637,7 @@ onMounted(() => {
 
         <p
           v-if="pgDumpMergeResult.stats_recomputed_users"
-          class="text-sm text-gray-600 mb-3"
+          class="text-sm text-[#4c6285] mb-3"
         >
           <I18nText k="admin.database.pgStatsRecomputed" />:
           {{ pgDumpMergeResult.stats_recomputed_users }}
@@ -703,7 +703,7 @@ onMounted(() => {
         </div>
       </template>
 
-      <p class="text-gray-500 text-sm mb-4"><I18nText k="admin.database.orphanCleanupDesc" /></p>
+      <p class="text-[#7a8ca6] text-sm mb-4"><I18nText k="admin.database.orphanCleanupDesc" /></p>
 
       <template v-if="orphans !== null">
         <div
@@ -720,11 +720,11 @@ onMounted(() => {
               :key="label"
               class="text-sm flex justify-between max-w-md"
             >
-              <span class="text-gray-600">{{ label }}</span>
+              <span class="text-[#4c6285]">{{ label }}</span>
               <span class="font-mono text-orange-600">{{ count }}</span>
             </div>
           </div>
-          <div class="text-sm text-gray-500 mb-3">
+          <div class="text-sm text-[#7a8ca6] mb-3">
             <I18nText k="admin.database.totalOrphans" />:
             <strong class="text-orange-600">{{ totalOrphans }}</strong>
           </div>

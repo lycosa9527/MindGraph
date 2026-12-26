@@ -248,6 +248,6 @@ async function onClose(row: SchoolSeminarRow): Promise<void> {
   max-width: 42rem;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #57534e;
+  color: #4c6285;
 }
 </style>

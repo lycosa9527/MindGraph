@@ -31,7 +31,7 @@ from services.online_collab.lifecycle.online_collab_visibility_helpers import (
 )
 from services.redis.redis_async_client import get_async_redis
 from services.utils.error_types import REDIS_ERRORS
-from utils.auth.roles import is_expert
+from utils.auth.roles import is_bound_school_account
 from utils.db.session_open import system_rls_session, user_rls_session
 
 logger = logging.getLogger(__name__)
@@ -168,7 +168,7 @@ async def resolve_viewer_org_id(
     async with user_rls_session(user_id) as probe:
         viewer = (await probe.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
         if not viewer or viewer.organization_id is None:
-            if viewer is not None and is_expert(viewer):
+            if viewer is not None and is_bound_school_account(viewer):
                 bound = await list_bound_org_ids(probe, int(viewer.id))
                 if bound:
                     return bound[0]
@@ -386,7 +386,7 @@ async def viewer_seminar_org_ids(user_id: int, organization_id: Optional[int]) -
         org_ids: List[int] = []
         if viewer.organization_id is not None:
             org_ids.append(int(viewer.organization_id))
-        if is_expert(viewer):
+        if is_bound_school_account(viewer):
             for bound_org_id in await list_bound_org_ids(probe, int(viewer.id)):
                 if bound_org_id not in org_ids:
                     org_ids.append(bound_org_id)

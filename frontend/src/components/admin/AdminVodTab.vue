@@ -294,7 +294,7 @@ onMounted(() => {
 }
 .vod-search,
 .vod-select {
-  border: 1px solid #d6d3d1;
+  border: 1px solid #d6e5f7;
   border-radius: 0.375rem;
   padding: 0.4rem 0.6rem;
 }
@@ -308,15 +308,16 @@ onMounted(() => {
   padding: 0.4rem 0.85rem;
 }
 .vod-ghost {
-  background: #f5f5f4;
-  color: #44403c;
+  background: #eaf2fe;
+  color: #2c4467;
 }
 .vod-primary {
-  background: #1c1917;
+  background: linear-gradient(90deg, #247aeb 0%, #47adfa 100%);
   color: #fff;
+  box-shadow: 0 4px 10px rgb(38 115 217 / 0.25);
 }
 .vod-hint {
-  color: #78716c;
+  color: #7a8ca6;
   font-size: 0.875rem;
 }
 .vod-pager {

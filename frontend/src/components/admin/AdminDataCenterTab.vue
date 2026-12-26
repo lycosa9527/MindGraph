@@ -107,7 +107,7 @@ const dashboardSection = computed((): 'operations' | 'usage' => {
 
     <div
       v-else
-      class="text-center py-16 text-gray-500"
+      class="text-center py-16 text-[#7a8ca6]"
     >
       <I18nText k="admin.schoolDashboardNoOrg" />
     </div>

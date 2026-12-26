@@ -539,27 +539,27 @@ onBeforeUnmount(() => {
   gap: 0.35rem;
   height: 2rem;
   padding: 0 0.7rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 999px;
   background: #fff;
-  color: #57534e;
+  color: #4c6285;
   font-size: 0.8125rem;
   cursor: pointer;
 }
 
 .tc-chip span {
-  color: #a8a29e;
+  color: #8a9ab5;
   font-variant-numeric: tabular-nums;
 }
 
 .tc-chip.is-on {
-  border-color: #1c1917;
-  background: #1c1917;
+  border-color: #1b6be3;
+  background: #1b6be3;
   color: #fff;
 }
 
 .tc-chip.is-on span {
-  color: #d6d3d1;
+  color: #d6e5f7;
 }
 
 .tc-filters label {
@@ -567,7 +567,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 0.3rem;
   font-size: 0.75rem;
-  color: #57534e;
+  color: #4c6285;
 }
 
 .tc-search {
@@ -578,10 +578,10 @@ onBeforeUnmount(() => {
 .tc-filters input {
   height: 2.25rem;
   padding: 0 0.7rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.55rem;
   background: #fff;
-  color: #1c1917;
+  color: #1e3358;
   font-size: 0.875rem;
 }
 
@@ -589,7 +589,7 @@ onBeforeUnmount(() => {
 .tc-orders-state {
   margin: 0.85rem 0 0;
   font-size: 0.8125rem;
-  color: #78716c;
+  color: #7a8ca6;
 }
 
 .tc-orders-state.is-error {
@@ -599,7 +599,7 @@ onBeforeUnmount(() => {
 .tc-orders-table {
   margin-top: 0.75rem;
   overflow-x: auto;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.9rem;
   background: #fff;
 }
@@ -614,7 +614,7 @@ th,
 td {
   padding: 0.65rem 0.75rem;
   text-align: left;
-  border-bottom: 1px solid #f5f5f4;
+  border-bottom: 1px solid #eaf2fe;
   white-space: nowrap;
   vertical-align: top;
 }
@@ -622,8 +622,8 @@ td {
 th {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #78716c;
-  background: #fafaf9;
+  color: #7a8ca6;
+  background: #f5f9fe;
 }
 
 .th-label {
@@ -642,7 +642,7 @@ th {
   border: 0;
   border-radius: 0.3rem;
   background: transparent;
-  color: #a8a29e;
+  color: #8a9ab5;
   opacity: 0;
   cursor: pointer;
 }
@@ -655,8 +655,8 @@ th:hover .th-filter-btn,
 
 .th-filter-btn.is-on,
 .th-filter-btn.is-open {
-  color: #1c1917;
-  background: #e7e5e4;
+  color: #1e3358;
+  background: #e3edfa;
 }
 
 .th-popover {
@@ -664,7 +664,7 @@ th:hover .th-filter-btn,
   z-index: 40;
   min-width: 168px;
   padding: 0.3rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.65rem;
   background: #fff;
   box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
@@ -680,7 +680,7 @@ th:hover .th-filter-btn,
   border: 0;
   border-radius: 0.4rem;
   background: transparent;
-  color: #1c1917;
+  color: #1e3358;
   font-size: 0.8125rem;
   text-align: left;
   cursor: pointer;
@@ -688,7 +688,7 @@ th:hover .th-filter-btn,
 
 .th-menu-item:hover,
 .th-menu-item.is-current {
-  background: #f5f5f4;
+  background: #eaf2fe;
 }
 
 .th-filter {
@@ -696,10 +696,10 @@ th:hover .th-filter-btn,
   width: 100%;
   height: 2rem;
   padding: 0 0.45rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.4rem;
   background: #fff;
-  color: #1c1917;
+  color: #1e3358;
   font-size: 0.8125rem;
   font-weight: 400;
 }
@@ -710,7 +710,7 @@ th:hover .th-filter-btn,
 
 .is-sub {
   margin-top: 0.1rem;
-  color: #a8a29e;
+  color: #8a9ab5;
   font-size: 0.75rem;
 }
 
@@ -719,8 +719,8 @@ th:hover .th-filter-btn,
   margin-left: 0.35rem;
   padding: 0.05rem 0.4rem;
   border-radius: 999px;
-  background: #f5f5f4;
-  color: #78716c;
+  background: #eaf2fe;
+  color: #7a8ca6;
   font-size: 0.6875rem;
 }
 
@@ -734,8 +734,8 @@ th:hover .th-filter-btn,
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   font-size: 0.75rem;
-  background: #f5f5f4;
-  color: #57534e;
+  background: #eaf2fe;
+  color: #4c6285;
 }
 
 .tc-status.is-paid {
@@ -752,7 +752,7 @@ th:hover .th-filter-btn,
   padding: 0;
   border: 0;
   background: transparent;
-  color: #44403c;
+  color: #2c4467;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.75rem;
   cursor: pointer;
@@ -764,13 +764,13 @@ th:hover .th-filter-btn,
   gap: 0.75rem;
   margin-top: 0.85rem;
   font-size: 0.8125rem;
-  color: #57534e;
+  color: #4c6285;
 }
 
 .tc-pager button {
   height: 2rem;
   padding: 0 0.75rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 999px;
   background: #fff;
   cursor: pointer;

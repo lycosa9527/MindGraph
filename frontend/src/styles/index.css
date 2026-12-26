@@ -6,7 +6,9 @@
 @import './admin-swiss-palette.css';
 @import './admin-swiss-stat-cards.css';
 @import './admin-swiss-school-select-popper.css';
+@import './admin-users-school-select-popper.css';
 @import './admin-mindbot-swiss-select-popper.css';
+@import './admin-org-coop-cockpit.css';
 @import './mind-map-side-rail-panel.css';
 @import './auth-captcha.css';
 @import './mindmate-poke.css';

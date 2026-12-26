@@ -138,7 +138,7 @@ watch(
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8125rem;
-  color: #57534e;
+  color: #4c6285;
 }
 
 .school-activity-tab__error {
@@ -151,7 +151,7 @@ watch(
   margin: 0 0 0.75rem;
   font-size: 1rem;
   font-weight: 600;
-  color: #1c1917;
+  color: #1e3358;
 }
 
 .school-activity-tab :deep(.school-activity-section__grid) {

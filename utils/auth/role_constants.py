@@ -1,7 +1,7 @@
 """
 User role constants and capability scaffolding for MindGraph.
 
-Seven canonical account roles across platform (B2B ops), school org (B2B),
+Canonical account roles across platform (B2B ops), school org (B2B),
 and personal consumer (B2C) tiers. Detailed enforcement of invite codes,
 AI quotas, and tiered entitlements is deferred to later phases.
 
@@ -16,6 +16,7 @@ from typing import Final
 ROLE_SUPERADMIN: Final[str] = "superadmin"
 ROLE_PLATFORM_BD: Final[str] = "platform_bd"
 ROLE_EXPERT: Final[str] = "expert"
+ROLE_REGIONAL_EXPERT: Final[str] = "regional_expert"
 ROLE_SCHOOL_ADMIN: Final[str] = "school_admin"
 ROLE_TEACHER: Final[str] = "teacher"
 ROLE_STUDENT: Final[str] = "student"
@@ -32,6 +33,7 @@ ALL_USER_ROLES: frozenset[str] = frozenset(
         ROLE_SUPERADMIN,
         ROLE_PLATFORM_BD,
         ROLE_EXPERT,
+        ROLE_REGIONAL_EXPERT,
         ROLE_SCHOOL_ADMIN,
         ROLE_TEACHER,
         ROLE_STUDENT,
@@ -42,7 +44,10 @@ ALL_USER_ROLES: frozenset[str] = frozenset(
 
 VALID_ASSIGNABLE_ROLES: frozenset[str] = ALL_USER_ROLES
 
-PLATFORM_LEVEL_ROLES: frozenset[str] = frozenset({ROLE_SUPERADMIN, ROLE_PLATFORM_BD, ROLE_EXPERT})
+PLATFORM_LEVEL_ROLES: frozenset[str] = frozenset({ROLE_SUPERADMIN, ROLE_PLATFORM_BD, ROLE_EXPERT, ROLE_REGIONAL_EXPERT})
+
+# Experts and regional experts may be bound to schools without joining as members.
+BOUND_SCHOOL_ROLES: frozenset[str] = frozenset({ROLE_EXPERT, ROLE_REGIONAL_EXPERT})
 
 B2B_ORG_ROLES: frozenset[str] = frozenset({ROLE_SCHOOL_ADMIN, ROLE_TEACHER})
 

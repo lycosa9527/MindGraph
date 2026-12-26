@@ -32,6 +32,7 @@ from utils.auth.role_constants import (
     ROLE_PERSONAL_PAID,
     ROLE_PERSONAL_TRIAL,
     ROLE_PLATFORM_BD,
+    ROLE_REGIONAL_EXPERT,
     ROLE_SCHOOL_ADMIN,
     ROLE_STUDENT,
     ROLE_SUPERADMIN,
@@ -96,6 +97,7 @@ CAP_SETTINGS_ADMIN_ACTIVITIES: Final[str] = "tab.settings.admin_activities"
 CAP_SCOPE_GLOBAL: Final[str] = "scope.global"
 CAP_SCOPE_ORG: Final[str] = "scope.org"
 CAP_SCOPE_INVITED_ORGS: Final[str] = "scope.invited_orgs"
+CAP_SCOPE_BOUND_ORGS: Final[str] = "scope.bound_orgs"
 
 _ALL_SETTINGS_CAPS: frozenset[str] = frozenset(
     {
@@ -197,6 +199,21 @@ _EXPERT_CAPS: frozenset[str] = frozenset(
     }
 )
 
+_REGIONAL_EXPERT_CAPS: frozenset[str] = frozenset(
+    {
+        # Regional operator: bound schools only. Users and orgs are read-only.
+        CAP_PANEL_ACCESS,
+        CAP_TAB_SCHOOL_DASHBOARD_VIEW,
+        CAP_TAB_SCHOOL_DASHBOARD_SEMINARS_VIEW,
+        CAP_TAB_USERS_VIEW,
+        CAP_TAB_ORGANIZATIONS_VIEW,
+        CAP_TAB_INVITES_VIEW,
+        CAP_TAB_INVITES_EDIT,
+        CAP_SCOPE_BOUND_ORGS,
+        CAP_SCOPE_INVITED_ORGS,
+    }
+)
+
 _SCHOOL_ADMIN_CAPS: frozenset[str] = frozenset(
     {
         # School manager: org-scoped dashboard, members, VOD, and class create.
@@ -217,6 +234,7 @@ ROLE_PANEL_CAPABILITIES: dict[str, frozenset[str]] = {
     ROLE_SUPERADMIN: _SUPERADMIN_CAPS,
     ROLE_PLATFORM_BD: _PLATFORM_BD_CAPS,
     ROLE_EXPERT: _EXPERT_CAPS,
+    ROLE_REGIONAL_EXPERT: _REGIONAL_EXPERT_CAPS,
     ROLE_SCHOOL_ADMIN: _SCHOOL_ADMIN_CAPS,
     ROLE_TEACHER: frozenset(),
     ROLE_STUDENT: frozenset(),

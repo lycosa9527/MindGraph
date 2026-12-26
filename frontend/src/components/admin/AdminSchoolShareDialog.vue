@@ -87,7 +87,7 @@ async function copyShortInvite() {
     card-class="swiss-glass-card--wide"
   >
     <p
-      class="whitespace-pre-wrap rounded-lg bg-stone-50 p-4 text-sm text-stone-700 leading-relaxed max-h-[min(50vh,320px)] overflow-y-auto"
+      class="whitespace-pre-wrap rounded-lg bg-[#f5f9fe] p-4 text-sm text-[#2c4467] leading-relaxed max-h-[min(50vh,320px)] overflow-y-auto"
     >
       {{ shareMessageText }}
     </p>

@@ -57,7 +57,7 @@ function formatTokens(row: MindbotUsageEventRow): string {
       <div
         class="mindbot-usage-detail-scroll max-h-[min(70vh,560px)] overflow-y-auto overflow-x-hidden pr-0.5"
       >
-        <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">
+        <p class="text-xs text-[#7a8ca6] dark:text-[#8a9ab5] mb-3">
           <I18nText k="admin.mindbot.usageEventDetailPrivacy" />
         </p>
         <el-descriptions

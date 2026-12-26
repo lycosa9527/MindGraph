@@ -514,21 +514,21 @@ onMounted(() => {
   margin: 0;
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 
 .mindmate-export-library-stats dd {
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--swiss-ink, #1c1917);
+  color: var(--swiss-ink, #1e3358);
 }
 
 .mindmate-export-dumps-library-note {
   margin: 0.75rem 0 0;
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
 }
 
 .mindmate-export-dumps-empty {

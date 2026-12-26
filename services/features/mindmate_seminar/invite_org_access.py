@@ -24,7 +24,7 @@ from models.domain.auth import Organization, User
 from services.auth.expert_school_binding import list_bound_org_ids
 from services.features.org_member_models import OrgMembersPage
 from services.features.org_member_roster import fetch_org_members_page
-from utils.auth.roles import is_admin, is_expert, is_platform_level
+from utils.auth.roles import is_admin, is_bound_school_account, is_platform_level, is_regional_expert
 from utils.db.session_open import release_open_transaction, system_rls_session
 
 
@@ -39,7 +39,7 @@ class SeminarInviteOrgRow:
 
 def can_browse_seminar_invite_orgs(current_user: User) -> bool:
     """True when the account may pick teachers from another school."""
-    return is_platform_level(current_user)
+    return is_platform_level(current_user) and not is_regional_expert(current_user)
 
 
 async def resolve_seminar_roster_org_id(
@@ -73,7 +73,7 @@ async def resolve_seminar_roster_org_id(
     if home is not None and (requested_org_id is None or requested_org_id == home):
         return int(home)
 
-    if is_expert(current_user):
+    if is_bound_school_account(current_user):
         bound = await list_bound_org_ids(db, int(current_user.id))
         if requested_org_id is not None and requested_org_id in bound:
             return requested_org_id

@@ -7,6 +7,7 @@ import { computed, onBeforeUnmount, ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
 
 import LibraryLearningSheetViewer from '@/components/library/LibraryLearningSheetViewer.vue'
+import MyLibraryListHeader from '@/components/library/MyLibraryListHeader.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
 import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
 import { useLanguage, useNotifications } from '@/composables'
@@ -193,11 +194,13 @@ onBeforeUnmount(() => {
       v-else-if="visibleSheets.length > 0"
       class="sheet-pane-list"
     >
+      <MyLibraryListHeader v-if="isListView" />
       <MyLibraryResourceCard
         v-for="sheet in windowedSheets"
         :key="sheet.id"
         kind="learning_sheet"
         :title="sheet.title"
+        :updated-at="Date.parse(sheet.updated_at) || Date.parse(sheet.created_at) || 0"
         :meta="itemMeta(sheet)"
         members=""
         icon-class="is-learning_sheet"
@@ -255,6 +258,6 @@ onBeforeUnmount(() => {
 
 .sheet-pane.is-list .sheet-pane-list {
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: 0;
 }
 </style>

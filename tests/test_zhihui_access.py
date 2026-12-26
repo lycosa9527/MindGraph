@@ -12,6 +12,7 @@ from utils.auth.admin_panel_permissions import (
 from utils.auth.role_constants import (
     ROLE_EXPERT,
     ROLE_PLATFORM_BD,
+    ROLE_REGIONAL_EXPERT,
     ROLE_SCHOOL_ADMIN,
     ROLE_SUPERADMIN,
     ROLE_TEACHER,
@@ -21,7 +22,7 @@ from utils.auth.role_constants import (
 def test_zhihui_capability_superadmin_only() -> None:
     """School managers / teachers / BD / expert must not receive feature.zhihui."""
     assert CAP_FEATURE_ZHIHUI in ROLE_PANEL_CAPABILITIES[ROLE_SUPERADMIN]
-    for role in (ROLE_SCHOOL_ADMIN, ROLE_TEACHER, ROLE_PLATFORM_BD, ROLE_EXPERT):
+    for role in (ROLE_SCHOOL_ADMIN, ROLE_TEACHER, ROLE_PLATFORM_BD, ROLE_EXPERT, ROLE_REGIONAL_EXPERT):
         assert CAP_FEATURE_ZHIHUI not in ROLE_PANEL_CAPABILITIES[role]
 
 

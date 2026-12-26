@@ -5,6 +5,7 @@ import { type ComputedRef, type Ref, computed, ref } from 'vue'
 
 import type { DiagramFolder, SavedDiagram } from '@/stores/savedDiagrams'
 import { beijingRecentDayStarts, parseApiInstant } from '@/utils/beijingClock'
+import { diagramInMyLibrary } from '@/utils/libraryMembership'
 
 const COLLAPSED_STORAGE_KEY = 'mindgraph:diagram-archive:collapsed'
 
@@ -92,7 +93,7 @@ export function syncFolderDiagramCounts(
 ): DiagramFolder[] {
   const counts = new Map<string, number>()
   for (const diagram of diagrams) {
-    if (!diagram.folder_id) continue
+    if (!diagram.folder_id || !diagramInMyLibrary(diagram)) continue
     counts.set(diagram.folder_id, (counts.get(diagram.folder_id) ?? 0) + 1)
   }
   return folders.map((folder) => ({

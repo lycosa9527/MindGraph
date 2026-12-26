@@ -119,7 +119,7 @@ async function copyInvitationCode(event: MouseEvent): Promise<void> {
   <template v-else>
     <p
       v-if="stats.organization.name"
-      class="text-sm text-gray-500 mb-4"
+      class="text-sm text-[#7a8ca6] mb-4"
     >
       {{ stats.organization.name }}
     </p>
@@ -239,7 +239,7 @@ async function copyInvitationCode(event: MouseEvent): Promise<void> {
       <template #header>
         <div>
           <span class="font-medium"><I18nText k="admin.topUsersByTokens" /></span>
-          <p class="text-sm text-gray-500 dark:text-gray-400 mt-2 mb-0">
+          <p class="text-sm text-[#7a8ca6] dark:text-[#8a9ab5] mt-2 mb-0">
             <I18nText k="admin.rankingBeijingTodayHint" />
           </p>
         </div>

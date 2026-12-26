@@ -38,6 +38,7 @@ const ACTIVITY_ACTIONS = [
   'user.unlock',
   'user.password_reset',
   'user.role_update',
+  'user.school_binding',
   'feature.flag_update',
   'feature.access_update',
   'settings.update',

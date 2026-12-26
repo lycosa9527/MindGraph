@@ -135,7 +135,7 @@ useSchoolActivityChart(canvasRef, chartSpec)
   text-align: center;
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
   padding: 0.5rem;
 }
 </style>

@@ -65,6 +65,7 @@ export type AdminCapability =
   | 'scope.global'
   | 'scope.org'
   | 'scope.invited_orgs'
+  | 'scope.bound_orgs'
 
 export interface AdminCapabilitiesPayload {
   role: UserRole | string
@@ -159,6 +160,18 @@ const EXPERT_CAPS: AdminCapability[] = [
   'scope.invited_orgs',
 ]
 
+const REGIONAL_EXPERT_CAPS: AdminCapability[] = [
+  'panel.access',
+  'tab.school_dashboard.view',
+  'tab.school_dashboard.seminars.view',
+  'tab.users.view',
+  'tab.organizations.view',
+  'tab.invites.view',
+  'tab.invites.edit',
+  'scope.bound_orgs',
+  'scope.invited_orgs',
+]
+
 const SCHOOL_ADMIN_CAPS: AdminCapability[] = [
   // School manager: org-scoped member management + school dashboard.
   'panel.access',
@@ -177,6 +190,7 @@ export const ROLE_PANEL_CAPABILITIES: Record<UserRole, AdminCapability[]> = {
   superadmin: SUPERADMIN_CAPS,
   platform_bd: PLATFORM_BD_CAPS,
   expert: EXPERT_CAPS,
+  regional_expert: REGIONAL_EXPERT_CAPS,
   school_admin: SCHOOL_ADMIN_CAPS,
   teacher: [],
   student: [],
@@ -258,7 +272,10 @@ export function tabRequiresCapabilities(tabKey: string): AdminCapability[] {
 }
 
 export function canViewUsersTab(caps: AdminCapability[]): boolean {
-  return caps.includes('tab.users.view') && caps.includes('scope.global')
+  return (
+    caps.includes('tab.users.view') &&
+    (caps.includes('scope.global') || caps.includes('scope.bound_orgs'))
+  )
 }
 
 /**

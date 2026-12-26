@@ -393,11 +393,11 @@ watch(visible, (open) => {
       <template v-if="!batchExpanded">
         <div>
           <label
-            class="block text-xs font-medium text-stone-500 tracking-wide mb-2"
+            class="block text-xs font-medium text-[#7a8ca6] tracking-wide mb-2"
             for="add-member-name"
           >
             <I18nText k="admin.schoolAddMemberName" />
-            <span class="text-stone-400">*</span>
+            <span class="text-[#8a9ab5]">*</span>
           </label>
           <input
             id="add-member-name"
@@ -411,11 +411,11 @@ watch(visible, (open) => {
 
         <div>
           <label
-            class="block text-xs font-medium text-stone-500 tracking-wide mb-2"
+            class="block text-xs font-medium text-[#7a8ca6] tracking-wide mb-2"
             for="add-member-contact"
           >
             <I18nText k="admin.schoolAddMemberContact" />
-            <span class="text-stone-400">*</span>
+            <span class="text-[#8a9ab5]">*</span>
           </label>
           <input
             id="add-member-contact"
@@ -439,10 +439,10 @@ watch(visible, (open) => {
           <el-icon><DocumentCopy /></el-icon>
         </span>
         <span class="min-w-0 text-left">
-          <span class="block text-sm font-medium text-stone-800">
+          <span class="block text-sm font-medium text-[#1e3358]">
             <I18nText k="admin.schoolAddMemberBatchTitle" />
           </span>
-          <span class="block text-xs text-stone-500 leading-relaxed mt-1">
+          <span class="block text-xs text-[#7a8ca6] leading-relaxed mt-1">
             <I18nText k="admin.schoolAddMemberBatchHint" />
           </span>
         </span>
@@ -666,8 +666,8 @@ watch(visible, (open) => {
   padding: 0.75rem 1rem;
   border: 0;
   border-radius: 0.5rem;
-  background: #fafaf9;
-  color: #1c1917;
+  background: #f5f9fe;
+  color: #1e3358;
   font-size: 0.9375rem;
   transition:
     background-color 0.15s ease,
@@ -675,13 +675,13 @@ watch(visible, (open) => {
 }
 
 .school-add-member-input::placeholder {
-  color: #a8a29e;
+  color: #8a9ab5;
 }
 
 .school-add-member-input:focus {
   outline: none;
   background: #fff;
-  box-shadow: 0 0 0 2px #1c1917;
+  box-shadow: 0 0 0 2px #1b6be3;
 }
 
 .school-add-member-batch-trigger {
@@ -692,9 +692,9 @@ watch(visible, (open) => {
   padding: 0.875rem 1rem;
   text-align: left;
   cursor: pointer;
-  border: 1px dashed #d6d3d1;
+  border: 1px dashed #d6e5f7;
   border-radius: 0.75rem;
-  background: #fafaf9;
+  background: #f5f9fe;
   transition:
     border-color 0.15s ease,
     background-color 0.15s ease;
@@ -702,8 +702,8 @@ watch(visible, (open) => {
 
 .school-add-member-batch-trigger:hover,
 .school-add-member-batch-trigger--open {
-  border-color: #a8a29e;
-  background: #f5f5f4;
+  border-color: #8a9ab5;
+  background: #eaf2fe;
 }
 
 .school-add-member-batch-trigger__icon {
@@ -713,22 +713,22 @@ watch(visible, (open) => {
   width: 2rem;
   height: 2rem;
   border-radius: 9999px;
-  background: #e7e5e4;
-  color: #57534e;
+  background: #e3edfa;
+  color: #4c6285;
   flex-shrink: 0;
 }
 
 .school-add-member-paste-panel {
   padding: 0.875rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.75rem;
   background: #fff;
   cursor: text;
 }
 
 .school-add-member-paste-panel--focused {
-  border-color: #a8a29e;
-  box-shadow: 0 0 0 1px #d6d3d1;
+  border-color: #8a9ab5;
+  box-shadow: 0 0 0 1px #d6e5f7;
 }
 
 .school-add-member-paste-input {
@@ -739,8 +739,8 @@ watch(visible, (open) => {
   resize: vertical;
   border: 0;
   border-radius: 0.5rem;
-  background: #fafaf9;
-  color: #1c1917;
+  background: #f5f9fe;
+  color: #1e3358;
   font-size: 0.8125rem;
   line-height: 1.5;
 }
@@ -748,17 +748,17 @@ watch(visible, (open) => {
 .school-add-member-paste-input:focus {
   outline: none;
   background: #fff;
-  box-shadow: 0 0 0 2px #1c1917;
+  box-shadow: 0 0 0 2px #1b6be3;
 }
 
 .school-add-member-paste-input::placeholder {
-  color: #a8a29e;
+  color: #8a9ab5;
 }
 
 .school-add-member-meta {
   margin: 0.625rem 0 0;
   font-size: 0.75rem;
-  color: #57534e;
+  color: #4c6285;
 }
 
 .school-add-member-meta--error {
@@ -766,12 +766,12 @@ watch(visible, (open) => {
 }
 
 .school-add-member-meta--hint {
-  color: #78716c;
+  color: #7a8ca6;
 }
 
 .school-add-member-preview {
   margin-top: 0.75rem;
-  border: 1px solid #e7e5e4;
+  border: 1px solid #e3edfa;
   border-radius: 0.5rem;
   overflow: hidden;
 }
@@ -786,16 +786,16 @@ watch(visible, (open) => {
 }
 
 .school-add-member-preview__head {
-  background: #fafaf9;
-  color: #78716c;
+  background: #f5f9fe;
+  color: #7a8ca6;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .school-add-member-preview__row {
-  border-top: 1px solid #f5f5f4;
-  color: #44403c;
+  border-top: 1px solid #eaf2fe;
+  color: #2c4467;
 }
 
 .school-add-member-preview__row span:first-child {
@@ -805,9 +805,9 @@ watch(visible, (open) => {
 .school-add-member-preview__more {
   margin: 0;
   padding: 0.5rem 0.75rem;
-  border-top: 1px solid #f5f5f4;
+  border-top: 1px solid #eaf2fe;
   font-size: 0.75rem;
-  color: #78716c;
+  color: #7a8ca6;
 }
 
 .school-add-member-result-summary {
@@ -837,7 +837,7 @@ watch(visible, (open) => {
   margin: 0 0 0.625rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #44403c;
+  color: #2c4467;
 }
 
 .school-add-member-failed-panel__list {
@@ -928,21 +928,22 @@ watch(visible, (open) => {
 }
 
 .school-add-member-btn--ghost {
-  color: #57534e;
-  background: #f5f5f4;
+  color: #4c6285;
+  background: #eaf2fe;
 }
 
 .school-add-member-btn--ghost:hover {
-  background: #e7e5e4;
+  background: #e3edfa;
 }
 
 .school-add-member-btn--primary {
   color: #fff;
-  background: #1c1917;
+  background: linear-gradient(90deg, #247aeb 0%, #47adfa 100%);
+  box-shadow: 0 4px 10px rgb(38 115 217 / 0.25);
 }
 
 .school-add-member-btn--primary:hover:not(:disabled) {
-  background: #292524;
+  background: #1b6be3;
 }
 
 .school-add-member-btn--primary:disabled {

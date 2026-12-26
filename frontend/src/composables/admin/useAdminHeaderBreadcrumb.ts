@@ -49,7 +49,7 @@ export function useAdminHeaderBreadcrumb(options: {
   const adminPanel = useAdminPanelStore()
   const { featureSmartResponse, featureTeacherUsage, featureKittyAgent, featureMindmateExport } =
     useFeatureFlags()
-  const { effectiveOrgId, canViewSettingsSubtab } = useAdminAccess()
+  const { canViewSettingsSubtab } = useAdminAccess()
   const orgsQuery = useAdminOrganizations({
     enabled: computed(() => options.activeTab.value === 'users'),
   })
@@ -74,7 +74,7 @@ export function useAdminHeaderBreadcrumb(options: {
     if (filterVal !== undefined && filterVal !== '') {
       return Number(filterVal)
     }
-    return effectiveOrgId.value
+    return null
   })
 
   const usersTabOrgName = computed((): string | null => {

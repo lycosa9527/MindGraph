@@ -101,7 +101,7 @@ onBeforeUnmount(() => {
   >
     <p
       v-if="loading"
-      class="text-sm text-stone-500"
+      class="text-sm text-[#7a8ca6]"
     >
       <I18nText k="common.loading" />
     </p>

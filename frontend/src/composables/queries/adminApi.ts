@@ -80,6 +80,7 @@ export interface AdminUsersQuery {
   search?: string
   organization_id?: number | string
   role?: string
+  sort_order?: 'asc' | 'desc'
 }
 
 export interface AdminTokenPeriodStats {
@@ -245,8 +246,23 @@ export async function fetchAdminOrganizations(): Promise<AdminOrganizationOption
   return adminFetchJson<AdminOrganizationOption[]>('/api/auth/admin/organizations')
 }
 
+export interface AdminOrganizationCityOption {
+  name: string
+  province: string
+}
+
+export async function fetchAdminOrganizationCities(): Promise<AdminOrganizationCityOption[]> {
+  return adminFetchJson<AdminOrganizationCityOption[]>('/api/auth/admin/organization-cities')
+}
+
 export async function fetchAdminOrganization(orgId: number): Promise<Record<string, unknown>> {
   return adminFetchJson(`/api/auth/admin/organizations/${orgId}`)
+}
+
+export async function fetchAdminOrganizationInvitationCode(
+  orgId: number
+): Promise<{ invitation_code: string }> {
+  return adminFetchJson(`/api/auth/admin/organizations/${orgId}/invitation-code`)
 }
 
 export async function fetchAdminOrganizationManagers(orgId: number): Promise<AdminUser[]> {
@@ -317,6 +333,32 @@ export async function updateAdminExpertSchoolBinding(
   return adminFetchJson(`/api/auth/admin/organizations/${orgId}/expert-bindings`, {
     method: 'PUT',
     body: JSON.stringify({ user_ids: userIds }),
+  })
+}
+
+export interface UserSchoolBindingSchool {
+  id: number
+  name: string | null
+}
+
+export interface UserSchoolBindingResponse {
+  bound_org_ids: number[]
+  schools: UserSchoolBindingSchool[]
+}
+
+export async function fetchAdminUserSchoolBindings(
+  userId: number
+): Promise<UserSchoolBindingResponse> {
+  return adminFetchJson(`/api/auth/admin/users/${userId}/school-bindings`)
+}
+
+export async function updateAdminUserSchoolBindings(
+  userId: number,
+  orgIds: number[]
+): Promise<UserSchoolBindingResponse> {
+  return adminFetchJson(`/api/auth/admin/users/${userId}/school-bindings`, {
+    method: 'PUT',
+    body: JSON.stringify({ org_ids: orgIds }),
   })
 }
 
@@ -408,6 +450,7 @@ export async function fetchAdminUsers(query: AdminUsersQuery = {}): Promise<Admi
     search: query.search ?? '',
     organization_id: query.organization_id,
     role: query.role,
+    sort_order: query.sort_order,
   })
   return adminFetchJson(`/api/auth/admin/users${qs}`)
 }

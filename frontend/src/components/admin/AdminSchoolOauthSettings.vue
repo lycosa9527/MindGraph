@@ -227,7 +227,7 @@ defineExpose({ saveConfig })
               <button
                 v-if="!fieldsReadOnly"
                 type="button"
-                class="text-stone-700 underline ml-2"
+                class="text-[#2c4467] underline ml-2"
                 @click="startReplaceSecret"
               >
                 <I18nText k="admin.oauth.replaceSecret" />

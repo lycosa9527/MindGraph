@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  CONVERSATION_LIBRARY_KINDS,
   DIAGRAM_SHEET_KINDS,
   type LibraryResource,
   RESOURCE_FILTERS,
@@ -77,6 +78,12 @@ describe('groupResources', () => {
 describe('DIAGRAM_SHEET_KINDS', () => {
   it('puts all immediately before canvas and learning sheets', () => {
     expect(DIAGRAM_SHEET_KINDS).toEqual(['all', 'canvas', 'learning_sheet'])
+  })
+})
+
+describe('CONVERSATION_LIBRARY_KINDS', () => {
+  it('puts all immediately before chats and conversation excerpts', () => {
+    expect(CONVERSATION_LIBRARY_KINDS).toEqual(['all', 'conversation', 'conversation_clip'])
   })
 })
 

@@ -15,7 +15,9 @@ const props = defineProps<{
 const router = useRouter()
 const { can } = useAdminAccess()
 
-const canManageUsers = computed(() => can('tab.users.view') && can('scope.global'))
+const canManageUsers = computed(
+  () => can('tab.users.view') && (can('scope.global') || can('scope.bound_orgs'))
+)
 const showSchoolDashboardHint = computed(
   () => !canManageUsers.value && can('scope.org') && can('tab.school_dashboard.view')
 )
@@ -33,7 +35,7 @@ function goToSchoolDashboard(): void {
   />
   <div
     v-else-if="showSchoolDashboardHint"
-    class="text-center py-12 px-4 text-gray-600 space-y-3"
+    class="text-center py-12 px-4 text-[#4c6285] space-y-3"
   >
     <p><I18nText k="admin.usersTabSchoolDashboardHint" /></p>
     <el-button
@@ -46,7 +48,7 @@ function goToSchoolDashboard(): void {
   </div>
   <div
     v-else
-    class="text-center py-12 text-gray-500"
+    class="text-center py-12 text-[#7a8ca6]"
   >
     —
   </div>

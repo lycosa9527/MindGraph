@@ -12,7 +12,7 @@ import { ElButton, ElDialog, ElIcon } from 'element-plus'
 
 import { Plus } from '@element-plus/icons-vue'
 
-import { Share2, X } from '@lucide/vue'
+import { FolderPlus, Share2, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import MindmateSeminarMemberDialog from '@/components/mindmate/MindmateSeminarMemberDialog.vue'
@@ -48,6 +48,7 @@ import {
 import { useMindMate } from '@/composables/mindmate/useMindMate'
 import type { FeedbackRating } from '@/composables/mindmate/useMindMate'
 import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
+import { useMindmateBubbleLibraryActions } from '@/composables/mindmate/useMindmateBubbleLibraryActions'
 import { useMindmateSavedSeminar } from '@/composables/mindmate/useMindmateSavedSeminar'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import { useMindmateSeminarFaces } from '@/composables/mindmate/useMindmateSeminarFaces'
@@ -112,6 +113,7 @@ import {
   teardownMindmateSeminarClient,
 } from '@/utils/mindmateSeminarTeardown'
 import { canContinueSavedSeminar } from '@/utils/mindmateSeminarTranscript'
+import { mindmateSharePairIds, toggleMindmateSharePair } from '@/utils/mindmateSharePairs'
 
 import MindmateDiagramContextBar from './mindmate/MindmateDiagramContextBar.vue'
 import MindmateHeader from './mindmate/MindmateHeader.vue'
@@ -221,6 +223,9 @@ const mindMate = useMindMate({
     animateTitleChange(title, oldTitle)
   },
 })
+const { savingToLibraryId, saveSelectedClip, deleteReply } = useMindmateBubbleLibraryActions({
+  deleteAssistantTurn: mindMate.deleteAssistantTurn,
+})
 
 // Local state
 const inputText = ref('')
@@ -230,7 +235,9 @@ const hoveredMessageId = ref<string | null>(null)
 const shareDialogOpen = ref(false)
 const fileDragActive = ref(false)
 const shareSelectMode = ref(false)
+const librarySelectMode = ref(false)
 const selectedMessageIds = ref<string[]>([])
+const messageSelectMode = computed(() => shareSelectMode.value || librarySelectMode.value)
 const collabPanelRef = ref<MindmateSeminarPanelHandle | null>(null)
 const collabRoomCode = ref<string | null>(null)
 const collabRoomTitle = ref<string | null>(null)
@@ -1317,21 +1324,59 @@ async function handleFeedback(messageId: string, rating: FeedbackRating) {
 // Open share modal
 function cancelShareSelect(): void {
   shareSelectMode.value = false
+  librarySelectMode.value = false
   selectedMessageIds.value = []
   shareDialogOpen.value = false
 }
 
 function beginShareSelect(messageId: string): void {
+  if (!shareSelectMode.value) {
+    selectedMessageIds.value = []
+  }
   shareSelectMode.value = true
-  if (!selectedMessageIds.value.includes(messageId)) {
-    selectedMessageIds.value = [...selectedMessageIds.value, messageId]
+  librarySelectMode.value = false
+  const pairIds = mindmateSharePairIds(mindMate.messages.value, messageId)
+  const selected = new Set(selectedMessageIds.value)
+  for (const id of pairIds) {
+    selected.add(id)
+  }
+  selectedMessageIds.value = [...selected]
+}
+
+function beginLibrarySelect(message: MindMateMessage): void {
+  if (!authStore.isAuthenticated) {
+    notify.warningKey('mindmate.saveToLibraryNeedsLogin')
+    return
+  }
+  if (!librarySelectMode.value) {
+    selectedMessageIds.value = []
+  }
+  librarySelectMode.value = true
+  shareSelectMode.value = false
+  const pairIds = mindmateSharePairIds(mindMate.messages.value, message.id)
+  const selected = new Set(selectedMessageIds.value)
+  for (const id of pairIds) {
+    selected.add(id)
+  }
+  selectedMessageIds.value = [...selected]
+}
+
+async function saveSelectedLibraryClip(): Promise<void> {
+  const saved = await saveSelectedClip({
+    title: mindMate.conversationTitle.value || displayTitle.value,
+    messages: mindMate.messages.value,
+    selectedIds: selectedMessageIds.value,
+  })
+  if (saved) {
+    cancelShareSelect()
   }
 }
 
 function toggleShareSelect(messageId: string): void {
-  selectedMessageIds.value = selectedMessageIds.value.includes(messageId)
-    ? selectedMessageIds.value.filter((id) => id !== messageId)
-    : [...selectedMessageIds.value, messageId]
+  selectedMessageIds.value = toggleMindmateSharePair(
+    selectedMessageIds.value,
+    mindmateSharePairIds(mindMate.messages.value, messageId)
+  )
 }
 
 function openSelectedShare(): void {
@@ -1678,11 +1723,12 @@ function isLastAssistantMessage(messageId: string): boolean {
           :editing-message-id="editingMessageId"
           :editing-content="editingContent"
           :hovered-message-id="hoveredMessageId"
-          :select-mode="shareSelectMode"
+          :select-mode="messageSelectMode"
           :selected-message-ids="selectedMessageIds"
           :is-last-assistant-message="isLastAssistantMessage"
           :has-previous-user-message="hasPreviousUserMessage"
           :exporting-word-template-id="exportingWordTemplateId"
+          :saving-to-library-id="savingToLibraryId"
           @update:home-mode="homeMode = $event"
           @open-seminar-demo="openSeminarDemo"
           @edit="startEdit"
@@ -1694,12 +1740,14 @@ function isLastAssistantMessage(messageId: string): boolean {
           @share="beginShareSelect"
           @toggle-select="toggleShareSelect"
           @export-word-template="exportWordTemplate"
+          @save-to-library="beginLibrarySelect"
+          @delete="deleteReply"
           @message-hover="hoveredMessageId = $event"
         />
 
         <div class="mindmate-input-section">
           <div
-            v-if="shareSelectMode"
+            v-if="messageSelectMode"
             class="mm-dm-select-bar"
           >
             <span
@@ -1708,6 +1756,7 @@ function isLastAssistantMessage(messageId: string): boolean {
                 :params="{ n: selectedMessageIds.length }"
             /></span>
             <button
+              v-if="shareSelectMode"
               type="button"
               :disabled="selectedMessageIds.length === 0"
               @click="openSelectedShare"
@@ -1717,6 +1766,18 @@ function isLastAssistantMessage(messageId: string): boolean {
                 aria-hidden="true"
               />
               <I18nText k="mindmate.tooltip.share" />
+            </button>
+            <button
+              v-if="librarySelectMode"
+              type="button"
+              :disabled="selectedMessageIds.length === 0 || Boolean(savingToLibraryId)"
+              @click="saveSelectedLibraryClip"
+            >
+              <FolderPlus
+                :size="14"
+                aria-hidden="true"
+              />
+              <I18nText k="mindmate.saveToLibrary" />
             </button>
             <button
               type="button"

@@ -421,6 +421,7 @@ def test_redis_org_cache_roundtrips_extra_member_seats():
     assert payload["expires_clock"] == "utc"
     assert payload["show_chain_of_thought_cross_org_group"] == "1"
     assert payload["public_subdomain"] == ""
+    assert payload["city"] == ""
     hash_schema_current = getattr(cache, "_hash_schema_current")
     assert hash_schema_current(payload) is True
 
@@ -432,7 +433,7 @@ def test_redis_org_cache_roundtrips_extra_member_seats():
     assert restored.show_chain_of_thought_internal_group is False
     assert restored.show_chain_of_thought_cross_org_group is True
 
-    legacy_schema = {key: value for key, value in payload.items() if key != "public_subdomain"}
+    legacy_schema = {key: value for key, value in payload.items() if key != "city"}
     assert hash_schema_current(legacy_schema) is False
     stale_clock = {key: value for key, value in payload.items() if key != "expires_clock"}
     assert hash_schema_current(stale_clock) is False

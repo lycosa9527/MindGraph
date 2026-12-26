@@ -33,6 +33,8 @@ from models.domain.diagrams import Diagram
 from models.domain.diagram_folders import DiagramFolder
 from models.domain.diagram_share_links import DiagramShareLink
 from models.domain.diagram_shares import DiagramShare
+from models.domain.library_conversation_clips import LibraryConversationClip
+from models.domain.library_conversations import LibraryConversation, LibraryConversationBackfill
 from models.domain.library_course_resources import LibraryCourseResource, LibraryCourseResourceViewer
 from models.domain.library_learning_sheets import LibraryLearningSheet
 from models.domain.mindmate_folders import MindmateConversationFolder, MindmateFolder
@@ -179,6 +181,9 @@ __all__ = [
     "ThinkingCoinWallet",
     "Diagram",
     "DiagramFolder",
+    "LibraryConversationClip",
+    "LibraryConversation",
+    "LibraryConversationBackfill",
     "LibraryCourseResource",
     "LibraryCourseResourceViewer",
     "LibraryLearningSheet",

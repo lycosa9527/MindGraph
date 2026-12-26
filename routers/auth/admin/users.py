@@ -8,7 +8,7 @@ Admin-only user management endpoints:
 - PUT /admin/users/{user_id}/reset-password - Reset user password
 
 Access split (intentional):
-- GET list → ``require_global_users_read`` (superadmin / platform_bd global scope)
+- GET list → ``require_users_read`` (superadmin / platform_bd global, regional expert bound schools)
 - Mutations → ``require_admin`` (super-admin only; school managers use school_users.py)
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
@@ -20,7 +20,7 @@ import logging
 from typing import Optional, cast
 
 from fastapi import APIRouter, Body, Depends, HTTPException, Query, status
-from sqlalchemy import and_, select
+from sqlalchemy import and_, false, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.sql.functions import coalesce as sa_coalesce
@@ -47,6 +47,7 @@ from services.redis.cache.redis_org_cache import org_cache
 from services.redis.cache.redis_user_cache import user_cache
 from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth import hash_password
+from utils.auth.admin_panel_permissions import CAP_SCOPE_BOUND_ORGS
 from utils.auth.admin_scope import AdminScope, assert_panel_user_readable
 from utils.auth.bayi_mode import canonical_bayi_subject, is_admin_account_phone
 from utils.auth.role_constants import (
@@ -62,7 +63,7 @@ from .stats_helpers import platform_user_clause
 from ..dependencies import (
     get_language_dependency,
     require_admin,
-    require_global_users_read,
+    require_users_read,
 )
 
 logger = logging.getLogger(__name__)
@@ -76,13 +77,15 @@ _ADMIN_USER_ALLOWED_BODY_KEYS = frozenset(
 
 @router.get("/admin/users")
 async def list_users_admin(
-    _scope: AdminScope = Depends(require_global_users_read),
+    scope: AdminScope = Depends(require_users_read),
     db: AsyncSession = Depends(get_async_db, scope="function"),
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=100),
     search: str = Query(""),
     organization_id: Optional[int] = Query(None),
     role: Optional[str] = Query(None),
+    sort_order: Optional[str] = Query(None),
+    lang: Language = Depends(get_language_dependency),
 ):
     """
     List users with pagination and filtering (ADMIN ONLY)
@@ -93,8 +96,20 @@ async def list_users_admin(
     - search: Search by name or phone number
     - organization_id: Filter by organization
     - role: Filter by canonical user role (includes legacy slug matches)
+    - sort_order: created_at order, ``asc`` or ``desc`` (default ``desc``)
     """
     conditions = []
+    if CAP_SCOPE_BOUND_ORGS in scope.capabilities:
+        bound_ids = scope.bound_org_ids if scope.bound_org_ids is not None else frozenset()
+        if organization_id is not None and int(organization_id) not in bound_ids:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=Messages.error("admin_access_required", lang),
+            )
+        if len(bound_ids) == 0:
+            conditions.append(false())
+        else:
+            conditions.append(User.organization_id.in_(tuple(bound_ids)))
     if organization_id:
         conditions.append(User.organization_id == organization_id)
     if role:
@@ -112,15 +127,22 @@ async def list_users_admin(
         search_term = f"%{search}%"
         conditions.append((User.name.like(search_term)) | (User.phone.like(search_term)))
 
+    if sort_order not in (None, "", "asc", "desc"):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=f"Invalid sort_order: {sort_order}",
+        )
+    created_at_order = User.created_at.asc() if sort_order == "asc" else User.created_at.desc()
+
     total_stmt = select(sa_count()).select_from(User)
     # Org-scoped lists (school modal Teachers tab): role order, then newest first.
-    if organization_id:
+    if organization_id and sort_order not in ("asc", "desc"):
         list_stmt = select(User).order_by(
             org_member_role_sort_key(),
             User.created_at.desc(),
         )
     else:
-        list_stmt = select(User).order_by(User.created_at.desc())
+        list_stmt = select(User).order_by(created_at_order)
     if conditions:
         filt = and_(*conditions)
         total_stmt = total_stmt.where(filt)
@@ -184,7 +206,7 @@ async def list_users_admin(
 @router.get("/admin/users/{user_id}")
 async def get_user_admin(
     user_id: int,
-    scope: AdminScope = Depends(require_global_users_read),
+    scope: AdminScope = Depends(require_users_read),
     db: AsyncSession = Depends(get_async_db, scope="function"),
     lang: Language = Depends(get_language_dependency),
 ):

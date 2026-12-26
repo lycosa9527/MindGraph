@@ -170,7 +170,7 @@ async function onDelete(): Promise<void> {
       class="space-y-4 text-sm"
     >
       <label class="block">
-        <span class="text-stone-600"><I18nText k="admin.teachingDesignTemplate.nameLabel" /></span>
+        <span class="text-[#4c6285]"><I18nText k="admin.teachingDesignTemplate.nameLabel" /></span>
         <el-input
           v-model="nameEdit"
           :placeholder="t('admin.teachingDesignTemplate.namePlaceholder')"
@@ -180,13 +180,13 @@ async function onDelete(): Promise<void> {
         />
       </label>
       <label class="flex items-center justify-between gap-3">
-        <span class="text-stone-600"><I18nText k="admin.teachingDesignTemplate.setDefault" /></span>
+        <span class="text-[#4c6285]"><I18nText k="admin.teachingDesignTemplate.setDefault" /></span>
         <el-switch
           v-model="isDefaultEdit"
           :disabled="!canEdit || row.is_default"
         />
       </label>
-      <p class="m-0 text-xs text-stone-500">
+      <p class="m-0 text-xs text-[#7a8ca6]">
         {{ row.filename }}
       </p>
       <div class="flex flex-wrap gap-2">

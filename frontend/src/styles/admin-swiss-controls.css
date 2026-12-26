@@ -1,11 +1,11 @@
 /**
- * Light admin header controls — stone pill style (matches admin-new-school-btn).
+ * Light admin header controls — cool blue operations style.
  * Segmented control styles: admin-swiss-segmented.css (user-trend modal imports its own sheet).
  */
 @import './admin-swiss-segmented.css';
 
 .admin-swiss-glyph {
-  color: #a8a29e;
+  color: #8a9ab5;
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1;
@@ -36,15 +36,15 @@
 }
 
 .admin-swiss-select :deep(.el-select__wrapper) {
-  min-height: 28px;
+  min-height: 32px;
   padding-left: 0.75rem;
   padding-right: 1.75rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: #1c1917;
-  background-color: #e7e5e4;
-  border: 1px solid #d6d3d1;
-  border-radius: 9999px;
+  color: #1e3358;
+  background-color: #ffffff;
+  border: 1px solid #dbe8f7;
+  border-radius: 6px;
   box-shadow: none;
   transition:
     border-color 0.15s ease,
@@ -52,27 +52,27 @@
 }
 
 .admin-swiss-select :deep(.el-select__wrapper:hover) {
-  background-color: #d6d3d1;
-  border-color: #a8a29e;
+  background-color: #f5f9fe;
+  border-color: #d6e5f7;
 }
 
 .admin-swiss-select :deep(.el-select__wrapper.is-focused) {
-  background-color: #e7e5e4;
-  border-color: #78716c;
-  box-shadow: 0 0 0 1px #d6d3d1;
+  background-color: #ffffff;
+  border-color: #1b6be3;
+  box-shadow: 0 0 0 1px #d6e5f7;
 }
 
 .admin-swiss-select :deep(.el-select__placeholder),
 .admin-swiss-select :deep(.el-select__selected-item) {
-  color: #1c1917;
+  color: #2c4467;
 }
 
 .admin-swiss-select :deep(.el-select__placeholder) {
-  color: #78716c;
+  color: #8a9ab5;
 }
 
 .admin-swiss-select :deep(.el-select__caret) {
-  color: #57534e;
+  color: #7a8ca6;
 }
 
 .admin-swiss-select :deep(.el-select__selection) {
@@ -107,21 +107,93 @@
   gap: 0.375rem;
 }
 
+.admin-users-filter-card {
+  margin-bottom: 1rem;
+  border: 1px solid var(--swiss-border, #e3edfa);
+  border-radius: 12px;
+  background: var(--swiss-surface, #fff);
+  box-shadow: 0 8px 24px rgb(38 89 178 / 0.04);
+}
+
+.admin-users-filter-card :deep(.el-card__body) {
+  padding: 1.125rem 1.25rem 1.25rem;
+}
+
+.admin-users-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.875rem 1rem;
+}
+
+.admin-users-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 11.5rem;
+}
+
+.admin-users-filter-field--keyword {
+  min-width: 16rem;
+  flex: 1 1 16rem;
+  max-width: 20rem;
+}
+
+.admin-users-filter-field--school {
+  min-width: 16rem;
+  width: 18rem;
+  max-width: min(22rem, 100%);
+}
+
+.admin-users-filter-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #8a9ab5;
+}
+
+.admin-users-filter-field .admin-swiss-input,
+.admin-users-filter-field .admin-swiss-select.el-select {
+  width: 100%;
+  max-width: none;
+}
+
+.admin-users-filter-field .admin-swiss-select--school :deep(.el-select__selection),
+.admin-users-filter-field .admin-swiss-select--role :deep(.el-select__selection) {
+  justify-content: flex-start;
+}
+
+.admin-users-filter-field .admin-swiss-input :deep(.el-input__wrapper),
+.admin-users-filter-field .admin-swiss-select :deep(.el-select__wrapper) {
+  min-height: 36px;
+}
+
+.admin-users-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 1px;
+}
+
+.admin-users-filter-actions .admin-swiss-btn.el-button {
+  min-height: 36px;
+  padding: 0 1.125rem;
+}
+
 .admin-swiss-input {
   width: 10rem;
   max-width: min(12rem, 36vw);
 }
 
 .admin-swiss-input :deep(.el-input__wrapper) {
-  min-height: 28px;
+  min-height: 32px;
   padding-left: 0.35rem;
   padding-right: 0.75rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: #1c1917;
-  background-color: #fafaf9;
-  border: 1px solid #d6d3d1;
-  border-radius: 9999px;
+  color: #1e3358;
+  background-color: #ffffff;
+  border: 1px solid #dbe8f7;
+  border-radius: 6px;
   box-shadow: none;
   transition:
     border-color 0.15s ease,
@@ -129,85 +201,86 @@
 }
 
 .admin-swiss-input :deep(.el-input__wrapper:hover) {
-  border-color: #a8a29e;
+  border-color: #d6e5f7;
 }
 
 .admin-swiss-input :deep(.el-input__wrapper.is-focus) {
-  background-color: #fafaf9;
-  border-color: #78716c;
-  box-shadow: 0 0 0 1px #d6d3d1;
+  background-color: #ffffff;
+  border-color: #1b6be3;
+  box-shadow: 0 0 0 1px #d6e5f7;
 }
 
 .admin-swiss-input :deep(.el-input__inner) {
-  color: #1c1917;
+  color: #1e3358;
 }
 
 .admin-swiss-input :deep(.el-input__inner::placeholder) {
-  color: #78716c;
+  color: #9fb0c9;
 }
 
 .admin-swiss-input :deep(.el-input__prefix) {
-  color: #a8a29e;
+  color: #9fb0c9;
 }
 
 .admin-swiss-btn.el-button {
-  --el-button-bg-color: #e7e5e4;
-  --el-button-border-color: #d6d3d1;
-  --el-button-text-color: #1c1917;
-  --el-button-hover-bg-color: #d6d3d1;
-  --el-button-hover-border-color: #a8a29e;
-  --el-button-hover-text-color: #1c1917;
-  --el-button-active-bg-color: #a8a29e;
-  --el-button-active-border-color: #78716c;
-  min-height: 28px;
+  --el-button-bg-color: #ffffff;
+  --el-button-border-color: #d6e5f7;
+  --el-button-text-color: #2c4467;
+  --el-button-hover-bg-color: #f5f9fe;
+  --el-button-hover-border-color: #d6e5f7;
+  --el-button-hover-text-color: #1e3358;
+  --el-button-active-bg-color: #eaf2fe;
+  --el-button-active-border-color: #1b6be3;
+  min-height: 32px;
   padding: 0 0.875rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  border-radius: 9999px;
+  border-radius: 6px;
 }
 
 .admin-swiss-btn--ghost.el-button {
-  --el-button-bg-color: #fafaf9;
-  --el-button-border-color: #d6d3d1;
-  --el-button-text-color: #57534e;
-  --el-button-hover-bg-color: #f5f5f4;
-  --el-button-hover-border-color: #a8a29e;
-  --el-button-hover-text-color: #1c1917;
-  --el-button-active-bg-color: #e7e5e4;
-  --el-button-active-border-color: #78716c;
+  --el-button-bg-color: #f5f9fe;
+  --el-button-border-color: #dbe8f7;
+  --el-button-text-color: #4c6285;
+  --el-button-hover-bg-color: #eaf2fe;
+  --el-button-hover-border-color: #d6e5f7;
+  --el-button-hover-text-color: #1e3358;
+  --el-button-active-bg-color: #e3edfa;
+  --el-button-active-border-color: #1b6be3;
 }
 
 .admin-swiss-btn--primary.el-button {
-  --el-button-bg-color: #1c1917;
-  --el-button-border-color: #1c1917;
-  --el-button-text-color: #fafaf9;
-  --el-button-hover-bg-color: #292524;
-  --el-button-hover-border-color: #292524;
-  --el-button-hover-text-color: #fafaf9;
-  --el-button-active-bg-color: #44403c;
-  --el-button-active-border-color: #44403c;
+  --el-button-bg-color: #247aeb;
+  --el-button-border-color: #247aeb;
+  --el-button-text-color: #ffffff;
+  --el-button-hover-bg-color: #1b6be3;
+  --el-button-hover-border-color: #1b6be3;
+  --el-button-hover-text-color: #ffffff;
+  --el-button-active-bg-color: #1b6be3;
+  --el-button-active-border-color: #1b6be3;
+  background: linear-gradient(90deg, #247aeb 0%, #47adfa 100%);
+  box-shadow: 0 4px 10px rgb(38 115 217 / 0.25);
 }
 
 /* Table row actions (用户管理 — 操作) */
 .admin-swiss-pill-btn.el-button {
-  border-radius: 9999px;
+  border-radius: 6px;
   min-height: 26px;
   padding: 0 0.75rem;
   font-size: 0.75rem;
   font-weight: 500;
 }
 
-/* Matches MindBot table edit pills — primary blue tint on stone admin UI */
 .admin-swiss-pill-btn--edit.el-button--primary.is-plain {
-  --el-button-bg-color: #ecf5ff;
-  --el-button-border-color: #b3d8ff;
-  --el-button-text-color: #409eff;
-  --el-button-hover-bg-color: #d9ecff;
-  --el-button-hover-border-color: #79bbff;
-  --el-button-hover-text-color: #337ecc;
-  --el-button-active-bg-color: #c6e2ff;
-  --el-button-active-border-color: #409eff;
-  --el-button-active-text-color: #337ecc;
+  --el-button-bg-color: #eaf2fe;
+  --el-button-border-color: #d6e5f7;
+  --el-button-text-color: #1b6be3;
+  --el-button-hover-bg-color: #dceafd;
+  --el-button-hover-border-color: #1b6be3;
+  --el-button-hover-text-color: #1b6be3;
+  --el-button-active-bg-color: #d6e5f7;
+  --el-button-active-border-color: #1b6be3;
+  --el-button-active-text-color: #1b6be3;
   min-width: 3.5rem;
 }
 
@@ -223,40 +296,40 @@ html.dark .admin-swiss-pill-btn--edit.el-button--primary.is-plain {
   --el-button-active-text-color: rgb(219 234 254);
 }
 
-/* Light Swiss tabs (stone ink active indicator). */
+/* Light admin tabs (blue active indicator). */
 .admin-swiss-tabs :deep(.el-tabs__header) {
   margin-bottom: 16px;
 }
 
 .admin-swiss-tabs :deep(.el-tabs__nav-wrap::after) {
   height: 1px;
-  background-color: #e7e5e4;
+  background-color: #e3edfa;
 }
 
 .admin-swiss-tabs :deep(.el-tabs__active-bar) {
-  height: 2px;
-  background-color: #1c1917;
+  height: 3px;
+  background-color: #1b6be3;
+  border-radius: 2px;
 }
 
 .admin-swiss-tabs :deep(.el-tabs__item) {
-  color: #78716c;
+  color: #4c6285;
   font-size: 0.8125rem;
   font-weight: 500;
   padding-bottom: 0.65rem;
 }
 
 .admin-swiss-tabs :deep(.el-tabs__item:hover) {
-  color: #1c1917;
+  color: #1b6be3;
 }
 
 .admin-swiss-tabs :deep(.el-tabs__item.is-active) {
-  color: #1c1917;
+  color: #1b6be3;
   font-weight: 600;
 }
 
-/* Stone pill toggles — replaces default Element Plus blue on light admin surfaces */
 .admin-swiss-switch.el-switch {
-  --el-switch-on-color: var(--swiss-ink);
+  --el-switch-on-color: var(--swiss-accent, #1b6be3);
   --el-switch-off-color: var(--swiss-border-strong);
   height: 22px;
   line-height: 22px;
@@ -271,8 +344,8 @@ html.dark .admin-swiss-pill-btn--edit.el-button--primary.is-plain {
 }
 
 .admin-swiss-switch.el-switch.is-checked :deep(.el-switch__core) {
-  border-color: var(--swiss-ink);
-  background-color: var(--swiss-ink);
+  border-color: var(--swiss-accent, #1b6be3);
+  background-color: var(--swiss-accent, #1b6be3);
 }
 
 .admin-swiss-switch.el-switch :deep(.el-switch__core .el-switch__action) {
@@ -280,7 +353,7 @@ html.dark .admin-swiss-pill-btn--edit.el-button--primary.is-plain {
   height: 18px;
   border-radius: 9999px;
   background-color: var(--swiss-surface);
-  box-shadow: 0 1px 2px rgb(28 25 23 / 12%);
+  box-shadow: 0 1px 2px rgb(38 89 178 / 0.16);
 }
 
 .admin-swiss-switch.el-switch.is-disabled {
@@ -292,10 +365,47 @@ html.dark .admin-swiss-switch.el-switch :deep(.el-switch__core .el-switch__actio
 }
 
 /* User list card (用户管理, school dashboard users). */
+.admin-users-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.admin-users-list-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1e3358;
+}
+
+.admin-users-list-title__bar {
+  width: 3px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #247aeb;
+}
+
+.admin-users-list-title__count {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #8a9ab5;
+}
+
+.admin-users-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--swiss-muted, #7a8ca6);
+}
+
 .admin-users-card {
-  border: 1px solid var(--swiss-border, #e7e5e4);
+  border: 1px solid var(--swiss-border, #e3edfa);
   border-radius: 12px;
   background: var(--swiss-surface, #fff);
+  box-shadow: 0 8px 24px rgb(38 89 178 / 0.04);
 }
 
 .admin-users-card :deep(.el-card__body) {
@@ -330,6 +440,54 @@ html.dark .admin-swiss-switch.el-switch :deep(.el-switch__core .el-switch__actio
   white-space: nowrap;
 }
 
+.admin-users-table :deep(.el-table__header th) {
+  background: #f5f9fe !important;
+  color: #5d7191;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-bottom: 1px solid #e3edfa;
+}
+
+.admin-users-table :deep(.el-table__body td) {
+  border-bottom: 1px solid #f0f5fb;
+  color: #1e3358;
+}
+
+.admin-users-table :deep(.el-table__row:hover > td) {
+  background: #f5f9fe !important;
+}
+
+.admin-users-sort-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-users-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  color: #8a9ab5;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.admin-users-table :deep(.admin-users-created-header:hover) .admin-users-sort-btn {
+  opacity: 1;
+}
+
+.admin-users-sort-btn.is-active {
+  color: #1b6be3;
+}
+
 /* Table footer pagination (用户管理, school dashboard users). */
 .admin-swiss-pagination {
   display: flex;
@@ -343,7 +501,7 @@ html.dark .admin-swiss-switch.el-switch :deep(.el-switch__core .el-switch__actio
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--swiss-muted, #78716c);
+  color: var(--swiss-muted, #7a8ca6);
   font-variant-numeric: tabular-nums;
 }
 
@@ -358,4 +516,42 @@ html.dark .admin-swiss-switch.el-switch :deep(.el-switch__core .el-switch__actio
 .admin-swiss-pagination__nav .el-button.is-disabled:hover {
   opacity: 0.42;
   cursor: not-allowed;
+}
+
+.admin-swiss-pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.admin-swiss-pagination__page-btn {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #4c6285;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.admin-swiss-pagination__page-btn:hover:not(:disabled) {
+  background: #eaf2fe;
+  color: #1b6be3;
+}
+
+.admin-swiss-pagination__page-btn.is-active {
+  background: #247aeb;
+  color: #fff;
+}
+
+.admin-swiss-pagination__page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.admin-swiss-pagination__ellipsis {
+  color: #8a9ab5;
+  font-size: 0.8125rem;
 }

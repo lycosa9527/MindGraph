@@ -156,7 +156,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     if (mode) {
       const copies = [{ blob, filename }]
       let companionReady = true
-      if (merged.worksheetText) {
+      // Library-only save keeps a single PDF. Export still archives PDF + DOCX.
+      if (mode !== 'only' && merged.worksheetText) {
         try {
           const companion = await buildLibraryCompanionFile(filename, merged)
           if (companion) {

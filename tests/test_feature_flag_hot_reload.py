@@ -197,9 +197,11 @@ async def test_feature_flag_gate_library_prefix_does_not_block_learning_sheets()
     ):
         blocked = await feature_flag_gate(_request("/api/library/documents"), call_next)
         allowed = await feature_flag_gate(_request("/api/library-learning-sheets"), call_next)
+        clips = await feature_flag_gate(_request("/api/library-conversation-clips"), call_next)
     assert blocked.status_code == 404
     assert allowed.status_code == 200
-    call_next.assert_awaited_once()
+    assert clips.status_code == 200
+    assert call_next.await_count == 2
 
 
 @pytest.mark.asyncio

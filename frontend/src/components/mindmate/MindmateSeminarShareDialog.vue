@@ -36,7 +36,7 @@ const props = withDefaults(
     title: string
     lines: SeminarShareLine[]
     memberCount: number
-    /** Group seminars keep the 群聊 heading. Dialogue and canvas pass the chat heading. */
+    /** Group seminars keep the 群聊 heading. Dialogue and canvas pass the MindMate heading. */
     headingKey?: string
   }>(),
   {
@@ -53,6 +53,8 @@ const notify = useNotifications()
 const cardRef = ref<HTMLElement | null>(null)
 const exporting = ref(false)
 const qrSrc = ref('')
+
+const isDialogueShare = computed(() => props.headingKey === 'mindmate.shareSheet.headingDialogue')
 
 const exportedAt = computed(() => {
   const wall = beijingWallClock()
@@ -184,7 +186,10 @@ function close(): void {
             {{ title }}
           </p>
         </header>
-        <dl class="mm-share-card__meta">
+        <dl
+          v-if="!isDialogueShare"
+          class="mm-share-card__meta"
+        >
           <div>
             <dt><I18nText k="mindmate.shareSheet.exportedAt" /></dt>
             <dd>{{ exportedAt }}</dd>
