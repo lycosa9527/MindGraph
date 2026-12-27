@@ -1,6 +1,8 @@
 /**
  * Light admin header controls — cool blue operations style.
  * Segmented control styles: admin-swiss-segmented.css (user-trend modal imports its own sheet).
+ * Import as `<style scoped src>` so Vue rewrites `:deep()`. A JS/global import
+ * leaves `:deep()` in the bundle and lightningcss minify rejects it.
  */
 @import './admin-swiss-segmented.css';
 

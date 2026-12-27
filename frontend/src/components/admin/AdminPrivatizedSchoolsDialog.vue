@@ -11,7 +11,6 @@ import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import { useLanguage } from '@/composables'
 import '@/styles/admin-schools-swiss.css'
-import '@/styles/admin-swiss-controls.css'
 
 const props = defineProps<{
   modelValue: boolean
@@ -171,3 +170,5 @@ function onOpenOrg(row: Record<string, unknown>): void {
   color: #7a8ca6;
 }
 </style>
+
+<style scoped src="@/styles/admin-swiss-controls.css"></style>
