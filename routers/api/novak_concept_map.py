@@ -85,9 +85,7 @@ async def novak_concept_map_chat_edit(
 
     user_id = current_user.id if current_user and hasattr(current_user, "id") else None
     organization_id = (
-        getattr(current_user, "organization_id", None)
-        if current_user and hasattr(current_user, "id")
-        else None
+        getattr(current_user, "organization_id", None) if current_user and hasattr(current_user, "id") else None
     )
 
     dispatch_kwargs: dict[str, Any] = {

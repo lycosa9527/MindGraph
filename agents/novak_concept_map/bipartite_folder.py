@@ -244,10 +244,7 @@ def fold_to_bipartite(graph_ir: NovakGraphIR) -> BipartiteConceptMap:
         layout_hint = key[1]
         if layout_hint == "horizontal_chain":
             # Keep horizontal definition chains strictly 1:1 to preserve inline chaining.
-            folded_groups = [
-                ([prop.from_concept], [prop.to_concept], [prop])
-                for prop in bucket_props
-            ]
+            folded_groups = [([prop.from_concept], [prop.to_concept], [prop]) for prop in bucket_props]
         else:
             folded_groups = _extract_biclique_groups(bucket_props, concept_map)
 
@@ -256,9 +253,7 @@ def fold_to_bipartite(graph_ir: NovakGraphIR) -> BipartiteConceptMap:
             phrase_id = f"lp-{phrase_counter}"
             display_label = member_props[0].linking_phrase
             prop_type: PropositionKind = (
-                "dynamic"
-                if any(prop.proposition_type == "dynamic" for prop in member_props)
-                else "static"
+                "dynamic" if any(prop.proposition_type == "dynamic" for prop in member_props) else "static"
             )
             is_cross = any(prop.is_cross_link for prop in member_props)
 

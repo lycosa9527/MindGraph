@@ -266,9 +266,7 @@ async def _generate_spec_with_agent(
         artifact = normalize_agent_generation_result(result)
         spec = artifact.get("spec")
         is_canvas_spec = (
-            isinstance(spec, dict)
-            and isinstance(spec.get("nodes"), list)
-            and isinstance(spec.get("connections"), list)
+            isinstance(spec, dict) and isinstance(spec.get("nodes"), list) and isinstance(spec.get("connections"), list)
         )
         if secondary_language and isinstance(spec, dict) and not is_canvas_spec:
             tighten_secondary(spec)

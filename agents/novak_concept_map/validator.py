@@ -412,10 +412,7 @@ def _check_propositions(
                         ValidationIssue(
                             code="HORIZONTAL_CHAIN_LEVEL_MISMATCH",
                             severity="warning",
-                            message=(
-                                f"Horizontal chain {prop_ref} connects level {src.level} "
-                                f"to level {tgt.level}."
-                            ),
+                            message=(f"Horizontal chain {prop_ref} connects level {src.level} to level {tgt.level}."),
                             target_ids=[src.id, tgt.id],
                         )
                     )
@@ -600,11 +597,7 @@ def validate_novak_graph(
     # Structural morphology guards: empty top-level stubs, overwide pancake rows, branch hoarding.
     lvl1_concepts = [c for c in concept_map.values() if c.level == 1]
     if len(concept_map) >= 10 and len(lvl1_concepts) >= 3:
-        empty_lvl1 = [
-            c.id
-            for c in lvl1_concepts
-            if c.id not in chain_nodes and full_directed.out_degree(c.id) == 0
-        ]
+        empty_lvl1 = [c.id for c in lvl1_concepts if c.id not in chain_nodes and full_directed.out_degree(c.id) == 0]
         if empty_lvl1:
             issues.append(
                 ValidationIssue(
@@ -672,11 +665,7 @@ def validate_novak_graph(
 
     degrees = sorted(int(deg) for _, deg in undirected.degree())
     mean_degree = sum(degrees) / len(degrees) if degrees else 0.0
-    variance = (
-        sum((deg - mean_degree) ** 2 for deg in degrees) / len(degrees)
-        if degrees
-        else 0.0
-    )
+    variance = sum((deg - mean_degree) ** 2 for deg in degrees) / len(degrees) if degrees else 0.0
     std_degree = math.sqrt(variance)
     q3_degree = _percentile(degrees, 0.75)
     max_degree = max(degrees) if degrees else 0
@@ -722,9 +711,7 @@ def validate_novak_graph(
         )
 
     example_count = sum(1 for concept in concept_map.values() if concept.node_type == "example")
-    example_target_ids: set[str] = {
-        concept.id for concept in concept_map.values() if concept.node_type == "example"
-    }
+    example_target_ids: set[str] = {concept.id for concept in concept_map.values() if concept.node_type == "example"}
     has_example_edge = False
     for prop in valid_propositions:
         if _is_example_linking_phrase(prop.linking_phrase):

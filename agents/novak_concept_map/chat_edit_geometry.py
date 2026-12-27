@@ -121,10 +121,7 @@ def extract_existing_boxes(
         elif float(style.get("width") or 0) > 0 and float(style.get("height") or 0) > 0:
             width = float(style["width"])
             height = float(style["height"])
-        elif (
-            float(data.get("estimatedWidth") or 0) > 0
-            and float(data.get("estimatedHeight") or 0) > 0
-        ):
+        elif float(data.get("estimatedWidth") or 0) > 0 and float(data.get("estimatedHeight") or 0) > 0:
             width = float(data["estimatedWidth"])
             height = float(data["estimatedHeight"])
         elif is_phrase:
@@ -424,11 +421,7 @@ def _build_horizontal_triad_layout(
     outward_boxes: list[RectBox] = []
     for pid, targets, (pw, ph) in spec.outward_phrases:
         target_boxes = [placed[tid] for tid in targets if tid in placed]
-        avg_tx = (
-            sum(tb.cx for tb in target_boxes) / len(target_boxes)
-            if target_boxes
-            else row_center_x
-        )
+        avg_tx = sum(tb.cx for tb in target_boxes) / len(target_boxes) if target_boxes else row_center_x
         px = (spec.anchor.cx + avg_tx) / 2.0 if len(target_boxes) == 1 else avg_tx
         pbox = RectBox(pid, round(px - pw / 2.0, 1), round(phrase_cy - ph / 2.0, 1), pw, ph, True)
         placed[pid] = pbox
@@ -443,9 +436,7 @@ def _build_horizontal_triad_layout(
         if pair in ({c1, c2}, {c2, c3}):
             left_b, right_b = (sbox, tbox) if sbox.cx <= tbox.cx else (tbox, sbox)
             mid_x = (left_b.right + right_b.x) / 2.0
-            placed[pid] = RectBox(
-                pid, round(mid_x - pw / 2.0, 1), round(row_cy - ph / 2.0, 1), pw, ph, True
-            )
+            placed[pid] = RectBox(pid, round(mid_x - pw / 2.0, 1), round(row_cy - ph / 2.0, 1), pw, ph, True)
         else:
             # Non-adjacent link (N1 <-> N3): arc cleanly outside the row beyond N2.
             if vertical_sign > 0:
@@ -453,9 +444,7 @@ def _build_horizontal_triad_layout(
             else:
                 py = row_cy - max_h / 2.0 - 48.0 - ph - outer_offset
             outer_offset += ph + 30.0
-            placed[pid] = RectBox(
-                pid, round(placed[c2].cx - pw / 2.0, 1), round(py, 1), pw, ph, True
-            )
+            placed[pid] = RectBox(pid, round(placed[c2].cx - pw / 2.0, 1), round(py, 1), pw, ph, True)
 
     return placed
 
@@ -505,11 +494,7 @@ def _build_vertical_triad_layout(
     outward_boxes: list[RectBox] = []
     for pid, targets, (pw, ph) in spec.outward_phrases:
         target_boxes = [placed[tid] for tid in targets if tid in placed]
-        avg_ty = (
-            sum(tb.cy for tb in target_boxes) / len(target_boxes)
-            if target_boxes
-            else col_center_y
-        )
+        avg_ty = sum(tb.cy for tb in target_boxes) / len(target_boxes) if target_boxes else col_center_y
         py = (spec.anchor.cy + avg_ty) / 2.0 if len(target_boxes) == 1 else avg_ty
         pbox = RectBox(pid, round(phrase_cx - pw / 2.0, 1), round(py - ph / 2.0, 1), pw, ph, True)
         placed[pid] = pbox
@@ -525,18 +510,14 @@ def _build_vertical_triad_layout(
             top_b, bot_b = (sbox, tbox) if sbox.cy <= tbox.cy else (tbox, sbox)
             mid_y = (top_b.bottom + bot_b.y) / 2.0
             mid_x = (top_b.cx + bot_b.cx) / 2.0
-            placed[pid] = RectBox(
-                pid, round(mid_x - pw / 2.0, 1), round(mid_y - ph / 2.0, 1), pw, ph, True
-            )
+            placed[pid] = RectBox(pid, round(mid_x - pw / 2.0, 1), round(mid_y - ph / 2.0, 1), pw, ph, True)
         else:
             if horizontal_sign > 0:
                 px = col_x + max_w + 46.0 + outer_offset
             else:
                 px = col_x - 46.0 - pw - outer_offset
             outer_offset += pw + 26.0
-            placed[pid] = RectBox(
-                pid, round(px, 1), round(placed[c2].cy - ph / 2.0, 1), pw, ph, True
-            )
+            placed[pid] = RectBox(pid, round(px, 1), round(placed[c2].cy - ph / 2.0, 1), pw, ph, True)
 
     return placed
 
@@ -599,12 +580,7 @@ def place_expanded_triad(
 
                 cand_list = list(cand_map.values())
                 collision = _total_collision_area(cand_list, obstacles, clearance=CLEARANCE_PX)
-                penalty = (
-                    collision * 200.0
-                    + sector_rank * 45.0
-                    + radial_extra * 0.35
-                    + abs(lateral_shift) * 0.22
-                )
+                penalty = collision * 200.0 + sector_rank * 45.0 + radial_extra * 0.35 + abs(lateral_shift) * 0.22
                 if penalty < best_score:
                     best_score = penalty
                     best_layout = cand_map

@@ -12,7 +12,7 @@ import logging
 import re
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Literal
 
 from agents.core.generate_events import EventEmitter, GenerateGraphEvent
 from agents.core.json_parser import extract_json_from_response
@@ -57,6 +57,7 @@ from services.infrastructure.http.error_handler import (
     ThinkingCoinInsufficientError,
     UserDailyTokenCapExceededError,
 )
+from services.utils.error_types import JSON_PARSE_ERRORS, LLM_CALL_FAILURES
 
 logger = logging.getLogger(__name__)
 
@@ -118,6 +119,7 @@ def normalize_linking_phrase(raw_phrase: str) -> str:
             return f"{prep}……{rest}"
 
     return cleaned
+
 
 PASSTHROUGH_LLM_ERRORS = (
     UserDailyTokenCapExceededError,
@@ -499,9 +501,7 @@ def _parse_concepts_payload(
             branch_raw = str(item.get("branch_group") or default_branch).strip() or default_branch
             raw_variants = item.get("variants")
             variants = (
-                [str(v).strip() for v in raw_variants if str(v).strip()]
-                if isinstance(raw_variants, list)
-                else []
+                [str(v).strip() for v in raw_variants if str(v).strip()] if isinstance(raw_variants, list) else []
             )
 
             concept = NovakConcept(
@@ -511,11 +511,7 @@ def _parse_concepts_payload(
                 branch_group=branch_raw,
                 node_type=_coerce_node_type(item.get("node_type")),
                 variants=variants,
-                source_evidence=(
-                    str(item["source_evidence"]).strip()
-                    if item.get("source_evidence")
-                    else None
-                ),
+                source_evidence=(str(item["source_evidence"]).strip() if item.get("source_evidence") else None),
             )
             concepts.append(concept)
             used_ids.add(cid)
@@ -550,9 +546,7 @@ def _parse_concepts_payload(
         else:
             new_level = concept.level if concept.level >= 1 else 1
             new_branch = default_branch if concept.branch_group == "root" else concept.branch_group
-            normalized_concepts.append(
-                concept.model_copy(update={"level": new_level, "branch_group": new_branch})
-            )
+            normalized_concepts.append(concept.model_copy(update={"level": new_level, "branch_group": new_branch}))
 
     return normalized_concepts, alias_to_id
 
@@ -717,6 +711,14 @@ def _quality_rank_key(report: NovakValidationReport) -> tuple[int, int, int, int
     )
 
 
+_AUDIT_PATCH_OP_MAP: dict[str, Literal["rephrase_edge", "flip_edge", "delete_edge", "rename_concept"]] = {
+    "rephrase_edge": "rephrase_edge",
+    "flip_edge": "flip_edge",
+    "delete_edge": "delete_edge",
+    "rename_concept": "rename_concept",
+}
+
+
 def _parse_semantic_audit_patches(raw_patches: Any) -> list[SemanticAuditPatch]:
     """Coerce Stage 5a raw patch dicts into validated SemanticAuditPatch instances."""
     if not isinstance(raw_patches, list):
@@ -726,7 +728,8 @@ def _parse_semantic_audit_patches(raw_patches: Any) -> list[SemanticAuditPatch]:
         if not isinstance(item, dict):
             continue
         raw_op = str(item.get("op") or "").strip().lower()
-        if raw_op not in ("rephrase_edge", "flip_edge", "delete_edge", "rename_concept"):
+        op = _AUDIT_PATCH_OP_MAP.get(raw_op)
+        if op is None:
             continue
         edge_index: int | None = None
         if item.get("edge_index") is not None:
@@ -737,22 +740,16 @@ def _parse_semantic_audit_patches(raw_patches: Any) -> list[SemanticAuditPatch]:
             except (TypeError, ValueError):
                 edge_index = None
         raw_prop_type = item.get("proposition_type")
-        prop_type: PropositionKind | None = (
-            _coerce_prop_type(raw_prop_type) if raw_prop_type is not None else None
-        )
+        prop_type: PropositionKind | None = _coerce_prop_type(raw_prop_type) if raw_prop_type is not None else None
         raw_node_type = item.get("new_node_type")
-        node_type: ConceptNodeKind | None = (
-            _coerce_node_type(raw_node_type) if raw_node_type is not None else None
-        )
+        node_type: ConceptNodeKind | None = _coerce_node_type(raw_node_type) if raw_node_type is not None else None
         parsed.append(
             SemanticAuditPatch(
-                op=raw_op,  # type: ignore[arg-type]
+                op=op,
                 edge_index=edge_index,
                 from_concept=str(item["from_concept"]).strip() if item.get("from_concept") else None,
                 to_concept=str(item["to_concept"]).strip() if item.get("to_concept") else None,
-                new_from_concept=(
-                    str(item["new_from_concept"]).strip() if item.get("new_from_concept") else None
-                ),
+                new_from_concept=(str(item["new_from_concept"]).strip() if item.get("new_from_concept") else None),
                 new_linking_phrase=(
                     str(item["new_linking_phrase"]).strip() if item.get("new_linking_phrase") else None
                 ),
@@ -789,9 +786,7 @@ def _locate_proposition_slot(
     if patch.edge_index is not None:
         for pos, (orig_idx, prop) in enumerate(slotted_props):
             if orig_idx == patch.edge_index:
-                if (not src_id or prop.from_concept == src_id) and (
-                    not tgt_id or prop.to_concept == tgt_id
-                ):
+                if (not src_id or prop.from_concept == src_id) and (not tgt_id or prop.to_concept == tgt_id):
                     return pos
         # Fallback: edge_index matched even if LLM transposed/omitted ids
         for pos, (orig_idx, _prop) in enumerate(slotted_props):
@@ -809,9 +804,7 @@ def _count_errors_and_actionable(report: NovakValidationReport) -> tuple[int, in
     """Count hard errors and actionable warnings for atomic patch safety checks."""
     errors = sum(1 for issue in report.issues if issue.severity == "error")
     actionable = sum(
-        1
-        for issue in report.issues
-        if issue.severity == "warning" and issue.code in ACTIONABLE_WARNING_CODES
+        1 for issue in report.issues if issue.severity == "warning" and issue.code in ACTIONABLE_WARNING_CODES
     )
     return errors, actionable
 
@@ -835,9 +828,7 @@ def apply_semantic_audit_patches(
 
     working_ir = graph_ir
     working_report = base_report
-    slotted_props: list[tuple[int, NovakProposition]] = [
-        (idx, prop) for idx, prop in enumerate(graph_ir.propositions, start=1)
-    ]
+    slotted_props: list[tuple[int, NovakProposition]] = list(enumerate(graph_ir.propositions, start=1))
     applied_summaries: list[str] = []
 
     for patch in patches:
@@ -905,9 +896,7 @@ def apply_semantic_audit_patches(
             if not old_prop.is_cross_link:
                 continue
             candidate_slotted.pop(pos)
-            change_desc = (
-                f"delete_edge({old_prop.from_concept}--{old_prop.linking_phrase}-->{old_prop.to_concept})"
-            )
+            change_desc = f"delete_edge({old_prop.from_concept}--{old_prop.linking_phrase}-->{old_prop.to_concept})"
 
         elif patch.op == "rename_concept":
             cid = _resolve_endpoint(patch.concept_id, alias_to_id) if patch.concept_id else ""
@@ -918,18 +907,12 @@ def apply_semantic_audit_patches(
             if not new_label:
                 continue
             norm_new = " ".join(new_label.lower().split())
-            if any(
-                c.id != cid and " ".join(c.label.lower().split()) == norm_new
-                for c in candidate_concepts
-            ):
+            if any(c.id != cid and " ".join(c.label.lower().split()) == norm_new for c in candidate_concepts):
                 continue
             updates = {"label": new_label}
             if patch.new_node_type is not None and old_concept.level > 0:
                 updates["node_type"] = patch.new_node_type
-            candidate_concepts = [
-                c.model_copy(update=updates) if c.id == cid else c
-                for c in candidate_concepts
-            ]
+            candidate_concepts = [c.model_copy(update=updates) if c.id == cid else c for c in candidate_concepts]
             change_desc = f"rename_concept({cid}: '{old_concept.label}' -> '{new_label}')"
 
         else:
@@ -946,8 +929,7 @@ def apply_semantic_audit_patches(
         old_err, old_act = _count_errors_and_actionable(working_report)
         new_err, new_act = _count_errors_and_actionable(candidate_report)
         topology_regressed = (
-            working_report.metrics.topology_class == "Net"
-            and candidate_report.metrics.topology_class != "Net"
+            working_report.metrics.topology_class == "Net" and candidate_report.metrics.topology_class != "Net"
         )
         if new_err > old_err or new_act > old_act or topology_regressed:
             logger.info(
@@ -1228,7 +1210,7 @@ async def run_novak_generation_pipeline(
             raise
         except PASSTHROUGH_LLM_ERRORS:
             raise
-        except Exception as exc:
+        except (*LLM_CALL_FAILURES, *JSON_PARSE_ERRORS, ValueError, RuntimeError) as exc:
             logger.warning(
                 "Novak Stage 5a semantic_fact_audit failed (%s); retaining validated IR.",
                 exc,

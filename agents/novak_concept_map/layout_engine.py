@@ -18,6 +18,7 @@ import math
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from typing import Literal
 
 from agents.novak_concept_map.schema import (
     BipartiteConceptMap,
@@ -424,6 +425,7 @@ def _segments_intersect(
     p4: tuple[float, float],
 ) -> bool:
     """Return True if open line segments (p1, p2) and (p3, p4) properly cross."""
+
     def cross(origin: tuple[float, float], a_pt: tuple[float, float], b_pt: tuple[float, float]) -> float:
         return (a_pt[0] - origin[0]) * (b_pt[1] - origin[1]) - (a_pt[1] - origin[1]) * (b_pt[0] - origin[0])
 
@@ -499,13 +501,11 @@ def _segment_intersects_box(
             if p_val < 0.0:
                 if ratio > t1:
                     return False
-                if ratio > t0:
-                    t0 = ratio
+                t0 = max(t0, ratio)
             else:
                 if ratio < t0:
                     return False
-                if ratio < t1:
-                    t1 = ratio
+                t1 = min(t1, ratio)
     return t0 <= t1
 
 
@@ -723,14 +723,10 @@ def _pick_collinear_phrase_box(
     endpoint_boxes = [s_box, t_box]
 
     def _is_box_clear(rect: tuple[float, float, float, float]) -> bool:
-        if not all(
-            _boxes_clear_2d(rect, (obs.x, obs.y, obs.width, obs.height), 14.0)
-            for obs in fixed_obstacles
-        ):
+        if not all(_boxes_clear_2d(rect, (obs.x, obs.y, obs.width, obs.height), 14.0) for obs in fixed_obstacles):
             return False
         return all(
-            _boxes_clear_2d(rect, (other.x, other.y, other.width, other.height), 16.0)
-            for other in placed_phrases
+            _boxes_clear_2d(rect, (other.x, other.y, other.width, other.height), 16.0) for other in placed_phrases
         )
 
     def _eval_candidate(cand: NodeBoxLayout, is_detour: int, tie_dist: float) -> tuple[int, float, int, float]:
@@ -848,10 +844,7 @@ def _separate_bidirectional_phrases(
                 cx = mid_x + nx * offset * sign * mult
                 cy = mid_y + ny * offset * sign * mult
                 cand = (cx - pb.width / 2.0, cy - pb.height / 2.0, pb.width, pb.height)
-                if all(
-                    _boxes_clear_2d(cand, (obs.x, obs.y, obs.width, obs.height), 12.0)
-                    for obs in fixed_obstacles
-                ):
+                if all(_boxes_clear_2d(cand, (obs.x, obs.y, obs.width, obs.height), 12.0) for obs in fixed_obstacles):
                     raw_boxes[pb.node_id] = NodeBoxLayout(
                         node_id=pb.node_id,
                         kind=pb.kind,
@@ -880,9 +873,7 @@ def _align_one_to_one_phrases_on_rays(
     only when balanced clearance is preserved.
     """
     all_main_phrases = [p for plist in main_half_rows.values() for p in plist]
-    fixed_obstacles: list[NodeBoxLayout] = [
-        box for box in raw_boxes.values() if box.kind != "linking_phrase"
-    ]
+    fixed_obstacles: list[NodeBoxLayout] = [box for box in raw_boxes.values() if box.kind != "linking_phrase"]
     bidi_ids = _separate_bidirectional_phrases(all_main_phrases, raw_boxes, fixed_obstacles)
 
     one_to_one: list[BipartiteLinkingPhrase] = []
@@ -927,12 +918,14 @@ def _align_one_to_one_phrases_on_rays(
         tgt_boxes = [raw_boxes[nid] for nid in phrase.target_ids if nid in raw_boxes]
         ep_ids = set(phrase.source_ids) | set(phrase.target_ids)
         ep_boxes = [*src_boxes, *tgt_boxes]
-        other_phrases = [
-            b for b in raw_boxes.values() if b.kind == "linking_phrase" and b.node_id != phrase.id
-        ]
+        other_phrases = [b for b in raw_boxes.values() if b.kind == "linking_phrase" and b.node_id != phrase.id]
 
-        def _hub_stem_penalty(cand_b: NodeBoxLayout) -> float:
-            if not src_boxes or not tgt_boxes:
+        def _hub_stem_penalty(
+            cand_b: NodeBoxLayout,
+            hub_srcs: list[NodeBoxLayout] = src_boxes,
+            hub_tgts: list[NodeBoxLayout] = tgt_boxes,
+        ) -> float:
+            if not hub_srcs or not hub_tgts:
                 return 0.0
             min_src_len = min(
                 math.hypot(
@@ -941,7 +934,7 @@ def _align_one_to_one_phrases_on_rays(
                     _ray_box_border_point(cand_b, s.x + s.width / 2.0, s.y + s.height / 2.0)[1]
                     - _ray_box_border_point(s, cand_b.x + cand_b.width / 2.0, cand_b.y + cand_b.height / 2.0)[1],
                 )
-                for s in src_boxes
+                for s in hub_srcs
             )
             min_tgt_len = min(
                 math.hypot(
@@ -950,7 +943,7 @@ def _align_one_to_one_phrases_on_rays(
                     _ray_box_border_point(t, cand_b.x + cand_b.width / 2.0, cand_b.y + cand_b.height / 2.0)[1]
                     - _ray_box_border_point(cand_b, t.x + t.width / 2.0, t.y + t.height / 2.0)[1],
                 )
-                for t in tgt_boxes
+                for t in hub_tgts
             )
             return round(_segment_balance_penalty(min_src_len, min_tgt_len), 1)
 
@@ -973,14 +966,10 @@ def _align_one_to_one_phrases_on_rays(
                     continue
                 cand = (p_box.x + dx, p_box.y + dy, p_box.width, p_box.height)
                 if not all(
-                    _boxes_clear_2d(cand, (obs.x, obs.y, obs.width, obs.height), 12.0)
-                    for obs in concept_only_obstacles
+                    _boxes_clear_2d(cand, (obs.x, obs.y, obs.width, obs.height), 12.0) for obs in concept_only_obstacles
                 ):
                     continue
-                if not all(
-                    _boxes_clear_2d(cand, (op.x, op.y, op.width, op.height), 14.0)
-                    for op in other_phrases
-                ):
+                if not all(_boxes_clear_2d(cand, (op.x, op.y, op.width, op.height), 14.0) for op in other_phrases):
                     continue
                 cand_box = NodeBoxLayout(
                     node_id=p_box.node_id,
@@ -1087,9 +1076,7 @@ def _choose_edge_route(
     source_side: HandleSide
     target_side: HandleSide
 
-    turn_sides = (
-        _turn_phrase_sides(edge, boxes, phrase_neighbors) if phrase_neighbors is not None else None
-    )
+    turn_sides = _turn_phrase_sides(edge, boxes, phrase_neighbors) if phrase_neighbors is not None else None
     down_gap = tgt_box.y - (src_box.y + src_box.height)
     up_gap = src_box.y - (tgt_box.y + tgt_box.height)
     dx_abs = abs(tgt_cx - src_cx)
@@ -1151,9 +1138,7 @@ def _resolve_corridor_or_pocket(
     def _local_band_bounds(top_y: float, height: float) -> tuple[float, float]:
         band_top = top_y - 36.0
         band_bottom = top_y + height + 36.0
-        overlapping = [
-            box for box in main_boxes if box.y <= band_bottom and box.y + box.height >= band_top
-        ]
+        overlapping = [box for box in main_boxes if box.y <= band_bottom and box.y + box.height >= band_top]
         if not overlapping:
             return main_min_x, main_max_x
         return (
@@ -1167,7 +1152,7 @@ def _resolve_corridor_or_pocket(
 
     existing_segments: list[tuple[str, str, tuple[float, float], tuple[float, float]]] = []
     for edge in bipartite_edges:
-        if edge.source == phrase.id or edge.target == phrase.id:
+        if phrase.id in (edge.source, edge.target):
             continue
         sb = raw_boxes.get(edge.source)
         tb = raw_boxes.get(edge.target)
@@ -1182,7 +1167,7 @@ def _resolve_corridor_or_pocket(
             )
         )
 
-    candidates: list[tuple[float, float, str]] = []
+    candidates: list[tuple[float, float, Literal["main", "left", "right"]]] = []
     # Outer right and left corridor candidates
     ry = right_y if right_y is not None else avg_cy - box_h / 2.0
     _rmin, rmax = _local_band_bounds(ry, box_h)
@@ -1289,6 +1274,353 @@ def _final_overlap_safety_sweep(raw_boxes: dict[str, NodeBoxLayout]) -> None:
             break
 
 
+def _apply_trident_stagger_to_wide_rows(
+    bipartite: BipartiteConceptMap,
+    concept_map: dict[str, NovakConcept],
+    levels: list[int],
+    row_units_by_level: dict[int, list[_RowUnit]],
+    dims: dict[str, tuple[float, float]],
+    member_left_x: dict[str, float],
+    unit_center_x: dict[str, float],
+    eff_h_gap: float,
+    chain_h_gap: float,
+) -> tuple[dict[str, int], set[int], dict[str, float]]:
+    """Apply zero-piercing 2-tier trident staggering for overwide rows (level >= 2)."""
+    has_deeper_child: set[str] = set()
+    same_level_linked: set[str] = set()
+    parent_phrase_of: dict[str, BipartiteLinkingPhrase] = {}
+    for phrase in bipartite.linking_phrases:
+        src_lvls = [concept_map[c].level for c in phrase.source_ids if c in concept_map]
+        tgt_lvls = [concept_map[c].level for c in phrase.target_ids if c in concept_map]
+        if not src_lvls or not tgt_lvls:
+            continue
+        if max(tgt_lvls) > min(src_lvls):
+            for cid in phrase.source_ids:
+                has_deeper_child.add(cid)
+            if len(phrase.source_ids) == 1:
+                for cid in phrase.target_ids:
+                    if cid not in parent_phrase_of:
+                        parent_phrase_of[cid] = phrase
+        if min(src_lvls) == max(src_lvls) == min(tgt_lvls) == max(tgt_lvls):
+            for cid in (*phrase.source_ids, *phrase.target_ids):
+                same_level_linked.add(cid)
+
+    unit_sub_tier: dict[str, int] = {}
+    staggered_levels: set[int] = set()
+    channel_gap_px = 42.0
+    shaft_locked_phrases: dict[str, float] = {}
+
+    for level in levels:
+        if level < 2:
+            continue
+        real_units = [u for u in row_units_by_level[level] if not u.is_dummy]
+        if len(real_units) < 7:
+            continue
+        row_min_x = min(member_left_x[u.member_ids[0]] for u in real_units)
+        row_max_x = max(member_left_x[u.member_ids[-1]] + dims[u.member_ids[-1]][0] for u in real_units)
+        if row_max_x - row_min_x <= 1050.0:
+            continue
+
+        tier1_ids: set[str] = set()
+        cluster_channel_anchor: dict[str, tuple[str, str]] = {}
+        idx_u = 0
+        while idx_u < len(real_units):
+            u = real_units[idx_u]
+            cid = u.concept_ids[0] if len(u.concept_ids) == 1 else ""
+            p_phrase = parent_phrase_of.get(cid)
+            if not cid or p_phrase is None:
+                idx_u += 1
+                continue
+            run_units = [u]
+            j_u = idx_u + 1
+            while j_u < len(real_units):
+                nu = real_units[j_u]
+                ncid = nu.concept_ids[0] if len(nu.concept_ids) == 1 else ""
+                if ncid and parent_phrase_of.get(ncid) is p_phrase:
+                    run_units.append(nu)
+                    j_u += 1
+                else:
+                    break
+            if len(run_units) >= 3:
+                cand_indices = [len(run_units) // 2] if len(run_units) <= 4 else list(range(1, len(run_units) - 1, 2))
+                for k in cand_indices:
+                    cand_u = run_units[k]
+                    ccid = cand_u.concept_ids[0]
+                    left_u = run_units[k - 1]
+                    right_u = run_units[k + 1]
+                    left_cid = left_u.concept_ids[0] if len(left_u.concept_ids) == 1 else ""
+                    right_cid = right_u.concept_ids[0] if len(right_u.concept_ids) == 1 else ""
+                    if (
+                        ccid not in has_deeper_child
+                        and left_u.unit_id not in tier1_ids
+                        and right_u.unit_id not in tier1_ids
+                        and not (left_cid in same_level_linked and right_cid in same_level_linked)
+                    ):
+                        tier1_ids.add(cand_u.unit_id)
+                        cluster_channel_anchor[cand_u.unit_id] = (left_u.unit_id, right_u.unit_id)
+            idx_u = j_u
+
+        if not tier1_ids:
+            continue
+
+        staggered_levels.add(level)
+        tier0_units = [u for u in real_units if u.unit_id not in tier1_ids]
+        tier1_units = [u for u in real_units if u.unit_id in tier1_ids]
+        for u in tier0_units:
+            unit_sub_tier[u.unit_id] = 0
+        for u in tier1_units:
+            unit_sub_tier[u.unit_id] = 1
+
+        channel_after = {left_id for left_id, _right_id in cluster_channel_anchor.values()}
+        row_center = (row_min_x + row_max_x) / 2.0
+        lefts_t0: list[float] = []
+        for idx_t0, u in enumerate(tier0_units):
+            desired_cx = row_center + (unit_center_x[u.unit_id] - row_center) * 0.68
+            lx = desired_cx - u.total_width / 2.0
+            if idx_t0 > 0:
+                prev_u = tier0_units[idx_t0 - 1]
+                req_gap = max(eff_h_gap, channel_gap_px) if prev_u.unit_id in channel_after else eff_h_gap
+                lx = max(lx, lefts_t0[idx_t0 - 1] + prev_u.total_width + req_gap)
+            lefts_t0.append(lx)
+        if lefts_t0:
+            actual_mid = (lefts_t0[0] + lefts_t0[-1] + tier0_units[-1].total_width) / 2.0
+            shift_t0 = row_center - actual_mid
+            for idx_t0, u in enumerate(tier0_units):
+                cursor_x = lefts_t0[idx_t0] + shift_t0
+                unit_center_x[u.unit_id] = cursor_x + u.total_width / 2.0
+                for member_id in u.member_ids:
+                    member_left_x[member_id] = cursor_x
+                    cursor_x += dims[member_id][0] + chain_h_gap
+
+        entries_t1: list[tuple[str, float, float]] = []
+        for u in tier1_units:
+            l_uid, r_uid = cluster_channel_anchor[u.unit_id]
+            l_right = member_left_x[l_uid] + dims[l_uid][0]
+            r_left = member_left_x[r_uid]
+            shaft_cx = (l_right + r_left) / 2.0
+            entries_t1.append((u.unit_id, shaft_cx, u.total_width))
+        resolved_t1 = _resolve_horizontal_overlaps(entries_t1, 32.0)
+        for u in tier1_units:
+            cursor_x = resolved_t1[u.unit_id]
+            unit_center_x[u.unit_id] = cursor_x + u.total_width / 2.0
+            for member_id in u.member_ids:
+                member_left_x[member_id] = cursor_x
+                cursor_x += dims[member_id][0] + chain_h_gap
+
+        for u in tier1_units:
+            p_phrase = parent_phrase_of.get(u.concept_ids[0])
+            if p_phrase is not None:
+                l_uid, r_uid = cluster_channel_anchor[u.unit_id]
+                shaft_cx = (member_left_x[l_uid] + dims[l_uid][0] + member_left_x[r_uid]) / 2.0
+                shaft_locked_phrases[p_phrase.id] = shaft_cx
+
+    return unit_sub_tier, staggered_levels, shaft_locked_phrases
+
+
+def _place_main_half_row_phrases(
+    sorted_half_keys: list[int],
+    main_half_rows: dict[int, list[BipartiteLinkingPhrase]],
+    levels: list[int],
+    level_index_map: dict[int, int],
+    level_y: dict[int, float],
+    level_band_bottom: dict[int, float],
+    concept_map: dict[str, NovakConcept],
+    dims: dict[str, tuple[float, float]],
+    phrase_center_x: dict[str, float],
+    shaft_locked_phrases: dict[str, float],
+    raw_boxes: dict[str, NodeBoxLayout],
+) -> None:
+    """Place each main-grid linking phrase using its own connected endpoints' staggered boxes."""
+    for half_key in sorted_half_keys:
+        upper_level = half_key if half_key in level_y else levels[0]
+        upper_idx = level_index_map.get(upper_level, 0)
+        next_idx = min(len(levels) - 1, upper_idx + 1)
+        upper_bottom = level_band_bottom[levels[upper_idx]]
+        lower_y = level_y[levels[next_idx]]
+        fallback_mid_y = (upper_bottom + lower_y) / 2.0 if lower_y > upper_bottom else upper_bottom + 44.0
+
+        for phrase in main_half_rows[half_key]:
+            box_w, box_h = dims[phrase.id]
+            src_boxes = [raw_boxes[cid] for cid in phrase.source_ids if cid in raw_boxes]
+            tgt_boxes = [raw_boxes[cid] for cid in phrase.target_ids if cid in raw_boxes]
+            ep_boxes = [*src_boxes, *tgt_boxes]
+
+            src_lvls = [concept_map[cid].level for cid in phrase.source_ids if cid in concept_map]
+            tgt_lvls = [concept_map[cid].level for cid in phrase.target_ids if cid in concept_map]
+            is_same_level_link = (
+                bool(src_lvls) and bool(tgt_lvls) and min(src_lvls) == max(src_lvls) == min(tgt_lvls) == max(tgt_lvls)
+            )
+
+            cx = phrase_center_x[phrase.id]
+            cy = fallback_mid_y
+
+            if src_boxes and tgt_boxes:
+                if is_same_level_link:
+                    cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
+                    max_ep_bottom = max(b.y + b.height for b in ep_boxes)
+                    cy = max_ep_bottom + 36.0 + box_h / 2.0
+                else:
+                    src_max_bottom = max(b.y + b.height for b in src_boxes)
+                    src_mean_bottom = sum(b.y + b.height for b in src_boxes) / len(src_boxes)
+                    tgt_min_top = min(b.y for b in tgt_boxes)
+                    tgt_mean_top = sum(b.y for b in tgt_boxes) / len(tgt_boxes)
+                    tgt_max_bottom = max(b.y + b.height for b in tgt_boxes)
+                    src_min_top = min(b.y for b in src_boxes)
+
+                    if src_max_bottom < tgt_min_top:
+                        if len(src_boxes) == 1 and len(tgt_boxes) >= 2:
+                            upper_y = src_max_bottom
+                            lower_y_eff = 0.65 * tgt_min_top + 0.35 * tgt_mean_top
+                            cy = (upper_y + lower_y_eff) / 2.0
+                            min_cy = upper_y + box_h / 2.0 + 26.0
+                            max_cy = tgt_min_top - box_h / 2.0 - 26.0
+                            cy = max(min_cy, min(max_cy, cy)) if min_cy <= max_cy else (upper_y + tgt_min_top) / 2.0
+                            if phrase.id not in shaft_locked_phrases:
+                                s_cx = src_boxes[0].x + src_boxes[0].width / 2.0
+                                t_mean_cx = sum(b.x + b.width / 2.0 for b in tgt_boxes) / len(tgt_boxes)
+                                cx = 0.42 * s_cx + 0.58 * t_mean_cx
+                        elif len(src_boxes) >= 2 and len(tgt_boxes) == 1:
+                            upper_y_eff = 0.65 * src_max_bottom + 0.35 * src_mean_bottom
+                            lower_y_eff = tgt_min_top
+                            cy = (upper_y_eff + lower_y_eff) / 2.0
+                            min_cy = src_max_bottom + box_h / 2.0 + 26.0
+                            max_cy = lower_y_eff - box_h / 2.0 - 26.0
+                            cy = (
+                                max(min_cy, min(max_cy, cy))
+                                if min_cy <= max_cy
+                                else (src_max_bottom + lower_y_eff) / 2.0
+                            )
+                            t_cx = tgt_boxes[0].x + tgt_boxes[0].width / 2.0
+                            s_mean_cx = sum(b.x + b.width / 2.0 for b in src_boxes) / len(src_boxes)
+                            cx = 0.58 * s_mean_cx + 0.42 * t_cx
+                        else:
+                            cy = (src_max_bottom + tgt_min_top) / 2.0
+                            cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
+                    elif tgt_max_bottom < src_min_top:
+                        cy = (tgt_max_bottom + src_min_top) / 2.0
+                        cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
+                    else:
+                        cy = sum(b.y + b.height / 2.0 for b in ep_boxes) / len(ep_boxes)
+                        cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
+
+            raw_boxes[phrase.id] = NodeBoxLayout(
+                node_id=phrase.id,
+                kind="linking_phrase",
+                x=cx - box_w / 2.0,
+                y=cy - box_h / 2.0,
+                width=box_w,
+                height=box_h,
+                corridor="main",
+            )
+
+
+def _finalize_corridors_and_build_result(
+    bipartite: BipartiteConceptMap,
+    corridor_phrases: list[BipartiteLinkingPhrase],
+    raw_boxes: dict[str, NodeBoxLayout],
+    dims: dict[str, tuple[float, float]],
+    root_id: str | None,
+    branch_order: list[str],
+    cfg: LayoutConfig,
+) -> NovakLayoutResult:
+    """Route corridor cross-links, run overlap sweep, center focus banner, and emit result."""
+    focus_w, focus_h = dims[FOCUS_NODE_ID]
+
+    def _place_focus_over_root() -> None:
+        if root_id and root_id in raw_boxes:
+            root_box = raw_boxes[root_id]
+            focus_cx = root_box.x + root_box.width / 2.0
+            focus_top = min(cfg.top_margin, root_box.y - focus_h - cfg.focus_to_root_gap)
+        else:
+            non_focus = [box for nid, box in raw_boxes.items() if nid != FOCUS_NODE_ID]
+            all_centers = [box.x + box.width / 2.0 for box in non_focus]
+            focus_cx = sum(all_centers) / len(all_centers) if all_centers else 0.0
+            focus_top = cfg.top_margin
+        raw_boxes[FOCUS_NODE_ID] = NodeBoxLayout(
+            node_id=FOCUS_NODE_ID,
+            kind="focus_question",
+            x=focus_cx - focus_w / 2.0,
+            y=focus_top,
+            width=focus_w,
+            height=focus_h,
+            corridor="main",
+        )
+
+    main_boxes = [box for nid, box in raw_boxes.items() if nid != FOCUS_NODE_ID]
+    corridor_pad = cfg.corridor_h_gap * 0.7
+    left_seeds: list[tuple[str, float, float]] = []
+    right_seeds: list[tuple[str, float, float]] = []
+    main_mid_x = (min(b.x for b in main_boxes) + max(b.x + b.width for b in main_boxes)) / 2.0 if main_boxes else 0.0
+    for phrase in corridor_phrases:
+        endpoints = [raw_boxes[cid] for cid in (*phrase.source_ids, *phrase.target_ids) if cid in raw_boxes]
+        if not endpoints:
+            continue
+        avg_cx = sum(box.x + box.width / 2.0 for box in endpoints) / len(endpoints)
+        avg_cy = sum(box.y + box.height / 2.0 for box in endpoints) / len(endpoints)
+        _pw, ph = dims[phrase.id]
+        if avg_cx >= main_mid_x:
+            right_seeds.append((phrase.id, avg_cy, ph))
+        else:
+            left_seeds.append((phrase.id, avg_cy, ph))
+
+    right_tops = _resolve_vertical_overlaps(right_seeds, cfg.corridor_v_gap)
+    left_tops = _resolve_vertical_overlaps(left_seeds, cfg.corridor_v_gap)
+
+    for phrase in corridor_phrases:
+        chosen = _resolve_corridor_or_pocket(
+            phrase,
+            raw_boxes,
+            bipartite.edges,
+            dims,
+            main_boxes,
+            corridor_pad,
+            right_tops.get(phrase.id),
+            left_tops.get(phrase.id),
+        )
+        if chosen is not None:
+            raw_boxes[phrase.id] = chosen
+
+    _final_overlap_safety_sweep(raw_boxes)
+    _place_focus_over_root()
+
+    global_min_x = min(box.x for box in raw_boxes.values())
+    global_min_y = min(box.y for box in raw_boxes.values())
+    shift_x = cfg.left_margin - global_min_x
+    shift_y = cfg.top_margin - global_min_y if global_min_y < cfg.top_margin else 0.0
+    final_boxes: dict[str, NodeBoxLayout] = {}
+    for node_id, box in raw_boxes.items():
+        final_boxes[node_id] = NodeBoxLayout(
+            node_id=box.node_id,
+            kind=box.kind,
+            x=round(box.x + shift_x, 1),
+            y=round(box.y + shift_y, 1),
+            width=box.width,
+            height=box.height,
+            corridor=box.corridor,
+        )
+
+    phrase_neighbors: dict[str, list[str]] = {
+        phrase.id: [*phrase.source_ids, *phrase.target_ids] for phrase in bipartite.linking_phrases
+    }
+    edge_routes: dict[str, EdgeRouteLayout] = {}
+    for edge in bipartite.edges:
+        if edge.source in final_boxes and edge.target in final_boxes:
+            edge_routes[edge.id] = _choose_edge_route(edge, final_boxes, phrase_neighbors)
+
+    crossings = _count_edge_crossings(bipartite.edges, final_boxes)
+    canvas_width = max(box.x + box.width for box in final_boxes.values()) + cfg.left_margin
+    canvas_height = max(box.y + box.height for box in final_boxes.values()) + cfg.top_margin * 2.0
+
+    return NovakLayoutResult(
+        nodes=final_boxes,
+        edges=edge_routes,
+        branch_order=branch_order,
+        crossing_count=crossings,
+        canvas_width=round(canvas_width, 1),
+        canvas_height=round(canvas_height, 1),
+    )
+
+
 def compute_novak_layout(
     bipartite: BipartiteConceptMap,
     config: LayoutConfig | None = None,
@@ -1355,9 +1687,7 @@ def compute_novak_layout(
     neighbors_below: dict[str, list[str]] = defaultdict(list)
     corridor_ids = {phrase.id for phrase in corridor_phrases}
     half_row_of_phrase: dict[str, int] = {
-        phrase.id: half_key
-        for half_key, phrases in main_half_rows.items()
-        for phrase in phrases
+        phrase.id: half_key for half_key, phrases in main_half_rows.items() for phrase in phrases
     }
 
     dummy_counter = 0
@@ -1368,12 +1698,7 @@ def compute_novak_layout(
         src_levels = [concept_map[cid].level for cid in phrase.source_ids if cid in concept_map]
         tgt_levels = [concept_map[cid].level for cid in phrase.target_ids if cid in concept_map]
 
-        if (
-            src_levels
-            and tgt_levels
-            and max(src_levels) < min(tgt_levels)
-            and min(tgt_levels) - max(src_levels) >= 2
-        ):
+        if src_levels and tgt_levels and max(src_levels) < min(tgt_levels) and min(tgt_levels) - max(src_levels) >= 2:
             max_s = max(src_levels)
             min_t = min(tgt_levels)
             skipped_levels = [lvl for lvl in levels if max_s < lvl < min_t]
@@ -1449,9 +1774,7 @@ def compute_novak_layout(
             entries_lp: list[tuple[str, float, float]] = []
             for phrase in phrases:
                 ref_xs = [
-                    cx
-                    for nid in (*phrase.source_ids, *phrase.target_ids)
-                    if (cx := _node_center_x(nid)) is not None
+                    cx for nid in (*phrase.source_ids, *phrase.target_ids) if (cx := _node_center_x(nid)) is not None
                 ]
                 desired = sum(ref_xs) / len(ref_xs) if ref_xs else phrase_center_x.get(phrase.id, 0.0)
                 entries_lp.append((phrase.id, desired, dims[phrase.id][0]))
@@ -1567,9 +1890,7 @@ def compute_novak_layout(
                     width=box_w,
                     height=box_h,
                 )
-        main_edges = [
-            edge for edge in bipartite.edges if edge.source in preview_boxes and edge.target in preview_boxes
-        ]
+        main_edges = [edge for edge in bipartite.edges if edge.source in preview_boxes and edge.target in preview_boxes]
         piercings = _count_edge_node_piercings(main_edges, preview_boxes, concepts_only=True)
         crossings = _count_edge_crossings(main_edges, preview_boxes)
         h_span = sum(
@@ -1615,156 +1936,18 @@ def compute_novak_layout(
         if not improved_any:
             break
 
-    # Novak-style ZERO-PIERCING 2-tier trident staggering for overwide rows (level >= 2,
-    # >= 7 real concepts, row width > 1050px):
-    # Within each parent's sibling cluster of >= 3 consecutive concepts, drop interior
-    # pure-leaf nodes (directly beneath the shared parent phrase) to sub-tier 1 while
-    # parting their left/right tier-0 siblings by a clean open shaft. Placing same-level
-    # linked leaves on tier 1 (bottom sub-tier) keeps their V-dip cross-links unobstructed.
-    has_deeper_child: set[str] = set()
-    same_level_linked: set[str] = set()
-    parent_phrase_of: dict[str, BipartiteLinkingPhrase] = {}
-    for phrase in bipartite.linking_phrases:
-        src_lvls = [concept_map[c].level for c in phrase.source_ids if c in concept_map]
-        tgt_lvls = [concept_map[c].level for c in phrase.target_ids if c in concept_map]
-        if not src_lvls or not tgt_lvls:
-            continue
-        if max(tgt_lvls) > min(src_lvls):
-            for cid in phrase.source_ids:
-                has_deeper_child.add(cid)
-            if len(phrase.source_ids) == 1:
-                for cid in phrase.target_ids:
-                    if cid not in parent_phrase_of:
-                        parent_phrase_of[cid] = phrase
-        if min(src_lvls) == max(src_lvls) == min(tgt_lvls) == max(tgt_lvls):
-            for cid in (*phrase.source_ids, *phrase.target_ids):
-                same_level_linked.add(cid)
-
-    unit_sub_tier: dict[str, int] = {}
-    staggered_levels: set[int] = set()
     stagger_y_step = 86.0
-    channel_gap_px = 42.0
-    shaft_locked_phrases: dict[str, float] = {}
-
-    for level in levels:
-        if level < 2:
-            continue
-        real_units = [u for u in row_units_by_level[level] if not u.is_dummy]
-        if len(real_units) < 7:
-            continue
-        row_min_x = min(member_left_x[u.member_ids[0]] for u in real_units)
-        row_max_x = max(member_left_x[u.member_ids[-1]] + dims[u.member_ids[-1]][0] for u in real_units)
-        if row_max_x - row_min_x <= 1050.0:
-            continue
-
-        # Identify consecutive sibling groups sharing the exact same single parent phrase
-        # (and having >= 3 children). Pick the single center pure-leaf child per 3-4 child
-        # cluster so the shared parent phrase sits directly over the vertical shaft.
-        tier1_ids: set[str] = set()
-        cluster_channel_anchor: dict[str, tuple[str, str]] = {}
-        idx_u = 0
-        while idx_u < len(real_units):
-            u = real_units[idx_u]
-            cid = u.concept_ids[0] if len(u.concept_ids) == 1 else ""
-            p_phrase = parent_phrase_of.get(cid)
-            if not cid or p_phrase is None:
-                idx_u += 1
-                continue
-            run_units = [u]
-            j_u = idx_u + 1
-            while j_u < len(real_units):
-                nu = real_units[j_u]
-                ncid = nu.concept_ids[0] if len(nu.concept_ids) == 1 else ""
-                if ncid and parent_phrase_of.get(ncid) is p_phrase:
-                    run_units.append(nu)
-                    j_u += 1
-                else:
-                    break
-            if len(run_units) >= 3:
-                # Choose center candidate(s): for 3 or 4 siblings pick the middle pure-leaf;
-                # for >= 5 pick alternating interior pure-leaves.
-                cand_indices = (
-                    [len(run_units) // 2]
-                    if len(run_units) <= 4
-                    else list(range(1, len(run_units) - 1, 2))
-                )
-                for k in cand_indices:
-                    cand_u = run_units[k]
-                    ccid = cand_u.concept_ids[0]
-                    left_u = run_units[k - 1]
-                    right_u = run_units[k + 1]
-                    # Avoid placing a tier-1 box directly underneath a tier-0 sibling that
-                    # has a same-level cross-link dipping below this row.
-                    left_cid = left_u.concept_ids[0] if len(left_u.concept_ids) == 1 else ""
-                    right_cid = right_u.concept_ids[0] if len(right_u.concept_ids) == 1 else ""
-                    if (
-                        ccid not in has_deeper_child
-                        and left_u.unit_id not in tier1_ids
-                        and right_u.unit_id not in tier1_ids
-                        and not (left_cid in same_level_linked and right_cid in same_level_linked)
-                    ):
-                        tier1_ids.add(cand_u.unit_id)
-                        cluster_channel_anchor[cand_u.unit_id] = (left_u.unit_id, right_u.unit_id)
-            idx_u = j_u
-
-        if not tier1_ids:
-            continue
-
-        staggered_levels.add(level)
-        tier0_units = [u for u in real_units if u.unit_id not in tier1_ids]
-        tier1_units = [u for u in real_units if u.unit_id in tier1_ids]
-        for u in tier0_units:
-            unit_sub_tier[u.unit_id] = 0
-        for u in tier1_units:
-            unit_sub_tier[u.unit_id] = 1
-
-        # Re-pack tier 0 tightly, leaving a crisp `channel_gap_px` open vertical shaft
-        # between every (left_u, right_u) pair that frames a tier-1 center leaf.
-        channel_after = {left_id for left_id, _right_id in cluster_channel_anchor.values()}
-        row_center = (row_min_x + row_max_x) / 2.0
-        lefts_t0: list[float] = []
-        for idx_t0, u in enumerate(tier0_units):
-            desired_cx = row_center + (unit_center_x[u.unit_id] - row_center) * 0.68
-            lx = desired_cx - u.total_width / 2.0
-            if idx_t0 > 0:
-                prev_u = tier0_units[idx_t0 - 1]
-                req_gap = max(eff_h_gap, channel_gap_px) if prev_u.unit_id in channel_after else eff_h_gap
-                lx = max(lx, lefts_t0[idx_t0 - 1] + prev_u.total_width + req_gap)
-            lefts_t0.append(lx)
-        if lefts_t0:
-            actual_mid = (lefts_t0[0] + lefts_t0[-1] + tier0_units[-1].total_width) / 2.0
-            shift_t0 = row_center - actual_mid
-            for idx_t0, u in enumerate(tier0_units):
-                cursor_x = lefts_t0[idx_t0] + shift_t0
-                unit_center_x[u.unit_id] = cursor_x + u.total_width / 2.0
-                for member_id in u.member_ids:
-                    member_left_x[member_id] = cursor_x
-                    cursor_x += dims[member_id][0] + cfg.chain_h_gap
-
-        # Place each tier-1 leaf centered directly in the open vertical shaft between its
-        # framing left_u and right_u tier-0 siblings (guaranteeing a straight, zero-piercing shaft!).
-        entries_t1: list[tuple[str, float, float]] = []
-        for u in tier1_units:
-            l_uid, r_uid = cluster_channel_anchor[u.unit_id]
-            l_right = member_left_x[l_uid] + dims[l_uid][0]
-            r_left = member_left_x[r_uid]
-            shaft_cx = (l_right + r_left) / 2.0
-            entries_t1.append((u.unit_id, shaft_cx, u.total_width))
-        resolved_t1 = _resolve_horizontal_overlaps(entries_t1, 32.0)
-        for u in tier1_units:
-            cursor_x = resolved_t1[u.unit_id]
-            unit_center_x[u.unit_id] = cursor_x + u.total_width / 2.0
-            for member_id in u.member_ids:
-                member_left_x[member_id] = cursor_x
-                cursor_x += dims[member_id][0] + cfg.chain_h_gap
-
-        # Lock the shared parent phrase center X directly over the open shaft!
-        for u in tier1_units:
-            p_phrase = parent_phrase_of.get(u.concept_ids[0])
-            if p_phrase is not None:
-                l_uid, r_uid = cluster_channel_anchor[u.unit_id]
-                shaft_cx = (member_left_x[l_uid] + dims[l_uid][0] + member_left_x[r_uid]) / 2.0
-                shaft_locked_phrases[p_phrase.id] = shaft_cx
+    unit_sub_tier, staggered_levels, shaft_locked_phrases = _apply_trident_stagger_to_wide_rows(
+        bipartite,
+        concept_map,
+        levels,
+        row_units_by_level,
+        dims,
+        member_left_x,
+        unit_center_x,
+        eff_h_gap,
+        cfg.chain_h_gap,
+    )
 
     if staggered_levels:
         # Re-center upper rows gently above compacted wide rows and preserve shaft locks.
@@ -1817,7 +2000,7 @@ def compute_novak_layout(
                 if txs and (max(txs) - min(txs)) >= 520.0:
                     wide_fan_half_rows.add(half_key)
 
-    focus_w, focus_h = dims[FOCUS_NODE_ID]
+    _focus_w, focus_h = dims[FOCUS_NODE_ID]
     root_y = cfg.top_margin + focus_h + cfg.focus_to_root_gap
     level_y: dict[int, float] = {}
     level_band_bottom: dict[int, float] = {}
@@ -1863,213 +2046,30 @@ def compute_novak_layout(
                     corridor="main",
                 )
 
-    # Place each main-grid linking phrase using its OWN connected endpoints' actual
-    # staggered Y coordinates (not a single global row midpoint!) so neither the upper
-    # line nor the lower arrow ever collapses into a tiny barely-visible stub.
-    for half_key in sorted_half_keys:
-        upper_level = half_key if half_key in level_y else levels[0]
-        upper_idx = level_index_map.get(upper_level, 0)
-        next_idx = min(len(levels) - 1, upper_idx + 1)
-        upper_bottom = level_band_bottom[levels[upper_idx]]
-        lower_y = level_y[levels[next_idx]]
-        fallback_mid_y = (
-            (upper_bottom + lower_y) / 2.0 if lower_y > upper_bottom else upper_bottom + 44.0
-        )
-
-        for phrase in main_half_rows[half_key]:
-            box_w, box_h = dims[phrase.id]
-            src_boxes = [raw_boxes[cid] for cid in phrase.source_ids if cid in raw_boxes]
-            tgt_boxes = [raw_boxes[cid] for cid in phrase.target_ids if cid in raw_boxes]
-            ep_boxes = [*src_boxes, *tgt_boxes]
-
-            src_lvls = [concept_map[cid].level for cid in phrase.source_ids if cid in concept_map]
-            tgt_lvls = [concept_map[cid].level for cid in phrase.target_ids if cid in concept_map]
-            is_same_level_link = (
-                bool(src_lvls)
-                and bool(tgt_lvls)
-                and min(src_lvls) == max(src_lvls) == min(tgt_lvls) == max(tgt_lvls)
-            )
-
-            cx = phrase_center_x[phrase.id]
-            cy = fallback_mid_y
-
-            if src_boxes and tgt_boxes:
-                if is_same_level_link:
-                    # V-dip phrase centered horizontally between its two endpoints and comfortably
-                    # below the lower of the two boxes so both V legs are clearly visible.
-                    cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
-                    max_ep_bottom = max(b.y + b.height for b in ep_boxes)
-                    cy = max_ep_bottom + 36.0 + box_h / 2.0
-                else:
-                    src_max_bottom = max(b.y + b.height for b in src_boxes)
-                    src_mean_bottom = sum(b.y + b.height for b in src_boxes) / len(src_boxes)
-                    tgt_min_top = min(b.y for b in tgt_boxes)
-                    tgt_mean_top = sum(b.y for b in tgt_boxes) / len(tgt_boxes)
-                    tgt_max_bottom = max(b.y + b.height for b in tgt_boxes)
-                    src_min_top = min(b.y for b in src_boxes)
-
-                    if src_max_bottom < tgt_min_top:
-                        # Standard downward 1:1, 1:N, N:1, M:N proposition:
-                        # Anchor strictly between the closest borders (with a slight pull toward
-                        # the average target/source) so BOTH top stem and shortest bottom arrow
-                        # stay visually balanced and >= 24px whenever space permits!
-                        if len(src_boxes) == 1 and len(tgt_boxes) >= 2:
-                            upper_y = src_max_bottom
-                            lower_y_eff = 0.65 * tgt_min_top + 0.35 * tgt_mean_top
-                            cy = (upper_y + lower_y_eff) / 2.0
-                            min_cy = upper_y + box_h / 2.0 + 26.0
-                            max_cy = tgt_min_top - box_h / 2.0 - 26.0
-                            if min_cy <= max_cy:
-                                cy = max(min_cy, min(max_cy, cy))
-                            else:
-                                cy = (upper_y + tgt_min_top) / 2.0
-                            if phrase.id not in shaft_locked_phrases:
-                                s_cx = src_boxes[0].x + src_boxes[0].width / 2.0
-                                t_mean_cx = sum(b.x + b.width / 2.0 for b in tgt_boxes) / len(tgt_boxes)
-                                cx = 0.42 * s_cx + 0.58 * t_mean_cx
-                        elif len(src_boxes) >= 2 and len(tgt_boxes) == 1:
-                            upper_y_eff = 0.65 * src_max_bottom + 0.35 * src_mean_bottom
-                            lower_y_eff = tgt_min_top
-                            cy = (upper_y_eff + lower_y_eff) / 2.0
-                            min_cy = src_max_bottom + box_h / 2.0 + 26.0
-                            max_cy = lower_y_eff - box_h / 2.0 - 26.0
-                            if min_cy <= max_cy:
-                                cy = max(min_cy, min(max_cy, cy))
-                            else:
-                                cy = (src_max_bottom + lower_y_eff) / 2.0
-                            t_cx = tgt_boxes[0].x + tgt_boxes[0].width / 2.0
-                            s_mean_cx = sum(b.x + b.width / 2.0 for b in src_boxes) / len(src_boxes)
-                            cx = 0.58 * s_mean_cx + 0.42 * t_cx
-                        else:
-                            # 1:1 or M:N exact border-to-border vertical midpoint
-                            cy = (src_max_bottom + tgt_min_top) / 2.0
-                            cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
-                    elif tgt_max_bottom < src_min_top:
-                        # Short 1-level upward cross-link: exact border-to-border vertical midpoint
-                        cy = (tgt_max_bottom + src_min_top) / 2.0
-                        cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
-                    else:
-                        cy = sum(b.y + b.height / 2.0 for b in ep_boxes) / len(ep_boxes)
-                        cx = sum(b.x + b.width / 2.0 for b in ep_boxes) / len(ep_boxes)
-
-            raw_boxes[phrase.id] = NodeBoxLayout(
-                node_id=phrase.id,
-                kind="linking_phrase",
-                x=cx - box_w / 2.0,
-                y=cy - box_h / 2.0,
-                width=box_w,
-                height=box_h,
-                corridor="main",
-            )
-
-    # Center Focus Question banner over Level-0 root (re-verified again after final sweep).
-    def _place_focus_over_root() -> None:
-        if root_id and root_id in raw_boxes:
-            root_box = raw_boxes[root_id]
-            focus_cx = root_box.x + root_box.width / 2.0
-            focus_top = min(cfg.top_margin, root_box.y - focus_h - cfg.focus_to_root_gap)
-        else:
-            non_focus = [box for nid, box in raw_boxes.items() if nid != FOCUS_NODE_ID]
-            all_centers = [box.x + box.width / 2.0 for box in non_focus]
-            focus_cx = sum(all_centers) / len(all_centers) if all_centers else 0.0
-            focus_top = cfg.top_margin
-        raw_boxes[FOCUS_NODE_ID] = NodeBoxLayout(
-            node_id=FOCUS_NODE_ID,
-            kind="focus_question",
-            x=focus_cx - focus_w / 2.0,
-            y=focus_top,
-            width=focus_w,
-            height=focus_h,
-            corridor="main",
-        )
-
-    _place_focus_over_root()
+    _place_main_half_row_phrases(
+        sorted_half_keys,
+        main_half_rows,
+        levels,
+        level_index_map,
+        level_y,
+        level_band_bottom,
+        concept_map,
+        dims,
+        phrase_center_x,
+        shaft_locked_phrases,
+        raw_boxes,
+    )
 
     # Align cross-level 1:1 linking phrases onto obstacle-free border-midpoint rays,
     # separate bidirectional pairs, and gently refine multi-endpoint hubs.
     _align_one_to_one_phrases_on_rays(main_half_rows, raw_boxes, concept_map)
 
-    # Smart routing for multi-level upward cross-links: evaluate outer left/right corridors
-    # vs obstacle-free interior pockets so boundary loops use outer corridors while central
-    # links stay compact without slashing across unrelated branches.
-    main_boxes = [box for nid, box in raw_boxes.items() if nid != FOCUS_NODE_ID]
-    corridor_pad = cfg.corridor_h_gap * 0.7
-
-    left_seeds: list[tuple[str, float, float]] = []
-    right_seeds: list[tuple[str, float, float]] = []
-    main_mid_x = (
-        (min(b.x for b in main_boxes) + max(b.x + b.width for b in main_boxes)) / 2.0
-        if main_boxes
-        else 0.0
-    )
-    for phrase in corridor_phrases:
-        endpoints = [raw_boxes[cid] for cid in (*phrase.source_ids, *phrase.target_ids) if cid in raw_boxes]
-        if not endpoints:
-            continue
-        avg_cx = sum(box.x + box.width / 2.0 for box in endpoints) / len(endpoints)
-        avg_cy = sum(box.y + box.height / 2.0 for box in endpoints) / len(endpoints)
-        _pw, ph = dims[phrase.id]
-        if avg_cx >= main_mid_x:
-            right_seeds.append((phrase.id, avg_cy, ph))
-        else:
-            left_seeds.append((phrase.id, avg_cy, ph))
-
-    right_tops = _resolve_vertical_overlaps(right_seeds, cfg.corridor_v_gap)
-    left_tops = _resolve_vertical_overlaps(left_seeds, cfg.corridor_v_gap)
-
-    for phrase in corridor_phrases:
-        chosen = _resolve_corridor_or_pocket(
-            phrase,
-            raw_boxes,
-            bipartite.edges,
-            dims,
-            main_boxes,
-            corridor_pad,
-            right_tops.get(phrase.id),
-            left_tops.get(phrase.id),
-        )
-        if chosen is not None:
-            raw_boxes[phrase.id] = chosen
-
-    # Final 2D non-overlap guarantee & root-centered focus banner lock.
-    _final_overlap_safety_sweep(raw_boxes)
-    _place_focus_over_root()
-
-    # Shift coordinates into positive canvas space with clean left & top margins.
-    global_min_x = min(box.x for box in raw_boxes.values())
-    global_min_y = min(box.y for box in raw_boxes.values())
-    shift_x = cfg.left_margin - global_min_x
-    shift_y = cfg.top_margin - global_min_y if global_min_y < cfg.top_margin else 0.0
-    final_boxes: dict[str, NodeBoxLayout] = {}
-    for node_id, box in raw_boxes.items():
-        final_boxes[node_id] = NodeBoxLayout(
-            node_id=box.node_id,
-            kind=box.kind,
-            x=round(box.x + shift_x, 1),
-            y=round(box.y + shift_y, 1),
-            width=box.width,
-            height=box.height,
-            corridor=box.corridor,
-        )
-
-    phrase_neighbors: dict[str, list[str]] = {
-        phrase.id: [*phrase.source_ids, *phrase.target_ids]
-        for phrase in bipartite.linking_phrases
-    }
-    edge_routes: dict[str, EdgeRouteLayout] = {}
-    for edge in bipartite.edges:
-        if edge.source in final_boxes and edge.target in final_boxes:
-            edge_routes[edge.id] = _choose_edge_route(edge, final_boxes, phrase_neighbors)
-
-    crossings = _count_edge_crossings(bipartite.edges, final_boxes)
-    canvas_width = max(box.x + box.width for box in final_boxes.values()) + cfg.left_margin
-    canvas_height = max(box.y + box.height for box in final_boxes.values()) + cfg.top_margin * 2.0
-
-    return NovakLayoutResult(
-        nodes=final_boxes,
-        edges=edge_routes,
-        branch_order=branch_order,
-        crossing_count=crossings,
-        canvas_width=round(canvas_width, 1),
-        canvas_height=round(canvas_height, 1),
+    return _finalize_corridors_and_build_result(
+        bipartite,
+        corridor_phrases,
+        raw_boxes,
+        dims,
+        root_id,
+        branch_order,
+        cfg,
     )

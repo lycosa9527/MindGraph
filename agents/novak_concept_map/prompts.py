@@ -108,9 +108,7 @@ def _build_grade_rubric_zh(
         )
 
     domain_lower = domain.lower()
-    if any(k in domain for k in ("数学", "物理", "化学")) or any(
-        k in domain_lower for k in ("math", "physic", "chem")
-    ):
+    if any(k in domain for k in ("数学", "物理", "化学")) or any(k in domain_lower for k in ("math", "physic", "chem")):
         lines.append(
             "- 【理科表达式】：在关键概念或实例中自然融入核心公式、符号或判别条件"
             "（保持 16 字内，如 y=ax²+bx+c、u>2f 成缩小实像、F=ma、I=U/R、1/2+1/3=5/6），避免空泛文字描述。"
@@ -193,19 +191,20 @@ def build_focus_analyzer_prompt(
             "请完全忠实于用户输入的原始内容来确定根概念、必含核心词和知识分支，切勿擅自更改焦点问题或偏离用户意图。\n"
             "2. root_concept：确定最宏观、最具包容性的唯一顶层核心概念（Level 0），必须是 2-8 字的精炼名词短语，不要句子或标点。\n"
             "3. domain：简短学科领域名称（如“小学科学”“语文”“数学”“英语”“物理”“化学”“生物”“历史”“地理”“道德与法治”“思想政治”“计算机科学”）。\n"
-            "4. target_grade：严格从 \"primary\"（小学）、\"middle\"（初中）、\"high\"（高中）、\"university\"（大学/专业）、\"general\"（通用）中选一：\n"
+            '4. target_grade：严格从 "primary"（小学）、"middle"（初中）、"high"（高中）、"university"（大学/专业）、"general"（通用）中选一：\n'
             "   - 若用户输入明确提及学段/年级，按明示学段填写；\n"
             "   - 若未明示，请依据中国中小学课程标准判定该知识点的核心教学学段（如“水的三态变化/简单机械/食物链/记叙文六要素/分数四则运算/四种基本时态”→ primary；"
             "“凸透镜成像/欧姆定律/质量守恒定律/全等三角形/血液循环/宪法与公民权利/中国地形与气候”→ middle；"
             "“勒夏特列原理/导数应用/减数分裂/非谓语动词/气压带风带/唯物辩证法矛盾观”→ high；大学科研或通用主题 → university 或 general）。\n"
             "5. must_include_concepts：提炼 3-6 个正图中【必须原样保留、不可被抽象改写或遗漏】的核心实体概念词（2-8 字），"
             "优先抓取焦点问题中明确点名的实体概念以及该学段课标最核心的必学名词"
-            "（例：“记叙文六要素”→ [\"时间\",\"地点\",\"人物\",\"起因\",\"经过\",\"结果\"]；"
-            "“不定式、动名词和分词”→ [\"不定式\",\"动名词\",\"分词\"]；"
-            "“光合作用与细胞呼吸”→ [\"光合作用\",\"细胞呼吸\"]；"
-            "“中国近代化探索”→ [\"洋务运动\",\"戊戌变法\",\"辛亥革命\",\"新文化运动\"]；"
-            "“食物链和食物网”→ [\"生产者\",\"消费者\",\"分解者\"]）。\n"
-            "6. subject_artifacts_hint：一句话说明本题最应融入的可写进概念框的真实元素（如具体公式 E=nΔΦ/Δt、具体算式 1/2+1/3=5/6、无句号英文短例句 He plays / He played、具体历史事件或地名；"
+            '（例：“记叙文六要素”→ ["时间","地点","人物","起因","经过","结果"]；'
+            '“不定式、动名词和分词”→ ["不定式","动名词","分词"]；'
+            '“光合作用与细胞呼吸”→ ["光合作用","细胞呼吸"]；'
+            '“中国近代化探索”→ ["洋务运动","戊戌变法","辛亥革命","新文化运动"]；'
+            '“食物链和食物网”→ ["生产者","消费者","分解者"]）。\n'
+            "6. subject_artifacts_hint：一句话说明本题最应融入的可写进概念框的真实元素"
+            "（如具体公式 E=nΔΦ/Δt、具体算式 1/2+1/3=5/6、无句号英文短例句 He plays / He played、具体历史事件或地名；"
             "切勿要求“示意图/对比图/分布图/总反应式”这类抽象元名称，英文短句不要带句末句号；无特殊需求填空字符串）。\n"
             "7. branch_groups：规划 3-4 个互补的知识主分支（按从左到右逻辑递进顺序排列，使容易产生跨分支联系的分支尽量相邻）。\n"
             "   每个分支含：\n"
@@ -246,7 +245,8 @@ def build_focus_analyzer_prompt(
         "intended audience or K-12 curriculum level of the topic.\n"
         "5. must_include_concepts: List 3-6 essential concrete terms directly named in the focus question or "
         "canonical curriculum that MUST appear explicitly in the map (never abstracted away).\n"
-        "6. subject_artifacts_hint: One brief line noting key formulas, grammar forms, or concrete examples to include.\n"
+        "6. subject_artifacts_hint: One brief line noting key formulas, grammar forms, "
+        "or concrete examples to include.\n"
         "7. branch_groups: Plan 3-4 complementary thematic branches ordered left-to-right so branches "
         "that naturally interact are placed adjacent to one another.\n"
         "   Each item has:\n"
@@ -410,10 +410,7 @@ def _format_concepts_table(concepts: list[NovakConcept]) -> str:
         by_level[concept.level].append(concept)
     lines: list[str] = []
     for level in sorted(by_level.keys()):
-        items = ", ".join(
-            f"{c.id}='{c.label}' [branch={c.branch_group}, type={c.node_type}]"
-            for c in by_level[level]
-        )
+        items = ", ".join(f"{c.id}='{c.label}' [branch={c.branch_group}, type={c.node_type}]" for c in by_level[level])
         lines.append(f"Level {level}: {items}")
     return "\n".join(lines)
 
@@ -492,14 +489,17 @@ def build_backbone_prompt(
         "   - Read every triple '[from_concept] + linking_phrase + [to_concept]' aloud before emitting.\n"
         "   - When an upper node is an EFFECT and a lower node is its CAUSE, use causal-attribution verbs "
         "('depends on', 'is driven by', 'results from'), NEVER inverted active verbs ('drives', 'causes').\n"
-        "   - Reserve 'e.g.' / 'for example' strictly for category -> concrete example (never chronological next steps or methods).\n"
+        "   - Reserve 'e.g.' / 'for example' strictly for category -> concrete example "
+        "(never chronological next steps or methods).\n"
         "5. Precise verb linking phrases:\n"
         "   - Keep linking_phrase to 1-4 words with specific verbs/predicates.\n"
-        "   - NEVER use vague banned phrases: related to, relates to, associated with, connected to, and, or, about.\n"
+        "   - NEVER use vague banned phrases: related to, relates to, associated with, "
+        "connected to, and, or, about.\n"
         "   - Avoid overusing 'includes'/'contains' (at most twice); "
         "at least 60% must be dynamic (proposition_type='dynamic').\n"
-        "6. Shared linking phrase discipline (same logical polarity only): reuse the EXACT same linking_phrase for 1:N / N:1 "
-        "siblings ONLY when every target shares the exact same factual polarity (never mix positive drivers with inhibitors under one verb).\n"
+        "6. Shared linking phrase discipline (same logical polarity only): reuse the EXACT same "
+        "linking_phrase for 1:N / N:1 siblings ONLY when every target shares the exact same factual "
+        "polarity (never mix positive drivers with inhibitors under one verb).\n"
         "7. Use ONLY exact concept ids (c1, c2, ...) for from_concept and to_concept.\n\n"
         "Output ONLY valid JSON:\n"
         "{\n"
@@ -626,17 +626,14 @@ def build_cross_links_prompt(
 def build_semantic_fact_audit_prompt(graph_ir: NovakGraphIR) -> str:
     """Build lightweight Stage 5a diff-only prompt for factual, causal, example, and grade review."""
     concepts_lines = "\n".join(
-        f"- {c.id}: '{c.label}' [L{c.level}, {c.branch_group}, {c.node_type}]"
-        for c in graph_ir.concepts
+        f"- {c.id}: '{c.label}' [L{c.level}, {c.branch_group}, {c.node_type}]" for c in graph_ir.concepts
     )
     sentences = format_propositions_as_sentences(graph_ir.concepts, graph_ir.propositions)
 
     if is_zh_language(graph_ir.language):
         grade_label = _GRADE_LABEL_ZH.get(graph_ir.target_grade, "通用")
         must_line = (
-            f"必含核心概念：{', '.join(graph_ir.must_include_concepts)}\n"
-            if graph_ir.must_include_concepts
-            else ""
+            f"必含核心概念：{', '.join(graph_ir.must_include_concepts)}\n" if graph_ir.must_include_concepts else ""
         )
         grade_check_rule = ""
         if graph_ir.target_grade in ("primary", "middle", "high"):
@@ -658,20 +655,27 @@ def build_semantic_fact_audit_prompt(graph_ir: NovakGraphIR) -> str:
             "（如“气压带移动 —驱动→ 太阳直射点移动”“阶梯地势阻挡 —驱动→ 青藏高原隆起”）：\n"
             "   - 对骨干竖向边（vertical），请优先用 `rephrase_edge` 将连接词改为溯因词（如“受控于”“取决于”“源于”），以保持层级不倒置；\n"
             "   - 对跨链（CROSS-LINK）或同层边，可用 `flip_edge` 对调方向（可同时给新连接词）。\n"
-            "2. 【学科事实/定则/逻辑硬错】：检查是否存在课标事实错误（如食物链不应包含分解者、催化剂不改变化学平衡常数K、右手定则与安培定则混淆、"
-            "原子种类/数目作用写反、地球自转效应错归为自转公转耦合、三圈环流形成气压带风带而非气压带驱动三圈环流、地中海气候不受季风环流调节、ATP循环不再生CO₂与O₂、或把正面推动因素与负面阻碍因素错绑在同一连接词如“受制于”下），"
-            "用 `rephrase_edge`（若某概念挂错了上位父类，可在 `rephrase_edge` 中同时提供 `new_from_concept` 改挂到正确的更上层概念！）或 `rename_concept` 精准纠正。\n"
-            "3. 【幻觉交叉连接】：若某条 CROSS-LINK 在教科书中并无真实因果/制约关系（纯粹硬凑，如“四季更替→反馈影响→五带划分”“季风环流→调节→地中海气候”“复合宾语被动转换→制约→that引导宾语从句”），"
+            "2. 【学科事实/定则/逻辑硬错】：检查是否存在课标事实错误（如食物链不应包含分解者、"
+            "催化剂不改变化学平衡常数K、右手定则与安培定则混淆、原子种类/数目作用写反、"
+            "地球自转效应错归为自转公转耦合、三圈环流形成气压带风带而非气压带驱动三圈环流、"
+            "地中海气候不受季风环流调节、ATP循环不再生CO₂与O₂、或把正面推动因素与负面阻碍因素错绑在同一连接词如“受制于”下），"
+            "用 `rephrase_edge`（若某概念挂错了上位父类，可在 `rephrase_edge` 中同时提供 `new_from_concept` "
+            "改挂到正确的更上层概念！）或 `rename_concept` 精准纠正。\n"
+            "3. 【幻觉交叉连接】：若某条 CROSS-LINK 在教科书中并无真实因果/制约关系（纯粹硬凑，如“四季更替→反馈影响→五带划分”"
+            "“季风环流→调节→地中海气候”“复合宾语被动转换→制约→that引导宾语从句”），"
             "用 `delete_edge` 删除该跨链（注意：`delete_edge` 仅限 CROSS-LINK，严禁删除骨干边！）。\n"
             "4. 【假实例占位符或错乱“例如”】：\n"
-            "   - 若某概念是“XX实例/示例/案例/示意图/对比图/总反应式”等占位符，或英文例句与所属语法功能不匹配（如拿被动语态谓语充当分词作定语例子），用 `rename_concept` 改为真实且精准的短例（英文不超过 6 词、末尾不加句号）；\n"
+            "   - 若某概念是“XX实例/示例/案例/示意图/对比图/总反应式”等占位符，或英文例句与所属语法功能不匹配"
+            "（如拿被动语态谓语充当分词作定语例子），用 `rename_concept` 改为真实且精准的短例（英文不超过 6 词、末尾不加句号）；\n"
             "   - 若某条“例如”边连接的并不是「类别→具体个体」（例如把时序后继“传粉受精→例如→种子萌发”或方法“一词多义→例如→语境定词义”错标为“例如”），"
             "用 `rephrase_edge` 改为准确动词（如“发育形成”“借助”），必要时同步用 `rename_concept` 将 `new_node_type` 改为 'concept'。\n"
             f"{grade_check_rule}\n"
             "【重要约束】：\n"
-            "- 如果逐条核查后【未发现以上实质性错误】，必须直接输出 `{\"passed\": true, \"audit_summary\": \"未发现学科事实、因果倒置或学段硬伤\", \"patches\": []}`，严禁没事找事！\n"
+            '- 如果逐条核查后【未发现以上实质性错误】，必须直接输出 `{"passed": true, '
+            '"audit_summary": "未发现学科事实、因果倒置或学段硬伤", "patches": []}`，严禁没事找事！\n'
             "- 仅允许使用以下 4 种 op：`rephrase_edge`、`flip_edge`、`delete_edge`、`rename_concept`。\n"
-            "- `edge_index` 为上方命题清单中的 1-based 序号，同时附上 `from_concept` 和 `to_concept` 便于精准定位；`new_label` 不可与图中已有概念重名，也不可含句号问号。\n\n"
+            "- `edge_index` 为上方命题清单中的 1-based 序号，同时附上 `from_concept` 和 `to_concept` 便于精准定位；"
+            "`new_label` 不可与图中已有概念重名，也不可含句号问号。\n\n"
             "严格只输出合法 JSON：\n"
             "{\n"
             '  "passed": true,\n'
@@ -700,14 +704,17 @@ def build_semantic_fact_audit_prompt(graph_ir: NovakGraphIR) -> str:
         f"Concepts:\n{concepts_lines}\n\n"
         f"Propositions (1-indexed):\n{sentences}\n\n"
         "Check ONLY these red-line defects:\n"
-        "1. Inverted causal direction (effect -> drives -> cause): for vertical backbone edges, use `rephrase_edge` "
-        "to an attribution predicate ('depends on', 'is driven by'); for CROSS-LINK / same-level edges, use `flip_edge`.\n"
-        "2. Clear subject-matter factual errors or mixed opposite polarities under one shared verb: fix via `rephrase_edge` or `rename_concept`.\n"
+        "1. Inverted causal direction (effect -> drives -> cause): for vertical backbone edges, "
+        "use `rephrase_edge` to an attribution predicate ('depends on', 'is driven by'); "
+        "for CROSS-LINK / same-level edges, use `flip_edge`.\n"
+        "2. Clear subject-matter factual errors or mixed opposite polarities under one shared verb: "
+        "fix via `rephrase_edge` or `rename_concept`.\n"
         "3. Hallucinated CROSS-LINK with no real domain basis: remove via `delete_edge` (CROSS-LINK only).\n"
         "4. Placeholder examples ('Typical Example') or misclassified 'e.g.' links pointing to processes/methods: "
         "fix via `rename_concept` or `rephrase_edge`.\n"
         "5. Severe grade-level jargon mismatch for K-12 maps: simplify via `rename_concept`.\n\n"
-        "If NO concrete defect is found, return `{\"passed\": true, \"audit_summary\": \"No factual or causal defects found\", \"patches\": []}`.\n"
+        'If NO concrete defect is found, return `{"passed": true, '
+        '"audit_summary": "No factual or causal defects found", "patches": []}`.\n'
         "Allowed ops: `rephrase_edge`, `flip_edge`, `delete_edge`, `rename_concept`.\n\n"
         "Output ONLY valid JSON:\n"
         "{\n"
@@ -758,9 +765,7 @@ def build_critic_refine_prompt(
     if is_zh_language(graph_ir.language):
         grade_label = _GRADE_LABEL_ZH.get(graph_ir.target_grade, "通用")
         must_line = (
-            f"必含核心概念原词：{', '.join(graph_ir.must_include_concepts)}\n"
-            if graph_ir.must_include_concepts
-            else ""
+            f"必含核心概念原词：{', '.join(graph_ir.must_include_concepts)}\n" if graph_ir.must_include_concepts else ""
         )
         return (
             "你是诺瓦克概念图质量审查与学科教研修复专家，现在执行【第 5 阶段：定向质检与事实联合修复】。\n\n"
@@ -775,7 +780,8 @@ def build_critic_refine_prompt(
             f"当前图 JSON：\n{current_json}\n\n"
             "请一次完成以下【结构 + 事实 + 教学适配】联合精准修复：\n"
             "1. 彻底解决上述清单中的全部 ERROR，并尽可能消除 WARNING（确保全部节点从 c1 有向可达、每个 L1 分支向下展开、"
-            "单层不超过 7 个概念、消除主干环路、修正 BACKBONE_LEVEL_REVERSAL 时务必把同层边设为 layout_hint='horizontal_chain' 或把目标节点的 level 改为源节点 level+1、"
+            "单层不超过 7 个概念、消除主干环路、修正 BACKBONE_LEVEL_REVERSAL 时务必把同层边设为 "
+            "layout_hint='horizontal_chain' 或把目标节点的 level 改为源节点 level+1、"
             "严禁把大量主干边改成 is_cross_link=true 凑数——总交叉连接严格控制在 2-4 条、"
             "替换禁用/过长连接词、缩短超长概念、保持网状 Net 拓扑）。\n"
             "2. 【实例与核心词硬修】：彻底替换任何「XX实例/示例/案例/典型例句」假实例为真实具体事例（确保全图有 1-3 个真实例）；"

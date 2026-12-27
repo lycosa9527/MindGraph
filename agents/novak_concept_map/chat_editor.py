@@ -429,11 +429,7 @@ class _NovakSpecMutator:
 
     def _resolve_node(self, ref: Any, *, kind: str = "concept") -> dict[str, Any] | None:
         """Resolve a node by exact id, exact/normalized label, substring, or active selection."""
-        candidates = [
-            n
-            for n in self.nodes
-            if (_is_phrase_node(n) if kind == "phrase" else _is_concept_node(n))
-        ]
+        candidates = [n for n in self.nodes if (_is_phrase_node(n) if kind == "phrase" else _is_concept_node(n))]
         raw = str(ref or "").strip()
         if not raw or _PRONOUN_TARGET_RE.match(raw):
             for sid in self.selected_node_ids:
@@ -798,14 +794,8 @@ class _NovakSpecMutator:
                     if not _is_phrase_node(node):
                         continue
                     pid = str(node.get("id") or "")
-                    has_in = any(
-                        str(c.get("source")) == sid and str(c.get("target")) == pid
-                        for c in self.connections
-                    )
-                    has_out = any(
-                        str(c.get("source")) == pid and str(c.get("target")) == tid
-                        for c in self.connections
-                    )
+                    has_in = any(str(c.get("source")) == sid and str(c.get("target")) == pid for c in self.connections)
+                    has_out = any(str(c.get("source")) == pid and str(c.get("target")) == tid for c in self.connections)
                     if has_in and has_out:
                         phrase = node
                         break
@@ -842,9 +832,7 @@ class _NovakSpecMutator:
         self,
         raw_concepts: list[Any],
     ) -> list[tuple[str, str, str]]:
-        existing_norms = {
-            _norm_text(str(n.get("text") or "")) for n in self.nodes if _is_concept_node(n)
-        }
+        existing_norms = {_norm_text(str(n.get("text") or "")) for n in self.nodes if _is_concept_node(n)}
         triad: list[tuple[str, str, str]] = []
         seen_new: set[str] = set()
         for item in raw_concepts:
@@ -976,17 +964,13 @@ class _NovakSpecMutator:
 
         for cid, label, ntype in triad_concepts:
             box = placed[cid]
-            self.nodes.append(
-                self._make_concept_node(cid, label, box, node_type=ntype, level=child_level)
-            )
+            self.nodes.append(self._make_concept_node(cid, label, box, node_type=ntype, level=child_level))
             self.boxes[cid] = box
             self.summary.added_node_ids.append(cid)
 
         for pid, targets, _size in outward_specs:
             pbox = placed[pid]
-            self.nodes.append(
-                self._make_phrase_node(pid, outward_labels[pid], pbox, is_cross_link=False)
-            )
+            self.nodes.append(self._make_phrase_node(pid, outward_labels[pid], pbox, is_cross_link=False))
             self.boxes[pid] = pbox
             self.summary.added_node_ids.append(pid)
             self._append_edge(anchor_id, pid, has_arrow=False)
@@ -995,9 +979,7 @@ class _NovakSpecMutator:
 
         for pid, sid, tid, _size in inter_specs:
             pbox = placed[pid]
-            self.nodes.append(
-                self._make_phrase_node(pid, inter_labels[pid], pbox, is_cross_link=True)
-            )
+            self.nodes.append(self._make_phrase_node(pid, inter_labels[pid], pbox, is_cross_link=True))
             self.boxes[pid] = pbox
             self.summary.added_node_ids.append(pid)
             self._append_edge(sid, pid, has_arrow=False)
@@ -1102,7 +1084,9 @@ async def run_novak_chat_edit(
     cleaned_instruction = (instruction or "").strip()
     resolved_lang = detect_prompt_language(cleaned_instruction, fallback=language or "zh")
     if not cleaned_instruction:
-        msg = "请输入要对概念图进行的修改要求。" if is_zh_language(resolved_lang) else "Please enter an edit instruction."
+        msg = (
+            "请输入要对概念图进行的修改要求。" if is_zh_language(resolved_lang) else "Please enter an edit instruction."
+        )
         return NovakChatEditResult(
             success=False,
             mutated=False,
@@ -1144,8 +1128,7 @@ async def run_novak_chat_edit(
             prompt
             if attempt == 0
             else (
-                prompt
-                + "\n\nIMPORTANT: Return ONLY a single valid JSON object with keys "
+                prompt + "\n\nIMPORTANT: Return ONLY a single valid JSON object with keys "
                 "reply, operations, clarify_choices."
             )
         )
@@ -1188,13 +1171,9 @@ async def run_novak_chat_edit(
         selected_connection_id=selected_connection_id,
         language=resolved_lang,
     )
-    if (
-        not mutated
-        and "expand_around_node_fewer_than_3_unique_concepts" in summary.warnings
-    ):
+    if not mutated and "expand_around_node_fewer_than_3_unique_concepts" in summary.warnings:
         retry_prompt = (
-            prompt
-            + "\n\nCORRECTION: Your previous expand_around_node produced fewer than 3 brand-new unique "
+            prompt + "\n\nCORRECTION: Your previous expand_around_node produced fewer than 3 brand-new unique "
             "concept labels (some duplicated existing canvas concepts). Return EXACTLY 3 brand-new "
             "non-duplicate concepts with outward_links and at least 2 inter_links."
         )
@@ -1207,13 +1186,9 @@ async def run_novak_chat_edit(
             )
         )
         try:
-            retry_parsed = (
-                raw_retry if isinstance(raw_retry, dict) else extract_json_from_response(str(raw_retry))
-            )
+            retry_parsed = raw_retry if isinstance(raw_retry, dict) else extract_json_from_response(str(raw_retry))
             if isinstance(retry_parsed, dict):
-                retry_ops = [
-                    op for op in (retry_parsed.get("operations") or []) if isinstance(op, dict)
-                ]
+                retry_ops = [op for op in (retry_parsed.get("operations") or []) if isinstance(op, dict)]
                 updated_spec, summary, mutated = apply_novak_chat_operations(
                     spec,
                     retry_ops,

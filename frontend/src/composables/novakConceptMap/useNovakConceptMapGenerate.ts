@@ -293,14 +293,10 @@ export function useNovakConceptMapGenerate() {
       isOpen.value = false
       stageMessage.value = ''
       stageIndex.value = 0
-      notify.success(
-        String(
-          t('autoComplete.modelsReadyCount', {
-            success: 1,
-            total: 1,
-          })
-        )
-      )
+      notify.successKey('autoComplete.modelsReadyCount', {
+        success: 1,
+        total: 1,
+      })
       return true
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') {

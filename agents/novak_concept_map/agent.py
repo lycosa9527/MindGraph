@@ -104,8 +104,10 @@ class NovakConceptMapAgent(BaseAgent):
         cleaned_prompt = (user_prompt or "").strip()
         resolved_lang = detect_prompt_language(cleaned_prompt, fallback=language or "zh")
         if not cleaned_prompt:
-            msg = "请输入焦点问题或主题后再生成概念图。" if is_zh_language(resolved_lang) else (
-                "Please provide a focus question or topic to generate a concept map."
+            msg = (
+                "请输入焦点问题或主题后再生成概念图。"
+                if is_zh_language(resolved_lang)
+                else ("Please provide a focus question or topic to generate a concept map.")
             )
             return agent_validation_failure(msg)
 
@@ -170,12 +172,6 @@ class NovakConceptMapAgent(BaseAgent):
             "spec": result.compiled.canvas_spec,
         }
         if not result.compiled.validation.is_valid:
-            error_codes = [
-                issue.code
-                for issue in result.compiled.validation.issues
-                if issue.severity == "error"
-            ]
-            response["warning"] = (
-                f"Generated with remaining structural advisories: {', '.join(error_codes)}"
-            )
+            error_codes = [issue.code for issue in result.compiled.validation.issues if issue.severity == "error"]
+            response["warning"] = f"Generated with remaining structural advisories: {', '.join(error_codes)}"
         return response

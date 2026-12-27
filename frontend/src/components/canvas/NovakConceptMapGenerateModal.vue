@@ -96,13 +96,13 @@ function handleClose(): void {
               class="h-3.5 w-3.5"
               aria-hidden="true"
             />
-            {{ t('swissGlass.hero.focusQuestion.ribbon') }}
+            <I18nText k="swissGlass.hero.focusQuestion.ribbon" />
           </span>
           <h3 class="novak-modal__title">
-            {{ t('swissGlass.hero.focusQuestion.title') }}
+            <I18nText k="swissGlass.hero.focusQuestion.title" />
           </h3>
           <p class="novak-modal__subtitle">
-            {{ t('swissGlass.hero.focusQuestion.line1') }}
+            <I18nText k="swissGlass.hero.focusQuestion.line1" />
           </p>
         </div>
         <button
@@ -127,7 +127,7 @@ function handleClose(): void {
         />
 
         <p class="novak-modal__help">
-          {{ t('focusQuestion.help') }}
+          <I18nText k="focusQuestion.help" />
         </p>
 
         <div
@@ -157,7 +157,10 @@ function handleClose(): void {
                 class="h-4 w-4 animate-spin shrink-0"
                 aria-hidden="true"
               />
-              {{ stageMessage || t('landing.international.phaseGenerating') }}
+              <template v-if="stageMessage">{{ stageMessage }}</template><I18nText
+                v-else
+                k="landing.international.phaseGenerating"
+              />
             </span>
             <span class="novak-modal__progress-step"> {{ stageIndex }} / {{ stageTotal }} </span>
           </div>
@@ -185,7 +188,7 @@ function handleClose(): void {
           class="novak-modal__btn novak-modal__btn--secondary"
           @click="cancelGeneration"
         >
-          {{ t('aiModel.cancelGeneration') }}
+          <I18nText k="aiModel.cancelGeneration" />
         </button>
         <button
           v-else
@@ -193,7 +196,7 @@ function handleClose(): void {
           class="novak-modal__btn novak-modal__btn--secondary"
           @click="closeModal"
         >
-          {{ t('common.cancel') }}
+          <I18nText k="common.cancel" />
         </button>
         <button
           type="button"
@@ -211,7 +214,13 @@ function handleClose(): void {
             class="h-4 w-4"
             aria-hidden="true"
           />
-          {{ isGenerating ? t('canvas.toolbar.aiGenerating') : t('canvas.toolbar.aiGenerate') }}
+          <I18nText
+            v-if="isGenerating"
+            k="canvas.toolbar.aiGenerating"
+          /><I18nText
+            v-else
+            k="canvas.toolbar.aiGenerate"
+          />
         </button>
       </div>
     </div>

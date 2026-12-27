@@ -85,6 +85,18 @@ function attachLabeledTree(
 }
 
 function attachConcept(nodes: DiagramNode[], mirror: Record<string, unknown>): void {
+  const mirrorNodes = mirrorRecordList(mirror, 'nodes')
+  if (mirrorNodes.length > 0) {
+    const byId = new Map<string, string>()
+    for (const entry of mirrorNodes) {
+      const id = typeof entry.id === 'string' ? entry.id : ''
+      const text = mirrorString(entry, 'text')
+      if (id && text) byId.set(id, text)
+    }
+    for (const node of nodes) {
+      setGloss(node, byId.get(node.id))
+    }
+  }
   setGloss(
     nodes.find((node) => node.id === 'topic' || node.type === 'topic'),
     mirrorString(mirror, 'topic')
