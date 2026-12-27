@@ -162,7 +162,12 @@ export type EventTypes = {
     text?: string
     url?: string
   }
-  'concept_map:link_drop': { sourceId: string; targetId: string; linkedFromConnectionId?: string }
+  'concept_map:link_drop': {
+    sourceId: string
+    targetId: string
+    linkedFromConnectionId?: string
+    noLinkingPhrase?: boolean
+  }
   /**
    * Link handle (node menu or relationship menu): start drawing a link. Uses Pointer events so
    * touch/mouse/pen share one path; `pointerdown` on the handle must be `.capture` + `stopPropagation`
@@ -172,6 +177,7 @@ export type EventTypes = {
     pointerId: number
     clientX: number
     clientY: number
+    ctrlKey?: boolean
     sourceId?: string
     connectionId?: string
     labelX?: number
@@ -553,6 +559,8 @@ export type EventTypes = {
     userInitiated?: boolean
     /** Pixels of the canvas hidden on the right. The fit lands in the open area. */
     occludeRightPx?: number
+    /** Vertical placement ratio (0..1) from top of canvas for the target nodes' top edge. */
+    topRatio?: number
   }
   /**
    * Pan-only (no zoom): keep a node inside the central safeFraction of the canvas.

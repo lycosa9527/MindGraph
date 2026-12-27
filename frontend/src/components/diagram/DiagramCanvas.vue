@@ -32,7 +32,6 @@ import CanvasNodeImageGenerateRing from '@/components/canvas/CanvasNodeImageGene
 import CanvasWorksheetTextModal from '@/components/canvas/CanvasWorksheetTextModal.vue'
 import MindMapNodeExplainBubble from '@/components/canvas/MindMapNodeExplainBubble.vue'
 import MindMapNodeExplainResearchPanel from '@/components/canvas/MindMapNodeExplainResearchPanel.vue'
-import { openConceptMapBrainstorm } from '@/composables/aiBrainstorm/openConceptMapBrainstorm'
 import { openThinkingMapAiExpand } from '@/composables/aiBrainstorm/openThinkingMapAiExpand'
 import { useWorksheetCompareSources } from '@/composables/canvas/useWorksheetCompareSources'
 import {
@@ -106,6 +105,7 @@ import {
 } from '@/composables/mindMap/useLearningSheetCustomMode'
 import { useMindMapCanvasVisuals } from '@/composables/mindMap/useMindMapCanvasVisuals'
 import { useMindMapConnectorDebugLog } from '@/composables/mindMap/useMindMapConnectorDebugLog'
+import { openNovakConceptMapGenerateModal } from '@/composables/novakConceptMap/useNovakConceptMapGenerate'
 import {
   diagramPresentationReadOnlyRef,
   resolvePresentationTeleportTarget,
@@ -594,7 +594,7 @@ const { isGenerating: subgraphGenerating, generateSubgraph } = useMindMapSubgrap
 function runAiSubgraph(nodeId: string | null): void {
   if (!diagramRibbonCapabilities(diagramStore.type, useMindMapV2.value).subgraph) return
   if (diagramStore.type === 'concept_map') {
-    if (nodeId) openConceptMapBrainstorm()
+    if (nodeId) openNovakConceptMapGenerateModal()
     return
   }
   if (isThinkingMapDiagramType(diagramStore.type)) {
@@ -821,6 +821,7 @@ const {
   linkDragCursor,
   linkDragTargetNodeId,
   linkPreviewShowArrow,
+  linkPreviewNoLinkingPhrase,
   handleConceptMapDragOver,
   handleConceptMapDrop,
 } = conceptMapLink
@@ -1164,6 +1165,7 @@ defineExpose({
             :link-drag-target-node-id="linkDragTargetNodeId"
             :show-concept-link-preview="diagramStore.type === 'concept_map'"
             :link-preview-show-arrow="linkPreviewShowArrow"
+            :link-preview-no-linking-phrase="linkPreviewNoLinkingPhrase"
           />
         </template>
       </VueFlow>

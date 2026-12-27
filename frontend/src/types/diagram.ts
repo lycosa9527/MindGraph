@@ -35,6 +35,7 @@ export type NodeType =
   | 'summary' // Mind-map v2 sibling-range summary topic
   | 'whole' // Brace-map whole node
   | 'event' // Multi-flow event node
+  | 'linking_phrase' // Concept map shared linking phrase node (bipartite model)
 
 export interface NodeStyle {
   backgroundColor?: string
@@ -111,6 +112,10 @@ export interface Connection {
   arrowheadDirection?: 'none' | 'source' | 'target' | 'both'
   /** When true, arrowheadDirection was manually set by the user and won't auto-update on node move */
   arrowheadLocked?: boolean
+  /** When true, explicit sourceHandle/targetHandle are preserved instead of recomputed by angle heuristics */
+  handlesLocked?: boolean
+  /** Concept map: direct concept-to-concept edge without any linking phrase node or inline label */
+  noLinkingPhrase?: boolean
   /**
    * Concept map: when this connection was created by dragging from a relationship label,
    * stores the id of that parent relationship edge so `CurvedEdge` can route the bezier

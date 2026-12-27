@@ -4,7 +4,7 @@
  * Uses bezier curves for smooth connections
  * Concept map: relationship labels editable on double-click; click segments to toggle arrowheads
  */
-import { computed, inject, nextTick, ref, watch } from 'vue'
+import { computed, inject, nextTick, onUnmounted, ref, toValue, watch } from 'vue'
 
 import { EdgeLabelRenderer, type EdgeProps, getBezierPath, useVueFlow } from '@vue-flow/core'
 
@@ -18,6 +18,12 @@ import { useLanguage } from '@/composables/core/useLanguage'
 import { useTheme } from '@/composables/core/useTheme'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { getPositionsFromAngle } from '@/composables/diagramCanvas/conceptMapLinkPreviewGeometry'
+import {
+  type FloatingEdgeLink,
+  type FloatingNodeBox,
+  clipRayToRect,
+  computeConceptMapEdgePath,
+} from '@/composables/diagrams/conceptMapFloatingEdge'
 import { CONCEPT_MAP_GENERATING_KEY } from '@/composables/editor/useConceptMapRelationship'
 import {
   associationCurveOffsetForEdge,
@@ -25,6 +31,8 @@ import {
   associationLinePendingEditId,
   setAssociationLineHover,
 } from '@/composables/mindMap/useMindMapAssociationLine'
+import { diagramPresentationReadOnlyRef } from '@/composables/presentation/presentationDiagramEdit'
+import { NOVAK_CONCEPT_EDGE_WIDTH, NOVAK_CONCEPT_STROKE_COLOR } from '@/config/novakConceptMapStyle'
 import { useConceptMapRelationshipStore } from '@/stores/conceptMapRelationship'
 import type { DiagramType, MindGraphEdgeData } from '@/types'
 import { splitBezierPathAtMidpoint } from '@/utils/bezierSplit'
@@ -46,8 +54,42 @@ const generatingConnectionIds = inject<{ value: Set<string> }>(
 )
 
 const diagramStore = useDiagramSession()
-const { t } = useLanguage()
-const { edges: vueFlowEdges, nodes: vueFlowNodes } = useVueFlow(diagramStore.vueFlowId)
+const { t, currentLanguage } = useLanguage()
+const {
+  edges: vueFlowEdges,
+  nodes: vueFlowNodes,
+  screenToFlowCoordinate,
+} = useVueFlow(diagramStore.vueFlowId)
+
+const CONCEPT_CURVE_SNAP_PX = 8
+const CONCEPT_EDGE_HOVER_LEAVE_MS = 180
+const conceptCurveDragOffset = ref<{ x: number; y: number } | null>(null)
+const conceptCurveDragPointerId = ref<number | null>(null)
+const conceptCurveDragChordMid = ref<{ x: number; y: number } | null>(null)
+const conceptCurveDragMoved = ref(false)
+const conceptEdgeHovered = ref(false)
+let conceptEdgeHoverTimer: ReturnType<typeof setTimeout> | null = null
+let conceptCurveEscCleanup: (() => void) | null = null
+
+function onConceptEdgeHoverEnter() {
+  if (!isConceptMap.value) return
+  if (conceptEdgeHoverTimer !== null) {
+    clearTimeout(conceptEdgeHoverTimer)
+    conceptEdgeHoverTimer = null
+  }
+  conceptEdgeHovered.value = true
+}
+
+function onConceptEdgeHoverLeave() {
+  if (!isConceptMap.value) return
+  if (conceptEdgeHoverTimer !== null) {
+    clearTimeout(conceptEdgeHoverTimer)
+  }
+  conceptEdgeHoverTimer = setTimeout(() => {
+    conceptEdgeHovered.value = false
+    conceptEdgeHoverTimer = null
+  }, CONCEPT_EDGE_HOVER_LEAVE_MS)
+}
 
 const isMindMap = computed(() => {
   const dt = props.data?.diagramType as DiagramType | undefined
@@ -88,6 +130,30 @@ const relationshipPlaceholder = computed(() => t('diagram.relationshipPlaceholde
 const isConceptMap = computed(() => (props.data?.diagramType as DiagramType) === 'concept_map')
 const isAssociation = computed(() => props.data?.isAssociation === true)
 const isRelationshipLabel = computed(() => isConceptMap.value || isAssociation.value)
+
+/** Bipartite Novak edge connecting to/from a dedicated LinkingPhraseNode. */
+const isBipartiteLinkingEdge = computed(() => {
+  if (!isConceptMap.value) return false
+  const nodes = diagramStore.data?.nodes
+  if (!nodes?.length) return false
+  const src = nodes.find((n) => n.id === props.source)
+  const tgt = nodes.find((n) => n.id === props.target)
+  return src?.type === 'linking_phrase' || tgt?.type === 'linking_phrase'
+})
+
+/** Direct concept-to-concept edge created via Ctrl+drag without any linking phrase. */
+const isNoLinkingPhraseEdge = computed(
+  () => isConceptMap.value && props.data?.noLinkingPhrase === true
+)
+
+const showEdgeLabel = computed(
+  () =>
+    props.data?.label !== undefined &&
+    !isLinkedFromRelationship.value &&
+    !isNoLinkingPhraseEdge.value &&
+    showAssociationLabel.value &&
+    (!isBipartiteLinkingEdge.value || Boolean(props.data?.label?.trim()))
+)
 
 /** Topic → default root concept (“根概念”): label is fixed; no inline edit */
 const isTopicRootLabelLocked = computed(() => {
@@ -249,19 +315,10 @@ const linkedSourcePos = computed(() => {
   if (!parentId) return null
   const parentEdge = vueFlowEdges.value.find((e) => e.id === parentId)
   if (!parentEdge) return null
-  const dx = parentEdge.targetX - parentEdge.sourceX
-  const dy = parentEdge.targetY - parentEdge.sourceY
-  const positions = getPositionsFromAngle(dx, dy)
-  const [, labelX, labelY] = getBezierPath({
-    sourceX: parentEdge.sourceX,
-    sourceY: parentEdge.sourceY,
-    sourcePosition: positions.source,
-    targetX: parentEdge.targetX,
-    targetY: parentEdge.targetY,
-    targetPosition: positions.target,
-    curvature: 0.25,
-  })
-  return { x: labelX, y: labelY }
+  return {
+    x: (parentEdge.sourceX + parentEdge.targetX) / 2,
+    y: (parentEdge.sourceY + parentEdge.targetY) / 2,
+  }
 })
 
 // Calculate bezier path
@@ -307,6 +364,124 @@ const path = computed(() => {
   }
 
   const linked = linkedSourcePos.value
+  if (isConceptMap.value) {
+    const storeNodes = diagramStore.data?.nodes ?? []
+    const dims = diagramStore.nodeDimensions
+    const vfById = new Map(vueFlowNodes.value.map((n) => [n.id, n]))
+    const storeById = new Map(storeNodes.map((n) => [n.id, n]))
+
+    const resolveFloatingBox = (nodeId: string): FloatingNodeBox | null => {
+      const vf = vfById.get(nodeId)
+      const sn = storeById.get(nodeId)
+      if (!vf && !sn) return null
+      const isPhrase =
+        vf?.type === 'linking_phrase' ||
+        sn?.type === 'linking_phrase' ||
+        sn?.data?.novakRole === 'linking_phrase'
+      const pos = vf?.computedPosition ?? vf?.position ?? sn?.position ?? { x: 0, y: 0 }
+      const vfW = vf?.dimensions?.width
+      const vfH = vf?.dimensions?.height
+      const measured = dims[nodeId]
+      const estW = typeof sn?.data?.estimatedWidth === 'number' ? sn.data.estimatedWidth : undefined
+      const estH =
+        typeof sn?.data?.estimatedHeight === 'number' ? sn.data.estimatedHeight : undefined
+      const width =
+        (vfW && vfW > 0 ? vfW : undefined) ??
+        measured?.width ??
+        sn?.style?.width ??
+        estW ??
+        (isPhrase ? 80 : 120)
+      const height =
+        (vfH && vfH > 0 ? vfH : undefined) ??
+        measured?.height ??
+        sn?.style?.height ??
+        estH ??
+        (isPhrase ? 26 : 40)
+      const rawBranch = sn?.data?.branchGroup
+      const branchGroup =
+        typeof rawBranch === 'string' && rawBranch.trim().length > 0 ? rawBranch.trim() : undefined
+      return {
+        id: nodeId,
+        x: pos.x,
+        y: pos.y,
+        width,
+        height,
+        isLinkingPhrase: isPhrase,
+        isCrossLink: sn?.data?.isCrossLink === true,
+        isRoot:
+          !isPhrase &&
+          (sn?.data?.novakRole === 'root' || (sn?.type !== 'topic' && sn?.data?.level === 0)),
+        branchGroup,
+      }
+    }
+
+    if (linked) {
+      const tgtBox = resolveFloatingBox(props.target)
+      const endPt = tgtBox
+        ? clipRayToRect(
+            tgtBox,
+            linked.x,
+            linked.y,
+            tgtBox.isLinkingPhrase ? 4 : 0,
+            tgtBox.isLinkingPhrase ? 3 : 0
+          )
+        : { x: props.targetX, y: props.targetY }
+      return {
+        edgePath: `M${linked.x},${linked.y} L${endPt.x},${endPt.y}`,
+        labelX: (linked.x + endPt.x) / 2,
+        labelY: (linked.y + endPt.y) / 2,
+        chordMidX: (linked.x + endPt.x) / 2,
+        chordMidY: (linked.y + endPt.y) / 2,
+      }
+    }
+
+    const allLinks: FloatingEdgeLink[] = vueFlowEdges.value.map((e) => {
+      const dir = normalizeDirection(e.data?.arrowheadDirection ?? e.data?.arrowheadSegments)
+      return {
+        id: e.id,
+        source: e.source,
+        target: e.target,
+        hasSourceArrow: dir === 'source' || dir === 'both',
+        hasTargetArrow: dir === 'target' || dir === 'both',
+      }
+    })
+    const currentDir = normalizeDirection(
+      props.data?.arrowheadDirection ?? props.data?.arrowheadSegments
+    )
+    const storedConn = diagramStore.data?.connections?.find((c) => c.id === props.id)
+    const effectiveCurveOffset =
+      conceptCurveDragOffset.value ?? storedConn?.curveOffset ?? props.data?.curveOffset
+    const computedPath = computeConceptMapEdgePath(
+      {
+        id: props.id,
+        source: props.source,
+        target: props.target,
+        hasSourceArrow: currentDir === 'source' || currentDir === 'both',
+        hasTargetArrow: currentDir === 'target' || currentDir === 'both',
+        curveOffset: effectiveCurveOffset,
+      },
+      resolveFloatingBox,
+      allLinks
+    )
+    if (computedPath) {
+      return {
+        edgePath: computedPath.edgePath,
+        labelX: computedPath.midX,
+        labelY: computedPath.midY,
+        chordMidX: computedPath.chordMidX,
+        chordMidY: computedPath.chordMidY,
+      }
+    }
+
+    return {
+      edgePath: `M${props.sourceX},${props.sourceY} L${props.targetX},${props.targetY}`,
+      labelX: (props.sourceX + props.targetX) / 2,
+      labelY: (props.sourceY + props.targetY) / 2,
+      chordMidX: (props.sourceX + props.targetX) / 2,
+      chordMidY: (props.sourceY + props.targetY) / 2,
+    }
+  }
+
   let effectiveSrcX = props.sourceX
   let effectiveSrcY = props.sourceY
   let effectiveSrcPos = props.sourcePosition
@@ -373,10 +548,10 @@ const edgeStyle = computed(() => ({
     props.data?.diagramType,
     props.data?.style?.strokeColor,
     props.data?.style?.strokeWidth,
-    '#94a3b8',
-    2
+    isConceptMap.value ? NOVAK_CONCEPT_STROKE_COLOR : '#94a3b8',
+    isConceptMap.value ? NOVAK_CONCEPT_EDGE_WIDTH : 2
   ),
-  strokeDasharray: props.data?.style?.strokeDasharray || 'none',
+  strokeDasharray: isConceptMap.value ? 'none' : props.data?.style?.strokeDasharray || 'none',
   ...(isMindMapEdge.value ? { strokeLinecap: 'round' as const } : {}),
 }))
 
@@ -481,18 +656,150 @@ const sourceMarkerStart = computed(() =>
 const targetMarkerEnd = computed(() =>
   showTargetArrow.value ? `url(#${conceptMapMarkerId.value})` : undefined
 )
+
+const canEditConceptCurve = computed(
+  () =>
+    isConceptMap.value &&
+    !isLinkedFromRelationship.value &&
+    !diagramPresentationReadOnlyRef.value &&
+    !toValue(diagramStore.isReadonly)
+)
+const isDraggingConceptCurve = computed(() => conceptCurveDragPointerId.value !== null)
+const hasManualConceptCurve = computed(() => {
+  const stored = diagramStore.data?.connections?.find((c) => c.id === props.id)?.curveOffset
+  const offset = conceptCurveDragOffset.value ?? stored ?? props.data?.curveOffset
+  return Boolean(offset && Math.hypot(offset.x, offset.y) >= 2)
+})
+const showConceptCurveHandle = computed(
+  () =>
+    canEditConceptCurve.value &&
+    (isEdgeSelected.value || conceptEdgeHovered.value || isDraggingConceptCurve.value)
+)
+const conceptCurveHandleTitle = computed(() => {
+  if (currentLanguage.value === 'zh') return '拖动弯曲连线，双击恢复默认'
+  if (currentLanguage.value === 'zh-tw') return '拖動彎曲連線，雙擊恢復預設'
+  return 'Drag to bend curve, double-click to reset'
+})
+const conceptCurveHandleStyle = computed(() => {
+  const yOffset = showEdgeLabel.value ? 20 : 0
+  return {
+    transform: `translate(-50%, -50%) translate(${path.value.labelX}px, ${path.value.labelY + yOffset}px)`,
+    '--concept-curve-stroke': String(edgeStyle.value.stroke),
+  }
+})
+
+function cleanupConceptCurveDragListeners() {
+  if (conceptCurveEscCleanup) {
+    conceptCurveEscCleanup()
+    conceptCurveEscCleanup = null
+  }
+}
+
+function resetConceptCurveDragState() {
+  cleanupConceptCurveDragListeners()
+  conceptCurveDragPointerId.value = null
+  conceptCurveDragChordMid.value = null
+  conceptCurveDragOffset.value = null
+  conceptCurveDragMoved.value = false
+}
+
+function onConceptCurveHandlePointerDown(e: PointerEvent) {
+  if (!canEditConceptCurve.value || e.button !== 0 || !e.isPrimary) return
+  e.preventDefault()
+  e.stopPropagation()
+  const p = path.value as {
+    labelX: number
+    labelY: number
+    chordMidX?: number
+    chordMidY?: number
+  }
+  conceptCurveDragPointerId.value = e.pointerId
+  conceptCurveDragChordMid.value = {
+    x: p.chordMidX ?? p.labelX,
+    y: p.chordMidY ?? p.labelY,
+  }
+  conceptCurveDragMoved.value = false
+  if (e.currentTarget instanceof HTMLElement) {
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const onEsc = (kb: KeyboardEvent) => {
+    if (kb.key === 'Escape') {
+      resetConceptCurveDragState()
+    }
+  }
+  window.addEventListener('keydown', onEsc, true)
+  conceptCurveEscCleanup = () => {
+    window.removeEventListener('keydown', onEsc, true)
+  }
+}
+
+function onConceptCurveHandlePointerMove(e: PointerEvent) {
+  if (conceptCurveDragPointerId.value !== e.pointerId || !conceptCurveDragChordMid.value) return
+  e.preventDefault()
+  e.stopPropagation()
+  const flowPos = screenToFlowCoordinate({ x: e.clientX, y: e.clientY })
+  const dx = flowPos.x - conceptCurveDragChordMid.value.x
+  const dy = flowPos.y - conceptCurveDragChordMid.value.y
+  conceptCurveDragMoved.value = true
+  if (Math.hypot(dx, dy) < CONCEPT_CURVE_SNAP_PX) {
+    conceptCurveDragOffset.value = { x: 0, y: 0 }
+  } else {
+    conceptCurveDragOffset.value = { x: dx, y: dy }
+  }
+}
+
+function onConceptCurveHandlePointerUp(e: PointerEvent) {
+  if (conceptCurveDragPointerId.value !== e.pointerId) return
+  if (e.pointerType === 'mouse' && e.button !== 0) return
+  e.preventDefault()
+  e.stopPropagation()
+  if (e.currentTarget instanceof HTMLElement && e.currentTarget.hasPointerCapture(e.pointerId)) {
+    e.currentTarget.releasePointerCapture(e.pointerId)
+  }
+  const moved = conceptCurveDragMoved.value
+  const offset = conceptCurveDragOffset.value
+  resetConceptCurveDragState()
+  if (!moved) return
+  if (offset && Math.hypot(offset.x, offset.y) >= CONCEPT_CURVE_SNAP_PX) {
+    diagramStore.updateConceptMapConnectionCurveOffset(props.id, offset)
+  } else {
+    diagramStore.updateConceptMapConnectionCurveOffset(props.id, undefined)
+  }
+}
+
+function onConceptCurveHandlePointerCancel(e: PointerEvent) {
+  if (conceptCurveDragPointerId.value !== e.pointerId) return
+  if (e.currentTarget instanceof HTMLElement && e.currentTarget.hasPointerCapture(e.pointerId)) {
+    e.currentTarget.releasePointerCapture(e.pointerId)
+  }
+  resetConceptCurveDragState()
+}
+
+function onConceptCurveHandleDoubleClick() {
+  if (!canEditConceptCurve.value) return
+  resetConceptCurveDragState()
+  diagramStore.updateConceptMapConnectionCurveOffset(props.id, undefined)
+}
+
+onUnmounted(() => {
+  cleanupConceptCurveDragListeners()
+  if (conceptEdgeHoverTimer !== null) {
+    clearTimeout(conceptEdgeHoverTimer)
+    conceptEdgeHoverTimer = null
+  }
+})
 </script>
 
 <template>
   <!-- Concept map: two segments with clickable arrowhead toggles -->
   <template v-if="isConceptMap && pathSegments">
     <defs>
-      <!-- Forward: right-pointing triangle, path connects at refX=10 (1 unit closer to node) -->
+      <!-- Forward: right-pointing triangle tip sits flush on the node border -->
       <marker
         :id="conceptMapMarkerId"
         markerWidth="10"
         markerHeight="10"
-        refX="8"
+        refX="9.5"
         refY="5"
         orient="auto"
         markerUnits="userSpaceOnUse"
@@ -502,12 +809,12 @@ const targetMarkerEnd = computed(() =>
           :fill="edgeStyle.stroke"
         />
       </marker>
-      <!-- Backward: left-pointing mirror, path connects at refX=2 (2 units closer to node) -->
+      <!-- Backward: left-pointing mirror tip sits flush on the source border -->
       <marker
         :id="conceptMapMarkerBackwardId"
         markerWidth="10"
         markerHeight="10"
-        refX="2"
+        refX="0.5"
         refY="5"
         orient="auto"
         markerUnits="userSpaceOnUse"
@@ -526,6 +833,8 @@ const targetMarkerEnd = computed(() =>
       :style="hitAreaStyle"
       pointer-events="stroke"
       cursor="pointer"
+      @pointerenter="onConceptEdgeHoverEnter"
+      @pointerleave="onConceptEdgeHoverLeave"
       @click.stop="handleSegment1Click"
     />
     <path
@@ -543,6 +852,8 @@ const targetMarkerEnd = computed(() =>
       :style="hitAreaStyle"
       pointer-events="stroke"
       cursor="pointer"
+      @pointerenter="onConceptEdgeHoverEnter"
+      @pointerleave="onConceptEdgeHoverLeave"
       @click.stop="handleSegment2Click"
     />
     <path
@@ -562,7 +873,7 @@ const targetMarkerEnd = computed(() =>
         :id="conceptMapMarkerId"
         markerWidth="10"
         markerHeight="10"
-        refX="8"
+        refX="9.5"
         refY="5"
         orient="auto"
         markerUnits="userSpaceOnUse"
@@ -633,11 +944,33 @@ const targetMarkerEnd = computed(() =>
     :arrowhead-direction="arrowheadDirection"
   />
 
+  <!-- Concept map manual Bézier curve control handle (selected edge only) -->
+  <EdgeLabelRenderer v-if="showConceptCurveHandle">
+    <button
+      type="button"
+      class="concept-curve-handle nodrag nopan absolute"
+      :class="{
+        'is-curved': hasManualConceptCurve || isDraggingConceptCurve,
+        'is-dragging': isDraggingConceptCurve,
+      }"
+      data-mg-concept-curve-handle
+      :style="conceptCurveHandleStyle"
+      :title="conceptCurveHandleTitle"
+      :aria-label="conceptCurveHandleTitle"
+      @pointerenter="onConceptEdgeHoverEnter"
+      @pointerleave="onConceptEdgeHoverLeave"
+      @click.stop
+      @pointerdown.stop="onConceptCurveHandlePointerDown"
+      @pointermove.stop="onConceptCurveHandlePointerMove"
+      @pointerup.stop="onConceptCurveHandlePointerUp"
+      @pointercancel.stop="onConceptCurveHandlePointerCancel"
+      @dblclick.stop.prevent="onConceptCurveHandleDoubleClick"
+    />
+  </EdgeLabelRenderer>
+
   <!-- Edge label: concept map = editable, others = static box.
-       Edges linked from a relationship label carry no label of their own. -->
-  <EdgeLabelRenderer
-    v-if="data?.label !== undefined && !isLinkedFromRelationship && showAssociationLabel"
-  >
+       Edges linked from a relationship label or bipartite linking-phrase legs stay label-free. -->
+  <EdgeLabelRenderer v-if="showEdgeLabel">
     <div
       class="edge-label-wrapper absolute"
       :style="{
@@ -753,15 +1086,15 @@ const targetMarkerEnd = computed(() =>
 }
 
 .edge-label.edge-label-concept-map {
-  background: #f5f5f5;
-  padding: 4px 8px;
+  background: transparent;
+  padding: 2px 6px;
   min-width: 28px;
   min-height: 22px;
   border-radius: 2px;
 }
 
 .dark .edge-label-concept-map {
-  background: #1f2937;
+  background: transparent;
 }
 
 .concept-rel-link-icon {
@@ -808,5 +1141,38 @@ const targetMarkerEnd = computed(() =>
   background: #374151;
   border-color: #6b7280;
   color: #e5e7eb;
+}
+
+.concept-curve-handle {
+  z-index: 15;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--concept-curve-stroke, #4a72d4);
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    transform 0.08s ease,
+    background-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.concept-curve-handle:hover {
+  box-shadow: 0 0 0 3px rgba(74, 114, 212, 0.22);
+}
+
+.concept-curve-handle.is-curved {
+  background: var(--concept-curve-stroke, #4a72d4);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 1.5px var(--concept-curve-stroke, #4a72d4);
+}
+
+.concept-curve-handle.is-dragging {
+  cursor: grabbing;
+  box-shadow: 0 0 0 4px rgba(74, 114, 212, 0.28);
 }
 </style>

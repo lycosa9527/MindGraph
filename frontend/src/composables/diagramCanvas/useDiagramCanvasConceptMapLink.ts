@@ -1,7 +1,7 @@
 import type { ComputedRef, Ref } from 'vue'
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
 
-import { Position, getBezierPath } from '@vue-flow/core'
+import { Position } from '@vue-flow/core'
 
 import { BRAINSTORM_CONCEPT_DRAG_MIME } from '@/composables/aiBrainstorm/constants'
 import { eventBus } from '@/composables/core/useEventBus'
@@ -11,6 +11,7 @@ import {
   CONCEPT_LINK_FROM_RELATIONSHIP_TYPE,
   type RelationshipLinkDragPayload,
 } from '@/composables/diagramCanvas/conceptMapLinkMime'
+import { getConceptMapNodeCenter } from '@/composables/diagrams/conceptMapHandles'
 import { useLLMResultsStore } from '@/stores'
 import { getTopicRootConceptTargetId } from '@/utils/conceptMapTopicRootEdge'
 
@@ -49,34 +50,20 @@ function buildConceptLinkPreviewPath(
 ): string {
   const targetNode = targetNodeId ? nodes.find((n) => n.id === targetNodeId) : null
   let targetAtEdge: { x: number; y: number }
-  let sourcePos: (typeof Position)[keyof typeof Position]
   let targetPos: (typeof Position)[keyof typeof Position]
   if (targetNode?.position) {
     const targetCenter = getConceptNodeCenter(targetNode)
     const dx = targetCenter.x - sourceCenter.x
     const dy = targetCenter.y - sourceCenter.y
-    const positions = getPositionsFromAngle(dx, dy)
-    sourcePos = positions.source
-    targetPos = positions.target
+    targetPos = getPositionsFromAngle(dx, dy).target
     targetAtEdge = getConceptNodeEdgePoint(targetNode, targetPos)
   } else {
     const dx = cursor.x - sourceCenter.x
     const dy = cursor.y - sourceCenter.y
-    const positions = getPositionsFromAngle(dx, dy)
-    sourcePos = positions.source
-    targetPos = positions.target
+    targetPos = getPositionsFromAngle(dx, dy).target
     targetAtEdge = getEdgePoint(cursor, targetPos, PILL_HALF_WIDTH, PILL_HALF_HEIGHT)
   }
-  const [edgePath] = getBezierPath({
-    sourceX: sourceCenter.x,
-    sourceY: sourceCenter.y,
-    sourcePosition: sourcePos,
-    targetX: targetAtEdge.x,
-    targetY: targetAtEdge.y,
-    targetPosition: targetPos,
-    curvature: 0.25,
-  })
-  return edgePath
+  return `M${sourceCenter.x},${sourceCenter.y} L${targetAtEdge.x},${targetAtEdge.y}`
 }
 
 export function useDiagramCanvasConceptMapLink(options: {
@@ -94,6 +81,7 @@ export function useDiagramCanvasConceptMapLink(options: {
   linkDragTargetNodeId: Ref<string | null>
   linkPreviewPath: ComputedRef<string | null>
   linkPreviewShowArrow: ComputedRef<boolean>
+  linkPreviewNoLinkingPhrase: ComputedRef<boolean>
   handleConceptMapDragOver: (event: DragEvent) => void
   handleConceptMapDrop: (event: DragEvent) => void
 } {
@@ -104,44 +92,128 @@ export function useDiagramCanvasConceptMapLink(options: {
   const linkDragFromRelationship = ref<LinkRelationshipOrigin | null>(null)
   const linkDragCursor = ref<{ x: number; y: number } | null>(null)
   const linkDragTargetNodeId = ref<string | null>(null)
+  const linkDragNoLinkingPhrase = ref(false)
   let pointerChaseCleanup: (() => void) | null = null
   let activeLinkPointerId: number | null = null
 
-  function findConnectionBetween(
-    sourceId: string,
-    targetId: string
-  ): { id: string; source: string; target: string } | null {
-    const connections = diagramStore.data?.connections ?? []
-    const conn = connections.find(
-      (c) =>
-        (c.source === sourceId && c.target === targetId) ||
-        (c.source === targetId && c.target === sourceId)
+  function isLinkingPhraseNodeId(nodeId: string): boolean {
+    const node = diagramStore.data?.nodes?.find((n) => n.id === nodeId)
+    return node?.type === 'linking_phrase'
+  }
+
+  function isFocusQuestionNodeId(nodeId: string): boolean {
+    const node = diagramStore.data?.nodes?.find((n) => n.id === nodeId)
+    if (!node) return false
+    return (
+      node.id === 'focus-question' ||
+      node.id === 'topic' ||
+      node.type === 'topic' ||
+      node.data?.novakRole === 'focus_question'
     )
-    return conn?.id ? { id: conn.id, source: conn.source, target: conn.target } : null
+  }
+
+  function hasDirectConnection(sourceId: string, targetId: string): boolean {
+    return (diagramStore.data?.connections ?? []).some(
+      (conn) => conn.source === sourceId && conn.target === targetId
+    )
+  }
+
+  function createBipartiteProposition(
+    sourceId: string,
+    targetId: string,
+    options?: { focusLinkingPhrase?: boolean }
+  ): string | null {
+    const nodes = diagramStore.data?.nodes ?? []
+    const srcNode = nodes.find((n) => n.id === sourceId)
+    const tgtNode = nodes.find((n) => n.id === targetId)
+    if (!srcNode || !tgtNode) return null
+
+    const dims = diagramStore.nodeDimensions
+    const sc = getConceptMapNodeCenter(srcNode, dims)
+    const tc = getConceptMapNodeCenter(tgtNode, dims)
+    const lpId = `lp-${Date.now()}-${nodes.length}`
+    diagramStore.addNode({
+      id: lpId,
+      text: t('diagram.relationshipPlaceholder'),
+      type: 'linking_phrase',
+      position: {
+        x: Math.round((sc.x + tc.x) / 2 - 40),
+        y: Math.round((sc.y + tc.y) / 2 - 14),
+      },
+      data: { novakRole: 'linking_phrase' },
+    })
+
+    diagramStore.addConnection(sourceId, lpId, '', {
+      arrowheadDirection: 'none',
+      arrowheadLocked: true,
+    })
+    diagramStore.addConnection(lpId, targetId, '', {
+      arrowheadDirection: 'target',
+      arrowheadLocked: true,
+    })
+
+    if (options?.focusLinkingPhrase) {
+      void nextTick(() => {
+        diagramStore.selectNodes(lpId)
+        eventBus.emit('node:edit_requested', { nodeId: lpId })
+      })
+    }
+    return lpId
   }
 
   function handleConceptMapLinkDrop(payload: {
     sourceId: string
     targetId: string
     linkedFromConnectionId?: string
+    noLinkingPhrase?: boolean
   }) {
     if (diagramStore.type !== 'concept_map') return
-    const extra = payload.linkedFromConnectionId
-      ? {
-          linkedFromConnectionId: payload.linkedFromConnectionId,
-          arrowheadDirection: 'target' as const,
-          arrowheadLocked: true,
-        }
-      : undefined
-    const connId = diagramStore.addConnection(payload.sourceId, payload.targetId, '', extra)
-    if (connId) {
-      diagramStore.pushHistory('Add link')
-    }
-    if (!payload.linkedFromConnectionId && llmResultsStore.selectedModel) {
-      const idToUse = connId ?? findConnectionBetween(payload.sourceId, payload.targetId)?.id
-      if (idToUse) {
-        generateRelationship(idToUse, payload.sourceId, payload.targetId)
+    if (payload.linkedFromConnectionId) {
+      const connId = diagramStore.addConnection(payload.sourceId, payload.targetId, '', {
+        linkedFromConnectionId: payload.linkedFromConnectionId,
+        arrowheadDirection: 'target',
+        arrowheadLocked: true,
+      })
+      if (connId) {
+        diagramStore.pushHistory('Add link')
       }
+      return
+    }
+
+    const srcIsLinking = isLinkingPhraseNodeId(payload.sourceId)
+    const tgtIsLinking = isLinkingPhraseNodeId(payload.targetId)
+    if (srcIsLinking || tgtIsLinking) {
+      // Bipartite rule: a linking phrase only links to/from concepts, never lp -> lp or focus banner.
+      if (srcIsLinking && tgtIsLinking) return
+      if (isFocusQuestionNodeId(payload.sourceId) || isFocusQuestionNodeId(payload.targetId)) return
+      if (hasDirectConnection(payload.sourceId, payload.targetId)) return
+      const connId = diagramStore.addConnection(payload.sourceId, payload.targetId, '', {
+        arrowheadDirection: srcIsLinking ? 'target' : 'none',
+        arrowheadLocked: true,
+      })
+      if (connId) {
+        diagramStore.pushHistory(srcIsLinking ? 'Add branch link' : 'Add link')
+      }
+      return
+    }
+
+    if (payload.noLinkingPhrase) {
+      const connId = diagramStore.addConnection(payload.sourceId, payload.targetId, '', {
+        arrowheadDirection: 'target',
+        arrowheadLocked: true,
+        noLinkingPhrase: true,
+      })
+      if (connId) {
+        diagramStore.pushHistory('Add direct link')
+      }
+      return
+    }
+
+    const lpId = createBipartiteProposition(payload.sourceId, payload.targetId, {
+      focusLinkingPhrase: true,
+    })
+    if (lpId) {
+      diagramStore.pushHistory('Add link')
     }
   }
 
@@ -191,6 +263,7 @@ export function useDiagramCanvasConceptMapLink(options: {
     linkDragFromRelationship.value = null
     linkDragCursor.value = null
     linkDragTargetNodeId.value = null
+    linkDragNoLinkingPhrase.value = false
   }
 
   function endLinkPointerChase() {
@@ -211,6 +284,7 @@ export function useDiagramCanvasConceptMapLink(options: {
     pointerId: number
     clientX: number
     clientY: number
+    ctrlKey?: boolean
     sourceId?: string
     connectionId?: string
     labelX?: number
@@ -237,6 +311,7 @@ export function useDiagramCanvasConceptMapLink(options: {
     endLinkPointerChase()
     conceptMapLinkChaseActive.value = true
     activeLinkPointerId = payload.pointerId
+    linkDragNoLinkingPhrase.value = Boolean(payload.ctrlKey)
     updateLinkPointerFromClient(payload.clientX, payload.clientY)
 
     const onPtrMove = (e: PointerEvent) => {
@@ -244,14 +319,25 @@ export function useDiagramCanvasConceptMapLink(options: {
         return
       }
       e.preventDefault()
+      linkDragNoLinkingPhrase.value = Boolean(e.ctrlKey)
       updateLinkPointerFromClient(e.clientX, e.clientY)
+    }
+    const onModifierKeyChange = (e: KeyboardEvent) => {
+      if (e.key === 'Control') {
+        linkDragNoLinkingPhrase.value = e.type === 'keydown'
+      } else {
+        linkDragNoLinkingPhrase.value = Boolean(e.ctrlKey)
+      }
+    }
+    const onWindowBlur = () => {
+      linkDragNoLinkingPhrase.value = false
     }
     const onPtrUp = (e: PointerEvent) => {
       if (e.pointerId !== activeLinkPointerId) {
         return
       }
       if (e.pointerType === 'mouse' && e.button !== 0) return
-      commitTouchLinkDropAt(e.clientX, e.clientY)
+      commitTouchLinkDropAt(e.clientX, e.clientY, Boolean(e.ctrlKey))
       handleConceptMapLinkDragEnd()
     }
     const onPtrCancel = (e: PointerEvent) => {
@@ -265,11 +351,17 @@ export function useDiagramCanvasConceptMapLink(options: {
     window.addEventListener('pointermove', onPtrMove, ptrOpts)
     window.addEventListener('pointerup', onPtrUp, ptrOpts)
     window.addEventListener('pointercancel', onPtrCancel, ptrOpts)
+    window.addEventListener('keydown', onModifierKeyChange, true)
+    window.addEventListener('keyup', onModifierKeyChange, true)
+    window.addEventListener('blur', onWindowBlur)
 
     pointerChaseCleanup = () => {
       window.removeEventListener('pointermove', onPtrMove, true)
       window.removeEventListener('pointerup', onPtrUp, true)
       window.removeEventListener('pointercancel', onPtrCancel, true)
+      window.removeEventListener('keydown', onModifierKeyChange, true)
+      window.removeEventListener('keyup', onModifierKeyChange, true)
+      window.removeEventListener('blur', onWindowBlur)
     }
   }
 
@@ -295,8 +387,15 @@ export function useDiagramCanvasConceptMapLink(options: {
     linkDragTargetNodeId.value = targetId && targetId !== src ? targetId : null
   }
 
-  function applyPaneDropForNodeToNewConcept(sourceId: string, clientX: number, clientY: number) {
+  function applyPaneDropForNodeToNewConcept(
+    sourceId: string,
+    clientX: number,
+    clientY: number,
+    options?: { noLinkingPhrase?: boolean }
+  ) {
     const flowPos = screenToFlowCoordinate({ x: clientX, y: clientY })
+    const fromLinkingPhrase = isLinkingPhraseNodeId(sourceId)
+    const noLinkingPhrase = Boolean(options?.noLinkingPhrase) && !fromLinkingPhrase
     diagramStore.addNode({
       id: '',
       text: t('diagram.defaultNewConcept'),
@@ -306,9 +405,32 @@ export function useDiagramCanvasConceptMapLink(options: {
     const nodes = diagramStore.data?.nodes ?? []
     const newId = nodes[nodes.length - 1]?.id
     if (newId) {
-      diagramStore.addConnection(sourceId, newId, '')
+      if (fromLinkingPhrase) {
+        diagramStore.addConnection(sourceId, newId, '', {
+          arrowheadDirection: 'target',
+          arrowheadLocked: true,
+        })
+        void nextTick(() => {
+          diagramStore.selectNodes(newId)
+          eventBus.emit('node:edit_requested', { nodeId: newId })
+        })
+      } else if (noLinkingPhrase) {
+        diagramStore.addConnection(sourceId, newId, '', {
+          arrowheadDirection: 'target',
+          arrowheadLocked: true,
+          noLinkingPhrase: true,
+        })
+        void nextTick(() => {
+          diagramStore.selectNodes(newId)
+          eventBus.emit('node:edit_requested', { nodeId: newId })
+        })
+      } else {
+        createBipartiteProposition(sourceId, newId, { focusLinkingPhrase: true })
+      }
     }
-    diagramStore.pushHistory('Add concept and link')
+    diagramStore.pushHistory(
+      noLinkingPhrase ? 'Add concept and direct link' : 'Add concept and link'
+    )
   }
 
   function applyPaneDropForRelationshipToNewConcept(
@@ -347,7 +469,7 @@ export function useDiagramCanvasConceptMapLink(options: {
     }
   }
 
-  function commitTouchLinkDropAt(clientX: number, clientY: number) {
+  function commitTouchLinkDropAt(clientX: number, clientY: number, noLinkingPhrase = false) {
     if (diagramStore.type !== 'concept_map') return
 
     const targetId = getNodeElTargetIdAt(clientX, clientY)
@@ -382,15 +504,20 @@ export function useDiagramCanvasConceptMapLink(options: {
       if (targetId === sourceId) {
         return
       }
-      eventBus.emit('concept_map:link_drop', { sourceId, targetId })
+      eventBus.emit('concept_map:link_drop', {
+        sourceId,
+        targetId,
+        ...(noLinkingPhrase ? { noLinkingPhrase: true } : {}),
+      })
       return
     }
-    applyPaneDropForNodeToNewConcept(sourceId, clientX, clientY)
+    applyPaneDropForNodeToNewConcept(sourceId, clientX, clientY, { noLinkingPhrase })
   }
 
   const linkPreviewPath = computed(() => {
     if (!linkDragCursor.value || diagramStore.type !== 'concept_map') return null
-    const nodes = (diagramStore.data?.nodes ?? []) as Array<{
+    const rawNodes = diagramStore.data?.nodes ?? []
+    const nodes = rawNodes as Array<{
       id: string
       position?: { x: number; y: number }
       data?: { nodeType?: string }
@@ -406,9 +533,9 @@ export function useDiagramCanvasConceptMapLink(options: {
       )
     }
     if (!linkDragSourceId.value) return null
-    const sourceNode = nodes.find((n) => n.id === linkDragSourceId.value)
+    const sourceNode = rawNodes.find((n) => n.id === linkDragSourceId.value)
     if (!sourceNode?.position) return null
-    const sourceCenter = getConceptNodeCenter(sourceNode)
+    const sourceCenter = getConceptMapNodeCenter(sourceNode, diagramStore.nodeDimensions)
     return buildConceptLinkPreviewPath(
       sourceCenter,
       linkDragCursor.value,
@@ -419,24 +546,30 @@ export function useDiagramCanvasConceptMapLink(options: {
 
   const linkPreviewShowArrow = computed(() => {
     if (!linkDragCursor.value || diagramStore.type !== 'concept_map') return false
-    const rel = linkDragFromRelationship.value
-    const startY = rel
-      ? rel.labelY
-      : (() => {
-          const nodes = diagramStore.data?.nodes ?? []
-          const sourceNode = nodes.find((n) => n.id === linkDragSourceId.value)
-          if (!sourceNode?.position) return null
-          return getConceptNodeCenter(sourceNode).y
-        })()
-    if (startY == null) return false
     const targetNodeId = linkDragTargetNodeId.value
-    const targetNode = targetNodeId
-      ? (diagramStore.data?.nodes ?? []).find((n) => n.id === targetNodeId)
-      : null
-    const targetCenterY = targetNode?.position
-      ? getConceptNodeCenter(targetNode).y
-      : linkDragCursor.value.y
-    return targetCenterY <= startY
+    if (
+      targetNodeId &&
+      (isLinkingPhraseNodeId(targetNodeId) || isFocusQuestionNodeId(targetNodeId))
+    ) {
+      return false
+    }
+    return true
+  })
+
+  const linkPreviewNoLinkingPhrase = computed(() => {
+    if (
+      !linkDragNoLinkingPhrase.value ||
+      !linkDragCursor.value ||
+      diagramStore.type !== 'concept_map'
+    ) {
+      return false
+    }
+    if (linkDragFromRelationship.value) return false
+    if (!linkDragSourceId.value || isLinkingPhraseNodeId(linkDragSourceId.value)) return false
+    if (linkDragTargetNodeId.value && isLinkingPhraseNodeId(linkDragTargetNodeId.value)) {
+      return false
+    }
+    return true
   })
 
   function handleConceptMapDragOver(event: DragEvent) {
@@ -451,6 +584,7 @@ export function useDiagramCanvasConceptMapLink(options: {
       event.dataTransfer.dropEffect = 'copy'
     }
     if (hasLinkData && (linkDragSourceId.value || linkDragFromRelationship.value)) {
+      linkDragNoLinkingPhrase.value = Boolean(event.ctrlKey)
       updateLinkPointerFromClient(event.clientX, event.clientY)
     }
   }
@@ -467,6 +601,7 @@ export function useDiagramCanvasConceptMapLink(options: {
         const parsed = JSON.parse(paletteData) as {
           text: string
           relationship_label?: string
+          skipAutoRootLink?: boolean
         }
         const text = parsed.text
         const rootLinkLabel = (parsed.relationship_label ?? '').trim()
@@ -482,7 +617,9 @@ export function useDiagramCanvasConceptMapLink(options: {
         })
         const nodesAfter = diagramStore.data?.nodes ?? []
         const newId = nodesAfter[nodesAfter.length - 1]?.id
-        const rootId = getTopicRootConceptTargetId(diagramStore.data?.connections)
+        const rootId = parsed.skipAutoRootLink
+          ? null
+          : getTopicRootConceptTargetId(diagramStore.data?.connections)
         if (newId && rootId) {
           diagramStore.addConnection(rootId, newId, rootLinkLabel)
         }
@@ -551,22 +688,9 @@ export function useDiagramCanvasConceptMapLink(options: {
     }
 
     event.preventDefault()
-    const flowPos = screenToFlowCoordinate({
-      x: event.clientX,
-      y: event.clientY,
+    applyPaneDropForNodeToNewConcept(sourceId, event.clientX, event.clientY, {
+      noLinkingPhrase: Boolean(event.ctrlKey),
     })
-    diagramStore.addNode({
-      id: '',
-      text: t('diagram.defaultNewConcept'),
-      type: 'branch',
-      position: { x: flowPos.x - 50, y: flowPos.y - 18 },
-    })
-    const nodes = diagramStore.data?.nodes ?? []
-    const newId = nodes[nodes.length - 1]?.id
-    if (newId) {
-      diagramStore.addConnection(sourceId, newId, '')
-    }
-    diagramStore.pushHistory('Add concept and link')
   }
 
   onMounted(() => {
@@ -590,6 +714,7 @@ export function useDiagramCanvasConceptMapLink(options: {
     linkDragTargetNodeId,
     linkPreviewPath,
     linkPreviewShowArrow,
+    linkPreviewNoLinkingPhrase,
     handleConceptMapDragOver,
     handleConceptMapDrop,
   }

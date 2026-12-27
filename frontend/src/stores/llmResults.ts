@@ -19,6 +19,7 @@ import { defineStore } from 'pinia'
 
 import { resolvePaintDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { canonicalCanvasLlmModel } from '@/config/canvasLlmMenu'
+import { applyThemeToConceptMapSpec } from '@/config/novakConceptMapStyle'
 import { attachLlmExportAttribution } from '@/utils/llmExportWatermark'
 import {
   isMindMapDiagramType,
@@ -219,6 +220,8 @@ export const useLLMResultsStore = defineStore('llmResults', () => {
       specToLoad = { ...result.spec, orientation: currentOrientation }
     } else if (isMindMapDiagramType(diagramType)) {
       specToLoad = mergeMindMapPresentationExtrasIntoSpec(result.spec, currentData)
+    } else if (diagramType === 'concept_map' && typeof currentData?._mindmap_theme === 'string') {
+      specToLoad = applyThemeToConceptMapSpec(result.spec, currentData._mindmap_theme)
     }
 
     const topicLock = (lockedTopic.value || '').trim()

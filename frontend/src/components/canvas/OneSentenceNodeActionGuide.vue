@@ -9,6 +9,7 @@ import { ChevronDown, ListTree } from '@lucide/vue'
 import { useLanguage } from '@/composables'
 import { formatKittyVoiceCommandLabel } from '@/composables/kitty/kittyVoiceCommandLabels'
 import { AI_CONTENT_LEVEL_IDS } from '@/config/aiContentLevels'
+import { buildConceptMapOneSentenceGuideRows } from '@/config/conceptMapOneSentenceSuggestions'
 import {
   VOICE_NUMBERING_STYLE_IDS,
   oneSentenceGuideRowsForDiagram,
@@ -31,14 +32,22 @@ const emit = defineEmits<{
   (e: 'select', example: string): void
 }>()
 
-const { t } = useLanguage()
+const { t, isZh } = useLanguage()
 const diagramStore = useDiagramStore()
 const rootRef = ref<HTMLElement | null>(null)
 
 type GuideChip = { id: string; label: string; labelKey?: string; phrase: string }
 
-const rows = computed(() =>
-  oneSentenceGuideRowsForDiagram(diagramStore.type).map((row) => {
+const rows = computed(() => {
+  if (diagramStore.type === 'concept_map') {
+    return buildConceptMapOneSentenceGuideRows(diagramStore.data?.nodes, isZh.value).map((row) => ({
+      id: row.id,
+      label: row.label,
+      example: row.pills[0]?.phrase ?? '',
+      pills: row.pills as GuideChip[],
+    }))
+  }
+  return oneSentenceGuideRowsForDiagram(diagramStore.type).map((row) => {
     const raw = formatKittyVoiceCommandLabel(row.action, undefined, (key, params) =>
       t(key, params ?? {})
     )
@@ -53,7 +62,7 @@ const rows = computed(() =>
         : [{ id: 'example', label: example, labelKey: row.exampleKey, phrase: example }],
     }
   })
-)
+})
 
 function chipsForRow(rowId: string): GuideChip[] {
   if (rowId === 'explain_node') {

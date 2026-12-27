@@ -271,15 +271,17 @@ const editTools = computed<RemoteTool[]>(() => [
 ])
 
 const aiTools = computed<RemoteTool[]>(() => [
-  {
-    id: 'topic',
-    labelKey: caps.value.conceptMap
-      ? 'canvas.toolbar.conceptGeneration'
-      : 'canvas.ribbon.topicGenerate',
-    icon: Sparkles,
-    dimmed: aiBlockedByCollab.value,
-    run: () => runGuestAi(() => ribbon.handleAIGenerate()),
-  },
+  ...(caps.value.conceptMap
+    ? []
+    : [
+        {
+          id: 'topic',
+          labelKey: 'canvas.ribbon.topicGenerate',
+          icon: Sparkles,
+          dimmed: aiBlockedByCollab.value,
+          run: () => runGuestAi(() => ribbon.handleAIGenerate()),
+        },
+      ]),
   ...(caps.value.docGenerate
     ? [
         {

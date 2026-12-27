@@ -3,6 +3,7 @@ import { computed, toValue } from 'vue'
 
 import type { GraphNode } from '@vue-flow/core'
 
+import { useLanguage } from '@/composables/core/useLanguage'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import {
   getBranchMoveCircleStyle,
@@ -13,8 +14,12 @@ import { dropPreviewShapeClass } from '@/composables/diagramCanvas/diagramCanvas
 import type { MindMapBrainstormDragPreviewState } from '@/composables/diagramCanvas/useDiagramCanvasMindMapBrainstormDrop'
 import type { DropTarget } from '@/composables/editor/useBranchMoveDrag'
 import type { useBranchMoveDrag } from '@/composables/editor/useBranchMoveDrag'
+import {
+  NOVAK_CONCEPT_NODE_STYLE,
+  resolveConceptMapEdgeStrokeColor,
+  resolveConceptMapThemePalette,
+} from '@/config/novakConceptMapStyle'
 import type { MindGraphNode } from '@/types/vueflow'
-import { thinkingMapSolidThemeStroke } from '@/utils/thinkingMapConnectionStroke'
 
 type BranchMove = ReturnType<typeof useBranchMoveDrag>
 
@@ -28,13 +33,41 @@ const props = defineProps<{
   linkDragTargetNodeId: string | null
   showConceptLinkPreview: boolean
   linkPreviewShowArrow: boolean
+  linkPreviewNoLinkingPhrase?: boolean
   showLinkPreviewPill?: boolean
 }>()
 
 const diagramStore = useDiagramSession()
-const linkPreviewStroke = computed(
-  () => thinkingMapSolidThemeStroke(diagramStore.data?._mindmap_theme) ?? '#94a3b8'
+const { currentLanguage } = useLanguage()
+const linkPreviewStroke = computed(() =>
+  resolveConceptMapEdgeStrokeColor(diagramStore.data?._mindmap_theme)
 )
+const linkPreviewFill = computed(
+  () =>
+    resolveConceptMapThemePalette(diagramStore.data?._mindmap_theme)?.conceptBackgroundColor ??
+    NOVAK_CONCEPT_NODE_STYLE.backgroundColor ??
+    '#e9eefa'
+)
+const directLinkBadgeLabel = computed(() => {
+  if (currentLanguage.value === 'zh') return '直连（无连接词）'
+  if (currentLanguage.value === 'zh-tw') return '直連（無連接詞）'
+  return 'Direct link'
+})
+const directLinkBadgeWidth = computed(() =>
+  currentLanguage.value === 'zh' || currentLanguage.value === 'zh-tw' ? 108 : 74
+)
+const linkPreviewMidpoint = computed(() => {
+  const path = props.linkPreviewPath
+  if (!path) return null
+  const match = /^M\s*(-?[\d.]+)[,\s]+(-?[\d.]+)\s+L\s*(-?[\d.]+)[,\s]+(-?[\d.]+)/.exec(path)
+  if (!match) return null
+  const x1 = Number(match[1])
+  const y1 = Number(match[2])
+  const x2 = Number(match[3])
+  const y2 = Number(match[4])
+  if ([x1, y1, x2, y2].some((v) => !Number.isFinite(v))) return null
+  return { x: (x1 + x2) / 2, y: (y1 + y2) / 2 }
+})
 
 const dragState = computed(() => toValue(props.branchMove.state))
 
@@ -180,19 +213,50 @@ const dropTargetShapeClass = computed((): string => {
       fill="none"
       :stroke="linkPreviewStroke"
       stroke-width="2"
-      opacity="0.6"
+      :opacity="linkPreviewNoLinkingPhrase ? 0.85 : 0.6"
       :marker-end="linkPreviewShowArrow ? 'url(#concept-map-link-preview-arrow)' : undefined"
     />
+    <g
+      v-if="linkPreviewNoLinkingPhrase && linkPreviewMidpoint"
+      class="concept-map-direct-link-badge"
+      :transform="`translate(${linkPreviewMidpoint.x}, ${linkPreviewMidpoint.y - 16})`"
+    >
+      <rect
+        :x="-directLinkBadgeWidth / 2"
+        y="-11"
+        :width="directLinkBadgeWidth"
+        height="22"
+        rx="11"
+        ry="11"
+        fill="#ffffff"
+        :stroke="linkPreviewStroke"
+        stroke-width="1.2"
+        opacity="0.95"
+      />
+      <text
+        x="0"
+        y="4"
+        text-anchor="middle"
+        font-size="11"
+        font-weight="600"
+        :fill="linkPreviewStroke"
+      >
+        {{ directLinkBadgeLabel }}
+      </text>
+    </g>
     <rect
       v-if="showLinkPreviewPill !== false && !linkDragTargetNodeId"
       :x="linkDragCursor.x - 40"
       :y="linkDragCursor.y - 18"
       width="80"
       height="36"
-      rx="18"
-      ry="18"
+      rx="10"
+      ry="10"
+      :fill="linkPreviewFill"
+      :stroke="linkPreviewStroke"
+      stroke-width="2"
       class="concept-map-link-preview-pill"
-      opacity="0.6"
+      opacity="0.7"
     />
   </svg>
 </template>

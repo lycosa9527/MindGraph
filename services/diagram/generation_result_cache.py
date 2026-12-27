@@ -38,7 +38,7 @@ from services.utils.typing_helpers import redis_decode
 
 logger = logging.getLogger(__name__)
 
-CACHE_SCHEMA_VERSION = "v2"
+CACHE_SCHEMA_VERSION = "v3"
 STORE_FIELDS = (
     "spec",
     "diagram_type",

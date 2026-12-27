@@ -30,6 +30,10 @@ export interface GenerateGraphCompletePayload {
 export interface GenerateGraphProgressMetadata {
   topic?: string
   diagram_type?: string
+  message?: string
+  stage?: string
+  stage_index?: number
+  stage_total?: number
 }
 
 export interface GenerateGraphStreamCallbacks {
@@ -109,6 +113,10 @@ export async function consumeGenerateGraphStream(
             callbacks.onProgress?.({
               topic: typeof data.topic === 'string' ? data.topic : undefined,
               diagram_type: typeof data.diagram_type === 'string' ? data.diagram_type : undefined,
+              message: typeof data.message === 'string' ? data.message : undefined,
+              stage: typeof data.stage === 'string' ? data.stage : undefined,
+              stage_index: typeof data.stage_index === 'number' ? data.stage_index : undefined,
+              stage_total: typeof data.stage_total === 'number' ? data.stage_total : undefined,
             })
           }
           callbacks.onPhase?.(event)

@@ -11,6 +11,7 @@ import {
   AlignLeft,
   AlignRight,
   ChevronDown,
+  GitBranch,
   Image,
   Lightbulb,
   Minus,
@@ -24,11 +25,13 @@ import type {
   FloatingToolbarSize,
 } from '@/composables/canvasToolbar/useNodeFloatingToolbarPosition'
 import { useCollabGuestAiGate } from '@/composables/collab/useCollabGuestAiGate'
+import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useNodeExplainEditGate } from '@/composables/mindMap/nodeExplainEditGate'
 import { useCanvasNodeGenerateImage } from '@/composables/mindMap/useCanvasNodeGenerateImage'
+import { createBranchConceptFromLinkingPhrase } from '@/composables/novakConceptMap/useHanddrawnConceptMap'
 import { diagramPaintFontFamily, ensureDiagramCanvasFonts } from '@/fonts/diagramCanvasFonts'
 import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
 import { isMindMapSummaryNodeId } from '@/utils/mindMapSummary'
@@ -55,28 +58,38 @@ const emit = defineEmits<{
 
 const rootEl = ref<HTMLElement | null>(null)
 const diagramStore = useDiagramSession()
+const activeNode = computed(() => {
+  const nodeId = props.nodeId
+  if (!nodeId) return null
+  return diagramStore.data?.nodes?.find((item) => item.id === nodeId) ?? null
+})
+/** Novak concept-map linking phrase node: borderless text with branch-link affordance. */
+const isLinkingPhraseNode = computed(
+  () => diagramStore.type === 'concept_map' && activeNode.value?.type === 'linking_phrase'
+)
 /** Dimension / structure labels: text chrome only (no shape, fill, or border). */
-const isTextOnlyLabelNode = computed(() => {
-  const nodeId = props.nodeId
-  if (!nodeId) return false
-  const node = diagramStore.data?.nodes?.find((item) => item.id === nodeId)
-  return node?.type === 'label'
-})
-const hideNodeShape = computed(() => {
-  const nodeId = props.nodeId
-  if (!nodeId) return false
-  const node = diagramStore.data?.nodes?.find((item) => item.id === nodeId)
-  return node?.type === 'boundary' || node?.type === 'label'
-})
+const isTextOnlyLabelNode = computed(
+  () => activeNode.value?.type === 'label' || isLinkingPhraseNode.value
+)
+const hideNodeShape = computed(
+  () =>
+    activeNode.value?.type === 'boundary' ||
+    activeNode.value?.type === 'label' ||
+    isLinkingPhraseNode.value
+)
 const hideNodeFillAndBorder = computed(() => isTextOnlyLabelNode.value)
 const hideGenerateImage = computed(() => {
   const nodeId = props.nodeId
   if (!nodeId) return true
   if (isMindMapSummaryNodeId(nodeId)) return true
-  const node = diagramStore.data?.nodes?.find((item) => item.id === nodeId)
-  return node?.type === 'boundary' || node?.type === 'label'
+  return (
+    activeNode.value?.type === 'boundary' ||
+    activeNode.value?.type === 'label' ||
+    isLinkingPhraseNode.value
+  )
 })
 let sizeObserver: ResizeObserver | null = null
+let stopBranchPointerListen: (() => void) | null = null
 
 function publishSize(el: HTMLElement | null): void {
   if (!el) {
@@ -108,12 +121,32 @@ watch(
 )
 
 onUnmounted(() => {
+  stopBranchPointerListen?.()
+  stopBranchPointerListen = null
   sizeObserver?.disconnect()
   sizeObserver = null
   emit('sizeChange', null)
 })
 
-const { t } = useLanguage()
+const { t, currentLanguage } = useLanguage()
+const branchLinkCopy = computed(() => {
+  if (currentLanguage.value === 'zh') {
+    return {
+      label: '分支连线',
+      title: '点击新建分支节点，或按住拖拽连向已有节点/空白处',
+    }
+  }
+  if (currentLanguage.value === 'zh-tw') {
+    return {
+      label: '分支連線',
+      title: '點擊新建分支節點，或按住拖曳連向已有節點/空白處',
+    }
+  }
+  return {
+    label: 'Branch link',
+    title: 'Click to add a branch concept, or drag to connect to a node/blank space',
+  }
+})
 const { showCanvasAiFeatures } = useLearningAiGate()
 const { aiBlockedByCollab, notifyCollabGuestAiBlocked } = useCollabGuestAiGate()
 const { locked: explainLockedUntilConfirm } = useNodeExplainEditGate()
@@ -179,8 +212,65 @@ watch(hideNodeFillAndBorder, (hide) => {
 })
 
 const aiSubgraphVisible = computed(
-  () => showCanvasAiFeatures.value && props.showAiSubgraph === true
+  () => showCanvasAiFeatures.value && props.showAiSubgraph === true && !isLinkingPhraseNode.value
 )
+
+function onLinkingPhraseBranchPointerDown(event: PointerEvent): void {
+  if (event.button !== 0 || !event.isPrimary) return
+  const sourceId = props.nodeId
+  if (!sourceId || !isLinkingPhraseNode.value) return
+  event.preventDefault()
+  event.stopPropagation()
+
+  const startX = event.clientX
+  const startY = event.clientY
+  const pointerId = event.pointerId
+  let dragStarted = false
+
+  const cleanup = () => {
+    window.removeEventListener('pointermove', onMove, true)
+    window.removeEventListener('pointerup', onUp, true)
+    window.removeEventListener('pointercancel', onCancel, true)
+    if (stopBranchPointerListen === cleanup) {
+      stopBranchPointerListen = null
+    }
+  }
+
+  stopBranchPointerListen?.()
+  stopBranchPointerListen = cleanup
+
+  const onMove = (moveEvent: PointerEvent) => {
+    if (moveEvent.pointerId !== pointerId || dragStarted) return
+    const dist = Math.hypot(moveEvent.clientX - startX, moveEvent.clientY - startY)
+    if (dist < 5) return
+    dragStarted = true
+    cleanup()
+    eventBus.emit('concept_map:link_handle_pointer_start', {
+      pointerId,
+      clientX: moveEvent.clientX,
+      clientY: moveEvent.clientY,
+      ctrlKey: moveEvent.ctrlKey,
+      sourceId,
+    })
+  }
+
+  const onUp = (upEvent: PointerEvent) => {
+    if (upEvent.pointerId !== pointerId) return
+    cleanup()
+    if (!dragStarted) {
+      createBranchConceptFromLinkingPhrase(diagramStore, sourceId, t('diagram.defaultNewConcept'))
+    }
+  }
+
+  const onCancel = (cancelEvent: PointerEvent) => {
+    if (cancelEvent.pointerId !== pointerId) return
+    cleanup()
+  }
+
+  window.addEventListener('pointermove', onMove, true)
+  window.addEventListener('pointerup', onUp, true)
+  window.addEventListener('pointercancel', onCancel, true)
+}
 
 function onAiSubgraphClick(): void {
   if (guestAiDisabled.value) {
@@ -284,6 +374,28 @@ const typographyPointer = createToolbarPointerAction()
       @click.stop
     >
       <div class="node-floating-toolbar__inner">
+        <!-- Branch link trigger for concept-map linking phrases (drag to connect or click to fork) -->
+        <button
+          v-if="isLinkingPhraseNode"
+          type="button"
+          class="nft-btn nft-btn--branch-link"
+          data-testid="linking-phrase-branch-link-btn"
+          :title="branchLinkCopy.title"
+          :aria-label="branchLinkCopy.label"
+          @pointerdown="onLinkingPhraseBranchPointerDown"
+        >
+          <GitBranch
+            class="nft-icon"
+            :stroke-width="1.9"
+          />
+          <span class="nft-branch-link-label">{{ branchLinkCopy.label }}</span>
+        </button>
+
+        <span
+          v-if="isLinkingPhraseNode"
+          class="nft-divider"
+        />
+
         <!-- AI subgraph generation (branch / child nodes only; hidden on central topic) -->
         <button
           v-if="aiSubgraphVisible"
@@ -811,6 +923,30 @@ const typographyPointer = createToolbarPointerAction()
 .nft-btn--image-blocked {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.nft-btn--branch-link {
+  gap: 5px;
+  padding: 0 9px;
+  color: #3b5bdb;
+  background: rgba(59, 91, 219, 0.08);
+  cursor: grab;
+  user-select: none;
+}
+
+.nft-btn--branch-link:hover {
+  background: rgba(59, 91, 219, 0.15);
+  color: #364fc7;
+}
+
+.nft-btn--branch-link:active {
+  cursor: grabbing;
+}
+
+.nft-branch-link-label {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .nft-btn--image-busy .nft-icon--image {

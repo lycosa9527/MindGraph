@@ -52,10 +52,6 @@ export function validateAutoCompleteRules(
     return { valid: false, reason: 'no_diagram_data' }
   }
 
-  if (input.diagramType === 'concept_map') {
-    return { valid: false, reason: 'concept_map_realtime' }
-  }
-
   if (input.diagramType === 'double_bubble_map') {
     if (!input.doubleBubbleLeftValid || !input.doubleBubbleRightValid) {
       return { valid: false, reason: 'double_bubble_need_both_topics' }

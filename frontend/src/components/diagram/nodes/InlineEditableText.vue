@@ -45,7 +45,9 @@ import {
 } from '@/composables/training/trainingDragKnock'
 import { type NodeTextEditLine, nodeTextEditLine } from '@/diagramBilingual/nodeTextEditLine'
 import {
+  getConceptMapFocusQuestionPrefix,
   isNodeDisplayPlaceholderLabel,
+  resolveConceptMapFocusQuestionLocale,
   shouldReplaceLabelWithMathInsert,
   stripConceptMapFocusQuestionPrefix,
 } from '@/stores/diagram/diagramDefaultLabels'
@@ -164,7 +166,7 @@ const collabCanvas = inject<{ isNodeLockedByOther?: (nodeId: string) => boolean 
   undefined
 )
 const notifyCollab = useNotifications()
-const { t } = useLanguage()
+const { t, currentLanguage } = useLanguage()
 const diagramStore = useDiagramSession()
 const learningSheetBlanked = computed(
   () => diagramStore.isLearningSheet && diagramStore.isNodeBlankedForLearningSheet(props.nodeId)
@@ -522,15 +524,17 @@ function updateInputWidth(): void {
     // Measure the text width
     const textWidth = measureRef.value.offsetWidth || measureRef.value.scrollWidth
 
-    // Get maxWidth constraint
-    const maxWidthPx = parseInt(props.maxWidth) || 200
+    // Get maxWidth constraint (supports plain px and CSS min(590px, 94vw) expressions)
+    const pxMatch = /(\d+(?:\.\d+)?)px/.exec(props.maxWidth)
+    const maxWidthPx = pxMatch ? parseFloat(pxMatch[1]) : parseInt(props.maxWidth, 10) || 200
 
     // Calculate width: use measured width, but respect maxWidth
     // Add some padding (8px) to prevent text from touching edges
     const calculatedWidth = Math.min(textWidth + 8, maxWidthPx)
 
     // Ensure minimum width
-    const finalWidth = Math.max(calculatedWidth, 40)
+    const minWidthPx = props.focusQuestionEditableSplit ? 56 : 40
+    const finalWidth = Math.max(calculatedWidth, minWidthPx)
 
     inputWidth.value = `${finalWidth}px`
 
@@ -581,6 +585,14 @@ watch(
 )
 
 const isFocusQuestionSplitMode = computed(() => props.focusQuestionEditableSplit != null)
+const liveFocusQuestionPrefix = computed(() => {
+  const split = props.focusQuestionEditableSplit
+  if (!split) return ''
+  const trimmed = editBody.value.trim()
+  if (!trimmed) return split.prefix
+  const resolvedLang = resolveConceptMapFocusQuestionLocale(trimmed, currentLanguage.value)
+  return getConceptMapFocusQuestionPrefix(resolvedLang)
+})
 
 const shouldPreventWrap = computed(() => {
   if (props.noWrap || props.truncate) return false
@@ -655,7 +667,11 @@ const { richHtml: displayMarkdownHtml, needsRichMarkdown } = useDiagramNodeMarkd
 // Computed styles - textDecoration must be explicit (CSS does not inherit to input/textarea)
 const inputStyle = computed(() => ({
   maxWidth: props.maxWidth,
-  width: stretchesToFillWidth.value ? '100%' : undefined,
+  width: stretchesToFillWidth.value
+    ? '100%'
+    : isFocusQuestionSplitMode.value
+      ? inputWidth.value || '56px'
+      : undefined,
   textAlign: props.textAlign,
   ...diagramTextDecorationStyle(props.textDecoration),
   ...(props.autoWrap && editLockedMinHeightPx.value != null
@@ -666,7 +682,11 @@ const inputStyle = computed(() => ({
 // Computed wrapper style for right-aligned text
 const wrapperStyle = computed(() => {
   const baseStyle: Record<string, string> = {
-    width: stretchesToFillWidth.value ? '100%' : inputWidth.value || 'auto',
+    width: stretchesToFillWidth.value
+      ? '100%'
+      : isFocusQuestionSplitMode.value
+        ? 'auto'
+        : inputWidth.value || 'auto',
   }
   if (props.textAlign === 'right') {
     baseStyle.marginLeft = 'auto'
@@ -892,8 +912,20 @@ function saveEdit(source = 'saveEdit'): void {
   if (props.focusQuestionEditableSplit) {
     const { prefix, defaultSuffix } = props.focusQuestionEditableSplit
     const trimmed = editBody.value.trim()
+    if (trimmed === '' && stripConceptMapFocusQuestionPrefix(originalComposed.value) === '') {
+      localIsEditing.value = false
+      clearEditLock()
+      eventBus.emit('node_editor:closed', { nodeId: props.nodeId })
+      emit('close')
+      return
+    }
     const bodyPart = trimmed === '' ? defaultSuffix : trimmed
-    let finalText = prefix + bodyPart
+    const resolvedPrefix = trimmed
+      ? getConceptMapFocusQuestionPrefix(
+          resolveConceptMapFocusQuestionLocale(trimmed, currentLanguage.value)
+        )
+      : prefix
+    let finalText = resolvedPrefix + bodyPart
     if (finalText.length < props.minLength) {
       editBody.value = stripConceptMapFocusQuestionPrefix(originalComposed.value)
       localIsEditing.value = false
@@ -1513,7 +1545,9 @@ onUnmounted(() => {
       {{
         autoWrap
           ? measureSample
-          : (focusQuestionEditableSplit && localIsEditing ? editBody : editText) || 'M'
+          : (focusQuestionEditableSplit && localIsEditing
+              ? editBody || focusQuestionEditableSplit.defaultSuffix
+              : editText) || 'M'
       }}
     </span>
 
@@ -1538,7 +1572,7 @@ onUnmounted(() => {
         <span
           class="inline-edit-focus-question-prefix"
           aria-hidden="true"
-          >{{ focusQuestionEditableSplit.prefix }}</span
+          >{{ liveFocusQuestionPrefix || focusQuestionEditableSplit.prefix }}</span
         >
         <input
           :id="fieldHtmlId"
@@ -1673,9 +1707,14 @@ onUnmounted(() => {
         <span
           class="inline-edit-focus-question-prefix"
           aria-hidden="true"
-          >{{ focusQuestionEditableSplit.prefix }}</span
+          >{{
+            focusQuestionEditableSplit.body
+              ? focusQuestionEditableSplit.prefix
+              : focusQuestionEditableSplit.prefix.replace(/[：:]\s*$/, '')
+          }}</span
         >
         <span
+          v-if="focusQuestionEditableSplit.body"
           :class="
             focusQuestionEditableSplit.body === focusQuestionEditableSplit.defaultSuffix
               ? 'inline-edit-muted-suffix'
@@ -1886,7 +1925,7 @@ onUnmounted(() => {
 .inline-edit-container--focus-question {
   display: inline-flex;
   flex-direction: row;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 2px;
@@ -1927,6 +1966,11 @@ onUnmounted(() => {
 .inline-edit-input::selection {
   background: var(--mg-primary, #3b82f6);
   color: white;
+}
+
+.inline-edit-container--focus-question .inline-edit-input::placeholder {
+  color: currentColor;
+  opacity: 0.65;
 }
 
 .inline-edit-input:focus {

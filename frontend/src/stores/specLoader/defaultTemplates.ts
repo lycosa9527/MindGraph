@@ -8,8 +8,9 @@ import { isLocaleLoaded } from '@/i18n'
 import type { LocaleCode } from '@/i18n/locales'
 import { matchedPromptLanguageForUiLocale } from '@/i18n/locales'
 import { translateForUiLocale } from '@/i18n/translateForUiLocale'
-import { getConceptMapFocusQuestionDefault } from '@/stores/diagram/diagramDefaultLabels'
 import type { DiagramType } from '@/types'
+
+import { buildNovakConceptMapDefaultTemplate } from './novakConceptMapDefaultTemplate'
 
 function lt(key: string, lang: LocaleCode, params?: Record<string, unknown>): string {
   return translateForUiLocale(key, lang, params)
@@ -20,8 +21,6 @@ function range(count: number, key: string, lang: LocaleCode): string[] {
 }
 
 function templatesForLocale(lang: LocaleCode): Record<string, Record<string, unknown>> {
-  const fq = getConceptMapFocusQuestionDefault(lang)
-
   return {
     circle_map: {
       topic: lt('diagram.defaults.topic', lang),
@@ -122,12 +121,7 @@ function templatesForLocale(lang: LocaleCode): Record<string, Record<string, unk
         })),
       })),
     },
-    concept_map: {
-      topic: fq,
-      concepts: [],
-      relationships: [],
-      focus_question: fq,
-    },
+    concept_map: buildNovakConceptMapDefaultTemplate(lang),
   }
 }
 

@@ -1,7 +1,6 @@
 /**
  * Mind-map AI generate — 专业程度 instructions, not classic 学段.
  */
-import { openConceptMapBrainstorm } from '@/composables/aiBrainstorm/openConceptMapBrainstorm'
 import { useCollabGuestAiGate } from '@/composables/collab/useCollabGuestAiGate'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
@@ -12,6 +11,7 @@ import {
   mergeMindMapAudienceInstructions,
   resolveMindMapAudienceInstructions,
 } from '@/composables/mindMap/audience/aiContentLevelInstructions'
+import { openNovakConceptMapGenerateModal } from '@/composables/novakConceptMap/useNovakConceptMapGenerate'
 import { useAiContentLevelStore } from '@/stores'
 import { useAuthStore } from '@/stores/auth'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
@@ -35,7 +35,7 @@ export function useMindMapAudienceGenerate() {
     isLearningSheet?: boolean
   }): Promise<void> {
     if (diagramStore.type === 'concept_map') {
-      openConceptMapBrainstorm()
+      openNovakConceptMapGenerateModal()
       return
     }
     if (!authStore.isAuthenticated) {

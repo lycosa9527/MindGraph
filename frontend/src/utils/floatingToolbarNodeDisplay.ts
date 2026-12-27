@@ -56,15 +56,15 @@ function toolbarFontWeight(
 }
 
 const CONCEPT_TOPIC_FALLBACK = {
-  backgroundColor: '#e3f2fd',
-  textColor: '#000000',
-  borderColor: '#35506b',
+  backgroundColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicBackgroundColor,
+  textColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicTextColor,
+  borderColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicBorderColor,
 } as const
 
 const CONCEPT_NODE_FALLBACK = {
-  backgroundColor: '#e3f2fd',
-  textColor: '#333333',
-  borderColor: '#4e79a7',
+  backgroundColor: '#e9eefa',
+  textColor: '#2a3d66',
+  borderColor: '#4A72D4',
 } as const
 
 function isTopicRole(node: DisplayNode): boolean {

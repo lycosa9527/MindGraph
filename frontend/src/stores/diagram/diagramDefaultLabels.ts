@@ -464,6 +464,13 @@ export function getConceptMapFocusQuestionPrefix(lang: LocaleCode): string {
   return conceptT('diagram.conceptMap.focusQuestionPrefix', lang)
 }
 
+/** Bare focus-question heading with no colon or body (e.g. "焦点问题" / "Focus question"). */
+export function getConceptMapFocusQuestionEmptyLabel(lang: LocaleCode): string {
+  return getConceptMapFocusQuestionPrefix(lang)
+    .replace(/[：:]\s*$/, '')
+    .trim()
+}
+
 export function getConceptMapFocusQuestionSuffix(lang: LocaleCode): string {
   return conceptT('diagram.conceptMap.focusQuestionSuffix', lang)
 }
@@ -527,31 +534,81 @@ registerLocaleLabelCacheInvalidator(invalidateDiagramDefaultLabelCaches)
 
 export function stripConceptMapFocusQuestionPrefix(raw: string): string {
   const trimmed = raw.trim()
+  const lowerTrimmed = trimmed.toLowerCase()
   for (const loc of UI_LOCALE_CODES) {
     const prefix = getConceptMapFocusQuestionPrefix(loc)
+    if (prefix && trimmed.startsWith(prefix)) {
+      return trimmed.slice(prefix.length).trim()
+    }
+    const bare = prefix.replace(/[：:]\s*$/, '').trim()
+    if (bare && lowerTrimmed === bare.toLowerCase()) {
+      return ''
+    }
+  }
+  const FALLBACK_PREFIXES = ['焦点问题：', '焦点问题:', '焦點問題：', '焦點問題:']
+  for (const prefix of FALLBACK_PREFIXES) {
     if (trimmed.startsWith(prefix)) {
       return trimmed.slice(prefix.length).trim()
     }
   }
-  const ZH_SC_PREFIX_ASCII = '焦点问题:'
-  if (trimmed.startsWith(ZH_SC_PREFIX_ASCII)) {
-    return trimmed.slice(ZH_SC_PREFIX_ASCII.length).trim()
+  if (trimmed === '焦点问题' || trimmed === '焦點問題') {
+    return ''
+  }
+  const enPrefixMatch = /^focus\s+question(?:\s*[:：]\s*|$)/i.exec(trimmed)
+  if (enPrefixMatch) {
+    return trimmed.slice(enPrefixMatch[0].length).trim()
   }
   return trimmed
 }
 
+const FOCUS_QUESTION_CJK_RE = /[\u4e00-\u9fff\u3400-\u4dbf]/
+const FOCUS_QUESTION_LATIN_RE = /[A-Za-z]/
+
+/**
+ * Resolves the effective display/save locale for a concept-map focus question banner:
+ * - CJK body -> Chinese prefix (preserving Simplified vs Traditional UI choice)
+ * - English-only Latin body -> 'en' ('Focus question: ')
+ * - Empty body -> respects explicit English prefix or diagram content language hint, else uiLang
+ */
+export function resolveConceptMapFocusQuestionLocale(
+  fullLabel: string,
+  uiLang: LocaleCode,
+  contentLangHint?: string | null
+): LocaleCode {
+  const trimmed = fullLabel.trim()
+  const body = stripConceptMapFocusQuestionPrefix(trimmed).trim()
+  if (body) {
+    if (FOCUS_QUESTION_CJK_RE.test(body)) {
+      return uiLang === 'zh-tw' ? 'zh-tw' : 'zh'
+    }
+    if (FOCUS_QUESTION_LATIN_RE.test(body)) {
+      return 'en'
+    }
+  }
+  if (/^focus\s+question(?:\s*[:：]|$)/i.test(trimmed)) {
+    return 'en'
+  }
+  const normalizedHint = (contentLangHint ?? '').trim().toLowerCase()
+  if (normalizedHint === 'en' || normalizedHint.startsWith('en-')) {
+    return 'en'
+  }
+  return uiLang
+}
+
 /**
  * Splits a stored focus-question label into a fixed i18n prefix, editable body (any prior locale
- * prefix is stripped), and the placeholder suffix for the current UI language.
+ * prefix is stripped), and the placeholder suffix for the resolved focus-question language.
  */
 export function getConceptMapFocusQuestionEditableSplit(
   fullLabel: string,
-  uiLang: LocaleCode
+  uiLang: LocaleCode,
+  contentLangHint?: string | null
 ): { prefix: string; body: string; defaultSuffix: string } {
+  const effectiveLang = resolveConceptMapFocusQuestionLocale(fullLabel, uiLang, contentLangHint)
   return {
-    prefix: getConceptMapFocusQuestionPrefix(uiLang),
+    prefix: getConceptMapFocusQuestionPrefix(effectiveLang),
     body: stripConceptMapFocusQuestionPrefix(fullLabel),
-    defaultSuffix: getConceptMapFocusQuestionSuffix(uiLang),
+    defaultSuffix: getConceptMapFocusQuestionSuffix(effectiveLang),
   }
 }
 

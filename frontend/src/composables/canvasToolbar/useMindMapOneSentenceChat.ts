@@ -2,7 +2,7 @@
  * One-sentence panel chat wiring — thin view layer over ``useOneSentenceStore``.
  * First message → prompt-to-diagram; follow-ups → Kitty text (tracked requests).
  */
-import { computed, inject, nextTick, onMounted, onUnmounted, watch } from 'vue'
+import { computed, inject, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { storeToRefs } from 'pinia'
@@ -63,7 +63,10 @@ import {
   useKittySessionManager,
 } from '@/composables/kitty/useKittySessionManager'
 import { useKittyUserMobileActive } from '@/composables/kitty/useKittyUserMobileActive'
+import { useOrgCustomLlm } from '@/composables/llm/useOrgCustomLlm'
 import { useMindMapAudienceGenerate } from '@/composables/mindMap/audience/useMindMapAudienceGenerate'
+import { executeNovakConceptMapChatEdit } from '@/composables/novakConceptMap/useNovakConceptMapChatEdit'
+import { conceptMapOneSentenceWelcome } from '@/config/conceptMapOneSentenceSuggestions'
 import { isDiagramTypeComingSoon } from '@/config/diagramAvailability'
 import {
   type OneSentenceClarifyChoice,
@@ -97,9 +100,11 @@ export function useMindMapOneSentenceChat() {
   const featureFlagsStore = useFeatureFlagsStore()
   const oneSentence = useOneSentenceStore()
   const { isAIGenerating, handleMindMapAiGenerate } = useMindMapAudienceGenerate()
+  const { customLlmEnabled } = useOrgCustomLlm()
   const { aiBlockedByCollab, notifyCollabGuestAiBlocked, guardCollabGuestAi } =
     useCollabGuestAiGate()
   const bus = useEventBus(PANEL_OWNER)
+  const novakChatBusy = ref(false)
 
   const {
     draft,
@@ -157,6 +162,7 @@ export function useMindMapOneSentenceChat() {
       !oneSentence.sessionReady ||
       isWaitingForFirstResult.value ||
       connecting.value ||
+      novakChatBusy.value ||
       aiBlockedByCollab.value ||
       mobileKittyOwnsEditInput.value
   )
@@ -328,7 +334,7 @@ export function useMindMapOneSentenceChat() {
 
   kitty.registerDiagramContextBuilder(buildKittyContext)
 
-  const kittyAgentState = computed(() => kitty.state.value)
+  const kittyAgentState = computed(() => (novakChatBusy.value ? 'thinking' : kitty.state.value))
 
   function handleGenerateFailure(error?: string): void {
     if (!pendingGenerateReply) return
@@ -530,6 +536,65 @@ export function useMindMapOneSentenceChat() {
     void flushQueuedAfterGeneration()
   }
 
+  async function runNovakConceptMapEditFlow(text: string, requestId: string): Promise<boolean> {
+    if (!authStore.isAuthenticated) {
+      const msg = String(t('notification.signInToUse'))
+      replyState.showFinalReply(msg, undefined, requestId)
+      oneSentence.markRequestFailed(requestId, 'auth_required')
+      return false
+    }
+
+    const recentHistory = messages.value
+      .filter((row) => !row.thinking && row.requestId !== requestId)
+      .slice(-6)
+      .map((row) => ({
+        role: row.role === 'user' ? 'user' : 'assistant',
+        content: row.text,
+      }))
+
+    void persistEditUserTurn(text, requestId)
+    replyState.resetForNewTurn()
+    replyState.showProgressReply(t('canvas.kittyAnchor.thinking'))
+    novakChatBusy.value = true
+
+    try {
+      const outcome = await executeNovakConceptMapChatEdit({
+        instruction: text,
+        diagramStore,
+        history: recentHistory,
+        language: promptLanguage.value || (isZh.value ? 'zh' : 'en'),
+        canvasModelChoice: llmResultsStore.canvasModelChoice ?? 'express',
+        customLlmEnabled: customLlmEnabled.value,
+        diagramId: savedDiagramsStore.activeDiagramId,
+      })
+
+      replyState.showFinalReply(
+        outcome.reply,
+        outcome.clarifyChoices.length ? outcome.clarifyChoices : undefined,
+        requestId
+      )
+      if (outcome.ok) {
+        oneSentence.markRequestDone(requestId)
+        void persistKittyUiTurn(outcome.reply, requestId, 'done', 'novak_chat_edit')
+      } else {
+        oneSentence.markRequestFailed(requestId, 'novak_chat_edit_failed')
+        void persistKittyUiTurn(outcome.reply, requestId, 'failed', 'novak_chat_edit_failed')
+      }
+      return outcome.ok
+    } catch (error) {
+      const fallback =
+        error instanceof Error && error.message.trim()
+          ? error.message.trim()
+          : t('canvas.mindMapOneSentence.kittyEditFailed')
+      replyState.showFinalReply(fallback, undefined, requestId)
+      oneSentence.markRequestFailed(requestId, 'novak_chat_edit_error')
+      void persistKittyUiTurn(fallback, requestId, 'failed', 'novak_chat_edit_failed')
+      return false
+    } finally {
+      novakChatBusy.value = false
+    }
+  }
+
   async function sendDraft(options?: {
     requestId?: string
     utteranceId?: string
@@ -542,6 +607,13 @@ export function useMindMapOneSentenceChat() {
 
     oneSentence.setDraft('')
     replyState.consumeOpenChoices()
+
+    if (diagramStore.type === 'concept_map') {
+      oneSentence.setPhase('edit')
+      const req = oneSentence.registerUserRequest(text, 'inflight', options?.requestId)
+      await runNovakConceptMapEditFlow(text, req.requestId)
+      return
+    }
 
     const useEditFlow = shouldUseOneSentenceEditFlow(
       diagramStore,
@@ -579,7 +651,7 @@ export function useMindMapOneSentenceChat() {
     if (isInputBlocked.value || !guardCollabGuestAi()) {
       return
     }
-    oneSentence.setDraft(String(choice.index))
+    oneSentence.setDraft(diagramStore.type === 'concept_map' ? choice.label : String(choice.index))
     await sendDraft({ source: 'clarify_choice' })
   }
 
@@ -743,7 +815,10 @@ export function useMindMapOneSentenceChat() {
       // Same-scope refresh with a local welcome only keeps the thread (avoid re-seed flicker).
       oneSentence.resetChatUiForWelcome()
       replyState.resetForNewTurn()
-      if (
+      if (diagramStore.type === 'concept_map') {
+        oneSentence.setPhase('edit')
+        pushKittyMessage(conceptMapOneSentenceWelcome(isZh.value))
+      } else if (
         shouldUseOneSentenceEditFlow(diagramStore, savedDiagramsStore, llmResultsStore, phase.value)
       ) {
         oneSentence.setPhase('edit')

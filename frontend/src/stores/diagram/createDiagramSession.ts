@@ -400,6 +400,7 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
     updateConnectionArrowheadsForNode,
     toggleConnectionArrowhead,
     updateConnectionChrome,
+    updateConceptMapConnectionCurveOffset,
   } = connectionSlice
   ctx.addConnection = addConnection
 
@@ -625,6 +626,7 @@ export function createDiagramSession(options: CreateDiagramSessionOptions = {}) 
     addConnection,
     updateConnectionLabel,
     updateConnectionChrome,
+    updateConceptMapConnectionCurveOffset,
     removeConceptMapConnection,
     toggleConnectionArrowhead,
     updateConnectionArrowheadsForNode,

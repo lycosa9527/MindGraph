@@ -5,6 +5,7 @@ import {
   type CanvasWorksheetTextOptions,
   hasActiveWorksheetHeader,
 } from '@/config/canvasWorksheetText'
+import { buildMatchedFontEmbedCss } from '@/utils/conceptMapExportFonts'
 import { loadHtmlToImageModule } from '@/utils/diagramExportHtmlToImage'
 import {
   type DiagramRasterCapture,
@@ -124,7 +125,8 @@ export function buildWorksheetHeaderElement(
 export async function captureWorksheetHeader(
   topicName: string,
   options: CanvasWorksheetTextOptions,
-  labels: WorksheetHeaderLabels
+  labels: WorksheetHeaderLabels,
+  captureConfig?: { useMatchedFontCache?: boolean; uiLanguage?: string }
 ): Promise<DiagramRasterCapture | null> {
   const element = buildWorksheetHeaderElement(topicName, options, labels)
   if (!element) return null
@@ -140,7 +142,13 @@ export async function captureWorksheetHeader(
   try {
     // Force layout before rasterizing.
     void element.offsetWidth
-    const captureOptions = worksheetHeaderCaptureOptions()
+    const fontEmbedCSS = captureConfig?.useMatchedFontCache
+      ? await buildMatchedFontEmbedCss(element, { uiLanguage: captureConfig.uiLanguage })
+      : undefined
+    const captureOptions: HtmlToImageOptions = {
+      ...worksheetHeaderCaptureOptions(),
+      ...(fontEmbedCSS !== undefined ? { fontEmbedCSS } : {}),
+    }
     const { toSvg } = await loadHtmlToImageModule()
     const svgDataUrl = await toSvg(element, captureOptions)
     const canvas = await rasterizeExportSvgDataUrl(

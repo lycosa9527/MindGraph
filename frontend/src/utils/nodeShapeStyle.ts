@@ -36,7 +36,7 @@ export function defaultDisplayedNodeShape(
   diagramType: string | null | undefined,
   nodeType: string | undefined
 ): NodeShape | null {
-  if (nodeType === 'label' || nodeType === 'boundary') return null
+  if (nodeType === 'label' || nodeType === 'boundary' || nodeType === 'linking_phrase') return null
   switch (diagramType) {
     case 'circle_map':
     case 'bubble_map':
@@ -44,8 +44,9 @@ export function defaultDisplayedNodeShape(
     case 'brace_map':
     case 'flow_map':
     case 'multi_flow_map':
-    case 'concept_map':
       return 'oval'
+    case 'concept_map':
+      return 'rounded'
     case 'tree_map':
       return nodeType === 'topic' ? 'oval' : 'rounded'
     case 'bridge_map':

@@ -30,6 +30,11 @@ _LLM_ERROR_KEYS = frozenset({"error", "message", "detail", "_error"})
 
 
 def _infer_diagram_type(spec: Dict[str, Any]) -> Optional[str]:
+    if isinstance(spec.get("nodes"), list) and isinstance(spec.get("connections"), list):
+        explicit = spec.get("type")
+        if isinstance(explicit, str) and explicit.strip():
+            return explicit.strip()
+        return "concept_map"
     keys = frozenset(spec.keys())
     for diagram_type, required in _SPEC_SIGNATURES:
         if required <= keys:
@@ -202,9 +207,17 @@ def coerce_prompt_to_diagram_spec(spec: Any, diagram_type: str = "") -> Dict[str
     """Coerce LLM label fields to strings so Vue Flow ``.trim`` never sees numbers/objects.
 
     Safe to call on nested children dicts (``diagram_type`` may be empty).
+    Canvas Persist Specs (``nodes[]`` + ``connections[]``) are passed through verbatim
+    with only top-level scalar metadata strings coerced.
     """
     if not isinstance(spec, dict):
         return {}
+    if isinstance(spec.get("nodes"), list) and isinstance(spec.get("connections"), list):
+        out_canvas = dict(spec)
+        for key in ("topic", "focus_question", "title"):
+            if key in out_canvas:
+                out_canvas[key] = _coerce_label_value(out_canvas.get(key))
+        return out_canvas
     out = dict(spec)
     for key in list(out.keys()):
         if key in ("left", "right"):

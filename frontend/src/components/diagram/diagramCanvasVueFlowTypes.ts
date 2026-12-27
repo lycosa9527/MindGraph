@@ -19,6 +19,7 @@ import ConceptNode from './nodes/ConceptNode.vue'
 import FlowNode from './nodes/FlowNode.vue'
 import FlowSubstepNode from './nodes/FlowSubstepNode.vue'
 import LabelNode from './nodes/LabelNode.vue'
+import LinkingPhraseNode from './nodes/LinkingPhraseNode.vue'
 import TopicNode from './nodes/TopicNode.vue'
 
 export const diagramCanvasNodeTypes = {
@@ -34,6 +35,7 @@ export const diagramCanvasNodeTypes = {
   summary: markRaw(BranchNode),
   circle: markRaw(CircleNode),
   concept: markRaw(ConceptNode),
+  linking_phrase: markRaw(LinkingPhraseNode),
   tree: markRaw(BranchNode),
   bridge: markRaw(BranchNode),
 }

@@ -1,12 +1,12 @@
 import { computed } from 'vue'
 
-import { openConceptMapBrainstorm } from '@/composables/aiBrainstorm/openConceptMapBrainstorm'
 import { useCollabGuestAiGate } from '@/composables/collab/useCollabGuestAiGate'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { useAutoComplete } from '@/composables/editor/useAutoComplete'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
+import { openNovakConceptMapGenerateModal } from '@/composables/novakConceptMap/useNovakConceptMapGenerate'
 import {
   buildEducationStageInstructions,
   isEducationStage,
@@ -39,7 +39,7 @@ export function useCanvasToolbarApps() {
     isLearningSheet?: boolean
   }) {
     if (diagramStore.type === 'concept_map') {
-      openConceptMapBrainstorm()
+      openNovakConceptMapGenerateModal()
       return
     }
     if (!authStore.isAuthenticated) {
@@ -79,7 +79,7 @@ export function useCanvasToolbarApps() {
   }
 
   function handleConceptGeneration() {
-    openConceptMapBrainstorm()
+    openNovakConceptMapGenerateModal()
   }
 
   return {
