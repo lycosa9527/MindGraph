@@ -25,6 +25,7 @@ import {
 } from '@/utils/bridgeMapIdentity'
 import { takeBubbleMapStableId } from '@/utils/bubbleMapIdentity'
 import { takeCircleMapStableId } from '@/utils/circleMapIdentity'
+import { conceptMapRelationshipRows, isConceptMapLinkingPhrase } from '@/utils/conceptMapPersist'
 import {
   isFlowMapStepNode,
   readFlowStepIndex,
@@ -109,7 +110,7 @@ export function resolveVoiceNodeId(
       if (prefix === 'right' || prefix === 'right_difference') candidates.push(`right-diff-${idx}`)
       break
     case 'concept_map':
-      if (prefix === 'concept') candidates.push(`concept-${idx}`)
+      if (prefix === 'concept') candidates.push(`concept-${idx}`, `c${idx}`)
       break
     default:
       break
@@ -157,6 +158,7 @@ function conceptNodeIdByText(
   const hit = nodes.find(
     (n) =>
       !excludeIds.has(n.id) &&
+      !isConceptMapLinkingPhrase(n) &&
       (n.text?.trim().toLowerCase() === t0 ||
         (typeof n.data?.label === 'string' && n.data.label.trim().toLowerCase() === t0))
   )
@@ -223,15 +225,6 @@ function voiceFlowMapDefaultSubsteps(
     diagramInsertLabel(languages, 'canvas.toolbar.substepDefault1', { n: stepNum }),
     diagramInsertLabel(languages, 'canvas.toolbar.substepDefault2', { n: stepNum }),
   ]
-}
-
-function nextConceptMapFreeNumericId(nodes: DiagramNode[]): number {
-  let max = -1
-  for (const n of nodes) {
-    const m = /^concept-(\d+)$/.exec(n.id)
-    if (m) max = Math.max(max, parseInt(m[1], 10))
-  }
-  return max + 1
 }
 
 function voiceAddBridgeMapAnalogyPair(
@@ -510,14 +503,15 @@ export function applyVoiceDiagramAddNodes(
         const sourceId = conceptNodeIdByText(store.data.nodes, fromL, exclude)
         if (sourceId) exclude.add(sourceId)
         const targetId = conceptNodeIdByText(store.data.nodes, toL, exclude)
-        if (sourceId && targetId && store.addConnection(sourceId, targetId, edgeLabel)) {
+        const relLabel =
+          edgeLabel.trim() || String(i18n.global.t('canvas.diagram.relationshipPlaceholder'))
+        if (sourceId && targetId && store.addConnection(sourceId, targetId, relLabel)) {
           count++
           store.pushHistory('Add relationship')
         }
       } else if (conceptLabel) {
-        const n = nextConceptMapFreeNumericId(store.data.nodes)
         store.addNode({
-          id: `concept-${n}`,
+          id: '',
           text: conceptLabel,
           type: 'branch',
           position: { x: 0, y: 0 },
@@ -602,9 +596,12 @@ export function applyVoiceDiagramRemoveNodes(
 
       if (dt === 'concept_map' && typeof o.relationship_index === 'number') {
         const idx = o.relationship_index
-        const conns = store.data.connections
-        if (conns && idx >= 0 && idx < conns.length) {
-          conns.splice(idx, 1)
+        const rows = conceptMapRelationshipRows({
+          nodes: store.data.nodes,
+          connections: store.data.connections ?? [],
+        })
+        const phraseId = rows[idx]?.phrase_id
+        if (phraseId && store.removeNode(phraseId)) {
           removed++
           removedNeedHistory++
         }

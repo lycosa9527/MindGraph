@@ -64,7 +64,18 @@ class GenerateResponse(BaseModel):
         json_schema_extra={
             "example": {
                 "success": True,
-                "spec": {"topic": "Photosynthesis", "concepts": []},
+                "spec": {
+                    "type": "concept_map",
+                    "focus_question": "Photosynthesis",
+                    "nodes": [
+                        {
+                            "id": "focus-question",
+                            "type": "topic",
+                            "text": "Focus question: Photosynthesis",
+                        }
+                    ],
+                    "connections": [],
+                },
                 "diagram_type": "concept_map",
                 "language": "zh",
             }

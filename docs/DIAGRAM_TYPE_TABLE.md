@@ -15,7 +15,7 @@ This table shows the field mappings between what `prompt_to_diagram` agent retur
 | **flow_map** | `title`, `steps`, `substeps` | `title`, `steps`, `substeps` | ✅ OK | No normalization needed |
 | **multi_flow_map** | `event`, `causes`, `effects` | `event`, `causes`, `effects` | ✅ OK | No normalization needed |
 | **mind_map** | `topic`, `children` | `topic`, `children`, `_layout` | ✅ HANDLED | Requires `_layout` enhancement (already implemented) |
-| **concept_map** | `topic`, `concepts`, `relationships` | `topic`, `concepts`, `relationships` | ✅ OK | No normalization needed |
+| **concept_map** | `type`, `focus_question`, `nodes`, `connections` | `type`, `focus_question`, `nodes`, `connections` | ✅ HANDLED | Leftover `{topic, concepts, relationships}` compiles to linking-phrase nodes |
 
 ## Field Details
 
@@ -57,6 +57,7 @@ This table shows the field mappings between what `prompt_to_diagram` agent retur
 - **Layout field**: `_layout` (object with `positions`, `connections`) - **REQUIRED** but not returned by prompt_to_diagram, must be enhanced
 
 ### concept_map
-- **Main field**: `topic` (string)
-- **Array fields**: `concepts` (array of strings), `relationships` (array of objects with `from`, `to`, `label`)
+- **Main fields**: `type` (`concept_map`), `focus_question` (string), `topic` (focus banner)
+- **Array fields**: `nodes` (focus banner, concept boxes, linking-phrase nodes), `connections` (concept ↔ linking phrase)
+- **Compat**: `{topic, concepts, relationships}` still compiles on load
 

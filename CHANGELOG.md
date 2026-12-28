@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.302] - 2026-12-28
+
+> **Concept maps use the Novak canvas: a focus question, concept boxes, and linking-phrase nodes. Old saved maps and leftover templates fold onto that canvas.**
+
+### Changed
+
+- **概念图** — Generation, the blank canvas, and `.mg` persist now use `{type, focus_question, nodes, connections}` with linking-phrase nodes. The previous `{topic, concepts, relationships}` agent is gone. `FEATURE_CONCEPT_MAP` still defaults off.
+- **旧图折叠** — Saved maps, `.cmap` templates, vision triples, and labeled persist edges fold into linking-phrase nodes on load.
+- **导入锁定** — A concept-map `.mg` opened on another diagram type, or another type opened on a concept-map canvas, shows an error.
+- **语音与插入** — Voice, Kitty, WorkBuddy, and brainstorm add concept boxes with store ids. A labeled link between two concepts inserts a linking-phrase node. WorkBuddy updates and deletes that phrase. Unlabeled canvas branch links stay direct.
+
+### Tests
+
+- [`tests/test_novak_concept_map_compile.py`](tests/test_novak_concept_map_compile.py), [`tests/test_legacy_concept_map_convert.py`](tests/test_legacy_concept_map_convert.py), [`frontend/tests/legacyConceptMapNovak.spec.ts`](frontend/tests/legacyConceptMapNovak.spec.ts), [`frontend/tests/importedDiagramSpec.spec.ts`](frontend/tests/importedDiagramSpec.spec.ts), [`frontend/tests/handdrawnImportManual.spec.ts`](frontend/tests/handdrawnImportManual.spec.ts), and [`frontend/tests/conceptMapVoiceNovak.spec.ts`](frontend/tests/conceptMapVoiceNovak.spec.ts) cover Novak compile, leftover-template fold, `.mg` type lock, hand-drawn persist confirm, and voice / WorkBuddy linking phrases.
+
 ## [5.180.301] - 2026-12-27
 
 > **My library keeps only what the teacher saves. A 特邀专家 can run bound schools. Admin lists, privatized-school maps, and invite filters show who owns each school.**

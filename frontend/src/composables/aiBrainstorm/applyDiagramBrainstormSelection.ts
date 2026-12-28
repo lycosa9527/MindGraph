@@ -802,11 +802,9 @@ function applyRemainder(
       } as DiagramNode)
     })
   } else if (diagramTypeVal === 'concept_map') {
-    const conceptNodes = nodes.filter((n) => n.id?.startsWith('concept-'))
-    const nextIndex = conceptNodes.length
     remainder.forEach((suggestion, i) => {
       diagramStore.addNode({
-        id: `concept-${nextIndex + i}`,
+        id: '',
         text: suggestion.text ?? '',
         type: 'branch',
         position: { x: 100 + i * 30, y: 200 + i * 40 },

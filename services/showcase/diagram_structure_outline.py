@@ -16,6 +16,10 @@ from collections import defaultdict
 from collections.abc import Iterable
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
+from agents.novak_concept_map.legacy_convert import (
+    is_concept_map_persist_spec,
+    relationships_from_concept_map_spec,
+)
 from services.diagram.thinking_map_patterns import leftover_slot_role
 from services.kitty.infra.bootstrap.kitty_native_spec import native_spec_to_pseudo_nodes
 
@@ -347,12 +351,60 @@ def _outline_from_native_bridge_map(spec: Dict[str, Any]) -> Optional[str]:
     return "\n".join(lines) if lines else None
 
 
+def _is_concept_map_linking_phrase(node: Dict[str, Any]) -> bool:
+    data = node.get("data")
+    role = data.get("novakRole") if isinstance(data, dict) else None
+    return _clean_text(node.get("type")) == "linking_phrase" or role == "linking_phrase"
+
+
+def _is_concept_map_focus_node(node: Dict[str, Any]) -> bool:
+    data = node.get("data")
+    role = data.get("novakRole") if isinstance(data, dict) else None
+    node_id = _clean_text(node.get("id"))
+    return (
+        node_id in {"focus-question", "topic"} or _clean_text(node.get("type")) == "topic" or role == "focus_question"
+    )
+
+
 def _outline_from_native_concept_map(spec: Dict[str, Any]) -> Optional[str]:
     lines: List[str] = []
-    topic = _clean_text(spec.get("topic"))
+    topic = _clean_text(spec.get("focus_question") or spec.get("topic"))
     if topic:
-        lines.append(f"中心概念：{topic}")
+        lines.append(f"焦点问题：{topic}")
+    if is_concept_map_persist_spec(spec):
+        concepts = [
+            _node_text(node)
+            for node in spec.get("nodes", [])
+            if isinstance(node, dict)
+            and not _is_concept_map_linking_phrase(node)
+            and not _is_concept_map_focus_node(node)
+            and _node_text(node)
+        ]
+        relations = []
+        for row in relationships_from_concept_map_spec(spec):
+            source = row.get("from") or ""
+            target = row.get("to") or ""
+            if not source or not target:
+                continue
+            label = row.get("label") or ""
+            relations.append(f"{source} —{label}→ {target}" if label else f"{source} → {target}")
+        _append_section(lines, "概念", concepts)
+        _append_section(lines, "关系", relations)
+        return "\n".join(lines) if lines else None
     _append_section(lines, "概念", _as_text_list(spec.get("concepts")))
+    relations = []
+    raw_rels = spec.get("relationships")
+    if isinstance(raw_rels, list):
+        for item in raw_rels:
+            if not isinstance(item, dict):
+                continue
+            source = _clean_text(item.get("from"))
+            target = _clean_text(item.get("to"))
+            if not source or not target:
+                continue
+            label = _clean_text(item.get("label"))
+            relations.append(f"{source} —{label}→ {target}" if label else f"{source} → {target}")
+    _append_section(lines, "关系", relations)
     return "\n".join(lines) if lines else None
 
 
@@ -558,25 +610,59 @@ def _outline_graph_with_relations(
 ) -> Optional[str]:
     concept_texts: List[str] = []
     seen: Set[str] = set()
+    focus_text = ""
     for node in by_id.values():
+        if _is_concept_map_linking_phrase(node):
+            continue
         text = _node_text(node)
-        if text and text not in seen:
+        if not text:
+            continue
+        if _is_concept_map_focus_node(node):
+            if not focus_text:
+                focus_text = text
+            continue
+        if text not in seen:
             seen.add(text)
             concept_texts.append(text)
-    relations: List[str] = []
+
+    neighbors: Dict[str, List[str]] = defaultdict(list)
     for src, pairs in children.items():
-        src_text = _node_text(by_id[src]) if src in by_id else src
-        if not src_text:
+        for tgt, _label in pairs:
+            neighbors[src].append(tgt)
+            neighbors[tgt].append(src)
+
+    relations: List[str] = []
+    phrase_ids = {nid for nid, node in by_id.items() if _is_concept_map_linking_phrase(node)}
+    for phrase_id in phrase_ids:
+        concept_ids = [other for other in neighbors.get(phrase_id, []) if other in by_id and other not in phrase_ids]
+        if len(concept_ids) < 2:
             continue
-        for tgt, label in pairs:
-            tgt_text = _node_text(by_id[tgt]) if tgt in by_id else tgt
-            if not tgt_text:
-                continue
+        from_text = _node_text(by_id[concept_ids[0]])
+        to_text = _node_text(by_id[concept_ids[1]])
+        label = _node_text(by_id[phrase_id])
+        if from_text and to_text:
             if label:
-                relations.append(f"{src_text} —{label}→ {tgt_text}")
+                relations.append(f"{from_text} —{label}→ {to_text}")
             else:
-                relations.append(f"{src_text} → {tgt_text}")
+                relations.append(f"{from_text} → {to_text}")
+
+    if not phrase_ids:
+        for src, pairs in children.items():
+            src_text = _node_text(by_id[src]) if src in by_id else src
+            if not src_text:
+                continue
+            for tgt, label in pairs:
+                tgt_text = _node_text(by_id[tgt]) if tgt in by_id else tgt
+                if not tgt_text:
+                    continue
+                if label:
+                    relations.append(f"{src_text} —{label}→ {tgt_text}")
+                else:
+                    relations.append(f"{src_text} → {tgt_text}")
+
     lines: List[str] = []
+    if focus_text:
+        lines.append(f"焦点问题：{focus_text}")
     _append_section(lines, "概念", concept_texts)
     _append_section(lines, "关系", relations)
     return "\n".join(lines) if lines else None

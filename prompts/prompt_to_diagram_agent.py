@@ -193,7 +193,7 @@ MULTI_FLOW_MAP_SPEC_ZH = "8. multi_flow_map:\n" + _escape_braces_for_format(MULT
 MIND_MAP_SPEC_EN = "9. mind_map:\n" + _escape_braces_for_format(MIND_MAP_AGENT_GENERATION_EN)
 MIND_MAP_SPEC_ZH = "9. mind_map:\n" + _escape_braces_for_format(MIND_MAP_AGENT_GENERATION_ZH)
 
-# Concept Map - use same prompts as ConceptMapAgent (preserve {user_prompt})
+# Concept Map - Novak persist canvas (preserve {user_prompt})
 CONCEPT_MAP_SPEC_EN = "10. concept_map:\n" + _escape_braces_for_format(
     CONCEPT_MAP_GENERATION_EN, preserve_user_prompt=True
 )

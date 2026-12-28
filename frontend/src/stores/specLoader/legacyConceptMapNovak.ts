@@ -138,3 +138,56 @@ export function foldLegacyConceptMapToNovak(result: SpecLoaderResult): SpecLoade
 
   return { nodes, connections, metadata: result.metadata }
 }
+
+/** Compile a hand-drawn / leftover triple draft into a Novak persist spec. */
+export function persistConceptMapFromLabels(
+  topic: string,
+  concepts: string[],
+  relationships: Array<{ from: string; to: string; label: string }>
+): Record<string, unknown> {
+  const focus = topic.trim()
+  const nodes: DiagramNode[] = [
+    {
+      id: 'focus-question',
+      type: 'topic',
+      text: focus,
+      position: { x: 0, y: 0 },
+      data: { novakRole: 'focus_question' },
+    },
+  ]
+  const idByLabel = new Map<string, string>([[focus.toLowerCase(), 'focus-question']])
+  concepts.forEach((raw, index) => {
+    const label = raw.trim()
+    if (!label) return
+    const key = label.toLowerCase()
+    if (idByLabel.has(key)) return
+    const id = `c${index}`
+    idByLabel.set(key, id)
+    nodes.push({
+      id,
+      type: 'branch',
+      text: label,
+      position: { x: 0, y: 80 + index * 40 },
+    })
+  })
+  const connections: Connection[] = []
+  relationships.forEach((rel, index) => {
+    const source = idByLabel.get(rel.from.trim().toLowerCase())
+    const target = idByLabel.get(rel.to.trim().toLowerCase())
+    if (!source || !target || source === target) return
+    connections.push({
+      id: `conn-${index}`,
+      source,
+      target,
+      label: rel.label.trim(),
+    })
+  })
+  const folded = foldLegacyConceptMapToNovak({ nodes, connections })
+  return {
+    type: 'concept_map',
+    topic: focus,
+    focus_question: focus,
+    nodes: folded.nodes,
+    connections: folded.connections,
+  }
+}

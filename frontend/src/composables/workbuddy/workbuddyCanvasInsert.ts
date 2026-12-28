@@ -55,16 +55,6 @@ function claimedIds(): Set<string> {
   return new Set((store.data?.nodes ?? []).map((node) => node.id).filter(Boolean))
 }
 
-function nextConceptId(): string {
-  const store = useDiagramSession()
-  let max = -1
-  for (const node of store.data?.nodes ?? []) {
-    const match = /^concept-(\d+)$/.exec(node.id)
-    if (match) max = Math.max(max, Number.parseInt(match[1], 10))
-  }
-  return `concept-${max + 1}`
-}
-
 const INSERT_ALIASES: Record<string, string> = {
   child: 'child',
   sibling: 'sibling',
@@ -354,14 +344,15 @@ export function runWorkbuddyInsert(
   }
 
   if (store.type === 'concept_map') {
-    const id = nextConceptId()
+    const claimed = claimedIds()
     store.addNode({
-      id,
+      id: '',
       text: spokenText(params, '概念'),
       type: 'branch',
       position: { x: 0, y: 0 },
     })
-    return insertOk(before, { node_id: id })
+    const added = (store.data?.nodes ?? []).find((node) => node.id && !claimed.has(node.id))
+    return added ? insertOk(before, { node_id: added.id }) : fail('insert_rejected')
   }
 
   return fail('unsupported_for_type')

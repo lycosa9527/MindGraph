@@ -27,9 +27,11 @@ import { peekDiagramSourceLock } from '@/composables/mindMap/useDiagramSourceLoc
 import { requestCanvasSuggestion } from '@/composables/mindmate/canvasSuggestionRelay'
 import type { MindMapDiagramStyleId } from '@/config/mindMapDiagramStyles'
 import type { MindMapThemeId } from '@/config/mindMapThemes'
+import { i18n } from '@/i18n'
 import { shouldReplaceLabelWithMathInsert } from '@/stores/diagram/diagramDefaultLabels'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { apiRequestJson } from '@/utils/apiClient'
+import { conceptMapRelationshipsFromCanvas } from '@/utils/conceptMapPersist'
 import { conceptMapCanvasImportMismatchKey } from '@/utils/importedDiagramSpec'
 import { decodeMgFileToJsonText } from '@/utils/mgInterchange'
 import { computeMindMapAssociationHandles } from '@/utils/mindMapAssociationLine'
@@ -210,31 +212,38 @@ export async function runWorkbuddyChromeCommand(
       const fromLooked = hitOrLookupError({ node: params.from, node_id: params.from_id })
       const toLooked = hitOrLookupError({ node: params.to, node_id: params.to_id })
       if (!fromLooked.ok || !toLooked.ok) return fail('need_two_nodes')
-      const created = store.addConnection(
-        fromLooked.hit.id,
-        toLooked.hit.id,
-        str(params, 'label', 'text')
-      )
+      const label =
+        str(params, 'label', 'text') ||
+        String(i18n.global.t('canvas.diagram.relationshipPlaceholder'))
+      const created = store.addConnection(fromLooked.hit.id, toLooked.hit.id, label)
       return created ? ok({ connection_id: created }) : fail('relationship_rejected')
     }
     const connectionId = str(params, 'connection_id', 'id')
-    const connections = store.data?.connections ?? []
-    const found =
-      connections.find((row) => row.id === connectionId) ||
-      connections.find((row) => {
-        const from = resolveWorkbuddyNode({ node: params.from, node_id: params.from_id })
-        const to = resolveWorkbuddyNode({ node: params.to, node_id: params.to_id })
-        return Boolean(from && to && row.source === from.id && row.target === to.id)
-      })
-    if (!found) return fail('relationship_not_found')
+    const from = resolveWorkbuddyNode({ node: params.from, node_id: params.from_id })
+    const to = resolveWorkbuddyNode({ node: params.to, node_id: params.to_id })
+    const rows = conceptMapRelationshipsFromCanvas(
+      store.data?.nodes ?? [],
+      store.data?.connections ?? []
+    )
+    const matched = rows.find((row) => {
+      if (connectionId && row.phrase_id === connectionId) {
+        return true
+      }
+      if (!from || !to) return false
+      return (
+        (row.from_id === from.id && row.to_id === to.id) ||
+        (row.from_id === to.id && row.to_id === from.id)
+      )
+    })
+    if (!matched?.phrase_id) return fail('relationship_not_found')
     if (command === 'delete_relationship') {
-      store.removeConceptMapConnection(found.id)
-      return ok({ connection_id: found.id })
+      const removed = store.removeNode(matched.phrase_id)
+      return removed ? ok({ node_id: matched.phrase_id }) : fail('relationship_rejected')
     }
     const label = str(params, 'label', 'text')
     if (!label) return fail('missing_text')
-    store.updateConnectionLabel(found.id, label)
-    return ok({ connection_id: found.id, label })
+    store.updateNode(matched.phrase_id, { text: label })
+    return ok({ node_id: matched.phrase_id, label })
   }
 
   if (command === 'outline_edit') {

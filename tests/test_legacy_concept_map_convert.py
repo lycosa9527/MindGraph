@@ -12,6 +12,7 @@ from agents.novak_concept_map.legacy_convert import (
 from services.diagram.optimize_persist import rewrite_concept_map_persist_texts
 from services.knowledge.vision_diagram_spec import sanitize_diagram_spec
 from services.learning_space.blank_spec import blank_spec_for_type
+from services.showcase.diagram_structure_outline import build_diagram_structure_outline
 
 
 def test_blank_learning_space_concept_map_is_persist() -> None:
@@ -95,3 +96,41 @@ def test_blank_helper_has_focus_banner_only() -> None:
     spec = blank_novak_concept_map_spec("为什么会下雨？")
     assert len(spec["nodes"]) == 1
     assert not spec["connections"]
+
+
+def test_labeled_persist_edges_compile_to_linking_phrases() -> None:
+    """A persist canvas that still stores labels on edges becomes bipartite."""
+    spec = ensure_novak_concept_map_spec(
+        {
+            "type": "concept_map",
+            "topic": "生态系统",
+            "nodes": [
+                {"id": "topic", "type": "topic", "text": "生态系统"},
+                {"id": "concept-0", "type": "branch", "text": "生产者"},
+            ],
+            "connections": [
+                {"id": "e1", "source": "topic", "target": "concept-0", "label": "包含"},
+            ],
+        }
+    )
+    assert any(node.get("type") == "linking_phrase" for node in spec["nodes"])
+    rels = relationships_from_concept_map_spec(spec)
+    assert rels
+    assert rels[0]["label"] == "包含"
+
+
+def test_showcase_outline_reads_novak_linking_phrases() -> None:
+    """Showcase copy lists concepts and propositions, not linking-phrase boxes."""
+    spec = ensure_novak_concept_map_spec(
+        {
+            "topic": "水循环",
+            "concepts": ["蒸发", "降水"],
+            "relationships": [{"from": "蒸发", "to": "降水", "label": "形成"}],
+        }
+    )
+    outline = build_diagram_structure_outline(spec, "concept_map")
+    assert "蒸发" in outline
+    assert "降水" in outline
+    assert "形成" in outline
+    assert "概念" in outline
+    assert "关系" in outline

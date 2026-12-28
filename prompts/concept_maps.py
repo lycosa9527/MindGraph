@@ -31,17 +31,27 @@ Uniqueness constraints (very important):
 - At most one relationship between any unordered pair of concepts (no duplicate or opposite-direction duplicates between the same pair).
 - No self-loops.
 
-Final OUTPUT (JSON only, no code fences):
+Final OUTPUT (JSON only, no code fences). Emit a Novak persist canvas:
 {
+  "type": "concept_map",
+  "focus_question": string,
   "topic": string,
-  "concepts": [string, ...],
-  "relationships": [{"from": string, "to": string, "label": string}, ...]
+  "nodes": [
+    {"id": "focus-question", "type": "topic", "text": string},
+    {"id": "c0", "type": "branch", "text": string},
+    {"id": "lp0", "type": "linking_phrase", "text": string}
+  ],
+  "connections": [
+    {"source": "c0", "target": "lp0"},
+    {"source": "lp0", "target": "c1"}
+  ]
 }
 
 Rules:
-- Relationship endpoints must be the topic or a concept from the list.
+- Put the focus question on the topic node and in focus_question.
+- Concept boxes use type branch. Linking phrases use type linking_phrase.
+- Each proposition is concept → linking phrase → concept. Do not put relationship labels on the edges.
 - Keep text brief; avoid punctuation except hyphens in terms.
-- Do not include any fields other than topic, concepts, relationships.
 """
 
 CONCEPT_MAP_GENERATION_ZH = """
@@ -61,17 +71,27 @@ CONCEPT_MAP_GENERATION_ZH = """
 - "任意两个概念"之间至多 1 条关系（同一无序对不得出现重复或反向重复）。
 - 不允许自环（from 与 to 相同）。
 
-最终输出（只输出 JSON，不要代码块）：
+最终输出（只输出 JSON，不要代码块）。输出 Novak 持久化画布：
 {
+  "type": "concept_map",
+  "focus_question": "string",
   "topic": "string",
-  "concepts": ["string", ...],
-  "relationships": [{"from": "string", "to": "string", "label": "string"}, ...]
+  "nodes": [
+    {"id": "focus-question", "type": "topic", "text": "string"},
+    {"id": "c0", "type": "branch", "text": "string"},
+    {"id": "lp0", "type": "linking_phrase", "text": "string"}
+  ],
+  "connections": [
+    {"source": "c0", "target": "lp0"},
+    {"source": "lp0", "target": "c1"}
+  ]
 }
 
 规则：
-- 关系两端必须是主题或概念列表中的项。
+- 焦点问题写在 topic 节点和 focus_question 中。
+- 概念框 type 为 branch，连接词 type 为 linking_phrase。
+- 每条命题是 概念 → 连接词 → 概念。不要把关系词写在连线上。
 - 文本保持简短；除术语连字符外尽量不使用标点。
-- 仅包含 topic、concepts、relationships 三个字段。
 """
 
 # ============================================================================
