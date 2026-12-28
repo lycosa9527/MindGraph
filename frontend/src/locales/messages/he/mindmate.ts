@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'מציג כעת תוצאות של {name}',
   'aiModel.hostPickBadgeTooltip': 'בעל הבית עורך גרסה מאוירת של דגם זה (תצוגת דגמים מרובים)',
   'aiModel.hostPickBadgeAria': 'בעל הבית משתמש ב-{name} עריכה',
-  'autoComplete.conceptMapRealtime': 'מפת מושגים משתמשת בהצעות ליחסים בזמן אמת, נא ליצור קשרים על ידי יצירת קישורים',
   'autoComplete.doubleBubbleNeedBothTopics': 'נא למלא את הנושאים משמאל וימין לפני היצירה',
   'autoComplete.doubleBubbleTopicPair': '{left} ו-{right}',
   'autoComplete.enterTopicFirst': 'נא להזין תחילה את תוכן הנושא',

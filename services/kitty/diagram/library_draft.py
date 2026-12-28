@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import Any, Dict
 
+from agents.novak_concept_map.legacy_convert import blank_novak_concept_map_spec
+
 
 def build_kitty_library_draft_spec(
     diagram_type: str,
@@ -58,12 +60,7 @@ def build_kitty_library_draft_spec(
     if dt == "bridge_map":
         return {"relating_factor": topic_text, "dimension": "", "analogies": []}
     if dt == "concept_map":
-        return {
-            "topic": topic_text,
-            "concepts": [],
-            "relationships": [],
-            "focus_question": topic_text,
-        }
+        return blank_novak_concept_map_spec(topic_text or "焦点问题：请输入")
     return {"topic": topic_text, "children": []}
 
 

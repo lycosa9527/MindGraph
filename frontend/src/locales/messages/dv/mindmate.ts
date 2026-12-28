@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'މިވަގުތު ދައްކަމުންދަނީ {name} ނަތީޖާއެވެ',
   'aiModel.hostPickBadgeTooltip': 'ގޭގެ ވެރިފަރާތުން އެޑިޓް ކުރަމުންދަނީ މި މޮޑެލްގެ ތަސްވީރު ވަރޝަނެއް (މަލްޓިޕަލް މޮޑެލް ވިއު)',
   'aiModel.hostPickBadgeAria': 'ގޭގެ ވެރިފަރާތުން ބޭނުންކުރަނީ {name} އެޑިޓް އެވެ',
-  'autoComplete.conceptMapRealtime': 'ކޮންސެޕްޓް މެޕްގައި ބޭނުންކުރަނީ ރިއަލް ޓައިމް ރިލޭޝަންޝިޕް ސަޖެޝަންސް، ލިންކް އުފައްދައިގެން ރިލޭޝަންޝިޕްތައް ޖެނެރޭޓް ކުރައްވާށެވެ',
   'autoComplete.doubleBubbleNeedBothTopics': 'ޖެނެރޭޓް ކުރުމުގެ ކުރިން ކަނާތްފަރާތާއި ވާތްފަރާތުގެ މައުޟޫޢުތައް ފުރިހަމަ ކުރައްވާށެވެ',
   'autoComplete.doubleBubbleTopicPair': '__އެމްޖީ_0__ އަދި __އެމްޖީ_1__',
   'autoComplete.enterTopicFirst': 'ފުރަތަމަ މައުޟޫޢުގެ ކޮންޓެންޓް ލިޔުއްވާށެވެ',

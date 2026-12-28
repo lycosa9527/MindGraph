@@ -63,16 +63,13 @@ def test_fingerprint_differs_on_language_model_type_instructions() -> None:
 
 
 def test_fingerprint_differs_on_autocomplete_context() -> None:
-    """Autocomplete and canvas-context fields are part of the v2 match."""
+    """Autocomplete and canvas-context fields are part of the cache match."""
     base = _fingerprint()
     assert _fingerprint(request_type="autocomplete") != base
     assert _fingerprint(locked_topic="主题") != base
     assert _fingerprint(expand_branch="分支") != base
     assert _fingerprint(mind_map_topic="中心") != base
     assert _fingerprint(parent_branch="上级") != base
-    assert _fingerprint(concept_a="A") != base
-    assert _fingerprint(concept_map_topic="主题") != base
-    assert _fingerprint(link_direction="both") != base
     assert _fingerprint(existing_analogies=[{"left": "日", "right": "月"}]) != base
     assert _fingerprint(reference_branches=["甲"]) != base
     assert _fingerprint(existing_branch_children=["子"]) != base
@@ -111,7 +108,6 @@ def test_resolve_lookup_skips_when_ineligible() -> None:
         expand_branch=None,
         locked_topic=None,
         dimension_only_mode=None,
-        concept_map_relationship_only=None,
         mind_map_topic=None,
         existing_analogies=None,
         diagram_type=None,
@@ -138,7 +134,6 @@ def test_resolve_lookup_autocomplete_includes_locked_topic() -> None:
         expand_branch=None,
         locked_topic="主题",
         dimension_only_mode=None,
-        concept_map_relationship_only=None,
         mind_map_topic=None,
         existing_analogies=None,
         diagram_type=None,
@@ -146,8 +141,6 @@ def test_resolve_lookup_autocomplete_includes_locked_topic() -> None:
         parent_branch=None,
         reference_branches=None,
         existing_branch_children=None,
-        concept_a=None,
-        concept_b=None,
         fixed_dimension=None,
     )
     other = SimpleNamespace(**{**req.__dict__, "locked_topic": "别的主题"})
@@ -176,7 +169,6 @@ def test_resolve_lookup_same_org_same_fingerprint() -> None:
         expand_branch=None,
         locked_topic=None,
         dimension_only_mode=None,
-        concept_map_relationship_only=None,
         mind_map_topic=None,
         existing_analogies=None,
         diagram_type=None,

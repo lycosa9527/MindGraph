@@ -31,7 +31,7 @@ function normalizeDiagramType(dt: DiagramType | null): DiagramType | null {
  */
 export function buildDiagramData(
   diagramType: DiagramType | null,
-  nodes: Array<{ id: string; text: string; type?: string }>,
+  nodes: Array<{ id: string; text: string; type?: string; data?: Record<string, unknown> }>,
   options?: BuildDiagramDataOptions
 ): Record<string, unknown> {
   const dt = normalizeDiagramType(diagramType)
@@ -144,9 +144,10 @@ export function buildDiagramData(
         const raw = topicNode.text.trim()
         focusQuestion = stripConceptMapFocusQuestionPrefix(raw)
       }
-      const rootId = getTopicRootConceptTargetId(options?.connections)
+      const novakRoot = nodes.find((n) => n.data?.novakRole === 'root')
+      const rootId = novakRoot?.id ?? getTopicRootConceptTargetId(options?.connections)
       const rootNode = rootId ? nodes.find((n) => n.id === rootId) : undefined
-      const rootConcept = (rootNode?.text ?? '').trim()
+      const rootConcept = (rootNode?.text ?? novakRoot?.text ?? '').trim()
       return {
         topic: topicText,
         center: { text: topicText },

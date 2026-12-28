@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Actualment es mostren {name} resultats',
   'aiModel.hostPickBadgeTooltip': 'El propietari està editant una versió il·lustrada d\'aquest model (vista de diversos models)',
   'aiModel.hostPickBadgeAria': 'El propietari està utilitzant {name} Edita',
-  'autoComplete.conceptMapRealtime': 'El mapa conceptual utilitza suggeriments de relacions en temps real, si us plau, genereu relacions creant enllaços',
   'autoComplete.doubleBubbleNeedBothTopics': 'Si us plau, omple els temes esquerre i dret abans de generar',
   'autoComplete.doubleBubbleTopicPair': '{left} i {right}',
   'autoComplete.enterTopicFirst': 'Introduïu primer el contingut de l\'assumpte',

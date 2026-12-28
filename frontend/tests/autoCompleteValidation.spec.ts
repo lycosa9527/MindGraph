@@ -15,12 +15,13 @@ const baseInput = {
 }
 
 describe('validateAutoCompleteRules', () => {
-  it('blocks concept maps', () => {
+  it('allows concept maps with a focus question', () => {
     const result = validateAutoCompleteRules({
       ...baseInput,
       diagramType: 'concept_map',
+      mainTopic: 'Why do we have seasons?',
     })
-    expect(result).toEqual({ valid: false, reason: 'concept_map_realtime' })
+    expect(result).toEqual({ valid: true })
   })
 
   it('requires both double-bubble topics', () => {

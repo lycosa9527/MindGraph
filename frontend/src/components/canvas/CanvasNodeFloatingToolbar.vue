@@ -128,25 +128,12 @@ onUnmounted(() => {
   emit('sizeChange', null)
 })
 
-const { t, currentLanguage } = useLanguage()
-const branchLinkCopy = computed(() => {
-  if (currentLanguage.value === 'zh') {
-    return {
-      label: '分支连线',
-      title: '点击新建分支节点，或按住拖拽连向已有节点/空白处',
-    }
-  }
-  if (currentLanguage.value === 'zh-tw') {
-    return {
-      label: '分支連線',
-      title: '點擊新建分支節點，或按住拖曳連向已有節點/空白處',
-    }
-  }
-  return {
-    label: 'Branch link',
-    title: 'Click to add a branch concept, or drag to connect to a node/blank space',
-  }
-})
+const { t } = useLanguage()
+const branchLinkCopy = computed(() => ({
+  label: t('conceptMap.novak.branchLink'),
+  labelKey: 'conceptMap.novak.branchLink',
+  title: t('conceptMap.novak.branchLinkTitle'),
+}))
 const { showCanvasAiFeatures } = useLearningAiGate()
 const { aiBlockedByCollab, notifyCollabGuestAiBlocked } = useCollabGuestAiGate()
 const { locked: explainLockedUntilConfirm } = useNodeExplainEditGate()
@@ -388,7 +375,12 @@ const typographyPointer = createToolbarPointerAction()
             class="nft-icon"
             :stroke-width="1.9"
           />
-          <span class="nft-branch-link-label">{{ branchLinkCopy.label }}</span>
+          <span class="nft-branch-link-label">
+            <I18nText
+              k="conceptMap.novak.branchLink"
+              dense
+            />
+          </span>
         </button>
 
         <span

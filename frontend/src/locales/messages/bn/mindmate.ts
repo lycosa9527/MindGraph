@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'বর্তমানে {name} ফলাফল দেখাচ্ছে',
   'aiModel.hostPickBadgeTooltip': 'বাড়ির মালিক এই মডেলের একটি সচিত্র সংস্করণ সম্পাদনা করছেন (মাল্টিপল মডেল ভিউ)',
   'aiModel.hostPickBadgeAria': 'বাড়ির মালিক {name} সম্পাদনা ব্যবহার করছেন৷',
-  'autoComplete.conceptMapRealtime': 'কনসেপ্ট ম্যাপ রিয়েল-টাইম সম্পর্কের পরামর্শ ব্যবহার করে, অনুগ্রহ করে লিঙ্ক তৈরি করে সম্পর্ক তৈরি করুন',
   'autoComplete.doubleBubbleNeedBothTopics': 'তৈরি করার আগে দয়া করে বাম এবং ডান বিষয়গুলি পূরণ করুন৷',
   'autoComplete.doubleBubbleTopicPair': '{left} এবং {right}',
   'autoComplete.enterTopicFirst': 'অনুগ্রহ করে প্রথমে বিষয়বস্তু লিখুন',

@@ -98,9 +98,10 @@ function attachConcept(nodes: DiagramNode[], mirror: Record<string, unknown>): v
     }
   }
   setGloss(
-    nodes.find((node) => node.id === 'topic' || node.type === 'topic'),
+    nodes.find((node) => node.id === 'topic' || node.id === 'focus-question' || node.type === 'topic'),
     mirrorString(mirror, 'topic')
   )
+  if (mirrorNodes.length > 0) return
   const concepts = mirrorStringList(mirror, 'concepts')
   const conceptNodes = nodes.filter((node) => node.id.startsWith('concept-'))
   conceptNodes.forEach((node, index) => setGloss(node, concepts[index]))

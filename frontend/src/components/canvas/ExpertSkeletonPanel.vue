@@ -25,7 +25,7 @@ const emit = defineEmits<{
   (e: 'close'): void
 }>()
 
-const { currentLanguage } = useLanguage()
+const { t } = useLanguage()
 const notify = useNotifications()
 const uiStore = useUIStore()
 const diagramStore = useDiagramSession()
@@ -34,45 +34,17 @@ const { branches, activeBranchId, setActiveBranch, closePanel } = useExpertSkele
 
 const selectedIds = ref<string[]>([])
 
-const copy = computed(() => {
-  if (currentLanguage.value === 'zh') {
-    return {
-      title: '专家骨架概念库',
-      closeTip: '退出专家骨架图并恢复完整图示',
-      emptyBranch: '当前分支暂无下级概念',
-      placedTag: '已在画布',
-      helpLine1: '上方每个方向对应画布上的第一层概念节点，下方为该分支对应的待完善概念。',
-      helpLine2: '可直接拖拽概念卡片到画布任意位置，或点击选中后点击下方「完成」添加到画布。',
-      cancel: '退出骨架图',
-      finish: '完成',
-      addedNotice: (count: number) => `已添加 ${count} 个概念到画布`,
-    }
-  }
-  if (currentLanguage.value === 'zh-tw') {
-    return {
-      title: '專家骨架概念庫',
-      closeTip: '退出專家骨架圖並恢復完整圖示',
-      emptyBranch: '目前分支暫無下級概念',
-      placedTag: '已在畫布',
-      helpLine1: '上方每個方向對應畫布上的第一層概念節點，下方為該分支對應的待完善概念。',
-      helpLine2: '可直接拖曳概念卡片到畫布任意位置，或點擊選中後點擊下方「完成」添加到畫布。',
-      cancel: '退出骨架圖',
-      finish: '完成',
-      addedNotice: (count: number) => `已新增 ${count} 個概念到畫布`,
-    }
-  }
-  return {
-    title: 'Expert Skeleton Concepts',
-    closeTip: 'Exit Expert Skeleton mode and restore the full map',
-    emptyBranch: 'No subordinate concepts under this branch',
-    placedTag: 'On canvas',
-    helpLine1: 'Each tab corresponds to a Level-1 skeleton branch retained on the canvas.',
-    helpLine2: 'Drag cards onto the canvas or select cards and click Finish to place them.',
-    cancel: 'Exit Skeleton',
-    finish: 'Finish',
-    addedNotice: (count: number) => `Added ${count} concept(s) to the canvas`,
-  }
-})
+const copy = computed(() => ({
+  title: t('conceptMap.novak.skeletonTitle'),
+  closeTip: t('conceptMap.novak.skeletonCloseTip'),
+  emptyBranch: t('conceptMap.novak.skeletonEmptyBranch'),
+  placedTag: t('conceptMap.novak.skeletonPlaced'),
+  helpLine1: t('conceptMap.novak.skeletonHelp1'),
+  helpLine2: t('conceptMap.novak.skeletonHelp2'),
+  cancel: t('conceptMap.novak.skeletonExit'),
+  finish: t('conceptMap.novak.skeletonFinish'),
+  addedNotice: (count: number) => t('conceptMap.novak.skeletonAdded', { count }),
+}))
 
 const activeBranch = computed(
   () => branches.value.find((b) => b.id === activeBranchId.value) ?? branches.value[0] ?? null

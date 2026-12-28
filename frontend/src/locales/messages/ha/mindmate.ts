@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'A halin yanzu ana nuna sakamako {name}',
   'aiModel.hostPickBadgeTooltip': 'Mai gida yana gyara fasalin sigar wannan sigar (Duba Model da yawa)',
   'aiModel.hostPickBadgeAria': 'Mai gida yana amfani da _MG_0__ Gyara',
-  'autoComplete.conceptMapRealtime': 'Taswirar ra\'ayi tana amfani da shawarwarin dangantaka na ainihi, da fatan za a samar da alaƙa ta hanyar ƙirƙirar hanyoyin haɗi',
   'autoComplete.doubleBubbleNeedBothTopics': 'Da fatan za a cika batutuwan hagu da dama kafin samarwa',
   'autoComplete.doubleBubbleTopicPair': '_MG_0__ da _MG_1__',
   'autoComplete.enterTopicFirst': 'Da fatan za a shigar da abun cikin batun tukuna',

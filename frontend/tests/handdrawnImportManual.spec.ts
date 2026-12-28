@@ -60,4 +60,26 @@ describe('handdrawn import manual draft', () => {
     expect(asCircle.topic).toBe('天气')
     expect(specFromDraft(asCircle)).toEqual({ topic: '天气', context: ['露', '霜'] })
   })
+
+  it('reads a Novak persist concept map into the manual draft', () => {
+    const draft = draftFromSpec('concept_map', {
+      type: 'concept_map',
+      focus_question: '水循环是怎样的？',
+      topic: '焦点问题：水循环是怎样的？',
+      nodes: [
+        { id: 'focus-question', type: 'topic', text: '焦点问题：水循环是怎样的？' },
+        { id: 'c0', type: 'branch', text: '蒸发' },
+        { id: 'lp0', type: 'linking_phrase', text: '形成' },
+        { id: 'c1', type: 'branch', text: '降水' },
+      ],
+      connections: [
+        { id: 'e0', source: 'c0', target: 'lp0' },
+        { id: 'e1', source: 'lp0', target: 'c1' },
+      ],
+    })
+    if (!draft) throw new Error('concept map draft missing')
+    expect(draft.topic).toBe('水循环是怎样的？')
+    expect(draft.items).toBe('蒸发\n降水')
+    expect(draft.relationships).toBe('蒸发 | 形成 | 降水')
+  })
 })

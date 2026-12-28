@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Aktuálne sa zobrazuje {name} výsledkov',
   'aiModel.hostPickBadgeTooltip': 'Majiteľ domu upravuje ilustrovanú verziu tohto modelu (Zobrazenie viacerých modelov)',
   'aiModel.hostPickBadgeAria': 'Majiteľ domu používa {name} Upraviť',
-  'autoComplete.conceptMapRealtime': 'Pojmová mapa používa návrhy vzťahov v reálnom čase, vytvorte vzťahy vytvorením odkazov',
   'autoComplete.doubleBubbleNeedBothTopics': 'Pred generovaním vyplňte ľavú a pravú tému',
   'autoComplete.doubleBubbleTopicPair': '{left} a {right}',
   'autoComplete.enterTopicFirst': 'Najprv zadajte obsah predmetu',

@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'वर्तमान में {name} परिणाम',
   'aiModel.hostPickBadgeTooltip': 'होस्ट इस मॉडल का आरेख संपादित (मल्टी-मॉडल दृश्य)',
   'aiModel.hostPickBadgeAria': 'होस्ट {name} उपयोग से संपादित',
-  'autoComplete.conceptMapRealtime': 'अवधारणा मानचित्र वास्तविक समय संबंध सुझाव; लिंक बनाएँ',
   'autoComplete.doubleBubbleNeedBothTopics': 'जनरेट से पहले बाएँ और दाएँ विषय भरें',
   'autoComplete.doubleBubbleTopicPair': '{left} बनाम {right}',
   'autoComplete.enterTopicFirst': 'पहले विषय सामग्री दर्ज',

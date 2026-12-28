@@ -251,10 +251,8 @@ function addNodeForDiagramType(
   }
 
   if (diagramType === 'concept_map') {
-    const existing = store.data.nodes.filter((node) => node.id.startsWith('concept-'))
-    const nextNum = existing.length
     store.addNode({
-      id: `concept-${nextNum}`,
+      id: '',
       ...placeholderFields,
       type: 'branch',
       position: { x: 0, y: 0 },

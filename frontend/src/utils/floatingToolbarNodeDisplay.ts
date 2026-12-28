@@ -1,7 +1,7 @@
 /**
  * Floating-toolbar controls follow the style the node already paints.
  * Thinking-map chrome fills in fields the spec does not store. Labels, the
- * circle ring, bare bridge words, and concept-map pills have their own paint.
+ * circle ring, bare bridge words, and Novak linking phrases have their own paint.
  */
 import { isMindMapDiagramType } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
@@ -73,6 +73,28 @@ function isTopicRole(node: DisplayNode): boolean {
 
 function isStructureNode(node: DisplayNode): boolean {
   return node.type === 'label' || node.type === 'boundary'
+}
+
+function isLinkingPhraseNode(node: DisplayNode): boolean {
+  return node.type === 'linking_phrase'
+}
+
+function linkingPhraseDisplay(style: NodeStyle): FloatingToolbarNodeDisplay {
+  const fill = swatchHex(style.backgroundColor, 'transparent')
+  return {
+    nodeShape: null,
+    backgroundColor: fill,
+    backgroundOpacity: parseAlphaFromColor(style.backgroundColor || fill),
+    textColor: swatchHex(style.textColor, '#111827'),
+    borderColor: swatchHex(style.borderColor, 'transparent'),
+    borderWidth: style.borderWidth ?? 0,
+    borderStyle: (style.borderStyle || 'solid') as BorderStyleType,
+    fontFamily: style.fontFamily || DIAGRAM_NODE_FONT_STACK,
+    fontWeight: toolbarFontWeight(style.fontWeight, 'bold'),
+    fontStyle: style.fontStyle || 'normal',
+    textDecoration: style.textDecoration || 'none',
+    textAlign: style.textAlign || 'center',
+  }
 }
 
 export function resolveFloatingToolbarNodeShape(
@@ -183,6 +205,9 @@ export function resolveFloatingToolbarNodeDisplay(options: {
 }): FloatingToolbarNodeDisplay {
   const { diagramType, themeId, mindmapDiagramStyle, node, style, connections } = options
   const nodeShape = resolveFloatingToolbarNodeShape(diagramType, node, style, mindmapDiagramStyle)
+  if (isLinkingPhraseNode(node)) {
+    return linkingPhraseDisplay(style)
+  }
   if (isStructureNode(node)) {
     return structureDisplay(themeId, node, style, nodeShape)
   }

@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
 
+from agents.novak_concept_map.legacy_convert import ensure_novak_concept_map_spec
 from services.diagram.mindmap_identity import stable_mindmap_identity_id
 from services.diagram.mindmap_location import is_leftover_mindmap_branch_id
 from services.diagram.thinking_map_patterns import (
@@ -420,14 +421,19 @@ def native_spec_to_pseudo_nodes(spec: Dict[str, Any], diagram_type: str) -> Opti
         return nodes
 
     if dt == "concept_map":
-        topic = str(spec.get("topic") or "")
-        if topic:
-            nodes.append({"id": "topic", "text": topic, "type": "concept"})
-        concepts = spec.get("concepts")
-        if isinstance(concepts, list):
-            for i, c in enumerate(concepts):
-                ct = str(c) if isinstance(c, str) else str((c or {}).get("text") or "")
-                nodes.append({"id": f"concept-{i}", "text": ct, "type": "concept"})
+        persist = ensure_novak_concept_map_spec(spec)
+        persist_nodes = persist.get("nodes")
+        if isinstance(persist_nodes, list):
+            for node in persist_nodes:
+                if not isinstance(node, dict):
+                    continue
+                nodes.append(
+                    {
+                        "id": str(node.get("id") or ""),
+                        "text": str(node.get("text") or ""),
+                        "type": str(node.get("type") or "branch"),
+                    }
+                )
         return nodes
 
     if dt in ("mindmap", "mind_map"):

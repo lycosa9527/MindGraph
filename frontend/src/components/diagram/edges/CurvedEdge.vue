@@ -54,7 +54,7 @@ const generatingConnectionIds = inject<{ value: Set<string> }>(
 )
 
 const diagramStore = useDiagramSession()
-const { t, currentLanguage } = useLanguage()
+const { t } = useLanguage()
 const {
   edges: vueFlowEdges,
   nodes: vueFlowNodes,
@@ -675,11 +675,7 @@ const showConceptCurveHandle = computed(
     canEditConceptCurve.value &&
     (isEdgeSelected.value || conceptEdgeHovered.value || isDraggingConceptCurve.value)
 )
-const conceptCurveHandleTitle = computed(() => {
-  if (currentLanguage.value === 'zh') return '拖动弯曲连线，双击恢复默认'
-  if (currentLanguage.value === 'zh-tw') return '拖動彎曲連線，雙擊恢復預設'
-  return 'Drag to bend curve, double-click to reset'
-})
+const conceptCurveHandleTitle = computed(() => t('conceptMap.novak.curveHandle'))
 const conceptCurveHandleStyle = computed(() => {
   const yOffset = showEdgeLabel.value ? 20 : 0
   return {

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from agents.novak_concept_map.legacy_convert import blank_novak_concept_map_spec
+
 TEMPLATE_ROLE_NONE = "none"
 TEMPLATE_ROLE_REFERENCE = "reference"
 TEMPLATE_ROLE_SCAFFOLD = "scaffold"
@@ -172,12 +174,7 @@ def blank_spec_for_type(title: str, diagram_type: str) -> dict[str, Any]:
             "alternative_dimensions": [],
         }
     if dtype == "concept_map":
-        return {
-            "topic": _CONCEPT_MAP_FOCUS_QUESTION,
-            "concepts": [],
-            "relationships": [],
-            "focus_question": _CONCEPT_MAP_FOCUS_QUESTION,
-        }
+        return blank_novak_concept_map_spec(_CONCEPT_MAP_FOCUS_QUESTION)
     return {
         "_mindmap_theme": _MIND_MAP_THEME_ID,
         "_mindmap_diagram_style": _MIND_MAP_DIAGRAM_STYLE_ID,

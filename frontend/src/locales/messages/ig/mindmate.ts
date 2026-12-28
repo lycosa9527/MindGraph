@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Na-egosi {name} rịzọlt ugbu a',
   'aiModel.hostPickBadgeTooltip': 'Onye nwe ụlọ na-edezi ụdị atụpụtara nke ihe nlereanya a (Nlele Model Multiple)',
   'aiModel.hostPickBadgeAria': 'Onye nwe ụlọ na-eji {name} Dezie',
-  'autoComplete.conceptMapRealtime': 'Maapụ echiche na-eji ntụnye mmekọrịta ozugbo, biko mepụta mmekọrịta site na ịmepụta njikọ',
   'autoComplete.doubleBubbleNeedBothTopics': 'Biko dejupụta isiokwu aka ekpe na aka nri tupu ịmalite',
   'autoComplete.doubleBubbleTopicPair': '{left} na {right}',
   'autoComplete.enterTopicFirst': 'Biko buru ụzọ tinye ọdịnaya nke isiokwu a',

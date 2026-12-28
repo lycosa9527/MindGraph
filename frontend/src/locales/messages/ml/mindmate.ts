@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'നിലവിൽ {name} ഫലങ്ങൾ കാണിക്കുന്നു',
   'aiModel.hostPickBadgeTooltip': 'വീട്ടുടമസ്ഥൻ ഈ മോഡലിൻ്റെ ഒരു ചിത്രീകരിച്ച പതിപ്പ് എഡിറ്റ് ചെയ്യുന്നു (മൾട്ടിപ്പിൾ മോഡൽ വ്യൂ)',
   'aiModel.hostPickBadgeAria': 'വീട്ടുടമസ്ഥൻ {name} എഡിറ്റ് ഉപയോഗിക്കുന്നു',
-  'autoComplete.conceptMapRealtime': 'കൺസെപ്റ്റ് മാപ്പ് തത്സമയ ബന്ധ നിർദ്ദേശങ്ങൾ ഉപയോഗിക്കുന്നു, ലിങ്കുകൾ സൃഷ്‌ടിച്ച് ബന്ധങ്ങൾ സൃഷ്‌ടിക്കുക',
   'autoComplete.doubleBubbleNeedBothTopics': 'സൃഷ്ടിക്കുന്നതിന് മുമ്പ് ഇടത്, വലത് വിഷയങ്ങൾ പൂരിപ്പിക്കുക',
   'autoComplete.doubleBubbleTopicPair': '{left} കൂടാതെ {right}',
   'autoComplete.enterTopicFirst': 'വിഷയത്തിൻ്റെ ഉള്ളടക്കം ആദ്യം നൽകുക',

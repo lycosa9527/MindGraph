@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Trenutno prikazuje {name} rezultata',
   'aiModel.hostPickBadgeTooltip': 'Vlasnik kuće uređuje ilustrovanu verziju ovog modela (prikaz više modela)',
   'aiModel.hostPickBadgeAria': 'Vlasnik kuće koristi {name} Uredi',
-  'autoComplete.conceptMapRealtime': 'Koncept mapa koristi prijedloge odnosa u realnom vremenu, molimo generirajte odnose kreiranjem veza',
   'autoComplete.doubleBubbleNeedBothTopics': 'Molimo popunite lijevu i desnu temu prije generiranja',
   'autoComplete.doubleBubbleTopicPair': '{left} i {right}',
   'autoComplete.enterTopicFirst': 'Molimo prvo unesite sadržaj predmeta',

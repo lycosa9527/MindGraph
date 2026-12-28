@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Дар айни замон натиҷаҳои {name} нишон дода мешаванд',
   'aiModel.hostPickBadgeTooltip': 'Соҳиби хона версияи тасвиршудаи ин моделро таҳрир карда истодааст (Намоиши моделҳои сершумор)',
   'aiModel.hostPickBadgeAria': 'Соҳиби хона {name} Edit-ро истифода мебарад',
-  'autoComplete.conceptMapRealtime': 'Харитаи консепсия пешниҳодҳои муносибатҳои воқеиро истифода мебарад, лутфан бо эҷод кардани пайвандҳо муносибатҳо эҷод кунед',
   'autoComplete.doubleBubbleNeedBothTopics': 'Лутфан пеш аз тавлид мавзӯъҳои чап ва ростро пур кунед',
   'autoComplete.doubleBubbleTopicPair': '{left} ва {right}',
   'autoComplete.enterTopicFirst': 'Лутфан аввал мундариҷаи мавзӯъро ворид кунед',

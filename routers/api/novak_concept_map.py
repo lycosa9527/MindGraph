@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from agents.novak_concept_map.chat_editor import run_novak_chat_edit
 from config.database import get_async_db
+from config.settings import config
 from models.domain.auth import User
 from services.infrastructure.http.error_handler import LLMServiceError
 from services.infrastructure.http.llm_http_errors import (
@@ -66,6 +67,8 @@ async def novak_concept_map_chat_edit(
     db: AsyncSession = Depends(get_async_db, scope="function"),
 ) -> dict[str, Any]:
     """Plan and apply conversational incremental edits on a Novak concept map."""
+    if not config.FEATURE_CONCEPT_MAP and not req.diagram_id:
+        raise HTTPException(status_code=404, detail="Feature is disabled")
     if current_user is not None:
         await assert_student_ai_capability(db, current_user, request, "conversational_edit")
 

@@ -6,7 +6,6 @@ export type AutoCompleteValidationReason =
   | 'generation_in_progress'
   | 'select_diagram_type'
   | 'no_diagram_data'
-  | 'concept_map_realtime'
   | 'double_bubble_need_both_topics'
   | 'enter_topic_first'
 
@@ -29,7 +28,6 @@ export const AUTO_COMPLETE_VALIDATION_I18N: Record<AutoCompleteValidationReason,
   generation_in_progress: 'autoComplete.generationInProgress',
   select_diagram_type: 'autoComplete.selectDiagramType',
   no_diagram_data: 'autoComplete.noDiagramData',
-  concept_map_realtime: 'autoComplete.conceptMapRealtime',
   double_bubble_need_both_topics: 'autoComplete.doubleBubbleNeedBothTopics',
   enter_topic_first: 'autoComplete.enterTopicFirst',
 }

@@ -17,7 +17,7 @@ from services.diagram.semantic_spec_validation import (
 )
 
 _SKIP_NODE_TYPES = frozenset({"boundary", "label", "summary"})
-_ROOT_IDS = frozenset({"topic", "flow-topic", "left-topic", "right-topic"})
+_ROOT_IDS = frozenset({"topic", "focus-question", "flow-topic", "left-topic", "right-topic"})
 
 
 def _node_text(node: Dict[str, Any]) -> str:

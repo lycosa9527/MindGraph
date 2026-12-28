@@ -92,6 +92,7 @@ export type WorkbuddyNodeRole =
   | 'branch'
   | 'child'
   | 'concept'
+  | 'linking_phrase'
   | 'summary'
   | 'node'
 
@@ -302,6 +303,12 @@ function describeMindOrConcept(
     return { ...base, role: 'topic' }
   }
   if (diagramType === 'concept_map') {
+    if (
+      node.type === 'linking_phrase' ||
+      (node.data as { novakRole?: string } | undefined)?.novakRole === 'linking_phrase'
+    ) {
+      return { ...base, role: 'linking_phrase' }
+    }
     return { ...base, role: 'concept' }
   }
   const parent = mindMapTreeParentId(connections, node.id) ?? undefined

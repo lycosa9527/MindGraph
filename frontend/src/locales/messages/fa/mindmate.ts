@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'در حال حاضر نتیجه {name} را نشان می‌دهد',
   'aiModel.hostPickBadgeTooltip': 'میزبان در حال ویرایش نسخه این مدل از نمودار است (نمای چند مدلی)',
   'aiModel.hostPickBadgeAria': 'میزبان در حال ویرایش با استفاده از {name} است.',
-  'autoComplete.conceptMapRealtime': 'نقشه‌های مفهومی از پیشنهادهای رابطه‌ای در لحظه استفاده می‌کنند؛ برای تولید، لینک ایجاد کنید',
   'autoComplete.doubleBubbleNeedBothTopics': 'لطفاً قبل از تولید، موضوعات چپ و راست را پر کنید',
   'autoComplete.doubleBubbleTopicPair': '{left} و {right}',
   'autoComplete.enterTopicFirst': 'لطفا ابتدا محتوای موضوع را وارد کنید',

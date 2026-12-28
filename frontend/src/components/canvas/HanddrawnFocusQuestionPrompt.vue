@@ -40,7 +40,7 @@ const FALLBACK_CARD_HEIGHT = 132
 const FALLBACK_FINALE_CARD_WIDTH = 368
 const FALLBACK_FINALE_CARD_HEIGHT = 224
 
-const { currentLanguage } = useLanguage()
+const { t, currentLanguage } = useLanguage()
 const diagramStore = useDiagramSession()
 const {
   isOpen,
@@ -66,150 +66,53 @@ const isHandleReady = computed(() => dragHandleHighlightRect.value !== null)
 
 const copy = computed(() => {
   const isRight = layout.value?.side === 'right'
+  const closeLabel = t('conceptMap.novak.guideClose')
   if (isFreeCreateStep.value) {
-    if (currentLanguage.value === 'zh') {
-      return {
-        stepBadge: '第 4 步 · 自由创作',
-        title: '太棒了，你已掌握核心绘制方法！',
-        body: '接下来，沿着你的焦点问题自由生长思路吧——双击空白处捕捉新概念，拖拽连线梳理因果与层级，让零散的知识点织成一张清晰、有逻辑的概念网络。',
-        hint: '双击空白新建 · 拖拽连线构关系 · 双击文字随时修改',
-        targetLabel: '',
-        finishBtn: '开始自由创作',
-        closeLabel: '关闭提示',
-      }
-    }
-    if (currentLanguage.value === 'zh-tw') {
-      return {
-        stepBadge: '第 4 步 · 自由創作',
-        title: '太棒了，你已掌握核心繪製方法！',
-        body: '接下來，沿著你的焦點問題自由延伸思路吧——雙擊空白處捕捉新概念，拖曳連線梳理因果與層級，讓零散的知識點織成一張清晰、有邏輯的概念網絡。',
-        hint: '雙擊空白新建 · 拖曳連線構關係 · 雙擊文字隨時修改',
-        targetLabel: '',
-        finishBtn: '開始自由創作',
-        closeLabel: '關閉提示',
-      }
-    }
     return {
-      stepBadge: 'Step 4 · Create Freely',
-      title: "You're all set — make it yours!",
-      body: 'Keep growing your ideas from your focus question: double-click blank space to capture concepts and drag links to weave a clear, connected knowledge map.',
-      hint: 'Double-click to add · Drag to connect · Double-click text to edit',
+      stepBadge: t('conceptMap.novak.guide4Badge'),
+      title: t('conceptMap.novak.guide4Title'),
+      body: t('conceptMap.novak.guide4Body'),
+      hint: t('conceptMap.novak.guide4Hint'),
       targetLabel: '',
-      finishBtn: 'Start Creating',
-      closeLabel: 'Dismiss hint',
+      finishBtn: t('conceptMap.novak.guide4Finish'),
+      closeLabel,
     }
   }
 
   if (isDragConnectStep.value) {
-    if (currentLanguage.value === 'zh') {
-      return {
-        stepBadge: '第 3 步',
-        title: '拖拽生成关联节点',
-        body: isHandleReady.value
-          ? '按住箭头指向的蓝色拖拽图标（≡），拖到空白处松开即可生成相连的新节点。'
-          : '点击选中该节点，再按住节点上方出现的蓝色图标（≡）向外拖拽，即可生成相连的新节点。',
-        hint: '按住 Ctrl 拖拽可生成不带连接词的直接连线。',
-        targetLabel: '',
-        finishBtn: '',
-        closeLabel: '关闭提示',
-      }
-    }
-    if (currentLanguage.value === 'zh-tw') {
-      return {
-        stepBadge: '第 3 步',
-        title: '拖曳生成關聯節點',
-        body: isHandleReady.value
-          ? '按住箭頭指向的藍色拖曳圖示（≡），拖到空白處放開即可生成相連的新節點。'
-          : '點擊選中該節點，再按住節點上方出現的藍色圖示（≡）向外拖曳，即可生成相連的新節點。',
-        hint: '按住 Ctrl 拖曳可生成不帶連接詞的直接連線。',
-        targetLabel: '',
-        finishBtn: '',
-        closeLabel: '關閉提示',
-      }
-    }
     return {
-      stepBadge: 'Step 3',
-      title: 'Drag to Add Linked Node',
+      stepBadge: t('conceptMap.novak.guide3Badge'),
+      title: t('conceptMap.novak.guide3Title'),
       body: isHandleReady.value
-        ? 'Drag the highlighted blue handle (≡) into blank space and release to create a linked node.'
-        : 'Select the node, then drag the blue handle (≡) above it into blank space to create a linked node.',
-      hint: 'Hold Ctrl while dragging for a direct link without a linking phrase.',
+        ? t('conceptMap.novak.guide3BodyReady')
+        : t('conceptMap.novak.guide3BodySelect'),
+      hint: t('conceptMap.novak.guide3Hint'),
       targetLabel: '',
       finishBtn: '',
-      closeLabel: 'Dismiss hint',
+      closeLabel,
     }
   }
 
   if (isCreateNodeStep.value) {
-    if (currentLanguage.value === 'zh') {
-      return {
-        stepBadge: '第 2 步',
-        title: '创建概念节点',
-        body: '双击画布空白区域，即可生成一个新的概念节点。',
-        hint: '建议先在焦点问题下方添加最核心的总概念。',
-        targetLabel: '双击空白处新建节点',
-        finishBtn: '',
-        closeLabel: '关闭提示',
-      }
-    }
-    if (currentLanguage.value === 'zh-tw') {
-      return {
-        stepBadge: '第 2 步',
-        title: '建立概念節點',
-        body: '雙擊畫布空白區域，即可生成一個新的概念節點。',
-        hint: '建議先在焦點問題下方加入最核心的總概念。',
-        targetLabel: '雙擊空白處新建節點',
-        finishBtn: '',
-        closeLabel: '關閉提示',
-      }
-    }
     return {
-      stepBadge: 'Step 2',
-      title: 'Add a Concept Node',
-      body: 'Double-click any blank area on the canvas to create a new concept node.',
-      hint: 'Start with the most inclusive root concept below the focus question.',
-      targetLabel: 'Double-click here',
+      stepBadge: t('conceptMap.novak.guide2Badge'),
+      title: t('conceptMap.novak.guide2Title'),
+      body: t('conceptMap.novak.guide2Body'),
+      hint: t('conceptMap.novak.guide2Hint'),
+      targetLabel: t('conceptMap.novak.guide2Target'),
       finishBtn: '',
-      closeLabel: 'Dismiss hint',
+      closeLabel,
     }
   }
 
-  if (currentLanguage.value === 'zh') {
-    return {
-      stepBadge: '第 1 步',
-      title: '输入焦点问题',
-      body: isRight
-        ? '在左侧焦点问题框内直接输入核心问题，按 Enter 或点击画布完成。'
-        : '在右侧焦点问题框内直接输入核心问题，按 Enter 或点击画布完成。',
-      hint: '例：为什么地球上会有四季变化？',
-      targetLabel: '',
-      finishBtn: '',
-      closeLabel: '关闭提示',
-    }
-  }
-  if (currentLanguage.value === 'zh-tw') {
-    return {
-      stepBadge: '第 1 步',
-      title: '輸入焦點問題',
-      body: isRight
-        ? '在左側焦點問題框內直接輸入核心問題，按 Enter 或點擊畫布完成。'
-        : '在右側焦點問題框內直接輸入核心問題，按 Enter 或點擊畫布完成。',
-      hint: '例：為什麼地球上會有四季變化？',
-      targetLabel: '',
-      finishBtn: '',
-      closeLabel: '關閉提示',
-    }
-  }
   return {
-    stepBadge: 'Step 1',
-    title: 'Enter Focus Question',
-    body: isRight
-      ? 'Type your core question directly inside the Focus Question box on the left, then press Enter.'
-      : 'Type your core question directly inside the Focus Question box on the right, then press Enter.',
-    hint: 'e.g. Why do we have seasons on Earth?',
+    stepBadge: t('conceptMap.novak.guide1Badge'),
+    title: t('conceptMap.novak.guide1Title'),
+    body: isRight ? t('conceptMap.novak.guide1BodyLeft') : t('conceptMap.novak.guide1BodyRight'),
+    hint: t('conceptMap.novak.guide1Hint'),
     targetLabel: '',
     finishBtn: '',
-    closeLabel: 'Dismiss hint',
+    closeLabel,
   }
 })
 

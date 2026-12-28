@@ -214,7 +214,6 @@ declare module 'vue' {
     CollabLiveBadge: typeof import('./components/social/CollabLiveBadge.vue')['default']
     CollabUserRail: typeof import('./components/canvas/CollabUserRail.vue')['default']
     CommentPanel: typeof import('./components/library/CommentPanel.vue')['default']
-    ConceptMapFocusQuestionModal: typeof import('./components/canvas/ConceptMapFocusQuestionModal.vue')['default']
     ConceptMapFocusReviewPicker: typeof import('./components/canvas/ConceptMapFocusReviewPicker.vue')['default']
     ConceptMapLabelPicker: typeof import('./components/canvas/ConceptMapLabelPicker.vue')['default']
     ConceptMapRootConceptPicker: typeof import('./components/canvas/ConceptMapRootConceptPicker.vue')['default']

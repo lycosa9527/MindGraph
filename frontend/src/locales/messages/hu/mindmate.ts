@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Jelenleg {name} eredmény látható',
   'aiModel.hostPickBadgeTooltip': 'A háztulajdonos a modell illusztrált változatát szerkeszti (több modell nézet)',
   'aiModel.hostPickBadgeAria': 'A háztulajdonos a {name} Szerkesztést használja',
-  'autoComplete.conceptMapRealtime': 'A koncepciótérkép valós idejű kapcsolati javaslatokat használ, ezért linkek létrehozásával generáljon kapcsolatokat',
   'autoComplete.doubleBubbleNeedBothTopics': 'A generálás előtt töltse ki a bal és jobb oldali témát',
   'autoComplete.doubleBubbleTopicPair': '{left} és {right}',
   'autoComplete.enterTopicFirst': 'Kérjük, először adja meg a tárgy tartalmát',

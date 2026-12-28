@@ -28,6 +28,7 @@ import { loadConceptMapSpec } from './conceptMap'
 import { loadDoubleBubbleMapSpec } from './doubleBubbleMap'
 import { loadFlowMapSpec } from './flowMap'
 import { loadGenericSpec } from './generic'
+import { foldLegacyConceptMapToNovak } from './legacyConceptMapNovak'
 import { loadMindMapSpec, nodesAndConnectionsToMindMapSpec } from './mindMap'
 import { loadMultiFlowMapSpec } from './multiFlowMap'
 import { loadTreeMapSpec } from './treeMap'
@@ -197,6 +198,9 @@ function loadSpecForDiagramTypeInScope(
       }
     } else {
       result = loadGenericSpec(spec)
+      if (diagramType === 'concept_map') {
+        result = foldLegacyConceptMapToNovak(result)
+      }
     }
     if (diagramType === 'tree_map') {
       result = { ...result, nodes: ensureTreeMapTopicLayout(result.nodes) }

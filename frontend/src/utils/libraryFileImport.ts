@@ -9,6 +9,10 @@ import { loadSpecForDiagramType } from '@/stores/specLoader'
 import type { DiagramType } from '@/types'
 import { CMAP_PARSE_FAILED, decodeCmapToConceptMapSpec } from '@/utils/cmapImport'
 import {
+  isValidImportedDiagramSpec,
+  isValidMindGraphPersistSpec,
+} from '@/utils/importedDiagramSpec'
+import {
   MG_FILE_NOT_ENCRYPTED,
   decodeMgFileToJsonText,
   encodeMgFileContents,
@@ -75,51 +79,7 @@ function clipDocumentLabel(raw: string): string {
   return `${label.slice(0, DOCUMENT_LABEL_LIMIT)}…`
 }
 
-function isImportedMindMapTree(spec: Record<string, unknown>): boolean {
-  if (typeof spec.topic !== 'string' || spec.topic.trim().length === 0) return false
-  const buckets = [spec.children, spec.leftBranches, spec.rightBranches]
-  if (!buckets.some((bucket) => Array.isArray(bucket))) return false
-  return buckets.every((bucket) => bucket === undefined || Array.isArray(bucket))
-}
-
-function isValidMindGraphExport(obj: unknown): obj is Record<string, unknown> {
-  if (!obj || typeof obj !== 'object') return false
-  const spec = obj as Record<string, unknown>
-  const type = spec.type as DiagramType | undefined
-  if (!type || !VALID_DIAGRAM_TYPES.includes(type)) return false
-  if (!Array.isArray(spec.nodes) || !Array.isArray(spec.connections)) return false
-  if (spec.nodes.length === 0) return false
-  return true
-}
-
-export function isValidImportedDiagramSpec(obj: unknown): obj is Record<string, unknown> {
-  if (!obj || typeof obj !== 'object') return false
-  const spec = obj as Record<string, unknown>
-  const type = spec.type as DiagramType | undefined
-  if (!type || !VALID_DIAGRAM_TYPES.includes(type)) return false
-  if (type === 'concept_map') {
-    const units = spec.concept_units
-    const unitsOk =
-      Array.isArray(units) &&
-      units.length > 0 &&
-      units.every(
-        (unit: unknown) =>
-          unit !== null &&
-          typeof unit === 'object' &&
-          typeof (unit as { id?: unknown }).id === 'string' &&
-          typeof (unit as { label?: unknown }).label === 'string'
-      )
-    const relationshipsOk = Array.isArray(spec.relationships)
-    const topicOk = typeof spec.topic === 'string' && spec.topic.length > 0
-    if (unitsOk && relationshipsOk && topicOk) return true
-    const conceptsOkLegacy = Array.isArray(spec.concepts) && spec.concepts.length > 0
-    return conceptsOkLegacy && relationshipsOk && topicOk
-  }
-  if ((type === 'mind_map' || type === 'mindmap') && isImportedMindMapTree(spec)) {
-    return true
-  }
-  return isValidMindGraphExport(obj)
-}
+export { isValidImportedDiagramSpec }
 
 interface OutlineNode {
   text: string
@@ -264,7 +224,7 @@ export async function convertLibraryImportSpecToMg(
   const encoded = await encodeMgFileContents(JSON.stringify(materialized), version)
   const text = await decodeMgFileToJsonText(bytesToArrayBuffer(encoded))
   const parsed = JSON.parse(text) as unknown
-  if (!isValidMindGraphExport(parsed) && !isValidImportedDiagramSpec(parsed)) {
+  if (!isValidMindGraphPersistSpec(parsed) && !isValidImportedDiagramSpec(parsed)) {
     throw new LibraryImportError('sidebar.libraryImport.failed')
   }
   return parsed as Record<string, unknown>
@@ -303,6 +263,9 @@ async function parseMgFile(file: File): Promise<Record<string, unknown>> {
 export function libraryImportTitle(spec: Record<string, unknown>, fileName: string): string {
   if (typeof spec.topic === 'string' && spec.topic.trim()) return spec.topic.trim()
   if (typeof spec.title === 'string' && spec.title.trim()) return spec.title.trim()
+  if (typeof spec.focus_question === 'string' && spec.focus_question.trim()) {
+    return spec.focus_question.trim()
+  }
   return fileStem(fileName)
 }
 

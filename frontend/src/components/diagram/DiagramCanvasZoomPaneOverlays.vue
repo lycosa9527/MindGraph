@@ -38,7 +38,7 @@ const props = defineProps<{
 }>()
 
 const diagramStore = useDiagramSession()
-const { currentLanguage } = useLanguage()
+const { t, currentLanguage } = useLanguage()
 const linkPreviewStroke = computed(() =>
   resolveConceptMapEdgeStrokeColor(diagramStore.data?._mindmap_theme)
 )
@@ -48,11 +48,7 @@ const linkPreviewFill = computed(
     NOVAK_CONCEPT_NODE_STYLE.backgroundColor ??
     '#e9eefa'
 )
-const directLinkBadgeLabel = computed(() => {
-  if (currentLanguage.value === 'zh') return '直连（无连接词）'
-  if (currentLanguage.value === 'zh-tw') return '直連（無連接詞）'
-  return 'Direct link'
-})
+const directLinkBadgeLabel = computed(() => t('conceptMap.novak.directLink'))
 const directLinkBadgeWidth = computed(() =>
   currentLanguage.value === 'zh' || currentLanguage.value === 'zh-tw' ? 108 : 74
 )

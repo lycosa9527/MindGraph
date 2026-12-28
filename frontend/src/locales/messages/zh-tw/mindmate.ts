@@ -42,7 +42,6 @@ export default {
   'aiModel.tooltip.showingResult': '當前顯示 {name} 結果',
   'aiModel.hostPickBadgeTooltip': '房主正在編輯該模型的圖示版本（多模型視圖）',
   'aiModel.hostPickBadgeAria': '房主正在使用 {name} 編輯',
-  'autoComplete.conceptMapRealtime': '概念圖使用實時關係建議，請通過創建鏈接來生成關係',
   'autoComplete.doubleBubbleNeedBothTopics': '請填寫左右兩個主題後再生成',
   'autoComplete.doubleBubbleTopicPair': '{left} 和 {right}',
   'autoComplete.enterTopicFirst': '請先輸入主題內容',

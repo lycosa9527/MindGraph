@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Αυτήν τη στιγμή εμφανίζονται {name} αποτελέσματα',
   'aiModel.hostPickBadgeTooltip': 'Ο ιδιοκτήτης του σπιτιού επεξεργάζεται μια εικονογραφημένη έκδοση αυτού του μοντέλου (Προβολή πολλαπλών μοντέλων)',
   'aiModel.hostPickBadgeAria': 'Ο ιδιοκτήτης σπιτιού χρησιμοποιεί {name} Επεξεργασία',
-  'autoComplete.conceptMapRealtime': 'Ο εννοιολογικός χάρτης χρησιμοποιεί προτάσεις σχέσεων σε πραγματικό χρόνο, δημιουργήστε σχέσεις δημιουργώντας συνδέσμους',
   'autoComplete.doubleBubbleNeedBothTopics': 'Συμπληρώστε το αριστερό και το δεξί θέμα πριν από τη δημιουργία',
   'autoComplete.doubleBubbleTopicPair': '{left} και {right}',
   'autoComplete.enterTopicFirst': 'Εισαγάγετε πρώτα το περιεχόμενο του θέματος',

@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Aktualisht shfaqet rezultati i {name}',
   'aiModel.hostPickBadgeTooltip': 'Pritësi po redakton versionin e këtij modeli të diagramit (pamje multi-model)',
   'aiModel.hostPickBadgeAria': 'Pritësi po redakton duke përdorur {name}',
-  'autoComplete.conceptMapRealtime': 'Hartat e koncepteve përdorin sugjerime marrëdhëniesh në kohë reale; krijoni lidhje për të gjeneruar',
   'autoComplete.doubleBubbleNeedBothTopics': 'Plotësoni të dy temat — majtas dhe djathtas — para gjenerimit',
   'autoComplete.doubleBubbleTopicPair': '{left} kundrejt {right}',
   'autoComplete.enterTopicFirst': 'Shkruani fillimisht përmbajtjen e temës',

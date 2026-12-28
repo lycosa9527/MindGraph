@@ -38,7 +38,7 @@ from services.utils.typing_helpers import redis_decode
 
 logger = logging.getLogger(__name__)
 
-CACHE_SCHEMA_VERSION = "v3"
+CACHE_SCHEMA_VERSION = "v4"
 STORE_FIELDS = (
     "spec",
     "diagram_type",
@@ -120,18 +120,13 @@ def fingerprint_generation_request(
     expand_branch: str | None = None,
     mind_map_topic: str | None = None,
     parent_branch: str | None = None,
-    concept_a: str | None = None,
-    concept_b: str | None = None,
-    concept_map_topic: str | None = None,
-    link_direction: str | None = None,
     dimension_only_mode: bool | None = None,
-    concept_map_relationship_only: bool | None = None,
     existing_analogies: list[Any] | None = None,
     reference_branches: list[Any] | None = None,
     existing_branch_children: list[Any] | None = None,
     secondary_language: str | None = None,
 ) -> str:
-    """SHA-256 of the canonical complete-match fields (schema ``v2``)."""
+    """SHA-256 of the canonical complete-match fields (schema ``v4``)."""
     analogies = existing_analogies if isinstance(existing_analogies, list) else []
     payload = {
         "v": CACHE_SCHEMA_VERSION,
@@ -148,12 +143,7 @@ def fingerprint_generation_request(
         "expand_branch": normalize_search_text(expand_branch),
         "mind_map_topic": normalize_search_text(mind_map_topic),
         "parent_branch": normalize_search_text(parent_branch),
-        "concept_a": normalize_search_text(concept_a),
-        "concept_b": normalize_search_text(concept_b),
-        "concept_map_topic": normalize_search_text(concept_map_topic),
-        "link_direction": normalize_search_text(link_direction),
         "dimension_only_mode": bool(dimension_only_mode),
-        "concept_map_relationship_only": bool(concept_map_relationship_only),
         "existing_analogies": analogies,
         "reference_branches": [normalize_search_text(item) for item in (reference_branches or []) if _has_text(item)],
         "existing_branch_children": [
@@ -208,12 +198,7 @@ def resolve_generation_cache_lookup(prepared: dict[str, Any]) -> Optional[tuple[
         expand_branch=getattr(req, "expand_branch", None),
         mind_map_topic=getattr(req, "mind_map_topic", None),
         parent_branch=getattr(req, "parent_branch", None),
-        concept_a=getattr(req, "concept_a", None),
-        concept_b=getattr(req, "concept_b", None),
-        concept_map_topic=getattr(req, "concept_map_topic", None),
-        link_direction=getattr(req, "link_direction", None),
         dimension_only_mode=getattr(req, "dimension_only_mode", None),
-        concept_map_relationship_only=getattr(req, "concept_map_relationship_only", None),
         existing_analogies=getattr(req, "existing_analogies", None),
         reference_branches=getattr(req, "reference_branches", None),
         existing_branch_children=getattr(req, "existing_branch_children", None),

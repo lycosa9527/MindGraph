@@ -12,6 +12,8 @@ from __future__ import annotations
 
 from typing import Any, Callable, Dict, List, Optional
 
+from agents.novak_concept_map.legacy_convert import ensure_novak_concept_map_spec
+
 _TEXT_LIMIT = 200
 _DEPTH_LIMIT = 6
 
@@ -254,8 +256,12 @@ def _sanitize_bridge(spec: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
 
 def _sanitize_concept(spec: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """Concept map: topic, concept labels, and labeled edges."""
-    topic = _clip(spec.get("topic"))
+    """Concept map: Novak persist canvas, or a leftover triple template."""
+    nodes = spec.get("nodes")
+    if isinstance(nodes, list) and nodes:
+        converted = ensure_novak_concept_map_spec(spec)
+        return converted if converted.get("nodes") else None
+    topic = _clip(spec.get("topic") or spec.get("focus_question"))
     concepts = _string_list(spec.get("concepts"))
     relationships: List[Dict[str, str]] = []
     raw_rels = spec.get("relationships")
@@ -276,7 +282,7 @@ def _sanitize_concept(spec: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             )
     if not topic or not concepts or not relationships:
         return None
-    return {"topic": topic, "concepts": concepts, "relationships": relationships}
+    return ensure_novak_concept_map_spec({"topic": topic, "concepts": concepts, "relationships": relationships})
 
 
 _SANITIZERS: Dict[str, Callable[[Dict[str, Any]], Optional[Dict[str, Any]]]] = {
@@ -319,6 +325,9 @@ def topic_from_diagram_spec(diagram_type: str, spec: Dict[str, Any]) -> str:
         if isinstance(analogies, list) and analogies and isinstance(analogies[0], dict):
             return _clip(analogies[0].get("left"))
         return ""
+    focus = _clip(spec.get("focus_question"))
+    if focus:
+        return focus
     for key in ("topic", "title", "event", "whole"):
         text = _clip(spec.get(key))
         if text:

@@ -21,6 +21,7 @@ import {
   polarToPosition,
 } from '@/utils/layout/radial'
 
+import { foldLegacyConceptMapToNovak } from './legacyConceptMapNovak'
 import type { SpecLoaderResult } from './types'
 
 const CONCEPT_RING_RADIUS = 150
@@ -365,5 +366,5 @@ export function loadConceptMapSpec(spec: Record<string, unknown>): SpecLoaderRes
     connections.push(conn)
   })
 
-  return { nodes, connections }
+  return foldLegacyConceptMapToNovak({ nodes, connections })
 }

@@ -11,10 +11,8 @@ import { Loader2, Sparkles, X } from '@lucide/vue'
 
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNovakConceptMapGenerate } from '@/composables/novakConceptMap/useNovakConceptMapGenerate'
-import { useUIStore } from '@/stores/ui'
 
 const { t } = useLanguage()
-const uiStore = useUIStore()
 const {
   isOpen,
   focusQuestionInput,
@@ -31,23 +29,12 @@ const {
 
 const textareaRef = ref<HTMLTextAreaElement | null>(null)
 
-const isChineseUi = computed(() => String(uiStore.language || 'zh').startsWith('zh'))
-
-const quickExamples = computed(() =>
-  isChineseUi.value
-    ? [
-        '为什么地球上会有四季变化？',
-        '光合作用如何将光能转化为化学能？',
-        '细胞呼吸与光合作用有什么联系？',
-        'Transformer 架构是如何工作的？',
-      ]
-    : [
-        'What is a concept map?',
-        'Why do we have seasons on Earth?',
-        'How does photosynthesis convert light energy into chemical energy?',
-        'How does the Transformer architecture work?',
-      ]
-)
+const quickExamples = computed(() => [
+  t('conceptMap.novak.exampleSeasons'),
+  t('conceptMap.novak.examplePhotosynthesis'),
+  t('conceptMap.novak.exampleRespiration'),
+  t('conceptMap.novak.exampleTransformer'),
+])
 
 watch(isOpen, async (open) => {
   if (!open) return

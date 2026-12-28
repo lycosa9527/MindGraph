@@ -150,3 +150,55 @@ def project_tree_onto_persist(
     if isinstance(styles, dict):
         updated["_node_styles"] = {key: value for key, value in styles.items() if str(key) in kept_ids}
     return updated
+
+
+def _collect_rewrite_texts(node: Dict[str, Any], into: Dict[str, str]) -> None:
+    source_ids = node.get("source_ids") or node.get("topic_source_ids")
+    text = str(node.get("text") or node.get("topic") or "").strip()
+    if isinstance(source_ids, list) and text:
+        for source_id in source_ids:
+            key = str(source_id).strip()
+            if key and key not in into:
+                into[key] = text
+    children = node.get("children")
+    if isinstance(children, list):
+        for child in children:
+            if isinstance(child, dict):
+                _collect_rewrite_texts(child, into)
+
+
+def rewrite_concept_map_persist_texts(
+    original_spec: Dict[str, Any],
+    optimized: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Rewrite Novak persist node labels and keep the bipartite connections."""
+    texts: Dict[str, str] = {}
+    _collect_rewrite_texts(optimized, texts)
+    topic = str(optimized.get("topic") or "").strip()
+    nodes = original_spec.get("nodes")
+    updated_nodes: List[Dict[str, Any]] = []
+    if isinstance(nodes, list):
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            node_id = str(node.get("id") or "")
+            rewritten = texts.get(node_id)
+            updated_nodes.append(_write_text(node, rewritten) if rewritten else dict(node))
+    if topic:
+        rewritten_nodes: List[Dict[str, Any]] = []
+        for node in updated_nodes:
+            node_id = str(node.get("id") or "")
+            data = node.get("data")
+            is_focus = node_id == "focus-question" or (
+                isinstance(data, dict) and data.get("novakRole") == "focus_question"
+            )
+            rewritten_nodes.append(_write_text(node, topic) if is_focus else node)
+        updated_nodes = rewritten_nodes
+    updated = dict(original_spec)
+    updated["nodes"] = updated_nodes
+    if topic:
+        updated["topic"] = topic
+        if "focus_question" in updated:
+            updated["focus_question"] = topic
+    updated["type"] = "concept_map"
+    return updated

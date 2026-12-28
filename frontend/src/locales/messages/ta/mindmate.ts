@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'தற்போது {name} முடிவுகளைக் காட்டுகிறது',
   'aiModel.hostPickBadgeTooltip': 'வீட்டு உரிமையாளர் இந்த மாதிரியின் விளக்கப் பதிப்பைத் திருத்துகிறார் (பல மாதிரிக் காட்சி)',
   'aiModel.hostPickBadgeAria': 'வீட்டு உரிமையாளர் {name} திருத்தத்தைப் பயன்படுத்துகிறார்',
-  'autoComplete.conceptMapRealtime': 'கருத்து வரைபடம் நிகழ்நேர உறவு பரிந்துரைகளைப் பயன்படுத்துகிறது, இணைப்புகளை உருவாக்குவதன் மூலம் உறவுகளை உருவாக்கவும்',
   'autoComplete.doubleBubbleNeedBothTopics': 'உருவாக்கும் முன் இடது மற்றும் வலது தலைப்புகளை நிரப்பவும்',
   'autoComplete.doubleBubbleTopicPair': '{left} மற்றும் {right}',
   'autoComplete.enterTopicFirst': 'முதலில் பொருள் உள்ளடக்கத்தை உள்ளிடவும்',

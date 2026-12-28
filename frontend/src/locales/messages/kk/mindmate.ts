@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Қазіргі уақытта {name} нәтижелері көрсетілуде',
   'aiModel.hostPickBadgeTooltip': 'Үй иесі осы үлгінің суреттелген нұсқасын өңдеуде (Бірнеше үлгі көрінісі)',
   'aiModel.hostPickBadgeAria': 'Үй иесі {name} өңдеуді пайдалануда',
-  'autoComplete.conceptMapRealtime': 'Тұжырымдама картасы нақты уақыттағы қарым-қатынас ұсыныстарын пайдаланады, сілтемелер жасау арқылы қарым-қатынастарды жасаңыз',
   'autoComplete.doubleBubbleNeedBothTopics': 'Жасалмас бұрын сол және оң жақ тақырыптарды толтырыңыз',
   'autoComplete.doubleBubbleTopicPair': '{left} және {right}',
   'autoComplete.enterTopicFirst': 'Алдымен тақырып мазмұнын енгізіңіз',

@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'В момента се показват {name} резултати',
   'aiModel.hostPickBadgeTooltip': 'Собственикът на дома редактира илюстрирана версия на този модел (изглед на множество модели)',
   'aiModel.hostPickBadgeAria': 'Собственикът на жилище използва {name} Edit',
-  'autoComplete.conceptMapRealtime': 'Концептуалната карта използва предложения за връзки в реално време, моля, генерирайте връзки чрез създаване на връзки',
   'autoComplete.doubleBubbleNeedBothTopics': 'Моля, попълнете лявата и дясната тема преди генериране',
   'autoComplete.doubleBubbleTopicPair': '{left} и {right}',
   'autoComplete.enterTopicFirst': 'Моля, първо въведете съдържанието на темата',

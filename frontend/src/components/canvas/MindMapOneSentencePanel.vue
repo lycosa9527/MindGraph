@@ -31,7 +31,7 @@ const emit = defineEmits<{
   (e: 'close'): void
 }>()
 
-const { t, isZh } = useLanguage()
+const { t } = useLanguage()
 const authStore = useAuthStore()
 const diagramStore = useDiagramSession()
 const canvasOwner = inject(KITTY_CANVAS_OWNER_KEY, null)
@@ -71,7 +71,7 @@ const isConceptMap = computed(() => diagramStore.type === 'concept_map')
 const suggestionKeys = computed(() => oneSentenceSuggestionKeysForDiagram(diagramStore.type))
 const conceptMapSuggestions = computed(() =>
   isConceptMap.value
-    ? buildConceptMapOneSentenceSuggestions(diagramStore.data?.nodes, isZh.value)
+    ? buildConceptMapOneSentenceSuggestions(diagramStore.data?.nodes, t)
     : []
 )
 const activeSuggestionIndex = ref(0)

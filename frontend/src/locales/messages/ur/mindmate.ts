@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'فی الحال {name} نتائج دکھا رہے ہیں۔',
   'aiModel.hostPickBadgeTooltip': 'گھر کا مالک اس ماڈل کے ایک تصویری ورژن میں ترمیم کر رہا ہے (متعدد ماڈل ویو)',
   'aiModel.hostPickBadgeAria': 'گھر کا مالک {name} ترمیم استعمال کر رہا ہے۔',
-  'autoComplete.conceptMapRealtime': 'تصور کا نقشہ حقیقی وقت میں تعلقات کی تجاویز کا استعمال کرتا ہے، براہ کرم لنکس بنا کر تعلقات پیدا کریں۔',
   'autoComplete.doubleBubbleNeedBothTopics': 'براہ کرم تخلیق کرنے سے پہلے بائیں اور دائیں عنوانات کو پُر کریں۔',
   'autoComplete.doubleBubbleTopicPair': '{left} اور {right}',
   'autoComplete.enterTopicFirst': 'براہ کرم پہلے موضوع کا مواد درج کریں۔',

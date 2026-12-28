@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'ھازىر {name} نەتىجىسىنى كۆرسەتمەكتە',
   'aiModel.hostPickBadgeTooltip': 'ئۆي ئىگىسى بۇ مودېلنىڭ رەسىملىك ​​نۇسخىسىنى تەھرىرلەۋاتىدۇ (كۆپ مودېل كۆرۈنۈش)',
   'aiModel.hostPickBadgeAria': 'ئۆي ئىگىسى {name} تەھرىرلەۋاتىدۇ',
-  'autoComplete.conceptMapRealtime': 'ئۇقۇم خەرىتىسى ھەقىقىي ۋاقىتتىكى مۇناسىۋەت تەكلىپلىرىنى ئىشلىتىدۇ ، ئۇلىنىش قۇرۇش ئارقىلىق مۇناسىۋەت ھاسىل قىلىڭ',
   'autoComplete.doubleBubbleNeedBothTopics': 'ھاسىل قىلىشتىن بۇرۇن سول ۋە ئوڭ تېمىلارنى تولدۇرۇڭ',
   'autoComplete.doubleBubbleTopicPair': '{left} ۋە {right}',
   'autoComplete.enterTopicFirst': 'ئالدى بىلەن تېما مەزمۇنىنى كىرگۈزۈڭ',

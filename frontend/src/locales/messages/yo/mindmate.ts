@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Lọwọlọwọ n ṣafihan awọn abajade {name}',
   'aiModel.hostPickBadgeTooltip': 'Onile n ṣatunṣe ẹya alaworan ti awoṣe yii (Wiwo Awoṣe pupọ)',
   'aiModel.hostPickBadgeAria': 'Onile n lo _MG_0__ Ṣatunkọ',
-  'autoComplete.conceptMapRealtime': 'Maapu Erongba nlo awọn imọran ibatan akoko gidi, jọwọ ṣe agbekalẹ awọn ibatan nipa ṣiṣẹda awọn ọna asopọ',
   'autoComplete.doubleBubbleNeedBothTopics': 'Jọwọ fọwọsi awọn koko-ọrọ osi ati ọtun ṣaaju ipilẹṣẹ',
   'autoComplete.doubleBubbleTopicPair': '_MG_0__ ati _MG_1__',
   'autoComplete.enterTopicFirst': 'Jọwọ kọ koko-ọrọ sii ni akọkọ',

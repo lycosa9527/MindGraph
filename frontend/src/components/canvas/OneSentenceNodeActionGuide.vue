@@ -32,7 +32,7 @@ const emit = defineEmits<{
   (e: 'select', example: string): void
 }>()
 
-const { t, isZh } = useLanguage()
+const { t } = useLanguage()
 const diagramStore = useDiagramStore()
 const rootRef = ref<HTMLElement | null>(null)
 
@@ -40,9 +40,10 @@ type GuideChip = { id: string; label: string; labelKey?: string; phrase: string 
 
 const rows = computed(() => {
   if (diagramStore.type === 'concept_map') {
-    return buildConceptMapOneSentenceGuideRows(diagramStore.data?.nodes, isZh.value).map((row) => ({
+    return buildConceptMapOneSentenceGuideRows(diagramStore.data?.nodes, t).map((row) => ({
       id: row.id,
       label: row.label,
+      labelKey: row.labelKey,
       example: row.pills[0]?.phrase ?? '',
       pills: row.pills as GuideChip[],
     }))
@@ -56,6 +57,7 @@ const rows = computed(() => {
     return {
       id: row.id,
       label: raw.replace(/[：:]\s*$/u, '').trim() || raw,
+      labelKey: undefined as string | undefined,
       example,
       pills: chips.length
         ? chips
@@ -247,7 +249,12 @@ onUnmounted(() => {
               class="min-w-0 truncate text-left text-xs text-slate-700 dark:text-slate-200"
               @click="onSelect(row.pills[0]?.phrase || row.example)"
             >
-              {{ row.label }}
+              <I18nText
+                v-if="row.labelKey"
+                :k="row.labelKey"
+                dense
+              />
+              <template v-else>{{ row.label }}</template>
             </button>
             <div class="flex max-w-[58%] shrink-0 flex-wrap items-center justify-end gap-1">
               <button

@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Trenutno prikazuje {name} rezultatov',
   'aiModel.hostPickBadgeTooltip': 'Lastnik stanovanja ureja ilustrirano različico tega modela (pogled več modelov)',
   'aiModel.hostPickBadgeAria': 'Lastnik stanovanja uporablja {name} Edit',
-  'autoComplete.conceptMapRealtime': 'Konceptni zemljevid uporablja predloge razmerij v realnem času, ustvarite razmerja z ustvarjanjem povezav',
   'autoComplete.doubleBubbleNeedBothTopics': 'Pred generiranjem izpolnite levo in desno temo',
   'autoComplete.doubleBubbleTopicPair': '{left} in {right}',
   'autoComplete.enterTopicFirst': 'Najprej vnesite vsebino predmeta',

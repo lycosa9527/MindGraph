@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Hazirda {name} neticesi ko’rsatilmoqda',
   'aiModel.hostPickBadgeTooltip': 'Ev sahibi bu modelin diagramma versiyasini tahrir edir (choxmodelli gorunush)',
   'aiModel.hostPickBadgeAria': 'Ev sahibi {name} bilan tahrir edir',
-  'autoComplete.conceptMapRealtime': 'Konsept xeriteleri real vaxt elaqe tekliflerinden foydalanish edir; yaratmaq uchun havola qurun',
   'autoComplete.doubleBubbleNeedBothTopics': 'Generatsiyadan avval sol va sag mavzulari doldurun',
   'autoComplete.doubleBubbleTopicPair': '{left} va {right}',
   'autoComplete.enterTopicFirst': 'Avvalce mavzu mazmununu kiriting',

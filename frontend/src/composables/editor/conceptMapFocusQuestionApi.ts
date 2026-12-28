@@ -1,6 +1,6 @@
 /**
  * Concept map focus question — shared API calls for validation + suggestion SSE
- * (used by ConceptMapFocusQuestionModal and conceptMapFocusReview store)
+ * (used by conceptMapFocusReview store)
  */
 import { i18n } from '@/i18n'
 import { authFetch } from '@/utils/api'

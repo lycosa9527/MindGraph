@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'يتم عرض نتائج {name} حاليًا',
   'aiModel.hostPickBadgeTooltip': 'يقوم صاحب المنزل بتحرير نسخة مصورة من هذا النموذج (عرض النماذج المتعددة)',
   'aiModel.hostPickBadgeAria': 'يستخدم مالك المنزل {name} تحرير',
-  'autoComplete.conceptMapRealtime': 'تستخدم خريطة المفاهيم اقتراحات العلاقات في الوقت الفعلي، يرجى إنشاء العلاقات عن طريق إنشاء الروابط',
   'autoComplete.doubleBubbleNeedBothTopics': 'يرجى ملء المواضيع اليسرى واليمنى قبل الإنشاء',
   'autoComplete.doubleBubbleTopicPair': '{left} و{right}',
   'autoComplete.enterTopicFirst': 'الرجاء إدخال محتوى الموضوع أولا',

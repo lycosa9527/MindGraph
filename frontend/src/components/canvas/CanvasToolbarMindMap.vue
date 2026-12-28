@@ -346,37 +346,14 @@ function handleWorksheetTextMenuClick() {
   eventBus.emit('toolbar:worksheet_text_requested', {})
 }
 
-const handdrawnConceptMapLabel = computed(() => {
-  if (currentLanguage.value === 'zh') return '手绘概念图'
-  if (currentLanguage.value === 'zh-tw') return '手繪概念圖'
-  return 'Hand-drawn Concept Map'
-})
+const handdrawnConceptMapLabel = computed(() => t('conceptMap.novak.handdrawn'))
 
-const handdrawnConfirmCopy = computed(() => {
-  if (currentLanguage.value === 'zh') {
-    return {
-      title: '清空当前画布',
-      message: '接下来的操作会清空当前画布，仅保留焦点问题框并清除已有焦点问题内容，是否继续？',
-      confirmButtonText: '确认清空',
-      cancelButtonText: '取消',
-    }
-  }
-  if (currentLanguage.value === 'zh-tw') {
-    return {
-      title: '清空目前畫布',
-      message: '接下來的操作會清空目前畫布，僅保留焦點問題框並清除已有焦點問題內容，是否繼續？',
-      confirmButtonText: '確認清空',
-      cancelButtonText: '取消',
-    }
-  }
-  return {
-    title: 'Clear Current Canvas',
-    message:
-      'This will clear the current canvas and keep only an empty Focus Question box. Continue?',
-    confirmButtonText: 'Clear & Continue',
-    cancelButtonText: 'Cancel',
-  }
-})
+const handdrawnConfirmCopy = computed(() => ({
+  title: t('conceptMap.novak.handdrawnClearTitle'),
+  message: t('conceptMap.novak.handdrawnClearMessage'),
+  confirmButtonText: t('conceptMap.novak.handdrawnClearConfirm'),
+  cancelButtonText: t('conceptMap.novak.cancel'),
+}))
 
 async function handleHanddrawnConceptMapClick(): Promise<void> {
   const copy = handdrawnConfirmCopy.value
@@ -404,11 +381,7 @@ async function handleHanddrawnConceptMapClick(): Promise<void> {
   }, 220)
 }
 
-const expertSkeletonMapLabel = computed(() => {
-  if (currentLanguage.value === 'zh') return '专家骨架图'
-  if (currentLanguage.value === 'zh-tw') return '專家骨架圖'
-  return 'Expert Skeleton Map'
-})
+const expertSkeletonMapLabel = computed(() => t('conceptMap.novak.expertSkeleton'))
 
 function handleExpertSkeletonMapClick(): void {
   if (expertSkeleton.isOpen.value) {
@@ -418,13 +391,7 @@ function handleExpertSkeletonMapClick(): void {
 
   const result = startExpertSkeletonMap(diagramStore)
   if (!result.ok) {
-    const warning =
-      currentLanguage.value === 'zh'
-        ? '当前图示暂无可拆分的下级概念，请先生成或绘制包含多层级的完整概念图。'
-        : currentLanguage.value === 'zh-tw'
-          ? '目前圖示暫無可拆分的下級概念，請先生成或繪製包含多層級的完整概念圖。'
-          : 'No deeper concepts to extract. Generate or build a multi-level concept map first.'
-    notify.warning(warning)
+    notify.warningKey('conceptMap.novak.expertSkeletonEmpty')
     return
   }
 
@@ -1157,7 +1124,10 @@ watch(
               @click="handleHanddrawnConceptMapClick"
             >
               <PenTool class="w-4 h-4" />
-              <span class="mm-btn__label">{{ handdrawnConceptMapLabel }}</span>
+              <MmToolbarLabel
+                class="mm-btn__label"
+                k="conceptMap.novak.handdrawn"
+              />
             </button>
           </ElTooltip>
           <ElTooltip
@@ -1175,7 +1145,10 @@ watch(
               @click="handleExpertSkeletonMapClick"
             >
               <Network class="w-4 h-4" />
-              <span class="mm-btn__label">{{ expertSkeletonMapLabel }}</span>
+              <MmToolbarLabel
+                class="mm-btn__label"
+                k="conceptMap.novak.expertSkeleton"
+              />
             </button>
           </ElTooltip>
           <I18nTooltip
@@ -1426,9 +1399,12 @@ watch(
             :short-labels="shortLabels"
           />
           <I18nTooltip
-            v-if="!caps.conceptMap"
             :k="
-              aiBlockedByCollab ? 'canvas.toolbar.collabAiBlocked' : 'canvas.ribbon.topicGenerate'
+              aiBlockedByCollab
+                ? 'canvas.toolbar.collabAiBlocked'
+                : caps.conceptMap
+                  ? 'canvas.toolbar.aiGenerate'
+                  : 'canvas.ribbon.topicGenerate'
             "
             placement="bottom"
             :disabled="shortLabels && !aiBlockedByCollab"
@@ -1443,14 +1419,14 @@ watch(
               :aria-label="
                 aiBlockedByCollab
                   ? t('canvas.toolbar.collabAiBlocked')
-                  : t('canvas.ribbon.topicGenerate')
+                  : t(caps.conceptMap ? 'canvas.toolbar.aiGenerate' : 'canvas.ribbon.topicGenerate')
               "
               @click="onGuestAiToolClick($event, () => ribbon.handleAIGenerate())"
             >
               <Sparkles class="w-4 h-4" />
               <MmToolbarLabel
                 class="mm-btn__label"
-                k="canvas.ribbon.topicGenerate"
+                :k="caps.conceptMap ? 'canvas.toolbar.aiGenerate' : 'canvas.ribbon.topicGenerate'"
               />
             </button>
           </I18nTooltip>

@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Momenteel wordt het resultaat {name} weergegeven',
   'aiModel.hostPickBadgeTooltip': 'De host bewerkt de versie van dit model van het diagram (weergave met meerdere modellen)',
   'aiModel.hostPickBadgeAria': 'Host bewerkt met {name}',
-  'autoComplete.conceptMapRealtime': 'Conceptmaps maken gebruik van real-time relatiesuggesties; maak links om te genereren',
   'autoComplete.doubleBubbleNeedBothTopics': 'Vul zowel het linker- als het rechteronderwerp in voordat u genereert',
   'autoComplete.doubleBubbleTopicPair': '{left} versus {right}',
   'autoComplete.enterTopicFirst': 'Voer eerst de onderwerpinhoud in',

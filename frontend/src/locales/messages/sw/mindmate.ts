@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Inaonyesha matokeo {name} kwa sasa',
   'aiModel.hostPickBadgeTooltip': 'Mmiliki wa nyumba anahariri toleo lililoonyeshwa la mtindo huu (Mwonekano wa Muundo Nyingi)',
   'aiModel.hostPickBadgeAria': 'Mmiliki wa nyumba anatumia {name} Hariri',
-  'autoComplete.conceptMapRealtime': 'Ramani ya dhana hutumia mapendekezo ya uhusiano wa wakati halisi, tafadhali tengeneza uhusiano kwa kuunda viungo',
   'autoComplete.doubleBubbleNeedBothTopics': 'Tafadhali jaza mada ya kushoto na kulia kabla ya kuzalisha',
   'autoComplete.doubleBubbleTopicPair': '{left} na {right}',
   'autoComplete.enterTopicFirst': 'Tafadhali ingiza maudhui ya mada kwanza',

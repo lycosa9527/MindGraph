@@ -25,6 +25,10 @@ const { selectOption, prevPage, nextPage, isLoadingMoreFor } = useConceptMapRela
 const currentLabel = computed(() => {
   const entry = activeEntry.value
   if (!entry) return ''
+  const phrase = diagramStore.data?.nodes?.find((node) => node.id === entry[0])
+  if (phrase?.type === 'linking_phrase' || phrase?.data?.novakRole === 'linking_phrase') {
+    return (phrase.text ?? '').trim()
+  }
   const conn = diagramStore.data?.connections?.find((c) => c.id === entry[0])
   return (conn?.label ?? '').trim()
 })
@@ -40,7 +44,12 @@ watch(
   ([entry]) => {
     if (!entry) return
     const connExists = diagramStore.data?.connections?.some((c) => c.id === entry[0])
-    if (!connExists) {
+    const phraseExists = diagramStore.data?.nodes?.some(
+      (node) =>
+        node.id === entry[0] &&
+        (node.type === 'linking_phrase' || node.data?.novakRole === 'linking_phrase')
+    )
+    if (!connExists && !phraseExists) {
       relationshipStore.clearConnection(entry[0])
     }
   },

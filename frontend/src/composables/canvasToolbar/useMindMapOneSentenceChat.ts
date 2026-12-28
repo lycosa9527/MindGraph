@@ -817,7 +817,7 @@ export function useMindMapOneSentenceChat() {
       replyState.resetForNewTurn()
       if (diagramStore.type === 'concept_map') {
         oneSentence.setPhase('edit')
-        pushKittyMessage(conceptMapOneSentenceWelcome(isZh.value))
+        pushKittyMessage(conceptMapOneSentenceWelcome(t))
       } else if (
         shouldUseOneSentenceEditFlow(diagramStore, savedDiagramsStore, llmResultsStore, phase.value)
       ) {

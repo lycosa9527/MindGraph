@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Одоогоор {name} үр дүнг харуулж байна',
   'aiModel.hostPickBadgeTooltip': 'Гэрийн эзэн энэ загварын зурагтай хувилбарыг засварлаж байна (Олон загвар харах)',
   'aiModel.hostPickBadgeAria': 'Гэрийн эзэн {name} Edit ашиглаж байна',
-  'autoComplete.conceptMapRealtime': 'Үзэл баримтлалын зураг нь бодит цагийн харилцааны зөвлөмжийг ашигладаг тул холбоос үүсгэн харилцаа үүсгэнэ үү',
   'autoComplete.doubleBubbleNeedBothTopics': 'Үүсгэхийн өмнө зүүн болон баруун талын сэдвүүдийг бөглөнө үү',
   'autoComplete.doubleBubbleTopicPair': '{left} ба {right}',
   'autoComplete.enterTopicFirst': 'Эхлээд сэдвийн агуулгыг оруулна уу',

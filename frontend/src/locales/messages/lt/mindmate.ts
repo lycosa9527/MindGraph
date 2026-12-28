@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Šiuo metu rodomi {name} rezultatai',
   'aiModel.hostPickBadgeTooltip': 'Namo savininkas redaguoja iliustruotą šio modelio versiją (kelių modelių rodinys)',
   'aiModel.hostPickBadgeAria': 'Namo savininkas naudoja {name} Redaguoti',
-  'autoComplete.conceptMapRealtime': 'Koncepcinis žemėlapis naudoja realiojo laiko santykių pasiūlymus. Kurdami nuorodas, sukurkite ryšius',
   'autoComplete.doubleBubbleNeedBothTopics': 'Prieš kurdami užpildykite kairę ir dešinę temas',
   'autoComplete.doubleBubbleTopicPair': '{left} ir {right}',
   'autoComplete.enterTopicFirst': 'Pirmiausia įveskite temos turinį',

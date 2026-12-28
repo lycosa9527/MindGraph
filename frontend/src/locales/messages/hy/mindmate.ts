@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Ներկայումս ցուցադրվում են {name} արդյունքները',
   'aiModel.hostPickBadgeTooltip': 'Տան սեփականատերը խմբագրում է այս մոդելի պատկերազարդ տարբերակը (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'Տան սեփականատերը օգտագործում է {name} Edit',
-  'autoComplete.conceptMapRealtime': 'Հայեցակարգային քարտեզն օգտագործում է իրական ժամանակի հարաբերությունների առաջարկներ, խնդրում ենք ստեղծել հարաբերություններ՝ ստեղծելով հղումներ',
   'autoComplete.doubleBubbleNeedBothTopics': 'Խնդրում ենք լրացնել ձախ և աջ թեմաները նախքան ստեղծելը',
   'autoComplete.doubleBubbleTopicPair': '{left} և {right}',
   'autoComplete.enterTopicFirst': 'Խնդրում ենք նախ մուտքագրել թեմայի բովանդակությունը',

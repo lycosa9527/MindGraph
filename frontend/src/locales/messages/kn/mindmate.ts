@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'ಪ್ರಸ್ತುತ {name} ಫಲಿತಾಂಶಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ',
   'aiModel.hostPickBadgeTooltip': 'ಮನೆ ಮಾಲೀಕರು ಈ ಮಾದರಿಯ ಸಚಿತ್ರ ಆವೃತ್ತಿಯನ್ನು ಸಂಪಾದಿಸುತ್ತಿದ್ದಾರೆ (ಬಹು ಮಾದರಿ ವೀಕ್ಷಣೆ)',
   'aiModel.hostPickBadgeAria': 'ಮನೆಮಾಲೀಕರು {name} ಸಂಪಾದನೆಯನ್ನು ಬಳಸುತ್ತಿದ್ದಾರೆ',
-  'autoComplete.conceptMapRealtime': 'ಪರಿಕಲ್ಪನೆಯ ನಕ್ಷೆಯು ನೈಜ-ಸಮಯದ ಸಂಬಂಧ ಸಲಹೆಗಳನ್ನು ಬಳಸುತ್ತದೆ, ದಯವಿಟ್ಟು ಲಿಂಕ್‌ಗಳನ್ನು ರಚಿಸುವ ಮೂಲಕ ಸಂಬಂಧಗಳನ್ನು ರಚಿಸಿ',
   'autoComplete.doubleBubbleNeedBothTopics': 'ದಯವಿಟ್ಟು ರಚಿಸುವ ಮೊದಲು ಎಡ ಮತ್ತು ಬಲ ವಿಷಯಗಳನ್ನು ಭರ್ತಿ ಮಾಡಿ',
   'autoComplete.doubleBubbleTopicPair': '{left} ಮತ್ತು {right}',
   'autoComplete.enterTopicFirst': 'ದಯವಿಟ್ಟು ಮೊದಲು ವಿಷಯದ ವಿಷಯವನ್ನು ನಮೂದಿಸಿ',

@@ -1,8 +1,5 @@
 """Bilingual spec mirror checks. The primary object stays valid when the mirror is dropped."""
 
-import pytest
-
-from agents.concept_maps.concept_map_agent import ConceptMapAgent
 from agents.diagram_bilingual.bridge_mirror import bridge_has_inline_gloss, stamp_bridge_bilingual
 from agents.diagram_bilingual.split import mirror_matches, peel_bilingual_spec, transplant_secondary
 from utils.bilingual_prompt import bilingual_max_tokens, bilingual_prompt_scope
@@ -62,26 +59,32 @@ def test_transplant_trims_extra_items_and_copies_agent_ids() -> None:
     assert mirror_matches(built, built["secondary"]) is True
 
 
-@pytest.mark.asyncio
-async def test_concept_map_enhance_keeps_secondary_mirror() -> None:
-    """Rebuilding a concept map must not throw away the second language."""
-    agent = ConceptMapAgent(model="qwen")
+def test_concept_map_canvas_keeps_secondary_mirror() -> None:
+    """A Novak canvas persist spec keeps a matching second-language node list."""
     spec = {
-        "topic": "光合作用",
-        "concepts": ["叶绿体", "阳光"],
-        "relationships": [{"from": "光合作用", "to": "叶绿体", "label": "发生在"}],
+        "type": "concept_map",
+        "topic": "焦点问题：光合作用发生在哪里？",
+        "nodes": [
+            {"id": "focus-question", "text": "焦点问题：光合作用发生在哪里？", "type": "topic"},
+            {"id": "c1", "text": "叶绿体", "type": "branch"},
+        ],
+        "connections": [],
         "secondary": {
-            "topic": "Photosynthesis",
-            "concepts": ["Chloroplast", "Sunlight"],
-            "relationships": [{"from": "Photosynthesis", "to": "Chloroplast", "label": "occurs in"}],
+            "type": "concept_map",
+            "topic": "Focus question: Where does photosynthesis occur?",
+            "nodes": [
+                {
+                    "id": "focus-question",
+                    "text": "Focus question: Where does photosynthesis occur?",
+                    "type": "topic",
+                },
+                {"id": "c1", "text": "Chloroplast", "type": "branch"},
+            ],
+            "connections": [],
         },
     }
-    result = await agent.enhance_spec(spec)
-    assert result["success"] is True
-    enhanced = result["spec"]
-    assert enhanced["secondary"]["topic"] == "Photosynthesis"
-    assert enhanced["secondary"]["concepts"] == ["Chloroplast", "Sunlight"]
-    assert peel_bilingual_spec(enhanced, "zh", "en") is True
+    assert peel_bilingual_spec(spec, "zh", "en") is True
+    assert spec["secondary"]["nodes"][1]["text"] == "Chloroplast"
 
 
 def test_bridge_rebuild_keeps_a_complete_second_language() -> None:

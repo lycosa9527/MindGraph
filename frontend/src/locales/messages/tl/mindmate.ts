@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Kasalukuyang ipinapakita ang resulta ng {name}',
   'aiModel.hostPickBadgeTooltip': 'In-edit ng host ang bersyon ng diagram ng modelong ito (multi-model view)',
   'aiModel.hostPickBadgeAria': 'Ang host ay nag-e-edit gamit ang {name}',
-  'autoComplete.conceptMapRealtime': 'Gumagamit ang mga concept map ng real-time na mga mungkahi sa relasyon; lumikha ng mga link upang makabuo',
   'autoComplete.doubleBubbleNeedBothTopics': 'Mangyaring punan ang parehong kaliwa at kanang mga paksa bago bumuo',
   'autoComplete.doubleBubbleTopicPair': '{left} kumpara sa {right}',
   'autoComplete.enterTopicFirst': 'Mangyaring ilagay muna ang nilalaman ng paksa',

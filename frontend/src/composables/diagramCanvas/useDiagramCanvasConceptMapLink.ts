@@ -214,6 +214,9 @@ export function useDiagramCanvasConceptMapLink(options: {
     })
     if (lpId) {
       diagramStore.pushHistory('Add link')
+      if (llmResultsStore.selectedModel) {
+        void generateRelationship(lpId, payload.sourceId, payload.targetId)
+      }
     }
   }
 
@@ -425,7 +428,10 @@ export function useDiagramCanvasConceptMapLink(options: {
           eventBus.emit('node:edit_requested', { nodeId: newId })
         })
       } else {
-        createBipartiteProposition(sourceId, newId, { focusLinkingPhrase: true })
+        const lpId = createBipartiteProposition(sourceId, newId, { focusLinkingPhrase: true })
+        if (lpId && llmResultsStore.selectedModel) {
+          void generateRelationship(lpId, sourceId, newId)
+        }
       }
     }
     diagramStore.pushHistory(

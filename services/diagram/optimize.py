@@ -16,6 +16,10 @@ import json
 import logging
 from typing import Any, Dict, Optional
 
+from agents.novak_concept_map.legacy_convert import (
+    ensure_novak_concept_map_spec,
+    is_concept_map_persist_spec,
+)
 from models.requests.requests_diagram_optimize import (
     DIAGRAM_OPTIMIZE_MODEL,
     OptimizeDiagramConstraints,
@@ -27,7 +31,11 @@ from services.diagram.optimize_guard import (
     guard_optimized_map,
     guard_optimized_tree,
 )
-from services.diagram.optimize_persist import can_project_optimize_tree, project_tree_onto_persist
+from services.diagram.optimize_persist import (
+    can_project_optimize_tree,
+    project_tree_onto_persist,
+    rewrite_concept_map_persist_texts,
+)
 from services.diagram.optimize_prompt import build_optimize_prompts
 from services.diagram.semantic_spec_validation import (
     normalize_diagram_type_slug,
@@ -127,7 +135,10 @@ def normalize_optimized_spec(spec: Dict[str, Any], diagram_type: str) -> Dict[st
                     cleaned.append({"left": left, "right": right, "id": item.get("id", index)})
             updated["analogies"] = cleaned
     if slug == "concept_map":
-        updated.setdefault("relationships", [])
+        if is_concept_map_persist_spec(updated):
+            updated["type"] = "concept_map"
+            return updated
+        return ensure_novak_concept_map_spec(updated)
     updated["type"] = slug
     return updated
 
@@ -146,6 +157,8 @@ async def optimize_diagram_spec(
     """Call qwen3.8-flash and return a constrained native diagram spec plus usage."""
     _ensure_spec_size(spec)
     slug = normalize_diagram_type_slug(diagram_type)
+    if slug == "concept_map":
+        spec = ensure_novak_concept_map_spec(spec)
     output_language = resolve_output_language(language, "zh")
     system_message, user_message = build_optimize_prompts(
         spec=spec,
@@ -186,6 +199,21 @@ async def optimize_diagram_spec(
         logger.warning("[DiagramOptimize] model JSON was incomplete: %s", exc)
         raise ValueError("invalid_optimized_spec") from exc
     extracted = extract_optimized_map(parsed)
+    if slug == "concept_map" and is_concept_map_persist_spec(spec):
+        rewritten = rewrite_concept_map_persist_texts(
+            spec,
+            guard_optimized_tree(
+                extracted,
+                original_spec=spec,
+                diagram_type=slug,
+                policy=policy,
+                constraints=constraints,
+            ),
+        )
+        visible = guard_user_visible(rewritten)
+        if not isinstance(visible, dict):
+            raise ValueError("invalid_optimized_spec")
+        return visible, usage_data
     if can_project_optimize_tree(spec, slug):
         projected = project_tree_onto_persist(
             spec,

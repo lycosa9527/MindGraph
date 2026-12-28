@@ -12,10 +12,11 @@ import {
   NOVAK_ROOT_NODE_STYLE,
 } from '@/config/novakConceptMapStyle'
 import type { LocaleCode } from '@/i18n/locales'
+import { translateForUiLocale } from '@/i18n/translateForUiLocale'
 import type { Connection, DiagramNode } from '@/types'
 
-function isChineseLocale(lang: LocaleCode): boolean {
-  return lang === 'zh' || lang === 'zh-tw' || lang.startsWith('zh-')
+function lt(key: string, lang: LocaleCode): string {
+  return translateForUiLocale(key, lang)
 }
 
 function makeBipartiteEdge(
@@ -44,9 +45,8 @@ function makeBipartiteEdge(
 }
 
 export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<string, unknown> {
-  const zh = isChineseLocale(lang)
-  const focusQuestion = zh ? '为什么地球上会有四季变化？' : 'Why do we have seasons?'
-  const focusBannerText = zh ? `焦点问题：${focusQuestion}` : `Focus question: ${focusQuestion}`
+  const focusQuestion = lt('conceptMap.novak.template.focusQuestion', lang)
+  const focusBannerText = `${lt('diagram.conceptMap.focusQuestionPrefix', lang)}${focusQuestion}`
 
   const nodes: DiagramNode[] = [
     {
@@ -60,7 +60,7 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'c1',
       type: 'branch',
-      text: zh ? '四季' : 'Seasons',
+      text: lt('conceptMap.novak.template.seasons', lang),
       position: { x: 430, y: 86 },
       style: { ...NOVAK_ROOT_NODE_STYLE },
       data: { novakRole: 'root', level: 0, branchGroup: 'root' },
@@ -68,14 +68,14 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'lp1',
       type: 'linking_phrase',
-      text: zh ? '决定于' : 'are determined by',
+      text: lt('conceptMap.novak.template.determinedBy', lang),
       position: { x: 440, y: 158 },
       data: { novakRole: 'linking_phrase', propositionType: 'dynamic', isCrossLink: false },
     },
     {
       id: 'c2',
       type: 'branch',
-      text: zh ? '太阳光照量' : 'Amount of Sunlight',
+      text: lt('conceptMap.novak.template.sunlight', lang),
       position: { x: 414, y: 214 },
       style: { ...NOVAK_CONCEPT_NODE_STYLE },
       data: { novakRole: 'concept', level: 1, branchGroup: 'core_driver' },
@@ -83,14 +83,14 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'lp2',
       type: 'linking_phrase',
-      text: zh ? '导致' : 'results in',
+      text: lt('conceptMap.novak.template.resultsIn', lang),
       position: { x: 586, y: 222 },
       data: { novakRole: 'linking_phrase', propositionType: 'dynamic', isCrossLink: false },
     },
     {
       id: 'c3',
       type: 'branch',
-      text: zh ? '季节性温度变化' : 'Seasonal Temperature Variations',
+      text: lt('conceptMap.novak.template.seasonalTemp', lang),
       position: { x: 694, y: 214 },
       style: { ...NOVAK_CONCEPT_NODE_STYLE },
       data: { novakRole: 'concept', level: 1, branchGroup: 'effect' },
@@ -98,14 +98,14 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'lp3',
       type: 'linking_phrase',
-      text: zh ? '决定于' : 'is determined by',
+      text: lt('conceptMap.novak.template.determinedByDay', lang),
       position: { x: 440, y: 290 },
       data: { novakRole: 'linking_phrase', propositionType: 'dynamic', isCrossLink: false },
     },
     {
       id: 'c4',
       type: 'branch',
-      text: zh ? '白昼长度' : 'Length of Day',
+      text: lt('conceptMap.novak.template.dayLength', lang),
       position: { x: 240, y: 350 },
       style: { ...NOVAK_CONCEPT_NODE_STYLE },
       data: { novakRole: 'concept', level: 2, branchGroup: 'day_length' },
@@ -113,7 +113,7 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'c5',
       type: 'branch',
-      text: zh ? '太阳地平高度' : 'Height of Sun above Horizon',
+      text: lt('conceptMap.novak.template.sunHeight', lang),
       position: { x: 586, y: 350 },
       style: { ...NOVAK_CONCEPT_NODE_STYLE },
       data: { novakRole: 'concept', level: 2, branchGroup: 'sun_height' },
@@ -121,28 +121,28 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'lp4',
       type: 'linking_phrase',
-      text: zh ? '更长于' : 'is longer in',
+      text: lt('conceptMap.novak.template.longerIn', lang),
       position: { x: 118, y: 428 },
       data: { novakRole: 'linking_phrase', propositionType: 'static', isCrossLink: false },
     },
     {
       id: 'lp8',
       type: 'linking_phrase',
-      text: zh ? '共同决定于' : 'are determined by',
+      text: lt('conceptMap.novak.template.jointlyDeterminedBy', lang),
       position: { x: 428, y: 428 },
       data: { novakRole: 'linking_phrase', propositionType: 'dynamic', isCrossLink: true },
     },
     {
       id: 'lp7',
       type: 'linking_phrase',
-      text: zh ? '更低在' : 'is lower in',
+      text: lt('conceptMap.novak.template.lowerIn', lang),
       position: { x: 760, y: 428 },
       data: { novakRole: 'linking_phrase', propositionType: 'static', isCrossLink: false },
     },
     {
       id: 'c6',
       type: 'branch',
-      text: zh ? '夏季' : 'Summer',
+      text: lt('conceptMap.novak.template.summer', lang),
       position: { x: 86, y: 496 },
       style: { ...NOVAK_EXAMPLE_NODE_STYLE },
       data: { novakRole: 'example', level: 3, branchGroup: 'season_summer' },
@@ -150,7 +150,7 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'c8',
       type: 'branch',
-      text: zh ? '地轴 23.5° 倾角' : '23.5° Tilt of Axis',
+      text: lt('conceptMap.novak.template.axialTilt', lang),
       position: { x: 256, y: 496 },
       style: { ...NOVAK_CONCEPT_NODE_STYLE },
       data: { novakRole: 'concept', level: 3, branchGroup: 'axial_tilt' },
@@ -158,7 +158,7 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'c9',
       type: 'branch',
-      text: zh ? '公转轨道位置' : 'Position in Orbit',
+      text: lt('conceptMap.novak.template.orbitPosition', lang),
       position: { x: 546, y: 496 },
       style: { ...NOVAK_CONCEPT_NODE_STYLE },
       data: { novakRole: 'concept', level: 3, branchGroup: 'orbital_position' },
@@ -166,7 +166,7 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'c7',
       type: 'branch',
-      text: zh ? '冬季' : 'Winter',
+      text: lt('conceptMap.novak.template.winter', lang),
       position: { x: 752, y: 496 },
       style: { ...NOVAK_EXAMPLE_NODE_STYLE },
       data: { novakRole: 'example', level: 3, branchGroup: 'season_winter' },
@@ -174,35 +174,35 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'lp14',
       type: 'linking_phrase',
-      text: zh ? '对……几乎无影响' : 'has little effect on',
+      text: lt('conceptMap.novak.template.littleEffect', lang),
       position: { x: 868, y: 496 },
       data: { novakRole: 'linking_phrase', propositionType: 'dynamic', isCrossLink: true },
     },
     {
       id: 'lp9',
       type: 'linking_phrase',
-      text: zh ? '在夏季指向' : 'in summer points toward',
+      text: lt('conceptMap.novak.template.summerPoints', lang),
       position: { x: 298, y: 576 },
       data: { novakRole: 'linking_phrase', propositionType: 'dynamic', isCrossLink: false },
     },
     {
       id: 'lp10',
       type: 'linking_phrase',
-      text: zh ? '使地轴指向或背离' : 'points axis toward or away from',
+      text: lt('conceptMap.novak.template.axisToward', lang),
       position: { x: 454, y: 576 },
       data: { novakRole: 'linking_phrase', propositionType: 'dynamic', isCrossLink: true },
     },
     {
       id: 'lp11',
       type: 'linking_phrase',
-      text: zh ? '伴随' : 'with',
+      text: lt('conceptMap.novak.template.with', lang),
       position: { x: 668, y: 576 },
       data: { novakRole: 'linking_phrase', propositionType: 'static', isCrossLink: false },
     },
     {
       id: 'c10',
       type: 'branch',
-      text: zh ? '太阳' : 'Sun',
+      text: lt('conceptMap.novak.template.sun', lang),
       position: { x: 396, y: 646 },
       style: { ...NOVAK_CONCEPT_NODE_STYLE },
       data: { novakRole: 'concept', level: 4, branchGroup: 'astronomical_anchor' },
@@ -210,7 +210,7 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'c11',
       type: 'branch',
-      text: zh ? '日地距离微小变化' : 'Slight Variation in Distance',
+      text: lt('conceptMap.novak.template.distanceVar', lang),
       position: { x: 614, y: 646 },
       style: { ...NOVAK_CONCEPT_NODE_STYLE },
       data: { novakRole: 'concept', level: 4, branchGroup: 'orbital_position' },
@@ -218,14 +218,14 @@ export function buildNovakConceptMapDefaultTemplate(lang: LocaleCode): Record<st
     {
       id: 'lp13',
       type: 'linking_phrase',
-      text: zh ? '仅具有' : 'has',
+      text: lt('conceptMap.novak.template.has', lang),
       position: { x: 662, y: 718 },
       data: { novakRole: 'linking_phrase', propositionType: 'dynamic', isCrossLink: false },
     },
     {
       id: 'c12',
       type: 'branch',
-      text: zh ? '可忽略的影响' : 'Negligible Effect',
+      text: lt('conceptMap.novak.template.negligible', lang),
       position: { x: 628, y: 776 },
       style: { ...NOVAK_CONCEPT_NODE_STYLE },
       data: { novakRole: 'concept', level: 5, branchGroup: 'orbital_position' },

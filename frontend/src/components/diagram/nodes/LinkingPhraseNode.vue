@@ -62,13 +62,9 @@ function handleEditCancel() {
   isEditing.value = false
 }
 
-const { currentLanguage } = useLanguage()
+const { t } = useLanguage()
 
-const linkHandleTitle = computed(() => {
-  if (currentLanguage.value === 'zh') return '拖拽创建分支连接'
-  if (currentLanguage.value === 'zh-tw') return '拖曳建立分支連線'
-  return 'Drag to create a branch link'
-})
+const linkHandleTitle = computed(() => t('conceptMap.novak.phraseLinkHandle'))
 
 function onLinkHandlePointerDown(e: PointerEvent) {
   if (e.button !== 0 || !e.isPrimary) return

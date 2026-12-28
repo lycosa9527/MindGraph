@@ -9,6 +9,8 @@
 import type { NodeDimensionsMap } from '@/composables/diagrams/conceptMapHandles'
 import { canvasRunModel } from '@/config/canvasLlmMenu'
 import { applyThemeToConceptMapSpec } from '@/config/novakConceptMapStyle'
+import type { LocaleCode } from '@/i18n/locales'
+import { translateForUiLocale } from '@/i18n/translateForUiLocale'
 import type { DiagramSession } from '@/stores/diagram'
 import type { OneSentenceClarifyChoice } from '@/stores/oneSentence'
 import type { DiagramNode } from '@/types'
@@ -245,9 +247,10 @@ export async function executeNovakConceptMapChatEdit(params: {
   const reply =
     typeof payload.reply === 'string' && payload.reply.trim()
       ? payload.reply.trim()
-      : language.toLowerCase().startsWith('zh')
-        ? '已更新概念图。'
-        : 'Concept map updated.'
+      : translateForUiLocale(
+          'conceptMap.novak.chatEditUpdated',
+          (language.toLowerCase().startsWith('zh') ? 'zh' : 'en') as LocaleCode
+        )
 
   if (payload.mutated && payload.spec && typeof payload.spec === 'object') {
     const activeTheme = diagramStore.data?._mindmap_theme

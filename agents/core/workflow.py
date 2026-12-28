@@ -301,12 +301,6 @@ async def agent_graph_workflow_with_styles(
     fixed_dimension=None,
     # Tree map and brace map: dimension-only mode (user has dimension but no topic)
     dimension_only_mode=None,
-    # Concept map: relationship-only mode (generate label for link between two concepts)
-    concept_map_relationship_only=None,
-    concept_a=None,
-    concept_b=None,
-    concept_map_topic=None,
-    link_direction=None,
     # RAG integration: use knowledge space context
     use_rag=False,
     rag_top_k=5,
@@ -352,7 +346,7 @@ auto-complete - user has dimension but no topic (generate topic and children)
     """
     logger.debug("Starting simplified graph workflow")
     workflow_start_time = time.time()
-    topic_token = push_llm_log_topic(locked_topic or mind_map_topic or concept_map_topic or user_prompt)
+    topic_token = push_llm_log_topic(locked_topic or mind_map_topic or user_prompt)
     agent_phase_emit = phase_emitter_from_event_emitter(event_emit) or phase_emit
 
     # Initialize timing variables
@@ -361,14 +355,6 @@ auto-complete - user has dimension but no topic (generate topic and children)
     generation_time = 0.0
 
     try:
-        # Legacy concept_map_relationship_only is retired in favor of the Novak pipeline.
-        _ = link_direction
-        if concept_map_relationship_only and concept_a and concept_b:
-            return {
-                "success": False,
-                "error": "Relationship-only generation has been replaced by the Novak concept map pipeline.",
-            }
-
         # Validate inputs
         validate_inputs(user_prompt, language)
         _check_cancelled(cancel_event)
