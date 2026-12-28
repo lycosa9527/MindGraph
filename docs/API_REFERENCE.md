@@ -1037,7 +1037,7 @@ Each diagram type has a specific JSON structure. The API automatically normalize
 | **flow_map** | `title`, `steps`, `substeps` | `title`, `steps`, `substeps` | None needed |
 | **multi_flow_map** | `event`, `causes`, `effects` | `event`, `causes`, `effects` | None needed |
 | **mind_map** | `topic`, `children` | `topic`, `children`, `_layout` | Requires `_layout` enhancement (automatic) |
-| **concept_map** | `topic`, `concepts`, `relationships` | `topic`, `concepts`, `relationships` | None needed |
+| **concept_map** | `type`, `focus_question`, `nodes`, `connections` | `type`, `focus_question`, `nodes`, `connections` | Leftover `{topic, concepts, relationships}` compiles to the Novak canvas |
 
 #### Detailed Spec Formats
 
@@ -1152,11 +1152,18 @@ Each diagram type has a specific JSON structure. The API automatically normalize
 **Concept Map** (`concept_map`):
 ```json
 {
-  "topic": "Artificial Intelligence",
-  "concepts": ["Machine Learning", "Neural Networks", "Deep Learning"],
-  "relationships": [
-    {"from": "Artificial Intelligence", "to": "Machine Learning", "label": "includes"},
-    {"from": "Machine Learning", "to": "Neural Networks", "label": "uses"}
+  "type": "concept_map",
+  "focus_question": "What is artificial intelligence?",
+  "topic": "Focus question: What is artificial intelligence?",
+  "nodes": [
+    {"id": "focus-question", "type": "topic", "text": "Focus question: What is artificial intelligence?"},
+    {"id": "c0", "type": "branch", "text": "Machine Learning"},
+    {"id": "lp0", "type": "linking_phrase", "text": "includes"},
+    {"id": "c1", "type": "branch", "text": "Neural Networks"}
+  ],
+  "connections": [
+    {"source": "c0", "target": "lp0"},
+    {"source": "lp0", "target": "c1"}
   ]
 }
 ```

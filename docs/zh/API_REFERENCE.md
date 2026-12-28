@@ -1017,7 +1017,7 @@ MindGraph 支持 10 种图示类型，并具备基于 LLM 的智能分类。
 | **flow_map** | `title`, `steps`, `substeps` | `title`, `steps`, `substeps` | 无需处理 |
 | **multi_flow_map** | `event`, `causes`, `effects` | `event`, `causes`, `effects` | 无需处理 |
 | **mind_map** | `topic`, `children` | `topic`, `children`, `_layout` | 需要 `_layout` 增强（自动） |
-| **concept_map** | `topic`, `concepts`, `relationships` | `topic`, `concepts`, `relationships` | 无需处理 |
+| **concept_map** | `type`, `focus_question`, `nodes`, `connections` | `type`, `focus_question`, `nodes`, `connections` | 旧的 `{topic, concepts, relationships}` 会编译成 Novak 画布 |
 
 #### 详细规格格式
 
@@ -1132,11 +1132,18 @@ MindGraph 支持 10 种图示类型，并具备基于 LLM 的智能分类。
 **概念图**（`concept_map`）：
 ```json
 {
-  "topic": "Artificial Intelligence",
-  "concepts": ["Machine Learning", "Neural Networks", "Deep Learning"],
-  "relationships": [
-    {"from": "Artificial Intelligence", "to": "Machine Learning", "label": "includes"},
-    {"from": "Machine Learning", "to": "Neural Networks", "label": "uses"}
+  "type": "concept_map",
+  "focus_question": "什么是人工智能？",
+  "topic": "焦点问题：什么是人工智能？",
+  "nodes": [
+    {"id": "focus-question", "type": "topic", "text": "焦点问题：什么是人工智能？"},
+    {"id": "c0", "type": "branch", "text": "机器学习"},
+    {"id": "lp0", "type": "linking_phrase", "text": "包括"},
+    {"id": "c1", "type": "branch", "text": "神经网络"}
+  ],
+  "connections": [
+    {"source": "c0", "target": "lp0"},
+    {"source": "lp0", "target": "c1"}
   ]
 }
 ```

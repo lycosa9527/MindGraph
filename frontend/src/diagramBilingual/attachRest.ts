@@ -4,6 +4,7 @@
  */
 import { orderFlowStepNodes, substepsForFlowStep } from '@/stores/specLoader/flowMapSubsteps'
 import type { DiagramNode, DiagramType } from '@/types'
+import { isConceptMapFocusNode, isConceptMapLinkingPhrase } from '@/utils/conceptMapPersist'
 
 import { mirrorRecordList, mirrorString, mirrorStringList, readSecondaryMirror } from './mirror'
 
@@ -98,12 +99,19 @@ function attachConcept(nodes: DiagramNode[], mirror: Record<string, unknown>): v
     }
   }
   setGloss(
-    nodes.find((node) => node.id === 'topic' || node.id === 'focus-question' || node.type === 'topic'),
+    nodes.find(
+      (node) => node.id === 'topic' || node.id === 'focus-question' || node.type === 'topic'
+    ),
     mirrorString(mirror, 'topic')
   )
   if (mirrorNodes.length > 0) return
   const concepts = mirrorStringList(mirror, 'concepts')
-  const conceptNodes = nodes.filter((node) => node.id.startsWith('concept-'))
+  const conceptNodes = nodes.filter(
+    (node) =>
+      !isConceptMapFocusNode(node) &&
+      !isConceptMapLinkingPhrase(node) &&
+      (node.type === 'branch' || node.id.startsWith('concept-') || /^c\d+$/.test(node.id))
+  )
   conceptNodes.forEach((node, index) => setGloss(node, concepts[index]))
 }
 

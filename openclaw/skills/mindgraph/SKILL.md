@@ -129,7 +129,7 @@ Named-type aliases: `mindmap` → `mind_map`; 类比图 → `bridge_map`; 复流
 - **Tree vs brace** — tree = *kinds* (动物 → 哺乳类 → 狗). Brace = *parts* (植物 → 根 → 根毛). “电脑有哪些组成部分” → brace. “动物怎么分类” → tree.
 - **Flow vs multi-flow** — flow = sequence (煮咖啡：研磨 → 冲泡). Multi-flow = why/what followed (酒精灯爆炸：原因… / 结果…). “怎么做” → flow. “为什么 / 造成什么” → multi-flow.
 - **Double bubble vs bridge** — double bubble = Cat vs Dog (same + different). Bridge = bird:plane as fish:submarine (same *relation*). “比较A和B” → double bubble. “A之于B正如…” → bridge.
-- **Mind vs concept** — mind = branches from a center, no required link words. Concept = many concepts + `relationships` with labels (`is`, `causes`). “梳理知识点” → mind. “概念之间怎么连” → concept.
+- **Mind vs concept** — mind = branches from a center, no required link words. Concept = a focus question, concept boxes, and linking-phrase nodes. “梳理知识点” → mind. “概念之间怎么连” → concept.
 - **Mind vs circle** — circle is a **flat** ring of associations. Mind has **nested** children. Deep outline → mind.
 
 ### Worked picks
@@ -325,14 +325,22 @@ Required shapes only. Aliases accepted: `contexts`→`context`; `left_topic`/`ri
 
 ```json
 {
-  "topic": "What is water?",
+  "type": "concept_map",
   "focus_question": "What is water?",
-  "concepts": ["H2O"],
-  "relationships": [{ "from": "What is water?", "to": "H2O", "label": "is" }]
+  "topic": "Focus question: What is water?",
+  "nodes": [
+    { "id": "focus-question", "type": "topic", "text": "Focus question: What is water?" },
+    { "id": "c0", "type": "branch", "text": "H2O" },
+    { "id": "lp0", "type": "linking_phrase", "text": "is" }
+  ],
+  "connections": [
+    { "source": "focus-question", "target": "lp0" },
+    { "source": "lp0", "target": "c0" }
+  ]
 }
 ```
 
-(`concepts` / `relationships` may be `[]`.)
+A leftover `{topic, concepts, relationships}` spec still compiles on save.
 
 ## B. Patch existing
 

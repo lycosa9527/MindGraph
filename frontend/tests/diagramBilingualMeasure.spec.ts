@@ -160,4 +160,22 @@ describe('attachRemainingSecondary', () => {
     expect(nodes[1].textSecondary).toBe('Chloroplast')
     expect(nodes[2].textSecondary).toBe('Sunlight')
   })
+
+  it('stamps Novak concept ids from a leftover concepts mirror', () => {
+    const nodes: DiagramNode[] = [
+      { id: 'focus-question', text: '光合作用', type: 'topic', position: { x: 0, y: 0 } },
+      { id: 'c0', text: '叶绿体', type: 'branch', position: { x: 0, y: 0 } },
+      { id: 'lp0', text: '需要', type: 'linking_phrase', position: { x: 0, y: 0 } },
+      { id: 'c1', text: '阳光', type: 'branch', position: { x: 0, y: 0 } },
+    ]
+    attachRemainingSecondary('concept_map', nodes, {
+      topic: '光合作用',
+      concepts: ['叶绿体', '阳光'],
+      secondary: { topic: 'Photosynthesis', concepts: ['Chloroplast', 'Sunlight'] },
+    })
+    expect(nodes[0].textSecondary).toBe('Photosynthesis')
+    expect(nodes[1].textSecondary).toBe('Chloroplast')
+    expect(nodes[2].textSecondary).toBeUndefined()
+    expect(nodes[3].textSecondary).toBe('Sunlight')
+  })
 })

@@ -3,6 +3,7 @@
  * The vision call returns a typed spec. The dialog edits this draft, then
  * the canvas loads `specFromDraft`.
  */
+import { persistConceptMapFromLabels } from '@/stores/specLoader/legacyConceptMapNovak'
 import {
   conceptMapConceptLabels,
   conceptMapRelationshipsFromSpec,
@@ -234,7 +235,9 @@ function pairsFromSpec(spec: Record<string, unknown>): string {
 
 function relationshipsFromSpec(spec: Record<string, unknown>): string {
   return conceptMapRelationshipsFromSpec(spec)
-    .map((rel) => (rel.label ? `${rel.from} | ${rel.label} | ${rel.to}` : `${rel.from} | ${rel.to}`))
+    .map((rel) =>
+      rel.label ? `${rel.from} | ${rel.label} | ${rel.to}` : `${rel.from} | ${rel.to}`
+    )
     .join('\n')
 }
 
@@ -366,7 +369,7 @@ export function specFromDraft(draft: HanddrawnManualDraft): Record<string, unkno
     const concepts = linesOf(draft.items)
     const relationships = parseRelationships(draft.relationships)
     if (!topic || concepts.length === 0 || relationships.length === 0) return null
-    return { topic, concepts, relationships }
+    return persistConceptMapFromLabels(topic, concepts, relationships)
   }
   if (draft.diagramType === 'brace_map') {
     const parts = outlineToBraceParts(parseOutline(draft.outline))

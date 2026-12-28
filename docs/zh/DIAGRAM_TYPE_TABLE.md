@@ -15,7 +15,7 @@
 | **flow_map** | `title`, `steps`, `substeps` | `title`, `steps`, `substeps` | ✅ OK | 无需规范化 |
 | **multi_flow_map** | `event`, `causes`, `effects` | `event`, `causes`, `effects` | ✅ OK | 无需规范化 |
 | **mind_map** | `topic`, `children` | `topic`, `children`, `_layout` | ✅ HANDLED | 需要 `_layout` 增强（已实现） |
-| **concept_map** | `topic`, `concepts`, `relationships` | `topic`, `concepts`, `relationships` | ✅ OK | 无需规范化 |
+| **concept_map** | `type`, `focus_question`, `nodes`, `connections` | `type`, `focus_question`, `nodes`, `connections` | ✅ HANDLED | 旧的 `{topic, concepts, relationships}` 会编译成连接词节点 |
 
 ## 字段详情
 
@@ -57,5 +57,6 @@
 - **布局字段**：`_layout`（对象，含 `positions`、`connections`）— **必需**，但 prompt_to_diagram 不返回，必须增强
 
 ### concept_map
-- **主字段**：`topic`（字符串）
-- **数组字段**：`concepts`（字符串数组）、`relationships`（对象数组，含 `from`、`to`、`label`）
+- **主字段**：`type`（`concept_map`）、`focus_question`（字符串）、`topic`（焦点问题横幅）
+- **数组字段**：`nodes`（焦点问题、概念框、连接词节点）、`connections`（概念 ↔ 连接词）
+- **兼容**：`{topic, concepts, relationships}` 仍会在加载时编译

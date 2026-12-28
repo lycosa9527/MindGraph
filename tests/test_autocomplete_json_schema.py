@@ -41,6 +41,17 @@ def test_bilingual_mind_map_schema_requires_secondary() -> None:
     assert "secondary" not in secondary["properties"]
 
 
+def test_concept_map_schema_requires_novak_persist() -> None:
+    """Concept-map structured output asks for persist nodes and connections."""
+    envelope = diagram_spec_response_format("concept_map", bilingual=False)
+    assert envelope is not None
+    schema = envelope["json_schema"]["schema"]
+    assert "nodes" in schema["required"]
+    assert "connections" in schema["required"]
+    assert "concepts" not in schema["properties"]
+    assert "relationships" not in schema["properties"]
+
+
 def test_single_language_circle_schema_has_no_secondary() -> None:
     """A single-language circle map schema does not require secondary."""
     envelope = diagram_spec_response_format("circle_map", bilingual=False)

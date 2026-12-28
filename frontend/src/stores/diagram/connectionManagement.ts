@@ -14,6 +14,10 @@ import { isMindMapAssociationConnection } from '@/utils/mindMapLocation'
 import { safeRandomUUID } from '@/utils/safeRandomUUID'
 
 import { collabForeignLockBlocksAnyId, emitCollabDeleteBlocked } from './collabHelpers'
+import {
+  insertConceptMapLinkingPhrase,
+  shouldInsertConceptMapLinkingPhrase,
+} from './conceptMapBipartiteConnection'
 import { isDiagramPresentationReadOnly } from './presentationReadOnlyGuard'
 import type { DiagramContext } from './types'
 
@@ -51,6 +55,10 @@ export function useConnectionManagementSlice(ctx: DiagramContext) {
     const sourceExists = ctx.data.value.nodes.some((n) => n.id === sourceId)
     const targetExists = ctx.data.value.nodes.some((n) => n.id === targetId)
     if (!sourceExists || !targetExists) return null
+
+    if (shouldInsertConceptMapLinkingPhrase(ctx, sourceId, targetId, extra, label)) {
+      return insertConceptMapLinkingPhrase(ctx, sourceId, targetId, label ?? '')
+    }
 
     const duplicate = ctx.data.value.connections.some(
       (c) => c.source === sourceId && c.target === targetId

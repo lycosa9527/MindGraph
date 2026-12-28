@@ -129,9 +129,13 @@ def _spec_schema(diagram_type: str) -> dict[str, Any] | None:
     )
     flow_group = _object({"step": _STRING, "substeps": _STRING_LIST}, ["step", "substeps"])
     analogy = _object({"left": _STRING, "right": _STRING, "id": {"type": "integer"}}, ["left", "right", "id"])
-    relationship = _object(
-        {"from": _STRING, "to": _STRING, "label": _STRING},
-        ["from", "to", "label"],
+    persist_node = _object(
+        {"id": _STRING, "type": _STRING, "text": _STRING},
+        ["id", "type", "text"],
+    )
+    persist_edge = _object(
+        {"source": _STRING, "target": _STRING},
+        ["source", "target"],
     )
     specs = {
         "circle_map": _object({"topic": _STRING, "context": _STRING_LIST}, ["topic", "context"]),
@@ -191,11 +195,13 @@ def _spec_schema(diagram_type: str) -> dict[str, Any] | None:
         ),
         "concept_map": _object(
             {
+                "type": _STRING,
+                "focus_question": _STRING,
                 "topic": _STRING,
-                "concepts": _STRING_LIST,
-                "relationships": {"type": "array", "items": relationship},
+                "nodes": {"type": "array", "items": persist_node},
+                "connections": {"type": "array", "items": persist_edge},
             },
-            ["topic", "concepts", "relationships"],
+            ["type", "focus_question", "nodes", "connections"],
         ),
     }
     return specs.get(dtype)

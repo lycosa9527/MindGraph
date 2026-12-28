@@ -154,23 +154,6 @@ def _graph_from_legacy(spec: dict[str, Any], language: str) -> NovakGraphIR | No
     )
 
 
-def ensure_novak_concept_map_spec(
-    spec: dict[str, Any],
-    *,
-    language: str = "zh",
-) -> dict[str, Any]:
-    """Return a Novak persist spec, compiling a legacy template when needed."""
-    if is_concept_map_persist_spec(spec):
-        out = dict(spec)
-        out["type"] = "concept_map"
-        return out
-    graph = _graph_from_legacy(spec, language)
-    if graph is None:
-        focus = _clean(spec.get("focus_question") or spec.get("topic"))
-        return blank_novak_concept_map_spec(focus, language=language)
-    return compile_novak_ir_to_mindgraph_spec(graph).canvas_spec
-
-
 def _node_text(node: dict[str, Any]) -> str:
     return _clean(node.get("text") or node.get("label"))
 
@@ -179,6 +162,75 @@ def _is_linking_phrase(node: dict[str, Any]) -> bool:
     data = node.get("data")
     role = data.get("novakRole") if isinstance(data, dict) else None
     return str(node.get("type") or "") == "linking_phrase" or role == "linking_phrase"
+
+
+def _persist_needs_legacy_compile(spec: dict[str, Any]) -> bool:
+    nodes = spec.get("nodes")
+    if not isinstance(nodes, list):
+        return False
+    if any(_is_linking_phrase(node) for node in nodes if isinstance(node, dict)):
+        return False
+    connections = spec.get("connections")
+    if not isinstance(connections, list):
+        return False
+    return any(_clean(connection.get("label")) for connection in connections if isinstance(connection, dict))
+
+
+def _legacy_from_labeled_persist(spec: dict[str, Any]) -> dict[str, Any]:
+    nodes = [node for node in spec.get("nodes", []) if isinstance(node, dict)]
+    by_id = {str(node.get("id")): node for node in nodes if node.get("id")}
+    concepts: list[str] = []
+    topic = _clean(spec.get("focus_question") or spec.get("topic"))
+    for node in nodes:
+        if _is_linking_phrase(node):
+            continue
+        text = _node_text(node)
+        node_id = str(node.get("id") or "")
+        is_focus = node_id in {"focus-question", "topic"} or str(node.get("type") or "") == "topic"
+        if is_focus:
+            if not topic:
+                topic = text
+            continue
+        if text:
+            concepts.append(text)
+    relationships: list[dict[str, str]] = []
+    connections = spec.get("connections")
+    if isinstance(connections, list):
+        for connection in connections:
+            if not isinstance(connection, dict):
+                continue
+            source = by_id.get(str(connection.get("source") or ""))
+            target = by_id.get(str(connection.get("target") or ""))
+            if source is None or target is None:
+                continue
+            relationships.append(
+                {
+                    "from": _node_text(source),
+                    "to": _node_text(target),
+                    "label": _clean(connection.get("label")) or _DEFAULT_LINK,
+                }
+            )
+    return {"topic": topic, "concepts": concepts, "relationships": relationships}
+
+
+def ensure_novak_concept_map_spec(
+    spec: dict[str, Any],
+    *,
+    language: str = "zh",
+) -> dict[str, Any]:
+    """Return a Novak persist spec, compiling a legacy template when needed."""
+    working = spec
+    if is_concept_map_persist_spec(spec):
+        if not _persist_needs_legacy_compile(spec):
+            out = dict(spec)
+            out["type"] = "concept_map"
+            return out
+        working = _legacy_from_labeled_persist(spec)
+    graph = _graph_from_legacy(working, language)
+    if graph is None:
+        focus = _clean(working.get("focus_question") or working.get("topic"))
+        return blank_novak_concept_map_spec(focus, language=language)
+    return compile_novak_ir_to_mindgraph_spec(graph).canvas_spec
 
 
 def relationships_from_concept_map_spec(spec: dict[str, Any]) -> list[dict[str, str]]:

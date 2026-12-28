@@ -68,6 +68,7 @@ export type ConceptMapRelationshipRow = {
   label: string
   from_id: string
   to_id: string
+  phrase_id: string
 }
 
 export function conceptMapRelationshipRows(
@@ -84,7 +85,7 @@ export function conceptMapRelationshipRows(
         const to = typeof record.to === 'string' ? record.to.trim() : ''
         if (!from || !to) return null
         const label = typeof record.label === 'string' ? record.label.trim() : ''
-        return { from, to, label, from_id: '', to_id: '' }
+        return { from, to, label, from_id: '', to_id: '', phrase_id: '' }
       })
       .filter((row): row is ConceptMapRelationshipRow => row !== null)
   }
@@ -125,6 +126,7 @@ export function conceptMapRelationshipRows(
       label: nodeText(node),
       from_id: conceptIds[0],
       to_id: conceptIds[1],
+      phrase_id: node.id,
     })
   }
   return rows
@@ -141,4 +143,23 @@ export function conceptMapRelationshipsFromCanvas(
   connections: Connection[]
 ): ConceptMapRelationshipRow[] {
   return conceptMapRelationshipRows({ nodes, connections })
+}
+
+export function conceptMapPairAlreadyLinked(
+  nodes: DiagramNode[],
+  connections: Connection[],
+  sourceId: string,
+  targetId: string
+): boolean {
+  if (connections.some((conn) => conn.source === sourceId && conn.target === targetId)) {
+    return true
+  }
+  if (connections.some((conn) => conn.source === targetId && conn.target === sourceId)) {
+    return true
+  }
+  return conceptMapRelationshipRows({ nodes, connections }).some(
+    (row) =>
+      (row.from_id === sourceId && row.to_id === targetId) ||
+      (row.from_id === targetId && row.to_id === sourceId)
+  )
 }

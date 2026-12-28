@@ -82,4 +82,21 @@ describe('handdrawn import manual draft', () => {
     expect(draft.items).toBe('蒸发\n降水')
     expect(draft.relationships).toBe('蒸发 | 形成 | 降水')
   })
+
+  it('confirms a concept-map draft as a Novak persist spec', () => {
+    const draft = draftFromSpec('concept_map', {
+      topic: '水循环',
+      concepts: ['蒸发', '降水'],
+      relationships: [{ from: '蒸发', to: '降水', label: '形成' }],
+    })
+    if (!draft) throw new Error('concept map draft missing')
+    const spec = specFromDraft(draft)
+    if (!spec) throw new Error('concept map persist missing')
+    expect(spec.type).toBe('concept_map')
+    expect(Array.isArray(spec.nodes)).toBe(true)
+    expect(Array.isArray(spec.connections)).toBe(true)
+    const nodes = spec.nodes as Array<{ type?: string; text?: string }>
+    expect(nodes.some((node) => node.type === 'linking_phrase' && node.text === '形成')).toBe(true)
+    expect(spec.concepts).toBeUndefined()
+  })
 })

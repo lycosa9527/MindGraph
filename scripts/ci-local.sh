@@ -492,7 +492,7 @@ run_frontend() {
     tests/braceMapInsert.spec.ts tests/dragPractice.spec.ts tests/dragPracticeMatch.spec.ts \
     tests/diagramSnapshotVersions.spec.ts tests/diagramInsertActions.spec.ts \
     tests/diagramRibbonCapabilities.spec.ts tests/thinkingMapNodeShape.spec.ts \
-    tests/legacyConceptMapNovak.spec.ts tests/autoCompleteValidation.spec.ts \
+    tests/legacyConceptMapNovak.spec.ts tests/conceptMapVoiceNovak.spec.ts tests/autoCompleteValidation.spec.ts \
     tests/floatingToolbarNodeDisplay.spec.ts tests/floatingToolbarTemplateAudit.spec.ts \
     tests/mindMapRibbonChrome.spec.ts tests/useMindMapRibbonState.spec.ts \
     tests/toolbarLabelAbbreviation.spec.ts tests/toolbarLabelCollapse.spec.ts \
