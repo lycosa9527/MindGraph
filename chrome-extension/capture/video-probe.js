@@ -375,10 +375,31 @@
   }
 
   /**
-   * Sync read, then Douyin's own detail API when the page has not published a file.
-   * @returns {Promise<{ found: boolean, title: string, audioUrl: string, pageUrl: string, saveKind: string, saveVideoUrl: string, saveAudioUrl: string }>}
+   * Resolve Bilibili before the generic file shortcut: a DASH picture has no sound.
+   * @param {boolean} [refreshAudio]
+   * @returns {Promise<object>}
    */
-  async function collectPageVideoAsync() {
+  async function collectPageVideoAsync(refreshAudio = false) {
+    const page = typeof window === "undefined" ? null : window;
+    const bili = global.MindGraphVideoBilibili;
+    if (bili?.watchFrom(page)) {
+      const film = await bili.collectFilm(page, refreshAudio);
+      const direct = elementAudioUrl();
+      const muxed = /\.(mp4|m3u8)(?:\?|$)/i.test(direct) ? direct : "";
+      const saveVideoUrl = film?.saveVideoUrl || muxed;
+      return {
+        found: true,
+        title: pageTitle(),
+        pageUrl: page.location.href.slice(0, 2000),
+        separateTracks: true,
+        audioUrl: film?.saveAudioUrl || muxed,
+        audioCandidates: film?.audioCandidates || [],
+        saveKind: film?.saveKind || (muxed ? (/\.m3u8(?:\?|$)/i.test(muxed) ? "hls" : "file") : ""),
+        saveVideoUrl,
+        saveAudioUrl: film?.saveAudioUrl || "",
+        downloadable: Boolean(saveVideoUrl),
+      };
+    }
     const ready = collectPageVideo();
     if (ready.saveVideoUrl) {
       if (!ready.audioUrl) {
@@ -393,7 +414,7 @@
     }
     let extra = null;
     try {
-      extra = await platforms.collectSaveAsync(typeof window === "undefined" ? null : window);
+      extra = await platforms.collectSaveAsync(page);
     } catch {
       extra = null;
     }

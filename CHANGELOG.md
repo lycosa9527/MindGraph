@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.304] - 2026-12-29
+
+> **MindAgent is a separate teaching workspace with private threads, school materials, and confirmed mind-map edits. Bilibili video lessons now keep a complete soundtrack.**
+
+### Added
+
+- **MindAgent** — Signed-in teachers open `/mindagent` from the sidebar. Each thread pins a subject and keeps private history. Teachers can save preferences, keep sources private or publish them to the same school, and ask for a mind map. A proposal waits for confirm, reject, or undo. A confirmed map exports as `.mg`. Students cannot open the workspace.
+- **MindAgent 运维** — 管理 → 设置 → MindAgent shows live and historical runs, a Vue Flow graph, and editable coordinator, teaching, and diagram prompts. Only platform superadmins can open it. Replay is read-only. Rollback publishes an earlier prompt bundle as a new version.
+
+### Fixed
+
+- **B 站音轨** — Video lesson and video mind-map generation refresh the current Bilibili play URL on export, retry trusted audio mirrors, and reject picture-only DASH files, byte slices, and leftover URLs from a previous episode. A failed download reports unreadable audio. Extension **0.4.44**.
+
+### Deployment
+
+- Apply migration `0226` after `0225`. It creates the `mindagent_*` tables and row-level policies. Deploy the backend and rebuilt frontend together.
+
+### Tests
+
+- [`tests/test_mindagent_runtime.py`](tests/test_mindagent_runtime.py), [`tests/test_mindagent_library.py`](tests/test_mindagent_library.py), [`tests/test_mindagent_diagrams.py`](tests/test_mindagent_diagrams.py), [`tests/test_mindagent_postgres.py`](tests/test_mindagent_postgres.py), [`frontend/tests/mindagentChat.spec.ts`](frontend/tests/mindagentChat.spec.ts), [`frontend/tests/mindagentLanding.spec.ts`](frontend/tests/mindagentLanding.spec.ts), and [`frontend/src/mindagent/ops/ops.spec.mts`](frontend/src/mindagent/ops/ops.spec.mts) cover MindAgent chat, library scope, map confirmation, row-level isolation, and the operations console.
+- [`chrome-extension/test/video-bilibili-audio.spec.js`](chrome-extension/test/video-bilibili-audio.spec.js) covers Bilibili soundtrack refresh, mirror retry, and rejection of picture, partial, and previous-episode URLs.
+
 ## [5.180.303] - 2026-12-28
 
 > **The frontend, backend, and clients now use the same API and WebSocket paths. Existing MindBot, Alipay notification, and school SSO URLs stay valid.**

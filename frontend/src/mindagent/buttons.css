@@ -1,0 +1,193 @@
+/* Both MindAgent entry points own these tokens. The app shell keeps its own controls. */
+.ma-controls {
+  --ma-size: 36px;
+  --ma-radius: 10px;
+  --ma-panel: #fff;
+  --ma-text: #23374e;
+  --ma-quiet: #4c6179;
+  --ma-line: #cad7e4;
+  --ma-accent: #006184;
+  --ma-hover: #eef8ff;
+  --ma-selected: #dcf3ff;
+  --ma-ring: #087ca5;
+  --ma-fill: linear-gradient(140deg, #08799c, #075a85);
+  --ma-on-fill: white;
+  --ma-danger: #b4233b;
+  --ma-danger-bg: #fff0f2;
+  --ma-shadow: inset 0 1px 0 #ffffff26, 0 2px 5px #152f4c0d;
+}
+
+.dark .ma-controls,
+.ma-controls.landing {
+  --ma-panel: #162337;
+  --ma-text: #eff7ff;
+  --ma-quiet: #bccde2;
+  --ma-line: #c1daff38;
+  --ma-accent: #a4edff;
+  --ma-hover: #243750;
+  --ma-selected: #1c4057;
+  --ma-ring: #8ae4ff;
+  --ma-fill: linear-gradient(140deg, #e1fbff, #86ddff);
+  --ma-on-fill: #03121c;
+  --ma-danger: #ffa4ac;
+  --ma-danger-bg: #482334;
+  --ma-shadow: inset 0 1px 0 #ffffff0f, 0 3px 10px #02030b30;
+}
+
+.ma-controls.landing {
+  --ma-size: 40px;
+  --ma-radius: 12px;
+  --ma-panel: #101321;
+  --ma-hover: #232d43;
+  --ma-selected: #20374c;
+}
+
+.ma-controls .ma-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--ma-size);
+  max-width: 100%;
+  padding: 6px 13px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--ma-line);
+  border-radius: var(--ma-radius);
+  color: var(--ma-text);
+  background: var(--ma-panel);
+  box-shadow: var(--ma-shadow);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color 150ms,
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.ma-controls .ma-button > svg {
+  flex: none;
+}
+
+.ma-controls .ma-icon {
+  width: var(--ma-size);
+  flex: none;
+  padding: 0;
+}
+
+.ma-controls .ma-quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ma-quiet);
+  box-shadow: none;
+}
+
+.ma-controls .ma-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  text-align: start;
+  color: var(--ma-text);
+  gap: 5px;
+  padding: 10px 12px;
+}
+
+.ma-controls .ma-button:where(:enabled:hover, :any-link:hover) {
+  background: var(--ma-hover);
+  color: var(--ma-accent);
+  border-color: color-mix(in srgb, var(--ma-ring) 45%, transparent);
+}
+
+.ma-controls .ma-button:is([aria-pressed='true'], [aria-expanded='true'], [aria-current='true']) {
+  background: var(--ma-selected);
+  border-color: color-mix(in srgb, var(--ma-ring) 54%, transparent);
+  color: var(--ma-accent);
+  box-shadow: inset 0 1px 0 #ffffff18;
+}
+
+.ma-controls .ma-primary {
+  background: var(--ma-fill);
+  color: var(--ma-on-fill);
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow:
+    var(--ma-shadow),
+    0 3px 14px #279bd22b;
+}
+
+.ma-controls .ma-primary:enabled:hover {
+  box-shadow:
+    inset 0 0 0 1px #ffffff65,
+    0 3px 20px #279bd262;
+}
+
+.ma-controls .ma-remove:enabled:hover {
+  color: var(--ma-danger);
+  border-color: currentColor;
+  background: var(--ma-danger-bg);
+}
+
+.ma-controls .ma-danger {
+  background: #bf2845;
+  color: white;
+  border-color: transparent;
+}
+
+.ma-controls .ma-danger:enabled:hover {
+  background: #a91c38;
+}
+
+.ma-controls.landing .ma-glass {
+  border: 1px solid #d4e5ff2b;
+  border-radius: var(--ma-radius);
+  color: var(--ma-text);
+  background: linear-gradient(165deg, #171d2edf, #090d1cd9);
+  box-shadow: var(--ma-shadow);
+  backdrop-filter: blur(16px);
+}
+
+.ma-controls.landing .ma-glass:where(:enabled:hover, :any-link:hover) {
+  border-color: #8ddcff70;
+  color: var(--ma-accent);
+  box-shadow:
+    inset 0 0 18px #e2f3ff15,
+    0 0 18px #80dcff1a;
+}
+
+.ma-controls .ma-button:focus-visible {
+  outline: 2px solid var(--ma-ring);
+  outline-offset: 2px;
+}
+
+.ma-controls .ma-button:is(:enabled, :any-link):active {
+  box-shadow: inset 0 2px 6px #06142640;
+}
+
+.ma-controls .ma-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.ma-controls .ma-primary:disabled {
+  opacity: 1;
+  background: color-mix(in srgb, var(--ma-quiet) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ma-quiet) 16%, transparent);
+  color: var(--ma-quiet);
+}
+
+@media (pointer: coarse) {
+  .ma-controls {
+    --ma-size: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ma-controls .ma-button {
+    transition: none;
+  }
+}

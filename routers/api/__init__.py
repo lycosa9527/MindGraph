@@ -60,6 +60,7 @@ from . import (
     voice_notes_watch,
     voice_notes_ws,
     llm_operations,
+    mindagent,
     mindmate_export,
     mindmate_export_dumps,
     mindmate_export_jobs,
@@ -138,6 +139,7 @@ router.include_router(extension_pdf_text.router)
 router.include_router(extension_video_lesson.router)
 router.include_router(png_export.router)
 router.include_router(image_generation.router)
+router.include_router(mindagent.router)
 router.include_router(interactive_pages.router, prefix="/teaching-workspace")
 router.include_router(teaching_skill_catalog.router, prefix="/teaching-workspace")
 router.include_router(worksheet_docx_export.router)

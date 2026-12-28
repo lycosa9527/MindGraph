@@ -61,12 +61,22 @@
       init.credentials = "include";
       const res = await fetch(audioUrl, init);
       if (!res.ok || !res.body) {
+        await res.body?.cancel();
+        console.info("[MindGraph] audio download rejected", res.status);
         return null;
       }
       const declared = declaredSize(res);
       if (Number.isFinite(declared) && declared > MAX_SOURCE_BYTES) {
         await res.body.cancel();
         throw withCode(new Error("audio_too_large"), "audio_too_large");
+      }
+      const type = (res.headers.get("content-type") || "application/octet-stream").split(";")[0].trim();
+      const range = /^bytes\s+0-(\d+)\/(\d+)$/i.exec(res.headers.get("content-range") || "");
+      if (/^(text\/html|application\/json)$/i.test(type)
+          || (res.status === 206 && (!range || Number(range[1]) + 1 !== declared))) {
+        await res.body.cancel();
+        console.info("[MindGraph] invalid audio response", res.status);
+        return null;
       }
       const reader = res.body.getReader();
       const chunks = [];
@@ -107,8 +117,11 @@
         chunks.push(step.value);
         note(false);
       }
+      if (!total || (declared > 0 && !res.headers.has("content-encoding") && total !== declared)) {
+        console.info("[MindGraph] incomplete audio response", total, declared);
+        return null;
+      }
       note(true);
-      const type = (res.headers.get("content-type") || "application/octet-stream").split(";")[0].trim();
       return new Blob(chunks, { type: type || "application/octet-stream" });
     } finally {
       clearTimeout(timer);
@@ -129,7 +142,7 @@
       hostname = new URL(audioUrl).hostname;
       const page = new URL(pageUrl);
       if (page.protocol === "https:" || page.protocol === "http:") {
-        referer = page.href.slice(0, 2000);
+        referer = /(^|\.)bilibili\.com$/i.test(page.hostname) ? `${page.origin}/` : page.href.slice(0, 2000);
       }
     } catch (err) {
       hostname = "";
@@ -447,6 +460,9 @@
     try {
       audio = await merge.extractAudioTrack(isoBytes);
     } catch {
+      throw withCode(new Error("audio_unreadable"), "audio_unreadable");
+    }
+    if (!audio.byteLength) {
       throw withCode(new Error("audio_unreadable"), "audio_unreadable");
     }
     if (audio.byteLength > MAX_UPLOAD_BYTES) {

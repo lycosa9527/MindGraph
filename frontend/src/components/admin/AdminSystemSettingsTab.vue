@@ -29,6 +29,7 @@ import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 const AdminPublicDashboardTab = defineAsyncComponent(
   () => import('@/components/admin/AdminPublicDashboardTab.vue')
 )
+const MindAgentOpsTab = defineAsyncComponent(() => import('@/mindagent/ops/MindAgentOpsTab.vue'))
 
 const route = useRoute()
 const router = useRouter()
@@ -96,6 +97,9 @@ watch(
     <AdminLibraryTab v-else-if="activeSubtab === 'library'" />
     <AdminDatabaseTab v-else-if="activeSubtab === 'database'" />
     <AdminLlmControlTab v-else-if="activeSubtab === 'llm_control'" />
+    <MindAgentOpsTab
+      v-else-if="activeSubtab === 'mindagent_ops' && allowedSubtabs.includes('mindagent_ops')"
+    />
     <AdminCosTab v-else-if="activeSubtab === 'cos'" />
     <AdminPerformanceTab v-else-if="activeSubtab === 'performance'" />
     <AdminErrorsTab v-else-if="activeSubtab === 'errors'" />

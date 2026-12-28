@@ -191,9 +191,10 @@
 
   /**
    * @param {number} tabId
+   * @param {boolean} [refreshAudio]
    * @returns {Promise<object | null>}
    */
-  async function probeTab(tabId) {
+  async function probeTab(tabId, refreshAudio = false) {
     try {
       await chrome.scripting.executeScript({
         target: { tabId },
@@ -213,11 +214,12 @@
       const injected = await chrome.scripting.executeScript({
         target: { tabId },
         world: "MAIN",
-        func: async () => {
+        args: [refreshAudio],
+        func: async (refresh) => {
           const api = globalThis.MindGraphVideoProbe;
           const root = document.documentElement;
           if (api && typeof api.collectPageVideoAsync === "function") {
-            const payload = await api.collectPageVideoAsync();
+            const payload = await api.collectPageVideoAsync(refresh);
             if (root) {
               root.removeAttribute("data-mg-video");
             }
@@ -249,6 +251,14 @@
           .filter(Boolean)
           .slice(0, 6),
       };
+      if (parsed.separateTracks === true) {
+        // Never promote an isolated DASH video or a generic codec match to audio.
+        ready.audioCandidates = (Array.isArray(parsed.audioCandidates) ? parsed.audioCandidates : [])
+          .slice(0, 6)
+          .map(acceptedAudioUrl)
+          .filter(Boolean);
+        return ready;
+      }
       if (!ready.saveVideoUrl && global.MindGraphVideoCommon) {
         const extra = await global.MindGraphVideoCommon.collectFromPage(ready.pageUrl);
         if (extra && extra.saveVideoUrl) {
@@ -482,15 +492,13 @@
   }
 
   /**
-   * Read a stored soundtrack or download and extract one for this page video.
+   * Read a stored soundtrack or download and validate one candidate.
    * @param {string} pageUrl
    * @param {string} audioUrl
-   * @param {string} title
-   * @param {string} storePageUrl
    * @param {(stage: string, extra?: object) => void} [onStage]
    * @returns {Promise<{ ok: true, blob: Blob } | { ok: false, error: string }>}
    */
-  async function soundtrackForAudio(pageUrl, audioUrl, title, storePageUrl, onStage) {
+  async function readSoundtrack(pageUrl, audioUrl, onStage) {
     const report = (stage, extra) => {
       if (typeof onStage === "function") {
         onStage(stage, extra);
@@ -519,11 +527,11 @@
         if (err && err.code === "audio_too_large") {
           return { ok: false, error: "videoLessonTooLarge" };
         }
-        return { ok: false, error: "videoLessonFailed" };
+        return { ok: false, error: "videoLessonUnreadable" };
       }
     }
     if (!blob) {
-      return { ok: false, error: "videoLessonNoAudio" };
+      return { ok: false, error: "videoLessonUnreadable" };
     }
     report("extracting");
     try {
@@ -532,24 +540,62 @@
       const key = err && err.code === "audio_too_large" ? "videoLessonTooLarge" : "videoLessonUnreadable";
       return { ok: false, error: key };
     }
-    if (!blob) {
-      return { ok: false, error: "videoLessonNoAudio" };
-    }
-    if (store) {
-      try {
-        await store.saveCurrent({
-          title,
-          pageUrl: storePageUrl,
-          audioUrl,
-          blob,
-          mime: blob.type || "",
-          at: Date.now(),
-        });
-      } catch (err) {
-        console.info("[MindGraph] video store", err && err.message);
-      }
+    if (!blob?.size) {
+      return { ok: false, error: "videoLessonUnreadable" };
     }
     return { ok: true, blob };
+  }
+
+  /**
+   * Only the open Bilibili tab can supply extra mirrors. Do not let page data
+   * redirect retries to unrelated hosts or turn a partial URL into a full one.
+   * @param {string} pageUrl
+   * @param {object} probed
+   * @param {string} title
+   * @param {(stage: string, extra?: object) => void} [onStage]
+   * @returns {Promise<{ ok: true, blob: Blob } | { ok: false, error: string }>}
+   */
+  async function soundtrackForAudio(pageUrl, probed, title, onStage) {
+    const sources = new Set([probed.audioUrl]);
+    if (/^https:\/\/(?:[\w-]+\.)*bilibili\.com\//i.test(pageUrl)) {
+      for (const url of probed.audioCandidates || []) {
+        if (/^https:\/\/(?:[\w-]+\.)*(?:bilivideo\.(?:com|cn|net)|hdslb\.com|bilibili\.com)\//i.test(url)
+            && !/[?&]range=/i.test(url) && url !== probed.saveVideoUrl) {
+          sources.add(url);
+        }
+      }
+    }
+    let failure = "videoLessonNoAudio";
+    for (const audioUrl of sources) {
+      if (!audioUrl) {
+        continue;
+      }
+      const result = await readSoundtrack(pageUrl, audioUrl, onStage);
+      if (!result.ok) {
+        failure = result.error;
+        if (failure === "videoLessonTooLarge") {
+          break;
+        }
+        continue;
+      }
+      const store = global.MindGraphVideoStore;
+      if (store) {
+        try {
+          await store.saveCurrent({
+            title,
+            pageUrl: probed.pageUrl || pageUrl,
+            audioUrl,
+            blob: result.blob,
+            mime: result.blob.type || "",
+            at: Date.now(),
+          });
+        } catch (err) {
+          console.info("[MindGraph] video store", err && err.message);
+        }
+      }
+      return result;
+    }
+    return { ok: false, error: failure };
   }
 
   async function beginVideoLesson(tabId) {
@@ -575,7 +621,7 @@
       active: true, stage: "reading", error: "", jobId: "",
       title: tab.title || "", pageUrl: tab.url, downloaded: false,
     });
-    const probed = await probeTab(tabId);
+    const probed = await probeTab(tabId, true);
     if (!probed) {
       return failActive("videoLessonFailed");
     }
@@ -586,9 +632,8 @@
     await publish({ title, pageUrl: tab.url });
     const soundtrack = await soundtrackForAudio(
       tab.url,
-      probed.audioUrl,
+      probed,
       title,
-      probed.pageUrl || tab.url,
       (stage, extra) => {
         if (stage === "downloading") {
           void publish({ active: true, stage: "downloading", error: "", ...(extra || {}) });

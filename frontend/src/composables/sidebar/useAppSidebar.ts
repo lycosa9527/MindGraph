@@ -98,6 +98,7 @@ export function useAppSidebar() {
 
   const currentMode = computed(() => {
     const path = router.currentRoute.value.path
+    if (path === '/mindagent') return 'mindagent'
     if (path.startsWith('/mindmate')) return 'mindmate'
     if (
       path.startsWith('/mindgraph') ||
@@ -338,6 +339,7 @@ export function useAppSidebar() {
   }
 
   const routeMap: Record<string, string> = {
+    mindagent: '/mindagent',
     mindmate: '/mindmate',
     mindgraph: '/mindgraph',
     'teaching-workspace': '/teaching-workspace',
@@ -527,7 +529,7 @@ export function useAppSidebar() {
     }
     // MindGraph and MindMate stay single-click links. Their history lives
     // under the module list and is not an accordion on the nav item.
-    if (index === 'mindgraph' || index === 'mindmate') {
+    if (index === 'mindgraph' || index === 'mindmate' || index === 'mindagent') {
       if (expandedPanel.value === 'mindgraph' || expandedPanel.value === 'mindmate') {
         expandedPanel.value = null
       }

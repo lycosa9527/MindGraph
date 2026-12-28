@@ -127,9 +127,9 @@
 
   /**
    * @param {object} item
-   * @returns {string}
+   * @returns {string[]}
    */
-  function itemUrl(item) {
+  function itemUrls(item) {
     const keys = [
       "baseUrl", "base_url", "masterUrl", "master_url", "playAddr", "play_addr",
       "url", "src", "playurl", "playUrl", "play_url",
@@ -168,16 +168,21 @@
     }
     keys.forEach((key) => consider(item[key]));
     consider(item.backupUrl || item.backup_url || item.backupUrls || item.backup_urls);
+    return found;
+  }
+
+  function itemUrl(item) {
+    const found = itemUrls(item);
     return found.find((url) => isMediaUrl(url)) || found[0] || "";
   }
 
   /**
    * @param {unknown} playinfo
-   * @returns {{ videoUrl: string, audioUrl: string }}
+   * @returns {{ videoUrl: string, audioUrl: string, audioCandidates: string[] }}
    */
   function pickDashFilm(playinfo) {
     const parsed = asObject(playinfo);
-    const empty = { videoUrl: "", audioUrl: "" };
+    const empty = { videoUrl: "", audioUrl: "", audioCandidates: [] };
     if (!parsed) {
       return empty;
     }
@@ -206,20 +211,10 @@
       }
     });
     const audios = Array.isArray(dash.audio) ? dash.audio : [];
-    let audioUrl = "";
-    let audioBandwidth = -1;
-    audios.forEach((item) => {
-      if (!item || typeof item !== "object") {
-        return;
-      }
-      const url = itemUrl(item);
-      const bandwidth = Number(item.bandwidth) || 0;
-      if (url && bandwidth >= audioBandwidth) {
-        audioUrl = url;
-        audioBandwidth = bandwidth;
-      }
-    });
-    return { videoUrl, audioUrl };
+    const tracks = audios.filter((item) => item && typeof item === "object")
+      .sort((a, b) => (Number(b.bandwidth) || 0) - (Number(a.bandwidth) || 0));
+    const audioCandidates = [...new Set(tracks.flatMap(itemUrls))];
+    return { videoUrl, audioUrl: audioCandidates[0] || "", audioCandidates };
   }
 
   /**
@@ -433,7 +428,7 @@
     const name = String(host || "");
     if (name.includes("bilibili.com")) {
       const dash = pickDashFilm(root);
-      return dash.audioUrl || dash.videoUrl || "";
+      return dash.audioUrl;
     }
     if (name.includes("xiaohongshu.com") || name.includes("xhslink.com")) {
       const parsed = asObject(root);
@@ -596,25 +591,15 @@
         playinfo = null;
       }
       const dash = pickDashFilm(playinfo);
-      if (dash.videoUrl || dash.audioUrl) {
-        return {
-          saveKind: dash.audioUrl && dash.videoUrl ? "dash" : "file",
-          saveVideoUrl: dash.videoUrl || dash.audioUrl,
-          saveAudioUrl: dash.audioUrl && dash.audioUrl !== dash.videoUrl ? dash.audioUrl : "",
-        };
-      }
       const bili = global.MindGraphVideoBilibili;
       const played = bili && typeof bili.playedDash === "function" ? bili.playedDash(win) : null;
-      if (played && (played.videoUrl || played.audioUrl)) {
-        const videoUrl = played.videoUrl || played.audioUrl;
-        const audioUrl = played.audioUrl && played.audioUrl !== videoUrl ? played.audioUrl : "";
-        return {
-          saveKind: audioUrl ? "dash" : "file",
-          saveVideoUrl: videoUrl,
-          saveAudioUrl: audioUrl,
-        };
-      }
-      return empty;
+      const videoUrl = dash.videoUrl || played?.videoUrl || "";
+      const audioUrl = dash.audioUrl || played?.audioUrl || "";
+      return {
+        saveKind: videoUrl ? (audioUrl ? "dash" : "file") : "",
+        saveVideoUrl: videoUrl,
+        saveAudioUrl: audioUrl,
+      };
     }
     let url = "";
     if (host.includes("xiaohongshu.com") || host.includes("xhslink.com")) {

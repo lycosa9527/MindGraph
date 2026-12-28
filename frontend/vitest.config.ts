@@ -50,7 +50,7 @@ export default defineConfig({
         test: {
           ...sharedTestOptions,
           name: 'unit',
-          include: ['tests/**/*.spec.ts'],
+          include: ['tests/**/*.spec.ts', 'src/mindagent/**/*.spec.mts'],
           exclude: ['tests/vite8ModuleInterop.spec.ts'],
         },
       },

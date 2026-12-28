@@ -11,6 +11,7 @@ import {
   isSettingsSubtab,
   visibleSettingsNavItems,
 } from '@/composables/admin/adminSettingsNav'
+import { useOpsNavLabel } from '@/mindagent/ops/navLabel'
 
 export function useAdminSettingsNav(options: {
   canViewSettingsSubtab: (subtab: string) => boolean
@@ -20,6 +21,7 @@ export function useAdminSettingsNav(options: {
   const router = useRouter()
   const route = useRoute()
   const settingsNavExpanded = ref(false)
+  useOpsNavLabel()
 
   const currentSettingsSubtab = computed((): SettingsSubtab | null => {
     if (options.currentAdminTab.value !== 'settings') {

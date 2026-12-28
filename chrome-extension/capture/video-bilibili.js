@@ -214,26 +214,46 @@
    * @returns {number}
    */
   function dashId(url) {
-    const match = String(url || "").match(/-(\d+)\.m4s/i);
+    const match = String(url || "").split("?")[0].match(/-(\d+)\.m4s$/i);
     return match ? Number(match[1]) : 0;
+  }
+
+  function fullTrack(url) {
+    return /^https?:\/\//i.test(url) && url.length <= 20000 && !/[?&]range=/i.test(url);
+  }
+
+  function playerValue(page, key) {
+    try {
+      return page?.[key];
+    } catch {
+      return null;
+    }
   }
 
   /**
    * @param {string[]} urls
-   * @returns {{ audioUrl: string, videoUrl: string }}
+   * @param {number | string} [cid]
+   * @returns {{ audioUrl: string, videoUrl: string, audioCandidates: string[] }}
    */
-  function pickPlayedDash(urls) {
+  function pickPlayedDash(urls, cid) {
     let audioUrl = "";
     let audioId = -1;
+    const audioUrls = [];
     let videoUrl = "";
     let videoId = -1;
     (Array.isArray(urls) ? urls : []).forEach((value) => {
       const url = String(value || "");
-      if (!url.startsWith("http") || url.length > 20000 || !/\.m4s(\?|$)/i.test(url) || url.includes("&range=")) {
+      if (!fullTrack(url) || !/\.m4s(\?|$)/i.test(url)) {
+        return;
+      }
+      // Resource timing survives navigation between episodes in the same tab.
+      const part = url.split("?")[0].match(/\/(\d+)(?:_[\w]+)?-\d+-\d+\.m4s$/i);
+      if (cid && part && part[1] !== String(cid)) {
         return;
       }
       const id = dashId(url);
       if (id >= AUDIO_FLOOR && id < AUDIO_CEIL) {
+        audioUrls.push(url);
         if (id >= audioId) {
           audioUrl = url;
           audioId = id;
@@ -245,10 +265,10 @@
         videoId = id;
       }
     });
-    return {
-      audioUrl: audioUrl || videoUrl,
-      videoUrl: videoUrl || audioUrl,
-    };
+    // Without player metadata, only retry mirrors of the same media file.
+    const filename = audioUrl.split("?")[0].split("/").pop();
+    const mirrors = audioUrls.reverse().filter((url) => url.split("?")[0].endsWith(`/${filename}`));
+    return { audioUrl, videoUrl, audioCandidates: [...new Set(mirrors)].slice(0, 6) };
   }
 
   /**
@@ -273,10 +293,10 @@
 
   /**
    * @param {Window | null} page
-   * @returns {{ audioUrl: string, videoUrl: string }}
+   * @returns {{ audioUrl: string, videoUrl: string, audioCandidates: string[] }}
    */
   function playedDash(page) {
-    return pickPlayedDash(resourceUrls(page));
+    return pickPlayedDash(resourceUrls(page), playerValue(page, "__INITIAL_STATE__")?.cid);
   }
 
   /**
@@ -286,13 +306,13 @@
    * @returns {boolean}
    */
   function isWatchPage(host, state, pathname) {
-    if (!String(host || "").includes("bilibili.com")) {
+    if (!/(^|\.)bilibili\.com$/i.test(String(host || ""))) {
       return false;
     }
     if (state && state.bvid && state.cid) {
       return true;
     }
-    return /\/video\/BV[0-9A-Za-z]+/.test(String(pathname || ""));
+    return /\/video\/(?:BV[0-9A-Za-z]+|av\d+)/.test(String(pathname || ""));
   }
 
   /**
@@ -312,47 +332,14 @@
     } catch {
       host = "";
     }
-    let state = null;
-    try {
-      state = win.__INITIAL_STATE__;
-    } catch {
-      state = null;
-    }
-    return isWatchPage(host, state, pathname);
+    return isWatchPage(host, playerValue(win, "__INITIAL_STATE__"), pathname);
   }
 
   /**
-   * @param {object | null} dash
-   * @returns {object | null}
-   */
-  function filmFromDash(dash) {
-    if (!dash || (!dash.videoUrl && !dash.audioUrl)) {
-      return null;
-    }
-    const videoUrl = dash.videoUrl || dash.audioUrl;
-    const audioUrl = dash.audioUrl && dash.audioUrl !== videoUrl ? dash.audioUrl : "";
-    return {
-      saveKind: audioUrl ? "dash" : "file",
-      saveVideoUrl: videoUrl,
-      saveAudioUrl: audioUrl,
-    };
-  }
-
-  /**
-   * @param {Window | null} page
+   * @param {object | null} state
    * @returns {Promise<object | null>}
    */
-  async function collectFilm(page) {
-    const win = page || (typeof window === "undefined" ? null : window);
-    if (!win) {
-      return null;
-    }
-    let state = null;
-    try {
-      state = win.__INITIAL_STATE__;
-    } catch {
-      state = null;
-    }
+  async function requestDash(state) {
     const keys = state && state.defaultWbiKey;
     const img = keys && keys.wbiImgKey;
     const sub = keys && keys.wbiSubKey;
@@ -368,21 +355,59 @@
         }, img, sub);
         const res = await fetch(`https://api.bilibili.com/x/player/wbi/playurl?${query}`, {
           credentials: "include",
+          signal: AbortSignal.timeout(6000),
         });
         if (res && res.ok) {
           const body = await res.json();
           const media = global.MindGraphVideoMedia;
-          const dash = media && body && body.code === 0 ? media.pickDashFilm(body) : null;
-          const film = filmFromDash(dash);
-          if (film) {
-            return film;
+          if (media && body?.code === 0) {
+            return media.pickDashFilm(body);
           }
         }
       } catch {
         /* a segment the player already requested is still usable */
       }
     }
-    return filmFromDash(playedDash(win));
+    return null;
+  }
+
+  /**
+   * A played URL may be stale or partial. On export prefer the player's current
+   * manifest, preserving its complete audio mirrors and lower bitrate tracks.
+   * @param {Window | null} page
+   * @param {boolean} [refreshAudio]
+   * @returns {Promise<object | null>}
+   */
+  async function collectFilm(page, refreshAudio = false) {
+    const win = page || (typeof window === "undefined" ? null : window);
+    if (!win) {
+      return null;
+    }
+    const state = playerValue(win, "__INITIAL_STATE__");
+    const current = win.location?.pathname?.match(/\/video\/(BV[0-9A-Za-z]+)/)?.[1];
+    if (current && state?.bvid && current !== state.bvid) {
+      return null;
+    }
+    const inline = global.MindGraphVideoMedia?.pickDashFilm(playerValue(win, "__playinfo__"));
+    const played = playedDash(win);
+    const hasAudio = inline?.audioCandidates.some(fullTrack) || played.audioUrl;
+    const fresh = refreshAudio || !hasAudio || !(inline?.videoUrl || played.videoUrl)
+      ? await requestDash(state) : null;
+    const videoUrl = fresh?.videoUrl || inline?.videoUrl || played.videoUrl;
+    const audioCandidates = [...new Set([
+      ...(fresh?.audioCandidates || []),
+      ...(inline?.audioCandidates || []),
+      ...played.audioCandidates,
+    ])].filter((url) => fullTrack(url) && url !== videoUrl).slice(0, 6);
+    if (!videoUrl && !audioCandidates.length) {
+      return null;
+    }
+    return {
+      saveKind: videoUrl ? (audioCandidates.length ? "dash" : "file") : "",
+      saveVideoUrl: videoUrl,
+      saveAudioUrl: audioCandidates[0] || "",
+      audioCandidates,
+    };
   }
 
   global.MindGraphVideoBilibili = {

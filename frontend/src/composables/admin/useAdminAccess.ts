@@ -119,6 +119,9 @@ export function useAdminAccess() {
   }
 
   function canViewSettingsSubtab(subtab: string): boolean {
+    if (subtab === 'mindagent_ops' && !authStore.isSuperAdmin) {
+      return false
+    }
     const required = settingsSubtabRequiresCapabilities(subtab)
 
     return required.every((cap) => can(cap))

@@ -8,6 +8,7 @@ import { useRouter } from 'vue-router'
 import {
   BadgeCheck,
   BookOpen,
+  Bot,
   ChevronDown,
   Clapperboard,
   GraduationCap,
@@ -178,6 +179,32 @@ function openMyLibrary(): void {
                 </span>
               </span>
             </div>
+          </el-tooltip>
+
+          <el-tooltip
+            v-if="s.isAuthenticated && !s.isLearningSpaceStudent"
+            content="MindAgent"
+            placement="right"
+            :disabled="!s.isCollapsed"
+          >
+            <button
+              type="button"
+              class="nav-item text-start"
+              :class="s.navItemClass('mindagent')"
+              aria-label="MindAgent"
+              :aria-current="s.currentMode === 'mindagent' ? 'page' : undefined"
+              @click="s.setMode('mindagent')"
+            >
+              <Bot
+                class="nav-icon"
+                :size="navIconSize"
+              />
+              <span
+                v-if="!s.isCollapsed"
+                class="nav-label"
+                >MindAgent</span
+              >
+            </button>
           </el-tooltip>
 
           <!-- ZhiHui (智绘) — hidden from sidebar for now; /zhihui stays reachable -->

@@ -117,18 +117,12 @@
     if (!settings) {
       return { ok: false, error: "errSettingsIncomplete" };
     }
-    const probed = await lesson.probeTab(tabId);
+    const probed = await lesson.probeTab(tabId, true);
     if (!probed || !probed.found || !probed.audioUrl) {
       return { ok: false, error: "videoLessonNoAudio" };
     }
     const title = probed.title || tab.title || "";
-    const soundtrack = await lesson.soundtrackForAudio(
-      tab.url,
-      probed.audioUrl,
-      title,
-      probed.pageUrl || tab.url,
-      report,
-    );
+    const soundtrack = await lesson.soundtrackForAudio(tab.url, probed, title, report);
     if (!soundtrack.ok || !soundtrack.blob) {
       return { ok: false, error: soundtrack.error || "videoLessonNoAudio" };
     }

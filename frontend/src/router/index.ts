@@ -111,6 +111,12 @@ const routes: RouteRecordRaw[] = [
     meta: { layout: 'default', ...pageTitle('default') },
   },
   {
+    path: '/mindagent',
+    name: 'MindAgent',
+    component: () => import('@/mindagent/MindAgentPage.vue'),
+    meta: { requiresAuth: true, layout: 'main', ...pageTitle('default') },
+  },
+  {
     path: '/mindmate',
     name: 'MindMate',
     component: () => import('@/pages/MindMatePage.vue'),
