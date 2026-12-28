@@ -25,6 +25,10 @@ import {
   draftFromSpec,
   specFromDraft,
 } from '@/utils/handdrawnImportManual'
+import {
+  conceptMapCanvasImportMismatchKey,
+  isValidImportedDiagramSpec,
+} from '@/utils/importedDiagramSpec'
 import { MG_FILE_NOT_ENCRYPTED, decodeMgFileToJsonText } from '@/utils/mgInterchange'
 import {
   MINDMAP_FILE_PARSE_FAILED,
@@ -96,59 +100,6 @@ function importExtension(fileName: string): DiagramImportExtension | null {
     if (lowerName.endsWith(`.${ext}`)) return ext
   }
   return null
-}
-
-function isValidMindGraphEncryptedExport(obj: unknown): obj is Record<string, unknown> {
-  if (!obj || typeof obj !== 'object') return false
-  const spec = obj as Record<string, unknown>
-  const type = spec.type as DiagramType | undefined
-  if (!type || !VALID_DIAGRAM_TYPES.includes(type)) return false
-  if (!Array.isArray(spec.nodes) || !Array.isArray(spec.connections)) return false
-  if (spec.nodes.length === 0) return false
-  return true
-}
-
-/** Saved `.mg` JSON OR `.cmap` concept-map template (`topic` / `concepts` / `relationships`). */
-function isValidImportedDiagramSpec(obj: unknown): obj is Record<string, unknown> {
-  if (!obj || typeof obj !== 'object') return false
-  const spec = obj as Record<string, unknown>
-  const type = spec.type as DiagramType | undefined
-  if (!type || !VALID_DIAGRAM_TYPES.includes(type)) return false
-  if (type === 'concept_map') {
-    const units = spec.concept_units
-    const unitsOk =
-      Array.isArray(units) &&
-      units.length > 0 &&
-      units.every(
-        (u: unknown) =>
-          u !== null &&
-          typeof u === 'object' &&
-          typeof (u as { id?: unknown }).id === 'string' &&
-          typeof (u as { label?: unknown }).label === 'string'
-      )
-    const relationshipsOk = Array.isArray(spec.relationships)
-    const topicOk = typeof spec.topic === 'string' && spec.topic.length > 0
-    if (unitsOk && relationshipsOk && topicOk) {
-      return true
-    }
-    const conceptsOkLegacy = Array.isArray(spec.concepts) && spec.concepts.length > 0
-    if (conceptsOkLegacy && relationshipsOk && topicOk) {
-      return true
-    }
-    return false
-  }
-  if ((type === 'mind_map' || type === 'mindmap') && isImportedMindMapTree(spec)) {
-    return true
-  }
-  return isValidMindGraphEncryptedExport(obj)
-}
-
-/** Imported mind-map tree: topic plus branch lists, laid out on load. */
-function isImportedMindMapTree(spec: Record<string, unknown>): boolean {
-  if (typeof spec.topic !== 'string' || spec.topic.trim().length === 0) return false
-  const buckets = [spec.children, spec.leftBranches, spec.rightBranches]
-  if (!buckets.some((bucket) => Array.isArray(bucket))) return false
-  return buckets.every((bucket) => bucket === undefined || Array.isArray(bucket))
 }
 
 /** Load an imported spec. Model slots stay in the model menu, not on the canvas body. */
@@ -258,6 +209,11 @@ export function useDiagramImport() {
       if (!file) return
       const spec = await parseImportFile(file, allowedExtensions)
       if (!spec) return
+      const mismatchKey = conceptMapCanvasImportMismatchKey(spec.type, useDiagramStore().type)
+      if (mismatchKey) {
+        notify.errorKey(mismatchKey)
+        return
+      }
       if (loadImportedDiagramSpec(spec)) {
         const importedType = spec.type as DiagramType
         if (VALID_DIAGRAM_TYPES.includes(importedType)) {

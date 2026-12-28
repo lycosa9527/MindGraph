@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': '현재 {name} 결과 표시 중',
   'aiModel.hostPickBadgeTooltip': '호스트가 이 모델 버전의 다이어그램을 편집 중(다중 모델 보기)',
   'aiModel.hostPickBadgeAria': '호스트가 {name}으로 편집 중',
-  'autoComplete.conceptMapRealtime': '개념 맵은 실시간 관계 제안을 사용합니다. 링크를 만들면 생성됩니다',
   'autoComplete.doubleBubbleNeedBothTopics': '생성 전에 좌우 주제를 모두 입력하세요',
   'autoComplete.doubleBubbleTopicPair': '{left} 및 {right}',
   'autoComplete.enterTopicFirst': '먼저 주제 내용을 입력하세요',

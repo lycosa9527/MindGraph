@@ -55,14 +55,6 @@ class GenerateResponse(BaseModel):
         False, description="Whether to use default template (prompt-based generation)"
     )
     extracted_topic: Optional[str] = Field(None, description="Extracted topic from prompt")
-    relationship_label: Optional[str] = Field(
-        None,
-        description="Generated relationship label (concept_map relationship-only mode)",
-    )
-    relationship_labels: Optional[List[str]] = Field(
-        None,
-        description="Multiple relationship label options (3–5) for concept map picker",
-    )
     cached: Optional[bool] = Field(
         False,
         description="True when this spec was served from the organization result cache",

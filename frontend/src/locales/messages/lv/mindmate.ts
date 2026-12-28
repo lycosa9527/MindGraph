@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Pašlaik tiek rādīti {name} rezultāti',
   'aiModel.hostPickBadgeTooltip': 'Mājas īpašnieks rediģē šī modeļa ilustrētu versiju (vairāku modeļu skats)',
   'aiModel.hostPickBadgeAria': 'Mājas īpašnieks izmanto {name} Rediģēt',
-  'autoComplete.conceptMapRealtime': 'Koncepcijas karte izmanto reāllaika attiecību ieteikumus. Lūdzu, ģenerējiet attiecības, izveidojot saites',
   'autoComplete.doubleBubbleNeedBothTopics': 'Pirms ģenerēšanas, lūdzu, aizpildiet kreiso un labo tēmu',
   'autoComplete.doubleBubbleTopicPair': '{left} un {right}',
   'autoComplete.enterTopicFirst': 'Lūdzu, vispirms ievadiet tēmas saturu',

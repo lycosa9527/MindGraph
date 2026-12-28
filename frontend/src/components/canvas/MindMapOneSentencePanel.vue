@@ -18,6 +18,7 @@ import { resolveMessageClarifyChoices } from '@/composables/canvasToolbar/oneSen
 import { useMindMapOneSentenceChat } from '@/composables/canvasToolbar/useMindMapOneSentenceChat'
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
 import { KITTY_CANVAS_OWNER_KEY } from '@/composables/kitty/kittyCanvasOwnerKey'
+import { buildConceptMapOneSentenceSuggestions } from '@/config/conceptMapOneSentenceSuggestions'
 import {
   ONE_SENTENCE_SUGGESTION_ROTATE_MS,
   oneSentenceSuggestionKeysForDiagram,
@@ -66,7 +67,13 @@ const inputDisabled = computed(() => isInputBlocked.value)
 
 const sendDisabled = computed(() => inputDisabled.value || !draft.value.trim())
 
+const isConceptMap = computed(() => diagramStore.type === 'concept_map')
 const suggestionKeys = computed(() => oneSentenceSuggestionKeysForDiagram(diagramStore.type))
+const conceptMapSuggestions = computed(() =>
+  isConceptMap.value
+    ? buildConceptMapOneSentenceSuggestions(diagramStore.data?.nodes, t)
+    : []
+)
 const activeSuggestionIndex = ref(0)
 const nodeActionGuideOpen = ref(false)
 let suggestionRotateTimer: ReturnType<typeof setInterval> | null = null
@@ -83,12 +90,24 @@ const activeSuggestionKey = computed(
   () => suggestionKeys.value[activeSuggestionIndex.value] ?? suggestionKeys.value[0]
 )
 
+const activeConceptMapSuggestion = computed(() => {
+  if (!isConceptMap.value || conceptMapSuggestions.value.length === 0) return ''
+  const idx = activeSuggestionIndex.value % conceptMapSuggestions.value.length
+  return conceptMapSuggestions.value[idx] ?? conceptMapSuggestions.value[0] ?? ''
+})
+
+const activeSuggestionTransitionKey = computed(() =>
+  isConceptMap.value ? `cm-${activeConceptMapSuggestion.value}` : activeSuggestionKey.value
+)
+
 function startSuggestionRotation(): void {
   if (suggestionRotateTimer) {
     return
   }
   suggestionRotateTimer = setInterval(() => {
-    const count = suggestionKeys.value.length
+    const count = isConceptMap.value
+      ? conceptMapSuggestions.value.length
+      : suggestionKeys.value.length
     if (count === 0) return
     activeSuggestionIndex.value = (activeSuggestionIndex.value + 1) % count
   }, ONE_SENTENCE_SUGGESTION_ROTATE_MS)
@@ -106,7 +125,7 @@ function applyActiveSuggestion(): void {
   if (inputDisabled.value) {
     return
   }
-  draft.value = t(activeSuggestionKey.value)
+  draft.value = isConceptMap.value ? activeConceptMapSuggestion.value : t(activeSuggestionKey.value)
 }
 
 function toggleNodeActionGuide(): void {
@@ -341,13 +360,17 @@ onUnmounted(() => {
               mode="out-in"
             >
               <button
-                :key="activeSuggestionKey"
+                :key="activeSuggestionTransitionKey"
                 type="button"
                 class="one-sentence-suggestion-bubble"
                 :disabled="inputDisabled"
                 @click="applyActiveSuggestion"
               >
-                <I18nText :k="activeSuggestionKey" />
+                <template v-if="isConceptMap">{{ activeConceptMapSuggestion }}</template>
+                <I18nText
+                  v-else
+                  :k="activeSuggestionKey"
+                />
               </button>
             </Transition>
           </div>

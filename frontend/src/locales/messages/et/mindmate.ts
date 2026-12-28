@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Hetkel kuvatakse {name} tulemust',
   'aiModel.hostPickBadgeTooltip': 'Majaomanik redigeerib selle mudeli illustreeritud versiooni (mitme mudeli vaade)',
   'aiModel.hostPickBadgeAria': 'Majaomanik kasutab {name} Muuda',
-  'autoComplete.conceptMapRealtime': 'Kontseptsioonikaart kasutab reaalajas suhtesoovitusi, looge seoseid linkide loomisega',
   'autoComplete.doubleBubbleNeedBothTopics': 'Enne loomist täitke vasak ja parem teema',
   'autoComplete.doubleBubbleTopicPair': '{left} ja {right}',
   'autoComplete.enterTopicFirst': 'Sisestage esmalt teema sisu',

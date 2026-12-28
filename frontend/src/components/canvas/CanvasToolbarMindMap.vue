@@ -25,8 +25,10 @@ import {
   MessageSquare,
   Mic,
   MonitorPlay,
+  Network,
   Paintbrush,
   PanelsTopLeft,
+  PenTool,
   Plus,
   Presentation,
   Redo2,
@@ -67,7 +69,6 @@ import MindMapNumberingControls from '@/components/canvas/MindMapNumberingContro
 import MmToolbarLabel from '@/components/canvas/MmToolbarLabel.vue'
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
-import { openConceptMapBrainstorm } from '@/composables/aiBrainstorm/openConceptMapBrainstorm'
 import { useDiagramKnowledgeSelection } from '@/composables/canvas/useDiagramKnowledgeSelection'
 import {
   tryCollabGuardedRedo,
@@ -78,6 +79,7 @@ import { useCanvasToolbarFormatting, useFollowNodeStyleToolbar } from '@/composa
 import { toggleCanvasVirtualKeyboard } from '@/composables/canvasToolbar/useCanvasVirtualKeyboardOpen'
 import { useMindMapSideToolbarState } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
 import { useCollabGuestAiGate } from '@/composables/collab/useCollabGuestAiGate'
+import { swissGlassConfirm } from '@/composables/common/useSwissGlassConfirm'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
@@ -92,6 +94,18 @@ import { useMindMapV2Chrome } from '@/composables/mindMap/useMindMapV2Chrome'
 import { requestCanvasSuggestion } from '@/composables/mindmate/canvasSuggestionRelay'
 import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
 import {
+  exitExpertSkeletonMap,
+  resetExpertSkeletonSession,
+  startExpertSkeletonMap,
+  useExpertSkeletonMap,
+} from '@/composables/novakConceptMap/useExpertSkeletonMap'
+import {
+  clearCanvasForHanddrawnConceptMap,
+  closeHanddrawnFocusPrompt,
+  focusHanddrawnFocusQuestionNode,
+  openHanddrawnFocusPrompt,
+} from '@/composables/novakConceptMap/useHanddrawnConceptMap'
+import {
   CANVAS_CLIPBOARD_EXPORT_MENU_ITEM,
   CANVAS_MINDMAP_EXPORT_MENU_ITEMS,
   CANVAS_STANDARD_EXPORT_MENU_ITEMS,
@@ -104,6 +118,7 @@ import {
   useAuthStore,
   useCanvasExportStore,
   useMindClassroomStore,
+  usePanelsStore,
   useSavedDiagramsStore,
   useVoiceNotesStore,
 } from '@/stores'
@@ -138,10 +153,13 @@ const teacherOffline = isTeacherOffline()
 const lsCanvas = useLearningAssignmentCanvasStore()
 const diagramStore = useDiagramSession()
 const authStore = useAuthStore()
+const panelsStore = usePanelsStore()
+const expertSkeleton = useExpertSkeletonMap()
 const savedDiagramsStore = useSavedDiagramsStore()
 const shareSeminarOpen = ref(false)
 const knowledgeOpen = ref(false)
 const { studio, local: localStudio } = useCanvasStudio()
+let handdrawnFocusEditTimer: number | null = null
 const { buttonOn: knowledgeButtonOn } = useDiagramKnowledgeSelection()
 const { handdrawnManual, confirmHanddrawnManual, cancelHanddrawnManual } = useDiagramImport()
 const { resetToDefaultTemplate } = useCanvasReset()
@@ -328,6 +346,59 @@ function handleWorksheetTextMenuClick() {
   eventBus.emit('toolbar:worksheet_text_requested', {})
 }
 
+const handdrawnConceptMapLabel = computed(() => t('conceptMap.novak.handdrawn'))
+
+const handdrawnConfirmCopy = computed(() => ({
+  title: t('conceptMap.novak.handdrawnClearTitle'),
+  message: t('conceptMap.novak.handdrawnClearMessage'),
+  confirmButtonText: t('conceptMap.novak.handdrawnClearConfirm'),
+  cancelButtonText: t('conceptMap.novak.cancel'),
+}))
+
+async function handleHanddrawnConceptMapClick(): Promise<void> {
+  const copy = handdrawnConfirmCopy.value
+  try {
+    await swissGlassConfirm(copy.message, copy.title, {
+      confirmButtonText: copy.confirmButtonText,
+      cancelButtonText: copy.cancelButtonText,
+      type: 'warning',
+    })
+  } catch {
+    return
+  }
+
+  resetExpertSkeletonSession()
+  const focusNode = clearCanvasForHanddrawnConceptMap(diagramStore, currentLanguage.value)
+  openHanddrawnFocusPrompt(focusNode.id)
+  if (handdrawnFocusEditTimer !== null) {
+    window.clearTimeout(handdrawnFocusEditTimer)
+    handdrawnFocusEditTimer = null
+  }
+  await nextTick()
+  handdrawnFocusEditTimer = window.setTimeout(() => {
+    handdrawnFocusEditTimer = null
+    focusHanddrawnFocusQuestionNode(diagramStore, focusNode.id)
+  }, 220)
+}
+
+const expertSkeletonMapLabel = computed(() => t('conceptMap.novak.expertSkeleton'))
+
+function handleExpertSkeletonMapClick(): void {
+  if (expertSkeleton.isOpen.value) {
+    exitExpertSkeletonMap(diagramStore)
+    return
+  }
+
+  const result = startExpertSkeletonMap(diagramStore)
+  if (!result.ok) {
+    notify.warningKey('conceptMap.novak.expertSkeletonEmpty')
+    return
+  }
+
+  panelsStore.closeDiagramBrainstorm()
+  closeHanddrawnFocusPrompt()
+}
+
 function requireNodeSelection(action: () => void): void {
   if (ribbon.hasSelection) {
     action()
@@ -481,6 +552,10 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  if (handdrawnFocusEditTimer !== null) {
+    window.clearTimeout(handdrawnFocusEditTimer)
+    handdrawnFocusEditTimer = null
+  }
   stopShareSeminarRequest?.()
   stopShareSeminarRequest = null
   trackResizeObserver?.disconnect()
@@ -1035,6 +1110,47 @@ watch(
 
       <template v-if="ribbonTab === 'teaching'">
         <div class="mm-btn-group">
+          <ElTooltip
+            v-if="caps.conceptMap"
+            :content="handdrawnConceptMapLabel"
+            placement="bottom"
+            :disabled="shortLabels"
+          >
+            <button
+              type="button"
+              class="mm-btn"
+              data-testid="concept-map-handdrawn-btn"
+              :aria-label="handdrawnConceptMapLabel"
+              @click="handleHanddrawnConceptMapClick"
+            >
+              <PenTool class="w-4 h-4" />
+              <MmToolbarLabel
+                class="mm-btn__label"
+                k="conceptMap.novak.handdrawn"
+              />
+            </button>
+          </ElTooltip>
+          <ElTooltip
+            v-if="caps.conceptMap"
+            :content="expertSkeletonMapLabel"
+            placement="bottom"
+            :disabled="shortLabels"
+          >
+            <button
+              type="button"
+              class="mm-btn"
+              :class="{ 'is-active': expertSkeleton.isOpen.value }"
+              data-testid="concept-map-expert-skeleton-btn"
+              :aria-label="expertSkeletonMapLabel"
+              @click="handleExpertSkeletonMapClick"
+            >
+              <Network class="w-4 h-4" />
+              <MmToolbarLabel
+                class="mm-btn__label"
+                k="conceptMap.novak.expertSkeleton"
+              />
+            </button>
+          </ElTooltip>
           <I18nTooltip
             v-if="lsCanvas.showLearningSheet"
             :k="
@@ -1287,7 +1403,7 @@ watch(
               aiBlockedByCollab
                 ? 'canvas.toolbar.collabAiBlocked'
                 : caps.conceptMap
-                  ? 'canvas.toolbar.conceptGeneration'
+                  ? 'canvas.toolbar.aiGenerate'
                   : 'canvas.ribbon.topicGenerate'
             "
             placement="bottom"
@@ -1303,26 +1419,14 @@ watch(
               :aria-label="
                 aiBlockedByCollab
                   ? t('canvas.toolbar.collabAiBlocked')
-                  : t(
-                      caps.conceptMap
-                        ? 'canvas.toolbar.conceptGeneration'
-                        : 'canvas.ribbon.topicGenerate'
-                    )
+                  : t(caps.conceptMap ? 'canvas.toolbar.aiGenerate' : 'canvas.ribbon.topicGenerate')
               "
-              @click="
-                onGuestAiToolClick($event, () =>
-                  caps.conceptMap ? openConceptMapBrainstorm() : ribbon.handleAIGenerate()
-                )
-              "
+              @click="onGuestAiToolClick($event, () => ribbon.handleAIGenerate())"
             >
               <Sparkles class="w-4 h-4" />
               <MmToolbarLabel
                 class="mm-btn__label"
-                :k="
-                  caps.conceptMap
-                    ? 'canvas.toolbar.conceptGeneration'
-                    : 'canvas.ribbon.topicGenerate'
-                "
+                :k="caps.conceptMap ? 'canvas.toolbar.aiGenerate' : 'canvas.ribbon.topicGenerate'"
               />
             </button>
           </I18nTooltip>

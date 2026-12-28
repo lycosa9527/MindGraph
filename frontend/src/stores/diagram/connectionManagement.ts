@@ -2,6 +2,7 @@ import {
   computeDefaultArrowheadForConceptMap,
   getConceptMapNodeCenter,
 } from '@/composables/diagrams/conceptMapHandles'
+import { resolveConceptMapEdgeStyle } from '@/config/novakConceptMapStyle'
 import { useConceptMapRelationshipStore } from '@/stores/conceptMapRelationship'
 import type { Connection } from '@/types'
 import { normalizeTopicRootLabelIfNeeded } from '@/utils/conceptMapTopicRootEdge'
@@ -10,6 +11,7 @@ import {
   applyAssociationChromePatch,
 } from '@/utils/mindMapAssociationLine'
 import { isMindMapAssociationConnection } from '@/utils/mindMapLocation'
+import { safeRandomUUID } from '@/utils/safeRandomUUID'
 
 import { collabForeignLockBlocksAnyId, emitCollabDeleteBlocked } from './collabHelpers'
 import { isDiagramPresentationReadOnly } from './presentationReadOnlyGuard'
@@ -25,6 +27,9 @@ type AddConnectionExtra = Partial<
     | 'linkedFromConnectionId'
     | 'arrowheadDirection'
     | 'arrowheadLocked'
+    | 'handlesLocked'
+    | 'noLinkingPhrase'
+    | 'curveOffset'
     | 'edgeType'
     | 'style'
     | 'sourceHandle'
@@ -52,7 +57,8 @@ export function useConnectionManagementSlice(ctx: DiagramContext) {
     )
     if (duplicate) return null
 
-    const connId = extra?.edgeType === 'association' ? `assoc-${Date.now()}` : `conn-${Date.now()}`
+    const prefix = extra?.edgeType === 'association' ? 'assoc' : 'conn'
+    const connId = `${prefix}-${Date.now()}-${safeRandomUUID().slice(0, 8)}`
     const conn: Connection = {
       id: connId,
       source: sourceId,
@@ -60,13 +66,21 @@ export function useConnectionManagementSlice(ctx: DiagramContext) {
       label: label ?? '',
       ...extra,
     }
-    if (ctx.type.value === 'concept_map' && !conn.arrowheadLocked) {
-      const sourceNode = ctx.data.value.nodes.find((n) => n.id === sourceId)
-      const targetNode = ctx.data.value.nodes.find((n) => n.id === targetId)
-      if (sourceNode && targetNode) {
-        const sc = getConceptMapNodeCenter(sourceNode)
-        const tc = getConceptMapNodeCenter(targetNode)
-        conn.arrowheadDirection = computeDefaultArrowheadForConceptMap(sc, tc)
+    if (ctx.type.value === 'concept_map') {
+      const themeEdgeStyle = resolveConceptMapEdgeStyle(ctx.data.value._mindmap_theme)
+      conn.style = {
+        ...themeEdgeStyle,
+        ...(conn.style ?? {}),
+        strokeDasharray: undefined,
+      }
+      if (!conn.arrowheadLocked) {
+        const sourceNode = ctx.data.value.nodes.find((n) => n.id === sourceId)
+        const targetNode = ctx.data.value.nodes.find((n) => n.id === targetId)
+        if (sourceNode && targetNode) {
+          const sc = getConceptMapNodeCenter(sourceNode, ctx.nodeDimensions.value)
+          const tc = getConceptMapNodeCenter(targetNode, ctx.nodeDimensions.value)
+          conn.arrowheadDirection = computeDefaultArrowheadForConceptMap(sc, tc)
+        }
       }
     }
     ctx.data.value.connections.push(conn)
@@ -98,8 +112,8 @@ export function useConnectionManagementSlice(ctx: DiagramContext) {
       const sourceNode = nodes.find((n) => n.id === conn.source)
       const targetNode = nodes.find((n) => n.id === conn.target)
       if (sourceNode && targetNode) {
-        const sc = getConceptMapNodeCenter(sourceNode)
-        const tc = getConceptMapNodeCenter(targetNode)
+        const sc = getConceptMapNodeCenter(sourceNode, ctx.nodeDimensions.value)
+        const tc = getConceptMapNodeCenter(targetNode, ctx.nodeDimensions.value)
         conn.arrowheadDirection = computeDefaultArrowheadForConceptMap(sc, tc)
       }
     }
@@ -201,6 +215,35 @@ export function useConnectionManagementSlice(ctx: DiagramContext) {
     return true
   }
 
+  function updateConceptMapConnectionCurveOffset(
+    connectionId: string,
+    curveOffset?: { x: number; y: number }
+  ): boolean {
+    if (isDiagramPresentationReadOnly(ctx)) return false
+    if (ctx.type.value !== 'concept_map' || !ctx.data.value?.connections) return false
+    const conn = ctx.data.value.connections.find((item) => item.id === connectionId)
+    if (!conn) return false
+
+    const hasCurve =
+      curveOffset != null &&
+      Number.isFinite(curveOffset.x) &&
+      Number.isFinite(curveOffset.y) &&
+      Math.hypot(curveOffset.x, curveOffset.y) >= 4
+
+    if (hasCurve && curveOffset) {
+      conn.curveOffset = {
+        x: Math.round(curveOffset.x * 10) / 10,
+        y: Math.round(curveOffset.y * 10) / 10,
+      }
+      ctx.pushHistory('Adjust curve')
+    } else {
+      if (!conn.curveOffset) return false
+      delete conn.curveOffset
+      ctx.pushHistory('Reset curve')
+    }
+    return true
+  }
+
   return {
     addConnection,
     updateConnectionLabel,
@@ -208,5 +251,6 @@ export function useConnectionManagementSlice(ctx: DiagramContext) {
     updateConnectionArrowheadsForNode,
     toggleConnectionArrowhead,
     updateConnectionChrome,
+    updateConceptMapConnectionCurveOffset,
   }
 }

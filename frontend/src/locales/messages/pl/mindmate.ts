@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Obecnie pokazywany wynik {name}',
   'aiModel.hostPickBadgeTooltip': 'Host edytuje wersję diagramu tego modelu (widok wielu modeli)',
   'aiModel.hostPickBadgeAria': 'Host edytuje przy użyciu {name}',
-  'autoComplete.conceptMapRealtime': 'Mapy pojęć używają sugestii relacji w czasie rzeczywistym; utwórz łącza, aby generować',
   'autoComplete.doubleBubbleNeedBothTopics': 'Przed generowaniem wypełnij lewy i prawy temat',
   'autoComplete.doubleBubbleTopicPair': '{left} i {right}',
   'autoComplete.enterTopicFirst': 'Najpierw wpisz treść tematu',

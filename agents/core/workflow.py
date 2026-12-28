@@ -16,7 +16,6 @@ from collections.abc import Awaitable, Callable
 from contextlib import nullcontext
 from typing import TYPE_CHECKING
 
-from agents.concept_maps.concept_map_agent import ConceptMapAgent
 from agents.core.diagram_detection import _detect_diagram_type_from_prompt
 from agents.core.generate_events import (
     EventEmitter,
@@ -44,6 +43,7 @@ from agents.core.learning_sheet import (
 )
 from agents.core.utils import create_error_response, validate_inputs
 from agents.mind_maps.mind_map_agent import MindMapAgent
+from agents.novak_concept_map import NovakConceptMapAgent
 from agents.thinking_maps.brace_map_agent import BraceMapAgent
 from agents.thinking_maps.bridge_map_agent import BridgeMapAgent
 from agents.thinking_maps.bubble_map_agent import BubbleMapAgent
@@ -72,9 +72,6 @@ if TYPE_CHECKING:
     pass
 
 logger = logging.getLogger(__name__)
-
-# Max length for concept names in relationship-only requests (avoid prompt bloat)
-CONCEPT_MAX_LENGTH = 100
 
 
 PhaseEmitter = Callable[[str], Awaitable[None]]
@@ -115,7 +112,7 @@ def _instantiate_agent(diagram_type: str, model: str):
     if diagram_type in ("mind_map", "mindmap"):
         return MindMapAgent(model=model)
     if diagram_type == "concept_map":
-        return ConceptMapAgent(model=model)
+        return NovakConceptMapAgent(model=model)
     return BubbleMapAgent(model=model)
 
 
@@ -184,6 +181,8 @@ async def _generate_spec_with_agent(
     generation_instructions: str | None = None,
     rag_context_block: str = "",
     phase_emit: PhaseEmitter | None = None,
+    event_emit: EventEmitter | None = None,
+    cancel_event: asyncio.Event | None = None,
     secondary_language: str | None = None,
 ) -> dict:
     """
@@ -238,9 +237,17 @@ async def _generate_spec_with_agent(
         topic_lock = (locked_topic or "").strip()
         if topic_lock:
             route.kwargs["locked_topic"] = topic_lock
+        if diagram_type == "concept_map":
+            route.kwargs["event_emit"] = event_emit
+            route.kwargs["cancel_event"] = cancel_event
+            rag_block = (rag_context_block or "").strip()
+            if rag_block:
+                route.kwargs["reference_text"] = rag_block
         logger.debug("Agent route mode: %s", route.mode)
 
-        if expand_label and diagram_type in ("mind_map", "mindmap"):
+        if diagram_type == "concept_map":
+            spec_format = None
+        elif expand_label and diagram_type in ("mind_map", "mindmap"):
             spec_format = branch_expand_response_format()
         else:
             spec_format = diagram_spec_response_format(
@@ -258,7 +265,10 @@ async def _generate_spec_with_agent(
                 )
         artifact = normalize_agent_generation_result(result)
         spec = artifact.get("spec")
-        if secondary_language and isinstance(spec, dict):
+        is_canvas_spec = (
+            isinstance(spec, dict) and isinstance(spec.get("nodes"), list) and isinstance(spec.get("connections"), list)
+        )
+        if secondary_language and isinstance(spec, dict) and not is_canvas_spec:
             tighten_secondary(spec)
             kept = peel_bilingual_spec(spec, language, secondary_language)
             if not kept and bridge_has_inline_gloss(spec):
@@ -291,12 +301,6 @@ async def agent_graph_workflow_with_styles(
     fixed_dimension=None,
     # Tree map and brace map: dimension-only mode (user has dimension but no topic)
     dimension_only_mode=None,
-    # Concept map: relationship-only mode (generate label for link between two concepts)
-    concept_map_relationship_only=None,
-    concept_a=None,
-    concept_b=None,
-    concept_map_topic=None,
-    link_direction=None,
     # RAG integration: use knowledge space context
     use_rag=False,
     rag_top_k=5,
@@ -342,7 +346,7 @@ auto-complete - user has dimension but no topic (generate topic and children)
     """
     logger.debug("Starting simplified graph workflow")
     workflow_start_time = time.time()
-    topic_token = push_llm_log_topic(locked_topic or mind_map_topic or concept_map_topic or user_prompt)
+    topic_token = push_llm_log_topic(locked_topic or mind_map_topic or user_prompt)
     agent_phase_emit = phase_emitter_from_event_emitter(event_emit) or phase_emit
 
     # Initialize timing variables
@@ -351,34 +355,6 @@ auto-complete - user has dimension but no topic (generate topic and children)
     generation_time = 0.0
 
     try:
-        # Concept map relationship-only: early return (skip full workflow)
-        rel_only = concept_map_relationship_only
-        ca = (concept_a or "").strip()[:CONCEPT_MAX_LENGTH] if concept_a else ""
-        cb = (concept_b or "").strip()[:CONCEPT_MAX_LENGTH] if concept_b else ""
-        if rel_only and ca and cb:
-            topic = (concept_map_topic or "").strip()[:CONCEPT_MAX_LENGTH]
-            agent = ConceptMapAgent(model=model)
-            result = await agent.generate_graph(
-                user_prompt,
-                language,
-                relationship_only=True,
-                concept_a=ca,
-                concept_b=cb,
-                concept_map_topic=topic,
-                link_direction=link_direction,
-                user_id=user_id,
-                organization_id=organization_id,
-                request_type=request_type or "autocomplete",
-                endpoint_path=endpoint_path,
-                phase_emit=phase_emit,
-            )
-            if isinstance(result, dict) and "relationship_label" in result:
-                return result
-            return {
-                "success": False,
-                "error": result.get("error", "Failed to generate relationship label"),
-            }
-
         # Validate inputs
         validate_inputs(user_prompt, language)
         _check_cancelled(cancel_event)
@@ -430,7 +406,8 @@ auto-complete - user has dimension but no topic (generate topic and children)
         requirements_start = time.time()
         expand_label = (expand_branch or "").strip()
         is_mind_map_branch_expand = expand_label and diagram_type in ("mind_map", "mindmap")
-        if is_mind_map_branch_expand:
+        is_novak_concept_map = diagram_type == "concept_map"
+        if is_mind_map_branch_expand or is_novak_concept_map:
             agent_params = merge_agent_params(
                 {
                     "fixed_dimension": fixed_dimension,
@@ -440,15 +417,21 @@ auto-complete - user has dimension but no topic (generate topic and children)
                 },
                 AgentRequirementParams(),
             )
-            generation_central = expand_label
-            note_llm_log_topic(mind_map_topic or expand_label)
+            generation_central = expand_label if is_mind_map_branch_expand else user_prompt.strip()
+            note_llm_log_topic((mind_map_topic or expand_label) if is_mind_map_branch_expand else generation_central)
             topic_time = 0.0
-            logger.info(
-                "Mind map branch expand (skipped requirements extraction): topic=%r, expand=%r, refs=%d",
-                (mind_map_topic or "").strip()[:80],
-                expand_label[:80],
-                len(reference_branches or []),
-            )
+            if is_novak_concept_map:
+                logger.info(
+                    "Novak concept map pipeline (skipped legacy requirements extraction): prompt=%r",
+                    generation_central[:80],
+                )
+            else:
+                logger.info(
+                    "Mind map branch expand (skipped requirements extraction): topic=%r, expand=%r, refs=%d",
+                    (mind_map_topic or "").strip()[:80],
+                    expand_label[:80],
+                    len(reference_branches or []),
+                )
         else:
             parsed = await extract_prompt_requirements(
                 user_prompt,
@@ -538,6 +521,10 @@ auto-complete - user has dimension but no topic (generate topic and children)
             # MindMapAgent is the only builder of the branch-expand LLM message.
             # Forward the request prompt plus first-class audience / RAG kwargs.
             agent_user_message = user_prompt
+        elif is_novak_concept_map:
+            # NovakConceptMapAgent receives the raw focus question directly and
+            # gets optional RAG context via reference_text instead of flat prompt stitching.
+            agent_user_message = generation_prompt
         else:
             agent_user_message = build_generation_user_message(
                 generation_central,
@@ -583,6 +570,8 @@ auto-complete - user has dimension but no topic (generate topic and children)
                 generation_instructions=generation_instructions,
                 rag_context_block=rag_context_block,
                 phase_emit=agent_phase_emit,
+                event_emit=event_emit,
+                cancel_event=cancel_event,
                 secondary_language=active_secondary_language,
             )
         generation_time = time.time() - generation_start

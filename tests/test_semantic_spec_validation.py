@@ -188,6 +188,24 @@ def test_concept_map_allows_empty_concepts() -> None:
     assert ok, issues
 
 
+def test_novak_canvas_persist_spec_passthrough() -> None:
+    """Novak editor persist specs skip legacy concepts/relationships rules."""
+    ok, issues, normalized = validate_semantic_spec(
+        "concept_map",
+        {
+            "type": "concept_map",
+            "focus_question": "Why do we have seasons?",
+            "nodes": [
+                {"id": "focus-question", "type": "topic", "text": "Focus question: seasons?"},
+                {"id": "lp1", "type": "linking_phrase", "text": "results in"},
+            ],
+            "connections": [{"id": "e1", "source": "focus-question", "target": "lp1"}],
+        },
+    )
+    assert ok, issues
+    assert normalized == "concept_map"
+
+
 def test_ensure_valid_raises_structured_400() -> None:
     """ensure_valid_semantic_spec raises HTTP 400 with stable detail."""
     with pytest.raises(HTTPException) as exc_info:

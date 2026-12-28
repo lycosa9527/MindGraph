@@ -287,6 +287,25 @@ def extract_framework_labels(spec: Dict[str, Any], diagram_type: str) -> List[st
         native = _string_list(spec.get("concepts"))
         if native:
             return native
+        nodes = spec.get("nodes")
+        if isinstance(nodes, list):
+            labels: List[str] = []
+            for node in nodes:
+                if not isinstance(node, dict):
+                    continue
+                node_type = str(node.get("type") or "")
+                data = node.get("data")
+                role = data.get("novakRole") if isinstance(data, dict) else None
+                if node_type in ("topic", "linking_phrase") or role in (
+                    "focus_question",
+                    "linking_phrase",
+                ):
+                    continue
+                label = _node_label(node)
+                if label:
+                    labels.append(label)
+            if labels:
+                return labels
     if slug == "double_bubble_map":
         labels = []
         for key in ("left", "right"):

@@ -34,6 +34,7 @@ import CanvasFileShareButton from '@/components/canvas/CanvasFileShareButton.vue
 import DiagramShareReadonlyBar from '@/components/canvas/DiagramShareReadonlyBar.vue'
 import MindMapAiToolIcon from '@/components/canvas/MindMapAiToolIcon.vue'
 import MindMapWaterfallPanel from '@/components/canvas/MindMapWaterfallPanel.vue'
+import NovakConceptMapGenerateModal from '@/components/canvas/NovakConceptMapGenerateModal.vue'
 import DiagramCanvasHost from '@/components/diagram/DiagramCanvasHost.vue'
 import LearningAssignmentCanvasBar from '@/components/learningSpace/LearningAssignmentCanvasBar.vue'
 import MobileCanvasContentLevelButton from '@/components/mobile/MobileCanvasContentLevelButton.vue'
@@ -444,7 +445,7 @@ onUnmounted(() => {
               class="ai-icon"
             />
             <span class="toolbar-label truncate max-w-full"
-              ><I18nText k="canvas.toolbar.conceptGeneration"
+              ><I18nText k="canvas.toolbar.aiGenerate"
             /></span>
           </button>
           <button
@@ -576,6 +577,8 @@ onUnmounted(() => {
         class="w-full min-w-0"
       />
     </div>
+
+    <NovakConceptMapGenerateModal v-if="showCanvasAiFeatures" />
 
     <div
       class="mobile-bottom-bar shrink-0 px-3 py-2 bg-white/90 backdrop-blur-md border-t border-gray-200 touch-none"

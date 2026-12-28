@@ -193,6 +193,129 @@ def _branches_from_hierarchical(spec: dict[str, Any]) -> list[MindMapBranchOutli
     return branches
 
 
+def _node_data(node: dict[str, Any]) -> dict[str, Any]:
+    data = node.get("data")
+    return data if isinstance(data, dict) else {}
+
+
+def _is_linking_phrase_node(node: dict[str, Any]) -> bool:
+    node_type = str(node.get("type") or "").strip()
+    return node_type == "linking_phrase" or _node_data(node).get("novakRole") == "linking_phrase"
+
+
+def _is_focus_question_node(node_id: str, node: dict[str, Any]) -> bool:
+    node_type = str(node.get("type") or "").strip().lower()
+    return (
+        node_id in {"topic", "focus-question"}
+        or node_type in {"topic", "center"}
+        or _node_data(node).get("novakRole") == "focus_question"
+    )
+
+
+def _index_nodes(spec: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    by_id: dict[str, dict[str, Any]] = {}
+    nodes = spec.get("nodes")
+    if not isinstance(nodes, list):
+        return by_id
+    for node in nodes:
+        if not isinstance(node, dict):
+            continue
+        node_id = node.get("id")
+        if isinstance(node_id, str) and node_id:
+            by_id[node_id] = node
+    return by_id
+
+
+def _children_map(by_id: dict[str, dict[str, Any]], connections: Any) -> dict[str, list[str]]:
+    children_map: dict[str, list[str]] = {node_id: [] for node_id in by_id}
+    if not isinstance(connections, list):
+        return children_map
+    for conn in connections:
+        if not isinstance(conn, dict):
+            continue
+        source = conn.get("source")
+        target = conn.get("target")
+        if isinstance(source, str) and isinstance(target, str):
+            if source in children_map and target in by_id:
+                children_map[source].append(target)
+    return children_map
+
+
+def _proposition_targets(
+    start_id: str,
+    children_map: dict[str, list[str]],
+    by_id: dict[str, dict[str, Any]],
+) -> list[str]:
+    """Concept ids one hop away, walking through linking-phrase nodes."""
+    targets: list[str] = []
+    for child_id in children_map.get(start_id, []):
+        child = by_id.get(child_id)
+        if child is None:
+            continue
+        hop_ids = children_map.get(child_id, []) if _is_linking_phrase_node(child) else [child_id]
+        for hop_id in hop_ids:
+            hop = by_id.get(hop_id)
+            if hop is None or _is_linking_phrase_node(hop) or _is_focus_question_node(hop_id, hop):
+                continue
+            if hop_id not in targets:
+                targets.append(hop_id)
+    return targets
+
+
+def _concept_map_branches_from_nodes(
+    spec: dict[str, Any],
+) -> tuple[str, list[MindMapBranchOutline]]:
+    """Build classroom branches from a Novak or legacy concept-map persist spec."""
+    by_id = _index_nodes(spec)
+    if not by_id:
+        return "", []
+    children_map = _children_map(by_id, spec.get("connections"))
+
+    topic_id = ""
+    topic_text = _clean_text(spec.get("focus_question") or spec.get("topic"))
+    for node_id, node in by_id.items():
+        if _is_focus_question_node(node_id, node):
+            topic_id = node_id
+            if not topic_text:
+                topic_text = _clean_text(node.get("text") or node.get("label"))
+            break
+
+    root_id = next(
+        (node_id for node_id, node in by_id.items() if _node_data(node).get("novakRole") == "root"),
+        "",
+    )
+    branch_ids = _proposition_targets(topic_id, children_map, by_id) if topic_id else []
+    if not branch_ids and root_id:
+        branch_ids = _proposition_targets(root_id, children_map, by_id)
+    if not branch_ids:
+        branch_ids = [
+            node_id
+            for node_id, node in by_id.items()
+            if not _is_focus_question_node(node_id, node) and not _is_linking_phrase_node(node)
+        ]
+
+    ordered_ids = sort_topic_branch_ids_clockwise(branch_ids, by_id, topic_id or root_id)
+    branches: list[MindMapBranchOutline] = []
+    for child_id in ordered_ids:
+        node = by_id.get(child_id)
+        if node is None:
+            continue
+        text = _clean_text(node.get("text") or node.get("label"))
+        if not text:
+            continue
+        grandchild_ids = sort_child_ids_by_y(_proposition_targets(child_id, children_map, by_id), by_id)
+        grandchild_texts = []
+        for grandchild_id in grandchild_ids:
+            grandchild = by_id.get(grandchild_id)
+            if grandchild is None:
+                continue
+            grandchild_text = _clean_text(grandchild.get("text") or grandchild.get("label"))
+            if grandchild_text:
+                grandchild_texts.append(grandchild_text)
+        branches.append(MindMapBranchOutline(id=child_id, text=text, children=grandchild_texts))
+    return topic_text, branches
+
+
 def _branches_from_nodes(spec: dict[str, Any]) -> tuple[str, list[MindMapBranchOutline]]:
     nodes = spec.get("nodes")
     connections = spec.get("connections")
@@ -225,6 +348,7 @@ def _branches_from_nodes(spec: dict[str, Any]) -> tuple[str, list[MindMapBranchO
         reserved = topic_node_id_for(str(spec.get("type") or spec.get("diagram_type") or ""))
         if node_type in {"topic", "center", "whole", "event"} or node_id in {
             "topic",
+            "focus-question",
             reserved,
             "flow-topic",
             "tree-topic",
@@ -299,11 +423,16 @@ def extract_mindmap_outline(
             migrate_mindmap_diagram_payload(working)
 
     topic = _clean_text(working.get("topic") or working.get("title") or working.get("centralTopic"))
+    if slug == "concept_map":
+        topic = _clean_text(working.get("focus_question")) or topic
     branches = _branches_from_hierarchical(working)
 
     # Prefer nodes/connections when present — includes positions for clockwise order.
     if isinstance(working.get("nodes"), list):
-        node_topic, node_branches = _branches_from_nodes(working)
+        if slug == "concept_map":
+            node_topic, node_branches = _concept_map_branches_from_nodes(working)
+        else:
+            node_topic, node_branches = _branches_from_nodes(working)
         if node_branches:
             branches = node_branches
             if not topic:
@@ -317,6 +446,7 @@ def extract_mindmap_outline(
         reserved = {
             topic_node_id_for(slug),
             "topic",
+            "focus-question",
             "outer-boundary",
             "dimension-label",
             "right-topic",
@@ -327,7 +457,15 @@ def extract_mindmap_outline(
                 if not isinstance(node, dict):
                     continue
                 node_id = str(node.get("id") or "").strip()
-                if not node_id or node_id in reserved:
+                node_type = str(node.get("type") or "").strip()
+                data = node.get("data")
+                novak_role = data.get("novakRole") if isinstance(data, dict) else None
+                if (
+                    not node_id
+                    or node_id in reserved
+                    or node_type == "linking_phrase"
+                    or novak_role in {"linking_phrase", "focus_question"}
+                ):
                     continue
                 text = _clean_text(node.get("text") or node.get("label"))
                 if text:

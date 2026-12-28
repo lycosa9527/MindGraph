@@ -1,7 +1,7 @@
 /**
  * Floating-toolbar controls follow the style the node already paints.
  * Thinking-map chrome fills in fields the spec does not store. Labels, the
- * circle ring, bare bridge words, and concept-map pills have their own paint.
+ * circle ring, bare bridge words, and Novak linking phrases have their own paint.
  */
 import { isMindMapDiagramType } from '@/canvas-ribbon/diagramRibbonCapabilities'
 import { resolveMindMapNodeShape } from '@/config/mindMapDiagramStyles'
@@ -56,15 +56,15 @@ function toolbarFontWeight(
 }
 
 const CONCEPT_TOPIC_FALLBACK = {
-  backgroundColor: '#e3f2fd',
-  textColor: '#000000',
-  borderColor: '#35506b',
+  backgroundColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicBackgroundColor,
+  textColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicTextColor,
+  borderColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicBorderColor,
 } as const
 
 const CONCEPT_NODE_FALLBACK = {
-  backgroundColor: '#e3f2fd',
-  textColor: '#333333',
-  borderColor: '#4e79a7',
+  backgroundColor: '#e9eefa',
+  textColor: '#2a3d66',
+  borderColor: '#4A72D4',
 } as const
 
 function isTopicRole(node: DisplayNode): boolean {
@@ -73,6 +73,28 @@ function isTopicRole(node: DisplayNode): boolean {
 
 function isStructureNode(node: DisplayNode): boolean {
   return node.type === 'label' || node.type === 'boundary'
+}
+
+function isLinkingPhraseNode(node: DisplayNode): boolean {
+  return node.type === 'linking_phrase'
+}
+
+function linkingPhraseDisplay(style: NodeStyle): FloatingToolbarNodeDisplay {
+  const fill = swatchHex(style.backgroundColor, 'transparent')
+  return {
+    nodeShape: null,
+    backgroundColor: fill,
+    backgroundOpacity: parseAlphaFromColor(style.backgroundColor || fill),
+    textColor: swatchHex(style.textColor, '#111827'),
+    borderColor: swatchHex(style.borderColor, 'transparent'),
+    borderWidth: style.borderWidth ?? 0,
+    borderStyle: (style.borderStyle || 'solid') as BorderStyleType,
+    fontFamily: style.fontFamily || DIAGRAM_NODE_FONT_STACK,
+    fontWeight: toolbarFontWeight(style.fontWeight, 'bold'),
+    fontStyle: style.fontStyle || 'normal',
+    textDecoration: style.textDecoration || 'none',
+    textAlign: style.textAlign || 'center',
+  }
 }
 
 export function resolveFloatingToolbarNodeShape(
@@ -183,6 +205,9 @@ export function resolveFloatingToolbarNodeDisplay(options: {
 }): FloatingToolbarNodeDisplay {
   const { diagramType, themeId, mindmapDiagramStyle, node, style, connections } = options
   const nodeShape = resolveFloatingToolbarNodeShape(diagramType, node, style, mindmapDiagramStyle)
+  if (isLinkingPhraseNode(node)) {
+    return linkingPhraseDisplay(style)
+  }
   if (isStructureNode(node)) {
     return structureDisplay(themeId, node, style, nodeShape)
   }

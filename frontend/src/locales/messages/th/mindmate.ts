@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'กำลังแสดงผลของ {name}',
   'aiModel.hostPickBadgeTooltip': 'โฮสต์กำลังแก้ไขเวอร์ชันไดอะแกรมของโมเดลนี้ (มุมมองหลายโมเดล)',
   'aiModel.hostPickBadgeAria': 'โฮสต์กำลังแก้ไขด้วย {name}',
-  'autoComplete.conceptMapRealtime': 'แผนที่แนวคิดใช้คำแนะนำความสัมพันธ์แบบเรียลไทม์ สร้างลิงก์เพื่อสร้าง',
   'autoComplete.doubleBubbleNeedBothTopics': 'กรุณากรอกหัวข้อซ้ายและขวาก่อนสร้าง',
   'autoComplete.doubleBubbleTopicPair': '{left} กับ {right}',
   'autoComplete.enterTopicFirst': 'กรุณาใส่เนื้อหาหัวข้อก่อน',

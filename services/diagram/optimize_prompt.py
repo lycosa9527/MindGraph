@@ -44,7 +44,9 @@ _SPEC_SHAPES = {
         '{"relating_factor":"...","dimension":"...",'
         '"analogies":[{"left":"...","right":"...","id":0}],"alternative_dimensions":[]}'
     ),
-    "concept_map": ('{"topic":"...","concepts":["..."],"relationships":[{"from":"...","to":"...","label":"..."}]}'),
+    "concept_map": (
+        '{"topic":"...","topic_source_ids":["topic"],"children":[{"text":"...","source_ids":["n0"],"children":[]}]}'
+    ),
 }
 
 

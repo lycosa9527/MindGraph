@@ -25,6 +25,7 @@ import { computed } from 'vue'
 
 import { useDiagramKnowledgeSelection } from '@/composables/canvas/useDiagramKnowledgeSelection'
 import { useCollabGuestAiGate } from '@/composables/collab/useCollabGuestAiGate'
+import { showReplacingNotification } from '@/composables/core/notifications'
 import { eventBus } from '@/composables/core/useEventBus'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
@@ -38,7 +39,10 @@ import { useOrgCustomLlm } from '@/composables/llm/useOrgCustomLlm'
 import { canvasRunModel } from '@/config/canvasLlmMenu'
 import { diagramGenerationLanguages } from '@/diagramBilingual/generationRequest'
 import { ensureFontsForLanguageCode } from '@/fonts/promptLanguageFonts'
-import { shouldReplaceLabelWithMathInsert } from '@/stores/diagram/diagramDefaultLabels'
+import {
+  shouldReplaceLabelWithMathInsert,
+  stripConceptMapFocusQuestionPrefix,
+} from '@/stores/diagram/diagramDefaultLabels'
 import { type ModelLoadPhase, useLLMResultsStore } from '@/stores/llmResults'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { authFetch } from '@/utils/api'
@@ -163,6 +167,25 @@ export function useAutoComplete() {
       }
       if (leftValid) return left
       if (rightValid) return right
+    }
+
+    // Strategy 5b: Concept map: focus-question banner or topic node
+    if (type === 'concept_map') {
+      const focusNode = nodes.find(
+        (n) =>
+          n.id === 'focus-question' ||
+          n.data?.novakRole === 'focus_question' ||
+          n.id === 'topic' ||
+          n.type === 'topic'
+      )
+      const rawFocus = getNodeText(focusNode)
+      const stripped = stripConceptMapFocusQuestionPrefix(rawFocus).trim()
+      if (stripped && !isPlaceholderText(stripped) && isUserLabel(focusNode?.id, rawFocus)) {
+        return stripped
+      }
+      const rootNode = nodes.find((n) => n.data?.novakRole === 'root')
+      const rootText = getNodeText(rootNode)
+      if (isUserLabel(rootNode?.id, rootText)) return rootText
     }
 
     // Strategy 6: Fallback - find topic/center node (bubble, circle, mindmap, etc.)
@@ -464,6 +487,17 @@ export function useAutoComplete() {
             onPhase: (phase) => {
               llmResultsStore.setModelPhase(model, mapStreamPhaseToModelPhase(phase))
             },
+            onProgress: (metadata) => {
+              if (metadata.message) {
+                const stepPrefix =
+                  typeof metadata.stage_index === 'number' &&
+                  typeof metadata.stage_total === 'number' &&
+                  metadata.stage_total > 0
+                    ? `[${metadata.stage_index}/${metadata.stage_total}] `
+                    : ''
+                showReplacingNotification(`${stepPrefix}${metadata.message}`, 'info', 8000)
+              }
+            },
             onComplete: (payload) => {
               completePayload = payload
             },
@@ -626,7 +660,7 @@ export function useAutoComplete() {
       request_type: 'autocomplete',
       ...(secondaryLanguage ? { secondary_language: secondaryLanguage } : {}),
     }
-    if (baseTopic) {
+    if (baseTopic && diagramStore.type !== 'concept_map') {
       requestBody.locked_topic = baseTopic
     }
     if (instructions) {

@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Viser for øyeblikket {name} resultater',
   'aiModel.hostPickBadgeTooltip': 'Huseieren redigerer en illustrert versjon av denne modellen (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'Huseier bruker {name} Edit',
-  'autoComplete.conceptMapRealtime': 'Konseptkart bruker relasjonsforslag i sanntid. Generer relasjoner ved å lage lenker',
   'autoComplete.doubleBubbleNeedBothTopics': 'Vennligst fyll inn venstre og høyre emner før du genererer',
   'autoComplete.doubleBubbleTopicPair': '{left} og {right}',
   'autoComplete.enterTopicFirst': 'Skriv inn emneinnholdet først',

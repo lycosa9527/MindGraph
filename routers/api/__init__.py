@@ -63,6 +63,7 @@ from . import (
     mindmate_export_dumps,
     mindmate_export_jobs,
     mindmap_export_fonts,
+    novak_concept_map,
     png_export,
     school_host,
     worksheet_docx_export,
@@ -129,6 +130,7 @@ router.include_router(diagram_generation.router)
 router.include_router(canvas_translate.router)
 router.include_router(canvas_node_image.router)
 router.include_router(diagram_optimize.router)
+router.include_router(novak_concept_map.router)
 router.include_router(web_content_generation.router)
 router.include_router(extension_diagram_import.router)
 router.include_router(extension_pdf_text.router)

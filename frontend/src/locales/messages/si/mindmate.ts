@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'දැනට {name} ප්‍රතිඵල පෙන්වයි',
   'aiModel.hostPickBadgeTooltip': 'සත්කාරක මෙම ආකෘතියේ රූප සටහනේ අනුවාදය සංස්කරණය කරයි (බහු මාදිලියේ දසුන)',
   'aiModel.hostPickBadgeAria': 'සත්කාරක {name} භාවිතයෙන් සංස්කරණය කරයි',
-  'autoComplete.conceptMapRealtime': 'සංකල්ප සිතියම් තත්‍ය කාලීන සම්බන්ධතා යෝජනා භාවිතා කරයි; උත්පාදනය කිරීමට සබැඳි සාදන්න',
   'autoComplete.doubleBubbleNeedBothTopics': 'ජනනය කිරීමට පෙර කරුණාකර වම් සහ දකුණු මාතෘකා දෙකම පුරවන්න',
   'autoComplete.doubleBubbleTopicPair': '{left} එදිරිව {right}',
   'autoComplete.enterTopicFirst': 'කරුණාකර පළමුව මාතෘකා අන්තර්ගතය ඇතුළු කරන්න',

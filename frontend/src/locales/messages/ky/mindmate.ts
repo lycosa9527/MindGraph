@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Учурда {name} натыйжалары көрсөтүлүүдө',
   'aiModel.hostPickBadgeTooltip': 'Үй ээси бул моделдин иллюстрацияланган версиясын түзөтүүдө (Бир нече моделдин көрүнүшү)',
   'aiModel.hostPickBadgeAria': 'Үй ээси {name} түзөтүүнү колдонууда',
-  'autoComplete.conceptMapRealtime': 'Концепция картасы реалдуу убакыттагы мамилелер боюнча сунуштарды колдонот, шилтемелерди түзүү аркылуу мамилелерди түзүңүз',
   'autoComplete.doubleBubbleNeedBothTopics': 'Сураныч, жаратуудан мурун сол жана оң темаларды толтуруңуз',
   'autoComplete.doubleBubbleTopicPair': '{left} жана {right}',
   'autoComplete.enterTopicFirst': 'Сураныч, биринчи теманын мазмунун киргизиңиз',

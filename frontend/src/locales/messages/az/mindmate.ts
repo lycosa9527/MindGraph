@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Hazırda {name} nəticəsi göstərilir',
   'aiModel.hostPickBadgeTooltip': 'Ev sahibi bu modelin diaqram versiyasını redaktə edir (çoxmodellı görünüş)',
   'aiModel.hostPickBadgeAria': 'Ev sahibi {name} ilə redaktə edir',
-  'autoComplete.conceptMapRealtime': 'Konsept xəritələri real vaxt əlaqə təkliflərindən istifadə edir; yaratmaq üçün link qurun',
   'autoComplete.doubleBubbleNeedBothTopics': 'Generasiyadan əvvəl sol və sağ mövzuları doldurun',
   'autoComplete.doubleBubbleTopicPair': '{left} və {right}',
   'autoComplete.enterTopicFirst': 'Əvvəlcə mövzu məzmununu daxil edin',

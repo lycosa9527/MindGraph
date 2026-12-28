@@ -24,6 +24,7 @@ import { specHasSecondaryText } from '@/diagramBilingual/mirror'
 import { useDiagramStore } from '@/stores/diagram'
 import { useUIStore } from '@/stores/ui'
 import { apiRequestJson } from '@/utils/apiClient'
+import { buildMatchedFontEmbedCss } from '@/utils/conceptMapExportFonts'
 import { copyPngBlobWithFallback } from '@/utils/copyPngBlobToClipboard'
 import {
   type DeliverExportResult,
@@ -148,7 +149,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     blob: Blob,
     filename: string,
     exportOptions: CanvasExportOptions | undefined,
-    successKey: 'canvas.export.pdfSuccess' | 'canvas.export.docxSuccess'
+    successKey: 'canvas.export.pdfSuccess' | 'canvas.export.docxSuccess',
+    reusedCapture?: PdfRasterCapture | null
   ): Promise<boolean> {
     const merged = resolveExportOptions(exportOptions)
     const mode = worksheetLibrarySaveMode(merged)
@@ -159,7 +161,7 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
       // Library-only save keeps a single PDF. Export still archives PDF + DOCX.
       if (mode !== 'only' && merged.worksheetText) {
         try {
-          const companion = await buildLibraryCompanionFile(filename, merged)
+          const companion = await buildLibraryCompanionFile(filename, merged, reusedCapture)
           if (companion) {
             copies.push(companion)
           } else {
@@ -200,13 +202,15 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
   async function finishWorksheetPdf(
     pdf: jsPDF,
     filename: string,
-    exportOptions: CanvasExportOptions | undefined
+    exportOptions: CanvasExportOptions | undefined,
+    reusedCapture?: PdfRasterCapture | null
   ): Promise<boolean> {
     return finishWorksheetBlob(
       pdf.output('blob'),
       filename,
       exportOptions,
-      'canvas.export.pdfSuccess'
+      'canvas.export.pdfSuccess',
+      reusedCapture
     )
   }
 
@@ -215,7 +219,14 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
   }
 
   async function captureContainerForPdfRaw(container: HTMLElement): Promise<PdfRasterCapture> {
-    return captureDiagramPngData(container, getDiagramCanvasPdfHtmlToImageOptions())
+    const fontEmbedCSS =
+      diagramStore.type === 'concept_map'
+        ? await buildMatchedFontEmbedCss(container, { uiLanguage: uiStore.language })
+        : undefined
+    return captureDiagramPngData(
+      container,
+      getDiagramCanvasPdfHtmlToImageOptions(fontEmbedCSS !== undefined ? { fontEmbedCSS } : {})
+    )
   }
 
   async function captureContainerForPdf(
@@ -443,7 +454,10 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     }
     const topic = resolveWorksheetTopicText(worksheetText, getTitle())
     try {
-      return await captureWorksheetHeader(topic, worksheetText, worksheetHeaderLabels())
+      return await captureWorksheetHeader(topic, worksheetText, worksheetHeaderLabels(), {
+        useMatchedFontCache: diagramStore.type === 'concept_map',
+        uiLanguage: uiStore.language,
+      })
     } catch (error) {
       console.error('[worksheetHeader] Failed to capture header for PDF:', error)
       notify.warningKey('canvas.worksheetText.headerCaptureFailed')
@@ -615,7 +629,9 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
   async function buildLearningSheetPdfDocument(
     container: HTMLElement,
     orientation: PdfPageOrientation,
-    exportOptions?: CanvasExportOptions
+    exportOptions?: CanvasExportOptions,
+    reusedCapture?: PdfRasterCapture | null,
+    onCaptured?: (capture: PdfRasterCapture) => void
   ): Promise<InstanceType<(typeof import('jspdf'))['jsPDF']> | null> {
     // One page, matching the 挖空支架图. Vector markup has no answer row, so a
     // visible row is captured from the canvas instead of a second filled-node page.
@@ -634,22 +650,25 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
       })
     }
 
-    const captures: PdfRasterCapture[] = [
-      await runLearningSheetRasterCapture(
+    const captured =
+      reusedCapture ??
+      (await runLearningSheetRasterCapture(
         diagramStore,
         worksheetAnswerOptions(exportOptions, answerMode),
         () => captureContainerForPdfRaw(container),
         'below',
         container
-      ),
-    ]
-    return buildA4PdfFromImages(captures, orientation, headerCaptureEarly, exportOptions)
+      ))
+    onCaptured?.(captured)
+    return buildA4PdfFromImages([captured], orientation, headerCaptureEarly, exportOptions)
   }
 
   async function buildCanvasPdfDocument(
     format: string,
     container: HTMLElement,
-    mergedOptions: CanvasExportOptions
+    mergedOptions: CanvasExportOptions,
+    reusedCapture?: PdfRasterCapture | null,
+    onCaptured?: (capture: PdfRasterCapture) => void
   ): Promise<InstanceType<(typeof import('jspdf'))['jsPDF']> | null> {
     if (isWorksheetCompareMode(mergedOptions.worksheetText)) {
       if (!mergedOptions.comparePair?.left || !mergedOptions.comparePair?.right) {
@@ -668,7 +687,13 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
 
     if (isLearningSheetRasterCapture(diagramStore)) {
       const orientation = resolvePdfOrientation(format, container, mergedOptions)
-      return buildLearningSheetPdfDocument(container, orientation, mergedOptions)
+      return buildLearningSheetPdfDocument(
+        container,
+        orientation,
+        mergedOptions,
+        reusedCapture,
+        onCaptured
+      )
     }
 
     if (canUseMindMapVectorExport(diagramStore)) {
@@ -687,7 +712,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
       })
     }
 
-    const capture = await captureContainerForPdf(container, mergedOptions)
+    const capture = reusedCapture ?? (await captureContainerForPdf(container, mergedOptions))
+    onCaptured?.(capture)
     const orientation = resolvePdfOrientation(format, container, mergedOptions, capture)
     const headerCapture = await resolveWorksheetHeaderCapture(mergedOptions)
     return buildA4PdfFromImages([capture], orientation, headerCapture, mergedOptions)
@@ -705,12 +731,23 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     isExporting.value = true
     try {
       await waitForExportFonts()
-      const pdf = await buildCanvasPdfDocument(format, container, mergedOptions)
+      let reusableCapture: PdfRasterCapture | null = null
+      const pdf = await buildCanvasPdfDocument(
+        format,
+        container,
+        mergedOptions,
+        undefined,
+        diagramStore.type === 'concept_map'
+          ? (capture) => {
+              reusableCapture = capture
+            }
+          : undefined
+      )
       if (!pdf) {
         return
       }
       const filename = canvasExportSuggestedFilename(getTitle(), 'pdf')
-      if (!(await finishWorksheetPdf(pdf, filename, mergedOptions))) return
+      if (!(await finishWorksheetPdf(pdf, filename, mergedOptions, reusableCapture))) return
       logDiagramExport(format)
     } catch (error) {
       console.error('PDF export failed:', error)
@@ -746,7 +783,9 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
 
   async function buildWorksheetDocxBlob(
     container: HTMLElement,
-    mergedOptions: CanvasExportOptions
+    mergedOptions: CanvasExportOptions,
+    reusedCapture?: PdfRasterCapture | null,
+    onCaptured?: (capture: PdfRasterCapture) => void
   ): Promise<Blob | null> {
     const worksheetText = mergedOptions.worksheetText
     if (!worksheetText) {
@@ -784,7 +823,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
       }
       diagramBlob = raster.blob
     } else {
-      const capture = await captureContainerForPdf(container, sheetOptions)
+      const capture = reusedCapture ?? (await captureContainerForPdf(container, sheetOptions))
+      onCaptured?.(capture)
       diagramBlob = dataUrlToBlob(capture.dataUrl)
     }
     return uploadWorksheetDocx({
@@ -808,7 +848,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
 
   async function buildLibraryCompanionFile(
     primaryFilename: string,
-    mergedOptions: CanvasExportOptions
+    mergedOptions: CanvasExportOptions,
+    reusedCapture?: PdfRasterCapture | null
   ): Promise<{ blob: Blob; filename: string } | null> {
     const container = getContainer()
     if (!container || !mergedOptions.worksheetText) {
@@ -816,14 +857,14 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     }
     const lowered = primaryFilename.toLowerCase()
     if (lowered.endsWith('.pdf')) {
-      const blob = await buildWorksheetDocxBlob(container, mergedOptions)
+      const blob = await buildWorksheetDocxBlob(container, mergedOptions, reusedCapture)
       if (!blob) {
         return null
       }
       return { blob, filename: canvasExportSuggestedFilename(getTitle(), 'docx') }
     }
     if (lowered.endsWith('.docx')) {
-      const pdf = await buildCanvasPdfDocument('pdf', container, mergedOptions)
+      const pdf = await buildCanvasPdfDocument('pdf', container, mergedOptions, reusedCapture)
       if (!pdf) {
         return null
       }
@@ -851,7 +892,17 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
     isExporting.value = true
     try {
       await waitForExportFonts()
-      const docxBlob = await buildWorksheetDocxBlob(container, mergedOptions)
+      let reusableCapture: PdfRasterCapture | null = null
+      const docxBlob = await buildWorksheetDocxBlob(
+        container,
+        mergedOptions,
+        undefined,
+        diagramStore.type === 'concept_map'
+          ? (capture) => {
+              reusableCapture = capture
+            }
+          : undefined
+      )
       if (!docxBlob) {
         return
       }
@@ -860,7 +911,8 @@ export function useDiagramExport(options: UseDiagramExportOptions) {
           docxBlob,
           canvasExportSuggestedFilename(getTitle(), 'docx'),
           mergedOptions,
-          'canvas.export.docxSuccess'
+          'canvas.export.docxSuccess',
+          reusableCapture
         ))
       ) {
         return

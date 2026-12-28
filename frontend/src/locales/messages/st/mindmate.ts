@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'E hlahisa liphetho tsa {name} hajoale',
   'aiModel.hostPickBadgeTooltip': 'Mong\'a ntlo o hlophisa mofuta o nang le litšoantšo oa mofuta ona (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'Mong\'a ntlo o sebelisa {name} Edita',
-  'autoComplete.conceptMapRealtime': '\'Mapa oa maikutlo o sebelisa litlhahiso tsa likamano tsa nako ea nnete, ka kopo theha likamano ka ho theha likhokahano',
   'autoComplete.doubleBubbleNeedBothTopics': 'Ka kopo tlatsa lihlooho tse ka ho le letšehali le tse nepahetseng pele u hlahisa',
   'autoComplete.doubleBubbleTopicPair': '{left} le {right}',
   'autoComplete.enterTopicFirst': 'Ka kopo, kenya litaba tsa sehlooho pele',

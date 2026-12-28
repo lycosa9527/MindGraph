@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'ప్రస్తుతం {name} ఫలితాలను చూపుతోంది',
   'aiModel.hostPickBadgeTooltip': 'ఇంటి యజమాని ఈ మోడల్ యొక్క ఇలస్ట్రేటెడ్ వెర్షన్‌ను ఎడిట్ చేస్తున్నారు (బహుళ మోడల్ వీక్షణ)',
   'aiModel.hostPickBadgeAria': 'ఇంటి యజమాని {name} సవరణను ఉపయోగిస్తున్నారు',
-  'autoComplete.conceptMapRealtime': 'కాన్సెప్ట్ మ్యాప్ నిజ-సమయ సంబంధ సూచనలను ఉపయోగిస్తుంది, దయచేసి లింక్‌లను సృష్టించడం ద్వారా సంబంధాలను రూపొందించండి',
   'autoComplete.doubleBubbleNeedBothTopics': 'దయచేసి రూపొందించే ముందు ఎడమ మరియు కుడి అంశాలను పూరించండి',
   'autoComplete.doubleBubbleTopicPair': '{left} మరియు {right}',
   'autoComplete.enterTopicFirst': 'దయచేసి ముందుగా సబ్జెక్ట్ కంటెంట్‌ని నమోదు చేయండి',

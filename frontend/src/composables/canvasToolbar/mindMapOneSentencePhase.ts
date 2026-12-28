@@ -45,6 +45,9 @@ export function shouldUseOneSentenceEditFlow(
   if (phase === 'edit') {
     return true
   }
+  if (diagramStore.type === 'concept_map') {
+    return (diagramStore.data?.nodes?.length ?? 0) > 0
+  }
   if (!isMindMapType(diagramStore.type)) {
     return false
   }

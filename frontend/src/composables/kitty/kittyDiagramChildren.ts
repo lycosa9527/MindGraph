@@ -11,6 +11,7 @@ import { isCircleMapContextNode } from '@/utils/circleMapIdentity'
 import { readDoubleBubbleRole } from '@/utils/doubleBubbleMapIdentity'
 import { isMindMapBranchId, isMindMapBranchNode } from '@/utils/mindMapLocation'
 import { isMultiFlowCauseNode, isMultiFlowEffectNode } from '@/utils/multiFlowMapIdentity'
+import { isConceptMapFocusNode, isConceptMapLinkingPhrase } from '@/utils/conceptMapPersist'
 import { isTreeMapCategoryNode, isTreeMapLeafNode } from '@/utils/treeMapIdentity'
 
 export type KittyVoiceContextNode = {
@@ -76,7 +77,9 @@ export function buildKittyChildren(
     case 'tree_map':
       return nodes.filter((n) => isTreeMapCategoryNode(n) || isTreeMapLeafNode(n)).map(toChild)
     case 'concept_map':
-      return nodes.filter((n) => n.id.startsWith('concept-') && n.id !== 'topic').map(toChild)
+      return nodes
+        .filter((n) => !isConceptMapFocusNode(n) && !isConceptMapLinkingPhrase(n))
+        .map(toChild)
     case 'mindmap':
     case 'mind_map':
       return nodes.filter((n) => isMindMapBranchNode(n)).map(toChild)

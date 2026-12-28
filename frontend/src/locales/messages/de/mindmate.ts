@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Zeigt derzeit {name}-Ergebnis',
   'aiModel.hostPickBadgeTooltip': 'Host bearbeitet die Diagrammversion dieses Modells (Multi-Modell-Ansicht)',
   'aiModel.hostPickBadgeAria': 'Host bearbeitet mit {name}',
-  'autoComplete.conceptMapRealtime': 'Concept Maps nutzen Echtzeit-Beziehungsvorschläge; Verknüpfungen erstellen zum Generieren',
   'autoComplete.doubleBubbleNeedBothTopics': 'Bitte füllen Sie zuerst beide Themen (links und rechts) aus, bevor Sie generieren',
   'autoComplete.doubleBubbleTopicPair': '{left} vs. {right}',
   'autoComplete.enterTopicFirst': 'Bitte geben Sie zuerst Themeninhalt ein',

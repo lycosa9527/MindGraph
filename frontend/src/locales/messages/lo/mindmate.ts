@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'ຕອນນີ້ກຳລັງສະແດງຜົນການຄົ້ນຫາ {name}',
   'aiModel.hostPickBadgeTooltip': 'ເຈົ້າຂອງເຮືອນກຳລັງແກ້ໄຂຮູບຕົວຢ່າງຂອງໂມເດວນີ້ (ເບິ່ງຫຼາຍຕົວແບບ)',
   'aiModel.hostPickBadgeAria': 'ເຈົ້າຂອງເຮືອນກຳລັງໃຊ້ {name} ແກ້ໄຂ',
-  'autoComplete.conceptMapRealtime': 'ແຜນທີ່ແນວຄວາມຄິດໃຊ້ຄໍາແນະນໍາຄວາມສໍາພັນໃນເວລາທີ່ແທ້ຈິງ, ກະລຸນາສ້າງຄວາມສໍາພັນໂດຍການສ້າງການເຊື່ອມຕໍ່',
   'autoComplete.doubleBubbleNeedBothTopics': 'ກະລຸນາຕື່ມຂໍ້ມູນໃສ່ຫົວຂໍ້ຊ້າຍ ແລະຂວາ ກ່ອນທີ່ຈະສ້າງ',
   'autoComplete.doubleBubbleTopicPair': '{left} ແລະ {right}',
   'autoComplete.enterTopicFirst': 'ກະລຸນາໃສ່ເນື້ອໃນຫົວຂໍ້ກ່ອນ',

@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Atualmente exibindo resultados de {name}',
   'aiModel.hostPickBadgeTooltip': 'O proprietário está editando uma versão ilustrada deste modelo (Visualização de modelo múltiplo)',
   'aiModel.hostPickBadgeAria': 'O proprietário está usando {name} Editar',
-  'autoComplete.conceptMapRealtime': 'O mapa conceitual usa sugestões de relacionamento em tempo real. Gere relacionamentos criando links',
   'autoComplete.doubleBubbleNeedBothTopics': 'Por favor preencha os tópicos esquerdo e direito antes de gerar',
   'autoComplete.doubleBubbleTopicPair': '{left} e {right}',
   'autoComplete.enterTopicFirst': 'Por favor, insira o conteúdo do assunto primeiro',

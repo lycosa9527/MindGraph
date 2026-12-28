@@ -33,3 +33,5 @@ Display labels in the codec: `MG_INTERCHANGE_VERSION_LABEL` (`1.1`) and `MG_V2_V
 The decrypted body is the diagram spec. Optional `llm_results` holds the other models' diagrams. The open canvas is the selected model's diagram, so the file stays one spec per model.
 
 That field does not change the wire version. **v1.1** and **v2.0** still mean the open canvas is mono or bilingual. Both versions use the same key, and import accepts either. An older app that only draws `nodes` can still open the file. It will not restore the model menu.
+
+Every diagram type, including concept maps, uses the same persist envelope: `type`, `nodes`, and `connections`. A concept map file sets `type` to `concept_map` and may also carry `focus_question`. Canvas import keeps that type: a concept-map `.mg` cannot be opened on another diagram type, and a concept-map canvas rejects other `.mg` types.

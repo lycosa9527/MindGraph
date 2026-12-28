@@ -17,6 +17,7 @@ import { useLLMResultsStore } from '@/stores/llmResults'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { useUIStore } from '@/stores/ui'
 import type { DiagramType } from '@/types'
+import { conceptMapRelationshipsFromSpec } from '@/utils/conceptMapPersist'
 import { attachMindMapLiveSpecExtras, isMindMapDiagramType } from '@/utils/mindMapLiveSpecExtras'
 
 /** Kitty writes in the account's output language (registry code, e.g. `zh-hant`, `ja`). */
@@ -53,6 +54,7 @@ export function buildKittyDiagramContext(
     id: n.id,
     text: nodeDisplayText(n),
     type: n.type,
+    data: n.data as Record<string, unknown> | undefined,
   }))
   const base = buildDiagramData(dt, vueNodes, {
     connections: data?.connections,
@@ -84,13 +86,11 @@ export function buildKittyDiagramContext(
   } else if (isThinkingMapDiagramType(dt) && data?._diagram_layout) {
     diagram_data._diagram_layout = data._diagram_layout
   }
-  if (dt === 'concept_map' && data?.connections?.length) {
-    const textById = new Map(nodes.map((n) => [n.id, nodeDisplayText(n)]))
-    diagram_data.relationships = data.connections.map((c) => ({
-      from: textById.get(c.source) ?? c.source,
-      to: textById.get(c.target) ?? c.target,
-      label: typeof c.label === 'string' ? c.label : '',
-    }))
+  if (dt === 'concept_map') {
+    diagram_data.relationships = conceptMapRelationshipsFromSpec({
+      nodes,
+      connections: data?.connections ?? [],
+    })
   }
   if (typeof data?.focus_question === 'string' && data.focus_question.length > 0) {
     diagram_data.focus_question = data.focus_question

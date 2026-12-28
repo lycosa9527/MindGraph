@@ -11,6 +11,7 @@ import copy
 import logging
 from typing import Any, Dict, List, Optional, Tuple
 
+from agents.novak_concept_map.legacy_convert import relationships_from_concept_map_spec
 from services.diagram.mindmap_identity import migrate_mindmap_diagram_payload
 from services.diagram.thinking_map_identity import migrate_thinking_map_diagram_payload
 from services.diagram.thinking_map_patterns import is_thinking_map_diagram_type
@@ -218,6 +219,8 @@ def diagram_data_from_saved_spec(spec: Dict[str, Any], diagram_type: str) -> Dic
         diagram_data["connections"] = spec["connections"]
     if isinstance(spec.get("focus_question"), str) and spec["focus_question"].strip():
         diagram_data["focus_question"] = spec["focus_question"]
+    if diagram_type == "concept_map":
+        diagram_data["relationships"] = relationships_from_concept_map_spec(spec)
     topic = spec.get("topic")
     if isinstance(topic, dict):
         ttext = _node_display_text(topic)

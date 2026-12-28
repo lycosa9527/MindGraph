@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Kwanyalo kukhombisa {name} imiphumela',
   'aiModel.hostPickBadgeTooltip': 'Umnikati welikhaya uhlela inguqulo lefanekisiwe yale modeli (Kubuka Imodeli Leminyenti)',
   'aiModel.hostPickBadgeAria': 'Umnikati welikhaya usebentisa {name} Hlela',
-  'autoComplete.conceptMapRealtime': 'Imephu yemcondvo isebentisa tiphakamiso tebudlelwane besikhatsi sangempela, sicela ukhicite budlelwane ngekwakha tikhonjiso',
   'autoComplete.doubleBubbleNeedBothTopics': 'Ucelwa kutsi ugcwalise tihloko letingasencele naletingasekudla ngaphambi kwekutsi ukhicite',
   'autoComplete.doubleBubbleTopicPair': '{left} kanye {right}',
   'autoComplete.enterTopicFirst': 'Ucelwa kutsi ufake lokucuketfwe sihloko kucala',

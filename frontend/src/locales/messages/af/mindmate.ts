@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Wys tans {name}-resultaat',
   'aiModel.hostPickBadgeTooltip': 'Gasheer redigeer hierdie model se weergawe van die diagram (multi-model-aansig)',
   'aiModel.hostPickBadgeAria': 'Gasheer redigeer met {name}',
-  'autoComplete.conceptMapRealtime': 'Konsepkarte gebruik intydse verhoudingsvoorstelle; skep skakels om te genereer',
   'autoComplete.doubleBubbleNeedBothTopics': 'Vul asseblief beide linker- en regteronderwerpe in voor generering',
   'autoComplete.doubleBubbleTopicPair': '{left} en {right}',
   'autoComplete.enterTopicFirst': 'Voer asseblief eers onderwerpinhoud in',

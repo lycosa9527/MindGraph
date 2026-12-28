@@ -85,17 +85,32 @@ describe('resolveFloatingToolbarNodeDisplay', () => {
     }
   )
 
-  it('reads a concept-map topic as the painted pill, not thinking-map chrome', () => {
+  it('reads a concept-map focus banner as the painted rounded topic, not a legacy pill', () => {
     const display = resolveFloatingToolbarNodeDisplay({
       diagramType: 'concept_map',
       node: topicNode(),
       style: {},
     })
     expect(display).toMatchObject({
-      nodeShape: 'oval',
-      backgroundColor: '#e3f2fd',
-      textColor: '#000000',
-      borderColor: '#35506b',
+      nodeShape: 'rounded',
+      backgroundColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicBackgroundColor,
+      textColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicTextColor,
+      borderColor: MIND_MAP_RAINBOW_TOPIC_COLORS.topicBorderColor,
+      fontWeight: 'bold',
+    })
+  })
+
+  it('reads a Novak linking phrase as borderless text', () => {
+    const display = resolveFloatingToolbarNodeDisplay({
+      diagramType: 'concept_map',
+      node: { id: 'lp1', type: 'linking_phrase', text: '导致' },
+      style: {},
+    })
+    expect(display).toMatchObject({
+      nodeShape: null,
+      backgroundColor: 'transparent',
+      borderColor: 'transparent',
+      textColor: '#111827',
       fontWeight: 'bold',
     })
   })

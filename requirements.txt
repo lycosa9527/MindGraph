@@ -109,6 +109,7 @@ pycryptodome>=4.7.0,<5  # AES-ECB/CBC/GCM. 4.x keeps Crypto.Cipher.AES.
 # PERSONAL KNOWLEDGE SPACE (RAG) DEPENDENCIES - REQUIRED
 # ============================================================================
 numpy>=2.5.5  # Numerical operations for embedding normalization and validation
+networkx>=3.6  # Novak concept-map graph validation (cycles, connectivity, reachability)
 jieba3>=1.1.0  # Chinese text segmentation for FTS5 full-text search (modern Python 3 rewrite, no pkg_resources)
 pypinyin>=0.55.0  # Student Learning Space initial password from Chinese name initials
 langdetect>=1.0.9  # Language detection for documents

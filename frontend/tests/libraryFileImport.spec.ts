@@ -8,6 +8,7 @@ import {
   mindMapSpecFromDocumentText,
   parseLibraryImportFile,
 } from '@/utils/libraryFileImport'
+import { encodeMgFileContents } from '@/utils/mgInterchange'
 
 describe('mindMapSpecFromDocumentText', () => {
   it('turns markdown headings into a mind map', () => {
@@ -55,6 +56,24 @@ describe('parseLibraryImportFile', () => {
     expect(Array.isArray(mgSpec.nodes)).toBe(true)
     expect((mgSpec.nodes as unknown[]).length).toBeGreaterThan(1)
     expect(Array.isArray(mgSpec.connections)).toBe(true)
+  })
+
+  it('imports a Novak concept-map persist .mg file', async () => {
+    const spec = {
+      type: 'concept_map',
+      focus_question: '为什么地球上会有四季变化？',
+      nodes: [
+        { id: 'topic', text: '为什么地球上会有四季变化？', type: 'topic' },
+        { id: 'c1', text: '地球公转', type: 'branch' },
+      ],
+      connections: [{ id: 'e1', source: 'topic', target: 'c1' }],
+    }
+    const bytes = await encodeMgFileContents(JSON.stringify(spec), '1.1')
+    const file = new File([bytes], 'seasons.mg', { type: 'application/octet-stream' })
+    const parsed = await parseLibraryImportFile(file, 'mg')
+    expect(parsed.type).toBe('concept_map')
+    expect(Array.isArray(parsed.nodes)).toBe(true)
+    expect(libraryImportTitle(parsed, file.name)).toBe('为什么地球上会有四季变化？')
   })
 
   it('rejects a file that does not match the chosen card', async () => {

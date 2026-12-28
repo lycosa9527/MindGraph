@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'បច្ចុប្បន្នកំពុងបង្ហាញលទ្ធផល {name}',
   'aiModel.hostPickBadgeTooltip': 'ម្ចាស់ផ្ទះកំពុងកែសម្រួលកំណែរូបភាពនៃគំរូនេះ (ទិដ្ឋភាពគំរូច្រើន)',
   'aiModel.hostPickBadgeAria': 'ម្ចាស់ផ្ទះកំពុងប្រើ {name} កែសម្រួល',
-  'autoComplete.conceptMapRealtime': 'ផែនទីគោលគំនិតប្រើប្រាស់ការផ្ដល់យោបល់ទំនាក់ទំនងតាមពេលវេលាជាក់ស្តែង សូមបង្កើតទំនាក់ទំនងដោយបង្កើតតំណភ្ជាប់',
   'autoComplete.doubleBubbleNeedBothTopics': 'សូមបំពេញប្រធានបទខាងឆ្វេង និងខាងស្តាំ មុនពេលបង្កើត',
   'autoComplete.doubleBubbleTopicPair': '{left} និង {right}',
   'autoComplete.enterTopicFirst': 'សូមបញ្ចូលខ្លឹមសារប្រធានបទជាមុនសិន',

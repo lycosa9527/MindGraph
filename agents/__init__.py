@@ -8,8 +8,8 @@ All Rights Reserved
 Proprietary License
 """
 
-from .concept_maps import ConceptMapAgent
 from .mind_maps import MindMapAgent
+from .novak_concept_map import NovakConceptMapAgent
 from .thinking_maps import (
     BraceMapAgent,
     BridgeMapAgent,
@@ -23,8 +23,8 @@ from .thinking_maps import (
 
 # Agent Registry - Maps diagram types to their agent classes
 AGENT_REGISTRY = {
-    # Concept Maps
-    "concept_map": ConceptMapAgent,
+    # Concept Maps (Novak hierarchical concept map generator)
+    "concept_map": NovakConceptMapAgent,
     # Mind Maps
     "mindmap": MindMapAgent,
     # Thinking Maps
@@ -79,7 +79,7 @@ def is_agent_available(diagram_type: str) -> bool:
 
 
 __all__ = [
-    "ConceptMapAgent",
+    "NovakConceptMapAgent",
     "MindMapAgent",
     "FlowMapAgent",
     "TreeMapAgent",

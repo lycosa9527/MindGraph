@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Hadda waxa muujinaya {name} natiijooyin',
   'aiModel.hostPickBadgeTooltip': 'Mulkiilaha gurigu waxa uu tafatirayaa qaab sawireedkan (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'Milkiilaha gurigu wuxuu isticmaalayaa _MG_0__ Wax ka beddel',
-  'autoComplete.conceptMapRealtime': 'Khariidadda fikradda waxay isticmaashaa soo jeedinta xiriirka waqtiga-dhabta ah, fadlan abuur cilaaqaad adigoo abuuraya xiriiryo',
   'autoComplete.doubleBubbleNeedBothTopics': 'Fadlan buuxi mawduucyada bidix iyo midig ka hor inta aanad dhalin',
   'autoComplete.doubleBubbleTopicPair': '_MG_0__ iyo {right}',
   'autoComplete.enterTopicFirst': 'Fadlan gali mawduuca marka hore',

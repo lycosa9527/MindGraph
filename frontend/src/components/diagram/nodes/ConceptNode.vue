@@ -25,6 +25,7 @@ import type { MindGraphNodeProps } from '@/types'
 import { getBorderStyleProps } from '@/utils/borderStyleUtils'
 import { getTopicRootConceptTargetId } from '@/utils/conceptMapTopicRootEdge'
 import { DIAGRAM_NODE_FONT_STACK } from '@/utils/diagramNodeFontStack'
+import { applyNodeShapeToStyle, nodeShapeBorderRadius } from '@/utils/nodeShapeStyle'
 import { solidThemeNodePaint } from '@/utils/thinkingMapNodePaint'
 
 import InlineEditableText from './InlineEditableText.vue'
@@ -46,13 +47,22 @@ const { getNodeStyle } = useTheme({
   diagramType: computed(() => props.data.diagramType),
 })
 
+const novakRole = computed(() => {
+  const role = (props.data as { novakRole?: unknown }).novakRole
+  return typeof role === 'string' ? role : undefined
+})
+
 const isTopic = computed(() => props.data.nodeType === 'topic')
 const isConceptMapFocusTopic = computed(
-  () => isTopic.value && props.data.diagramType === 'concept_map'
+  () =>
+    props.data.diagramType === 'concept_map' &&
+    (novakRole.value === 'focus_question' || (isTopic.value && novakRole.value !== 'root'))
 )
 /** Topic→根概念连线目标节点：Tab 触发生成根概念（与焦点问题 Tab 分流） */
 const isConceptMapRootConceptNode = computed(() => {
-  if (props.data.diagramType !== 'concept_map' || isTopic.value) return false
+  if (props.data.diagramType !== 'concept_map' || isTopic.value || novakRole.value === 'root') {
+    return false
+  }
   return getTopicRootConceptTargetId(diagramStore.data?.connections) === props.id
 })
 const conceptMapSyncBaselineOnTab = computed(
@@ -60,15 +70,33 @@ const conceptMapSyncBaselineOnTab = computed(
 )
 const defaultStyle = computed(() => getNodeStyle(isTopic.value ? 'topic' : 'branch'))
 
+const resolvedBorderRadius = computed(() => {
+  const shape = props.data.style?.nodeShape
+  if (shape && shape !== 'rounded') {
+    return nodeShapeBorderRadius(shape, false)
+  }
+  if (props.data.style?.borderRadius !== undefined) {
+    return `${props.data.style.borderRadius}px`
+  }
+  return '10px'
+})
+
+const isPillShape = computed(() => resolvedBorderRadius.value === '9999px')
+
 const focusQuestionEditableSplit = computed(() => {
   if (!isConceptMapFocusTopic.value) return null
   const label = props.data.label ?? ''
-  return getConceptMapFocusQuestionEditableSplit(label, uiStore.language)
+  const data = diagramStore.data as {
+    languages?: { primary?: string }
+    novak_meta?: { language?: string }
+  } | null
+  const contentLangHint = data?.novak_meta?.language ?? data?.languages?.primary ?? null
+  return getConceptMapFocusQuestionEditableSplit(label, uiStore.language, contentLangHint)
 })
 
 /** Wide caps so Markdown/KaTeX can size the pill to real content (still bounded for canvas) */
 const conceptMapInlineMaxWidth = computed(() =>
-  isTopic.value ? 'min(560px, 94vw)' : 'min(480px, 92vw)'
+  isTopic.value ? 'min(590px, 94vw)' : 'min(480px, 92vw)'
 )
 
 const themeFallback = computed(() =>
@@ -76,70 +104,51 @@ const themeFallback = computed(() =>
 )
 
 const nodeStyle = computed(() => {
-  const pillRadius = '9999px'
   const painted = themeFallback.value
-  if (isTopic.value) {
-    const borderColor =
-      props.data.style?.borderColor ||
-      painted?.borderColor ||
-      defaultStyle.value.borderColor ||
-      '#35506b'
-    const borderWidth = props.data.style?.borderWidth || defaultStyle.value.borderWidth || 3
-    const borderStyle = props.data.style?.borderStyle || 'solid'
-    const backgroundColor =
-      props.data.style?.backgroundColor ||
-      painted?.backgroundColor ||
-      defaultStyle.value.backgroundColor ||
-      '#e3f2fd'
-    return {
-      backgroundColor,
-      color:
-        props.data.style?.textColor ||
-        painted?.textColor ||
-        defaultStyle.value.textColor ||
-        '#000000',
-      fontFamily: diagramPaintFontFamily(props.data.style?.fontFamily, DIAGRAM_NODE_FONT_STACK),
-      fontSize: `${props.data.style?.fontSize || defaultStyle.value.fontSize || 18}px`,
-      fontWeight: props.data.style?.fontWeight || defaultStyle.value.fontWeight || 'bold',
-      fontStyle: props.data.style?.fontStyle || 'normal',
-      textDecoration: props.data.style?.textDecoration || 'none',
-      ...getBorderStyleProps(borderColor, borderWidth, borderStyle, {
-        backgroundColor,
-      }),
-      borderRadius: pillRadius,
-      boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
-    }
-  }
+  const s = props.data.style
   const borderColor =
-    props.data.style?.borderColor ||
+    s?.borderColor ||
     painted?.borderColor ||
     defaultStyle.value.borderColor ||
-    '#4e79a7'
-  const borderWidth = props.data.style?.borderWidth || defaultStyle.value.borderWidth || 2
-  const borderStyle = props.data.style?.borderStyle || 'solid'
+    (isTopic.value ? '#3B5BDB' : '#4A72D4')
+  const borderWidth = s?.borderWidth ?? defaultStyle.value.borderWidth ?? (isTopic.value ? 1.5 : 2)
+  const borderStyle = s?.borderStyle || 'solid'
   const backgroundColor =
-    props.data.style?.backgroundColor ||
+    s?.backgroundColor ||
     painted?.backgroundColor ||
     defaultStyle.value.backgroundColor ||
-    '#e3f2fd'
-  return {
+    (isTopic.value ? '#3B5BDB' : '#e9eefa')
+  const borderProps =
+    borderWidth > 0
+      ? getBorderStyleProps(borderColor, borderWidth, borderStyle, {
+          backgroundColor,
+        })
+      : { borderWidth: '0px', borderStyle: 'none', borderColor: 'transparent' }
+
+  const baseStyle = {
     backgroundColor,
     color:
-      props.data.style?.textColor ||
+      s?.textColor ||
       painted?.textColor ||
       defaultStyle.value.textColor ||
-      '#333333',
-    fontFamily: diagramPaintFontFamily(props.data.style?.fontFamily, DIAGRAM_NODE_FONT_STACK),
-    fontSize: `${props.data.style?.fontSize || defaultStyle.value.fontSize || 16}px`,
-    fontWeight: props.data.style?.fontWeight || defaultStyle.value.fontWeight || 'normal',
-    fontStyle: props.data.style?.fontStyle || 'normal',
-    textDecoration: props.data.style?.textDecoration || 'none',
-    ...getBorderStyleProps(borderColor, borderWidth, borderStyle, {
-      backgroundColor,
-    }),
-    borderRadius: pillRadius,
-    boxShadow: '0 2px 6px rgba(0, 0, 0, 0.08)',
+      (isTopic.value ? '#ffffff' : '#2a3d66'),
+    fontFamily: diagramPaintFontFamily(s?.fontFamily, DIAGRAM_NODE_FONT_STACK),
+    fontSize: `${s?.fontSize ?? defaultStyle.value.fontSize ?? (isTopic.value ? 18 : 16)}px`,
+    fontWeight:
+      s?.fontWeight || defaultStyle.value.fontWeight || (isTopic.value ? 'bold' : 'normal'),
+    fontStyle: s?.fontStyle || 'normal',
+    textDecoration: s?.textDecoration || 'none',
+    ...(s?.width != null ? { width: `${s.width}px` } : {}),
+    ...(s?.minWidth != null ? { minWidth: `${s.minWidth}px` } : {}),
+    ...borderProps,
+    borderRadius: resolvedBorderRadius.value,
+    boxShadow: borderWidth > 0 ? '0 2px 6px rgba(0, 0, 0, 0.08)' : 'none',
   }
+
+  if (s?.nodeShape === 'underline') {
+    return applyNodeShapeToStyle(baseStyle, 'underline', borderColor, false)
+  }
+  return baseStyle
 })
 
 const isEditing = ref(false)
@@ -174,6 +183,7 @@ function onConceptLinkHandlePointerDown(e: PointerEvent) {
     pointerId: e.pointerId,
     clientX: e.clientX,
     clientY: e.clientY,
+    ctrlKey: e.ctrlKey,
     sourceId: props.id,
   })
 }
@@ -187,6 +197,11 @@ const showConceptLinkMenuIcon = computed(
     !isConceptMapRootConceptNode.value
 )
 
+const unsubEditorClosed = eventBus.on('node_editor:closed', (payload: { nodeId?: string }) => {
+  if (payload.nodeId !== props.id) return
+  isEditing.value = false
+})
+
 const unsubInlineRecommendationApplied = eventBus.on(
   'inline_recommendation:applied',
   (payload: { nodeId?: string }) => {
@@ -196,12 +211,16 @@ const unsubInlineRecommendationApplied = eventBus.on(
 )
 
 onUnmounted(() => {
+  unsubEditorClosed()
   unsubInlineRecommendationApplied()
 })
 </script>
 
 <template>
-  <div class="concept-node-wrapper relative">
+  <div
+    class="concept-node-wrapper relative"
+    :style="{ borderRadius: resolvedBorderRadius }"
+  >
     <!-- Link handle: pointer only, nodrag; node body below stays draggable. -->
     <div
       v-show="showConceptLinkMenuIcon"
@@ -220,8 +239,11 @@ onUnmounted(() => {
 
     <div
       ref="conceptNodeRef"
-      class="concept-node concept-node-pill flex items-center justify-center px-4 py-2 cursor-grab select-none border-solid"
-      :class="{ 'concept-topic': isTopic }"
+      class="concept-node flex items-center justify-center px-4 py-2 cursor-grab select-none border-solid"
+      :class="{
+        'concept-topic': isTopic && isConceptMapFocusTopic,
+        'concept-node-pill': isPillShape,
+      }"
       :style="[nodeStyle, blankFrame]"
     >
       <!-- Primary handles: centered on each side -->
@@ -265,104 +287,201 @@ onUnmounted(() => {
         type="target"
         :position="Position.Bottom"
       />
-      <!-- Split handles: offset from center for mixed arrow/no-arrow separation -->
+      <!-- Split handles: offset from center so converging arrows separate cleanly -->
       <!-- -2 handles: offset toward start (up for L/R, left for T/B) -->
       <Handle
         id="source-left-2"
         type="source"
         :position="Position.Left"
-        :style="{ top: 'calc(50% - 8px)' }"
+        :style="{ top: 'calc(50% - 9px)' }"
       />
       <Handle
         id="target-left-2"
         type="target"
         :position="Position.Left"
-        :style="{ top: 'calc(50% - 8px)' }"
+        :style="{ top: 'calc(50% - 9px)' }"
       />
       <Handle
         id="source-right-2"
         type="source"
         :position="Position.Right"
-        :style="{ top: 'calc(50% - 8px)' }"
+        :style="{ top: 'calc(50% - 9px)' }"
       />
       <Handle
         id="target-right-2"
         type="target"
         :position="Position.Right"
-        :style="{ top: 'calc(50% - 8px)' }"
+        :style="{ top: 'calc(50% - 9px)' }"
       />
       <Handle
         id="source-top-2"
         type="source"
         :position="Position.Top"
-        :style="{ left: 'calc(50% - 8px)' }"
+        :style="{ left: 'calc(50% - 14px)' }"
       />
       <Handle
         id="target-top-2"
         type="target"
         :position="Position.Top"
-        :style="{ left: 'calc(50% - 8px)' }"
+        :style="{ left: 'calc(50% - 14px)' }"
       />
       <Handle
         id="source-bottom-2"
         type="source"
         :position="Position.Bottom"
-        :style="{ left: 'calc(50% - 8px)' }"
+        :style="{ left: 'calc(50% - 14px)' }"
       />
       <Handle
         id="target-bottom-2"
         type="target"
         :position="Position.Bottom"
-        :style="{ left: 'calc(50% - 8px)' }"
+        :style="{ left: 'calc(50% - 14px)' }"
       />
       <!-- -3 handles: offset toward end (down for L/R, right for T/B) -->
       <Handle
         id="source-left-3"
         type="source"
         :position="Position.Left"
-        :style="{ top: 'calc(50% + 8px)' }"
+        :style="{ top: 'calc(50% + 9px)' }"
       />
       <Handle
         id="target-left-3"
         type="target"
         :position="Position.Left"
-        :style="{ top: 'calc(50% + 8px)' }"
+        :style="{ top: 'calc(50% + 9px)' }"
       />
       <Handle
         id="source-right-3"
         type="source"
         :position="Position.Right"
-        :style="{ top: 'calc(50% + 8px)' }"
+        :style="{ top: 'calc(50% + 9px)' }"
       />
       <Handle
         id="target-right-3"
         type="target"
         :position="Position.Right"
-        :style="{ top: 'calc(50% + 8px)' }"
+        :style="{ top: 'calc(50% + 9px)' }"
       />
       <Handle
         id="source-top-3"
         type="source"
         :position="Position.Top"
-        :style="{ left: 'calc(50% + 8px)' }"
+        :style="{ left: 'calc(50% + 14px)' }"
       />
       <Handle
         id="target-top-3"
         type="target"
         :position="Position.Top"
-        :style="{ left: 'calc(50% + 8px)' }"
+        :style="{ left: 'calc(50% + 14px)' }"
       />
       <Handle
         id="source-bottom-3"
         type="source"
         :position="Position.Bottom"
-        :style="{ left: 'calc(50% + 8px)' }"
+        :style="{ left: 'calc(50% + 14px)' }"
       />
       <Handle
         id="target-bottom-3"
         type="target"
         :position="Position.Bottom"
-        :style="{ left: 'calc(50% + 8px)' }"
+        :style="{ left: 'calc(50% + 14px)' }"
+      />
+      <!-- -4 / -5 outer split handles for 4+ converging edges -->
+      <Handle
+        id="source-left-4"
+        type="source"
+        :position="Position.Left"
+        :style="{ top: 'calc(50% - 15px)' }"
+      />
+      <Handle
+        id="target-left-4"
+        type="target"
+        :position="Position.Left"
+        :style="{ top: 'calc(50% - 15px)' }"
+      />
+      <Handle
+        id="source-right-4"
+        type="source"
+        :position="Position.Right"
+        :style="{ top: 'calc(50% - 15px)' }"
+      />
+      <Handle
+        id="target-right-4"
+        type="target"
+        :position="Position.Right"
+        :style="{ top: 'calc(50% - 15px)' }"
+      />
+      <Handle
+        id="source-top-4"
+        type="source"
+        :position="Position.Top"
+        :style="{ left: 'calc(50% - 26px)' }"
+      />
+      <Handle
+        id="target-top-4"
+        type="target"
+        :position="Position.Top"
+        :style="{ left: 'calc(50% - 26px)' }"
+      />
+      <Handle
+        id="source-bottom-4"
+        type="source"
+        :position="Position.Bottom"
+        :style="{ left: 'calc(50% - 26px)' }"
+      />
+      <Handle
+        id="target-bottom-4"
+        type="target"
+        :position="Position.Bottom"
+        :style="{ left: 'calc(50% - 26px)' }"
+      />
+      <Handle
+        id="source-left-5"
+        type="source"
+        :position="Position.Left"
+        :style="{ top: 'calc(50% + 15px)' }"
+      />
+      <Handle
+        id="target-left-5"
+        type="target"
+        :position="Position.Left"
+        :style="{ top: 'calc(50% + 15px)' }"
+      />
+      <Handle
+        id="source-right-5"
+        type="source"
+        :position="Position.Right"
+        :style="{ top: 'calc(50% + 15px)' }"
+      />
+      <Handle
+        id="target-right-5"
+        type="target"
+        :position="Position.Right"
+        :style="{ top: 'calc(50% + 15px)' }"
+      />
+      <Handle
+        id="source-top-5"
+        type="source"
+        :position="Position.Top"
+        :style="{ left: 'calc(50% + 26px)' }"
+      />
+      <Handle
+        id="target-top-5"
+        type="target"
+        :position="Position.Top"
+        :style="{ left: 'calc(50% + 26px)' }"
+      />
+      <Handle
+        id="source-bottom-5"
+        type="source"
+        :position="Position.Bottom"
+        :style="{ left: 'calc(50% + 26px)' }"
+      />
+      <Handle
+        id="target-bottom-5"
+        type="target"
+        :position="Position.Bottom"
+        :style="{ left: 'calc(50% + 26px)' }"
       />
       <InlineEditableText
         :text="data.label || ''"
@@ -377,6 +496,7 @@ onUnmounted(() => {
         render-markdown
         @save="handleTextSave"
         @cancel="handleEditCancel"
+        @close="handleEditCancel"
         @edit-start="isEditing = true"
       />
     </div>
@@ -386,8 +506,8 @@ onUnmounted(() => {
 <style scoped>
 .concept-node-wrapper {
   transform: translate(0, 0);
-  /* Match inner pill so workshop collab ants (::before on vue-flow > *) inherit the same shape */
-  border-radius: 9999px;
+  /* Match inner rounded rectangle so workshop collab ants (::before on vue-flow > *) inherit the same shape */
+  border-radius: 10px;
 }
 
 .concept-link-icon {
@@ -426,6 +546,7 @@ onUnmounted(() => {
   min-height: 48px;
   padding-left: 24px;
   padding-right: 24px;
+  text-wrap: balance;
 }
 
 .concept-node.concept-node-pill {
@@ -437,10 +558,15 @@ onUnmounted(() => {
   cursor: grabbing;
 }
 
-/* Hide handle dots visually while keeping them functional for smart routing */
+/* Zero-size handles sit flush on the node border so edges meet the border with 0px gap */
 .concept-node-wrapper :deep(.vue-flow__handle) {
   opacity: 0;
   border: none;
   background: transparent;
+  width: 0;
+  height: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
 }
 </style>

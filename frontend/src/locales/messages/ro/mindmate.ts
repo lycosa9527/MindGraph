@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Se afișează în prezent {name} rezultate',
   'aiModel.hostPickBadgeTooltip': 'Proprietarul editează o versiune ilustrată a acestui model (model multiplu)',
   'aiModel.hostPickBadgeAria': 'Proprietarul folosește {name} Edit',
-  'autoComplete.conceptMapRealtime': 'Harta conceptuală utilizează sugestii de relații în timp real, vă rugăm să generați relații prin crearea de link-uri',
   'autoComplete.doubleBubbleNeedBothTopics': 'Vă rugăm să completați subiectele din stânga și din dreapta înainte de a genera',
   'autoComplete.doubleBubbleTopicPair': '{left} și {right}',
   'autoComplete.enterTopicFirst': 'Vă rugăm să introduceți mai întâi conținutul subiectului',

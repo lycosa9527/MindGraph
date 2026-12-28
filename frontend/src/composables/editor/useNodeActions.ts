@@ -432,6 +432,34 @@ export function useNodeActions(options: UseNodeActionsOptions = {}) {
       return
     }
 
+    if (diagramType === 'concept_map') {
+      const nodes = diagramStore.data.nodes
+      const selectedId = diagramStore.selectedNodes[0]
+      const anchor = selectedId ? nodes.find((n) => n.id === selectedId) : undefined
+      let position = { x: 320, y: 220 }
+      if (anchor?.position) {
+        position = { x: anchor.position.x + 160, y: anchor.position.y + 80 }
+      } else if (nodes.length > 0) {
+        const lastNode = nodes[nodes.length - 1]
+        if (lastNode?.position) {
+          position = { x: lastNode.position.x + 140, y: lastNode.position.y + 70 }
+        }
+      }
+      diagramStore.addNode({
+        id: '',
+        ...insertLabelFields(label('diagram.defaultNewConcept')),
+        type: 'branch',
+        position,
+      })
+      const added = diagramStore.data.nodes[diagramStore.data.nodes.length - 1]
+      if (added?.id) {
+        diagramStore.selectNodes(added.id)
+      }
+      diagramStore.pushHistory(t('canvas.toolbar.addNodeHistory'))
+      notify.successKey('canvas.toolbar.nodeAddedGeneric')
+      return
+    }
+
     notify.infoKey('canvas.toolbar.addNodeInDevelopment')
   }
 
@@ -483,6 +511,10 @@ export function useNodeActions(options: UseNodeActionsOptions = {}) {
 
     const selectedNodesArray = [...diagramStore.selectedNodes]
     if (selectedNodesArray.length === 0) {
+      const selectedConnId = diagramStore.selectedConnectionId
+      if (selectedConnId && diagramStore.removeConceptMapConnection(selectedConnId)) {
+        return
+      }
       notify.warningKey('canvas.toolbar.selectNodesToDelete')
       return
     }

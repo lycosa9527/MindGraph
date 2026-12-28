@@ -30,6 +30,7 @@ import type { MindMapThemeId } from '@/config/mindMapThemes'
 import { shouldReplaceLabelWithMathInsert } from '@/stores/diagram/diagramDefaultLabels'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { apiRequestJson } from '@/utils/apiClient'
+import { conceptMapCanvasImportMismatchKey } from '@/utils/importedDiagramSpec'
 import { decodeMgFileToJsonText } from '@/utils/mgInterchange'
 import { computeMindMapAssociationHandles } from '@/utils/mindMapAssociationLine'
 import {
@@ -362,6 +363,11 @@ export async function runWorkbuddyChromeCommand(
   if (command === 'import_spec') {
     const spec = params.spec
     if (!spec || typeof spec !== 'object' || Array.isArray(spec)) return fail('missing_spec')
+    const mismatchKey = conceptMapCanvasImportMismatchKey(
+      (spec as Record<string, unknown>).type,
+      store.type
+    )
+    if (mismatchKey) return fail('import_rejected', mismatchKey)
     const loaded = loadImportedDiagramSpec(spec as Record<string, unknown>)
     return loaded ? ok() : fail('import_rejected')
   }
@@ -375,6 +381,11 @@ export async function runWorkbuddyChromeCommand(
       const jsonText = await decodeMgFileToJsonText(buffer)
       const parsed: unknown = JSON.parse(jsonText)
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return fail('invalid_mg')
+      const mismatchKey = conceptMapCanvasImportMismatchKey(
+        (parsed as Record<string, unknown>).type,
+        store.type
+      )
+      if (mismatchKey) return fail('import_rejected', mismatchKey)
       const loaded = loadImportedDiagramSpec(parsed as Record<string, unknown>)
       return loaded ? ok() : fail('import_rejected')
     } catch {

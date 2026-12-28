@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'လက်ရှိ {name} ရလဒ်များကို ပြသနေသည်။',
   'aiModel.hostPickBadgeTooltip': 'အိမ်ပိုင်ရှင်သည် ဤမော်ဒယ်၏ သရုပ်ဖော်ဗားရှင်းကို တည်းဖြတ်နေသည် (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'အိမ်ပိုင်ရှင်သည် {name} တည်းဖြတ်ခြင်းကို အသုံးပြုနေသည်။',
-  'autoComplete.conceptMapRealtime': 'စိတ်ကူးမြေပုံသည် အချိန်နှင့်တစ်ပြေးညီ ဆက်ဆံရေးအကြံပြုချက်များကို အသုံးပြုသည်၊ ကျေးဇူးပြု၍ လင့်ခ်များဖန်တီးခြင်းဖြင့် ဆက်ဆံရေးကိုဖန်တီးပါ။',
   'autoComplete.doubleBubbleNeedBothTopics': 'မထုတ်လုပ်မီ ဘယ်ညာ ခေါင်းစဉ်များကို ဖြည့်ပါ။',
   'autoComplete.doubleBubbleTopicPair': '{left} နှင့် {right}',
   'autoComplete.enterTopicFirst': 'ကျေးဇူးပြု၍ အကြောင်းအရာ အကြောင်းအရာကို ဦးစွာ ထည့်သွင်းပါ။',

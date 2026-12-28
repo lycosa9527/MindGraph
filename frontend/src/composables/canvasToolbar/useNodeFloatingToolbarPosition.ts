@@ -1,5 +1,7 @@
 import { type Ref, nextTick, onUnmounted, ref, watch } from 'vue'
 
+import { eventBus } from '@/composables/core/useEventBus'
+
 const TOOLBAR_GAP_PX = 10
 const VIEW_PAD_PX = 8
 /** Fallback before the teleported bar has been measured. */
@@ -311,7 +313,16 @@ export function useNodeFloatingToolbarPosition(options: {
     { immediate: true }
   )
 
+  const unsubEditorOpening = eventBus.on('node_editor:opening', () => {
+    scheduleMeasure()
+  })
+  const unsubEditorClosed = eventBus.on('node_editor:closed', () => {
+    scheduleMeasure()
+  })
+
   onUnmounted(() => {
+    unsubEditorOpening()
+    unsubEditorClosed()
     cancelAnimationFrame(rafId)
   })
 

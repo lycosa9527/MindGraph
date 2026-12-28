@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Saat ini menampilkan hasil {name}',
   'aiModel.hostPickBadgeTooltip': 'Host sedang mengedit rajah versi model ini (tampilan multi-model)',
   'aiModel.hostPickBadgeAria': 'Host sedang mengedit menggunakan {name}',
-  'autoComplete.conceptMapRealtime': 'Peta konsep menggunakan saran hubungan waktu nyata; membuat tautan untuk menghasilkan',
   'autoComplete.doubleBubbleNeedBothTopics': 'Harap isi topik kiri dan kanan sebelum membuat',
   'autoComplete.doubleBubbleTopicPair': '{left} dan {right}',
   'autoComplete.enterTopicFirst': 'Sila masukkan konten topik terlebih dahulu',

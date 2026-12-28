@@ -32,6 +32,31 @@ def test_normalize_preserves_wrapped_result() -> None:
     assert result == wrapped
 
 
+def test_normalize_infers_novak_persist_spec_as_concept_map() -> None:
+    """A persist spec with linking-phrase nodes is a concept map."""
+    spec = {
+        "nodes": [
+            {"id": "c1", "type": "branch", "text": "四季"},
+            {"id": "lp1", "type": "linking_phrase", "text": "决定于"},
+        ],
+        "connections": [{"id": "e1", "source": "c1", "target": "lp1"}],
+    }
+    result = normalize_prompt_to_diagram_result(spec)
+    assert result is not None
+    assert result["diagram_type"] == "concept_map"
+    assert result["spec"] == spec
+
+
+def test_normalize_does_not_treat_generic_canvas_as_concept_map() -> None:
+    """A persist spec without linking phrases is not inferred as a concept map."""
+    spec = {
+        "nodes": [{"id": "n1", "type": "branch", "text": "A"}],
+        "connections": [],
+    }
+    result = normalize_prompt_to_diagram_result(spec)
+    assert result is None
+
+
 def test_coerce_numeric_topic_and_attributes_to_strings() -> None:
     """Vue Flow ``.trim`` requires string labels — numbers must be coerced."""
     coerced = coerce_prompt_to_diagram_spec(

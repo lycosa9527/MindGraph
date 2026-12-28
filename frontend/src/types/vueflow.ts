@@ -22,6 +22,7 @@ export type MindGraphNodeType =
   | 'boundary' // Circle map outer boundary ring (non-interactive)
   | 'label' // Classification dimension label
   | 'summary' // Mind-map v2 summary topic
+  | 'linking_phrase' // Concept map shared linking phrase node
 
 // Custom edge types
 export type MindGraphEdgeType =
@@ -88,6 +89,14 @@ export interface MindGraphEdgeData {
   linkedFromConnectionId?: string
   /** Mind-map relationship overlay (not a tree parent link). */
   isAssociation?: boolean
+  /** When true, explicit source/target handles are preserved instead of recomputed. */
+  handlesLocked?: boolean
+  /** When true, arrowhead direction is locked against drag-time auto-flipping. */
+  arrowheadLocked?: boolean
+  /** Concept map: direct concept-to-concept edge without any linking phrase node or inline label. */
+  noLinkingPhrase?: boolean
+  /** Bezier curve apex offset from endpoint midpoint (flow coords). */
+  curveOffset?: { x: number; y: number }
   // Allow additional custom properties
   [key: string]: unknown
 }
@@ -131,6 +140,7 @@ export function diagramNodeToVueFlowNode(
     brace: 'brace',
     label: 'label', // Classification dimension label for tree_map and brace_map
     summary: 'summary',
+    linking_phrase: 'linking_phrase',
   }
 
   const mappedType = nodeTypeMap[node.type] || 'branch'
@@ -236,6 +246,9 @@ export function connectionToVueFlowEdge(
       edgeType,
       style: connection.style,
       arrowheadDirection: connection.arrowheadDirection,
+      arrowheadLocked: connection.arrowheadLocked,
+      handlesLocked: connection.handlesLocked,
+      noLinkingPhrase: connection.noLinkingPhrase,
       linkedFromConnectionId: connection.linkedFromConnectionId,
       isAssociation: connection.edgeType === 'association',
       curveOffset: connection.curveOffset,
@@ -259,6 +272,7 @@ export function vueFlowNodeToDiagramNode(node: MindGraphNode): DiagramNode {
     circle: 'bubble',
     label: 'label',
     summary: 'summary',
+    linking_phrase: 'linking_phrase',
   }
 
   const data = node.data

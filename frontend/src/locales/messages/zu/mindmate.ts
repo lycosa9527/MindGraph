@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Okwamanje ibonisa {name} imiphumela',
   'aiModel.hostPickBadgeTooltip': 'Umnikazi wendlu uhlela inguqulo enemifanekiso yale modeli (Ukubuka Okuningi Kwemodeli)',
   'aiModel.hostPickBadgeAria': 'Umnikazi womuzi usebenzisa okuthi {name} Hlela',
-  'autoComplete.conceptMapRealtime': 'Imephu yomqondo isebenzisa iziphakamiso zobudlelwano besikhathi sangempela, sicela udale ubudlelwano ngokudala izixhumanisi',
   'autoComplete.doubleBubbleNeedBothTopics': 'Sicela ugcwalise izihloko ezingakwesokunxele nezingakwesokudla ngaphambi kokukhiqiza',
   'autoComplete.doubleBubbleTopicPair': '{left} kanye {right}',
   'autoComplete.enterTopicFirst': 'Sicela ufake isihloko kuqala',

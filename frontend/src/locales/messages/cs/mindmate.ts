@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Aktuálně se zobrazuje {name} výsledků',
   'aiModel.hostPickBadgeTooltip': 'Majitel domu upravuje ilustrovanou verzi tohoto modelu (zobrazení více modelů)',
   'aiModel.hostPickBadgeAria': 'Majitel domu používá {name} Upravit',
-  'autoComplete.conceptMapRealtime': 'Pojmová mapa používá návrhy vztahů v reálném čase, vytvářejte vztahy vytvářením odkazů',
   'autoComplete.doubleBubbleNeedBothTopics': 'Před generováním prosím vyplňte levé a pravé téma',
   'autoComplete.doubleBubbleTopicPair': '{left} a {right}',
   'autoComplete.enterTopicFirst': 'Nejprve zadejte obsah předmětu',

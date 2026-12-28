@@ -103,13 +103,6 @@ def _build_workflow_kwargs(req: GenerateRequest, prepared: dict[str, Any]) -> di
         "existing_analogies": req.existing_analogies if hasattr(req, "existing_analogies") else None,
         "fixed_dimension": req.fixed_dimension if hasattr(req, "fixed_dimension") else None,
         "dimension_only_mode": req.dimension_only_mode if hasattr(req, "dimension_only_mode") else None,
-        "concept_map_relationship_only": (
-            req.concept_map_relationship_only if hasattr(req, "concept_map_relationship_only") else None
-        ),
-        "concept_a": req.concept_a if hasattr(req, "concept_a") else None,
-        "concept_b": req.concept_b if hasattr(req, "concept_b") else None,
-        "concept_map_topic": req.concept_map_topic if hasattr(req, "concept_map_topic") else None,
-        "link_direction": req.link_direction if hasattr(req, "link_direction") else None,
         "use_rag": req.use_rag if req.use_rag else False,
         "rag_top_k": req.rag_top_k if req.rag_top_k else 5,
         "diagram_id": req.diagram_id,
@@ -169,12 +162,23 @@ async def _prepare_generate_graph(
         req.generation_instructions or "",
     )
 
-    understood = prepare_generation_prompt(
-        (req.prompt or "").strip(),
-        language,
-        explicit_instructions=(req.generation_instructions or "").strip() or None,
-    )
-    prompt = understood.merged_prompt()
+    raw_prompt = (req.prompt or "").strip()
+    diagram_type_value = req.diagram_type.value if req.diagram_type else None
+    if diagram_type_value == "concept_map":
+        # Preserve the user's exact concept-map input verbatim without mind-map
+        # audience phrase stripping, learning-sheet stripping, or 【用户要求】 splicing.
+        prompt = raw_prompt
+        generation_instructions = (req.generation_instructions or "").strip() or None
+        is_learning_sheet = False
+    else:
+        understood = prepare_generation_prompt(
+            raw_prompt,
+            language,
+            explicit_instructions=(req.generation_instructions or "").strip() or None,
+        )
+        prompt = understood.merged_prompt()
+        generation_instructions = understood.generation_instructions
+        is_learning_sheet = understood.is_learning_sheet
     request_id = f"gen_{int(time.time() * 1000)}"
     llm_model = req.llm.value if hasattr(req.llm, "value") else str(req.llm)
 
@@ -220,8 +224,8 @@ async def _prepare_generate_graph(
         "organization_id": organization_id,
         "request_type": request_type,
         "endpoint_path": endpoint_path,
-        "generation_instructions": understood.generation_instructions,
-        "is_learning_sheet": understood.is_learning_sheet,
+        "generation_instructions": generation_instructions,
+        "is_learning_sheet": is_learning_sheet,
         "secondary_language": coerce_secondary_language(getattr(req, "secondary_language", None), language),
         "req": req,
         "current_user": current_user,

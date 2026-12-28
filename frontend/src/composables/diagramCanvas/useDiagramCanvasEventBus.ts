@@ -38,6 +38,7 @@ type FitApi = {
       maxZoom?: number
       transitionLane?: string
       occludeRightPx?: number
+      topRatio?: number
     }
   ) => Promise<void>
   ensureNodeVisibleInSafeFraction: (
@@ -203,6 +204,7 @@ export function useDiagramCanvasEventBus(): {
           maxZoom: data.maxZoom,
           transitionLane: data.transitionLane,
           occludeRightPx: data.occludeRightPx,
+          topRatio: data.topRatio,
         })
       })
     )
@@ -444,7 +446,15 @@ export function useDiagramCanvasEventBus(): {
               )
             }
             if (!alreadyUpdated) {
-              regenerateForNodeIfNeeded(nodeId)
+              const allNodes = diagramStore.data?.nodes ?? []
+              const editedNode = allNodes.find((n) => n.id === nodeId)
+              const hasLinkingPhraseNodes = allNodes.some((n) => n.type === 'linking_phrase')
+              const isNovakNode =
+                editedNode?.type === 'linking_phrase' ||
+                Boolean((editedNode?.data as { novakRole?: unknown } | undefined)?.novakRole)
+              if (!isNovakNode && !hasLinkingPhraseNodes) {
+                regenerateForNodeIfNeeded(nodeId)
+              }
             }
           })
         }

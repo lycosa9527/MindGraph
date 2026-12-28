@@ -3,6 +3,12 @@
  * The vision call returns a typed spec. The dialog edits this draft, then
  * the canvas loads `specFromDraft`.
  */
+import {
+  conceptMapConceptLabels,
+  conceptMapRelationshipsFromSpec,
+  isConceptMapPersistSpec,
+} from '@/utils/conceptMapPersist'
+
 export const VISION_IMPORT_TYPES = [
   'circle_map',
   'bubble_map',
@@ -227,18 +233,8 @@ function pairsFromSpec(spec: Record<string, unknown>): string {
 }
 
 function relationshipsFromSpec(spec: Record<string, unknown>): string {
-  if (!Array.isArray(spec.relationships)) return ''
-  return spec.relationships
-    .map((rel) => {
-      const record = asRecord(rel)
-      if (!record) return ''
-      const from = clip(record.from)
-      const to = clip(record.to)
-      if (!from || !to) return ''
-      const label = clip(record.label)
-      return label ? `${from} | ${label} | ${to}` : `${from} | ${to}`
-    })
-    .filter((line) => line.length > 0)
+  return conceptMapRelationshipsFromSpec(spec)
+    .map((rel) => (rel.label ? `${rel.from} | ${rel.label} | ${rel.to}` : `${rel.from} | ${rel.to}`))
     .join('\n')
 }
 
@@ -271,8 +267,10 @@ export function draftFromSpec(
     draft.relating = clip(spec.relating_factor)
     draft.pairs = pairsFromSpec(spec)
   } else if (diagramType === 'concept_map') {
-    draft.topic = clip(spec.topic)
-    draft.items = joinLines(spec.concepts)
+    draft.topic = clip(spec.focus_question) || clip(spec.topic)
+    draft.items = isConceptMapPersistSpec(spec)
+      ? conceptMapConceptLabels(spec).join('\n')
+      : joinLines(spec.concepts)
     draft.relationships = relationshipsFromSpec(spec)
   } else if (diagramType === 'brace_map') {
     const whole = spec.whole

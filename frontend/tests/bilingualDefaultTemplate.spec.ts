@@ -84,7 +84,11 @@ describe('bilingual default template', () => {
       { type: 'bridge_map', text: '[点击设置]', gloss: '[Click to set]' },
       { type: 'bridge_map', text: '事物A1', gloss: 'Item A1' },
       { type: 'bridge_map', text: '事物B1', gloss: 'Item B1' },
-      { type: 'concept_map', text: '焦点问题：请输入', gloss: 'Focus question: Enter' },
+      {
+        type: 'concept_map',
+        text: '焦点问题：为什么地球上会有四季变化？',
+        gloss: 'Focus question: Why do we have seasons?',
+      },
     ]
 
     const store = useDiagramStore()

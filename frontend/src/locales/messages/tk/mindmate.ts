@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Häzirki wagtda {name} netijeleri görkezilýär',
   'aiModel.hostPickBadgeTooltip': 'Öý eýesi bu modeliň suratly görnüşini redaktirleýär (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'Öý eýesi {name} Edit ulanýar',
-  'autoComplete.conceptMapRealtime': 'Konsepsiýa kartasy real wagt gatnaşyk tekliplerini ulanýar, baglanyşyk döredip, gatnaşyk dörediň',
   'autoComplete.doubleBubbleNeedBothTopics': 'Döretmezden ozal çep we sag mowzuklary dolduryň',
   'autoComplete.doubleBubbleTopicPair': '{left} we {right}',
   'autoComplete.enterTopicFirst': 'Ilki bilen mowzuk mazmunyny ýazmagyňyzy haýyş edýäris',

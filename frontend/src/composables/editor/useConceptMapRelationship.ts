@@ -156,6 +156,52 @@ export function useConceptMapRelationship() {
     return (node?.text ?? '').trim()
   }
 
+  function isLinkingPhraseId(nodeId: string): boolean {
+    const node = diagramStore.data?.nodes?.find((n) => n.id === nodeId)
+    return node?.type === 'linking_phrase' || node?.data?.novakRole === 'linking_phrase'
+  }
+
+  function conceptNeighborsOfPhrase(phraseId: string): string[] {
+    const connections = diagramStore.data?.connections ?? []
+    const ids: string[] = []
+    for (const conn of connections) {
+      const other =
+        conn.source === phraseId ? conn.target : conn.target === phraseId ? conn.source : ''
+      if (!other || isLinkingPhraseId(other) || ids.includes(other)) continue
+      ids.push(other)
+    }
+    return ids
+  }
+
+  function resolveProposition(
+    connectionId: string,
+    sourceId: string,
+    targetId: string
+  ): { phraseId: string | null; conceptA: string; conceptB: string } {
+    if (isLinkingPhraseId(connectionId)) {
+      const neighbors = conceptNeighborsOfPhrase(connectionId)
+      return {
+        phraseId: connectionId,
+        conceptA: getNodeText(neighbors[0] ?? ''),
+        conceptB: getNodeText(neighbors[1] ?? ''),
+      }
+    }
+    if (isLinkingPhraseId(sourceId) || isLinkingPhraseId(targetId)) {
+      const phraseId = isLinkingPhraseId(sourceId) ? sourceId : targetId
+      const neighbors = conceptNeighborsOfPhrase(phraseId)
+      return {
+        phraseId,
+        conceptA: getNodeText(neighbors[0] ?? sourceId),
+        conceptB: getNodeText(neighbors[1] ?? targetId),
+      }
+    }
+    return {
+      phraseId: null,
+      conceptA: getNodeText(sourceId),
+      conceptB: getNodeText(targetId),
+    }
+  }
+
   function getLinkDirection(connectionId: string): string {
     const conn = diagramStore.data?.connections?.find((c) => c.id === connectionId)
     const dir = conn?.arrowheadDirection ?? 'none'
@@ -185,21 +231,25 @@ export function useConceptMapRelationship() {
       return { success: false, error: 'Fixed relationship label' }
     }
 
-    const conceptA = getNodeText(sourceId)
-    const conceptB = getNodeText(targetId)
+    const proposition = resolveProposition(connectionId, sourceId, targetId)
+    const conceptA = proposition.conceptA
+    const conceptB = proposition.conceptB
+    const optionKey = proposition.phraseId ?? connectionId
 
     if (isPlaceholderText(conceptA) || isPlaceholderText(conceptB)) {
       return { success: false, error: 'Placeholder text' }
     }
 
-    generatingConnectionIds.value = new Set([...generatingConnectionIds.value, connectionId])
-    const topicNode = diagramStore.data?.nodes?.find((n) => n.id === 'topic' || n.type === 'topic')
+    generatingConnectionIds.value = new Set([...generatingConnectionIds.value, optionKey])
+    const topicNode = diagramStore.data?.nodes?.find(
+      (n) => n.id === 'focus-question' || n.id === 'topic' || n.type === 'topic'
+    )
     const topic = (topicNode?.text ?? '').trim()
     const language = promptLanguage.value
     const linkDirection = getLinkDirection(connectionId)
 
     const payload = {
-      session_id: connectionId,
+      session_id: optionKey,
       concept_a: conceptA,
       concept_b: conceptB,
       topic,
@@ -214,10 +264,14 @@ export function useConceptMapRelationship() {
       const onLabel = (label: string) => {
         labels.push(label)
         if (labels.length === 1) {
-          diagramStore.updateConnectionLabel(connectionId, label)
+          if (proposition.phraseId) {
+            diagramStore.updateNode(proposition.phraseId, { text: label })
+          } else {
+            diagramStore.updateConnectionLabel(connectionId, label)
+          }
           diagramStore.pushHistory('AI relationship')
         }
-        relationshipStore.setOptions(connectionId, labels, labels.length > 1)
+        relationshipStore.setOptions(optionKey, labels, labels.length > 1)
       }
       const onError = (msg: string) => {
         notify.error(`${t('notification.relationshipGenerationFailed')}: ${msg}`)
@@ -231,8 +285,11 @@ export function useConceptMapRelationship() {
         controller.signal
       )
 
+      const phraseStillExists = proposition.phraseId
+        ? diagramStore.data?.nodes?.some((n) => n.id === proposition.phraseId)
+        : true
       const connStillExists = diagramStore.data?.connections?.some((c) => c.id === connectionId)
-      if (!connStillExists) {
+      if (!phraseStillExists || (!proposition.phraseId && !connStillExists)) {
         return { success: false, error: 'Connection deleted' }
       }
 
@@ -249,7 +306,7 @@ export function useConceptMapRelationship() {
     } finally {
       relationshipStore.setStreamAbortController(null)
       generatingConnectionIds.value = new Set(
-        [...generatingConnectionIds.value].filter((id) => id !== connectionId)
+        [...generatingConnectionIds.value].filter((id) => id !== optionKey)
       )
     }
   }
@@ -262,23 +319,30 @@ export function useConceptMapRelationship() {
       notify.warningKey('canvas.toolbar.collabAiBlocked')
       return false
     }
-    if (loadingMoreConnectionIds.value.has(connectionId)) return false
-
     const conn = diagramStore.data?.connections?.find((c) => c.id === connectionId)
-    if (!conn) return false
+    const proposition = resolveProposition(
+      connectionId,
+      conn?.source ?? connectionId,
+      conn?.target ?? connectionId
+    )
+    if (!proposition.phraseId && !conn) return false
 
-    const conceptA = getNodeText(conn.source)
-    const conceptB = getNodeText(conn.target)
+    const conceptA = proposition.conceptA
+    const conceptB = proposition.conceptB
     if (isPlaceholderText(conceptA) || isPlaceholderText(conceptB)) return false
 
-    loadingMoreConnectionIds.value = new Set([...loadingMoreConnectionIds.value, connectionId])
-    const topicNode = diagramStore.data?.nodes?.find((n) => n.id === 'topic' || n.type === 'topic')
+    const optionKey = proposition.phraseId ?? connectionId
+    if (loadingMoreConnectionIds.value.has(optionKey)) return false
+    loadingMoreConnectionIds.value = new Set([...loadingMoreConnectionIds.value, optionKey])
+    const topicNode = diagramStore.data?.nodes?.find(
+      (n) => n.id === 'focus-question' || n.id === 'topic' || n.type === 'topic'
+    )
     const topic = (topicNode?.text ?? '').trim()
     const language = promptLanguage.value
-    const linkDirection = getLinkDirection(connectionId)
+    const linkDirection = getLinkDirection(conn?.id ?? connectionId)
 
     const payload = {
-      session_id: connectionId,
+      session_id: optionKey,
       concept_a: conceptA,
       concept_b: conceptB,
       topic,
@@ -298,7 +362,7 @@ export function useConceptMapRelationship() {
         controller.signal
       )
       if (newLabels.length > 0) {
-        relationshipStore.appendLabels(connectionId, newLabels)
+        relationshipStore.appendLabels(optionKey, newLabels)
       }
       return newLabels.length > 0
     } catch (error) {
@@ -309,7 +373,7 @@ export function useConceptMapRelationship() {
     } finally {
       relationshipStore.setStreamAbortController(null)
       loadingMoreConnectionIds.value = new Set(
-        [...loadingMoreConnectionIds.value].filter((id) => id !== connectionId)
+        [...loadingMoreConnectionIds.value].filter((id) => id !== optionKey)
       )
     }
   }
@@ -321,12 +385,26 @@ export function useConceptMapRelationship() {
   function regenerateForNodeIfNeeded(nodeId: string): void {
     if (!llmResultsStore.selectedModel) return
     const connections = diagramStore.data?.connections ?? []
-    const nodes = diagramStore.data?.nodes
+    const nodes = diagramStore.data?.nodes ?? []
+    const phraseIds = new Set<string>()
+    for (const conn of connections) {
+      if (conn.source !== nodeId && conn.target !== nodeId) continue
+      const otherId = conn.source === nodeId ? conn.target : conn.source
+      if (isLinkingPhraseId(otherId)) phraseIds.add(otherId)
+    }
+    for (const phraseId of phraseIds) {
+      const phrase = nodes.find((node) => node.id === phraseId)
+      if (phrase && isLabelEmptyOrPlaceholder(phrase.text)) {
+        void generateRelationship(phraseId, phraseId, phraseId)
+      }
+    }
     const affected = connections.filter(
       (c) =>
         (c.source === nodeId || c.target === nodeId) &&
         isLabelEmptyOrPlaceholder(c.label) &&
-        !isTopicToRootConceptConnection(c, nodes)
+        !isTopicToRootConceptConnection(c, nodes) &&
+        !isLinkingPhraseId(c.source) &&
+        !isLinkingPhraseId(c.target)
     )
     for (const conn of affected) {
       if (conn.id) {
@@ -348,7 +426,11 @@ export function useConceptMapRelationship() {
   function selectOption(connectionId: string, index: number): boolean {
     const opts = relationshipStore.options[connectionId]
     if (!opts || index < 0 || index >= opts.length) return false
-    diagramStore.updateConnectionLabel(connectionId, opts[index])
+    if (isLinkingPhraseId(connectionId)) {
+      diagramStore.updateNode(connectionId, { text: opts[index] })
+    } else {
+      diagramStore.updateConnectionLabel(connectionId, opts[index])
+    }
     diagramStore.pushHistory('AI relationship')
     return true
   }

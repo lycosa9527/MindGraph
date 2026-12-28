@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': '現在 {name} の結果を表示',
   'aiModel.hostPickBadgeTooltip': 'ホストがこのモデル版の図を編集中（マルチモデル表示）',
   'aiModel.hostPickBadgeAria': 'ホストが {name} で編集中',
-  'autoComplete.conceptMapRealtime': 'コンセプトマップはリアルタイム関係提案を使用；リンクを作成して生成',
   'autoComplete.doubleBubbleNeedBothTopics': '生成前に左右両方のトピックを入力してください',
   'autoComplete.doubleBubbleTopicPair': '{left} および {right}',
   'autoComplete.enterTopicFirst': '先にトピック内容を入力してください',

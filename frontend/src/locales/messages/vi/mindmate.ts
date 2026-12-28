@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Hiện đang hiển thị kết quả {name}',
   'aiModel.hostPickBadgeTooltip': 'Máy chủ đang chỉnh sửa phiên bản sơ đồ của mô hình này (chế độ xem đa mô hình)',
   'aiModel.hostPickBadgeAria': 'Máy chủ đang chỉnh sửa bằng {name}',
-  'autoComplete.conceptMapRealtime': 'Bản đồ khái niệm sử dụng các đề xuất về mối quan hệ theo thời gian thực; tạo liên kết để tạo',
   'autoComplete.doubleBubbleNeedBothTopics': 'Vui lòng điền cả chủ đề bên trái và bên phải trước khi tạo',
   'autoComplete.doubleBubbleTopicPair': '{left} và {right}',
   'autoComplete.enterTopicFirst': 'Vui lòng nhập nội dung chủ đề trước',

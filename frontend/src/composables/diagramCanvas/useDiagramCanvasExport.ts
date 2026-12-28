@@ -6,6 +6,7 @@ import type { CanvasExportOptions } from '@/config/canvasExportOptions'
 import { ANIMATION } from '@/config/uiConfig'
 import { useUIStore } from '@/stores'
 import { runWithExportVisualMode } from '@/utils/canvasExportVisualMode'
+import { buildMatchedFontEmbedCss } from '@/utils/conceptMapExportFonts'
 import {
   prepareLearningSheetAnswersForFit,
   runLearningSheetRasterCapture,
@@ -73,13 +74,20 @@ export function useDiagramCanvasExport(options: UseDiagramCanvasExportOptions) {
       })
       let dataUrl: string | null = null
       await runWithExportVisualMode(uiStore, container, exportOptions, async () => {
+        const fontEmbedCSS =
+          diagramStore.type === 'concept_map'
+            ? await buildMatchedFontEmbedCss(container, { uiLanguage: uiStore.language })
+            : undefined
         const capture = await runLearningSheetRasterCapture(
           diagramStore,
           exportOptions,
           () =>
             captureDiagramPngData(
               container,
-              getDiagramCanvasPdfHtmlToImageOptions({ pixelRatio: 1 })
+              getDiagramCanvasPdfHtmlToImageOptions({
+                pixelRatio: 1,
+                ...(fontEmbedCSS !== undefined ? { fontEmbedCSS } : {}),
+              })
             ),
           'below',
           container

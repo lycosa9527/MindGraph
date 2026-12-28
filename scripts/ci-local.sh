@@ -352,6 +352,8 @@ run_backend() {
     tests/test_kitty_agent_loop_sams_club.py \
     tests/test_prompt_to_diagram_result.py \
     tests/test_prompt_to_diagram_run.py \
+    tests/test_novak_concept_map_compile.py \
+    tests/test_legacy_concept_map_convert.py \
     tests/test_tsec_captcha.py \
     tests/test_tsec_aid_encrypted.py \
     tests/test_tsec_result.py \
@@ -443,6 +445,7 @@ run_frontend() {
     tests/canvasClipboardPaste.spec.ts \
     tests/llmResultsPersist.spec.ts tests/llmResultsPersistAudit.spec.ts \
     tests/llmResultsTeardown.spec.ts tests/diagramImportLlmSlots.spec.ts \
+    tests/importedDiagramSpec.spec.ts \
     tests/handdrawnImportManual.spec.ts tests/mindMapFileImport.spec.ts \
     tests/shouldFlushBeforeLibrarySwitch.spec.ts \
     tests/mindMapIdentityMigrate.spec.ts \
@@ -489,6 +492,8 @@ run_frontend() {
     tests/braceMapInsert.spec.ts tests/dragPractice.spec.ts tests/dragPracticeMatch.spec.ts \
     tests/diagramSnapshotVersions.spec.ts tests/diagramInsertActions.spec.ts \
     tests/diagramRibbonCapabilities.spec.ts tests/thinkingMapNodeShape.spec.ts \
+    tests/legacyConceptMapNovak.spec.ts tests/autoCompleteValidation.spec.ts \
+    tests/floatingToolbarNodeDisplay.spec.ts tests/floatingToolbarTemplateAudit.spec.ts \
     tests/mindMapRibbonChrome.spec.ts tests/useMindMapRibbonState.spec.ts \
     tests/toolbarLabelAbbreviation.spec.ts tests/toolbarLabelCollapse.spec.ts \
     tests/authBootstrapDedupe.spec.ts     tests/formatGalleryLanguageMenuLabel.spec.ts \

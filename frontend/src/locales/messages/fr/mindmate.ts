@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Affichage actuel du résultat {name}',
   'aiModel.hostPickBadgeTooltip': 'L’hôte modifie la version de ce modèle du diagramme (vue multi-modèles)',
   'aiModel.hostPickBadgeAria': 'L’hôte modifie avec {name}',
-  'autoComplete.conceptMapRealtime': 'Les cartes conceptuelles utilisent des suggestions de relation en temps réel ; créez des liens pour générer',
   'autoComplete.doubleBubbleNeedBothTopics': 'Veuillez remplir les sujets gauche et droit avant de générer',
   'autoComplete.doubleBubbleTopicPair': '{left} et {right}',
   'autoComplete.enterTopicFirst': 'Veuillez d’abord saisir le contenu du sujet',

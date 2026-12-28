@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Näytetään tällä hetkellä {name} tuloksia',
   'aiModel.hostPickBadgeTooltip': 'Asunnonomistaja muokkaa tämän mallin kuvitettua versiota (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'Asunnonomistaja käyttää {name} Muokkaa',
-  'autoComplete.conceptMapRealtime': 'Konseptikartta käyttää reaaliaikaisia ​​suhdeehdotuksia, luo suhteita luomalla linkkejä',
   'autoComplete.doubleBubbleNeedBothTopics': 'Täytä vasen ja oikea aihe ennen luomista',
   'autoComplete.doubleBubbleTopicPair': '{left} ja {right}',
   'autoComplete.enterTopicFirst': 'Kirjoita ensin aiheen sisältö',

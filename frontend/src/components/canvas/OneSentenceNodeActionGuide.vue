@@ -9,6 +9,7 @@ import { ChevronDown, ListTree } from '@lucide/vue'
 import { useLanguage } from '@/composables'
 import { formatKittyVoiceCommandLabel } from '@/composables/kitty/kittyVoiceCommandLabels'
 import { AI_CONTENT_LEVEL_IDS } from '@/config/aiContentLevels'
+import { buildConceptMapOneSentenceGuideRows } from '@/config/conceptMapOneSentenceSuggestions'
 import {
   VOICE_NUMBERING_STYLE_IDS,
   oneSentenceGuideRowsForDiagram,
@@ -37,8 +38,17 @@ const rootRef = ref<HTMLElement | null>(null)
 
 type GuideChip = { id: string; label: string; labelKey?: string; phrase: string }
 
-const rows = computed(() =>
-  oneSentenceGuideRowsForDiagram(diagramStore.type).map((row) => {
+const rows = computed(() => {
+  if (diagramStore.type === 'concept_map') {
+    return buildConceptMapOneSentenceGuideRows(diagramStore.data?.nodes, t).map((row) => ({
+      id: row.id,
+      label: row.label,
+      labelKey: row.labelKey,
+      example: row.pills[0]?.phrase ?? '',
+      pills: row.pills as GuideChip[],
+    }))
+  }
+  return oneSentenceGuideRowsForDiagram(diagramStore.type).map((row) => {
     const raw = formatKittyVoiceCommandLabel(row.action, undefined, (key, params) =>
       t(key, params ?? {})
     )
@@ -47,13 +57,14 @@ const rows = computed(() =>
     return {
       id: row.id,
       label: raw.replace(/[：:]\s*$/u, '').trim() || raw,
+      labelKey: undefined as string | undefined,
       example,
       pills: chips.length
         ? chips
         : [{ id: 'example', label: example, labelKey: row.exampleKey, phrase: example }],
     }
   })
-)
+})
 
 function chipsForRow(rowId: string): GuideChip[] {
   if (rowId === 'explain_node') {
@@ -238,7 +249,12 @@ onUnmounted(() => {
               class="min-w-0 truncate text-left text-xs text-slate-700 dark:text-slate-200"
               @click="onSelect(row.pills[0]?.phrase || row.example)"
             >
-              {{ row.label }}
+              <I18nText
+                v-if="row.labelKey"
+                :k="row.labelKey"
+                dense
+              />
+              <template v-else>{{ row.label }}</template>
             </button>
             <div class="flex max-w-[58%] shrink-0 flex-wrap items-center justify-end gap-1">
               <button

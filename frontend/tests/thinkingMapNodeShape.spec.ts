@@ -90,7 +90,7 @@ describe('thinking map node shape outline', () => {
     expect(defaultDisplayedNodeShape('flow_map', 'flowSubstep')).toBe('oval')
     expect(defaultDisplayedNodeShape('multi_flow_map', 'topic')).toBe('oval')
     expect(defaultDisplayedNodeShape('brace_map', 'brace')).toBe('oval')
-    expect(defaultDisplayedNodeShape('concept_map', 'concept')).toBe('oval')
+    expect(defaultDisplayedNodeShape('concept_map', 'concept')).toBe('rounded')
     expect(defaultDisplayedNodeShape('tree_map', 'topic')).toBe('oval')
     expect(defaultDisplayedNodeShape('tree_map', 'branch')).toBe('rounded')
     expect(defaultDisplayedNodeShape('bridge_map', 'branch')).toBeNull()

@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Зараз показано результат {name}',
   'aiModel.hostPickBadgeTooltip': 'Ведучий редагує цю версію діаграми цієї моделі (перегляд кількох моделей)',
   'aiModel.hostPickBadgeAria': 'Ведучий редагує за допомогою {name}',
-  'autoComplete.conceptMapRealtime': 'Концепт-карти використовують підказки зв\'язків у реальному часі; створіть зв\'язки для генерації',
   'autoComplete.doubleBubbleNeedBothTopics': 'Заповніть обидві теми — ліву та праву — перед генерацією',
   'autoComplete.doubleBubbleTopicPair': '{left} проти {right}',
   'autoComplete.enterTopicFirst': 'Спочатку введіть зміст теми',

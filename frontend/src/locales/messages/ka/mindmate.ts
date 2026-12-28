@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'ამჟამად ნაჩვენებია {name} შედეგები',
   'aiModel.hostPickBadgeTooltip': 'სახლის მფლობელი ამ მოდელის ილუსტრირებულ ვერსიას არედაქტირებს (Multiple Model View)',
   'aiModel.hostPickBadgeAria': 'სახლის მფლობელი იყენებს {name} რედაქტირებას',
-  'autoComplete.conceptMapRealtime': 'კონცეფციის რუკა იყენებს რეალურ დროში ურთიერთობის შემოთავაზებებს, გთხოვთ შექმნათ ურთიერთობები ბმულების შექმნით',
   'autoComplete.doubleBubbleNeedBothTopics': 'გენერირებამდე გთხოვთ შეავსოთ მარცხენა და მარჯვენა თემები',
   'autoComplete.doubleBubbleTopicPair': '{left} და {right}',
   'autoComplete.enterTopicFirst': 'გთხოვთ, ჯერ შეიყვანოთ თემატური შინაარსი',

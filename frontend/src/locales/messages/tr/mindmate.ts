@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Şu an {name} sonucu gösteriliyor',
   'aiModel.hostPickBadgeTooltip': 'Ev sahibi bu modelin diyagram sürümünü düzenliyor (çoklu model görünümü)',
   'aiModel.hostPickBadgeAria': 'Ev sahibi {name} kullanarak düzenliyor',
-  'autoComplete.conceptMapRealtime': 'Kavram haritaları gerçek zamanlı ilişki önerileri kullanır; oluşturmak için bağlantı kurun',
   'autoComplete.doubleBubbleNeedBothTopics': 'Oluşturmadan önce sol ve sağ konuları doldurun',
   'autoComplete.doubleBubbleTopicPair': '{left} ve {right}',
   'autoComplete.enterTopicFirst': 'Lütfen önce konu içeriğini girin',

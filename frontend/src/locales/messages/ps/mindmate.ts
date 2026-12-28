@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'اوس مهال د __MG__0__ پایلې ښیې',
   'aiModel.hostPickBadgeTooltip': 'د کور مالک د دې ماډل یوه انځور شوې نسخه ایډیټ کوي (د څو ماډل لید)',
   'aiModel.hostPickBadgeAria': 'د کور مالک د {name} ترمیم کاروي',
-  'autoComplete.conceptMapRealtime': 'د مفهوم نقشه د ریښتیني وخت اړیکو وړاندیزونه کاروي، مهرباني وکړئ د اړیکو په جوړولو سره اړیکې رامینځته کړئ',
   'autoComplete.doubleBubbleNeedBothTopics': 'مهرباني وکړئ د پیدا کولو دمخه کیڼ او ښي موضوعات ډک کړئ',
   'autoComplete.doubleBubbleTopicPair': '{left} او {right}',
   'autoComplete.enterTopicFirst': 'مهرباني وکړئ لومړی د موضوع مینځپانګه دننه کړئ',

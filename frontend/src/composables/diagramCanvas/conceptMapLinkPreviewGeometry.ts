@@ -4,6 +4,8 @@ export const TOPIC_NODE_WIDTH = 120
 export const TOPIC_NODE_HEIGHT = 50
 export const CONCEPT_NODE_WIDTH = 120
 export const CONCEPT_NODE_HEIGHT = 50
+export const LINKING_PHRASE_WIDTH = 80
+export const LINKING_PHRASE_HEIGHT = 28
 /** Mind map branch-move drop preview sizing (matches topic vs branch defaults). */
 export const BRANCH_MOVE_NODE_WIDTH = 120
 export const BRANCH_MOVE_NODE_HEIGHT = 50
@@ -17,9 +19,10 @@ export function getConceptNodeCenter(node: {
   type?: string
 }): { x: number; y: number } {
   const pos = node.position ?? { x: 0, y: 0 }
+  const isLinking = node.type === 'linking_phrase' || node.data?.nodeType === 'linking_phrase'
   const isTopic = node.data?.nodeType === 'topic' || node.type === 'topic' || node.type === 'center'
-  const w = isTopic ? TOPIC_NODE_WIDTH : CONCEPT_NODE_WIDTH
-  const h = isTopic ? TOPIC_NODE_HEIGHT : CONCEPT_NODE_HEIGHT
+  const w = isLinking ? LINKING_PHRASE_WIDTH : isTopic ? TOPIC_NODE_WIDTH : CONCEPT_NODE_WIDTH
+  const h = isLinking ? LINKING_PHRASE_HEIGHT : isTopic ? TOPIC_NODE_HEIGHT : CONCEPT_NODE_HEIGHT
   return { x: pos.x + w / 2, y: pos.y + h / 2 }
 }
 
@@ -67,9 +70,12 @@ export function getConceptNodeEdgePoint(
   targetPos: (typeof Position)[keyof typeof Position]
 ): { x: number; y: number } {
   const center = getConceptNodeCenter(node)
+  const isLinking = node.type === 'linking_phrase' || node.data?.nodeType === 'linking_phrase'
   const isTopic = node.data?.nodeType === 'topic' || node.type === 'topic' || node.type === 'center'
-  const halfW = (isTopic ? TOPIC_NODE_WIDTH : CONCEPT_NODE_WIDTH) / 2
-  const halfH = (isTopic ? TOPIC_NODE_HEIGHT : CONCEPT_NODE_HEIGHT) / 2
+  const halfW =
+    (isLinking ? LINKING_PHRASE_WIDTH : isTopic ? TOPIC_NODE_WIDTH : CONCEPT_NODE_WIDTH) / 2
+  const halfH =
+    (isLinking ? LINKING_PHRASE_HEIGHT : isTopic ? TOPIC_NODE_HEIGHT : CONCEPT_NODE_HEIGHT) / 2
   return getEdgePoint(center, targetPos, halfW, halfH)
 }
 

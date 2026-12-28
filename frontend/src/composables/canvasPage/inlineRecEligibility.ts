@@ -4,6 +4,7 @@ import { isBraceMapPartNode } from '@/utils/braceMapIdentity'
 import { isBridgeMapPairNode } from '@/utils/bridgeMapIdentity'
 import { isBubbleMapAttributeNode } from '@/utils/bubbleMapIdentity'
 import { isCircleMapContextNode } from '@/utils/circleMapIdentity'
+import { isConceptMapFocusNode, isConceptMapLinkingPhrase } from '@/utils/conceptMapPersist'
 import { getTopicRootConceptTargetId } from '@/utils/conceptMapTopicRootEdge'
 import { readDoubleBubbleRole } from '@/utils/doubleBubbleMapIdentity'
 import { isFlowMapStepNode, isFlowMapSubstepNode } from '@/utils/flowMapIdentity'
@@ -17,7 +18,7 @@ import { isTreeMapCategoryNode, isTreeMapLeafNode } from '@/utils/treeMapIdentit
  */
 export function isNodeEligibleForInlineRec(
   diagramType: string | null | undefined,
-  node: { id?: string; type?: string; data?: { nodeType?: string } },
+  node: { id?: string; type?: string; data?: { nodeType?: string; novakRole?: string } },
   connections?: Connection[] | null
 ): boolean {
   const dt = diagramType === 'mind_map' ? 'mindmap' : diagramType
@@ -56,7 +57,9 @@ export function isNodeEligibleForInlineRec(
       nid === 'root' ||
       d?.nodeType === 'topic' ||
       node.type === 'topic' ||
-      node.type === 'center'
+      node.type === 'center' ||
+      isConceptMapFocusNode(node) ||
+      isConceptMapLinkingPhrase(node)
     ) {
       return false
     }

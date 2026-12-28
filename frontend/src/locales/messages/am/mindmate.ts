@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'በአሁኑ ጊዜ {name} ውጤቶችን በማሳየት ላይ',
   'aiModel.hostPickBadgeTooltip': 'የቤቱ ባለቤት የዚህን ሞዴል ሥዕላዊ መግለጫ (ባለብዙ ሞዴል እይታ) አርትዖት እያደረገ ነው',
   'aiModel.hostPickBadgeAria': 'የቤት ባለቤት _MG_0__ አርትዕን እየተጠቀመ ነው።',
-  'autoComplete.conceptMapRealtime': 'የፅንሰ-ሀሳብ ካርታ የእውነተኛ ጊዜ የግንኙነት ጥቆማዎችን ይጠቀማል፣እባክዎ አገናኞችን በመፍጠር ግንኙነቶችን ይፍጠሩ',
   'autoComplete.doubleBubbleNeedBothTopics': 'እባኮትን ከማፍለቅዎ በፊት የግራ እና ቀኝ ርዕሶችን ይሙሉ',
   'autoComplete.doubleBubbleTopicPair': '_MG_0__ እና {right}',
   'autoComplete.enterTopicFirst': 'እባክዎ መጀመሪያ የርዕሱን ይዘት ያስገቡ',

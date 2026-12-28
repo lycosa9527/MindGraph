@@ -2,6 +2,7 @@
  * Diagram-specific node groups so WorkBuddy can tell slots apart by id.
  */
 import { useDiagramSession } from '@/composables/diagram/useDiagramSession'
+import { conceptMapRelationshipsFromCanvas } from '@/utils/conceptMapPersist'
 
 import type { WorkbuddyNodeRole, WorkbuddyNodeView } from './workbuddyCanvasNodeMeta'
 
@@ -140,15 +141,16 @@ export function workbuddyDiagramGroups(
     }
   }
   if (type === 'concept_map') {
+    const nodes = store.data?.nodes ?? []
     const connections = store.data?.connections ?? []
     return {
       topic: slim(views.find((view) => view.role === 'topic')),
       concepts: byRole(views, 'concept'),
-      relationships: connections.map((edge) => ({
-        id: edge.id,
-        from_id: edge.source,
-        to_id: edge.target,
-        label: edge.label ?? '',
+      linking_phrases: byRole(views, 'linking_phrase'),
+      relationships: conceptMapRelationshipsFromCanvas(nodes, connections).map((row) => ({
+        from_id: row.from_id,
+        to_id: row.to_id,
+        label: row.label,
       })),
     }
   }

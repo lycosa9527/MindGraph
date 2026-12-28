@@ -147,6 +147,16 @@ export function useNodeStylesSlice(ctx: DiagramContext) {
 
     nodes.forEach((node) => {
       if (node.type === 'boundary') return
+      if (node.type === 'linking_phrase') {
+        const nodeIndex = nodes.findIndex((n) => n.id === node.id)
+        if (nodeIndex !== -1 && nodes[nodeIndex].style?.backgroundColor) {
+          const nextStyle = { ...(nodes[nodeIndex].style || {}) }
+          delete nextStyle.backgroundColor
+          delete nextStyle.borderColor
+          nodes[nodeIndex] = { ...nodes[nodeIndex], style: nextStyle }
+        }
+        return
+      }
 
       const useTopic = isTopicNode(node)
       let branchColors: Partial<NodeStyle> | null = null
@@ -190,7 +200,14 @@ export function useNodeStylesSlice(ctx: DiagramContext) {
       }
     })
     const diagramType = data.value?.type
-    if (
+    if (diagramType === 'concept_map' && data.value?.connections) {
+      data.value.connections.forEach((conn) => {
+        conn.style = {
+          ...(conn.style || {}),
+          strokeColor: preset.borderColor,
+        }
+      })
+    } else if (
       isSessionMindMapV2VisualDesignActive(ctx.mindMapCanvasMode.value) &&
       data.value?.connections &&
       (diagramType === 'mindmap' || diagramType === 'mind_map')

@@ -14,9 +14,12 @@ export default {
   'canvas.web.noTasks': 'Generate or save a task to resume it here.',
   'canvas.web.saveTask': 'Save task',
   'canvas.web.saveCopy': 'Save as new task',
-  'canvas.web.tooLarge': 'This task exceeds 5 MB. Save the current version as a new task or download the page.',
-  'canvas.web.keepLatest': 'Save just the current version as a new task? The original task will stay unchanged.',
-  'canvas.web.interrupted': 'The last generation was interrupted. Your prompt and resources were restored. You can generate again.',
+  'canvas.web.tooLarge':
+    'This task exceeds 5 MB. Save the current version as a new task or download the page.',
+  'canvas.web.keepLatest':
+    'Save just the current version as a new task? The original task will stay unchanged.',
+  'canvas.web.interrupted':
+    'The last generation was interrupted. Your prompt and resources were restored. You can generate again.',
   'canvas.web.running': 'This task is still running. Try again shortly.',
   'canvas.web.deleteConflict': 'This task changed and was not deleted. Refresh the task list.',
   'canvas.web.retry': 'Retry save',
@@ -29,16 +32,19 @@ export default {
   'canvas.web.installed': 'Installed',
   'canvas.web.install': 'Download and install',
   'canvas.web.marketSearch': 'Search presentation, teaching and interactive skills',
-  'canvas.web.marketHint': 'Only your search terms go to Tencent SkillHub. Check the publisher and license before downloading.',
+  'canvas.web.marketHint':
+    'Only your search terms go to Tencent SkillHub. Check the publisher and license before downloading.',
   'canvas.web.marketError': 'Could not retrieve skills. Retry or import a local file.',
   'canvas.web.noMatches': 'No matching results',
-  'canvas.web.marketEmpty': 'SkillHub has no matching skill. Try searching ppt or guizang, or import a local SKILL.md or ZIP from Installed.',
+  'canvas.web.marketEmpty':
+    'SkillHub has no matching skill. Try searching ppt or guizang, or import a local SKILL.md or ZIP from Installed.',
   'canvas.web.limit': 'Choose up to three skills at a time.',
   'canvas.web.add': 'Add',
   'canvas.web.addDiagram': 'Add diagram',
   'canvas.web.attach': 'Attach resources',
   'canvas.web.textFiles': 'Text files (TXT, Markdown)',
-  'canvas.web.invalidResource': 'Choose a nonempty text file. Files and diagram outline must fit within 20,000 characters.',
+  'canvas.web.invalidResource':
+    'Choose a nonempty text file. Files and diagram outline must fit within 20,000 characters.',
   'canvas.web.resources': 'Resources',
   'canvas.web.outputs': 'Outputs',
   'canvas.web.viewOutputs': 'View all outputs ({n})',
@@ -54,10 +60,14 @@ export default {
   'canvas.web.lesson': 'Explain a concept',
   'canvas.web.quiz': 'Interactive quiz',
   'canvas.web.compare': 'Compare ideas',
-  'canvas.web.lessonPrompt': 'Create an interactive lesson with step-by-step highlights and speaker notes.',
-  'canvas.web.quizPrompt': 'Ask three questions. Give students time to think, then reveal each answer on click.',
-  'canvas.web.comparePrompt': 'Show the similarities and differences side by side, then summarize the main findings.',
-  'canvas.web.generationNotice': 'Generation sends the outline, selected resources and skill instructions to AI. The assistant may run skill scripts in an isolated sandbox and use installed connectors.',
+  'canvas.web.lessonPrompt':
+    'Create an interactive lesson with step-by-step highlights and speaker notes.',
+  'canvas.web.quizPrompt':
+    'Ask three questions. Give students time to think, then reveal each answer on click.',
+  'canvas.web.comparePrompt':
+    'Show the similarities and differences side by side, then summarize the main findings.',
+  'canvas.web.generationNotice':
+    'Generation sends the outline, selected resources and skill instructions to AI. The assistant may run skill scripts in an isolated sandbox and use installed connectors.',
   'canvas.web.use': 'Use',
   'canvas.web.noInstalled': 'Install a skill from the marketplace or import your own.',
   'canvas.web.parent': 'Based on version {n}',
@@ -69,11 +79,13 @@ export default {
   'canvas.web.manageSkills': 'Manage skills',
   'canvas.web.manageConnectors': 'Manage connectors',
   'canvas.web.importFile': 'Choose SKILL.md or ZIP',
-  'canvas.web.invalidSkill': 'Cannot read skill. Choose a Markdown file or a folder or ZIP containing SKILL.md.',
+  'canvas.web.invalidSkill':
+    'Cannot read skill. Choose a Markdown file or a folder or ZIP containing SKILL.md.',
   'canvas.web.style': 'Visual style',
   'canvas.web.draft': 'Diagram draft',
   'canvas.web.preview': 'Interactive preview',
-  'canvas.web.prompt': 'Describe a lesson or revision. For example: Ask three questions about this diagram and reveal each answer on click.',
+  'canvas.web.prompt':
+    'Describe a lesson or revision. For example: Ask three questions about this diagram and reveal each answer on click.',
   'canvas.web.generate': 'Generate page',
   'canvas.web.revise': 'Revise page',
   'canvas.web.building': 'Building the interactive page…',
@@ -86,27 +98,35 @@ export default {
   'canvas.web.agent.list_skill_files': 'Listed the skill files',
   'canvas.web.agent.run_skill_script': 'Ran the skill script in an isolated sandbox',
   'canvas.web.agent.read_skill_file': 'Read the isolated skill file',
-  'canvas.web.agent.skill_install_unavailable': 'Skill packages could not be installed. Used the skill notes instead.',
+  'canvas.web.agent.skill_install_unavailable':
+    'Skill packages could not be installed. Used the skill notes instead.',
   'canvas.web.agent.connector_tool': 'Called a connector',
   'canvas.web.connectors': 'Connectors',
-  'canvas.web.connectorHint': 'A connector is an MCP server. It is stored in your account space and can be called while a page is generated. Tokens are write-only.',
+  'canvas.web.connectorHint':
+    'A connector is an MCP server. It is stored in your account space and can be called while a page is generated. Tokens are write-only.',
   'canvas.web.addConnector': 'Add connector',
   'canvas.web.connectorName': 'Name',
   'canvas.web.connectorUrl': 'HTTPS MCP URL',
   'canvas.web.connectorToken': 'Access token (optional)',
   'canvas.web.connectorInvalid': 'Could not save the connector. Use a public HTTPS MCP URL.',
-  'canvas.web.noConnectors': 'No connectors yet. After you add one, the teaching assistant can call its tools.',
+  'canvas.web.noConnectors':
+    'No connectors yet. After you add one, the teaching assistant can call its tools.',
   'canvas.web.removeConnector': 'Remove connector',
   'canvas.web.connectorMarket': 'Connector marketplace',
   'canvas.web.connectorMarketSearch': 'Search MCP connectors',
-  'canvas.web.connectorCatalogNotice': 'Search terms are sent to the ModelScope MCP marketplace. Check the publisher and URL before installing.',
-  'canvas.web.connectorMarketError': 'Could not retrieve connectors. Retry or upload a local JSON file.',
-  'canvas.web.connectorMarketEmpty': 'No installable remote connector matched. Try another keyword, or upload a JSON file.',
+  'canvas.web.connectorCatalogNotice':
+    'Search terms are sent to the ModelScope MCP marketplace. Check the publisher and URL before installing.',
+  'canvas.web.connectorMarketError':
+    'Could not retrieve connectors. Retry or upload a local JSON file.',
+  'canvas.web.connectorMarketEmpty':
+    'No installable remote connector matched. Try another keyword, or upload a JSON file.',
   'canvas.web.connectorUpload': 'Upload connector JSON',
-  'canvas.web.connectorUploadInvalid': 'Cannot read the connector. Upload JSON with a name and a public HTTPS MCP URL.',
+  'canvas.web.connectorUploadInvalid':
+    'Cannot read the connector. Upload JSON with a name and a public HTTPS MCP URL.',
   'canvas.web.connectorInstalled': 'Installed',
   'canvas.web.skillEnvTitle': 'Skill keys required',
-  'canvas.web.skillEnvHint': 'This skill needs the following variables to continue. Saved values are encrypted in your account space and reused next time.',
+  'canvas.web.skillEnvHint':
+    'This skill needs the following variables to continue. Saved values are encrypted in your account space and reused next time.',
   'canvas.web.skillEnvSave': 'Save and continue',
   'canvas.web.agent.consulting': 'Asking MindMate for teaching advice…',
   'canvas.web.agent.installing': 'Preparing the skill in an isolated sandbox…',
@@ -114,7 +134,8 @@ export default {
   'canvas.web.agent.planned': 'Planned {total} pages. Building them one by one…',
   'canvas.web.agent.page': 'Building page {n} of {total}…',
   'canvas.web.agent.consult_mindmate': 'Received teaching advice from MindMate',
-  'canvas.web.agent.mindmate_unavailable': 'MindMate was unavailable. Used your original materials instead.',
+  'canvas.web.agent.mindmate_unavailable':
+    'MindMate was unavailable. Used your original materials instead.',
   'canvas.web.agent.building': 'Creating your interactive page…',
   'canvas.web.agent.revising': 'Revising the current page…',
   'canvas.web.agent.retrying': 'The page was incomplete. Trying again…',
@@ -122,17 +143,22 @@ export default {
   'canvas.web.agent.stopped': 'Generation stopped. Your prompt is still here.',
   'canvas.web.pageVersion': 'Version {n}',
   'canvas.web.pageHint': 'You can use this page directly in the preview.',
-  'canvas.web.failed': 'Generation failed. Try again later. Your current preview is still available.',
+  'canvas.web.failed':
+    'Generation failed. Try again later. Your current preview is still available.',
   'canvas.web.version': 'Version {n} · {count} slides',
-  'canvas.web.hint': 'Click a topic or use the arrow keys. The exported page also lets you switch to the original interactive diagram.',
+  'canvas.web.hint':
+    'Click a topic or use the arrow keys. The exported page also lets you switch to the original interactive diagram.',
   'canvas.web.download': 'Download HTML',
   'canvas.web.save': 'Save to library',
   'canvas.web.saved': 'Saved to My library → Interactive pages',
-  'canvas.web.askSave': 'Save this version to My library → Interactive pages? Anyone with the link can open it for 24 hours by default.',
+  'canvas.web.askSave':
+    'Save this version to My library → Interactive pages? Anyone with the link can open it for 24 hours by default.',
   'canvas.web.notNow': 'Not now',
   'canvas.web.needPage': 'Generate or select an interactive page before saving it to your library.',
-  'canvas.web.libraryUnavailable': 'Saving interactive pages is unavailable. You can still download the HTML.',
-  'canvas.web.exportFailed': 'Cannot package this page. Check your connection and the teacher canvas template.',
+  'canvas.web.libraryUnavailable':
+    'Saving interactive pages is unavailable. You can still download the HTML.',
+  'canvas.web.exportFailed':
+    'Cannot package this page. Check your connection and the teacher canvas template.',
   'canvas.web.reveal': 'Reveal next',
   'canvas.web.notes': 'Speaker notes',
   'canvas.web.diagram': 'Open diagram',
@@ -153,8 +179,10 @@ export default {
   'canvas.export.svgError': 'SVG export failed, please try again',
   'canvas.export.svgSuccess': 'SVG exported successfully',
   'canvas.export.unknownFormat': 'Unknown export format: {format}',
-  'canvas.export.checkBrowserDownloads': 'The file download has started. Open the browser downloads list to find it.',
-  'canvas.export.checkMobileDownloads': 'The file download has started. Check the browser downloads or the Files app.',
+  'canvas.export.checkBrowserDownloads':
+    'The file download has started. Open the browser downloads list to find it.',
+  'canvas.export.checkMobileDownloads':
+    'The file download has started. Check the browser downloads or the Files app.',
   'canvas.export.checkShareSheet': 'The file was shared. If you saved it, check Photos or Files.',
   'canvas.exportOptions.answerExclude': 'Without answers',
   'canvas.exportOptions.answerInclude': 'With answers',
@@ -166,8 +194,10 @@ export default {
   'canvas.exportOptions.layoutLandscape': 'Horizontal',
   'canvas.exportOptions.layoutPortrait': 'Vertical',
   'canvas.worksheetText.cancel': 'Cancel',
-  'canvas.worksheetText.defaultInstruction': 'Fill in the blanks with the matching content to complete the diagram structure.',
-  'canvas.worksheetText.dragDiagramHint': 'Drag to move, drag corners to resize, drag the edge bars to crop, or align left, center, and right',
+  'canvas.worksheetText.defaultInstruction':
+    'Fill in the blanks with the matching content to complete the diagram structure.',
+  'canvas.worksheetText.dragDiagramHint':
+    'Drag to move, drag corners to resize, drag the edge bars to crop, or align left, center, and right',
   'canvas.worksheetText.alignGroup': 'Align diagram',
   'canvas.worksheetText.alignLeft': 'Align left',
   'canvas.worksheetText.alignRight': 'Align right',
@@ -175,8 +205,10 @@ export default {
   'canvas.worksheetText.sheetQrHint': 'Show a QR code at the bottom right of the sheet',
   'canvas.worksheetText.sheetQrFailed': 'Could not create the QR code. Please try again.',
   'canvas.worksheetText.classPersonal': 'Class set',
-  'canvas.worksheetText.classPersonalHint': 'Export one page per student, each with a numbered QR code',
-  'canvas.worksheetText.classPersonalFailed': 'Could not create the class sheets. Please try again.',
+  'canvas.worksheetText.classPersonalHint':
+    'Export one page per student, each with a numbered QR code',
+  'canvas.worksheetText.classPersonalFailed':
+    'Could not create the class sheets. Please try again.',
   'canvas.worksheetText.classPersonalEmpty': 'This class has no students',
   'canvas.worksheetText.classPersonalNone': 'There is no class to export',
   'canvas.worksheetText.centerDiagram': 'Center',
@@ -190,14 +222,17 @@ export default {
   'canvas.worksheetText.hide': 'Hide',
   'canvas.worksheetText.instructionLabel': 'Instructions',
   'canvas.worksheetText.instructionPrefix': 'Task:',
-  'canvas.worksheetText.modalHint': 'Export PDF for printing. Export document for editable name/class fields; the diagram stays an image.',
-  'canvas.worksheetText.headerCaptureFailed': 'Could not render the worksheet header; exported PDF without it.',
+  'canvas.worksheetText.modalHint':
+    'Export PDF for printing. Export document for editable name/class fields; the diagram stays an image.',
+  'canvas.worksheetText.headerCaptureFailed':
+    'Could not render the worksheet header; exported PDF without it.',
   'canvas.worksheetText.modalTitle': 'Export as document',
   'canvas.worksheetText.learningSheetMode': 'Learning sheet mode',
   'canvas.worksheetText.learningSheetModeOn': 'On',
   'canvas.worksheetText.learningSheetModeOff': 'Off',
   'canvas.worksheetText.learningSheetPanelTitle': 'Learning sheet header',
-  'canvas.worksheetText.learningSheetPanelHint': 'These options apply only in learning sheet mode and print above the diagram.',
+  'canvas.worksheetText.learningSheetPanelHint':
+    'These options apply only in learning sheet mode and print above the diagram.',
   'canvas.worksheetText.exportSettings': 'Export options',
   'canvas.worksheetText.previewDiagram': 'Diagram',
   'canvas.worksheetText.previewEmpty': 'Turn on fields to preview the learning sheet header.',
@@ -232,18 +267,30 @@ export default {
   'canvas.worksheetText.compareLayoutVertical': 'Stacked',
   'canvas.worksheetText.compareSourceCurrent': 'Current canvas',
   'canvas.worksheetText.compareSnapshotOption': 'Version {n} · {when}',
-  'canvas.worksheetText.compareSourcesHint': 'You can pick the current canvas; model results and history versions appear when available.',
-  'canvas.worksheetText.compareCaptureFailed': 'Could not build the compare worksheet. Please try again.',
+  'canvas.worksheetText.compareSourcesHint':
+    'You can pick the current canvas; model results and history versions appear when available.',
+  'canvas.worksheetText.compareCaptureFailed':
+    'Could not build the compare worksheet. Please try again.',
   'canvas.worksheetText.compareNeedTwo': 'Choose a source for both the left and right diagrams.',
-  'canvas.import.invalidFile': 'Invalid diagram file. Choose a MindGraph .mg, CmapTools .cmap, XMind .xmind, MindManager .mmap or .xmmap, iMindMap .imx, FreeMind .mm, or EdrawMind .emmx file.',
+  'canvas.import.invalidFile':
+    'Invalid diagram file. Choose a MindGraph .mg, CmapTools .cmap, XMind .xmind, MindManager .mmap or .xmmap, iMindMap .imx, FreeMind .mm, or EdrawMind .emmx file.',
   'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
+  'canvas.import.conceptMapMgOnOtherType':
+    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Failed to parse diagram file, please try again',
-  'canvas.import.cmapHeuristicSemantics': 'This CmapTools file used text-order fallback for links—verify relationships against your original map.',
-  'canvas.import.cmapConnectionFallback': 'Relationships were reconstructed from IHMC graphical connections rather than proposition objects.',
-  'canvas.import.cmapEmptyLayout': 'Imported map has no recovered node coordinates; layout was regenerated.',
-  'canvas.import.cmapLayoutLabelCollision': 'Duplicate concept labels overlap in layout anchors; some imported positions may be wrong.',
-  'canvas.import.cmapLayoutFailed': 'Layout extraction hit a parse error—positions were regenerated.',
-  'canvas.reset.confirmBody': 'Are you sure? All current content will be lost, including the diagram and AI brainstorm. This cannot be undone.',
+  'canvas.import.cmapHeuristicSemantics':
+    'This CmapTools file used text-order fallback for links—verify relationships against your original map.',
+  'canvas.import.cmapConnectionFallback':
+    'Relationships were reconstructed from IHMC graphical connections rather than proposition objects.',
+  'canvas.import.cmapEmptyLayout':
+    'Imported map has no recovered node coordinates; layout was regenerated.',
+  'canvas.import.cmapLayoutLabelCollision':
+    'Duplicate concept labels overlap in layout anchors; some imported positions may be wrong.',
+  'canvas.import.cmapLayoutFailed':
+    'Layout extraction hit a parse error—positions were regenerated.',
+  'canvas.reset.confirmBody':
+    'Are you sure? All current content will be lost, including the diagram and AI brainstorm. This cannot be undone.',
   'canvas.reset.confirmButton': 'Reset',
   'canvas.reset.confirmTitle': 'Reset to Default',
   'canvas.reset.warnSelectType': 'Cannot reset: select a diagram type first',
@@ -255,13 +302,16 @@ export default {
   'canvas.shortcutGuide.addSibling': 'Add sibling',
   'canvas.shortcutGuide.addSiblingDesc': 'Quickly insert a sibling next to the selected node.',
   'canvas.shortcutGuide.editText': 'Edit text',
-  'canvas.shortcutGuide.editTextDesc': 'Open inline editing in place; Enter or blur saves and recalculates size instantly.',
+  'canvas.shortcutGuide.editTextDesc':
+    'Open inline editing in place; Enter or blur saves and recalculates size instantly.',
   'canvas.shortcutGuide.doubleClick': 'Double-click to edit',
   'canvas.shortcutGuide.deleteNode': 'Delete node',
-  'canvas.shortcutGuide.deleteNodeDesc': 'Remove the selected node and its branches (root node is protected).',
+  'canvas.shortcutGuide.deleteNodeDesc':
+    'Remove the selected node and its branches (root node is protected).',
   'canvas.shortcutGuide.arrowNav': 'Arrow keys',
   'canvas.shortcutGuide.selectNav': 'Navigate',
-  'canvas.shortcutGuide.arrowNavDesc': 'Euclidean navigation: arrow keys jump to the nearest node by physical 2D position on the canvas, for seamless desktop-like movement in any layout.',
+  'canvas.shortcutGuide.arrowNavDesc':
+    'Euclidean navigation: arrow keys jump to the nearest node by physical 2D position on the canvas, for seamless desktop-like movement in any layout.',
   'canvas.shortcutGuide.cancel': 'Clear selection / edit',
   'canvas.shortcutGuide.cancelDesc': 'Cancel selection or editing.',
   'canvas.shortcutGuide.undo': 'Undo',
@@ -271,7 +321,8 @@ export default {
   'canvas.shortcutGuide.learningSheetAnswers': 'Show/hide learning sheet answers',
   'canvas.shortcutGuide.recalcLayout': 'Recalculate layout',
   'canvas.shortcutGuide.multiSelect': 'Multi-select',
-  'canvas.shortcutGuide.multiSelectDesc': 'Drag on empty space to box-select nodes. Mouse and tablet / board hold Ctrl so slash stays free. Laptop and mobile box-select with a plain drag.',
+  'canvas.shortcutGuide.multiSelectDesc':
+    'Drag on empty space to box-select nodes. Mouse and tablet / board hold Ctrl so slash stays free. Laptop and mobile box-select with a plain drag.',
   'canvas.shortcutGuide.multiSelectHint': 'Drag to select (Ctrl)',
   'canvas.shortcutGuide.multiSelectHintLaptop': 'Drag to select',
   'canvas.shortcutGuide.canvasPan': 'Pan canvas',
@@ -332,16 +383,21 @@ export default {
   'canvas.share.button': 'Share',
   'canvas.optimize.button': 'Optimize',
   'canvas.optimize.title': 'One-click optimize',
-  'canvas.optimize.lead': 'Revise this diagram from its current content. Choose how tightly the rewrite should stay on the original map.',
+  'canvas.optimize.lead':
+    'Revise this diagram from its current content. Choose how tightly the rewrite should stay on the original map.',
   'canvas.optimize.policy.structure': 'Tidy structure',
-  'canvas.optimize.policy.structureDesc': 'Only reorder and group within the same level. Do not rewrite, add, delete, or merge nodes.',
+  'canvas.optimize.policy.structureDesc':
+    'Only reorder and group within the same level. Do not rewrite, add, delete, or merge nodes.',
   'canvas.optimize.policy.content': 'Tighten wording',
-  'canvas.optimize.policy.contentDesc': 'Only dedupe, merge, compress, reorder, and shorten existing sentences. Do not add knowledge.',
+  'canvas.optimize.policy.contentDesc':
+    'Only dedupe, merge, compress, reorder, and shorten existing sentences. Do not add knowledge.',
   'canvas.optimize.constraintsTitle': 'Limits',
   'canvas.optimize.constraint.theme': 'Lock topic scope: keep the root and first-level wording',
   'canvas.optimize.constraint.framework': 'Lock the original frame: keep depth and trunk count',
-  'canvas.optimize.constraint.existingNodes': 'Lock original nodes: no add or delete, only rewrite wording',
-  'canvas.optimize.constraint.knowledge': 'Lock knowledge: do not add facts, data, or examples missing from the map',
+  'canvas.optimize.constraint.existingNodes':
+    'Lock original nodes: no add or delete, only rewrite wording',
+  'canvas.optimize.constraint.knowledge':
+    'Lock knowledge: do not add facts, data, or examples missing from the map',
   'canvas.optimize.confirm': 'Optimize',
   'canvas.optimize.running': 'Optimizing…',
   'canvas.optimize.applied': 'Diagram optimized. Undo restores the previous map.',
@@ -401,11 +457,15 @@ export default {
   'canvas.toolbar.importHanddrawnTooLarge': 'File is too large. Maximum size is 10MB.',
   'canvas.toolbar.importHanddrawnProgress': 'Recognizing hand-drawn map…',
   'canvas.toolbar.importHanddrawnSuccess': 'Imported onto the canvas',
-  'canvas.toolbar.importHanddrawnNotDetected': 'No diagram detected. Try a clearer structural photo.',
-  'canvas.toolbar.importHanddrawnFailed': 'Could not recognize the hand-drawn map. Please try again.',
-  'canvas.toolbar.importHanddrawnApiUnauthorized': 'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
+  'canvas.toolbar.importHanddrawnNotDetected':
+    'No diagram detected. Try a clearer structural photo.',
+  'canvas.toolbar.importHanddrawnFailed':
+    'Could not recognize the hand-drawn map. Please try again.',
+  'canvas.toolbar.importHanddrawnApiUnauthorized':
+    'Vision API unauthorized: check that QWEN_API_KEY in .env is a valid DashScope key',
   'canvas.toolbar.importHanddrawnManualTitle': 'Manual confirm',
-  'canvas.toolbar.importHanddrawnManualHint': 'Check the diagram type and the node text, then import onto the canvas.',
+  'canvas.toolbar.importHanddrawnManualHint':
+    'Check the diagram type and the node text, then import onto the canvas.',
   'canvas.toolbar.importHanddrawnManualType': 'Diagram type',
   'canvas.toolbar.importHanddrawnManualImport': 'Import to canvas',
   'canvas.toolbar.importHanddrawnManualEmpty': 'Keep a title and at least one node.',
@@ -424,7 +484,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldCauses': 'Causes',
   'canvas.toolbar.importHanddrawnFieldEffects': 'Effects',
   'canvas.toolbar.importHanddrawnFieldOutline': 'Branches',
-  'canvas.toolbar.importHanddrawnOutlineHint': 'One node per line. Two leading spaces mean the next level.',
+  'canvas.toolbar.importHanddrawnOutlineHint':
+    'One node per line. Two leading spaces mean the next level.',
   'canvas.toolbar.importHanddrawnFieldStep': 'Step',
   'canvas.toolbar.importHanddrawnFieldSubsteps': 'Substeps',
   'canvas.toolbar.importHanddrawnAddStep': 'Add step',
@@ -433,7 +494,8 @@ export default {
   'canvas.toolbar.importHanddrawnFieldPairs': 'Analogy pairs',
   'canvas.toolbar.importHanddrawnPairsHint': 'One pair per line: left | right.',
   'canvas.toolbar.importHanddrawnFieldRelationships': 'Relationships',
-  'canvas.toolbar.importHanddrawnRelationshipsHint': 'One relationship per line: from | label | to.',
+  'canvas.toolbar.importHanddrawnRelationshipsHint':
+    'One relationship per line: from | label | to.',
   'canvas.toolbar.importSuccess': 'Diagram imported successfully',
   'canvas.toolbar.flowStructureApplied': 'Structure mode updated',
   'canvas.toolbar.flowStructureVertical': 'Vertical layout',
@@ -513,14 +575,17 @@ export default {
   'canvas.toolbar.aiGenerateShort': 'AI Generate',
   'canvas.toolbar.aiGenerateTooltip': 'Generate from central topic',
   'canvas.toolbar.personalKnowledge': 'Personal knowledge',
-  'canvas.toolbar.personalKnowledgeTooltip': 'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
-  'canvas.knowledge.emptyIgnored': 'An empty folder, or a folder whose files are not finished, is not used for generation.',
+  'canvas.toolbar.personalKnowledgeTooltip':
+    'Choose one personal knowledge folder for this diagram. A new diagram starts with none.',
+  'canvas.knowledge.emptyIgnored':
+    'An empty folder, or a folder whose files are not finished, is not used for generation.',
   'canvas.toolbar.aiGenerating': 'Generating…',
   'canvas.toolbar.professionalContent.label': 'Audience level',
   'canvas.toolbar.professionalContent.tooltip': 'Choose AI content audience difficulty',
   'canvas.toolbar.professionalContent.panelTitle': 'Desired AI content expertise level',
   'canvas.toolbar.professionalContent.guideTitle': 'Choose an audience level',
-  'canvas.toolbar.professionalContent.guideBody': 'Pick a school stage or audience here. AI generate and chat edits will match that difficulty. After you choose, this control shrinks to a level tag.',
+  'canvas.toolbar.professionalContent.guideBody':
+    'Pick a school stage or audience here. AI generate and chat edits will match that difficulty. After you choose, this control shrinks to a level tag.',
   'canvas.toolbar.professionalContent.guideAction': 'Choose',
   'canvas.toolbar.professionalContent.guideDismiss': 'Got it',
   'canvas.toolbar.professionalContent.level.general.title': 'General',
@@ -537,10 +602,14 @@ export default {
   'canvas.toolbar.professionalContent.level.adult.description': 'Practical',
   'canvas.toolbar.professionalContent.level.expert.title': 'Expert',
   'canvas.toolbar.professionalContent.level.expert.description': 'Deep & concise',
-  'canvas.toolbar.professionalContent.notify.preference': 'Later AI generation will better match the “{level}” audience',
-  'canvas.toolbar.professionalContent.notify.preferenceGeneral': 'Later AI generation will use the General style with no extra difficulty constraint',
-  'canvas.toolbar.professionalContent.notify.afterGenerated': 'Current content is at “{current}” level; later help will follow “{next}”',
-  'canvas.toolbar.professionalContent.audienceLine': 'Audience: {level} (from bottom “Audience level”)',
+  'canvas.toolbar.professionalContent.notify.preference':
+    'Later AI generation will better match the “{level}” audience',
+  'canvas.toolbar.professionalContent.notify.preferenceGeneral':
+    'Later AI generation will use the General style with no extra difficulty constraint',
+  'canvas.toolbar.professionalContent.notify.afterGenerated':
+    'Current content is at “{current}” level; later help will follow “{next}”',
+  'canvas.toolbar.professionalContent.audienceLine':
+    'Audience: {level} (from bottom “Audience level”)',
   'canvas.toolbar.educationStage': 'Audience',
   'canvas.toolbar.educationStageTooltip': 'Choose audience level for AI generation',
   'canvas.toolbar.educationStageClear': 'General',
@@ -568,14 +637,16 @@ export default {
   'canvas.toolbar.cannotDeleteTopicGeneric': 'Cannot delete topic node',
   'canvas.toolbar.keepOneDifference': 'Keep at least one difference',
   'canvas.toolbar.keepOneSimilarity': 'Keep at least one similarity',
-  'canvas.toolbar.keepOneSimilarityAndDifference': 'Keep at least one similarity and one difference',
+  'canvas.toolbar.keepOneSimilarityAndDifference':
+    'Keep at least one similarity and one difference',
   'canvas.toolbar.cannotGenerate': 'Cannot generate',
   'canvas.toolbar.causeAdded': 'Cause node added',
   'canvas.toolbar.childAdded': 'Child added',
-  'canvas.toolbar.collabAiBlocked': 'Only the diagram owner can use AI generation during collaboration',
-  'canvas.toolbar.collabGuestFeatureBlocked': 'This feature is not available while you join as a collaboration guest.',
+  'canvas.toolbar.collabAiBlocked':
+    'Only the diagram owner can use AI generation during collaboration',
+  'canvas.toolbar.collabGuestFeatureBlocked':
+    'This feature is not available while you join as a collaboration guest.',
   'canvas.toolbar.colorLabel': 'Color',
-  'canvas.toolbar.conceptGeneration': 'Concept Generation',
   'canvas.toolbar.conceptMapModesDev': 'Concept map modes are in development',
   'canvas.toolbar.createDiagramFirst': 'Please create a diagram first',
   'canvas.toolbar.deleteAnalogyPairHistory': 'Delete Analogy Pair',
@@ -594,11 +665,13 @@ export default {
   'canvas.toolbar.exit': 'Exit',
   'canvas.toolbar.exitFullscreen': 'Exit Fullscreen',
   'canvas.toolbar.highlighter': 'Highlighter',
-  'canvas.toolbar.highlighterTooltip': 'Draw on the canvas like a highlighter; cleared when you exit presentation',
+  'canvas.toolbar.highlighterTooltip':
+    'Draw on the canvas like a highlighter; cleared when you exit presentation',
   'canvas.toolbar.highlighterChooseColor': 'Highlighter color',
   'canvas.toolbar.highlighterPaletteAria': 'Choose highlighter color',
   'canvas.toolbar.insertEquation': 'Insert equation',
-  'canvas.toolbar.insertEquationTooltip': 'Insert inline math ($...$) at the caret, or append to the selected node if not editing',
+  'canvas.toolbar.insertEquationTooltip':
+    'Insert inline math ($...$) at the caret, or append to the selected node if not editing',
   'canvas.toolbar.insertEquationSelectNode': 'Select a node first',
   'canvas.toolbar.insertEquationDialogTitle': 'Insert equation',
   'canvas.toolbar.insertEquationLoading': 'Loading math editor…',
@@ -632,7 +705,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqMidpoint': 'Midpoint',
   'canvas.toolbar.mathKeyboardEqYmxb': 'y=mx+b',
   'canvas.toolbar.mathKeyboardEqYQuad': 'y=ax²+bx+c',
-  'canvas.toolbar.mathKeyboardEqAbsX': '{\'|\'}x{\'|\'}',
+  'canvas.toolbar.mathKeyboardEqAbsX': "{'|'}x{'|'}",
   'canvas.toolbar.mathKeyboardEqCircleArea': 'A=πr²',
   'canvas.toolbar.mathKeyboardEqCircleCircum': 'C=2πr',
   'canvas.toolbar.mathKeyboardEqTriHalfBh': 'A=½bh',
@@ -653,7 +726,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Law of sines',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'cos(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'sin(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
+  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Double angle',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Arithmetic aₙ',
@@ -737,7 +810,8 @@ export default {
   'canvas.classroomRemote.topicsReset': 'Restore defaults',
   'canvas.classroomRemote.topicsTitle': 'Preloaded topics',
   'canvas.presentation.learningSheetConfirmTitle': 'Start presentation?',
-  'canvas.presentation.learningSheetConfirmBody': 'You are still editing the learning sheet. Starting presentation will end blank editing; existing blanks will be kept. Continue?',
+  'canvas.presentation.learningSheetConfirmBody':
+    'You are still editing the learning sheet. Starting presentation will end blank editing; existing blanks will be kept. Continue?',
   'canvas.presentation.learningSheetConfirmProceed': 'Start presentation',
   'canvas.presentationContextMenu.laserPointer': 'Laser pointer',
   'canvas.presentationContextMenu.spotlight': 'Spotlight',
@@ -797,7 +871,8 @@ export default {
   'canvas.subgraphPreview.enterNodeTextFirst': 'Enter valid topic text for this node first',
   'canvas.subgraphPreview.topicNodeNotSupported': 'Select a branch node to generate a sub-graph',
   'canvas.subgraphPreview.historyLabel': 'AI subgraph',
-  'canvas.toolbar.formatBrushActivated': 'Style copied — click a node to apply once. Double-click Format Painter to apply continuously (Esc or click empty canvas to cancel)',
+  'canvas.toolbar.formatBrushActivated':
+    'Style copied — click a node to apply once. Double-click Format Painter to apply continuously (Esc or click empty canvas to cancel)',
   'canvas.toolbar.formatBrushApplied': 'Format applied to {count} node(s)',
   'canvas.toolbar.formatBrushApplyFailed': 'Could not apply format to the selected node(s)',
   'canvas.toolbar.formatBrushCancelled': 'Format painter cancelled',
@@ -812,11 +887,13 @@ export default {
   'canvas.toolbar.moreAppLearningSheet': 'Learning sheet',
   'canvas.toolbar.moreAppLearningSheetDesc': 'Random blanks for study and review',
   'canvas.toolbar.moreAppWaterfall': 'AI Brainstorm',
-  'canvas.toolbar.moreAppWaterfallDesc': 'Select across batch nodes; make divergent and convergent thinking visible',
+  'canvas.toolbar.moreAppWaterfallDesc':
+    'Select across batch nodes; make divergent and convergent thinking visible',
   'canvas.toolbar.moreAppSnapshot': 'Snapshot',
   'canvas.toolbar.moreAppSnapshotDesc': 'Save a version of this diagram (max 10)',
   'canvas.toolbar.moreAppTranslateLabel': 'Translate',
-  'canvas.toolbar.moreAppTranslateLabelDesc': 'Translate all node and connection labels to your current interface language using AI',
+  'canvas.toolbar.moreAppTranslateLabelDesc':
+    'Translate all node and connection labels to your current interface language using AI',
   'canvas.toolbar.translateLabelTitle': 'Translate diagram',
   'canvas.toolbar.translateLabelSource': 'Labels to translate ({count})',
   'canvas.toolbar.translateLabelTargetLanguage': 'Target language',
@@ -828,23 +905,31 @@ export default {
   'canvas.toolbar.translateLabelAndMore': '{n} more not shown…',
   'canvas.toolbar.translateLabelInProgress': 'Translating diagram…',
   'canvas.toolbar.translateLabelBannerTitle': 'Translating diagram',
-  'canvas.toolbar.translateLabelFallbackEnInfo': 'Your interface language is not available as a translation target yet. Labels will be translated to English.',
+  'canvas.toolbar.translateLabelFallbackEnInfo':
+    'Your interface language is not available as a translation target yet. Labels will be translated to English.',
   'canvas.toolbar.translateLabelFailed': 'Translation failed. Please try again.',
   'canvas.toolbar.translateLabelDone': 'Diagram translated',
   'canvas.toolbar.moreAppVirtualKeyboard': 'Virtual Keyboard',
-  'canvas.toolbar.moreAppVirtualKeyboardDesc': 'English on-screen keyboard. Use System IME for Chinese and other input methods.',
+  'canvas.toolbar.moreAppVirtualKeyboardDesc':
+    'English on-screen keyboard. Use System IME for Chinese and other input methods.',
   'canvas.toolbar.virtualKeyboardClose': 'Close keyboard',
-  'canvas.toolbar.virtualKeyboardFocusHint': 'Select a node and type to replace its text, or double-click a label to edit',
+  'canvas.toolbar.virtualKeyboardFocusHint':
+    'Select a node and type to replace its text, or double-click a label to edit',
   'canvas.toolbar.virtualKeyboardIme': 'System IME',
-  'canvas.toolbar.virtualKeyboardImeHint': 'Type with your physical or system keyboard. Candidate suggestions come from your IME.',
+  'canvas.toolbar.virtualKeyboardImeHint':
+    'Type with your physical or system keyboard. Candidate suggestions come from your IME.',
   'canvas.toolbar.snapshotSaveFirst': 'Please save the diagram first before taking a snapshot',
   'canvas.toolbar.snapshotTaken': 'Snapshot {n} saved',
   'canvas.toolbar.snapshotFailed': 'Failed to save snapshot, please try again',
-  'canvas.toolbar.snapshotTooLarge': 'Snapshot is too large (max {max} KB). Reduce diagram content and try again.',
+  'canvas.toolbar.snapshotTooLarge':
+    'Snapshot is too large (max {max} KB). Reduce diagram content and try again.',
   'canvas.toolbar.snapshotRateLimited': 'Too many snapshot actions. Wait a moment and try again.',
-  'canvas.toolbar.snapshotDiagramNotFound': 'Diagram not found. Reload the page or open it from your library.',
-  'canvas.library.diagramNotFound': 'Diagram not found. It may have been deleted. Open another diagram from your library.',
-  'canvas.library.saveBeforeSwitchFailed': 'Could not save the current diagram before switching. Stay here and try again.',
+  'canvas.toolbar.snapshotDiagramNotFound':
+    'Diagram not found. Reload the page or open it from your library.',
+  'canvas.library.diagramNotFound':
+    'Diagram not found. It may have been deleted. Open another diagram from your library.',
+  'canvas.library.saveBeforeSwitchFailed':
+    'Could not save the current diagram before switching. Stay here and try again.',
   'canvas.toolbar.snapshotConflict': 'Could not save snapshot (conflict). Please try again.',
   'canvas.toolbar.newAssociation': 'New association',
   'canvas.toolbar.newAttribute': 'New Attribute',
@@ -871,18 +956,24 @@ export default {
   'canvas.toolbar.delete': 'Delete',
   'canvas.toolbar.saveShortcut': 'Ctrl + S',
   'canvas.toolbar.selectBranchOrChild': 'Please select a branch or child node',
-  'canvas.toolbar.selectCategoryOrLeafDelete': 'Please select category or leaf nodes (topic node cannot be deleted)',
-  'canvas.toolbar.selectCauseOrEffectForAdd': 'Select a cause or effect node (not the event), then press Enter to add another in that column',
-  'canvas.toolbar.selectTreeBranchForChild': 'Select a category or an item under a category to add a child, or select the topic to add a category',
+  'canvas.toolbar.selectCategoryOrLeafDelete':
+    'Please select category or leaf nodes (topic node cannot be deleted)',
+  'canvas.toolbar.selectCauseOrEffectForAdd':
+    'Select a cause or effect node (not the event), then press Enter to add another in that column',
+  'canvas.toolbar.selectTreeBranchForChild':
+    'Select a category or an item under a category to add a child, or select the topic to add a category',
   'canvas.toolbar.selectNodesFirst': 'Select a node first, then try again',
   'canvas.toolbar.nodeStyleFollow': 'Follow node',
-  'canvas.toolbar.nodeStyleFollowHint': 'On: the node style bar follows the selected node. Off: hide it.',
+  'canvas.toolbar.nodeStyleFollowHint':
+    'On: the node style bar follows the selected node. Off: hide it.',
   'canvas.toolbar.selectNodesToDelete': 'Please select node(s) to delete',
   'canvas.toolbar.selectPartForSubpart': 'Please select a part to add subpart to',
   'canvas.toolbar.selectNodeForNextLevel': 'Please select a node to add the next level to',
   'canvas.toolbar.selectPartThenEnter': 'Select a part node, then press Enter to add subpart',
-  'canvas.toolbar.selectSimilarityOrDifferenceDelete': 'Please select similarity or difference nodes (topic nodes cannot be deleted)',
-  'canvas.toolbar.selectSimilarityOrDifferenceFirst': 'Please select a similarity or difference node first',
+  'canvas.toolbar.selectSimilarityOrDifferenceDelete':
+    'Please select similarity or difference nodes (topic nodes cannot be deleted)',
+  'canvas.toolbar.selectSimilarityOrDifferenceFirst':
+    'Please select a similarity or difference node first',
   'canvas.toolbar.selectStepForSubstep': 'Please select a step to add substep to',
   'canvas.toolbar.similarityWithIndex': 'Similarity {n}',
   'canvas.toolbar.stepAdded': 'Step added',
@@ -954,13 +1045,16 @@ export default {
   'canvas.translation.stop': 'Stop translation',
   'canvas.topBar.snapshotRecallTooltip': 'Restore snapshot {n}',
   'canvas.topBar.snapshotRecallTitle': 'Restore Snapshot',
-  'canvas.topBar.snapshotRecallConfirm': 'Restore snapshot {n}? Your current changes will be replaced.',
+  'canvas.topBar.snapshotRecallConfirm':
+    'Restore snapshot {n}? Your current changes will be replaced.',
   'canvas.topBar.snapshotRecallConfirmBtn': 'Restore',
   'canvas.topBar.snapshotRecallCancelBtn': 'Cancel',
   'canvas.topBar.snapshotRecallHistory': 'Before snapshot {n} restore',
   'canvas.topBar.snapshotRecallFailed': 'Failed to restore snapshot, please try again',
-  'canvas.topBar.snapshotRecallNoDiagram': 'Save the diagram to your library first, then restore a snapshot.',
-  'canvas.topBar.snapshotRecallNoType': 'Diagram type is not ready yet. Wait a moment and try again.',
+  'canvas.topBar.snapshotRecallNoDiagram':
+    'Save the diagram to your library first, then restore a snapshot.',
+  'canvas.topBar.snapshotRecallNoType':
+    'Diagram type is not ready yet. Wait a moment and try again.',
   'canvas.topBar.snapshotDeleted': 'Snapshot {n} deleted',
   'canvas.topBar.snapshotDeleteFailed': 'Failed to delete snapshot, please try again',
   'canvas.topBar.snapshotBadgeTooltip': 'Click to restore snapshot {n} · Ctrl+Click to delete',
@@ -1017,7 +1111,8 @@ export default {
   'canvas.mindMapSlideOverlay.branch': 'Branch',
   'canvas.mindMapSlideOverlay.region': 'Slide show controls',
   'canvas.mindMapSlideOverlay.progress': 'Slide progress — click to jump',
-  'canvas.mindMapSlideOverlay.shortcuts': 'Click canvas or Space/→ next · ← previous · Home/End first/last · Esc exit slides',
+  'canvas.mindMapSlideOverlay.shortcuts':
+    'Click canvas or Space/→ next · ← previous · Home/End first/last · Esc exit slides',
   'canvas.mindMapSlideOverlay.exit': 'Exit slides',
   'canvas.mindMapSlideOverlay.collapse': 'Collapse controls',
   'canvas.mindMapSlideOverlay.expand': 'Expand controls',
@@ -1027,23 +1122,147 @@ export default {
   'canvas.zoomControls.collabCrossOrg': 'Collaborate with shared code',
   'canvas.zoomControls.collabTurnOff': 'Turn off online collaboration',
   'canvasPage.collaborationFooter': 'Collaboration',
-  'canvasPage.collaborationFooterOwner': '{username}\'s collaboration',
-  'canvasPage.collaborationFooterOwnerDiagram': '{username}\'s diagram «{diagramTitle}» — collaboration',
+  'canvasPage.collaborationFooterOwner': "{username}'s collaboration",
+  'canvasPage.collaborationFooterOwnerDiagram':
+    "{username}'s diagram «{diagramTitle}» — collaboration",
   'canvasPage.collaborationFooterNetworkDiagramTitle': 'Collaborative diagram «{diagramTitle}»',
-  'canvasPage.collaborationFooterSchool': 'School collaboration in progress — join from school list.',
-  'canvasPage.collaborationFooterSchoolDiagram': 'School collaboration on «{diagramTitle}» — join from the school session list.',
-  'canvasPage.collabRoomIdleEnding': 'Session idle — collaboration ends in about {seconds}s (edit to keep it)',
+  'canvasPage.collaborationFooterSchool':
+    'School collaboration in progress — join from school list.',
+  'canvasPage.collaborationFooterSchoolDiagram':
+    'School collaboration on «{diagramTitle}» — join from the school session list.',
+  'canvasPage.collabRoomIdleEnding':
+    'Session idle — collaboration ends in about {seconds}s (edit to keep it)',
   'conceptMap.focus.noResult': 'No result',
   'conceptMap.focus.validationRequestFailed': 'Validation request failed',
+  'conceptMap.novak.handdrawn': 'Hand-drawn Concept Map',
+  'conceptMap.novak.handdrawnClearTitle': 'Clear Current Canvas',
+  'conceptMap.novak.handdrawnClearMessage':
+    'This will clear the current canvas and keep only an empty Focus Question box. Continue?',
+  'conceptMap.novak.handdrawnClearConfirm': 'Clear & Continue',
+  'conceptMap.novak.cancel': 'Cancel',
+  'conceptMap.novak.expertSkeleton': 'Expert Skeleton Map',
+  'conceptMap.novak.expertSkeletonEmpty':
+    'No deeper concepts to extract. Generate or build a multi-level concept map first.',
+  'conceptMap.novak.skeletonTitle': 'Expert Skeleton Concepts',
+  'conceptMap.novak.skeletonCloseTip': 'Exit Expert Skeleton mode and restore the full map',
+  'conceptMap.novak.skeletonEmptyBranch': 'No subordinate concepts under this branch',
+  'conceptMap.novak.skeletonPlaced': 'On canvas',
+  'conceptMap.novak.skeletonHelp1':
+    'Each tab corresponds to a Level-1 skeleton branch retained on the canvas.',
+  'conceptMap.novak.skeletonHelp2':
+    'Drag cards onto the canvas or select cards and click Finish to place them.',
+  'conceptMap.novak.skeletonExit': 'Exit Skeleton',
+  'conceptMap.novak.skeletonFinish': 'Finish',
+  'conceptMap.novak.skeletonAdded': 'Added {count} concept(s) to the canvas',
+  'conceptMap.novak.branchLink': 'Branch link',
+  'conceptMap.novak.branchLinkTitle':
+    'Click to add a branch concept, or drag to connect to a node/blank space',
+  'conceptMap.novak.directLink': 'Direct link',
+  'conceptMap.novak.phraseLinkHandle': 'Drag to create a branch link',
+  'conceptMap.novak.curveHandle': 'Drag to bend curve, double-click to reset',
+  'conceptMap.novak.exampleSeasons': 'Why do we have seasons on Earth?',
+  'conceptMap.novak.examplePhotosynthesis':
+    'How does photosynthesis convert light energy into chemical energy?',
+  'conceptMap.novak.exampleRespiration': 'How are cellular respiration and photosynthesis related?',
+  'conceptMap.novak.exampleTransformer': 'How does the Transformer architecture work?',
+  'conceptMap.novak.guideClose': 'Dismiss hint',
+  'conceptMap.novak.guide1Badge': 'Step 1',
+  'conceptMap.novak.guide1Title': 'Enter Focus Question',
+  'conceptMap.novak.guide1BodyLeft':
+    'Type your core question directly inside the Focus Question box on the left, then press Enter.',
+  'conceptMap.novak.guide1BodyRight':
+    'Type your core question directly inside the Focus Question box on the right, then press Enter.',
+  'conceptMap.novak.guide1Hint': 'e.g. Why do we have seasons on Earth?',
+  'conceptMap.novak.guide2Badge': 'Step 2',
+  'conceptMap.novak.guide2Title': 'Add a Concept Node',
+  'conceptMap.novak.guide2Body':
+    'Double-click any blank area on the canvas to create a new concept node.',
+  'conceptMap.novak.guide2Hint':
+    'Start with the most inclusive root concept below the focus question.',
+  'conceptMap.novak.guide2Target': 'Double-click here',
+  'conceptMap.novak.guide3Badge': 'Step 3',
+  'conceptMap.novak.guide3Title': 'Drag to Add Linked Node',
+  'conceptMap.novak.guide3BodyReady':
+    'Drag the highlighted blue handle (≡) into blank space and release to create a linked node.',
+  'conceptMap.novak.guide3BodySelect':
+    'Select the node, then drag the blue handle (≡) above it into blank space to create a linked node.',
+  'conceptMap.novak.guide3Hint':
+    'Hold Ctrl while dragging for a direct link without a linking phrase.',
+  'conceptMap.novak.guide4Badge': 'Step 4 · Create Freely',
+  'conceptMap.novak.guide4Title': "You're all set — make it yours!",
+  'conceptMap.novak.guide4Body':
+    'Keep growing your ideas from your focus question: double-click blank space to capture concepts and drag links to weave a clear, connected knowledge map.',
+  'conceptMap.novak.guide4Hint':
+    'Double-click to add · Drag to connect · Double-click text to edit',
+  'conceptMap.novak.guide4Finish': 'Start Creating',
+  'conceptMap.novak.oneSentenceWelcome':
+    'Concept map conversational edit is ready. You can ask me to:\n• Add, delete, or rename concepts, links, and linking phrases\n• Expand around any node (generates 3 interrelated, on-theme concepts outward)',
+  'conceptMap.novak.suggestExpand': 'Expand 3 related concepts around "{concept}"',
+  'conceptMap.novak.suggestAdd': 'Add a new concept linked from "{concept}"',
+  'conceptMap.novak.suggestConnect': 'Connect "{source}" to "{target}" with a linking phrase',
+  'conceptMap.novak.suggestDeleteConcept': 'Delete the concept "{concept}"',
+  'conceptMap.novak.suggestDeletePhrase': 'Delete the linking phrase "{phrase}"',
+  'conceptMap.novak.suggestRenamePhrase':
+    'Change the linking phrase "{phrase}" to a more precise verb',
+  'conceptMap.novak.guideExpand': 'Expand around node (3 linked)',
+  'conceptMap.novak.guideAddConcept': 'Add concept node',
+  'conceptMap.novak.guideDeleteConcept': 'Delete concept node',
+  'conceptMap.novak.guideAddLink': 'Add link & phrase',
+  'conceptMap.novak.guideDeleteLink': 'Delete link / phrase',
+  'conceptMap.novak.guideRename': 'Rename node / phrase',
+  'conceptMap.novak.pillByName': 'By name',
+  'conceptMap.novak.pillSelected': 'Selected',
+  'conceptMap.novak.pillAddLink': 'Add & link',
+  'conceptMap.novak.pillLinkTwo': 'Link two',
+  'conceptMap.novak.pillDeleteLink': 'Delete link',
+  'conceptMap.novak.pillDeletePhrase': 'Delete phrase',
+  'conceptMap.novak.pillEditPhrase': 'Edit phrase',
+  'conceptMap.novak.phraseExpandSelected': 'Expand 3 related concepts around this node',
+  'conceptMap.novak.phraseAddLinked': 'Add a new concept linked from "{concept}"',
+  'conceptMap.novak.phraseDeleteSelected': 'Delete this node',
+  'conceptMap.novak.phraseConnectTwo':
+    'Connect "{source}" to "{target}" with linking phrase "{link}"',
+  'conceptMap.novak.phraseDeleteLink': 'Remove the link between "{source}" and "{target}"',
+  'conceptMap.novak.phraseRenamePhrase': 'Change linking phrase "{phrase}" to "{next}"',
+  'conceptMap.novak.chatEditUpdated': 'Concept map updated.',
+  'conceptMap.novak.template.focusQuestion': 'Why do we have seasons?',
+  'conceptMap.novak.template.seasons': 'Seasons',
+  'conceptMap.novak.template.determinedBy': 'are determined by',
+  'conceptMap.novak.template.sunlight': 'Amount of Sunlight',
+  'conceptMap.novak.template.resultsIn': 'results in',
+  'conceptMap.novak.template.seasonalTemp': 'Seasonal Temperature Variations',
+  'conceptMap.novak.template.determinedByDay': 'is determined by',
+  'conceptMap.novak.template.dayLength': 'Length of Day',
+  'conceptMap.novak.template.sunHeight': 'Height of Sun above Horizon',
+  'conceptMap.novak.template.longerIn': 'is longer in',
+  'conceptMap.novak.template.jointlyDeterminedBy': 'are determined by',
+  'conceptMap.novak.template.lowerIn': 'is lower in',
+  'conceptMap.novak.template.summer': 'Summer',
+  'conceptMap.novak.template.axialTilt': '23.5° Tilt of Axis',
+  'conceptMap.novak.template.orbitPosition': 'Position in Orbit',
+  'conceptMap.novak.template.winter': 'Winter',
+  'conceptMap.novak.template.littleEffect': 'has little effect on',
+  'conceptMap.novak.template.summerPoints': 'in summer points toward',
+  'conceptMap.novak.template.axisToward': 'points axis toward or away from',
+  'conceptMap.novak.template.with': 'with',
+  'conceptMap.novak.template.sun': 'Sun',
+  'conceptMap.novak.template.distanceVar': 'Slight Variation in Distance',
+  'conceptMap.novak.template.has': 'has',
+  'conceptMap.novak.template.negligible': 'Negligible Effect',
+  'conceptMap.novak.template.influences': 'influences',
+  'conceptMap.novak.template.dependsOn': 'depends on',
   'diagram.aiGenerating': 'AI...',
-  'diagram.alternativeDimensions.braceTitle': 'Other possible decomposition dimensions for this topic:',
-  'diagram.alternativeDimensions.bridgeAnalogiesTitle': 'Other possible analogy patterns for this topic:',
-  'diagram.alternativeDimensions.treeMapTitle': 'Other possible classification dimensions for this topic:',
+  'diagram.alternativeDimensions.braceTitle':
+    'Other possible decomposition dimensions for this topic:',
+  'diagram.alternativeDimensions.bridgeAnalogiesTitle':
+    'Other possible analogy patterns for this topic:',
+  'diagram.alternativeDimensions.treeMapTitle':
+    'Other possible classification dimensions for this topic:',
   'diagram.bridgeMap.alternativesEmpty': '[Alternatives will appear here]',
   'diagram.conceptMap.focusQuestionPrefix': 'Focus question: ',
   'diagram.conceptMap.focusQuestionSuffix': 'Enter',
   'diagram.conceptMap.rootConcept': 'Root concept',
-  'diagram.conceptMap.topicRootRelationship': '\'s root concept',
+  'diagram.conceptMap.topicRootRelationship': "'s root concept",
   'diagram.contextMenu.addAttribute': 'Add attribute',
   'diagram.contextMenu.addBranch': 'Add branch',
   'diagram.contextMenu.addCause': 'Add cause',
@@ -1066,7 +1285,8 @@ export default {
   'diagram.contextMenu.saveBranchAsDiagramFailed': 'Could not save the new diagram',
   'diagram.contextMenu.saveBranchAsDiagramSuccess': 'Saved as a new diagram "{title}"',
   'diagram.contextMenu.warningCreateDiagramFirst': 'Please create a diagram first',
-  'diagram.contextMenu.warningSelectSimilarityOrDiff': 'Please select a similarity or difference node first',
+  'diagram.contextMenu.warningSelectSimilarityOrDiff':
+    'Please select a similarity or difference node first',
   'diagram.defaultNewConcept': 'New concept',
   'diagram.dimension.classificationAz': 'Classification by',
   'diagram.dimension.classificationEn': 'Classification by',
@@ -1091,31 +1311,44 @@ export default {
   'canvas.mindMapSideToolbar.collapse': 'Collapse toolbar',
   'canvas.mindMapSideToolbar.outline': 'Outline',
   'canvas.mindMapSideToolbar.waterfall': 'AI Brainstorm',
-  'canvas.mindMapWaterfall.panelHint': 'Select nodes for AI branch ideas, then drag them onto the canvas',
-  'canvas.mindMapWaterfall.emptyHint': 'No suggestions yet. Select nodes on the canvas or tap Refresh.',
-  'canvas.mindMapWaterfall.dragHint': 'Click to multi-select, then drag onto a map node to insert. Drop on empty canvas to add a top-level branch.',
+  'canvas.mindMapWaterfall.panelHint':
+    'Select nodes for AI branch ideas, then drag them onto the canvas',
+  'canvas.mindMapWaterfall.emptyHint':
+    'No suggestions yet. Select nodes on the canvas or tap Refresh.',
+  'canvas.mindMapWaterfall.dragHint':
+    'Click to multi-select, then drag onto a map node to insert. Drop on empty canvas to add a top-level branch.',
   'canvas.mindMapWaterfall.historyAddFromPalette': 'Add nodes from AI brainstorm',
-  'canvas.mindMapOneSentence.intro': 'Enter a topic, or specify branch count, categories, steps, or other structure',
-  'canvas.mindMapOneSentence.requirementsPlaceholder': 'e.g. 3-day Beijing trip with four branches: clothing, food, lodging, transport',
+  'canvas.mindMapOneSentence.intro':
+    'Enter a topic, or specify branch count, categories, steps, or other structure',
+  'canvas.mindMapOneSentence.requirementsPlaceholder':
+    'e.g. 3-day Beijing trip with four branches: clothing, food, lodging, transport',
   'canvas.mindMapOneSentence.examplesTitle': 'Inspiration',
   'canvas.mindMapOneSentence.generateButton': 'Generate',
-  'canvas.mindMapOneSentence.example1': '3-day Beijing trip plan with four branches: clothing, food, lodging, transport',
-  'canvas.mindMapOneSentence.example2': 'SWOT analysis for a new product launch: strengths, weaknesses, opportunities, threats',
-  'canvas.mindMapOneSentence.example3': 'Elementary science: states of water — simple labels, max 6 characters per node',
+  'canvas.mindMapOneSentence.example1':
+    '3-day Beijing trip plan with four branches: clothing, food, lodging, transport',
+  'canvas.mindMapOneSentence.example2':
+    'SWOT analysis for a new product launch: strengths, weaknesses, opportunities, threats',
+  'canvas.mindMapOneSentence.example3':
+    'Elementary science: states of water — simple labels, max 6 characters per node',
   'canvas.mindMapOneSentence.suggestion.add_node': 'Add a China branch',
   'canvas.mindMapOneSentence.suggestion.update_node': 'Rename Brewing Methods to Brew Methods',
   'canvas.mindMapOneSentence.suggestion.update_node.by_number': 'Rename 2.1 to green tea',
-  'canvas.mindMapOneSentence.suggestion.update_node.hint': 'With numbering on, say “rename 2.1 to …” or “change number 2 to …”',
+  'canvas.mindMapOneSentence.suggestion.update_node.hint':
+    'With numbering on, say “rename 2.1 to …” or “change number 2 to …”',
   'canvas.mindMapOneSentence.suggestion.update_center': 'Change the topic to Tea',
   'canvas.mindMapOneSentence.suggestion.delete_node': 'Delete the History branch',
   'canvas.mindMapOneSentence.suggestion.auto_complete_branch': 'Complete the China branch',
   'canvas.mindMapOneSentence.suggestion.auto_complete': 'Auto-complete the diagram',
-  'canvas.mindMapOneSentence.suggestion.set_content_level': 'Set content to General, Primary, Middle school, High school, University, Adult, or Expert',
+  'canvas.mindMapOneSentence.suggestion.set_content_level':
+    'Set content to General, Primary, Middle school, High school, University, Adult, or Expert',
   'canvas.mindMapOneSentence.suggestion.set_content_level.phrase': 'Set content to {level}',
-  'canvas.mindMapOneSentence.suggestion.set_content_level.hint': 'Same seven levels as the Content level control',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering': 'Enable decimal, Chinese, circled, letter, or chapter numbering',
+  'canvas.mindMapOneSentence.suggestion.set_content_level.hint':
+    'Same seven levels as the Content level control',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering':
+    'Enable decimal, Chinese, circled, letter, or chapter numbering',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.phrase': 'Enable {style} numbering',
-  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint': 'Say “enable decimal numbering” or “enable Chinese numbering”',
+  'canvas.mindMapOneSentence.suggestion.set_branch_numbering.hint':
+    'Say “enable decimal numbering” or “enable Chinese numbering”',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.decimal': 'decimal',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.chinese': 'Chinese',
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering.style.circled': 'circled',
@@ -1125,7 +1358,8 @@ export default {
   'canvas.mindMapOneSentence.suggestion.set_branch_numbering_off': 'Hide numbering',
   'canvas.mindMapOneSentence.suggestion.explain_node': 'Explain the China branch',
   'canvas.mindMapOneSentence.suggestion.explain_node.this': 'Introduce this node',
-  'canvas.mindMapOneSentence.suggestion.explain_node.hint': 'Say “explain China” or “introduce this node”; with a selection, “introduce this” also works',
+  'canvas.mindMapOneSentence.suggestion.explain_node.hint':
+    'Say “explain China” or “introduce this node”; with a selection, “introduce this” also works',
   'canvas.mindMapOneSentence.nodeActionGuide.title': 'Node action guide',
   'canvas.mindMapOneSentence.nodeActionGuide.collapse': 'Collapse node action guide',
   'canvas.mindMapOneSentence.nodeActionGuide.chip.byName': 'By name',
@@ -1136,55 +1370,87 @@ export default {
   'canvas.mindMapOneSentence.micButton': 'Voice input',
   'canvas.mindMapOneSentence.photoButton': 'Upload photo',
   'canvas.mindMapOneSentence.photoUserBubble': '📷 Photo',
-  'canvas.mindMapOneSentence.photoNeedsDiagram': 'Save this diagram to the library first, then upload a photo.',
+  'canvas.mindMapOneSentence.photoNeedsDiagram':
+    'Save this diagram to the library first, then upload a photo.',
   'canvas.mindMapOneSentence.photoInvalidType': 'Please choose a JPG, PNG, or WebP photo.',
   'canvas.mindMapOneSentence.photoTooLarge': 'Photo is too large. Maximum size is 10MB.',
   'canvas.mindMapOneSentence.photoUntitledMap': 'Mind map',
-  'canvas.mindMapOneSentence.photoHanddrawnReply': 'Detected a hand-drawn mind map “{topic}”. Rebuilt on canvas; outline saved to Document Summary.',
-  'canvas.mindMapOneSentence.photoHanddrawnLocalReply': 'Detected a hand-drawn mind map “{topic}”. Rebuilt on this canvas; outline saved to Document Summary. Library sync did not complete — save or retry if needed.',
-  'canvas.mindMapOneSentence.photoOcrReply': 'Extracted text from the photo:\n{excerpt}\n\nFull text is in Document Summary.',
+  'canvas.mindMapOneSentence.photoHanddrawnReply':
+    'Detected a hand-drawn mind map “{topic}”. Rebuilt on canvas; outline saved to Document Summary.',
+  'canvas.mindMapOneSentence.photoHanddrawnLocalReply':
+    'Detected a hand-drawn mind map “{topic}”. Rebuilt on this canvas; outline saved to Document Summary. Library sync did not complete — save or retry if needed.',
+  'canvas.mindMapOneSentence.photoOcrReply':
+    'Extracted text from the photo:\n{excerpt}\n\nFull text is in Document Summary.',
   'canvas.mindMapOneSentence.photoFailed': 'Could not process the photo.',
   'canvas.mindMapOneSentence.micDenied': 'Microphone unavailable — check browser permission',
   'canvas.mindMapOneSentence.ttsMute': 'Mute speech',
   'canvas.mindMapOneSentence.ttsUnmute': 'Unmute speech',
-  'canvas.mindMapOneSentence.kittyWelcome': 'Hi — tell me what diagram to create, or keep chatting to edit branches and nodes.',
+  'canvas.mindMapOneSentence.kittyWelcome':
+    'Hi — tell me what diagram to create, or keep chatting to edit branches and nodes.',
   'canvas.mindMapOneSentence.switchDiagramType': 'Switching to {type}…',
   'canvas.mindMapOneSentence.kittyGenerating': 'Got it — generating your diagram…',
-  'canvas.mindMapOneSentence.kittyGenerateDone': 'Diagram ready. Keep typing to edit branches or nodes.',
-  'canvas.mindMapOneSentence.kittyGenerateFailed': 'Diagram generation failed. Try again or refine your description.',
-  'canvas.mindMapOneSentence.kittyEditFailed': 'Could not apply that edit. Try rephrasing your request.',
-  'canvas.mindMapOneSentence.kittyEditStale': 'That edit did not take effect on the canvas (stale or no-op). Try again.',
-  'canvas.mindMapOneSentence.kittyEditVerifyFailed': 'The canvas could not verify that edit. Your diagram was left unchanged.',
-  'canvas.mindMapOneSentence.kittyEditPersistFailed': 'The edit applied locally but failed to sync. Try again in a moment.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailed': 'Could not sync the canvas. Please try again in a moment.',
-  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail': 'Could not sync the canvas ({detail}). Please try again in a moment.',
-  'canvas.mindMapOneSentence.kittyEditBusy': 'The diagram is still generating — please wait, then try again.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueued': '{models} results are still streaming — I will run your request automatically when they finish.',
-  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric': 'Other model results are still streaming — I will run your request automatically when they finish.',
-  'canvas.mindMapOneSentence.kittyEditBusyResuming': 'Other models finished — continuing with your request…',
+  'canvas.mindMapOneSentence.kittyGenerateDone':
+    'Diagram ready. Keep typing to edit branches or nodes.',
+  'canvas.mindMapOneSentence.kittyGenerateFailed':
+    'Diagram generation failed. Try again or refine your description.',
+  'canvas.mindMapOneSentence.kittyEditFailed':
+    'Could not apply that edit. Try rephrasing your request.',
+  'canvas.mindMapOneSentence.kittyEditStale':
+    'That edit did not take effect on the canvas (stale or no-op). Try again.',
+  'canvas.mindMapOneSentence.kittyEditVerifyFailed':
+    'The canvas could not verify that edit. Your diagram was left unchanged.',
+  'canvas.mindMapOneSentence.kittyEditPersistFailed':
+    'The edit applied locally but failed to sync. Try again in a moment.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailed':
+    'Could not sync the canvas. Please try again in a moment.',
+  'canvas.mindMapOneSentence.kittyContextSyncFailedDetail':
+    'Could not sync the canvas ({detail}). Please try again in a moment.',
+  'canvas.mindMapOneSentence.kittyEditBusy':
+    'The diagram is still generating — please wait, then try again.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueued':
+    '{models} results are still streaming — I will run your request automatically when they finish.',
+  'canvas.mindMapOneSentence.kittyEditBusyQueuedGeneric':
+    'Other model results are still streaming — I will run your request automatically when they finish.',
+  'canvas.mindMapOneSentence.kittyEditBusyResuming':
+    'Other models finished — continuing with your request…',
   'canvas.mindMapOneSentence.requestQueued': 'Queued',
   'canvas.mindMapOneSentence.requestFailed': 'Failed',
-  'canvas.mindMapOneSentence.kittyEditAccessDenied': 'You don\'t have permission to edit this diagram.',
-  'canvas.mindMapOneSentence.kittyEditStaleRevision': 'The diagram was just updated, so that edit is stale. Please repeat your change.',
-  'canvas.mindMapOneSentence.kittyEditTimeout': 'That edit timed out — the diagram may be unchanged. Please try again.',
-  'canvas.mindMapOneSentence.kittyEditNoOwner': 'I couldn\'t find an editable canvas. Open the canvas, then try again.',
-  'canvas.mindMapOneSentence.kittyEditAddFailed': 'Sorry — I couldn\'t add that node. Check the name and try again.',
-  'canvas.mindMapOneSentence.kittyEditUpdateFailed': 'Sorry — I couldn\'t rename that node. Check the name and try again.',
-  'canvas.mindMapOneSentence.kittyEditCenterFailed': 'Sorry — I couldn\'t update the topic. Please try again.',
-  'canvas.mindMapOneSentence.kittyEditDeleteFailed': 'Sorry — I couldn\'t remove that node. Check the name and try again.',
-  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed': 'Sorry — I couldn\'t auto-complete that branch. You can ask again.',
+  'canvas.mindMapOneSentence.kittyEditAccessDenied':
+    "You don't have permission to edit this diagram.",
+  'canvas.mindMapOneSentence.kittyEditStaleRevision':
+    'The diagram was just updated, so that edit is stale. Please repeat your change.',
+  'canvas.mindMapOneSentence.kittyEditTimeout':
+    'That edit timed out — the diagram may be unchanged. Please try again.',
+  'canvas.mindMapOneSentence.kittyEditNoOwner':
+    "I couldn't find an editable canvas. Open the canvas, then try again.",
+  'canvas.mindMapOneSentence.kittyEditAddFailed':
+    "Sorry — I couldn't add that node. Check the name and try again.",
+  'canvas.mindMapOneSentence.kittyEditUpdateFailed':
+    "Sorry — I couldn't rename that node. Check the name and try again.",
+  'canvas.mindMapOneSentence.kittyEditCenterFailed':
+    "Sorry — I couldn't update the topic. Please try again.",
+  'canvas.mindMapOneSentence.kittyEditDeleteFailed':
+    "Sorry — I couldn't remove that node. Check the name and try again.",
+  'canvas.mindMapOneSentence.kittyEditBranchCompleteFailed':
+    "Sorry — I couldn't auto-complete that branch. You can ask again.",
   'canvas.mindMapOneSentence.kittyBranchCompleteDone': 'That branch is ready.',
   'canvas.mindMapOneSentence.kittyBranchesCompleteDone': 'Those branches are ready.',
-  'canvas.mindMapOneSentence.kittyBranchesCompletePartial': 'Some branches are ready, but a few didn’t finish. You can ask to auto-complete again.',
+  'canvas.mindMapOneSentence.kittyBranchesCompletePartial':
+    'Some branches are ready, but a few didn’t finish. You can ask to auto-complete again.',
   'canvas.mindMapOneSentence.kittyWorking': 'OK — working on that…',
   'canvas.mindMapOneSentence.kittyUnavailable': 'Kitty is unavailable. Try again in a moment.',
-  'canvas.mindMapOneSentence.kittyConnectFailed': 'Could not connect canvas Kitty. Open this diagram on desktop, then try again.',
+  'canvas.mindMapOneSentence.kittyConnectFailed':
+    'Could not connect canvas Kitty. Open this diagram on desktop, then try again.',
   'canvas.mindMapOneSentence.clarifyChoices': 'Choose an option',
-  'canvas.mindMapOneSentence.mobileKittyOwnsInput': 'Mobile Kitty is connected to this diagram. Use your phone to speak or type — desktop input is paused.',
-  'canvas.mindMapOneSentence.scopeDivergenceHint': 'Phone Kitty is on a different diagram. Sync from the phone, or open that diagram here.',
+  'canvas.mindMapOneSentence.mobileKittyOwnsInput':
+    'Mobile Kitty is connected to this diagram. Use your phone to speak or type — desktop input is paused.',
+  'canvas.mindMapOneSentence.scopeDivergenceHint':
+    'Phone Kitty is on a different diagram. Sync from the phone, or open that diagram here.',
   'canvas.mindMapOneSentence.mobileKittyOwnsInputPlaceholder': 'Use Mobile Kitty on your phone…',
-  'canvas.nodeGenerateImage.promptTemplate': 'The user is drawing a {diagram} on the topic "{topic}", with branches: {branches}. The user is now generating an image for the node "{node}". Create a clear educational illustration focused on this node, with no text in the image.',
-  'canvas.nodeGenerateImage.promptNoBranches': 'The user is drawing a {diagram} on the topic "{topic}". The user is now generating an image for the node "{node}". Create a clear educational illustration focused on this node, with no text in the image.',
+  'canvas.nodeGenerateImage.promptTemplate':
+    'The user is drawing a {diagram} on the topic "{topic}", with branches: {branches}. The user is now generating an image for the node "{node}". Create a clear educational illustration focused on this node, with no text in the image.',
+  'canvas.nodeGenerateImage.promptNoBranches':
+    'The user is drawing a {diagram} on the topic "{topic}". The user is now generating an image for the node "{node}". Create a clear educational illustration focused on this node, with no text in the image.',
   'canvas.nodeGenerateImage.generating': 'Generating image…',
   'canvas.nodeGenerateImage.failed': 'Could not generate the image. Please try again.',
   'canvas.nodeGenerateImage.applied': 'Image added to the node',
@@ -1206,17 +1472,21 @@ export default {
   'canvas.mindMapDocumentSummary.tabChat': 'Chat history',
   'canvas.mindMapDocumentSummary.tabFileUpload': 'File upload',
   'canvas.mindMapDocumentSummary.tabPaste': 'Paste text',
-  'canvas.mindMapDocumentSummary.pasteHintLite': 'Paste an article, notes, or meeting minutes — we extract structure and build a mind map.',
+  'canvas.mindMapDocumentSummary.pasteHintLite':
+    'Paste an article, notes, or meeting minutes — we extract structure and build a mind map.',
   'canvas.mindMapDocumentSummary.tabChatHistory': 'Chat history',
   'canvas.mindMapDocumentSummary.intro': 'Extract key points to generate a more accurate mind map',
   'canvas.mindMapDocumentSummary.uploadFileHint': 'Click to upload a file',
-  'canvas.mindMapDocumentSummary.uploadFileSubhint': 'PDF, Word, PPT, Excel, text, images, audio — only extracted markdown is kept',
+  'canvas.mindMapDocumentSummary.uploadFileSubhint':
+    'PDF, Word, PPT, Excel, text, images, audio — only extracted markdown is kept',
   'canvas.mindMapDocumentSummary.invalidFileType': 'Unsupported file type',
   'canvas.mindMapDocumentSummary.saveContent': 'Save content',
   'canvas.mindMapDocumentSummary.fetchAndSave': 'Fetch and save',
   'canvas.mindMapDocumentSummary.webFetchStarted': 'Fetching page content…',
-  'canvas.mindMapDocumentSummary.webLinkHintLite': 'Paste a public page URL — we fetch as much article text as we can and save it as Markdown.',
-  'canvas.mindMapDocumentSummary.webChromeExtensionHint': 'Direct link fetch is server-side and cannot use your login cookies, so pages behind auth or paywalls are often incomplete. For a full webpage snapshot as you see it, use the Chrome / Edge extension.',
+  'canvas.mindMapDocumentSummary.webLinkHintLite':
+    'Paste a public page URL — we fetch as much article text as we can and save it as Markdown.',
+  'canvas.mindMapDocumentSummary.webChromeExtensionHint':
+    'Direct link fetch is server-side and cannot use your login cookies, so pages behind auth or paywalls are often incomplete. For a full webpage snapshot as you see it, use the Chrome / Edge extension.',
   'canvas.mindMapDocumentSummary.webChromeExtensionLink': 'Open the plugin page',
   'canvas.mindMapDocumentSummary.statusExtracting': 'Extracting…',
   'canvas.mindMapDocumentSummary.stageStarting': 'Starting…',
@@ -1225,15 +1495,19 @@ export default {
   'canvas.mindMapDocumentSummary.stageOcr': 'Reading image text…',
   'canvas.mindMapDocumentSummary.stageTranscribing': 'Transcribing audio…',
   'canvas.mindMapDocumentSummary.stageStoring': 'Saving extracted text…',
-  'canvas.mindMapDocumentSummary.replaceSourceHint': 'Uploading again replaces the current source for this diagram',
+  'canvas.mindMapDocumentSummary.replaceSourceHint':
+    'Uploading again replaces the current source for this diagram',
   'canvas.mindMapDocumentSummary.fromSource': 'From {name}',
   'canvas.mindMapDocumentSummary.deleteSource': 'Delete source',
   'canvas.mindMapDocumentSummary.sourceDeleted': 'Source deleted — you can upload again',
   'canvas.mindMapDocumentSummary.extractStarted': 'Extracting content…',
   'canvas.mindMapDocumentSummary.extractFailed': 'Could not extract text from this file',
-  'canvas.mindMapDocumentSummary.sourceBoundHint': 'Markdown is ready. Generate a mind map, or delete the source to upload something else.',
-  'canvas.mindMapDocumentSummary.deleteToRetry': 'Delete this source, then upload, paste, or fetch a page again.',
-  'canvas.mindMapDocumentSummary.chatIntroLite': 'Download the file reader, enter the pairing code, and send WeChat or DingTalk history for this diagram.',
+  'canvas.mindMapDocumentSummary.sourceBoundHint':
+    'Markdown is ready. Generate a mind map, or delete the source to upload something else.',
+  'canvas.mindMapDocumentSummary.deleteToRetry':
+    'Delete this source, then upload, paste, or fetch a page again.',
+  'canvas.mindMapDocumentSummary.chatIntroLite':
+    'Download the file reader, enter the pairing code, and send WeChat or DingTalk history for this diagram.',
   'canvas.mindMapDocumentSummary.chatReceivedLite': 'Chat history received',
   'canvas.mindMapDocumentSummary.chatDoneLite': 'Chat saved — tap Generate when ready',
   'canvas.mindMapDocumentSummary.corpusStatus': '{completed} of {total} sources indexed',
@@ -1246,9 +1520,12 @@ export default {
   'canvas.mindMapDocumentSummary.statusIndexing': 'Indexing…',
   'canvas.mindMapDocumentSummary.statusFailed': 'Failed',
   'canvas.mindMapDocumentSummary.featureDisabledTitle': 'Knowledge Space is disabled',
-  'canvas.mindMapDocumentSummary.featureDisabledHint': 'Enable the Knowledge Space feature to use Document Summary.',
-  'canvas.mindMapDocumentSummary.saveDiagramHint': 'Save this diagram to link the package and enable full RAG retrieval.',
-  'canvas.mindMapDocumentSummary.chatIntro': 'Download the file reader, enter the pairing code below, and send WeChat or DingTalk history to this corpus.',
+  'canvas.mindMapDocumentSummary.featureDisabledHint':
+    'Enable the Knowledge Space feature to use Document Summary.',
+  'canvas.mindMapDocumentSummary.saveDiagramHint':
+    'Save this diagram to link the package and enable full RAG retrieval.',
+  'canvas.mindMapDocumentSummary.chatIntro':
+    'Download the file reader, enter the pairing code below, and send WeChat or DingTalk history to this corpus.',
   'canvas.mindMapDocumentSummary.pairingCode': 'Pairing code',
   'canvas.mindMapDocumentSummary.startPairingCode': 'Get pairing code',
   'canvas.mindMapDocumentSummary.pairingExpires': 'Expires in {minutes} min',
@@ -1257,14 +1534,16 @@ export default {
   'canvas.mindMapDocumentSummary.chatReceived': 'Chat history received and added to corpus',
   'canvas.mindMapDocumentSummary.chatIndexing': 'Indexing chat transcript…',
   'canvas.mindMapDocumentSummary.chatDone': 'Chat added to corpus',
-  'canvas.mindMapDocumentSummary.chatHandoffFailed': 'Upload or indexing failed — refresh to try again',
+  'canvas.mindMapDocumentSummary.chatHandoffFailed':
+    'Upload or indexing failed — refresh to try again',
   'canvas.mindMapDocumentSummary.chatMintFailed': 'Could not create pairing code',
   'canvas.mindMapDocumentSummary.chatExpired': 'Pairing code expired — refresh to get a new one',
   'canvas.mindMapDocumentSummary.refreshPairingCode': 'Refresh pairing code',
   'canvas.mindMapDocumentSummary.sessionStartFailed': 'Could not start Document Summary session',
   'canvas.mindMapDocumentSummary.imageTooLarge': 'Image is too large. Maximum size is 10MB.',
   'canvas.mindMapDocumentSummary.generateNoCorpus': 'Add at least one source, then generate',
-  'canvas.mindMapDocumentSummary.generateNoCorpusLite': 'Upload, paste, or fetch a page first, then tap Generate',
+  'canvas.mindMapDocumentSummary.generateNoCorpusLite':
+    'Upload, paste, or fetch a page first, then tap Generate',
   'canvas.mindMapDocumentSummary.collabDisabled': 'Unavailable during live collaboration',
   'canvas.mindMapDocumentSummary.ingestSuccess': 'Source added to corpus',
   'canvas.mindMapDocumentSummary.ingestSuccessLite': 'Content saved — tap Generate when ready',
@@ -1273,17 +1552,22 @@ export default {
   'canvas.mindMapDocumentSummary.uploadDocHint': 'Click to upload Word or PDF',
   'canvas.mindMapDocumentSummary.uploadDocSubhint': 'We extract document content automatically',
   'canvas.mindMapDocumentSummary.pasteLabel': 'Or paste long-form notes:',
-  'canvas.mindMapDocumentSummary.pastePlaceholder': 'Paste paper excerpts, book summaries, meeting notes, requirements, and more.',
+  'canvas.mindMapDocumentSummary.pastePlaceholder':
+    'Paste paper excerpts, book summaries, meeting notes, requirements, and more.',
   'canvas.mindMapDocumentSummary.imageUploadLabel': 'Upload image:',
   'canvas.mindMapDocumentSummary.uploadImageHint': 'Click to upload JPG or PNG',
-  'canvas.mindMapDocumentSummary.uploadImageSubhint': 'We detect hand-drawn mind maps and rebuild them; otherwise we extract text',
-  'canvas.mindMapDocumentSummary.visionRebuildSuccess': 'Hand-drawn mind map detected — rebuilt on canvas',
+  'canvas.mindMapDocumentSummary.uploadImageSubhint':
+    'We detect hand-drawn mind maps and rebuild them; otherwise we extract text',
+  'canvas.mindMapDocumentSummary.visionRebuildSuccess':
+    'Hand-drawn mind map detected — rebuilt on canvas',
   'canvas.mindMapDocumentSummary.visionProgressDetecting': 'Detecting hand-drawn mind map…',
-  'canvas.mindMapDocumentSummary.imageOcrHint': 'Works with note screenshots, whiteboard photos, and scans.',
+  'canvas.mindMapDocumentSummary.imageOcrHint':
+    'Works with note screenshots, whiteboard photos, and scans.',
   'canvas.mindMapDocumentSummary.removeImage': 'Remove image',
   'canvas.mindMapDocumentSummary.webLinkLabel': 'Web link:',
   'canvas.mindMapDocumentSummary.webUrlPlaceholder': 'Paste an article, blog, or news URL',
-  'canvas.mindMapDocumentSummary.webLinkHint': 'We fetch the page and add it to your corpus for indexing.',
+  'canvas.mindMapDocumentSummary.webLinkHint':
+    'We fetch the page and add it to your corpus for indexing.',
   'canvas.mindMapDocumentSummary.generateButton': 'Generate mind map',
   'canvas.mindMapDocumentSummary.generateSuccess': 'Mind map generated',
   'canvas.mindMapDocumentSummary.generateFailed': 'Generation failed. Please try again.',
@@ -1293,11 +1577,16 @@ export default {
   'canvas.mindMapDocumentSummary.invalidDocType': 'Only Word (.docx) and PDF files are supported',
   'canvas.mindMapDocumentSummary.invalidImageType': 'Only JPG and PNG images are supported',
   'canvas.mindMapDocumentSummary.docTooLarge': 'File is too large. Maximum size is 20MB.',
-  'canvas.mindMapDocumentSummary.pasteTooLong': 'Pasted text exceeds the model input limit (about 900,000 characters). Please shorten it.',
-  'canvas.mindMapDocumentSummary.contentTooLongForModel': 'Extracted text exceeds the model input limit (~900,000 characters / qwen3.6-flash 991K tokens). Please use a shorter document.',
-  'canvas.mindMapDocumentSummary.extractTooLongForModel': 'This file’s text is too long for the model. Please upload a shorter document (under ~900,000 characters of text).',
-  'canvas.mindMapDocumentSummary.storageConflictCleared': 'The saved extract was missing or out of sync and has been cleared. Please upload or paste the document again.',
-  'canvas.mindMapDocumentSummary.contentFiltered': 'This content was blocked by the safety filter. Edit the text and try again.',
+  'canvas.mindMapDocumentSummary.pasteTooLong':
+    'Pasted text exceeds the model input limit (about 900,000 characters). Please shorten it.',
+  'canvas.mindMapDocumentSummary.contentTooLongForModel':
+    'Extracted text exceeds the model input limit (~900,000 characters / qwen3.6-flash 991K tokens). Please use a shorter document.',
+  'canvas.mindMapDocumentSummary.extractTooLongForModel':
+    'This file’s text is too long for the model. Please upload a shorter document (under ~900,000 characters of text).',
+  'canvas.mindMapDocumentSummary.storageConflictCleared':
+    'The saved extract was missing or out of sync and has been cleared. Please upload or paste the document again.',
+  'canvas.mindMapDocumentSummary.contentFiltered':
+    'This content was blocked by the safety filter. Edit the text and try again.',
   'canvas.mindMapSideToolbar.learningSheet': 'Learning sheet',
   'canvas.mobile.learningSheet': 'Learning sheet',
   'canvas.mobile.learningSheetCustomDesc': 'Tap a node to blank it. Tap again to restore.',
@@ -1311,11 +1600,13 @@ export default {
   'canvas.mindClassroom.audienceLine': 'Audience: {level} (from bottom “Audience level”)',
   'canvas.mindClassroom.start': 'Start lecture',
   'canvas.mindClassroom.startComingSoon': 'Coming soon — stay tuned',
-  'canvas.mindClassroom.startPreview': 'Selected “{mastery}” · “{presentation}” · “{tone}” · audience “{audience}”. Signed-in users queue a script / lesson plan; guests use the local template.',
+  'canvas.mindClassroom.startPreview':
+    'Selected “{mastery}” · “{presentation}” · “{tone}” · audience “{audience}”. Signed-in users queue a script / lesson plan; guests use the local template.',
   'canvas.mindClassroom.queue.queued': 'Queued for lecture…',
   'canvas.mindClassroom.queue.planning': 'Generating the script / lesson plan…',
   'canvas.mindClassroom.queue.transcriptBranch': 'Writing the lesson plan for {name}…',
-  'canvas.mindClassroom.queue.transcriptRemaining': 'Writing the remaining lesson plan ({done}/{total})…',
+  'canvas.mindClassroom.queue.transcriptRemaining':
+    'Writing the remaining lesson plan ({done}/{total})…',
   'canvas.mindClassroom.queue.transcript': 'Writing the script / lesson plan…',
   'canvas.mindClassroom.queue.generating': 'Generating slides…',
   'canvas.mindClassroom.queue.loadingVoice': 'Loading voice…',
@@ -1324,8 +1615,10 @@ export default {
   'canvas.mindClassroom.queue.failed': 'Lecture prep failed',
   'canvas.mindClassroom.queue.cancel': 'Cancel queue',
   'canvas.mindClassroom.queue.restart': 'Rewrite lesson plan',
-  'canvas.mindClassroom.queue.restartHint': 'Rewrite the script / lesson plan with the current settings',
-  'canvas.mindClassroom.queue.guestHint': 'Guests use the local template. Sign in to queue an engine-written script / lesson plan.',
+  'canvas.mindClassroom.queue.restartHint':
+    'Rewrite the script / lesson plan with the current settings',
+  'canvas.mindClassroom.queue.guestHint':
+    'Guests use the local template. Sign in to queue an engine-written script / lesson plan.',
   'canvas.mindClassroom.queue.loginRequired': 'Sign in to start a lecture.',
   'canvas.mindClassroom.queue.preparing': 'Preparing the lecture…',
   'canvas.mindClassroom.settings.masteryTitle': 'How familiar am I with this map?',
@@ -1334,15 +1627,20 @@ export default {
   'canvas.mindClassroom.settings.mastery.teach.title': 'Prep to teach',
   'canvas.mindClassroom.settings.presentationTitle': 'How should the lecture be presented?',
   'canvas.mindClassroom.settings.presentation.canvas_tour.title': 'Canvas voice tour',
-  'canvas.mindClassroom.settings.presentation.canvas_tour.desc': 'Voice lecture on the map canvas — main branches or node-by-node.',
+  'canvas.mindClassroom.settings.presentation.canvas_tour.desc':
+    'Voice lecture on the map canvas — main branches or node-by-node.',
   'canvas.mindClassroom.settings.presentation.slide_deck.title': 'Slide lecture',
-  'canvas.mindClassroom.settings.presentation.slide_deck.desc': 'AI slides beside the map — dual-pane, page-by-page narration.',
-  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon': 'In development — coming soon',
+  'canvas.mindClassroom.settings.presentation.slide_deck.desc':
+    'AI slides beside the map — dual-pane, page-by-page narration.',
+  'canvas.mindClassroom.settings.presentation.slide_deck.comingSoon':
+    'In development — coming soon',
   'canvas.mindClassroom.settings.tourScopeTitle': 'Tour detail',
   'canvas.mindClassroom.settings.tourScope.main_branch.title': 'Main branches',
-  'canvas.mindClassroom.settings.tourScope.main_branch.desc': 'Walk first-level branches at a steady pace.',
+  'canvas.mindClassroom.settings.tourScope.main_branch.desc':
+    'Walk first-level branches at a steady pace.',
   'canvas.mindClassroom.settings.tourScope.each_node.title': 'Node by node',
-  'canvas.mindClassroom.settings.tourScope.each_node.desc': 'Visit every node — better for close reading.',
+  'canvas.mindClassroom.settings.tourScope.each_node.desc':
+    'Visit every node — better for close reading.',
   'canvas.mindClassroom.settings.slideStyleTitle': 'Slide style',
   'canvas.mindClassroom.settings.slideStyle.general.title': 'General slides',
   'canvas.mindClassroom.settings.slideStyle.chalkboard.title': 'Chalkboard',
@@ -1360,7 +1658,8 @@ export default {
   'canvas.mindClassroom.settings.tone.close_read': 'Close reading',
   'canvas.mindClassroom.settings.tone.examples': 'Rich examples',
   'canvas.mindClassroom.settings.tone.exam_outline': 'Exam outline',
-  'canvas.mindClassroom.lecture.needDiagram': 'Create a mind map on the canvas first, then start the lecture.',
+  'canvas.mindClassroom.lecture.needDiagram':
+    'Create a mind map on the canvas first, then start the lecture.',
   'canvas.mindClassroom.lecture.emptySteps': 'This map has no nodes to lecture on.',
   'canvas.mindClassroom.lecture.cancelled': 'Lecture queue cancelled.',
   'canvas.mindClassroom.lecture.queueFailed': 'Lecture prep failed. Please try again.',
@@ -1377,33 +1676,54 @@ export default {
   'canvas.mindClassroom.lecture.captionShow': 'Show captions',
   'canvas.mindClassroom.lecture.script.noBranches': 'several key points',
   'canvas.mindClassroom.lecture.script.leafNode': 'no deeper nodes under this branch',
-  'canvas.mindClassroom.lecture.script.overview.classroom': 'Welcome. Today we study “{topic}” for a “{audience}” audience at a “{mastery}” pace. The map covers: {branches}. We start with the whole picture, then each branch.',
-  'canvas.mindClassroom.lecture.script.overview.story': 'Treat “{topic}” as a story title. For “{audience}”, we move from the big picture into chapters: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.dialogue': 'Let’s look at “{topic}” together. As a “{audience}” learner, what stands out first? The map includes: {branches}. We’ll go Q&A style.',
-  'canvas.mindClassroom.lecture.script.overview.socratic': 'Hold the conclusions. Why is “{topic}” worth a map? At “{mastery}” depth we’ll question these branches: {branches}.',
-  'canvas.mindClassroom.lecture.script.overview.fast': 'Quick tour of “{topic}” ({audience}). Trunk: {branches}. Short stops on each branch next.',
-  'canvas.mindClassroom.lecture.script.overview.close_read': 'Close-read open: topic “{topic}”. Hold the structure—{branches}—before reading each branch. Audience: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.examples': 'Start with examples. “{topic}” is like scenes in class or life; branches are scenes: {branches}. Audience: {audience}.',
-  'canvas.mindClassroom.lecture.script.overview.exam_outline': 'Exam overview: “{topic}”. Memorize the trunk—{branches}. Level: {audience}; pace: {mastery}.',
-  'canvas.mindClassroom.lecture.script.branch.classroom': 'Branch {index}/{total}: “{title}”. Under it: {children}. See where this sits in the whole map.',
-  'canvas.mindClassroom.lecture.script.branch.story': 'Chapter {index}: “{title}”. It introduces: {children}. Notice how they move the story forward.',
-  'canvas.mindClassroom.lecture.script.branch.dialogue': 'Quick question: what comes to mind for “{title}”? The map shows: {children}. Compare ({index}/{total}).',
-  'canvas.mindClassroom.lecture.script.branch.socratic': 'Why is “{title}” its own branch? How does it relate to {children}? Answer first, then check the map ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.overview.classroom':
+    'Welcome. Today we study “{topic}” for a “{audience}” audience at a “{mastery}” pace. The map covers: {branches}. We start with the whole picture, then each branch.',
+  'canvas.mindClassroom.lecture.script.overview.story':
+    'Treat “{topic}” as a story title. For “{audience}”, we move from the big picture into chapters: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.dialogue':
+    'Let’s look at “{topic}” together. As a “{audience}” learner, what stands out first? The map includes: {branches}. We’ll go Q&A style.',
+  'canvas.mindClassroom.lecture.script.overview.socratic':
+    'Hold the conclusions. Why is “{topic}” worth a map? At “{mastery}” depth we’ll question these branches: {branches}.',
+  'canvas.mindClassroom.lecture.script.overview.fast':
+    'Quick tour of “{topic}” ({audience}). Trunk: {branches}. Short stops on each branch next.',
+  'canvas.mindClassroom.lecture.script.overview.close_read':
+    'Close-read open: topic “{topic}”. Hold the structure—{branches}—before reading each branch. Audience: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.examples':
+    'Start with examples. “{topic}” is like scenes in class or life; branches are scenes: {branches}. Audience: {audience}.',
+  'canvas.mindClassroom.lecture.script.overview.exam_outline':
+    'Exam overview: “{topic}”. Memorize the trunk—{branches}. Level: {audience}; pace: {mastery}.',
+  'canvas.mindClassroom.lecture.script.branch.classroom':
+    'Branch {index}/{total}: “{title}”. Under it: {children}. See where this sits in the whole map.',
+  'canvas.mindClassroom.lecture.script.branch.story':
+    'Chapter {index}: “{title}”. It introduces: {children}. Notice how they move the story forward.',
+  'canvas.mindClassroom.lecture.script.branch.dialogue':
+    'Quick question: what comes to mind for “{title}”? The map shows: {children}. Compare ({index}/{total}).',
+  'canvas.mindClassroom.lecture.script.branch.socratic':
+    'Why is “{title}” its own branch? How does it relate to {children}? Answer first, then check the map ({index}/{total}).',
   'canvas.mindClassroom.lecture.script.branch.fast': '“{title}” → {children}. ({index}/{total})',
-  'canvas.mindClassroom.lecture.script.branch.close_read': 'Close-read “{title}”. Trace: {children}. This is segment {index}/{total}—watch wording and levels.',
-  'canvas.mindClassroom.lecture.script.branch.examples': 'Example for “{title}”: picture a concrete scene with {children}. Branch {index}/{total}.',
-  'canvas.mindClassroom.lecture.script.branch.exam_outline': 'Point {index}/{total}: “{title}”. Sub-points: {children}. Memorize the title, then details.',
-  'canvas.mindClassroom.lecture.script.closing.first_look': 'Wrap-up: you now have the skeleton of “{topic}”. Scan the map once more and mark two unfamiliar spots for next time.',
-  'canvas.mindClassroom.lecture.script.closing.review': 'Review close: can you retell the trunk of “{topic}” without looking? If a branch sticks, revisit just that branch.',
-  'canvas.mindClassroom.lecture.script.closing.teach': 'Prep close: for a “{audience}” class on “{topic}”, follow open–develop–close on the map. Any branch can become a classroom question.',
-  'canvas.mindMapSideToolbar.oneSentenceIntro': 'Describe a topic or edit request in one sentence to generate or refine the map',
+  'canvas.mindClassroom.lecture.script.branch.close_read':
+    'Close-read “{title}”. Trace: {children}. This is segment {index}/{total}—watch wording and levels.',
+  'canvas.mindClassroom.lecture.script.branch.examples':
+    'Example for “{title}”: picture a concrete scene with {children}. Branch {index}/{total}.',
+  'canvas.mindClassroom.lecture.script.branch.exam_outline':
+    'Point {index}/{total}: “{title}”. Sub-points: {children}. Memorize the title, then details.',
+  'canvas.mindClassroom.lecture.script.closing.first_look':
+    'Wrap-up: you now have the skeleton of “{topic}”. Scan the map once more and mark two unfamiliar spots for next time.',
+  'canvas.mindClassroom.lecture.script.closing.review':
+    'Review close: can you retell the trunk of “{topic}” without looking? If a branch sticks, revisit just that branch.',
+  'canvas.mindClassroom.lecture.script.closing.teach':
+    'Prep close: for a “{audience}” class on “{topic}”, follow open–develop–close on the map. Any branch can become a classroom question.',
+  'canvas.mindMapSideToolbar.oneSentenceIntro':
+    'Describe a topic or edit request in one sentence to generate or refine the map',
   'canvas.mindMapSideToolbar.documentSummary': 'Document Summary',
-  'fileCenter.intro': 'A package is a curated set of sources for this diagram. Add files, notes, or web pages — the diagram completes its branches from these sources.',
+  'fileCenter.intro':
+    'A package is a curated set of sources for this diagram. Add files, notes, or web pages — the diagram completes its branches from these sources.',
   'fileCenter.defaultPackageName': 'Untitled package',
   'fileCenter.packageNameLabel': 'Package name',
   'fileCenter.createPackage': 'Create package',
   'fileCenter.deletePackage': 'Delete package',
-  'fileCenter.confirmDeletePackage': 'Delete this package and all of its sources? This cannot be undone.',
+  'fileCenter.confirmDeletePackage':
+    'Delete this package and all of its sources? This cannot be undone.',
   'fileCenter.corpusStatus': '{completed} of {total} sources indexed',
   'fileCenter.noSources': 'No sources yet. Add one below.',
   'fileCenter.addSource': 'Add source',
@@ -1433,9 +1753,12 @@ export default {
   'canvas.mindMapSideToolbar.outlineEmpty': 'No nodes yet',
   'canvas.mindMapSideToolbar.aiGenerateTab': 'AI Generate',
   'canvas.mindMapSideToolbar.outlineEditHint': 'Double-click any row to edit inline',
-  'canvas.mindMapSideToolbar.outlineIntro': 'Edit structure in the outline — drag to reorder, paste lines to bulk-add',
-  'canvas.mindMapSideToolbar.outlineDragHint': 'Drag to reorder; drop above/below for siblings, center to nest as child',
-  'canvas.mindMapSideToolbar.outlinePasteHint': 'Select a node and paste multi-line text to add sibling nodes in bulk',
+  'canvas.mindMapSideToolbar.outlineIntro':
+    'Edit structure in the outline — drag to reorder, paste lines to bulk-add',
+  'canvas.mindMapSideToolbar.outlineDragHint':
+    'Drag to reorder; drop above/below for siblings, center to nest as child',
+  'canvas.mindMapSideToolbar.outlinePasteHint':
+    'Select a node and paste multi-line text to add sibling nodes in bulk',
   'canvas.mindMapPaste.inserted': 'Inserted {count} sibling node(s)',
   'canvas.mindMapPaste.truncated': 'Line limit reached — only the first 50 lines were inserted',
   'canvas.mindMapSideToolbar.realtimeSync': 'Live sync',
@@ -1445,42 +1768,54 @@ export default {
   'canvas.mindMapSideToolbar.deleteBranch': 'Delete branch',
   'canvas.mindMapSideToolbar.expandBranch': 'Expand branch',
   'canvas.mindMapSideToolbar.collapseBranch': 'Collapse branch',
-  'canvas.mindMapSideToolbar.aiGenerateDesc': 'Expand the mind map from the current topic in one sentence.',
+  'canvas.mindMapSideToolbar.aiGenerateDesc':
+    'Expand the mind map from the current topic in one sentence.',
   'canvas.mindMapSideToolbar.enterLearningSheet': 'Enable learning sheet',
   'canvas.mindMapSideToolbar.exitLearningSheet': 'Exit learning sheet',
   'canvas.mindMapSideToolbar.restoreFullDiagram': 'Restore full diagram',
   'canvas.mindMapSideToolbar.restoreFullDiagramConfirmTitle': 'Restore diagram',
-  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody': 'Restoring replaces the current diagram with the one from before blanks were applied. Blanked nodes are filled back in, and any wording you changed is overwritten. Continue?',
-  'canvas.mindMapSideToolbar.learningSheetIntro': 'Choose how to create a learning sheet for practice and review.',
+  'canvas.mindMapSideToolbar.restoreFullDiagramConfirmBody':
+    'Restoring replaces the current diagram with the one from before blanks were applied. Blanked nodes are filled back in, and any wording you changed is overwritten. Continue?',
+  'canvas.mindMapSideToolbar.learningSheetIntro':
+    'Choose how to create a learning sheet for practice and review.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankTitle': 'Blank all branches',
-  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc': 'Blank every node except the center topic; reference answers appear below the diagram.',
+  'canvas.mindMapSideToolbar.learningSheetFullBlankDesc':
+    'Blank every node except the center topic; reference answers appear below the diagram.',
   'canvas.mindMapSideToolbar.learningSheetFullBlankHistory': 'Blank all nodes',
   'canvas.mindMapSideToolbar.learningSheetRandomTitle': 'Random blanks',
-  'canvas.mindMapSideToolbar.learningSheetRandomDesc': 'Randomly blanks about 20% of nodes; answers appear below the diagram.',
-  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint': '{count} node(s) blanked · Esc to dismiss',
+  'canvas.mindMapSideToolbar.learningSheetRandomDesc':
+    'Randomly blanks about 20% of nodes; answers appear below the diagram.',
+  'canvas.mindMapSideToolbar.learningSheetRandomActiveHint':
+    '{count} node(s) blanked · Esc to dismiss',
   'canvas.mindMapSideToolbar.learningSheetCustomTitle': 'Custom blanks',
-  'canvas.mindMapSideToolbar.learningSheetCustomDesc': 'Cursor becomes a hammer — click nodes to blank; click again to restore.',
+  'canvas.mindMapSideToolbar.learningSheetCustomDesc':
+    'Cursor becomes a hammer — click nodes to blank; click again to restore.',
   'canvas.mindMapSideToolbar.learningSheetActiveStatus': 'Active · {count} node(s) blanked',
-  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel': 'Pick mode · click nodes on the canvas',
+  'canvas.mindMapSideToolbar.learningSheetPickActiveInPanel':
+    'Pick mode · click nodes on the canvas',
   'canvas.mindMapSideToolbar.learningSheetPickTitle': 'Custom blank mode',
-  'canvas.mindMapSideToolbar.learningSheetPickHint': 'Click to blank, click again to restore · {count} blanked · Esc to exit',
+  'canvas.mindMapSideToolbar.learningSheetPickHint':
+    'Click to blank, click again to restore · {count} blanked · Esc to exit',
   'canvas.mindMapSideToolbar.learningSheetPickDone': 'Done',
-  'canvas.mindMapSideToolbar.learningSheetProtectedNode': 'Topic and structural nodes cannot be blanked',
+  'canvas.mindMapSideToolbar.learningSheetProtectedNode':
+    'Topic and structural nodes cannot be blanked',
   'canvas.mindMapSideToolbar.learningSheetBlankHistory': 'Blank node',
   'canvas.mindMapSideToolbar.learningSheetRandomBlankHistory': 'Random blank nodes',
   'canvas.mindMapSideToolbar.learningSheetRestoreHistory': 'Restore node text',
   'canvas.mindMapSideToolbar.learningSheetHideAnswers': 'Hide reference answers',
   'canvas.mindMapSideToolbar.learningSheetKeepAnswers': 'Keep reference answers',
-  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint': 'When off, blanked nodes do not show answers on the canvas',
+  'canvas.mindMapSideToolbar.learningSheetKeepAnswersHint':
+    'When off, blanked nodes do not show answers on the canvas',
   'canvas.mindMapSideToolbar.learningSheetAnswersLabel': 'Canvas answers',
   'canvas.mindMapSideToolbar.learningSheetAnswersShow': 'Show',
   'canvas.mindMapSideToolbar.learningSheetAnswersHide': 'Hide',
   'canvas.mindMapSideToolbar.learningSheetAnswersShortcut': 'Shortcut: Ctrl + Shift + H',
   'canvas.mindMapSideToolbar.openMindmate': 'Open MindMate',
-  'canvas.toolbar.learningSheetExportNudgeTitle': 'Create a worksheet in one click for more effective review',
+  'canvas.toolbar.learningSheetExportNudgeTitle':
+    'Create a worksheet in one click for more effective review',
   'canvas.toolbar.learningSheetExportNudgeDesc': 'Export PNG or PDF to print or share.',
   'canvas.toolbar.learningSheetExportNudgeDismiss': 'Got it',
-  'canvas.toolbar.learningSheetExportNudgeNeverRemind': 'Don\'t remind again',
+  'canvas.toolbar.learningSheetExportNudgeNeverRemind': "Don't remind again",
   'diagram.flow.newCause': 'New cause',
   'diagram.flow.newEffect': 'New effect',
   'diagram.history.addAnalogyPair': 'Add analogy pair',
@@ -1569,7 +1904,8 @@ export default {
   'editor.redo': 'Redo',
   'editor.saveDiagram': 'Save Diagram',
   'editor.selectDiagramType': 'Select Diagram Type',
-  'editor.slotsFull': 'Space full, auto-save not available at the moment. Please delete existing diagrams to free more space.',
+  'editor.slotsFull':
+    'Space full, auto-save not available at the moment. Please delete existing diagrams to free more space.',
   'editor.undo': 'Undo',
   'editor.zoomIn': 'Zoom In',
   'editor.zoomOut': 'Zoom Out',
@@ -1610,7 +1946,8 @@ export default {
   'landing.diagramGrid.tree_map.title': 'Tree Map',
   'landing.diagramGrid.voice_notes.desc': 'Record & mindmap',
   'landing.diagramGrid.voice_notes.title': 'Voice notes',
-  'landing.template.freePlaceholder': 'Describe your topic or structure (branches, steps, categories…) or choose a template below…',
+  'landing.template.freePlaceholder':
+    'Describe your topic or structure (branches, steps, categories…) or choose a template below…',
   'landing.template.slot.criterion': 'Classification',
   'landing.template.slot.event': 'Event',
   'landing.template.slot.itemA': 'Item A',
@@ -1641,13 +1978,14 @@ export default {
   'mindgraphLanding.loadOrgSessionsFailed': 'Could not load school sessions',
   'mindgraphLanding.networkError': 'Network error',
   'mindgraphLanding.networkErrorJoin': 'Network error, failed to join',
-  'mindgraphLanding.orgSessionsEmpty': 'No school sessions right now. A colleague must start “School collaboration” on the canvas.',
+  'mindgraphLanding.orgSessionsEmpty':
+    'No school sessions right now. A colleague must start “School collaboration” on the canvas.',
   'mindgraphLanding.participantsOnline': '{n} online',
   'mindgraphLanding.schoolCollab': 'School collaboration',
   'mindgraphLanding.sharedCodeHint': 'Enter the invitation code (xxx-xxx) to join their session.',
   'mindgraphLanding.sharedCollab': 'Shared collaboration',
   'mindgraphLanding.joinDiagramEdit': 'Join diagram editing',
-  'mindgraphLanding.welcome': 'Hello {username}, I\'m your MindGraph AI visual thinking assistant',
+  'mindgraphLanding.welcome': "Hello {username}, I'm your MindGraph AI visual thinking assistant",
   'canvasPage.collabReconnecting': 'Reconnecting to collaboration…',
   'canvasPage.collabConnectionFailed': 'Collaboration connection lost.',
   'canvasPage.collabRetryConnection': 'Retry',
@@ -1706,87 +2044,117 @@ export default {
   'canvas.ribbon.layoutBranchGap': 'Branch gap',
   'canvas.ribbon.layoutRank': 'Rank gap',
   'canvas.ribbon.layoutStroke': 'Stroke',
-  'canvas.ribbon.layoutBranchWrapHint': 'Wrap width for branch labels. Lower values make long labels narrower and taller, so the map looks tighter. Chinese can still grow up to 1.5×.',
-  'canvas.ribbon.layoutTopicWrapHint': 'Wrap width for the center topic. Lower values make the topic node narrower. Chinese can still grow up to 1.5×.',
-  'canvas.ribbon.layoutMinWidthHint': 'Minimum width for short labels. Default underline children are stretched to this width; lower values make the map tighter.',
-  'canvas.ribbon.layoutPaddingXHint': 'Left and right padding inside each node. Lower values make nodes and underlines narrower.',
-  'canvas.ribbon.layoutPaddingYHint': 'Top and bottom padding inside each node. Lower values make nodes shorter.',
+  'canvas.ribbon.layoutBranchWrapHint':
+    'Wrap width for branch labels. Lower values make long labels narrower and taller, so the map looks tighter. Chinese can still grow up to 1.5×.',
+  'canvas.ribbon.layoutTopicWrapHint':
+    'Wrap width for the center topic. Lower values make the topic node narrower. Chinese can still grow up to 1.5×.',
+  'canvas.ribbon.layoutMinWidthHint':
+    'Minimum width for short labels. Default underline children are stretched to this width; lower values make the map tighter.',
+  'canvas.ribbon.layoutPaddingXHint':
+    'Left and right padding inside each node. Lower values make nodes and underlines narrower.',
+  'canvas.ribbon.layoutPaddingYHint':
+    'Top and bottom padding inside each node. Lower values make nodes shorter.',
   'canvas.ribbon.layoutSiblingGapHint': 'Vertical gap between sibling nodes under the same parent.',
   'canvas.ribbon.layoutBranchGapHint': 'Vertical gap between neighboring top-level branches.',
-  'canvas.ribbon.layoutRankHint': 'Horizontal gap between the topic and branches, and between ranks.',
-  'canvas.ribbon.layoutStrokeHint': 'Thickness of the tree connectors. Underline bars follow the same stroke.',
+  'canvas.ribbon.layoutRankHint':
+    'Horizontal gap between the topic and branches, and between ranks.',
+  'canvas.ribbon.layoutStrokeHint':
+    'Thickness of the tree connectors. Underline bars follow the same stroke.',
   'canvas.ribbon.layoutReset': 'Reset',
   'canvas.ribbon.layoutResetHint': 'Clear this diagram’s layout tweaks and restore the defaults',
   'canvas.ribbon.layoutContextWrap': 'Context wrap',
-  'canvas.ribbon.layoutContextWrapHint': 'Wrap width for context labels. Lower values make the context circles tighter. Chinese can still grow up to 1.5×.',
+  'canvas.ribbon.layoutContextWrapHint':
+    'Wrap width for context labels. Lower values make the context circles tighter. Chinese can still grow up to 1.5×.',
   'canvas.ribbon.layoutMinContextDiameter': 'Min context',
-  'canvas.ribbon.layoutMinContextDiameterHint': 'Minimum diameter of a context circle. Lower values shrink short labels.',
+  'canvas.ribbon.layoutMinContextDiameterHint':
+    'Minimum diameter of a context circle. Lower values shrink short labels.',
   'canvas.ribbon.layoutTopicContextGap': 'Ring gap',
   'canvas.ribbon.layoutTopicContextGapHint': 'Gap between the topic circle and the context ring.',
   'canvas.ribbon.layoutOuterMargin': 'Outer margin',
   'canvas.ribbon.layoutOuterMarginHint': 'Gap between the context circles and the outer boundary.',
   'canvas.ribbon.layoutAttributeWrap': 'Attribute wrap',
-  'canvas.ribbon.layoutAttributeWrapHint': 'Wrap width for attribute labels. Lower values make the bubbles tighter. Chinese can still grow up to 1.5×.',
+  'canvas.ribbon.layoutAttributeWrapHint':
+    'Wrap width for attribute labels. Lower values make the bubbles tighter. Chinese can still grow up to 1.5×.',
   'canvas.ribbon.layoutTopicRingGap': 'Topic gap',
   'canvas.ribbon.layoutTopicRingGapHint': 'Gap between the topic and the attribute ring.',
   'canvas.ribbon.layoutRingGap': 'Bubble gap',
   'canvas.ribbon.layoutRingGapHint': 'Gap between neighboring attributes on the ring.',
   'canvas.ribbon.layoutMinAttributeRadius': 'Min bubble',
-  'canvas.ribbon.layoutMinAttributeRadiusHint': 'Minimum radius of an attribute bubble. Lower values shrink short labels.',
+  'canvas.ribbon.layoutMinAttributeRadiusHint':
+    'Minimum radius of an attribute bubble. Lower values shrink short labels.',
   'canvas.ribbon.layoutColumnSpacing': 'Column gap',
-  'canvas.ribbon.layoutColumnSpacingHint': 'Horizontal gap between a topic and the similarities, and between the similarities and the other topic.',
+  'canvas.ribbon.layoutColumnSpacingHint':
+    'Horizontal gap between a topic and the similarities, and between the similarities and the other topic.',
   'canvas.ribbon.layoutSimilarityGap': 'Similarity gap',
   'canvas.ribbon.layoutSimilarityGapHint': 'Vertical gap between similarity capsules.',
   'canvas.ribbon.layoutDifferenceGap': 'Difference gap',
   'canvas.ribbon.layoutDifferenceGapHint': 'Vertical gap between difference capsules.',
   'canvas.ribbon.layoutCapsuleHeightCap': 'Capsule height',
-  'canvas.ribbon.layoutCapsuleHeightCapHint': 'Maximum height of similarity and difference capsules. Taller text grows the capsule sideways.',
+  'canvas.ribbon.layoutCapsuleHeightCapHint':
+    'Maximum height of similarity and difference capsules. Taller text grows the capsule sideways.',
   'canvas.ribbon.layoutTreeWrap': 'Node wrap',
-  'canvas.ribbon.layoutTreeWrapHint': 'Wrap width for category and leaf labels. Lower values make the tree tighter. Chinese can still grow up to 1.5×.',
-  'canvas.ribbon.layoutTreePadXHint': 'Left and right padding inside category and leaf nodes, counted together. Lower values make nodes narrower.',
+  'canvas.ribbon.layoutTreeWrapHint':
+    'Wrap width for category and leaf labels. Lower values make the tree tighter. Chinese can still grow up to 1.5×.',
+  'canvas.ribbon.layoutTreePadXHint':
+    'Left and right padding inside category and leaf nodes, counted together. Lower values make nodes narrower.',
   'canvas.ribbon.layoutCategoryGap': 'Column gap',
   'canvas.ribbon.layoutCategoryGapHint': 'Horizontal gap between neighboring category columns.',
   'canvas.ribbon.layoutLeafGap': 'Leaf gap',
   'canvas.ribbon.layoutLeafGapHint': 'Vertical gap between leaves under the same category.',
   'canvas.ribbon.layoutPartWrap': 'Part wrap',
-  'canvas.ribbon.layoutPartWrapHint': 'Wrap width for part and subpart labels. Lower values make nodes narrower. Chinese can still grow up to 1.5×.',
+  'canvas.ribbon.layoutPartWrapHint':
+    'Wrap width for part and subpart labels. Lower values make nodes narrower. Chinese can still grow up to 1.5×.',
   'canvas.ribbon.layoutPillMax': 'Max width',
-  'canvas.ribbon.layoutPillMaxHint': 'Maximum width of a brace-map node. Lower values wrap long labels sooner.',
-  'canvas.ribbon.layoutBracePadXHint': 'Left and right padding inside brace-map nodes. Lower values make nodes narrower.',
+  'canvas.ribbon.layoutPillMaxHint':
+    'Maximum width of a brace-map node. Lower values wrap long labels sooner.',
+  'canvas.ribbon.layoutBracePadXHint':
+    'Left and right padding inside brace-map nodes. Lower values make nodes narrower.',
   'canvas.ribbon.layoutColumnGap': 'Column gap',
-  'canvas.ribbon.layoutColumnGapHint': 'Horizontal gap between the whole and its parts, and between ranks.',
-  'canvas.ribbon.layoutBraceColumnGapHint': 'Horizontal gap between the whole and its parts, and between ranks.',
-  'canvas.ribbon.layoutBraceSiblingGapHint': 'Vertical gap between neighboring parts in the same group.',
+  'canvas.ribbon.layoutColumnGapHint':
+    'Horizontal gap between the whole and its parts, and between ranks.',
+  'canvas.ribbon.layoutBraceColumnGapHint':
+    'Horizontal gap between the whole and its parts, and between ranks.',
+  'canvas.ribbon.layoutBraceSiblingGapHint':
+    'Vertical gap between neighboring parts in the same group.',
   'canvas.ribbon.layoutBraceStrokeHint': 'Thickness of the brace lines.',
   'canvas.ribbon.layoutStepsPerRow': 'Steps per row',
-  'canvas.ribbon.layoutStepsPerRowHint': 'How many steps sit on one horizontal row before the flow wraps.',
+  'canvas.ribbon.layoutStepsPerRowHint':
+    'How many steps sit on one horizontal row before the flow wraps.',
   'canvas.ribbon.layoutRowGap': 'Row gap',
   'canvas.ribbon.layoutFlowRowGapHint': 'Gap between a wrapped flow row and the row beneath it.',
   'canvas.ribbon.layoutStepGap': 'Step gap',
   'canvas.ribbon.layoutStepGapHint': 'Horizontal gap between neighboring steps.',
   'canvas.ribbon.layoutStepWrap': 'Step wrap',
-  'canvas.ribbon.layoutStepWrapHint': 'Wrap width for step labels. Lower values make steps narrower and taller. Chinese can still grow up to 1.5×.',
+  'canvas.ribbon.layoutStepWrapHint':
+    'Wrap width for step labels. Lower values make steps narrower and taller. Chinese can still grow up to 1.5×.',
   'canvas.ribbon.layoutStepMax': 'Step max',
-  'canvas.ribbon.layoutStepMaxHint': 'Maximum width of a step. A step can still stretch to this cap to cover a substep row.',
+  'canvas.ribbon.layoutStepMaxHint':
+    'Maximum width of a step. A step can still stretch to this cap to cover a substep row.',
   'canvas.ribbon.layoutCauseWrap': 'Cause wrap',
-  'canvas.ribbon.layoutCauseWrapHint': 'Wrap width for cause and effect labels. Lower values make both columns narrower. Chinese can still grow up to 1.5×.',
+  'canvas.ribbon.layoutCauseWrapHint':
+    'Wrap width for cause and effect labels. Lower values make both columns narrower. Chinese can still grow up to 1.5×.',
   'canvas.ribbon.layoutEventWrap': 'Event wrap',
   'canvas.ribbon.layoutEventWrapHint': 'Wrap width for the center event label.',
   'canvas.ribbon.layoutColumnMin': 'Min column',
   'canvas.ribbon.layoutColumnMinHint': 'Minimum width of the cause and effect columns.',
   'canvas.ribbon.layoutSideGap': 'Side gap',
-  'canvas.ribbon.layoutSideGapHint': 'Horizontal gap between the event and the cause or effect column.',
+  'canvas.ribbon.layoutSideGapHint':
+    'Horizontal gap between the event and the cause or effect column.',
   'canvas.ribbon.layoutVerticalGap': 'Vertical gap',
-  'canvas.ribbon.layoutVerticalGapHint': 'Vertical gap between neighboring causes or effects on the same side.',
+  'canvas.ribbon.layoutVerticalGapHint':
+    'Vertical gap between neighboring causes or effects on the same side.',
   'canvas.ribbon.layoutPairsPerRow': 'Pairs per row',
   'canvas.ribbon.layoutPairsPerRowHint': 'How many pairs sit on one row before the bridge wraps.',
   'canvas.ribbon.layoutPairGap': 'Pair gap',
   'canvas.ribbon.layoutPairGapHint': 'Horizontal gap between neighboring analogy pairs.',
   'canvas.ribbon.layoutPairWrap': 'Pair wrap',
-  'canvas.ribbon.layoutPairWrapHint': 'Wrap width for analogy words. Lower values make each pair narrower. Chinese can still grow up to 1.5×.',
+  'canvas.ribbon.layoutPairWrapHint':
+    'Wrap width for analogy words. Lower values make each pair narrower. Chinese can still grow up to 1.5×.',
   'canvas.ribbon.layoutPairVerticalGap': 'Pair height gap',
-  'canvas.ribbon.layoutPairVerticalGapHint': 'Vertical gap between a pair word and the bridge line. A chosen shape opens the gap by the same amount.',
-  'canvas.ribbon.layoutBridgeRowGapHint': 'Gap between a wrapped bridge row and the row beneath it.',
+  'canvas.ribbon.layoutPairVerticalGapHint':
+    'Vertical gap between a pair word and the bridge line. A chosen shape opens the gap by the same amount.',
+  'canvas.ribbon.layoutBridgeRowGapHint':
+    'Gap between a wrapped bridge row and the row beneath it.',
   'canvas.ribbon.tabLearnHint': 'Node explain and Mind Classroom',
   'canvas.ribbon.tabTeachingHint': 'Worksheets and present',
   'canvas.ribbon.tabResearchHint': 'In-school and cross-org collab',
@@ -1797,10 +2165,11 @@ export default {
   'canvas.ribbon.saveToFolderEmpty': 'No folders yet',
   'canvas.ribbon.saveToFolderNew': 'New folder and save',
   'canvas.ribbon.savedToFolder': 'Saved to {name}',
-  'canvas.ribbon.saveToFolderFailed': 'The diagram was saved, but it could not be placed in the folder',
+  'canvas.ribbon.saveToFolderFailed':
+    'The diagram was saved, but it could not be placed in the folder',
   'canvas.ribbon.saveToFolderLoadFailed': 'Could not load folders',
   'canvas.ribbon.tip.reset': 'Clear the canvas back to a blank map',
-  'canvas.ribbon.tip.formatPainter': 'Copy a node\'s style, then click others',
+  'canvas.ribbon.tip.formatPainter': "Copy a node's style, then click others",
   'canvas.ribbon.tip.appearance': 'Change colors and diagram style',
   'canvas.ribbon.tip.numbering': 'Show or hide numbers on main branches',
   'canvas.ribbon.tip.insert': 'Add relationship lines, summaries, or equations',
@@ -1828,7 +2197,8 @@ export default {
   'canvas.ribbon.shareToSeminar': 'Share to seminar',
   'canvas.ribbon.shareToSeminarTip': 'Send this saved diagram to a live seminar',
   'canvas.ribbon.shareToSeminarEmpty': 'No live seminar',
-  'canvas.ribbon.shareToSeminarHint': 'Start or join a seminar in MindMate, then come back to share this diagram.',
+  'canvas.ribbon.shareToSeminarHint':
+    'Start or join a seminar in MindMate, then come back to share this diagram.',
   'canvas.ribbon.shareToSeminarConfirm': 'Share',
   'canvas.ribbon.shareToSeminarNote': 'Add a note (optional)',
   'canvas.ribbon.shareToSeminarDone': 'Shared to "{title}"',
@@ -1893,7 +2263,8 @@ export default {
   'canvas.ribbon.docGenerate': 'Document generate',
   'canvas.ribbon.webGenerate': 'Web link generate',
   'canvas.ribbon.voiceSummary': 'Recording summary',
-  'canvas.ribbon.sourceLocked': 'This diagram already uses {source} as its source. Start a new diagram to use a different generator.',
+  'canvas.ribbon.sourceLocked':
+    'This diagram already uses {source} as its source. Start a new diagram to use a different generator.',
   'canvas.ribbon.sourceKind.doc': 'a document',
   'canvas.ribbon.sourceKind.web': 'a web link',
   'canvas.ribbon.sourceKind.voice': 'a recording',
@@ -1906,15 +2277,19 @@ export default {
   'canvas.ribbon.insertIcon': 'Icon',
   'canvas.ribbon.insertLink': 'Link',
   'canvas.ribbon.makeLearningSheet': 'Learning worksheet',
-  'canvas.ribbon.makeLearningSheetHint': 'Create a worksheet in one click for more effective review',
+  'canvas.ribbon.makeLearningSheetHint':
+    'Create a worksheet in one click for more effective review',
   'canvas.dragPractice.toolbar': 'Drag practice',
-  'canvas.dragPractice.toolbarTip': 'Classroom drag-fill: blank nodes independently, then drag chips back',
+  'canvas.dragPractice.toolbarTip':
+    'Classroom drag-fill: blank nodes independently, then drag chips back',
   'canvas.dragPractice.title': 'Drag practice',
   'canvas.dragPractice.panelTitle': 'Drag practice',
   'canvas.dragPractice.setupHint': 'Choose nodes to blank',
   'canvas.dragPractice.hint': 'Drag the items below into the correct places on the diagram',
-  'canvas.dragPractice.pickHint': 'Click nodes to mark blanks · {count} selected · start below when ready',
-  'canvas.dragPractice.pickThenStart': 'Mark blanks on the canvas, then tap Start practice on the right',
+  'canvas.dragPractice.pickHint':
+    'Click nodes to mark blanks · {count} selected · start below when ready',
+  'canvas.dragPractice.pickThenStart':
+    'Mark blanks on the canvas, then tap Start practice on the right',
   'canvas.dragPractice.start': 'Start practice',
   'canvas.dragPractice.restart': 'Restart',
   'canvas.dragPractice.restarted': 'Practice restarted',
@@ -1967,7 +2342,8 @@ export default {
   'canvas.ribbon.aiHero.classroom.line2': '',
   'canvas.ribbon.aiHero.learningSheet.ribbon': 'Learning sheet',
   'canvas.ribbon.aiHero.learningSheet.title': 'Fill-in worksheet',
-  'canvas.ribbon.aiHero.learningSheet.line1': 'Choose random or custom blanks for class practice and review',
+  'canvas.ribbon.aiHero.learningSheet.line1':
+    'Choose random or custom blanks for class practice and review',
   'canvas.ribbon.aiHero.learningSheet.line2': '',
   'canvas.ribbon.aiHero.brainstorm.ribbon': 'Brainstorm',
   'canvas.ribbon.aiHero.brainstorm.title': 'AI brainstorm',
@@ -2042,7 +2418,8 @@ export default {
   'canvas.workbuddy.aiBlocked': 'AI is not allowed for this account or homework',
   'canvas.workbuddy.explainLocked': 'Confirm the node text before explaining it',
   'canvas.workbuddy.unknownCommand': 'That canvas action is not supported',
-  'canvas.workbuddy.needInsert': 'Name the insert slot for this diagram, such as similarity or difference',
+  'canvas.workbuddy.needInsert':
+    'Name the insert slot for this diagram, such as similarity or difference',
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',

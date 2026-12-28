@@ -4,6 +4,7 @@ import {
   pickFormatBrushStyle,
 } from '@/composables/canvasToolbar/formatBrushStyle'
 import { getMindmapBranchColor } from '@/config/mindmapColors'
+import { resolveConceptMapConceptStyle } from '@/config/novakConceptMapStyle'
 import { diagramInsertLabel, insertLabelFields } from '@/diagramBilingual/insertLabel'
 import type { Connection, DiagramNode } from '@/types'
 import {
@@ -58,6 +59,7 @@ import { isLearningSheetBlankedNode } from '../specLoader/mindMapLearningSheet'
 import { applyTreeMapTopicLayoutToNodes } from '../specLoader/treeMapTopicLayout'
 import { collabForeignLockBlocksAnyId, emitCollabDeleteBlocked } from './collabHelpers'
 import { commitDeleteLayout } from './commitDeleteLayout'
+import { stripConceptMapFocusQuestionPrefix } from './diagramDefaultLabels'
 import { emitCtxEvent } from './events'
 import { syncMindMapSummaryNodeText } from './mindMapSummaryOps'
 import { applyMindMapTextEditBox } from './mindMapTextEditSize'
@@ -147,10 +149,18 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
       ctx.commitLearningSheetNodeContent(nodeId, nextText, nextSecondary)
     }
 
-    if (ctx.type.value === 'concept_map' && nodeId === 'topic' && 'text' in updates) {
+    const isNovakFocusNode =
+      ctx.type.value === 'concept_map' &&
+      (nodeId === 'focus-question' ||
+        (merged.data as { novakRole?: unknown } | undefined)?.novakRole === 'focus_question')
+    if (
+      ctx.type.value === 'concept_map' &&
+      (nodeId === 'topic' || isNovakFocusNode) &&
+      'text' in updates
+    ) {
       const dr = ctx.data.value as Record<string, unknown>
-      const raw = updates.text
-      dr.focus_question = typeof raw === 'string' ? raw.trim() : ''
+      const raw = typeof updates.text === 'string' ? updates.text.trim() : ''
+      dr.focus_question = isNovakFocusNode ? stripConceptMapFocusQuestionPrefix(raw) : raw
     }
 
     // Sync dimension-label text to data.dimension for brace_map, tree_map, bridge_map
@@ -423,11 +433,20 @@ export function useNodeManagementSlice(ctx: DiagramContext) {
         style: { strokeColor: getMindmapBranchColor(i).border },
       }))
     } else if (ctx.type.value === 'concept_map') {
+      const resolvedType =
+        node.type === 'topic' || node.type === 'center' || node.type === 'linking_phrase'
+          ? node.type
+          : 'branch'
+      const idPrefix = resolvedType === 'linking_phrase' ? 'linking' : 'concept'
+      const themeConceptStyle = resolveConceptMapConceptStyle(ctx.data.value._mindmap_theme)
+      const defaultConceptStyle =
+        resolvedType === 'branch' ? { ...themeConceptStyle, ...(node.style ?? {}) } : node.style
       const conceptNode: DiagramNode = {
         ...node,
-        id: node.id || `concept-${Date.now()}-${ctx.data.value.nodes.length}`,
-        type: node.type === 'topic' || node.type === 'center' ? node.type : 'branch',
-        text: node.text || '????',
+        id: node.id || `${idPrefix}-${Date.now()}-${ctx.data.value.nodes.length}`,
+        type: resolvedType,
+        text: node.text || '',
+        ...(defaultConceptStyle ? { style: defaultConceptStyle } : {}),
       }
       ctx.data.value.nodes.push(conceptNode)
       emitCtxEvent(ctx, 'diagram:node_added', { node: conceptNode })

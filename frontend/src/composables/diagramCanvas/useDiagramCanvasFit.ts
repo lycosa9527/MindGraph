@@ -15,6 +15,7 @@ import {
   frameNodesInOpenCanvas,
 } from '@/composables/diagramCanvas/openCanvasNodeFrame'
 import { bindTightFitBoxResize } from '@/composables/diagramCanvas/tightFitResize'
+import { resolveNovakMeasuredOverlaps } from '@/composables/diagrams/novakOverlapGuard'
 import { isDragPracticeSplitOpen } from '@/composables/mindMap/useDragPractice'
 import { useMindMapV2Chrome } from '@/composables/mindMap/useMindMapV2Chrome'
 import { ANIMATION, CANVAS, FIT_PADDING, PANEL, ZOOM } from '@/config/uiConfig'
@@ -87,6 +88,7 @@ export function useDiagramCanvasFit(options: {
       maxZoom?: number
       transitionLane?: string
       occludeRightPx?: number
+      topRatio?: number
     }
   ) => Promise<void>
   ensureNodeVisibleInSafeFraction: (
@@ -172,6 +174,46 @@ export function useDiagramCanvasFit(options: {
     runMindMapFitAfterLoad()
   }
 
+  function isNovakBipartiteConceptMap(): boolean {
+    if (diagramStore.type !== 'concept_map') return false
+    const nodes = diagramStore.data?.nodes
+    if (!nodes || nodes.length <= 1) return false
+    return nodes.some((node) => node.type === 'linking_phrase' || Boolean(node.data?.novakRole))
+  }
+
+  function applyNovakMeasuredOverlapGuard(options?: { allowReadonly?: boolean }): void {
+    if (!isNovakBipartiteConceptMap()) return
+    if (diagramStore.isReadonly && !options?.allowReadonly) return
+    const nodes = diagramStore.data?.nodes
+    if (!nodes || nodes.length <= 1) return
+
+    // Merge store dimensions with live Vue Flow measured dimensions so readonly/export
+    // renders also get exact real-DOM text measurements.
+    const mergedDims: Record<string, { width: number; height: number }> = {
+      ...(diagramStore.nodeDimensions ?? {}),
+    }
+    const flowNodes = getNodes() as Array<{
+      id?: string
+      dimensions?: { width?: number; height?: number }
+      measured?: { width?: number; height?: number }
+    }>
+    if (Array.isArray(flowNodes)) {
+      for (const fn of flowNodes) {
+        if (!fn?.id) continue
+        const w = fn.dimensions?.width ?? fn.measured?.width
+        const h = fn.dimensions?.height ?? fn.measured?.height
+        if (w && h && w > 0 && h > 0) {
+          mergedDims[fn.id] = { width: Number(w), height: Number(h) }
+        }
+      }
+    }
+
+    const patches = resolveNovakMeasuredOverlaps(nodes, mergedDims, diagramStore.data?.connections)
+    for (const patch of patches) {
+      diagramStore.updateNodePosition(patch.id, { x: patch.x, y: patch.y }, false)
+    }
+  }
+
   /** One-shot initial fit resets only when a new diagram is loaded, not on edits. */
   fitEventUnsubscribers.push(
     viewBus.on('diagram:loaded', (payload) => {
@@ -189,13 +231,20 @@ export function useDiagramCanvasFit(options: {
         scheduleMindMapFitAfterLoad()
       } else if (diagramStore.type === 'tree_map') {
         scheduleTreeMapFitAfterLoad()
-      } else if (diagramStore.type !== 'concept_map') {
+      } else if (diagramStore.type !== 'concept_map' || isNovakBipartiteConceptMap()) {
         clearFitAfterLoadTimer()
+        const forceConceptMapFit = diagramStore.type === 'concept_map'
         fitAfterLoadTimeoutId = setTimeout(() => {
           fitAfterLoadTimeoutId = null
           if (hasInitialFitDoneForDiagram.value) return
           hasInitialFitDoneForDiagram.value = true
-          viewBus.emit('view:fit_to_canvas_requested', { animate: true })
+          if (forceConceptMapFit) {
+            applyNovakMeasuredOverlapGuard()
+          }
+          viewBus.emit('view:fit_to_canvas_requested', {
+            animate: true,
+            ...(forceConceptMapFit ? { userInitiated: true } : {}),
+          })
         }, ANIMATION.FIT_VIEWPORT_DELAY)
       }
     }),
@@ -376,6 +425,9 @@ export function useDiagramCanvasFit(options: {
   }
 
   function fitForExport(): Promise<boolean> {
+    if (isNovakBipartiteConceptMap()) {
+      applyNovakMeasuredOverlapGuard({ allowReadonly: true })
+    }
     const container = canvasContainer.value
     const bounds = container
       ? measureDiagramExportFlowBounds(container, getNodes() as DiagramExportFlowNode[])
@@ -401,6 +453,7 @@ export function useDiagramCanvasFit(options: {
       maxZoom?: number
       transitionLane?: string
       occludeRightPx?: number
+      topRatio?: number
     }
   ): Promise<void> {
     if (!nodeIds.length || getNodes().length === 0) return
@@ -420,11 +473,23 @@ export function useDiagramCanvasFit(options: {
       includeHiddenNodes: false,
     } as Parameters<FitViewFn>[0]
     const occludeRightPx = options?.occludeRightPx ?? 0
+    const topRatio = options?.topRatio
 
     if (!animate) {
       cancelViewportTransition(lane)
       void fitView({ ...fitOptions, duration: 0 })
       placeFittedNodesInOpenCanvas(nodeIds, occludeRightPx, maxZoom)
+      if (topRatio !== undefined) {
+        const container = canvasContainer.value
+        const height = container?.clientHeight ?? 0
+        const picked = (getNodes() as GraphNode[]).filter((node) => nodeIds.includes(node.id))
+        const bounds = picked.length > 0 ? getRectOfNodes(picked) : null
+        if (bounds && height >= 80) {
+          const vp = { ...getViewport() }
+          const targetScreenTop = Math.max(88, Math.round(height * topRatio))
+          setViewport({ ...vp, y: targetScreenTop - bounds.y * vp.zoom }, { duration: 0 })
+        }
+      }
       viewBus.emit('view:fit_completed', { mode: 'nodes', animate: false })
       return
     }
@@ -450,6 +515,10 @@ export function useDiagramCanvasFit(options: {
       setViewport(from, { duration: 0 })
     }
     placeFittedNodesInOpenCanvas(nodeIds, occludeRightPx, maxZoom, to)
+    if (topRatio !== undefined && bounds && height >= 80) {
+      const targetScreenTop = Math.max(88, Math.round(height * topRatio))
+      to.y = targetScreenTop - bounds.y * to.zoom
+    }
     const focusX = occludeRightPx > 0 ? (width - occludeRightPx) / 2 : width / 2
 
     await animateViewportTransition(
@@ -620,14 +689,18 @@ export function useDiagramCanvasFit(options: {
         hasInitialFitDoneForDiagram.value = true
         const dv = diagramStore.data as Record<string, unknown> | null | undefined
         const cmapImportFitPending = dv?.['_import_cmap_fit_view_pending'] === true
+        const novakFitPending = isNovakBipartiteConceptMap()
         const isDesktopManual = isDesktopConceptMapManualViewport(diagramStore, uiStore)
-        if (isDesktopManual && !cmapImportFitPending) {
+        if (isDesktopManual && !cmapImportFitPending && !novakFitPending) {
           return
         }
         setTimeout(
           () => {
-            if (dv && typeof dv === 'object' && cmapImportFitPending) {
-              delete dv['_import_cmap_fit_view_pending']
+            if (dv && typeof dv === 'object' && (cmapImportFitPending || novakFitPending)) {
+              if (cmapImportFitPending) delete dv['_import_cmap_fit_view_pending']
+              if (novakFitPending) {
+                applyNovakMeasuredOverlapGuard()
+              }
               fitDiagram(true)
               viewBus.emit('view:fit_completed', { mode: 'cmap_import_hull', animate: true })
               return

@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'हाल {name} परिणामहरू देखाउँदै',
   'aiModel.hostPickBadgeTooltip': 'घरमालिकले यस मोडेलको सचित्र संस्करण सम्पादन गर्दै हुनुहुन्छ (बहु मोडेल दृश्य)',
   'aiModel.hostPickBadgeAria': 'घर मालिकले {name} सम्पादन प्रयोग गर्दै हुनुहुन्छ',
-  'autoComplete.conceptMapRealtime': 'अवधारणा नक्शाले वास्तविक-समय सम्बन्ध सुझावहरू प्रयोग गर्दछ, कृपया लिङ्कहरू सिर्जना गरेर सम्बन्धहरू उत्पन्न गर्नुहोस्',
   'autoComplete.doubleBubbleNeedBothTopics': 'कृपया उत्पन्न गर्नु अघि बायाँ र दायाँ शीर्षकहरू भर्नुहोस्',
   'autoComplete.doubleBubbleTopicPair': '{left} र {right}',
   'autoComplete.enterTopicFirst': 'कृपया पहिले विषय सामग्री प्रविष्ट गर्नुहोस्',

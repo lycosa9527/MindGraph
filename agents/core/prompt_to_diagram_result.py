@@ -13,6 +13,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
+from agents.novak_concept_map.legacy_convert import ensure_novak_concept_map_spec
+
 _SPEC_SIGNATURES: tuple[tuple[str, frozenset[str]], ...] = (
     ("double_bubble_map", frozenset({"left", "right"})),
     ("bridge_map", frozenset({"analogies"})),
@@ -29,7 +31,28 @@ _SPEC_SIGNATURES: tuple[tuple[str, frozenset[str]], ...] = (
 _LLM_ERROR_KEYS = frozenset({"error", "message", "detail", "_error"})
 
 
+def _canvas_nodes_look_like_concept_map(nodes: list[Any]) -> bool:
+    """True when a persist spec carries Novak linking-phrase nodes."""
+    for node in nodes:
+        if not isinstance(node, dict):
+            continue
+        if str(node.get("type") or "") == "linking_phrase":
+            return True
+        data = node.get("data")
+        if isinstance(data, dict) and data.get("novakRole") == "linking_phrase":
+            return True
+    return False
+
+
 def _infer_diagram_type(spec: Dict[str, Any]) -> Optional[str]:
+    nodes = spec.get("nodes")
+    connections = spec.get("connections")
+    if isinstance(nodes, list) and isinstance(connections, list):
+        explicit = spec.get("type")
+        if isinstance(explicit, str) and explicit.strip():
+            return explicit.strip()
+        if _canvas_nodes_look_like_concept_map(nodes):
+            return "concept_map"
     keys = frozenset(spec.keys())
     for diagram_type, required in _SPEC_SIGNATURES:
         if required <= keys:
@@ -202,9 +225,19 @@ def coerce_prompt_to_diagram_spec(spec: Any, diagram_type: str = "") -> Dict[str
     """Coerce LLM label fields to strings so Vue Flow ``.trim`` never sees numbers/objects.
 
     Safe to call on nested children dicts (``diagram_type`` may be empty).
+    Canvas Persist Specs (``nodes[]`` + ``connections[]``) are passed through verbatim
+    with only top-level scalar metadata strings coerced.
     """
     if not isinstance(spec, dict):
         return {}
+    if isinstance(spec.get("nodes"), list) and isinstance(spec.get("connections"), list):
+        out_canvas = dict(spec)
+        for key in ("topic", "focus_question", "title"):
+            if key in out_canvas:
+                out_canvas[key] = _coerce_label_value(out_canvas.get(key))
+        if diagram_type == "concept_map" or out_canvas.get("type") == "concept_map":
+            return ensure_novak_concept_map_spec(out_canvas)
+        return out_canvas
     out = dict(spec)
     for key in list(out.keys()):
         if key in ("left", "right"):
@@ -228,4 +261,6 @@ def coerce_prompt_to_diagram_spec(spec: Any, diagram_type: str = "") -> Dict[str
                         row[rel_key] = _coerce_label_value(row.get(rel_key))
                 rels.append(row)
             out[key] = rels
+    if diagram_type == "concept_map":
+        return ensure_novak_concept_map_spec(out)
     return out

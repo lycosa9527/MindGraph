@@ -9,6 +9,7 @@ import {
 } from '@/composables/diagrams/conceptMapHandles'
 import { resolveLegacyMindMapConnectionStrokeColor } from '@/config/mindMapGeometry'
 import { resolveMindMapLayout, withMindMapLayoutScope } from '@/config/mindMapLayoutOverrides'
+import { resolveConceptMapEdgeStrokeColor } from '@/config/novakConceptMapStyle'
 import {
   type ThinkingMapLayoutType,
   resolveFlowMapLayout,
@@ -420,7 +421,14 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
       .map((conn) => {
         const isAssoc = isMindMapAssociationConnection(conn)
         let effectiveConn =
-          diagramType === 'concept_map' ? augmentConnectionWithOptimalHandles(conn, nodes) : conn
+          diagramType === 'concept_map'
+            ? augmentConnectionWithOptimalHandles(
+                conn,
+                nodes,
+                ctx.nodeDimensions.value,
+                connections
+              )
+            : conn
         if (flowHandles) effectiveConn = flowHandles(effectiveConn)
 
         if (isAssoc) {
@@ -466,13 +474,15 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
             },
           }
         } else if (diagramType === 'concept_map') {
-          const solid = thinkingMapSolidThemeStroke(diagramData._mindmap_theme)
-          if (solid) {
+          const themedStroke = diagramData._mindmap_theme
+            ? resolveConceptMapEdgeStrokeColor(diagramData._mindmap_theme)
+            : thinkingMapSolidThemeStroke(diagramData._mindmap_theme)
+          if (themedStroke) {
             effectiveConn = {
               ...effectiveConn,
               style: {
                 ...(effectiveConn.style || {}),
-                strokeColor: solid,
+                strokeColor: themedStroke,
               },
             }
           }
@@ -506,56 +516,16 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
       })
 
     if (diagramType === 'concept_map' && edges.length > 0) {
-      splitMixedArrowHandleGroups(edges, nodes)
+      splitMixedArrowHandleGroups(edges, nodes, ctx.nodeDimensions.value)
 
-      const targetGroups = new Map<string, MindGraphEdge[]>()
       for (const edge of edges) {
-        const key = `${edge.target}:${edge.targetHandle ?? ''}`
-        if (!targetGroups.has(key)) targetGroups.set(key, [])
-        const tg = targetGroups.get(key)
-        if (tg) {
-          tg.push(edge)
+        if (!edge.data) continue
+        const dir = edge.data.arrowheadDirection
+        edge.data = {
+          ...edge.data,
+          drawTargetArrowhead: dir === 'target' || dir === 'both',
+          drawSourceArrowhead: dir === 'source' || dir === 'both',
         }
-      }
-      for (const group of targetGroups.values()) {
-        const allHaveTarget = group.every(
-          (e) => e.data?.arrowheadDirection === 'target' || e.data?.arrowheadDirection === 'both'
-        )
-        group.forEach((edge, i) => {
-          if (!edge.data) return
-          if (allHaveTarget) {
-            edge.data = { ...edge.data, drawTargetArrowhead: i === 0 }
-          } else {
-            const hasTarget =
-              edge.data.arrowheadDirection === 'target' || edge.data.arrowheadDirection === 'both'
-            edge.data = { ...edge.data, drawTargetArrowhead: hasTarget }
-          }
-        })
-      }
-
-      const sourceGroups = new Map<string, MindGraphEdge[]>()
-      for (const edge of edges) {
-        const key = `${edge.source}:${edge.sourceHandle ?? ''}`
-        if (!sourceGroups.has(key)) sourceGroups.set(key, [])
-        const sg = sourceGroups.get(key)
-        if (sg) {
-          sg.push(edge)
-        }
-      }
-      for (const group of sourceGroups.values()) {
-        const allHaveSource = group.every(
-          (e) => e.data?.arrowheadDirection === 'source' || e.data?.arrowheadDirection === 'both'
-        )
-        group.forEach((edge, i) => {
-          if (!edge.data) return
-          if (allHaveSource) {
-            edge.data = { ...edge.data, drawSourceArrowhead: i === 0 }
-          } else {
-            const hasSource =
-              edge.data.arrowheadDirection === 'source' || edge.data.arrowheadDirection === 'both'
-            edge.data = { ...edge.data, drawSourceArrowhead: hasSource }
-          }
-        })
       }
     }
 
@@ -631,8 +601,12 @@ export function useVueFlowIntegrationSlice(ctx: DiagramContext) {
         targetPosition: edge.targetPosition,
         arrowheadDirection: ((): Connection['arrowheadDirection'] => {
           const d = edge.data?.arrowheadDirection ?? existing?.arrowheadDirection
-          return d === 'source' || d === 'target' || d === 'both' ? d : undefined
+          return d === 'none' || d === 'source' || d === 'target' || d === 'both' ? d : undefined
         })(),
+        arrowheadLocked: existing?.arrowheadLocked ?? edge.data?.arrowheadLocked,
+        handlesLocked: existing?.handlesLocked ?? edge.data?.handlesLocked,
+        noLinkingPhrase: existing?.noLinkingPhrase ?? edge.data?.noLinkingPhrase,
+        curveOffset: edge.data?.curveOffset ?? existing?.curveOffset,
         edgeType: edge.data?.isAssociation ? 'association' : existing?.edgeType,
       }
       return conn

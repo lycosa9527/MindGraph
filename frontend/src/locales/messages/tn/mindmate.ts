@@ -39,7 +39,6 @@ export default {
   'aiModel.tooltip.showingResult': 'Ga jaana e bontsha dipholo tsa {name}',
   'aiModel.hostPickBadgeTooltip': 'Mong wa ntlo o tseleganya mofuta o o nang le ditshwantsho wa sekao seno (Tebo ya Sekao sa Dintsi)',
   'aiModel.hostPickBadgeAria': 'Mong wa ntlo o dirisa {name} Tseleganya',
-  'autoComplete.conceptMapRealtime': 'Mmapa wa kgopolo o dirisa ditshitshinyo tsa botsalano jwa nako ya mmatota, tsweetswee tlhama botsalano ka go tlhama dikgokagano',
   'autoComplete.doubleBubbleNeedBothTopics': 'Tsweetswee tlatsa ditlhogo tse di kafa molemeng le tse di kafa mojeng pele ga o tlhama',
   'autoComplete.doubleBubbleTopicPair': '{left} le {right}',
   'autoComplete.enterTopicFirst': 'Tsweetswee tsenya diteng tsa setlhogo pele',

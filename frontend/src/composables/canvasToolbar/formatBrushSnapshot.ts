@@ -111,6 +111,9 @@ export function resolveFormatBrushThemeFallback(
   }
 
   if (diagramType === 'concept_map') {
+    if (sourceNode.type === 'linking_phrase') {
+      return renderedFormatBrushColorFallback(sourceNode.id)
+    }
     const themeId = data?._mindmap_theme
     const paint = solidThemeNodePaint(themeId, isTopicLikeNode(sourceNode))
     if (paint) return paintToNodeStyle(paint)

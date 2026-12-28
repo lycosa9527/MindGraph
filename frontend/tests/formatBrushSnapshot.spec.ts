@@ -20,6 +20,21 @@ describe('formatBrushSnapshot', () => {
     expect(fallback?.borderColor).toBeTruthy()
   })
 
+  it('does not stamp a concept box onto a Novak linking phrase', () => {
+    const phrase: DiagramNode = {
+      id: 'lp1',
+      type: 'linking_phrase',
+      text: '导致',
+      position: { x: 0, y: 0 },
+    }
+    const fallback = resolveFormatBrushThemeFallback(
+      'concept_map',
+      { _mindmap_theme: 'vibrantBlue' },
+      phrase
+    )
+    expect(fallback?.backgroundColor).toBeUndefined()
+  })
+
   it('snapshots mind-map theme defaults for an unstyled branch', () => {
     const branch: DiagramNode = {
       id: 'branch-1',
