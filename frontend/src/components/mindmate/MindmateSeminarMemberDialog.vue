@@ -68,9 +68,7 @@ const selfId = computed(() => {
   return Number.isFinite(id) && id > 0 ? id : 0
 })
 const excluded = computed(() => new Set(props.excludeIds))
-const showOrgFilter = computed(
-  () => authStore.isPlatformLevel || canBrowseOrgs.value
-)
+const showOrgFilter = computed(() => authStore.isPlatformLevel || canBrowseOrgs.value)
 const trimmedInviteCode = computed(() => props.inviteCode.trim())
 const showInviteFold = computed(() => trimmedInviteCode.value.length > 0)
 
@@ -170,11 +168,7 @@ async function bootstrapPicker(): Promise<void> {
 async function loadMembers(): Promise<void> {
   loading.value = true
   loadFailed.value = false
-  if (
-    !showOrgFilter.value &&
-    workshopChat.orgMembers.length > 0 &&
-    members.value.length === 0
-  ) {
+  if (!showOrgFilter.value && workshopChat.orgMembers.length > 0 && members.value.length === 0) {
     members.value = [...workshopChat.orgMembers]
     remember(members.value)
   }
@@ -188,11 +182,7 @@ async function loadMembers(): Promise<void> {
     if (orgId != null) {
       params.set('org_id', String(orgId))
     }
-    const fromSeminar = await readRoster(`/api/mindmate/org-members?${params}`)
-    const fromChat = fromSeminar ?? (await readRoster(`/api/chat/org-members?${params}`))
-    const page =
-      fromChat ??
-      (await readRoster(`/api/mindmate/seminar/org-members?${params.toString()}`))
+    const page = await readRoster(`/api/mindmate/org-members?${params}`)
     if (!page) {
       if (members.value.length === 0) {
         loadFailed.value = true
@@ -235,9 +225,7 @@ async function copyInviteMessage(): Promise<void> {
     return
   }
   try {
-    await navigator.clipboard.writeText(
-      t('mindmate.home.brief.inviteShareText', { code })
-    )
+    await navigator.clipboard.writeText(t('mindmate.home.brief.inviteShareText', { code }))
     notify.successKey('mindmate.home.brief.inviteShareCopied')
   } catch {
     notify.errorKey('notification.copyFailed')
@@ -476,7 +464,8 @@ function onConfirm(): void {
                   <span
                     class="mm-member-dialog__invite-dot"
                     aria-hidden="true"
-                  >·</span>
+                    >·</span
+                  >
                   <button
                     type="button"
                     class="mm-member-dialog__invite-link-btn"

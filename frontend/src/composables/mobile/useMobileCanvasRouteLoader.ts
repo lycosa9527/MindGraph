@@ -26,7 +26,6 @@ import {
   loadDiagramMarkdownPipeline,
 } from '@/composables/core/diagramMarkdownPipeline'
 import type { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave'
-import type { useInlineRecommendationsCoordinator } from '@/composables/editor/useInlineRecommendationsCoordinator'
 import { replayKittyPendingCanvasAction } from '@/composables/kitty/useKittyMobileHubActionBridge'
 import { studentHomeworkDiagramTitle } from '@/composables/learningSpace/lsHelpers'
 import { paintInteractEditSpec } from '@/composables/training/trainingInteractCanvas'
@@ -63,7 +62,6 @@ export interface UseMobileCanvasRouteLoaderOptions {
   llmResultsStore: ReturnType<typeof useLLMResultsStore>
   savedDiagramsStore: ReturnType<typeof useSavedDiagramsStore>
   featureFlagsStore: ReturnType<typeof useFeatureFlagsStore>
-  inlineRecCoordinator: ReturnType<typeof useInlineRecommendationsCoordinator>
   diagramType: ComputedRef<DiagramType | null>
   currentLanguage: ComputedRef<string> | { value: string }
   promptLanguage: ComputedRef<string> | { value: string }
@@ -87,7 +85,6 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
     llmResultsStore,
     savedDiagramsStore,
     featureFlagsStore,
-    inlineRecCoordinator,
     diagramType,
     currentLanguage,
     promptLanguage,
@@ -239,7 +236,6 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
   onMounted(async () => {
     onCollabClear()
     await ensureFontsForLanguageCode(uiStore.promptLanguage)
-    inlineRecCoordinator.setup()
     await nextTick()
     replayKittyPendingCanvasAction()
     await featureFlagsStore.fetchFlags()

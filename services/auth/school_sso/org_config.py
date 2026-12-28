@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Any
 from urllib.parse import urlsplit
 
 from sqlalchemy import select
@@ -12,10 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from models.domain.auth import Organization
 from models.domain.school_sso import SCHOOL_SSO_BAYI, OrganizationSchoolSsoConfig
-from services.auth.school_sso.oauth_config import (
-    SchoolOAuthSettings,
-    oauth_settings_ready,
-)
+from services.auth.school_sso.oauth_config import SchoolOAuthSettings
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth.org_subscription import is_org_subscription_expired
 from utils.db.session_open import system_rls_session
@@ -109,22 +105,6 @@ async def load_org_sso_row_by_slug(
     return result.scalar_one_or_none()
 
 
-async def list_enabled_org_sso_rows(
-    db: AsyncSession,
-) -> list[tuple[OrganizationSchoolSsoConfig, Organization]]:
-    """Enabled school SSO rows with their organizations."""
-    result = await db.execute(
-        select(OrganizationSchoolSsoConfig, Organization)
-        .join(Organization, Organization.id == OrganizationSchoolSsoConfig.organization_id)
-        .where(
-            OrganizationSchoolSsoConfig.enabled.is_(True),
-            Organization.is_active.is_(True),
-        )
-        .order_by(OrganizationSchoolSsoConfig.slug)
-    )
-    return list(result.all())
-
-
 async def resolve_school_oauth_settings(slug: str) -> SchoolOAuthSettings | None:
     """Load the admin-saved org client for this slug."""
     key = normalize_school_sso_slug(slug)
@@ -139,25 +119,3 @@ async def resolve_school_oauth_settings(slug: str) -> SchoolOAuthSettings | None
     except DATABASE_ERRORS as exc:
         logger.warning("School SSO org config lookup failed slug=%s: %s", key, exc)
     return None
-
-
-async def list_portal_oauth_schools() -> list[dict[str, Any]]:
-    """Portal rows for organizations whose SSO toggle is on."""
-    rows: list[dict[str, Any]] = []
-    try:
-        async with system_rls_session() as db:
-            for config, org in await list_enabled_org_sso_rows(db):
-                settings = settings_from_org_row(config, org)
-                if settings is None:
-                    continue
-                rows.append(
-                    {
-                        "slug": settings.slug,
-                        "name": org_portal_name(org, settings.org_name),
-                        "name_key": "",
-                        "ready": oauth_settings_ready(settings),
-                    }
-                )
-    except DATABASE_ERRORS as exc:
-        logger.warning("School SSO portal org list failed: %s", exc)
-    return rows

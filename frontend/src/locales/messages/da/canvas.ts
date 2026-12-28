@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Vælg venligst en ikonkilde for hver side.',
   'canvas.import.invalidFile': 'Ugyldig diagramfil. Vælg MindGraph .mg, .cmap, .xmind, .mm eller .emmx.',
   'canvas.import.invalidMgFile': 'Ugyldig .mg-fil. Vælg venligst en graffil eksporteret fra MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Billedfilen kunne ikke parses, prøv venligst igen',
   'canvas.import.cmapHeuristicSemantics': 'Denne CmapTools-fil bruger tekstsekvensregression til at udlede forbindelsesrelationen. Bekræft det mod originalbilledet på lærredet.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Skift afbalanceret eller højrevoksende layout',
   'canvas.ribbon.tip.save': 'Gem dette mindmap og optag en historisk version',
   'canvas.ribbon.saveMenu': 'Gem muligheder',
+  'canvas.ribbon.saveToLibrary': 'Gem i resultatbiblioteket',
+  'canvas.ribbon.saveToLibraryTip': 'Gem dette billede i resultatbiblioteksmappen',
   'canvas.ribbon.saveToFolder': 'Gem i specificeret mappe',
   'canvas.ribbon.saveToFolderEmpty': 'Ingen mappe endnu',
   'canvas.ribbon.saveToFolderNew': 'Opret en ny mappe og gem den',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Gem i resultatbiblioteket',
-  'canvas.ribbon.saveToLibraryTip': 'Gem dette billede i resultatbiblioteksmappen',
 } as const

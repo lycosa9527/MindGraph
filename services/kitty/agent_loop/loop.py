@@ -676,7 +676,7 @@ async def _run_loop_rounds(
                 request_type="kitty_agent_loop",
                 diagram_type=diagram_type,
                 session_id=voice_session_id,
-                endpoint_path="/ws/kitty",
+                endpoint_path="/api/ws/kitty",
                 use_knowledge_base=False,
             )
         except ThinkingCoinInsufficientError:

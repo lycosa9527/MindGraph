@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'ஒவ்வொரு பக்கத்திற்கும் ஐகான் மூலத்தைத் தேர்ந்தெடுக்கவும்.',
   'canvas.import.invalidFile': 'தவறான வரைபடக் கோப்பு. MindGraph .mg, .cmap, .xmind, .mm அல்லது .emmx ஐத் தேர்ந்தெடுக்கவும்.',
   'canvas.import.invalidMgFile': 'தவறான .mg கோப்பு. MindGraph இலிருந்து ஏற்றுமதி செய்யப்பட்ட வரைபடக் கோப்பைத் தேர்ந்தெடுக்கவும்.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'படக் கோப்பை அலச முடியவில்லை, மீண்டும் முயற்சிக்கவும்',
   'canvas.import.cmapHeuristicSemantics': 'இந்த CmapTools கோப்பு இணைப்பு உறவைக் குறைக்க உரை வரிசை பின்னடைவைப் பயன்படுத்துகிறது. கேன்வாஸில் உள்ள அசல் படத்திற்கு எதிராக அதைச் சரிபார்க்கவும்.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'சீரான அல்லது வலதுபுறமாக வளரும் தளவமைப்பை மாற்றவும்',
   'canvas.ribbon.tip.save': 'இந்த மன வரைபடத்தைச் சேமித்து, வரலாற்றுப் பதிப்பைப் பதிவுசெய்யவும்',
   'canvas.ribbon.saveMenu': 'விருப்பங்களைச் சேமிக்கவும்',
+  'canvas.ribbon.saveToLibrary': 'முடிவுகள் நூலகத்தில் சேமிக்கவும்',
+  'canvas.ribbon.saveToLibraryTip': 'இந்த படத்தை முடிவுகள் நூலக கோப்புறையில் சேமிக்கவும்',
   'canvas.ribbon.saveToFolder': 'குறிப்பிட்ட கோப்புறையில் சேமிக்கவும்',
   'canvas.ribbon.saveToFolderEmpty': 'இதுவரை கோப்புறை இல்லை',
   'canvas.ribbon.saveToFolderNew': 'புதிய கோப்புறையை உருவாக்கி சேமிக்கவும்',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'முடிவுகள் நூலகத்தில் சேமிக்கவும்',
-  'canvas.ribbon.saveToLibraryTip': 'இந்த படத்தை முடிவுகள் நூலக கோப்புறையில் சேமிக்கவும்',
 } as const

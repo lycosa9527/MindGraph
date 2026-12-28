@@ -1,4 +1,4 @@
-"""ZhiHui admin history + signed asset delivery."""
+"""ZhiHui admin conversations + signed asset delivery."""
 
 from __future__ import annotations
 
@@ -506,54 +506,6 @@ async def delete_zhihui_conversation(
     for key in keys:
         await delete_key(key)
     return {"id": conversation_id, "status": "deleted"}
-
-
-@router.get("/history")
-async def list_zhihui_history(
-    request: Request,
-    offset: int = Query(0, ge=0),
-    limit: int = Query(50, ge=1, le=200),
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db_with_request_rls),
-    _scope: AdminScope = Depends(require_panel_capability(CAP_FEATURE_ZHIHUI)),
-) -> dict[str, Any]:
-    """Legacy flat generation list — prefer ``/conversations``."""
-    return await list_zhihui_conversations(
-        request=request,
-        offset=offset,
-        limit=limit,
-        current_user=current_user,
-        db=db,
-        _scope=_scope,
-    )
-
-
-@router.delete("/history/{generation_id}")
-async def delete_zhihui_history(
-    generation_id: str,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db_with_request_rls),
-    _scope: AdminScope = Depends(require_panel_capability(CAP_FEATURE_ZHIHUI)),
-) -> dict[str, str]:
-    """Delete a generation row and its COS/local object (legacy)."""
-    _require_zhihui_enabled()
-    repo = ZhihuiGenerationRepository(db)
-    row = await repo.get_by_uuid(generation_id)
-    if row is None:
-        return await delete_zhihui_conversation(
-            conversation_id=generation_id,
-            current_user=current_user,
-            db=db,
-            _scope=_scope,
-        )
-    if row.user_id != int(current_user.id):
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
-    logical_key = row.cos_logical_key
-    deleted = await repo.delete_generation(generation_id, commit=True)
-    if not deleted:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Not found")
-    await delete_key(logical_key)
-    return {"id": generation_id, "status": "deleted"}
 
 
 @router.get("/assets/{asset_path:path}")

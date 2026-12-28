@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Bitte wählen Sie für jede Seite eine Symbolquelle aus.',
   'canvas.import.invalidFile': 'Ungültige Diagrammdatei. Wählen Sie MindGraph .mg, .cmap, .xmind, .mm oder .emmx.',
   'canvas.import.invalidMgFile': 'Ungültige .mg-Datei. Bitte wählen Sie eine aus MindGraph exportierte Diagrammdatei aus.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Diagrammdatei konnte nicht gelesen werden, bitte erneut versuchen',
   'canvas.import.cmapHeuristicSemantics': 'Diese CmapTools-Datei nutzte Textreihenfolge-Fallback für Verknüpfungen — prüfen Sie Beziehungen anhand Ihrer Originalkarte.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Schalten Sie zwischen ausgewogenem und rechts wachsendem Layout um',
   'canvas.ribbon.tip.save': 'Speichern Sie diese Mindmap und zeichnen Sie eine historische Version auf',
   'canvas.ribbon.saveMenu': 'Optionen speichern',
+  'canvas.ribbon.saveToLibrary': 'In der Ergebnisbibliothek speichern',
+  'canvas.ribbon.saveToLibraryTip': 'Speichern Sie dieses Bild im Ergebnisbibliotheksordner',
   'canvas.ribbon.saveToFolder': 'Im angegebenen Ordner speichern',
   'canvas.ribbon.saveToFolderEmpty': 'Noch kein Ordner',
   'canvas.ribbon.saveToFolderNew': 'Erstellen Sie einen neuen Ordner und speichern Sie ihn',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'In der Ergebnisbibliothek speichern',
-  'canvas.ribbon.saveToLibraryTip': 'Speichern Sie dieses Bild im Ergebnisbibliotheksordner',
 } as const

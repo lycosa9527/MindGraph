@@ -354,7 +354,7 @@ class GenerateDingTalkRequest(BaseModel):
 
 
 class WebContentGenerateRequest(BaseModel):
-    """Request model for /api/generate_from_web_content — mind map from page text."""
+    """Shared web-page fields for Chrome extension mind-map generation."""
 
     page_content: str = Field(
         ...,
@@ -680,7 +680,7 @@ class RootConceptSuggestionsRequest(BaseModel):
 
 
 class WorkshopStartRequest(BaseModel):
-    """Optional body for POST /api/diagrams/{id}/workshop/start."""
+    """Optional body for POST /api/diagrams/{id}/canvas-collab/start."""
 
     visibility: str = Field(
         default="organization",
@@ -717,7 +717,7 @@ class WorkshopStartRequest(BaseModel):
 
 
 class WorkshopJoinOrganizationRequest(BaseModel):
-    """Body for POST /api/workshop/join-organization (校内 join by diagram)."""
+    """Body for POST /api/canvas-collab/join-organization (校内 join by diagram)."""
 
     diagram_id: str = Field(..., min_length=10, max_length=40)
 

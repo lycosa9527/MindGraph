@@ -66,8 +66,7 @@ worker 可能已经持有的任务。
 
 ## 个人知识库发布
 
-旧的 `POST /api/knowledge-space/documents/upload` 和 `batch-upload`
-路由返回 410。把每个源发送到
+把每个源发送到
 `POST /api/knowledge-space/packages/{package_id}/documents/upload`，然后
 `POST /api/knowledge-space/packages/{package_id}/documents/start-processing`。
 旧的无文件夹文件仍可列出和删除。切换前清点它们；保留原始字节，如有需要再导入到明确的文件夹。

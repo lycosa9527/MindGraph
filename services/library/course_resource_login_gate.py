@@ -21,7 +21,7 @@ from utils.auth.course_resource_host import (
 from utils.auth.request_helpers import is_https
 
 _LANGUAGE_COOKIE = "mg_ui_language"
-_GATE_OVERLAY = "rgba(28,25,23,.8)"
+_GATE_OVERLAY = "rgba(245,245,244,.5)"
 _INFO_ICON = (
     '<svg class="toast-icon" viewBox="0 0 20 20" width="20" height="20" '
     'aria-hidden="true" focusable="false">'
@@ -117,7 +117,7 @@ def _gate_html(title: str, toast: str, lang: str, action_html: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title}</title>
 <style>
-html,body{{margin:0;height:100%;background:#f5f5f4;color:#1c1917;
+html,body{{margin:0;height:100%;background:transparent;color:#1c1917;
 font-family:system-ui,-apple-system,"Segoe UI",sans-serif}}
 .gate{{position:fixed;inset:0;background:{_GATE_OVERLAY};pointer-events:none}}
 @property --toast-ring-angle{{syntax:"<angle>";inherits:false;initial-value:0deg}}
@@ -172,7 +172,7 @@ def _gate_response(html: str) -> HTMLResponse:
 
 
 def course_login_gate_response(token: str, request: Request) -> HTMLResponse:
-    """Full-page grey gate with a toast that stays until the visitor signs in."""
+    """Full-page gate with a toast that stays until the visitor signs in."""
     locale = _gate_locale(request)
     copy = _LOGIN_COPY[locale]
     login_href = escape(course_login_href(token, request), quote=True)
@@ -184,7 +184,7 @@ def course_login_gate_response(token: str, request: Request) -> HTMLResponse:
 
 
 def course_share_denied_response(request: Request, reason: str) -> HTMLResponse:
-    """Full-page grey gate when a share link is expired or the viewer cap is full."""
+    """Full-page gate when a share link is expired or the viewer cap is full."""
     locale = _gate_locale(request)
     copy = _EXPIRED_COPY[locale] if reason == "expired" else _FULL_COPY[locale]
     return _gate_response(_gate_html(escape(copy["title"]), escape(copy["toast"]), _HTML_LANG[locale], ""))
@@ -207,7 +207,7 @@ def course_handoff_form_response(
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{escape(copy["title"])}</title>
 <style>
-html,body{{margin:0;height:100%;background:#f5f5f4;color:#1c1917;
+html,body{{margin:0;height:100%;background:transparent;color:#1c1917;
 font-family:system-ui,-apple-system,"Segoe UI",sans-serif}}
 body{{display:flex;align-items:center;justify-content:center}}
 button{{padding:8px 14px;border:0;border-radius:8px;background:#1c1c1e;color:#f5f5f7;

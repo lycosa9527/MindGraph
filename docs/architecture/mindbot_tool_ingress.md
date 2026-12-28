@@ -6,6 +6,10 @@ Pre-Dify handlers for admin/user tools that must **not** go through the LLM (pai
 
 ## Pipeline placement
 
+Configure DingTalk with the URL generated for that bot in Admin: `/api/mindbot/dingtalk/callback/t/{token}`. Use `POST` for messages and event subscriptions and `GET` for reachability checks. DingTalk sign-in uses the separate `/api/auth/oauth/dingtalk/callback`.
+
+The shared `/api/mindbot/dingtalk/callback` remains available for `GET` and empty `POST` connectivity checks. A message sent here returns HTTP 200 with `X-MindBot-Error-Code: MINDBOT_PATH_CALLBACK_REQUIRED` and is not delivered. Event subscriptions require the per-bot URL.
+
 ```
 DingTalk callback → validate → try_handle_mindbot_tools() → Dify (if None)
 ```

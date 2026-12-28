@@ -103,7 +103,6 @@ export function useDiagramCanvasContextMenu(options: {
       if (shouldSuppressPaneClear?.()) {
         return
       }
-      /* Selection clear, relationship + inline rec dismiss: useInlineRecommendationsCoordinator */
       eventBus.emit('canvas:pane_clicked', {})
     }
     emitPaneClick()

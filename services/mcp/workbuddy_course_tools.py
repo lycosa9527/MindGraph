@@ -161,7 +161,7 @@ async def _store_course_page(
         return pack_error
     payload_bytes, upload_name, content_type = packed
     status, payload = await rest_multipart(
-        "/api/library-course-resources",
+        "/api/my-library/course-resources",
         headers,
         data={"title": title},
         files={"file": (upload_name, payload_bytes, content_type)},
@@ -173,7 +173,7 @@ async def _store_course_page(
         resource_id = str(payload.get("id") or "")
         status, payload = await rest_json(
             "PATCH",
-            f"/api/library-course-resources/{resource_id}/share",
+            f"/api/my-library/course-resources/{resource_id}/share",
             headers,
             json_body=share_body,
         )
@@ -273,7 +273,7 @@ def register_workbuddy_course_tools(mcp: MCPServer) -> None:
         headers, _user_id, error = await _headers(ctx)
         if error:
             return error
-        status, payload = await rest_json("GET", "/api/library-course-resources", headers or {})
+        status, payload = await rest_json("GET", "/api/my-library/course-resources", headers or {})
         if status >= 400:
             return rest_error(status, payload)
         items = payload.get("items") if isinstance(payload, dict) else None
@@ -293,7 +293,7 @@ def register_workbuddy_course_tools(mcp: MCPServer) -> None:
         headers, user_id, error = await _headers(ctx)
         if error:
             return error
-        status, payload = await rest_json("GET", "/api/library-course-resources", headers or {})
+        status, payload = await rest_json("GET", "/api/my-library/course-resources", headers or {})
         if status >= 400:
             return rest_error(status, payload)
         items = payload.get("items") if isinstance(payload, dict) else None
@@ -331,7 +331,7 @@ def register_workbuddy_course_tools(mcp: MCPServer) -> None:
         cleaned_id = resource_id.strip()
         if not cleaned_id:
             return _json({"ok": False, "error": "need_id"})
-        status, listed = await rest_json("GET", "/api/library-course-resources", headers or {})
+        status, listed = await rest_json("GET", "/api/my-library/course-resources", headers or {})
         if status >= 400:
             return rest_error(status, listed)
         items = listed.get("items") if isinstance(listed, dict) else None
@@ -355,7 +355,7 @@ def register_workbuddy_course_tools(mcp: MCPServer) -> None:
             return _json(await _with_open_url(match, int(user_id or 0), ctx))
         status, payload = await rest_json(
             "PATCH",
-            f"/api/library-course-resources/{cleaned_id}/share",
+            f"/api/my-library/course-resources/{cleaned_id}/share",
             headers or {},
             json_body=share_body,
         )

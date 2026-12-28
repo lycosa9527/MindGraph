@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Selecione uma fonte de ícone para cada lado.',
   'canvas.import.invalidFile': 'Arquivo de diagrama inválido. Escolha MindGraph .mg, .cmap, .xmind, .mm ou .emmx.',
   'canvas.import.invalidMgFile': 'Arquivo .mg inválido. Selecione um arquivo gráfico exportado do MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Não foi possível analisar o arquivo de imagem. Tente novamente',
   'canvas.import.cmapHeuristicSemantics': 'Este arquivo CmapTools usa regressão de sequência de texto para deduzir o relacionamento de conexão. Verifique-o em relação à imagem original na tela.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Alternar layout equilibrado ou crescente para a direita',
   'canvas.ribbon.tip.save': 'Salve este mapa mental e grave uma versão histórica',
   'canvas.ribbon.saveMenu': 'Salvar opções',
+  'canvas.ribbon.saveToLibrary': 'Salvar na biblioteca de resultados',
+  'canvas.ribbon.saveToLibraryTip': 'Salve esta imagem na pasta da biblioteca de resultados',
   'canvas.ribbon.saveToFolder': 'Salvar na pasta especificada',
   'canvas.ribbon.saveToFolderEmpty': 'Nenhuma pasta ainda',
   'canvas.ribbon.saveToFolderNew': 'Crie uma nova pasta e salve-a',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Salvar na biblioteca de resultados',
-  'canvas.ribbon.saveToLibraryTip': 'Salve esta imagem na pasta da biblioteca de resultados',
 } as const

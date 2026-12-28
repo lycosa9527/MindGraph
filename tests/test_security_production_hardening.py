@@ -460,12 +460,12 @@ def test_showcase_publish_body_size_limit_paths(monkeypatch: pytest.MonkeyPatch)
     monkeypatch.setattr(middleware_module, "cos_showcase_enabled", lambda: False)
     assert resolver("/api/showcase/posts") == limit
     assert resolver("/api/showcase/posts/abc-123") == limit
-    assert resolver("/api/auth/admin/showcase/posts/proxy") == limit
+    assert resolver("/api/showcase/admin/posts/proxy") == limit
     assert resolver("/api/showcase/favorites") == default
     monkeypatch.setattr(middleware_module, "cos_showcase_enabled", lambda: True)
     assert resolver("/api/showcase/posts") == default
     assert resolver("/api/showcase/posts/abc/uploads/init") == default
-    assert resolver("/api/auth/admin/showcase/posts/proxy") == default
+    assert resolver("/api/showcase/admin/posts/proxy") == default
 
 
 def test_video_lesson_body_size_limit_path() -> None:

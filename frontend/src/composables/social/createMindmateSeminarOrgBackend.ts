@@ -41,7 +41,7 @@ export function createMindmateSeminarOrgBackend(
     const roomCode = getRoomCode().trim()
     const sessionId = getSessionId().trim()
     const useNetworkRoster = visibility === 'network' && roomCode.length > 0
-    let endpoint = '/api/mindmate/seminar/org-members'
+    let endpoint = '/api/mindmate/org-members'
     if (useNetworkRoster) {
       params.set('code', formatMindmateSeminarCode(roomCode))
       endpoint = '/api/mindmate/seminar/session-members'

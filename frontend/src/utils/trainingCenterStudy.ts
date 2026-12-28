@@ -31,7 +31,7 @@ export interface LessonStudy {
 }
 
 function lessonPath(id: string): string {
-  return `/api/certification/center/lessons/${encodeURIComponent(id)}`
+  return `/api/certification/courses/lessons/${encodeURIComponent(id)}`
 }
 
 export function fetchLessonStudy(id: string, signal: AbortSignal): Promise<LessonStudy> {

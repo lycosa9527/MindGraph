@@ -11,7 +11,6 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from config.database import get_async_db
-from routers.api.knowledge_space.chat_handoff import router as chat_router
 from routers.api.doc_summary import router as doc_router
 from services.knowledge.chat_handoff_service import ChatHandoffClaim, ChatHandoffRecord
 from services.knowledge.doc_summary_limits import DocSummaryContentTooLongError
@@ -19,7 +18,6 @@ from utils.auth import get_current_user
 
 app = FastAPI()
 app.include_router(doc_router, prefix="/api")
-app.include_router(chat_router, prefix="/api/knowledge-space")
 
 
 def _make_user(user_id: int = 42) -> SimpleNamespace:

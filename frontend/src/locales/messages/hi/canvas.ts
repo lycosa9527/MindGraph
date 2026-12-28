@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'कृपया प्रत्येक पक्ष के लिए एक आइकन स्रोत चुनें।',
   'canvas.import.invalidFile': 'अमान्य आरेख फ़ाइल. MindGraph .mg, .cmap, .xmind, .mm, या .emmx चुनें.',
   'canvas.import.invalidMgFile': 'Invalid .mg file. Choose a diagram file exported from MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'विफल: parse diagram file, please try again',
   'canvas.import.cmapHeuristicSemantics': 'यह CmapTools file used text-order fallback for links—verify relationships against your original map.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'संतुलित या दाएँ बढ़ने वाले लेआउट को टॉगल करें',
   'canvas.ribbon.tip.save': 'इस माइंड मैप को सहेजें और एक ऐतिहासिक संस्करण रिकॉर्ड करें',
   'canvas.ribbon.saveMenu': 'विकल्प सहेजें',
+  'canvas.ribbon.saveToLibrary': 'परिणाम लाइब्रेरी में सहेजें',
+  'canvas.ribbon.saveToLibraryTip': 'इस चित्र को परिणाम लाइब्रेरी फ़ोल्डर में सहेजें',
   'canvas.ribbon.saveToFolder': 'निर्दिष्ट फ़ोल्डर में सहेजें',
   'canvas.ribbon.saveToFolderEmpty': 'अभी तक कोई फ़ोल्डर नहीं',
   'canvas.ribbon.saveToFolderNew': 'एक नया फोल्डर बनाएं और उसे सेव करें',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'परिणाम लाइब्रेरी में सहेजें',
-  'canvas.ribbon.saveToLibraryTip': 'इस चित्र को परिणाम लाइब्रेरी फ़ोल्डर में सहेजें',
 } as const

@@ -1,4 +1,4 @@
-"""Signed-in task history and immutable style imports under /interactive-pages."""
+"""Signed-in task history and immutable style imports under /api/teaching-workspace."""
 
 import asyncio
 import json

@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Επιλέξτε μια πηγή εικονιδίου για κάθε πλευρά.',
   'canvas.import.invalidFile': 'Μη έγκυρο αρχείο διαγράμματος. Επιλέξτε MindGraph .mg, .cmap, .xmind, .mm ή .emmx.',
   'canvas.import.invalidMgFile': 'Μη έγκυρο αρχείο .mg. Επιλέξτε ένα αρχείο γραφήματος που έχει εξαχθεί από το MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Δεν είναι δυνατή η ανάλυση του αρχείου εικόνας, δοκιμάστε ξανά',
   'canvas.import.cmapHeuristicSemantics': 'Αυτό το αρχείο CmapTools χρησιμοποιεί παλινδρόμηση ακολουθίας κειμένου για να συμπεράνει τη σχέση σύνδεσης. Επαληθεύστε το σε σχέση με την αρχική εικόνα στον καμβά.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Εναλλαγή ισορροπημένης ή δεξιάς ανάπτυξης διάταξης',
   'canvas.ribbon.tip.save': 'Αποθηκεύστε αυτόν τον νοητικό χάρτη και καταγράψτε μια ιστορική έκδοση',
   'canvas.ribbon.saveMenu': 'Αποθήκευση επιλογών',
+  'canvas.ribbon.saveToLibrary': 'Αποθήκευση στη βιβλιοθήκη αποτελεσμάτων',
+  'canvas.ribbon.saveToLibraryTip': 'Αποθηκεύστε αυτήν την εικόνα στο φάκελο της βιβλιοθήκης αποτελεσμάτων',
   'canvas.ribbon.saveToFolder': 'Αποθήκευση σε καθορισμένο φάκελο',
   'canvas.ribbon.saveToFolderEmpty': 'Δεν υπάρχει φάκελος ακόμα',
   'canvas.ribbon.saveToFolderNew': 'Δημιουργήστε έναν νέο φάκελο και αποθηκεύστε τον',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Αποθήκευση στη βιβλιοθήκη αποτελεσμάτων',
-  'canvas.ribbon.saveToLibraryTip': 'Αποθηκεύστε αυτήν την εικόνα στο φάκελο της βιβλιοθήκης αποτελεσμάτων',
 } as const

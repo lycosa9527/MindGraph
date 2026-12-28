@@ -279,7 +279,6 @@ export type EventTypes = {
     }
     lane?: 'mobile' | 'desktop'
   }
-  'kitty:inline_recommendations_requested': { nodeId?: string; nodeIndex?: number }
   'kitty:add_node_with_recommendations_requested': { text?: string }
   'kitty:desktop_diagram_update': {
     scope?: string
@@ -783,7 +782,6 @@ export type EventTypes = {
   'node:text_updated': { nodeId: string; text: string; textSecondary?: string }
   'node:resized': { nodeId?: string }
   'node:edit_requested': { nodeId: string; replaceContent?: boolean }
-  'inline_recommendation:applied': { nodeId: string; text: string; appliedToConnectionId?: string }
 
   // Canvas Events
   'canvas:pane_clicked': Record<string, never>

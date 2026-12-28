@@ -21,6 +21,8 @@ import logging
 
 from fastapi import APIRouter
 
+from routers.features.showcase import admin as showcase_admin
+
 from . import (
     activity,
     asr_realtime_ws,
@@ -49,7 +51,6 @@ from . import (
     extension_diagram_import,
     extension_pdf_text,
     extension_video_lesson,
-    feedback,
     frontend_logging,
     image_generation,
     image_proxy,
@@ -137,15 +138,14 @@ router.include_router(extension_pdf_text.router)
 router.include_router(extension_video_lesson.router)
 router.include_router(png_export.router)
 router.include_router(image_generation.router)
-router.include_router(interactive_pages.router)
-router.include_router(teaching_skill_catalog.router)
+router.include_router(interactive_pages.router, prefix="/teaching-workspace")
+router.include_router(teaching_skill_catalog.router, prefix="/teaching-workspace")
 router.include_router(worksheet_docx_export.router)
 router.include_router(teaching_design_docx_export.router)
 router.include_router(mindmap_export_fonts.router)
 router.include_router(sse_streaming.router)
 router.include_router(llm_operations.router)
 router.include_router(frontend_logging.router)
-router.include_router(feedback.router)
 router.include_router(dify_files.router)
 router.include_router(dify_conversations.router)
 router.include_router(image_proxy.router)
@@ -167,7 +167,8 @@ router.include_router(diagram_node_ops.router)
 router.include_router(workshop_ws.router)
 router.include_router(training_routes.router)
 router.include_router(certification_routes.router)
-router.include_router(training_center_routes.router)
+router.include_router(training_center_routes.router, prefix="/certification/courses")
+router.include_router(showcase_admin.router)
 router.include_router(training_remote_ws.router)
 router.include_router(slides_remote_routes.router)
 router.include_router(slides_remote_ws.router)

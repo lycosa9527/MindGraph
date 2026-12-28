@@ -184,7 +184,7 @@ def _sanitize_grant_permissions(raw: list[str]) -> list[str]:
     return cleaned
 
 
-@router.get("/admin/showcase/stats/overview")
+@router.get("/showcase/admin/stats/overview")
 async def showcase_stats_overview(
     period_days: int = Query(30, ge=1, le=365),
     current_user: User = Depends(get_current_user),
@@ -288,7 +288,7 @@ async def showcase_stats_overview(
     }
 
 
-@router.get("/admin/showcase/staff-grants")
+@router.get("/showcase/admin/staff-grants")
 async def list_staff_grants(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_async_db_with_request_rls),
@@ -334,7 +334,7 @@ async def list_staff_grants(
     return {"grants": custom_grants, "builtin": builtin}
 
 
-@router.post("/admin/showcase/staff-grants")
+@router.post("/showcase/admin/staff-grants")
 async def upsert_staff_grant(
     body: StaffGrantBody,
     current_user: User = Depends(get_current_user),
@@ -373,7 +373,7 @@ async def upsert_staff_grant(
     return {"message": "Grant saved", "user_id": body.user_id, "permissions": perms}
 
 
-@router.delete("/admin/showcase/staff-grants/{user_id}")
+@router.delete("/showcase/admin/staff-grants/{user_id}")
 async def delete_staff_grant(
     user_id: int,
     current_user: User = Depends(get_current_user),
@@ -398,7 +398,7 @@ async def delete_staff_grant(
     return {"message": "Grant removed"}
 
 
-@router.get("/admin/showcase/field-options")
+@router.get("/showcase/admin/field-options")
 async def list_field_options(
     category: Optional[str] = Query(None),
     include_inactive: bool = Query(False),
@@ -437,7 +437,7 @@ async def list_field_options(
     }
 
 
-@router.post("/admin/showcase/field-options")
+@router.post("/showcase/admin/field-options")
 async def create_field_option(
     body: FieldOptionBody,
     current_user: User = Depends(get_current_user),
@@ -469,7 +469,7 @@ async def create_field_option(
     return {"message": "Created", "id": row.id}
 
 
-@router.patch("/admin/showcase/field-options/{option_id}")
+@router.patch("/showcase/admin/field-options/{option_id}")
 async def patch_field_option(
     option_id: int,
     body: FieldOptionPatchBody,
@@ -504,7 +504,7 @@ async def patch_field_option(
     return {"message": "Updated"}
 
 
-@router.delete("/admin/showcase/field-options/{option_id}")
+@router.delete("/showcase/admin/field-options/{option_id}")
 async def delete_field_option(
     option_id: int,
     current_user: User = Depends(get_current_user),
@@ -570,7 +570,7 @@ async def _admin_delete_case_post_handler(
     return {"message": "Case deleted"}
 
 
-@router.delete("/admin/showcase/posts/{post_id}")
+@router.delete("/showcase/admin/posts/{post_id}")
 async def admin_delete_case_post(
     post_id: str,
     current_user: User = Depends(get_current_user),
@@ -581,18 +581,7 @@ async def admin_delete_case_post(
     return await _admin_delete_case_post_handler(post_id, current_user, db)
 
 
-@router.post("/admin/showcase/posts/{post_id}/delete")
-async def admin_delete_case_post_via_post(
-    post_id: str,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db_with_request_rls),
-    _scope: AdminScope = Depends(require_panel_capability(CAP_TAB_SHOWCASE_EDIT)),
-):
-    """POST alias — preferred from admin UI (avoids DELETE / 405 on stale deployments)."""
-    return await _admin_delete_case_post_handler(post_id, current_user, db)
-
-
-@router.post("/admin/showcase/posts/{post_id}/review")
+@router.post("/showcase/admin/posts/{post_id}/review")
 async def admin_review_case_post(
     post_id: str,
     body: CaseReviewBody,
@@ -612,7 +601,7 @@ async def admin_review_case_post(
     )
 
 
-@router.post("/admin/showcase/posts/{post_id}/refresh-cover")
+@router.post("/showcase/admin/posts/{post_id}/refresh-cover")
 async def admin_refresh_cover(
     post_id: str,
     current_user: User = Depends(get_current_user),
@@ -696,7 +685,7 @@ async def admin_refresh_cover(
     }
 
 
-@router.post("/admin/showcase/posts/proxy")
+@router.post("/showcase/admin/posts/proxy")
 async def proxy_create_post(
     title: str = Form(..., min_length=1, max_length=200),
     description: str = Form("", max_length=5000),
@@ -872,7 +861,7 @@ class PurgeOrphansBody(BaseModel):
     dry_run: bool = True
 
 
-@router.get("/admin/showcase/storage/status")
+@router.get("/showcase/admin/storage/status")
 async def admin_showcase_storage_status(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_async_db_with_request_rls),
@@ -885,7 +874,7 @@ async def admin_showcase_storage_status(
     return status_snapshot.to_dict()
 
 
-@router.get("/admin/showcase/storage/reconcile")
+@router.get("/showcase/admin/storage/reconcile")
 async def admin_showcase_storage_reconcile(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_async_db_with_request_rls),
@@ -898,7 +887,7 @@ async def admin_showcase_storage_reconcile(
     return report.to_dict()
 
 
-@router.post("/admin/showcase/storage/purge-orphans")
+@router.post("/showcase/admin/storage/purge-orphans")
 async def admin_showcase_storage_purge_orphans(
     body: PurgeOrphansBody,
     current_user: User = Depends(get_current_user),

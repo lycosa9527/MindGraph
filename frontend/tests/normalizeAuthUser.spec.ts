@@ -64,6 +64,14 @@ describe('normalizeAuthUser', () => {
     })
   })
 
+  it('maps the school SSO lock from the organization payload', () => {
+    const user = normalizeAuthUser({
+      ...loginPayload,
+      organization: { id: 7, name: '雁南小学', sso_locked: true },
+    })
+    expect(user.ssoLocked).toBe(true)
+  })
+
   it('maps daily token usage from /me', () => {
     const user = normalizeAuthUser(loginPayload)
     expect(user.dailyTokens).toEqual({

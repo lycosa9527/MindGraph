@@ -19,7 +19,7 @@ from . import documents, packages, session
 
 router = APIRouter(prefix="/doc-summary", tags=["doc-summary"])
 
-# Session + ownership first so ``/{package_id}/access|md`` stay reserved.
+# Session + ownership first so ``/{package_id}/md`` stays reserved.
 router.include_router(session.router)
 router.include_router(packages.router)
 router.include_router(documents.router)

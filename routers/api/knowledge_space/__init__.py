@@ -22,8 +22,6 @@ from fastapi import APIRouter
 # Using importlib to avoid naming conflict
 documents = importlib.import_module("routers.api.knowledge_space.documents")
 packages = importlib.import_module("routers.api.knowledge_space.packages")
-settings = importlib.import_module("routers.api.knowledge_space.settings")
-chat_handoff = importlib.import_module("routers.api.knowledge_space.chat_handoff")
 
 
 router = APIRouter(prefix="/knowledge-space", tags=["knowledge-space"])
@@ -31,5 +29,3 @@ router = APIRouter(prefix="/knowledge-space", tags=["knowledge-space"])
 # Include all sub-routers (Document Summary mounts separately at /api/doc-summary).
 router.include_router(documents.router)
 router.include_router(packages.router)
-router.include_router(settings.router)
-router.include_router(chat_handoff.router)

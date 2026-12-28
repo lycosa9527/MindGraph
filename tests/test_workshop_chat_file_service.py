@@ -38,14 +38,18 @@ def test_disk_path_for_stored_url_rejects_non_chat_prefix() -> None:
 
 def test_attachment_download_url_uses_api_route() -> None:
     """Attachment URLs point at the authenticated download route."""
-    assert attachment_download_url(42) == "/api/chat/attachments/42/download"
+    assert attachment_download_url(42) == "/api/workshop-chat/attachments/42/download"
 
 
 def test_attachment_ids_in_content_reads_markdown_links() -> None:
     """Compose diagram/file markdown yields unique attachment ids in order."""
     content = (
-        "![mg:550e8400-e29b-41d4-a716-446655440000](/api/chat/attachments/9/download)\n"
-        "[notes.pdf](/api/chat/attachments/9/download)\n"
-        "![x](/api/chat/attachments/12/download)"
+        "![mg:550e8400-e29b-41d4-a716-446655440000](/api/workshop-chat/attachments/9/download)\n"
+        "[notes.pdf](/api/workshop-chat/attachments/9/download)\n"
+        "![x](/api/workshop-chat/attachments/12/download)\n"
+        "![old](/api/chat/attachments/15/download)\n"
+        "[foreign](https://example.test/api/workshop-chat/attachments/16/download)\n"
+        "[unrelated](/api/workshop-chat/attachments/17/downloads)\n"
+        "/api/workshop-chat/attachments/18/download"
     )
-    assert attachment_ids_in_content(content) == [9, 12]
+    assert attachment_ids_in_content(content) == [9, 12, 18]

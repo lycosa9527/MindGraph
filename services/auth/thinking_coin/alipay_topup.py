@@ -33,7 +33,6 @@ from utils.auth.thinking_coin_config import LEDGER_ALIPAY_PURCHASE
 logger = logging.getLogger(__name__)
 
 THINKING_COIN_TOPUP_KIND: Final[str] = "thinking_coin_topup"
-TOPUP_RETURN_PATH: Final[str] = "/thinking-coins/upgrade"
 LEDGER_REF_TYPE: Final[str] = "market_order"
 _LEGACY_COINS_PER_YUAN: Final[int] = 100
 _LEGACY_YUAN_MAX: Final[int] = 100

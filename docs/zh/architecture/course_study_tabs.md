@@ -23,7 +23,7 @@
 创作预览使用独立的 HLS 接口，可自由跳转、导出字幕，不启动学习会话。
 处理任务（`?view=media&section=jobs`）按课程和阶段筛选本环境的任务，点击可进入对应课程。
 同一浏览器标签页内切换这些视图不会中断上传。学习数据（`?view=reports`，仅创作人员
-可访问 `GET /api/certification/center/studio/reports`）统计本环境有有效学习时长的学员，
+可访问 `GET /api/certification/courses/studio/reports`）统计本环境有有效学习时长的学员，
 不含创作人员。按当前已发布课时要求汇总完课情况，不代表报名人数或历史班次数据。
 
 1. 新建课程草稿，填写名称和简介，批量选择 MP4。上传过程中可以切换或新建课程。
@@ -51,7 +51,7 @@
 支持 libx264、AAC 和 libmp3lame 的 FFmpeg，以及足够存放 MP4 和 HLS 的临时磁盘空间。
 设置 `DASHSCOPE_API_KEY` 或 `QWEN_API_KEY`，识别使用 `DASHSCOPE_ASR_FILETRANS_MODEL`
 和有效期一小时的临时音频签名链接，出题使用 `QWEN_MODEL_GENERATION`。服务商可能收取费用。
-网关需允许 5 MiB 的请求体，以便上传 4 MiB 的分片。整个 `/api/certification/center/studio/`
+网关需允许 5 MiB 的请求体，以便上传 4 MiB 的分片。整个 `/api/certification/courses/studio/`
 路径均需鉴权，禁止缓存预览视频和试题答案等内容。
 
 `MINDSCHOOL_STUDIO_WORKERS` 控制每个主进程的并行任务数（默认 2，最多 4，只读服务器设为 0）。
@@ -129,7 +129,7 @@ PostgreSQL 用 `SKIP LOCKED` 分配任务。十分钟无心跳的任务将标为
   到达结尾的学员仍需要 95% 独立覆盖率。素养评测
   按课程分组已发布测验，并恢复与播放器相同的尝试。
   单独的证书考试保留自己的及格线和计时器。
-- `POST /api/certification/center/lessons/{lesson_id}/quiz` 无请求体时开始
+- `POST /api/certification/courses/lessons/{lesson_id}/quiz` 无请求体时开始
   或恢复测验。响应包含一道题、四个打乱的选项、
   一次性 token 和当前索引。发送 `{ "token": "...", "choice": 0 }`，
   使用从零开始的显示位置，以保存一个答案。响应丢失后，
@@ -171,8 +171,7 @@ PostgreSQL 用 `SKIP LOCKED` 分配任务。十分钟无心跳的任务将标为
   （`/certification/manage`）和证书管理（`/certification/certificate/manage`）。
   每个编辑器保留自己的 URL
   和未保存编辑守卫。只有超级管理员可以管理题库、考试
-  蓝图、证书设置和已签发凭证。旧的
-  `/certification/library` 链接重定向到 评测管理。API 独立检查这些
+  蓝图、证书设置和已签发凭证。API 独立检查这些
   权限。一起发布 UI 和 API。
 - 通过的测评签发可核验编号。结业 PDF 还
   要求当前已发布的每个课时都完成，且至少发布一个
@@ -187,7 +186,7 @@ PostgreSQL 用 `SKIP LOCKED` 分配任务。十分钟无心跳的任务将标为
   模板，而不是在首次下载时。课程要求和
   已计学时仍在下载时评估。
 - 证书管理 提供经典金色、几何蓝色和玉色山水设计。
-  `POST /api/certification/center/certificate/preview?output=jpeg`（或 `pdf`）
+  `POST /api/certification/courses/certificate/preview?output=jpeg`（或 `pdf`）
   用虚构数据渲染未保存、带标记的样张，而不分配
   编号。如 `MS-2026` 这样的前缀会替换未来编号中的 `MG-T`。
 - 预览和样张 PDF 的二维码打开 `/certificate/sample`，说明
@@ -241,7 +240,7 @@ MP4 和回退 HLS。读取该桶的所有服务器都能看到新档位。
 
 ## 生产上线
 
-- 从同一 HTTPS 源提供播放器和 `/api/certification/center/`。
+- 从同一 HTTPS 源提供播放器和 `/api/certification/courses/`。
   将这些响应排除在代理和 service worker 缓存之外。保留
   Fetch Metadata 头。在入口强制请求大小限制，包括
   为 2 MiB 封面预留足够的 multipart 开销。新封面在发布前会被解码并

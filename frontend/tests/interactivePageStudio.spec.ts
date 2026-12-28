@@ -196,7 +196,7 @@ beforeEach(() => {
   const saved = new Map<string, { title: string; version: number; state: unknown }>()
   const installed: unknown[] = []
   api.mockReset().mockImplementation(async (path, options) => {
-    const route = path.replace('/api/interactive-pages/', '')
+    const route = path.replace('/api/teaching-workspace/', '')
     if (route.startsWith('tasks?')) {
       const q = new URLSearchParams(route.split('?')[1]).get('q')?.toLowerCase() || ''
       const items = [...saved.values()].filter((row) => row.title.toLowerCase().includes(q))

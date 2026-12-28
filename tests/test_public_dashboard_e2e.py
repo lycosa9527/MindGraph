@@ -216,11 +216,13 @@ async def test_china_geo_static_asset_served(
 
 
 @pytest.mark.asyncio
-async def test_spa_routes_redirect_dashboard_to_admin(client: httpx2.AsyncClient) -> None:
-    """Legacy dashboard URLs redirect to the admin national data center."""
-    expected = "/admin?tab=settings&subtab=public_dashboard"
-    for path in ("/dashboard", "/dashboard/login", "/pub-dash"):
-        response = await client.get(path, follow_redirects=False)
-        assert response.status_code in {301, 302, 307, 308}, f"{path} -> {response.status_code}"
-        location = response.headers.get("location", "")
-        assert location.endswith(expected) or expected in location, f"{path} location={location!r}"
+async def test_dashboard_uses_admin_shell(
+    client: httpx2.AsyncClient, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The national data center opens directly in admin without a redirect."""
+    vue_spa_module = importlib.import_module("routers.core.vue_spa")
+    (tmp_path / "index.html").write_text("<html><head></head><body>admin shell</body></html>", encoding="utf-8")
+    monkeypatch.setattr(vue_spa_module, "VUE_DIST_DIR", tmp_path)
+    response = await client.get("/admin?tab=settings&subtab=public_dashboard", follow_redirects=False)
+    assert response.status_code == 200
+    assert "admin shell" in response.text

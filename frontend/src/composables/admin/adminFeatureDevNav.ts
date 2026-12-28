@@ -92,13 +92,6 @@ export function featureDevSubtabLabelKey(name: FeatureDevSubtab): string | null 
   return item?.labelKey ?? null
 }
 
-export const LEGACY_FEATURE_DEV_SETTINGS_SUBTABS: readonly string[] = [
-  'smart_response',
-  'kitty_llmops',
-  'teacher_usage',
-  'mindmate_export',
-]
-
 export function hasVisibleFeatureDevNav(options: FeatureDevNavVisibilityOptions): boolean {
   return visibleFeatureDevSubtabs(options).length > 0
 }

@@ -6,6 +6,7 @@ import { adminFetchJson } from '@/composables/queries/adminApi'
 export interface AdminOrganizationSchoolSsoConfig {
   organization_id: number
   enabled: boolean
+  locked: boolean
   slug: string
   authorize_url: string
   token_url: string
@@ -28,6 +29,7 @@ export async function updateAdminOrganizationSchoolSso(
   orgId: number,
   body: {
     enabled: boolean
+    locked: boolean
     slug: string
     authorizeUrl: string
     tokenUrl: string
@@ -43,6 +45,7 @@ export async function updateAdminOrganizationSchoolSso(
     method: 'PUT',
     body: JSON.stringify({
       enabled: body.enabled,
+      locked: body.locked,
       slug: body.slug,
       authorizeUrl: body.authorizeUrl,
       tokenUrl: body.tokenUrl,

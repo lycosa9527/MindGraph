@@ -18,7 +18,7 @@ type Plan = ReturnType<typeof buildPlanRequest>
 type Progress = (
   step: { tool: AgentTool } | { status: AgentStatus } | { page: number; total: number }
 ) => void
-const endpoint = '/api/interactive-pages/page'
+const endpoint = '/api/teaching-workspace/page'
 
 function page(data: Record<string, unknown>, fallback: string) {
   if (!isPageHtml(data.html)) throw new Error('Incomplete page')

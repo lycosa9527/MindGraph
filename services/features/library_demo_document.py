@@ -28,7 +28,7 @@ _MAX_HTML = 24000
 _MAX_ID = 64
 _MAX_CAPTIONS = 200
 _MAX_THUMBS = 200
-_THUMB_URL = re.compile(r"^/api/auth/library-demo/thumbnails/[A-Za-z0-9_-]{1,64}$")
+_THUMB_URL = re.compile(r"^/api/auth/demo/thumbnails/[A-Za-z0-9_-]{1,64}$")
 _DANGEROUS_HTML = re.compile(r"<\s*/?\s*script|javascript\s*:|on[a-z]+\s*=", re.IGNORECASE)
 
 

@@ -28,15 +28,12 @@ from .requests.requests_diagram import (
 from .requests.requests_assistant import (
     AIAssistantRequest,
     FrontendLogRequest,
-    FrontendLogBatchRequest,
-    FeedbackRequest,
 )
 
 from .responses import (
     GenerateResponse,
     ErrorResponse,
     HealthResponse,
-    LLMHealthResponse,
     DatabaseHealthResponse,
     ModelHealthStatus,
     StatusResponse,
@@ -83,7 +80,6 @@ from .requests import (
     VerifySMSCodeRequest,
     SendChangePhoneSMSRequest,
     ChangePhoneRequest,
-    ProcessSelectedRequest,
 )
 
 __all__ = [
@@ -98,8 +94,6 @@ __all__ = [
     "GenerateMindmapFromPackageRequest",
     "AIAssistantRequest",
     "FrontendLogRequest",
-    "FrontendLogBatchRequest",
-    "FeedbackRequest",
     "DiagramCreateRequest",
     "DiagramUpdateRequest",
     # Responses
@@ -107,7 +101,6 @@ __all__ = [
     "ErrorResponse",
     "HealthResponse",
     "StatusResponse",
-    "LLMHealthResponse",
     "DatabaseHealthResponse",
     "ModelHealthStatus",
     "DiagramResponse",
@@ -151,5 +144,4 @@ __all__ = [
     "VerifySMSCodeRequest",
     "SendChangePhoneSMSRequest",
     "ChangePhoneRequest",
-    "ProcessSelectedRequest",
 ]

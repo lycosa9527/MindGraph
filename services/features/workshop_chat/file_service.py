@@ -6,7 +6,7 @@ File upload and attachment operations for workshop chat.
 
 Bytes live on Tencent COS when configured (logical key in ``file_path``).
 Local ``static/chat/`` is the fallback for CI/dev and pre-COS rows.
-Clients fetch via authenticated ``/api/chat/attachments/{id}/download``.
+Clients fetch via authenticated ``/api/workshop-chat/attachments/{id}/download``.
 Message text stays in Postgres.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
@@ -59,10 +59,12 @@ ALLOWED_CONTENT_TYPES = {
 
 def attachment_download_url(attachment_id: int) -> str:
     """Authenticated download URL exposed to clients (not the on-disk static path)."""
-    return f"/api/chat/attachments/{attachment_id}/download"
+    return f"/api/workshop-chat/attachments/{attachment_id}/download"
 
 
-_ATTACHMENT_MARKDOWN_ID_RE = re.compile(r"/api/chat/attachments/(\d+)/download")
+_ATTACHMENT_MARKDOWN_ID_RE = re.compile(
+    r"(?:^|(?<=\]\())/api/workshop-chat/attachments/([0-9]+)/download(?=[?#)]|$)", re.MULTILINE
+)
 
 
 def attachment_ids_in_content(content: str) -> List[int]:

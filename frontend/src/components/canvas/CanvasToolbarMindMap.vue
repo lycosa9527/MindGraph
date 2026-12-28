@@ -536,8 +536,7 @@ onMounted(() => {
   stopShareSeminarRequest = eventBus.on('canvas:share_seminar_requested', () => {
     openShareToSeminar()
   })
-  const openDocSummary = route.query.openDocSummary === '1' || route.query.openFileCenter === '1'
-  if (openDocSummary && activeTool.value === null) {
+  if (route.query.openDocSummary === '1' && activeTool.value === null) {
     openTool('document_summary')
   }
   const el = trackRef.value

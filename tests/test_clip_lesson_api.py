@@ -17,7 +17,7 @@ from models.domain.registry import Base, User
 from routers.features.clip_lessons import routes
 from services.features.clip_lessons import analysis, analysis_providers, storage
 
-_URL = "/api/clip-lessons"
+_URL = "/api/clip-teaching"
 
 
 @pytest.fixture(name="actor")
@@ -44,7 +44,7 @@ async def _api(actor: User, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     monkeypatch.setattr(storage, "cos_credentials_configured", lambda: False)
     monkeypatch.setattr(storage, "_ROOT", tmp_path / "clip-lessons")
     app = FastAPI()
-    app.include_router(routes.router)
+    app.include_router(routes.router, prefix="/api/clip-teaching")
     app.dependency_overrides[routes.get_current_user] = lambda: actor
     async with AsyncSession(expire_on_commit=False) as db:
         db.sync_session.bind = engine

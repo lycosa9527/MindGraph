@@ -15,7 +15,6 @@ import {
   useConceptMapFocusReviewStore,
   useConceptMapRelationshipStore,
   useDiagramStore,
-  useInlineRecommendationsStore,
   useLLMResultsStore,
   useMindClassroomStore,
   usePanelsStore,
@@ -34,7 +33,6 @@ import type { DiagramType } from '@/types'
  */
 function clearEphemeralUiForLibrarySwitch(): void {
   useLLMResultsStore().reset()
-  useInlineRecommendationsStore().reset()
   useConceptMapFocusReviewStore().clear()
   useConceptMapRootConceptReviewStore().clear()
   useMindMapSubgraphPreviewStore().clear()

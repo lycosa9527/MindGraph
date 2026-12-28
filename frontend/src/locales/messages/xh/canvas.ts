@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Nceda ukhethe umthombo we icon kwicala ngalinye.',
   'canvas.import.invalidFile': 'Ifayile yegrafu engasebenziyo, nceda ukhethe ifayile yeMG ethunyelwa ngaphandle yi MindGraph okanye i CMAP ifayile ye CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Ifayile ye.mg engasebenziyo. Nceda ukhethe ifayile yegrafu ethunyelwe ngaphandle kwi-MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Akukwazeki ukwahlula ifayile yomfanekiso, nceda uzame kwakhona',
   'canvas.import.cmapHeuristicSemantics': 'Le CmapTools ifayile isebenzisa ulandelelwano lokubhaliweyo ubuyiselo ukufumanisa unxulumano loqhagamshelwano. Nceda uyiqinisekise ngokuchasene nomfanekiso wokuqala kwiseyile.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Guqula uyilo olulungelelanisiweyo okanye olukhula ekunene',
   'canvas.ribbon.tip.save': 'Gcina le mephu yengqondo kwaye urekhode ingxelo yembali',
   'canvas.ribbon.saveMenu': 'Gcina iinketho',
+  'canvas.ribbon.saveToLibrary': 'Gcina kwilayibrari yeziphumo',
+  'canvas.ribbon.saveToLibraryTip': 'Gcina lo mfanekiso kwifolda yeziphumo zethala leencwadi',
   'canvas.ribbon.saveToFolder': 'Gcina kwisiqulathi seefayili esikhankanyiweyo',
   'canvas.ribbon.saveToFolderEmpty': 'Akukho folda okwangoku',
   'canvas.ribbon.saveToFolderNew': 'Yenza ifolda entsha kwaye uyigcine',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Gcina kwilayibrari yeziphumo',
-  'canvas.ribbon.saveToLibraryTip': 'Gcina lo mfanekiso kwifolda yeziphumo zethala leencwadi',
 } as const

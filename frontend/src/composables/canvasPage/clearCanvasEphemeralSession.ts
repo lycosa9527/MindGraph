@@ -13,7 +13,6 @@ import {
   useAiContentLevelStore,
   useConceptMapFocusReviewStore,
   useConceptMapRelationshipStore,
-  useInlineRecommendationsStore,
   useLLMResultsStore,
   useMindClassroomStore,
   usePanelsStore,
@@ -27,7 +26,6 @@ import { useOrgGenerationCacheNoticeStore } from '@/stores/orgGenerationCacheNot
 
 export function clearCanvasEphemeralSession(): void {
   useLLMResultsStore().reset()
-  useInlineRecommendationsStore().reset()
   useConceptMapFocusReviewStore().clear()
   useConceptMapRootConceptReviewStore().clear()
   useMindMapSubgraphPreviewStore().clear()

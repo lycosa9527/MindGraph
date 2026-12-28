@@ -4,7 +4,7 @@ Run after deploying current MindGraph backend + Alembic migrations to **test.min
 
 Replace `BASE`, `ACCOUNT`, and `MGAT` with values from extension Settings.
 
-## 1. Knowledge Space API (canvas Document Summary)
+## 1. Document Summary API
 
 The extension **Generate** tab no longer calls this API; canvas Document Summary still does. Smoke-test that packages are deployed:
 
@@ -13,7 +13,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" \
   -H "Authorization: Bearer MGAT" \
   -H "X-MG-Account: ACCOUNT" \
   -H "X-MG-Client: chrome-extension" \
-  "https://BASE/api/knowledge-space/packages"
+  "https://BASE/api/doc-summary/packages"
 ```
 
 Expected: **200** (not 404).
@@ -66,7 +66,7 @@ Generate a mind map from the extension popup, then in popup DevTools → Network
 - Response header `X-MG-Diagram-Id` present when library save succeeds
 - Or `Content-Disposition: attachment; filename="mindgraph-{uuid}.png"`
 
-On the **Generate** tab, after a successful save the link reads **Open this mind map in the library** (zh: 在图库中打开此思维导图) and opens `https://BASE/canvas?diagramId=...`. Before generate, or on any other page, it reads **Open my library** and opens `https://BASE/library`. The shortcut is one session record (`lastPageDiagram`: page URL + diagram id + server preset), not a browsing history.
+On the **Generate** tab, after a successful save the link reads **Open this mind map in the library** (zh: 在图库中打开此思维导图) and opens `https://BASE/canvas?diagramId=...`. Before generate, or on any other page, it reads **Open my library** (zh: 打开个人图库) and opens `https://BASE/mindgraph`. The shortcut is one session record (`lastPageDiagram`: page URL + diagram id + server preset), not a browsing history.
 
 ## 4. nginx / openresty (MindMate SSE + extension PNG)
 
@@ -121,13 +121,13 @@ Chrome Web Store privacy URL (test): `https://test.mindspringedu.com/privacy` (a
 | Check | test | mg |
 |-------|------|-----|
 | Migrations applied | | |
-| `/api/knowledge-space/packages` → 200 | | |
+| `/api/doc-summary/packages` → 200 | | |
 | `/api/extension/extract_pdf_text` → 200 (small PDF) | | |
 | Generate → diagram Document Summary has web extract | | |
 | Web MindMate chat works (same account) | | |
 | Extension preset + token from **same** server | | |
 | `proxy_read_timeout` ≥ 300s (or ≥ 180s for PNG only) | | |
-| `FEATURE_KNOWLEDGE_SPACE=true` (File Center tab) | | |
+| Document Summary packages are `/api/doc-summary/*` (not `FEATURE_KNOWLEDGE_SPACE`) | | |
 | Cert test account: `api_token` + `chrome_extension` tier features | | |
 | Privacy `/privacy` static HTML (not SPA shell) | | |
 | Privacy `/privacy-policy.html` static HTML | | |

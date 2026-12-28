@@ -1,7 +1,7 @@
 """Library demo documents keep notes and type style, and drop unsafe HTML."""
 
 from services.features.library_demo_document import normalize_library_demo
-from services.features.library_demo_thumbnails import png_is_acceptable
+from services.features.library_demo_thumbnails import library_demo_thumbnail_path, png_is_acceptable
 
 
 def test_keeps_lists_notes_and_type_style() -> None:
@@ -72,7 +72,11 @@ def test_keeps_list_thumbnail_urls_and_drops_foreign_ones() -> None:
             "lists": [],
             "thumbnails": {
                 "diagram-1": {
-                    "url": "/api/auth/library-demo/thumbnails/diagram-1",
+                    "url": "/api/auth/demo/thumbnails/diagram-1",
+                    "updatedAt": "2026-09-30T00:00:00Z",
+                },
+                "diagram-legacy": {
+                    "url": "/api/auth/library-demo/thumbnails/diagram-legacy",
                     "updatedAt": "2026-09-30T00:00:00Z",
                 },
                 "diagram-1-evil": {
@@ -82,7 +86,8 @@ def test_keeps_list_thumbnail_urls_and_drops_foreign_ones() -> None:
             },
         }
     )
-    assert document.thumbnails["diagram-1"].url.endswith("/diagram-1")
+    assert document.thumbnails["diagram-1"].url == library_demo_thumbnail_path("diagram-1")
+    assert "diagram-legacy" not in document.thumbnails
     assert "diagram-1-evil" not in document.thumbnails
 
 

@@ -61,6 +61,9 @@ settled. Do not use a sandbox app against the production database.
 - Register `POST /api/markets/payments/alipay/notify` under the public notify
   origin. Confirm a paid order returns plain `success`, one payment row and
   exactly one wallet credit or access grant. Repeat delivery and check again.
+- Browser return after thinking-coin checkout is `/thinking-coins/upgrade`.
+  Catalog checkout returns to `/mindgraph`. Agreement sign returns to
+  `/thinking-coins/upgrade`.
 - Submit the same pack twice within 15 minutes: the merchant number must
   match. Reopening the cashier must not extend the deadline.
 - Complete a payment without returning to the site. Confirm recovery via

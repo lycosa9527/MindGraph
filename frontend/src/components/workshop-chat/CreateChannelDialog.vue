@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Create org-scoped channels: top-level teaching group (教研组) or lesson study (课例) under a group.
- * Server: POST /api/chat/channels (admin or org manager).
+ * Server: POST /api/workshop-chat/channels (admin or org manager).
  */
 import { computed, ref, watch } from 'vue'
 

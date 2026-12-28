@@ -16,7 +16,7 @@ from services.features import teaching_connector_catalog as catalog
 from services.features import teaching_workspace as storage
 from utils.auth import get_current_user
 
-_ROOT = "/api/interactive-pages/connectors/catalog"
+_ROOT = "/api/teaching-workspace/connectors/catalog"
 _LIST = {
     "success": True,
     "data": {
@@ -206,7 +206,7 @@ def test_catalog_next_page_continues_hosted_listings(client: TestClient, upstrea
 def test_upload_installs_public_connector(client: TestClient) -> None:
     """A teacher can upload a connector JSON file and see it in the account list."""
     uploaded = client.post(
-        "/api/interactive-pages/connectors/upload",
+        "/api/teaching-workspace/connectors/upload",
         files={
             "upload": (
                 "campus.json",
@@ -217,13 +217,13 @@ def test_upload_installs_public_connector(client: TestClient) -> None:
     )
     assert uploaded.status_code == 200
     assert uploaded.json()["items"][0]["name"] == "Campus MCP"
-    listed = client.get("/api/interactive-pages/connectors")
+    listed = client.get("/api/teaching-workspace/connectors")
     assert listed.json()["items"][0]["url"] == "https://mcp.example.com/api"
 
 
 def test_upload_over_capacity_does_not_partially_install(client: TestClient) -> None:
     """The connector quota is checked on the whole deduplicated batch."""
-    url = "/api/interactive-pages/connectors"
+    url = "/api/teaching-workspace/connectors"
     drafts = [{"name": f"Docs {i}", "url": f"https://mcp.example.com/{i}"} for i in range(9)]
     result = client.post(f"{url}/upload", files={"upload": ("docs.json", json.dumps(drafts))})
     assert result.status_code == 409

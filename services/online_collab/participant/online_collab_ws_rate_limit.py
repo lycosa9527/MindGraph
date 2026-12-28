@@ -3,7 +3,7 @@ Redis rate limiting for canvas-collab WebSocket join attempts.
 
 Uses a single atomic Lua script (two sliding-window buckets checked in one
 round-trip) so user and IP limits are evaluated atomically without an
-intermediate read-then-write race. Aligns with the REST POST /workshop/join
+intermediate read-then-write race. Aligns with the REST POST /api/canvas-collab/join
 limits to prevent WS-based circumvention.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
@@ -51,7 +51,7 @@ async def check_canvas_collab_join_rate_limits(
     websocket: WebSocket,
 ) -> Optional[str]:
     """
-    Sliding-window limits parallel to REST ``POST /workshop/join``.
+    Sliding-window limits parallel to REST ``POST /api/canvas-collab/join``.
 
     Evaluates the per-user bucket (20/min) and per-IP aggregate bucket
     (120/min) in a single atomic Redis round-trip via the combined Lua script.

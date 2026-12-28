@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'សូមជ្រើសរើសប្រភពរូបតំណាងសម្រាប់ផ្នែកនីមួយៗ។',
   'canvas.import.invalidFile': 'ឯកសារដ្យាក្រាមមិនត្រឹមត្រូវ។ ជ្រើស MindGraph .mg, .cmap, .xmind, .mm ឬ .emmx។',
   'canvas.import.invalidMgFile': 'ឯកសារ .mg មិនត្រឹមត្រូវ។ សូមជ្រើសរើសឯកសារក្រាហ្វដែលបាននាំចេញពី MindGraph ។',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'មិនអាចញែកឯកសាររូបភាពបានទេ សូមព្យាយាមម្តងទៀត',
   'canvas.import.cmapHeuristicSemantics': 'ឯកសារ CmapTools នេះប្រើការតំរែតំរង់លំដាប់អត្ថបទដើម្បីកាត់ទំនាក់ទំនងការតភ្ជាប់។ សូមផ្ទៀងផ្ទាត់វាប្រឆាំងនឹងរូបភាពដើមនៅលើផ្ទាំងក្រណាត់។',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'បិទ/បើក​ប្លង់​ដែល​មាន​តុល្យភាព ឬ​ការ​លូតលាស់​ខាងស្ដាំ',
   'canvas.ribbon.tip.save': 'រក្សាទុកផែនទីគំនិតនេះហើយកត់ត្រាកំណែប្រវត្តិសាស្ត្រ',
   'canvas.ribbon.saveMenu': 'រក្សាទុកជម្រើស',
+  'canvas.ribbon.saveToLibrary': 'រក្សាទុកក្នុងបណ្ណាល័យលទ្ធផល',
+  'canvas.ribbon.saveToLibraryTip': 'រក្សាទុករូបភាពនេះទៅក្នុងថតបណ្ណាល័យលទ្ធផល',
   'canvas.ribbon.saveToFolder': 'រក្សាទុកទៅថតដែលបានបញ្ជាក់',
   'canvas.ribbon.saveToFolderEmpty': 'មិនទាន់មានថតទេ។',
   'canvas.ribbon.saveToFolderNew': 'បង្កើតថតថ្មីហើយរក្សាទុកវា។',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'រក្សាទុកក្នុងបណ្ណាល័យលទ្ធផល',
-  'canvas.ribbon.saveToLibraryTip': 'រក្សាទុករូបភាពនេះទៅក្នុងថតបណ្ណាល័យលទ្ធផល',
 } as const

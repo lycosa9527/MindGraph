@@ -29,7 +29,7 @@ async function save() {
   busy.value = true
   error.value = ''
   try {
-    const response = await authFetch('/api/interactive-pages/skill-env', {
+    const response = await authFetch('/api/teaching-workspace/skill-env', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ values: { ...values } }),

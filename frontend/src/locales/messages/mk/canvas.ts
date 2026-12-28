@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Изберете извор на икона за секоја страна.',
   'canvas.import.invalidFile': 'Неважечка датотека со графикон, изберете ја датотеката MG извезена од MindGraph или датотеката CMAP на CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Неважечка датотека .mg. Изберете датотека со графикон извезена од MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Не може да се анализира датотеката со слика, обидете се повторно',
   'canvas.import.cmapHeuristicSemantics': 'Оваа датотека CmapTools користи регресија на текстуална секвенца за да ја заклучи врската со врската. Ве молиме потврдете ја според оригиналната слика на платното.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Вклучете избалансиран или десно растечки распоред',
   'canvas.ribbon.tip.save': 'Зачувајте ја оваа умствена карта и запишете историска верзија',
   'canvas.ribbon.saveMenu': 'Зачувај опции',
+  'canvas.ribbon.saveToLibrary': 'Зачувај во библиотеката со резултати',
+  'canvas.ribbon.saveToLibraryTip': 'Зачувајте ја оваа слика во папката со библиотека со резултати',
   'canvas.ribbon.saveToFolder': 'Зачувај во одредената папка',
   'canvas.ribbon.saveToFolderEmpty': 'Сè уште нема папка',
   'canvas.ribbon.saveToFolderNew': 'Направете нова папка и зачувајте ја',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Зачувај во библиотеката со резултати',
-  'canvas.ribbon.saveToLibraryTip': 'Зачувајте ја оваа слика во папката со библиотека со резултати',
 } as const

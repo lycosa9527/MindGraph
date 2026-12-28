@@ -52,9 +52,14 @@ def test_page_pay_subject_strips_forbidden_chars() -> None:
 
 def test_markets_return_url_includes_order_id() -> None:
     """Test markets return url includes order id."""
-    assert markets_return_url("https://mg.example.com/") == ("https://mg.example.com/template?alipay=return")
+    assert markets_return_url("https://mg.example.com/") == (
+        "https://mg.example.com/thinking-coins/upgrade?alipay=return"
+    )
     assert markets_return_url("https://mg.example.com", order_id=42) == (
-        "https://mg.example.com/template?alipay=return&order_id=42"
+        "https://mg.example.com/thinking-coins/upgrade?alipay=return&order_id=42"
+    )
+    assert markets_return_url("https://mg.example.com", return_path="/mindgraph", order_id=42) == (
+        "https://mg.example.com/mindgraph?alipay=return&order_id=42"
     )
     assert markets_return_url("") is None
 
@@ -84,7 +89,7 @@ def test_build_page_pay_form_sets_v3_required_fields(monkeypatch: Any) -> None:
         total_amount_yuan="19.90",
         subject="模板/测试&标题",
         notify_url="https://example.com/api/markets/payments/alipay/notify",
-        return_url="https://example.com/template?alipay=return&order_id=9",
+        return_url="https://example.com/thinking-coins/upgrade?alipay=return&order_id=9",
         expires_at=datetime(2027, 1, 1, 20, 30),
     )
     assert "<form" in html

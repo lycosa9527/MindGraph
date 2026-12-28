@@ -278,7 +278,7 @@ async function ensureMembersLoaded(channelId: number): Promise<void> {
   }
   membersLoading[channelId] = true
   try {
-    const res = await apiRequest(`/api/chat/channels/${channelId}/members`)
+    const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/members`)
     if (res.ok) {
       membersCache[channelId] = (await res.json()) as ChannelMember[]
     }

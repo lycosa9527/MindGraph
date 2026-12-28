@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Biko họrọ isi iyi akara ngosi maka akụkụ ọ bụla.',
   'canvas.import.invalidFile': 'Faịlụ eserese ezighi ezi, biko họrọ faịlụ MG nke MindGraph bupu ma ọ bụ faịlụ CMAP nke CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'faịlụ .mg ezighi ezi. Biko họrọ faịlụ eserese sitere na MindGraph ebupụ.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Enweghị ike ịtụgharị faịlụ onyonyo, biko nwaa ọzọ',
   'canvas.import.cmapHeuristicSemantics': 'Faịlụ CmapTools a na-eji regression usoro ederede wepụta njikọ njikọ. Biko nyochaa ya megide onyonyo izizi dị na kwaaji.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Gbanwee okirikiri nhọrọ ukwuu ma ọ bụ na-eto nke ọma',
   'canvas.ribbon.tip.save': 'Chekwaa maapụ uche a wee dekọọ ụdị akụkọ ihe mere eme',
   'canvas.ribbon.saveMenu': 'Chekwa nhọrọ',
+  'canvas.ribbon.saveToLibrary': 'Chekwaa na ọbaakwụkwọ rịzọlt',
+  'canvas.ribbon.saveToLibraryTip': 'Chekwaa foto a na nchekwa ọba akwụkwọ nsonaazụ',
   'canvas.ribbon.saveToFolder': 'Chekwaa na folda akọwapụtara',
   'canvas.ribbon.saveToFolderEmpty': 'Enweghị nchekwa ma',
   'canvas.ribbon.saveToFolderNew': 'Mepụta folda ọhụrụ wee chekwaa ya',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Chekwaa na ọbaakwụkwọ rịzọlt',
-  'canvas.ribbon.saveToLibraryTip': 'Chekwaa foto a na nchekwa ọba akwụkwọ nsonaazụ',
 } as const

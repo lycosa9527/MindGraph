@@ -18,7 +18,7 @@ from routers.api import teaching_skill_catalog as catalog
 from services.features import teaching_skill_catalog as runtime
 from utils.auth import get_current_user
 
-_ROOT = "/api/interactive-pages/catalog"
+_ROOT = "/api/teaching-workspace/catalog"
 _ZIP = f"{_ROOT}/deck/download?version=1.0.2"
 _HOST = "skillhub-1388575217.cos.accelerate.myqcloud.com"
 _OBJECT = f"https://{_HOST}/skills/deck/1.0.2/files/"
@@ -46,7 +46,7 @@ def fixture_limiter(monkeypatch: pytest.MonkeyPatch) -> AsyncMock:
 def fixture_api() -> FastAPI:
     """Mount just the new router under the existing API prefix."""
     app = FastAPI()
-    app.include_router(catalog.router, prefix="/api")
+    app.include_router(catalog.router, prefix="/api/teaching-workspace")
     return app
 
 

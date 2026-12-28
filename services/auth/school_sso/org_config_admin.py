@@ -32,16 +32,18 @@ def admin_sso_payload(
     organization_id: int,
     row: OrganizationSchoolSsoConfig | None,
     request_base: str,
+    org: Organization | None = None,
 ) -> dict[str, Any]:
     """Admin form values. The client secret is never returned."""
     current = row or _blank_row(organization_id)
     slug = normalize_school_sso_slug(current.slug)
     origin = school_sso_public_origin(request_base)
-    login_url = school_jump_url(origin, f"/sso/{slug}", oauth_start=True) if slug else ""
+    login_url = school_jump_url(origin, f"/sso/{slug}") if slug else ""
     callback_url = oauth_redirect_uri(origin, slug) if slug else ""
     return {
         "organization_id": int(organization_id),
         "enabled": bool(current.enabled),
+        "locked": bool(getattr(org, "sso_locked", False)) if org is not None else False,
         "slug": slug,
         "authorize_url": (current.authorize_url or "").strip(),
         "token_url": (current.token_url or "").strip(),
@@ -72,6 +74,7 @@ async def save_org_sso_config(
     org = await db.get(Organization, int(organization_id))
     if org is None:
         raise SchoolSsoConfigError("org_not_found")
+    org.sso_locked = bool(payload.get("locked"))
     row = await load_org_sso_row(db, organization_id)
     if row is None:
         row = OrganizationSchoolSsoConfig(organization_id=int(organization_id))

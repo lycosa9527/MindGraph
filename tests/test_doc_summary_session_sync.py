@@ -136,10 +136,11 @@ async def test_ensure_create_double_checks_before_insert() -> None:
     """Create path re-checks for an existing diagram package before insert."""
     service_cls = _package_service_cls()
     db = MagicMock()
+    db.scalar = AsyncMock(return_value=7)
+    db.commit = AsyncMock()
     service = service_cls(db, user_id=7)
     existing = _pkg(33, diagram_id="diag-1")
     service.find_doc_summary_package_for_diagram = AsyncMock(side_effect=[None, existing])
-    service.create_package = AsyncMock()
 
     result = await service.ensure_doc_summary_session(
         diagram_id="diag-1",
@@ -148,5 +149,7 @@ async def test_ensure_create_double_checks_before_insert() -> None:
     )
 
     assert result.id == 33
-    service.create_package.assert_not_awaited()
+    db.scalar.assert_awaited_once()
+    db.add.assert_not_called()
+    db.commit.assert_awaited_once()
     assert service.find_doc_summary_package_for_diagram.await_count == 2

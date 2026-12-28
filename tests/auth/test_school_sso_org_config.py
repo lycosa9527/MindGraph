@@ -84,6 +84,10 @@ def test_admin_payload_hides_the_client_secret(monkeypatch: pytest.MonkeyPatch) 
     assert "client_secret" not in payload
     assert payload["login_url"] == "https://test.mindspringedu.com/sso/gxzh"
     assert payload["callback_url"] == "https://test.mindspringedu.com/sso/gxzh/callback"
+    assert payload["locked"] is False
+    org = Organization(id=7, code="YN-001", name="雁南小学", sso_locked=True)
+    locked_payload = admin_sso_payload(7, row, "https://test.mindspringedu.com/", org)
+    assert locked_payload["locked"] is True
 
 
 @pytest.mark.asyncio

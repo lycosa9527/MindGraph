@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Mangyaring pumili ng pinagmulan ng icon para sa bawat panig.',
   'canvas.import.invalidFile': 'Di-wastong file ng diagram. Pumili ng MindGraph .mg, .cmap, .xmind, .mm, o .emmx.',
   'canvas.import.invalidMgFile': 'Di-wastong .mg file. Mangyaring pumili ng graph file na na-export mula sa MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Nabigong i-parse ang diagram file, pakisubukang muli',
   'canvas.import.cmapHeuristicSemantics': 'Gumamit ang CmapTools file na ito ng text-order fallback para sa mga link—i-verify ang mga relasyon laban sa iyong orihinal na mapa.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'I-toggle ang balanse o lumalagong layout',
   'canvas.ribbon.tip.save': 'I-save ang mind map na ito at magtala ng makasaysayang bersyon',
   'canvas.ribbon.saveMenu': 'I-save ang mga opsyon',
+  'canvas.ribbon.saveToLibrary': 'I-save sa library ng mga resulta',
+  'canvas.ribbon.saveToLibraryTip': 'I-save ang larawang ito sa folder ng library ng mga resulta',
   'canvas.ribbon.saveToFolder': 'I-save sa tinukoy na folder',
   'canvas.ribbon.saveToFolderEmpty': 'Wala pang folder',
   'canvas.ribbon.saveToFolderNew': 'Gumawa ng bagong folder at i-save ito',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'I-save sa library ng mga resulta',
-  'canvas.ribbon.saveToLibraryTip': 'I-save ang larawang ito sa folder ng library ng mga resulta',
 } as const

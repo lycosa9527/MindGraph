@@ -1,7 +1,7 @@
 {
   "name": "mindgraph-frontend",
   "private": true,
-  "version": "5.180.302",
+  "version": "5.180.303",
   "type": "module",
   "engines": {
     "node": ">=26.0.0"
@@ -29,7 +29,7 @@
     "check:vueuse-pure": "node scripts/check-vueuse-pure-annotations.mjs",
     "check:deadcode": "knip",
     "check:deadcode:prod": "knip --production",
-    "postinstall": "node scripts/ensure-cross-platform-native-deps.mjs",
+    "postinstall": "node scripts/ensure-uuid-v4-entry.mjs && node scripts/ensure-cross-platform-native-deps.mjs",
     "i18n:check-keys": "node scripts/check-i18n-keys.ts",
     "i18n:check-banners": "node scripts/check-i18n-translated-banners.ts",
     "i18n:check-lazy-loaders": "node scripts/check-lazy-locale-loaders.ts",
@@ -154,7 +154,7 @@
     "vue-tsc": "^3.3.14"
   },
   "overrides": {
-    "axios": "1.21.0",
+    "axios": "1.23.0",
     "browserslist": "^4.29.5",
     "fast-uri": "^3.1.9",
     "follow-redirects": "^1.16.2",
@@ -165,8 +165,11 @@
     "brace-expansion": "^5.0.12",
     "decode-uri-component": "0.5.1",
     "minimatch": "^11.0.10",
+    "postcss-selector-parser": "7.2.1",
+    "semver@6": "6.3.2",
     "terser": "^5.51.4",
     "cross-spawn": "^7.1.2",
+    "uuid": "11.1.1",
     "pptxgenjs": {
       "image-size": "^2.0.3"
     },

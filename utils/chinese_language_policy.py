@@ -231,30 +231,6 @@ def collect_ai_brainstorm_text_blobs(req: Any, center_topic: str) -> tuple[str, 
     return tuple(parts)
 
 
-def collect_inline_recommendation_text_blobs(req: Any) -> tuple[str, ...]:
-    """Extract text from inline recommendation request for SC detection."""
-    parts: list[str] = []
-    for node in getattr(req, "nodes", None) or []:
-        if not isinstance(node, dict):
-            continue
-        text = node.get("text")
-        if isinstance(text, str) and text.strip():
-            parts.append(text)
-            continue
-        data = node.get("data")
-        if isinstance(data, dict):
-            label = data.get("label")
-            if isinstance(label, str) and label.strip():
-                parts.append(label)
-    edu = getattr(req, "educational_context", None)
-    if isinstance(edu, dict):
-        for key in ("raw_message", "topic"):
-            val = edu.get(key)
-            if isinstance(val, str) and val.strip():
-                parts.append(val)
-    return tuple(parts)
-
-
 def collect_relationship_label_text_blobs(req: Any) -> tuple[str, ...]:
     """Extract concept/topic strings for SC detection."""
     parts: list[str] = []

@@ -20,7 +20,6 @@ from routers import (
     api,
     auth,
     concept_map_focus,
-    inline_recommendations,
     mindmap_node_explain,
     public_dashboard,
     relationship_labels,
@@ -33,6 +32,7 @@ from routers.admin import realtime_router as admin_realtime
 from routers.core import course_resource_pages, pages, product_roadmap, school_sso_pages, update_notification
 from routers.core.health import router as health_router
 from routers.core.vue_spa import router as vue_spa
+from routers.api.devices import router as devices_router
 from routers.features.kitty import router as kitty
 from services.mcp.mount import mount_mindgraph_mcp
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
@@ -82,13 +82,15 @@ WORKSHOP_CHAT_WS_MODULE = getattr(_wc_ws_mod, "router", None) if _wc_ws_mod else
 if _wc_mod is None or _wc_ws_mod is None:
     logger.warning(
         "[RouterRegistration] Workshop Chat routers incomplete — "
-        "/api/chat/* or /api/ws/chat may be unavailable until import errors are fixed."
+        "/api/workshop-chat/* or /api/ws/workshop-chat may be unavailable until import errors are fixed."
     )
 
 MARKETS_MODULE = _try_import_module("routers.features.markets", "markets")
 
 
-def _mount_feature(app: FastAPI, router_obj, path_label: str, registered: list[str]) -> None:
+def _mount_feature(
+    app: FastAPI, router_obj, path_label: str, registered: list[str], *, add_prefix: bool = False
+) -> None:
     """Include a feature router when present and record its API prefix."""
     if router_obj is None:
         logger.warning(
@@ -96,7 +98,7 @@ def _mount_feature(app: FastAPI, router_obj, path_label: str, registered: list[s
             path_label,
         )
         return
-    app.include_router(router_obj)
+    app.include_router(router_obj, prefix=path_label if add_prefix else "")
     registered.append(path_label)
 
 
@@ -136,12 +138,8 @@ def register_routers(app: FastAPI) -> None:
 
     app.include_router(ai_brainstorm.router)
     app.include_router(relationship_labels.router)
-    app.include_router(inline_recommendations.router)
     app.include_router(mindmap_node_explain.router)
-    app.include_router(
-        concept_map_focus.router,
-        prefix="/api",
-    )
+    app.include_router(concept_map_focus.router, prefix="/api/concept-maps")
     app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
 
     registered_feature_paths: list[str] = []
@@ -153,7 +151,7 @@ def register_routers(app: FastAPI) -> None:
 
     _mount_feature(app, SHOWCASE_MODULE, "/api/showcase", registered_feature_paths)
     _mount_feature(app, VOD_MODULE, "/api/vod", registered_feature_paths)
-    _mount_feature(app, CLIP_LESSONS_MODULE, "/api/clip-lessons", registered_feature_paths)
+    _mount_feature(app, CLIP_LESSONS_MODULE, "/api/clip-teaching", registered_feature_paths, add_prefix=True)
     _mount_feature(app, LEARNING_SPACE_MODULE, "/api/learning-space", registered_feature_paths)
     _mount_feature(app, ZHIHUI_MODULE, "/api/zhihui", registered_feature_paths)
     _mount_feature(app, MIND_CLASSROOM_MODULE, "/api/mind-classroom", registered_feature_paths)
@@ -163,7 +161,7 @@ def register_routers(app: FastAPI) -> None:
     else:
         logger.warning("[RouterRegistration] Markets router NOT registered - import failed or router is None.")
 
-    _mount_feature(app, WORKSHOP_CHAT_MODULE, "/api/chat", registered_feature_paths)
+    _mount_feature(app, WORKSHOP_CHAT_MODULE, "/api/workshop-chat", registered_feature_paths, add_prefix=True)
 
     app.include_router(admin_env)
     app.include_router(admin_logs)
@@ -180,7 +178,8 @@ def register_routers(app: FastAPI) -> None:
     app.include_router(update_notification)
     app.include_router(public_dashboard.router, prefix="/api/public", tags=["Public Dashboard"])
 
-    _mount_feature(app, WORKSHOP_CHAT_WS_MODULE, "/api/ws/chat", registered_feature_paths)
+    _mount_feature(app, WORKSHOP_CHAT_WS_MODULE, "/api/ws/workshop-chat", registered_feature_paths)
+    app.include_router(devices_router)
 
     if registered_feature_paths:
         logger.debug(

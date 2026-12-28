@@ -42,7 +42,7 @@ beforeEach(() => {
   }
   installed.length = 0
   api.mockReset().mockImplementation(async (path, options) => {
-    const route = String(path).replace('/api/interactive-pages/', '')
+    const route = String(path).replace('/api/teaching-workspace/', '')
     if (route === 'connectors' || route.startsWith('connectors?'))
       return Response.json({ items: installed, total: installed.length })
     if (route === 'connectors/catalog' || route.startsWith('connectors/catalog?')) {

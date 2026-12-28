@@ -12,7 +12,7 @@ import logging
 import os
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 
 from config.settings import config
 from services.infrastructure.utils.pwa_manifest import (
@@ -45,8 +45,6 @@ from utils.privacy_policy_static import privacy_policy_source_path
 logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["Vue SPA"])
-
-_PUBLIC_DASHBOARD_ADMIN = "/admin?tab=settings&subtab=public_dashboard"
 
 
 @router.get("/_diagnostic/static-files")
@@ -88,28 +86,9 @@ async def vue_index(request: Request):
     return await _serve_index(request)
 
 
-@router.get("/editor", response_class=HTMLResponse)
-async def vue_editor(request: Request):
-    """Serve Vue SPA for editor route."""
-    return await _serve_index(request)
-
-
 @router.get("/admin", response_class=HTMLResponse)
 async def vue_admin(request: Request):
     """Serve Vue SPA for admin route."""
-    return await _serve_index(request)
-
-
-@router.get("/admin/{path:path}", response_class=HTMLResponse)
-async def vue_admin_sub(request: Request, path: str):
-    """Serve Vue SPA for admin sub-routes."""
-    _ = path  # Path parameter required by FastAPI but not used
-    return await _serve_index(request)
-
-
-@router.get("/login", response_class=HTMLResponse)
-async def vue_login(request: Request):
-    """Serve Vue SPA for login route."""
     return await _serve_index(request)
 
 
@@ -135,24 +114,6 @@ async def privacy_policy_static(request: Request):
     response = HTMLResponse(content=html)
     apply_no_cache_headers(response)
     return response
-
-
-@router.get("/dashboard", response_class=HTMLResponse)
-async def vue_dashboard(_request: Request):
-    """Legacy URL — national data center lives in the admin panel."""
-    return RedirectResponse(url=_PUBLIC_DASHBOARD_ADMIN, status_code=301)
-
-
-@router.get("/dashboard/login", response_class=HTMLResponse)
-async def vue_dashboard_login(_request: Request):
-    """Legacy dashboard login URL — redirect to the admin national data center."""
-    return RedirectResponse(url=_PUBLIC_DASHBOARD_ADMIN, status_code=301)
-
-
-@router.get("/pub-dash", response_class=HTMLResponse)
-async def vue_pub_dash(_request: Request):
-    """Legacy public dashboard URL — redirect to the admin national data center."""
-    return RedirectResponse(url=_PUBLIC_DASHBOARD_ADMIN, status_code=301)
 
 
 @router.get("/mindmate", response_class=HTMLResponse)
@@ -182,26 +143,6 @@ async def vue_export_render(request: Request):
 @router.get("/showcase", response_class=HTMLResponse)
 async def vue_showcase(request: Request):
     """Serve Vue SPA for showcase route."""
-    return await _serve_index(request)
-
-
-@router.get("/showcase/{path:path}", response_class=HTMLResponse)
-async def vue_showcase_sub(request: Request, path: str):
-    """Serve Vue SPA for showcase sub-routes."""
-    _ = path  # Path parameter required by FastAPI but not used
-    return await _serve_index(request)
-
-
-@router.get("/knowledge-space", response_class=HTMLResponse)
-async def vue_knowledge_space(request: Request):
-    """Serve Vue SPA for knowledge-space route."""
-    return await _serve_index(request)
-
-
-@router.get("/knowledge-space/{path:path}", response_class=HTMLResponse)
-async def vue_knowledge_space_sub(request: Request, path: str):
-    """Serve Vue SPA for knowledge-space sub-routes."""
-    _ = path  # Path parameter required by FastAPI but not used
     return await _serve_index(request)
 
 
@@ -254,7 +195,6 @@ async def vue_catch_all(request: Request, path: str):
         or path.startswith("static/")
         or path.startswith("assets/")
         or path.startswith("gallery/")
-        or path.startswith("thinking_mode/")
         or path == "c"
         or path.startswith("c/")
         or path.startswith("ws")

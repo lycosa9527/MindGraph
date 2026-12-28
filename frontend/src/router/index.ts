@@ -105,13 +105,6 @@ const routes: RouteRecordRaw[] = [
 
   // ── Desktop routes ────────────────────────────────────────────────
   {
-    path: '/smart-response',
-    redirect: (to) => ({
-      path: '/admin',
-      query: { ...to.query, tab: 'feature_dev', subtab: 'smart_response' },
-    }),
-  },
-  {
     path: '/',
     name: 'Main',
     component: () => import('@/pages/RootHome.vue'),
@@ -203,13 +196,6 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
-    path: '/admin/mindbot',
-    redirect: (to) => ({
-      path: '/admin',
-      query: { ...to.query, tab: 'organizations' },
-    }),
-  },
-  {
     path: '/admin',
     name: 'Admin',
     component: () => import('@/pages/AdminPage.vue'),
@@ -219,10 +205,6 @@ const routes: RouteRecordRaw[] = [
       layout: 'main',
       ...pageTitle('admin'),
     },
-  },
-  {
-    path: '/login',
-    redirect: (to) => ({ path: '/auth', query: to.query, hash: to.hash }),
   },
   {
     path: '/auth',
@@ -248,10 +230,6 @@ const routes: RouteRecordRaw[] = [
     meta: { layout: 'canvas', ...pageTitle('browserPlugin') },
   },
   {
-    path: '/privacy/extension',
-    redirect: { path: '/privacy', hash: '#browser-extension' },
-  },
-  {
     path: '/showcase',
     name: 'Showcase',
     component: () => import('@/pages/ShowcasePage.vue'),
@@ -273,13 +251,6 @@ const routes: RouteRecordRaw[] = [
       layout: 'main',
       ...pageTitle('zhihui'),
     },
-  },
-  {
-    path: '/school-dashboard',
-    redirect: (to) => ({
-      path: '/admin',
-      query: { ...to.query, tab: 'data_center', view: 'school_dashboard' },
-    }),
   },
   {
     path: '/learning-space',
@@ -349,13 +320,6 @@ const routes: RouteRecordRaw[] = [
     meta: { requiresAuth: true, layout: 'main', ...pageTitle('thinkingCoinsUpgrade') },
   },
   {
-    path: '/teacher-usage',
-    redirect: (to) => ({
-      path: '/admin',
-      query: { ...to.query, tab: 'feature_dev', subtab: 'teacher_usage' },
-    }),
-  },
-  {
     path: '/workshop-chat',
     name: 'WorkshopChat',
     component: () => import('@/pages/WorkshopChatPage.vue'),
@@ -365,18 +329,6 @@ const routes: RouteRecordRaw[] = [
       layout: 'main',
       ...pageTitle('workshopChat'),
     },
-  },
-  {
-    path: '/dashboard',
-    redirect: { path: '/admin', query: { tab: 'settings', subtab: 'public_dashboard' } },
-  },
-  {
-    path: '/dashboard/login',
-    redirect: { path: '/admin', query: { tab: 'settings', subtab: 'public_dashboard' } },
-  },
-  {
-    path: '/pub-dash',
-    redirect: { path: '/admin', query: { tab: 'settings', subtab: 'public_dashboard' } },
   },
   {
     path: '/export-render',
@@ -444,20 +396,6 @@ router.beforeEach(async (to, from) => {
     }
   }
 
-  if (to.name === 'Admin' && to.query.tab === 'mindbot') {
-    return {
-      path: '/admin',
-      query: { ...to.query, tab: 'organizations' },
-    }
-  }
-
-  if (to.name === 'Admin' && to.query.tab === 'dashboard') {
-    return {
-      path: '/admin',
-      query: { ...to.query, tab: 'data_center', view: 'operations' },
-    }
-  }
-
   // A desktop lock stays off /m. Word add-in stays on the desktop shell too.
   if (
     isMobileRoutePath(to.path) &&
@@ -469,7 +407,7 @@ router.beforeEach(async (to, from) => {
     }
   }
 
-  // Auto-redirect mobile users to /m/* routes (skip for auth, export, dashboard pages)
+  // Auto-redirect mobile users to /m/* routes (skip pages without a mobile equivalent that must stay open)
   const skipMobileRedirect = shouldSkipMobileRouteRedirect(to.path)
 
   if (isMobile.value && !skipMobileRedirect) {
@@ -668,7 +606,7 @@ router.beforeEach(async (to, from) => {
       return { name: 'MindMate' }
     }
   }
-  // Guest-only routes (/auth; /login redirects to /auth): confirm session, then app home
+  // Guest-only route (/auth): confirm session, then app home
   if (to.meta.guestOnly) {
     const isAuthenticated = await authStore.checkAuth()
     if (isAuthenticated) {

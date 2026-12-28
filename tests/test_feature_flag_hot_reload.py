@@ -123,7 +123,7 @@ async def test_feature_flag_gate_blocks_workshop_ws_prefix():
         "services.infrastructure.http.feature_gate.config",
         SimpleNamespace(FEATURE_WORKSHOP_CHAT=False),
     ):
-        response = await feature_flag_gate(_request("/api/ws/chat"), call_next)
+        response = await feature_flag_gate(_request("/api/ws/workshop-chat"), call_next)
     assert response.status_code == 404
 
 
@@ -196,8 +196,8 @@ async def test_feature_flag_gate_library_prefix_does_not_block_learning_sheets()
         SimpleNamespace(FEATURE_LIBRARY=False),
     ):
         blocked = await feature_flag_gate(_request("/api/library/documents"), call_next)
-        allowed = await feature_flag_gate(_request("/api/library-learning-sheets"), call_next)
-        clips = await feature_flag_gate(_request("/api/library-conversation-clips"), call_next)
+        allowed = await feature_flag_gate(_request("/api/my-library/learning-sheets"), call_next)
+        clips = await feature_flag_gate(_request("/api/my-library/clips"), call_next)
     assert blocked.status_code == 404
     assert allowed.status_code == 200
     assert clips.status_code == 200

@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Pasirinkite kiekvienos pusės piktogramos šaltinį.',
   'canvas.import.invalidFile': 'Neteisingas grafiko failas, pasirinkite MindGraph eksportuotą MG failą arba CmapTools CMAP failą, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Netinkamas .mg failas. Pasirinkite grafiko failą, eksportuotą iš MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Nepavyko išanalizuoti vaizdo failo, bandykite dar kartą',
   'canvas.import.cmapHeuristicSemantics': 'Šis CmapTools failas naudoja teksto sekos regresiją, kad nustatytų ryšio ryšį. Patvirtinkite jį pagal originalų vaizdą ant drobės.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Perjungti subalansuotą arba dešinėn augantį išdėstymą',
   'canvas.ribbon.tip.save': 'Išsaugokite šį minčių žemėlapį ir įrašykite istorinę versiją',
   'canvas.ribbon.saveMenu': 'Išsaugoti parinktis',
+  'canvas.ribbon.saveToLibrary': 'Išsaugoti rezultatų bibliotekoje',
+  'canvas.ribbon.saveToLibraryTip': 'Išsaugokite šią nuotrauką rezultatų bibliotekos aplanke',
   'canvas.ribbon.saveToFolder': 'Išsaugoti nurodytame aplanke',
   'canvas.ribbon.saveToFolderEmpty': 'Aplanko dar nėra',
   'canvas.ribbon.saveToFolderNew': 'Sukurkite naują aplanką ir išsaugokite jį',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Išsaugoti rezultatų bibliotekoje',
-  'canvas.ribbon.saveToLibraryTip': 'Išsaugokite šią nuotrauką rezultatų bibliotekos aplanke',
 } as const

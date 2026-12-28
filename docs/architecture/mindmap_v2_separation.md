@@ -117,7 +117,7 @@ Mode switch: `reconcileMindMapCanvasModeSwitch` — snapshot outgoing mode, relo
 
 | Behavior | Gate |
 |----------|------|
-| Side toolbar + Document Summary | `useMindMapV2Chrome` + `FEATURE_KNOWLEDGE_SPACE` |
+| Side toolbar + Document Summary | `useMindMapV2Chrome` (`DOC_SUMMARY_LITE_UI`) |
 | Initial layout loader | `readMindMapV2VisualDesignActive` → legacy vs v2 layout file |
 | Connection stroke colors | Legacy: `syncLegacyMindMapConnectionStrokeColors`. V2: `syncMindMapConnectionStrokeColors` |
 | Orthogonal edges | `getEdgeTypeForDiagram(..., mode)` |

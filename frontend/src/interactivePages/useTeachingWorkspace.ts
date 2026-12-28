@@ -271,7 +271,7 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
       busy.value = 'prepare'
       try {
         const needed = await authFetch(
-          `/api/interactive-pages/skill-env/needed?skill_ids=${plan.skill_ids.join(',')}`,
+          `/api/teaching-workspace/skill-env/needed?skill_ids=${plan.skill_ids.join(',')}`,
           { signal: lifetime.signal }
         )
         if (!needed.ok) throw new Error('Skill lookup failed')
@@ -398,7 +398,7 @@ export function createTeachingWorkspace(initial: PageSource | null, saved?: Save
       } else {
         let template = ''
         if (state.value.source) {
-          const response = await authFetch('/api/interactive-pages/canvas-template', { signal })
+          const response = await authFetch('/api/teaching-workspace/canvas-template', { signal })
           if (signal.aborted) return
           if (!response.ok) throw new Error('template')
           template = await response.text()

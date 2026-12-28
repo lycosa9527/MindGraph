@@ -1,10 +1,6 @@
 import { eventBus } from '@/composables/core/useEventBus'
 import { abortCanvasNodeImageGeneration } from '@/composables/mindMap/canvasNodeImageGeneration'
-import {
-  useConceptMapFocusReviewStore,
-  useInlineRecommendationsStore,
-  useLLMResultsStore,
-} from '@/stores'
+import { useConceptMapFocusReviewStore, useLLMResultsStore } from '@/stores'
 import { useConceptMapRootConceptReviewStore } from '@/stores/conceptMapRootConceptReview'
 import { useDiagramTranslateUiStore } from '@/stores/diagramTranslateUi'
 import { useMindMapSubgraphPreviewStore } from '@/stores/mindMapSubgraphPreview'
@@ -15,7 +11,6 @@ import { useMindMapSubgraphPreviewStore } from '@/stores/mindMapSubgraphPreview'
  */
 export function applyCanvasHistoryNavigationSync(): void {
   useLLMResultsStore().cancelAllRequests()
-  useInlineRecommendationsStore().reset()
   useConceptMapFocusReviewStore().clear()
   useConceptMapRootConceptReviewStore().clear()
   useMindMapSubgraphPreviewStore().clear()

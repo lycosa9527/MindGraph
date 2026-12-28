@@ -344,7 +344,7 @@ Output one branch name per line, no numbering, no extra text. Exactly {count} li
             organization_id=organization_id,
             request_type="ai_brainstorm",
             diagram_type=diagram_type,
-            endpoint_path=endpoint_path or "/thinking_mode/ai_brainstorm/start",
+            endpoint_path=endpoint_path or "/api/thinking/ai_brainstorm/start",
             session_id=session_id,
             use_knowledge_base=False,
         )

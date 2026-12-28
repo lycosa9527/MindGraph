@@ -16,7 +16,7 @@ vi.mock('@/composables/core/useLanguage', () => ({
 }))
 vi.mock('@/utils/api', () => ({ authFetch: vi.fn() }))
 
-const base = '/api/interactive-pages'
+const base = '/api/teaching-workspace'
 const api = vi.mocked(authFetch)
 const select = vi.fn<(item: InstalledSkill) => void>()
 const close = vi.fn()

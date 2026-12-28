@@ -73,9 +73,7 @@ describe('training center access', () => {
     }
     expect(centerMenu(roles, null)).toEqual([])
     expect(canOpenCenterPage({ ...roles, isSuperAdmin: true }, undefined)).toBe(false)
-    expect(router.resolve('/certification/library').matched[0].redirect).toEqual({
-      name: 'CertificationManage',
-    })
+    expect(router.resolve({ name: 'CertificationManage' }).path).toBe('/certification/manage')
   })
 })
 
@@ -286,7 +284,7 @@ describe('certificate workflows', () => {
       serial_prefix: 'MS-26',
     }
     expect(api.post.mock.calls[1].slice(0, 2)).toEqual([
-      '/api/certification/center/certificate/preview?output=jpeg',
+      '/api/certification/courses/certificate/preview?output=jpeg',
       design,
     ])
     expect(root.querySelector('.enlarge img')?.getAttribute('src')).toBe('blob:sample')
@@ -311,7 +309,7 @@ describe('certificate workflows', () => {
     expect(root.querySelector('a[href="/certification/courses"]')).toBeTruthy()
     expect(root.querySelector('a[href="/certification"]')).toBeTruthy()
     expect(root.querySelector('form')).toBeNull()
-    expect(api.json.mock.calls).toEqual([['/api/certification/center/certificate']])
+    expect(api.json.mock.calls).toEqual([['/api/certification/courses/certificate']])
     expect(api.get).not.toHaveBeenCalled()
   })
 

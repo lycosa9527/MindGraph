@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Valitse kuvakelähde jokaiselle puolelle.',
   'canvas.import.invalidFile': 'Virheellinen kaaviotiedosto. Valitse MindGraph .mg, .cmap, .xmind, .mm tai .emmx.',
   'canvas.import.invalidMgFile': 'Virheellinen .mg-tiedosto. Valitse MindGraphista viety kaaviotiedosto.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Kuvatiedostoa ei voi jäsentää, yritä uudelleen',
   'canvas.import.cmapHeuristicSemantics': 'Tämä CmapTools-tiedosto käyttää tekstisekvenssin regressiota yhteyssuhteen päättämiseen. Varmista, että se vastaa alkuperäistä kankaalla olevaa kuvaa.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Vaihda tasapainotettu tai oikealle kasvava asettelu',
   'canvas.ribbon.tip.save': 'Tallenna tämä ajatuskartta ja tallenna historiallinen versio',
   'canvas.ribbon.saveMenu': 'Tallenna valinnat',
+  'canvas.ribbon.saveToLibrary': 'Tallenna tuloskirjastoon',
+  'canvas.ribbon.saveToLibraryTip': 'Tallenna tämä kuva tuloskirjaston kansioon',
   'canvas.ribbon.saveToFolder': 'Tallenna määritettyyn kansioon',
   'canvas.ribbon.saveToFolderEmpty': 'Ei kansiota vielä',
   'canvas.ribbon.saveToFolderNew': 'Luo uusi kansio ja tallenna se',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Tallenna tuloskirjastoon',
-  'canvas.ribbon.saveToLibraryTip': 'Tallenna tämä kuva tuloskirjaston kansioon',
 } as const

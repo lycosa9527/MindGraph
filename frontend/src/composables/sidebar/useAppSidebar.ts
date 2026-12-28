@@ -118,14 +118,7 @@ export function useAppSidebar() {
     if (path.startsWith('/my-library')) return 'my-library'
     if (path.startsWith('/library')) return 'library'
     if (path.startsWith('/clip-teaching')) return 'clip-teaching'
-    if (
-      path.startsWith('/school-dashboard') ||
-      path.startsWith('/smart-response') ||
-      path.startsWith('/teacher-usage') ||
-      path.startsWith('/admin')
-    ) {
-      return 'admin'
-    }
+    if (router.currentRoute.value.name === 'Admin') return 'admin'
     if (path.startsWith('/workshop-chat')) return 'workshop-chat'
     if (path.startsWith('/training')) return 'training'
     if (path.startsWith('/certification')) return 'certification'

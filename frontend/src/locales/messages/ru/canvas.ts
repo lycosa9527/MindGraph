@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Пожалуйста, выберите источник значков для каждой стороны.',
   'canvas.import.invalidFile': 'Недопустимый файл диаграммы. Выберите MindGraph .mg, .cmap, .xmind, .mm или .emmx.',
   'canvas.import.invalidMgFile': 'Неверный файл .mg. Пожалуйста, выберите файл графика, экспортированный из MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Не удалось проанализировать файл изображения. Повторите попытку.',
   'canvas.import.cmapHeuristicSemantics': 'Этот файл CmapTools использует регрессию текстовой последовательности для определения связи соединения. Пожалуйста, сверьте его с исходным изображением на холсте.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Переключение сбалансированного или правильно растущего макета',
   'canvas.ribbon.tip.save': 'Сохраните эту интеллектуальную карту и запишите историческую версию.',
   'canvas.ribbon.saveMenu': 'Сохранить параметры',
+  'canvas.ribbon.saveToLibrary': 'Сохранить в библиотеку результатов',
+  'canvas.ribbon.saveToLibraryTip': 'Сохраните это изображение в папке библиотеки результатов.',
   'canvas.ribbon.saveToFolder': 'Сохранить в указанную папку',
   'canvas.ribbon.saveToFolderEmpty': 'Папки пока нет',
   'canvas.ribbon.saveToFolderNew': 'Создайте новую папку и сохраните ее',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Сохранить в библиотеку результатов',
-  'canvas.ribbon.saveToLibraryTip': 'Сохраните это изображение в папке библиотеки результатов.',
 } as const

@@ -68,8 +68,7 @@ that a worker may already own.
 
 ## Personal knowledge publication
 
-The old `POST /api/knowledge-space/documents/upload` and `batch-upload`
-routes return 410. Send each source to
+Send each source to
 `POST /api/knowledge-space/packages/{package_id}/documents/upload`, then
 `POST /api/knowledge-space/packages/{package_id}/documents/start-processing`.
 Legacy folderless files remain listable and deletable. Inventory them before

@@ -430,7 +430,7 @@ async def _stream_explain(
         )
 
 
-@router.post("/thinking_mode/mindmap/explain_node")
+@router.post("/api/thinking/mindmap/explain_node")
 async def explain_mindmap_node(
     req: MindMapNodeExplainRequest,
     request: Request,

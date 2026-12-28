@@ -18,8 +18,6 @@ from .requests_diagram import (
 from .requests_assistant import (
     AIAssistantRequest,
     FrontendLogRequest,
-    FrontendLogBatchRequest,
-    FeedbackRequest,
 )
 from .requests_auth import (
     LoginRequest,
@@ -35,11 +33,9 @@ from .requests_auth import (
     ChangePhoneRequest,
 )
 from .requests_knowledge_space import (
-    ProcessSelectedRequest,
     PackageCreateRequest,
     PackageUpdateRequest,
     PackageIngestTextRequest,
-    PackageIngestWebRequest,
 )
 
 __all__ = [
@@ -56,8 +52,6 @@ __all__ = [
     # Assistant Requests
     "AIAssistantRequest",
     "FrontendLogRequest",
-    "FrontendLogBatchRequest",
-    "FeedbackRequest",
     # Auth Requests
     "LoginRequest",
     "LoginWithSMSRequest",
@@ -71,9 +65,7 @@ __all__ = [
     "SendChangePhoneSMSRequest",
     "ChangePhoneRequest",
     # Knowledge Space Requests
-    "ProcessSelectedRequest",
     "PackageCreateRequest",
     "PackageUpdateRequest",
     "PackageIngestTextRequest",
-    "PackageIngestWebRequest",
 ]

@@ -977,13 +977,3 @@ async def delete_post(
 ):
     """Hard-delete a case the caller is allowed to remove."""
     return await _delete_case_post_handler(post_id, current_user, db)
-
-
-@router.post("/posts/{post_id}/delete")
-async def delete_post_via_post(
-    post_id: str,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
-):
-    """POST alias for environments that block or omit DELETE route registration."""
-    return await _delete_case_post_handler(post_id, current_user, db)

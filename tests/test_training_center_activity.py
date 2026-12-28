@@ -482,7 +482,7 @@ async def test_map_segment_windows_and_media_visibility(db: AsyncSession) -> Non
 async def test_outline_route_permissions_and_conflict(db: AsyncSession) -> None:
     """Only authors can save and stale writes must not replace the winning edit."""
     schema = get_openapi(title="Training", version="1", routes=routes.router.routes)
-    assert "put" in schema["paths"]["/certification/center/courses/{course_id}/outline"]
+    assert "put" in schema["paths"]["/{course_id}/outline"]
     db.add(TrainingCenterCourse(id=COURSE_ID, title="Draft course"))
     await db.commit()
     body = _outline_body(await _zgq(db, author=True))
@@ -758,7 +758,7 @@ def test_history_and_release_route_contract() -> None:
     """Existing beat clients keep their lease, and history requests have bounded page sizes."""
     assert not routes.BeatBody(session_id="session-a", position_ms=100).release
     schema = get_openapi(title="Training", version="1", routes=routes.router.routes)
-    params = schema["paths"]["/certification/center/history"]["get"]["parameters"]
+    params = schema["paths"]["/history"]["get"]["parameters"]
     limit = next(param["schema"] for param in params if param["name"] == "limit")
     assert (limit["default"], limit["minimum"], limit["maximum"]) == (5, 1, 50)
 

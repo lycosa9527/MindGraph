@@ -18,7 +18,7 @@ from routers.api import library_course_resources as routes
 from services.library import course_resource_storage as storage
 from utils.auth import get_current_user
 
-_URL = "/api/library-course-resources"
+_URL = "/api/my-library/course-resources"
 _HTML = b"<!doctype html><html>Lesson</html>"
 _FILES = {"file": ("lesson.html", _HTML, "text/html")}
 _PREFIX = "42/workspace/lesson"

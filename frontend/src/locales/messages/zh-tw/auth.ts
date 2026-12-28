@@ -287,23 +287,15 @@ export default {
   'auth.landing.studentLoginTab': '學生登錄',
   'auth.landing.schoolLoginTab': '校外登錄',
   'auth.landing.schoolHint':
-    '選擇已接入的學校登錄。北京八一學校請從釘釘進入。其他學校會打開該校授權頁。首次登錄成功後，本機會記住登錄。',
-  'auth.schoolSso.bayiName': '北京八一學校',
-  'auth.schoolSso.jumpHint': '請從該校平臺進入本系統。首次登錄成功後，再次打開將自動登錄。',
-  'auth.schoolSso.notReady': '該校對接尚未完成，請稍後再試。',
+    '學校用戶請從學校平臺進入。如需開通對接，請聯繫我們。首次登錄成功後，本機會記住登錄。',
   'auth.schoolSso.failed': '校外登錄失敗，請從學校平臺或校外登錄頁重新進入。',
-  'auth.schoolSso.bayiDingTalkHint': '請從釘釘平臺點擊進入以獲取訪問權限。',
   'auth.schoolSso.joinUs': '加入我們',
-  'auth.schoolSso.oauthHint':
-    '點擊下方按鈕進入該校授權頁。學校平臺也可以直接打開登錄入口。首次登錄成功後，再次打開將自動登錄。',
   'auth.schoolSso.joinHint':
     '學校還沒有接入？把登錄入口交給貴校平臺，並按 OAuth 2.0 授權碼方式對接。首次登錄成功後，本機會記住登錄。',
   'auth.schoolSso.joinNeed':
     '請提供授權地址、令牌地址、用戶信息接口，以及發給我們的 client_id 和 client_secret。請按下面所示登記回調地址。',
-  'auth.schoolSso.jumpUrlLabel': '跳轉地址',
   'auth.schoolSso.startUrlLabel': '登錄入口',
   'auth.schoolSso.callbackUrlLabel': '回調地址',
-  'auth.schoolSso.oauthContinue': '前往該校授權頁',
   'auth.schoolSso.copy': '複製',
   'auth.schoolSso.copied': '已複製',
   'auth.schoolSso.copyFailed': '複製失敗，請手動選擇地址',

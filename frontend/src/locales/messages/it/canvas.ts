@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Seleziona un\'origine icona per ciascun lato.',
   'canvas.import.invalidFile': 'File di diagramma non valido. Scegli MindGraph .mg, .cmap, .xmind, .mm o .emmx.',
   'canvas.import.invalidMgFile': 'File .mg non valido. Seleziona un file grafico esportato da MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Errore durante l’analyse del file diagramma, per favore riprova',
   'canvas.import.cmapHeuristicSemantics': 'Questo file CmapTools a usato un replica da ordine di testo per i collegamenti — verifica i relazioni da rapporto a tuo scheda d’origine.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Attiva il layout bilanciato o con crescita a destra',
   'canvas.ribbon.tip.save': 'Salva questa mappa mentale e registra una versione storica',
   'canvas.ribbon.saveMenu': 'Salva opzioni',
+  'canvas.ribbon.saveToLibrary': 'Salva nella libreria dei risultati',
+  'canvas.ribbon.saveToLibraryTip': 'Salva questa immagine nella cartella della libreria dei risultati',
   'canvas.ribbon.saveToFolder': 'Salva nella cartella specificata',
   'canvas.ribbon.saveToFolderEmpty': 'Nessuna cartella ancora',
   'canvas.ribbon.saveToFolderNew': 'Crea una nuova cartella e salvala',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Salva nella libreria dei risultati',
-  'canvas.ribbon.saveToLibraryTip': 'Salva questa immagine nella cartella della libreria dei risultati',
 } as const

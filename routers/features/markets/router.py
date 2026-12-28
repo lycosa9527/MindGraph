@@ -32,13 +32,11 @@ from routers.features.markets.helpers import (
     require_subscription_signups,
     subscription_signups_enabled,
 )
-from services.auth.thinking_coin.alipay_topup import (
-    THINKING_COIN_TOPUP_KIND,
-    TOPUP_RETURN_PATH,
-)
+from services.auth.thinking_coin.alipay_topup import THINKING_COIN_TOPUP_KIND
 from services.markets.alipay_agreement_sign import build_agreement_sign_form_html
 from services.markets.alipay_agreement_unsign import unsign_agreement
 from services.markets.alipay_common import (
+    UPGRADE_RETURN_PATH,
     listing_billing_interval,
     markets_return_url,
     minor_to_yuan_str,
@@ -95,7 +93,7 @@ def _markets_return_url(
     cfg: AlipayEnvConfig,
     *,
     order_id: int | None = None,
-    return_path: str = "/template",
+    return_path: str = UPGRADE_RETURN_PATH,
     extra_query: Optional[dict[str, str]] = None,
 ) -> str | None:
     """Browser return after Alipay page pay or agreement sign."""
@@ -280,11 +278,11 @@ async def pay_order(
     await check_endpoint_rate_limit("market_page_pay", f"user:{user.id}", max_requests=20)
     cfg = await _require_alipay_config()
     listing = order.listing
-    return_path = "/template"
+    return_path = "/mindgraph"
     extra_query: dict[str, str] | None = None
     subject = listing.title
     if listing.listing_kind == THINKING_COIN_TOPUP_KIND:
-        return_path = TOPUP_RETURN_PATH
+        return_path = UPGRADE_RETURN_PATH
         extra_query = {"tab": "personal"}
         if not order.granted_coins or order.granted_coins < 0:
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Missing checkout quote")

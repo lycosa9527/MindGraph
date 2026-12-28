@@ -17,12 +17,12 @@ from services.features.training_center.errors import TrainingCenterError
 def _course_api(monkeypatch: pytest.MonkeyPatch) -> tuple[TestClient, AsyncMock]:
     """Mount only the course router with a test identity and no external services."""
     app = FastAPI()
-    app.include_router(routes.router)
+    app.include_router(routes.router, prefix="/certification/courses")
     app.dependency_overrides[routes.get_current_user] = lambda: User(id=23, role="teacher")
     budget = AsyncMock()
     monkeypatch.setattr(routes, "check_endpoint_rate_limit", budget)
     monkeypatch.setattr(routes, "system_rls_session", nullcontext)
-    return TestClient(app, base_url="http://testserver/certification/center/"), budget
+    return TestClient(app, base_url="http://testserver/certification/courses/"), budget
 
 
 def test_private_course_responses(api: tuple[TestClient, AsyncMock], monkeypatch: pytest.MonkeyPatch) -> None:

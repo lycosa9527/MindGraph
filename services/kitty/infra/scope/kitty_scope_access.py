@@ -29,7 +29,7 @@ def scope_looks_like_library_uuid(scope: str) -> bool:
 
 async def user_may_access_kitty_scope(user_id: int, scope: str) -> bool:
     """
-    Return whether ``user_id`` may open ``/ws/kitty/{scope}``.
+    Return whether ``user_id`` may open ``/api/ws/kitty/{scope}``.
 
     Ephemeral client-generated scopes are allowed when no library row exists.
     Library UUIDs must belong to the connecting user.

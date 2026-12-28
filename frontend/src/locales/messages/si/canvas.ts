@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'කරුණාකර එක් එක් පැත්ත සඳහා අයිකන මූලාශ්‍රයක් තෝරන්න.',
   'canvas.import.invalidFile': 'වලංගු නොවන රූපසටහන් ගොනුවකි. MindGraph .mg, .cmap, .xmind, .mm හෝ .emmx තෝරන්න.',
   'canvas.import.invalidMgFile': 'වලංගු නොවන .mg ගොනුව. කරුණාකර MindGraph වෙතින් නිර්යාත කළ ප්‍රස්තාර ගොනුවක් තෝරන්න.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'රූප සටහන් ගොනුව විග්‍රහ කිරීමට අසමත් විය, කරුණාකර නැවත උත්සාහ කරන්න',
   'canvas.import.cmapHeuristicSemantics': 'මෙම CmapTools ගොනුව සබැඳි සඳහා පෙළ-ඇණවුම් පසුබැසීම භාවිතා කරයි—ඔබේ මුල් සිතියමට එරෙහිව සම්බන්ධතා සත්‍යාපනය කරන්න.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'සමබර හෝ දකුණට වැඩෙන පිරිසැලසුම ටොගල් කරන්න',
   'canvas.ribbon.tip.save': 'මෙම මනස සිතියම සුරකින්න සහ ඓතිහාසික අනුවාදයක් පටිගත කරන්න',
   'canvas.ribbon.saveMenu': 'විකල්ප සුරකින්න',
+  'canvas.ribbon.saveToLibrary': 'ප්‍රතිඵල පුස්තකාලයට සුරකින්න',
+  'canvas.ribbon.saveToLibraryTip': 'මෙම පින්තූරය ප්රතිඵල පුස්තකාල ෆෝල්ඩරයට සුරකින්න',
   'canvas.ribbon.saveToFolder': 'නිශ්චිත ෆෝල්ඩරයට සුරකින්න',
   'canvas.ribbon.saveToFolderEmpty': 'තවම ෆෝල්ඩරයක් නැත',
   'canvas.ribbon.saveToFolderNew': 'නව ෆෝල්ඩරයක් සාදා එය සුරකින්න',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'ප්‍රතිඵල පුස්තකාලයට සුරකින්න',
-  'canvas.ribbon.saveToLibraryTip': 'මෙම පින්තූරය ප්රතිඵල පුස්තකාල ෆෝල්ඩරයට සුරකින්න',
 } as const

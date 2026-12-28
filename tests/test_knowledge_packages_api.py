@@ -11,13 +11,11 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from config.database import get_async_db
-from routers.api.knowledge_space.documents import router as documents_router
 from routers.api.knowledge_space.packages import router
 from utils.auth import get_current_user
 
 app = FastAPI()
 app.include_router(router, prefix="/api/knowledge-space")
-app.include_router(documents_router, prefix="/api/knowledge-space")
 
 
 def _make_user(user_id: int = 42) -> SimpleNamespace:
@@ -197,16 +195,3 @@ def test_start_package_processing_enqueues_pending_sources(client: TestClient) -
     assert mock_db.execute.await_args is not None
     assert mock_db.execute.await_args.args[0].compile().params["status"] == "processing"
     task.delay.assert_called_once_with(42, 9, ANY)
-
-
-@pytest.mark.parametrize("route", ["upload", "batch-upload"])
-def test_folderless_upload_rejected_before_staging(client: TestClient, route: str) -> None:
-    """Legacy callers receive a migration path before the server creates unusable rows."""
-    path = f"/api/knowledge-space/documents/{route}"
-    assert client.post(path).status_code in (401, 403)
-    app.dependency_overrides[get_current_user] = _override_current_user
-    with patch("routers.api.knowledge_space.documents.KnowledgeSpaceService") as service:
-        response = client.post(path, files={"file": ("a.txt", b"test")})
-    assert response.status_code == 410
-    assert "/packages/{package_id}/documents/upload" in response.json()["detail"]
-    service.assert_not_called()

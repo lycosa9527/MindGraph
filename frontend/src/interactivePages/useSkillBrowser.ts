@@ -24,7 +24,7 @@ export function isCatalogIdentity(value: CatalogIdentity) {
 
 export async function skillApi(signal: AbortSignal, path: string, init?: RequestInit) {
   signal.throwIfAborted()
-  const response = await authFetch(`/api/interactive-pages/${path}`, { ...init, signal })
+  const response = await authFetch(`/api/teaching-workspace/${path}`, { ...init, signal })
   signal.throwIfAborted()
   if (!response.ok) throw new Error('workspace')
   return response

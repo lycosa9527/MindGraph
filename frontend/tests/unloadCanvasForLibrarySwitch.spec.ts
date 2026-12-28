@@ -39,7 +39,6 @@ const closeModal = vi.fn()
 vi.mock('@/stores', () => ({
   useDiagramStore: () => diagramState,
   useLLMResultsStore: () => ({ reset: vi.fn() }),
-  useInlineRecommendationsStore: () => ({ reset: vi.fn() }),
   useConceptMapFocusReviewStore: () => ({ clear: vi.fn() }),
   useConceptMapRelationshipStore: () => ({ clearAll: vi.fn() }),
   useMindClassroomStore: () => ({ closeModal }),

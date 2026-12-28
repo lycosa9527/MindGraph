@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Seleccione una fuente de ícono para cada lado.',
   'canvas.import.invalidFile': 'Archivo de diagrama no válido. Elija MindGraph .mg, .cmap, .xmind, .mm o .emmx.',
   'canvas.import.invalidMgFile': 'Archivo .mg no válido. Seleccione un archivo de gráfico exportado desde MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Error al analizar el archivo del diagrama; inténtelo de nuevo',
   'canvas.import.cmapHeuristicSemantics': 'Este archivo de CmapTools usó un método alternativo por orden de texto para los enlaces; verifique las relaciones con respecto a su mapa original.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Alternar diseño equilibrado o de crecimiento hacia la derecha',
   'canvas.ribbon.tip.save': 'Guarde este mapa mental y registre una versión histórica',
   'canvas.ribbon.saveMenu': 'Opciones de guardado',
+  'canvas.ribbon.saveToLibrary': 'Guardar en la biblioteca de resultados',
+  'canvas.ribbon.saveToLibraryTip': 'Guarde esta imagen en la carpeta de la biblioteca de resultados.',
   'canvas.ribbon.saveToFolder': 'Guardar en la carpeta especificada',
   'canvas.ribbon.saveToFolderEmpty': 'Aún no hay carpeta',
   'canvas.ribbon.saveToFolderNew': 'Crea una nueva carpeta y guárdala.',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Guardar en la biblioteca de resultados',
-  'canvas.ribbon.saveToLibraryTip': 'Guarde esta imagen en la carpeta de la biblioteca de resultados.',
 } as const

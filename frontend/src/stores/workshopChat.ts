@@ -10,6 +10,7 @@ import { defineStore } from 'pinia'
 
 import { useAuthStore } from '@/stores/auth'
 import { apiRequest } from '@/utils/apiClient'
+import { isWorkshopAttachmentPath } from '@/utils/workshopAttachment'
 import {
   findChannelInTree,
   flattenChannels,
@@ -358,7 +359,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
       return
     }
     try {
-      const res = await apiRequest('/api/chat/channels/initialize', { method: 'POST' })
+      const res = await apiRequest('/api/workshop-chat/channels/initialize', { method: 'POST' })
       if (!res.ok) {
         console.warn('[WorkshopChat] initializeDefaults response:', res.status)
         return
@@ -398,7 +399,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
             headers['If-None-Match'] = row.etag
           }
         }
-        const res = await apiRequest(`/api/chat/channels${orgParam}`, { headers })
+        const res = await apiRequest(`/api/workshop-chat/channels${orgParam}`, { headers })
         if (res.status === 304 && scope) {
           touchCachedChannels(scope)
           return
@@ -453,7 +454,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
             headers['If-None-Match'] = row.etag
           }
         }
-        const res = await apiRequest(`/api/chat/channels/${channelId}/topics`, { headers })
+        const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/topics`, { headers })
         if (res.status === 304) {
           return { kind: 'http304' }
         }
@@ -512,7 +513,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
   ): Promise<ChatMessage[]> {
     try {
       const res = await apiRequest(
-        `/api/chat/channels/${channelId}/messages` +
+        `/api/workshop-chat/channels/${channelId}/messages` +
           `?anchor=${anchor}&num_before=${numBefore}&num_after=${numAfter}`
       )
       if (res.ok) {
@@ -543,7 +544,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
   ): Promise<ChatMessage[]> {
     try {
       const res = await apiRequest(
-        `/api/chat/channels/${channelId}/topics/${topicId}/messages` +
+        `/api/workshop-chat/channels/${channelId}/topics/${topicId}/messages` +
           `?anchor=${anchor}&num_before=${numBefore}&num_after=${numAfter}`
       )
       if (res.ok) {
@@ -567,7 +568,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function fetchDMConversations(): Promise<void> {
     try {
-      const res = await apiRequest('/api/chat/dm/conversations')
+      const res = await apiRequest('/api/workshop-chat/dm/conversations')
       if (res.ok) {
         dmConversations.value = await res.json()
       }
@@ -584,7 +585,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
   ): Promise<DirectMessageItem[]> {
     try {
       const res = await apiRequest(
-        `/api/chat/dm/${partnerId}/messages` +
+        `/api/workshop-chat/dm/${partnerId}/messages` +
           `?anchor=${anchor}&num_before=${numBefore}&num_after=${numAfter}`
       )
       if (res.ok) {
@@ -624,7 +625,9 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     }
     try {
       const params = new URLSearchParams({ q: raw, limit: String(limit) })
-      const res = await apiRequest(`/api/chat/channels/${channelId}/messages/search?${params}`)
+      const res = await apiRequest(
+        `/api/workshop-chat/channels/${channelId}/messages/search?${params}`
+      )
       if (res.ok) {
         return (await res.json()) as ChatMessage[]
       }
@@ -650,7 +653,9 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
         topic_id: String(topicId),
         limit: String(limit),
       })
-      const res = await apiRequest(`/api/chat/channels/${channelId}/messages/search?${params}`)
+      const res = await apiRequest(
+        `/api/workshop-chat/channels/${channelId}/messages/search?${params}`
+      )
       if (res.ok) {
         return (await res.json()) as ChatMessage[]
       }
@@ -671,7 +676,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     }
     try {
       const params = new URLSearchParams({ q: raw, limit: String(limit) })
-      const res = await apiRequest(`/api/chat/dm/${partnerId}/messages/search?${params}`)
+      const res = await apiRequest(`/api/workshop-chat/dm/${partnerId}/messages/search?${params}`)
       if (res.ok) {
         return (await res.json()) as DirectMessageItem[]
       }
@@ -683,7 +688,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function fetchChannelMembers(channelId: number): Promise<void> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/members`)
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/members`)
       if (res.ok) {
         channelMembers.value = await res.json()
       }
@@ -721,7 +726,9 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
       if (q.trim()) {
         params.q = q.trim()
       }
-      const res = await apiRequest(`/api/chat/org-members${buildOrgMembersQueryString(params)}`)
+      const res = await apiRequest(
+        `/api/workshop-chat/org-members${buildOrgMembersQueryString(params)}`
+      )
       if (!res.ok) {
         return
       }
@@ -750,7 +757,9 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
         limit: String(Math.min(Math.max(limit, 1), 200)),
         offset: '0',
       }
-      const res = await apiRequest(`/api/chat/org-members${buildOrgMembersQueryString(params)}`)
+      const res = await apiRequest(
+        `/api/workshop-chat/org-members${buildOrgMembersQueryString(params)}`
+      )
       if (!res.ok) {
         return []
       }
@@ -803,7 +812,9 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function joinChannel(channelId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/join`, { method: 'POST' })
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/join`, {
+        method: 'POST',
+      })
       if (res.ok) {
         await fetchChannels({ force: true })
         return true
@@ -816,7 +827,9 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function leaveChannel(channelId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/leave`, { method: 'POST' })
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/leave`, {
+        method: 'POST',
+      })
       if (res.ok) {
         await fetchChannels({ force: true })
         return true
@@ -829,7 +842,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function archiveChannel(channelId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}`, {
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}`, {
         method: 'DELETE',
       })
       if (res.ok) {
@@ -854,7 +867,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function deleteChannel(channelId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/permanent`, {
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/permanent`, {
         method: 'DELETE',
       })
       if (res.ok) {
@@ -881,7 +894,9 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function toggleChannelMute(channelId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/mute`, { method: 'POST' })
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/mute`, {
+        method: 'POST',
+      })
       if (res.ok) {
         const data = await res.json()
         const ch = findChannelById(channelId)
@@ -896,7 +911,9 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function toggleChannelPin(channelId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/pin`, { method: 'POST' })
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/pin`, {
+        method: 'POST',
+      })
       if (res.ok) {
         const data = await res.json()
         const ch = findChannelById(channelId)
@@ -911,7 +928,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function markChannelReadAll(channelId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/read`, {
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/read`, {
         method: 'POST',
       })
       if (res.ok) {
@@ -932,7 +949,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function markDMPartnerRead(partnerId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/dm/${partnerId}/read`, {
+      const res = await apiRequest(`/api/workshop-chat/dm/${partnerId}/read`, {
         method: 'POST',
       })
       if (res.ok) {
@@ -951,7 +968,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     body: { status?: string; deadline?: string | null; is_resolved?: boolean }
   ): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}`, {
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -975,7 +992,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     prefs: { color?: string; desktop_notifications?: boolean; email_notifications?: boolean }
   ): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/preferences`, {
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/preferences`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(prefs),
@@ -1009,7 +1026,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     perms: { channel_type?: 'public' | 'private'; posting_policy?: string; is_default?: boolean }
   ): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/permissions`, {
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/permissions`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(perms),
@@ -1033,7 +1050,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     }
   ): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}`, {
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
@@ -1050,7 +1067,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function reorderTeachingGroups(orderedIds: number[]): Promise<boolean> {
     try {
-      const res = await apiRequest('/api/chat/channels/teaching-groups/order', {
+      const res = await apiRequest('/api/workshop-chat/channels/teaching-groups/order', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ channel_ids: orderedIds }),
@@ -1067,7 +1084,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function inviteChannelMember(channelId: number, userId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/invite`, {
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/invite`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ user_id: userId }),
@@ -1084,7 +1101,9 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function duplicateTeachingGroup(channelId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/duplicate`, { method: 'POST' })
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/duplicate`, {
+        method: 'POST',
+      })
       if (res.ok) {
         await fetchChannels({ force: true })
         return true
@@ -1102,7 +1121,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     parent_id?: number | null
   }): Promise<{ ok: boolean; error?: string }> {
     try {
-      const res = await apiRequest('/api/chat/channels', {
+      const res = await apiRequest('/api/workshop-chat/channels', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1140,11 +1159,14 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     targetChannelId: number
   ): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/topics/${topicId}/move`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ target_channel_id: targetChannelId }),
-      })
+      const res = await apiRequest(
+        `/api/workshop-chat/channels/${channelId}/topics/${topicId}/move`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ target_channel_id: targetChannelId }),
+        }
+      )
       if (res.ok) {
         topics.value = topics.value.filter((t) => t.id !== topicId)
         const scope = getCacheScope()
@@ -1162,11 +1184,14 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function renameTopic(channelId: number, topicId: number, title: string): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/topics/${topicId}/rename`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title }),
-      })
+      const res = await apiRequest(
+        `/api/workshop-chat/channels/${channelId}/topics/${topicId}/rename`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title }),
+        }
+      )
       if (res.ok) {
         const data = await res.json()
         const t = topics.value.find((x) => x.id === topicId)
@@ -1185,7 +1210,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function deleteTopic(channelId: number, topicId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/topics/${topicId}`, {
+      const res = await apiRequest(`/api/workshop-chat/channels/${channelId}/topics/${topicId}`, {
         method: 'DELETE',
       })
       if (res.ok) {
@@ -1204,7 +1229,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function editMessage(messageId: number, content: string): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/messages/${messageId}`, {
+      const res = await apiRequest(`/api/workshop-chat/messages/${messageId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content }),
@@ -1253,7 +1278,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function deleteMessage(messageId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/messages/${messageId}`, {
+      const res = await apiRequest(`/api/workshop-chat/messages/${messageId}`, {
         method: 'DELETE',
       })
       if (!res.ok) {
@@ -1270,9 +1295,12 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function markTopicRead(channelId: number, topicId: number): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/topics/${topicId}/read`, {
-        method: 'POST',
-      })
+      const res = await apiRequest(
+        `/api/workshop-chat/channels/${channelId}/topics/${topicId}/read`,
+        {
+          method: 'POST',
+        }
+      )
       if (res.ok) {
         const t = topics.value.find((x) => x.id === topicId)
         const prevUnread = t?.unread_count ?? 0
@@ -1301,11 +1329,14 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     policy: string
   ): Promise<boolean> {
     try {
-      const res = await apiRequest(`/api/chat/channels/${channelId}/topics/${topicId}/visibility`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ visibility_policy: policy }),
-      })
+      const res = await apiRequest(
+        `/api/workshop-chat/channels/${channelId}/topics/${topicId}/visibility`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ visibility_policy: policy }),
+        }
+      )
       if (res.ok) {
         const data = await res.json()
         const t = topics.value.find((x) => x.id === topicId)
@@ -1465,7 +1496,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     emojiCode: string
   ): Promise<void> {
     try {
-      const res = await apiRequest(`/api/chat/messages/${messageId}/reactions`, {
+      const res = await apiRequest(`/api/workshop-chat/messages/${messageId}/reactions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ emoji_name: emojiName, emoji_code: emojiCode }),
@@ -1509,7 +1540,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
 
   async function toggleStar(messageId: number): Promise<void> {
     try {
-      const res = await apiRequest(`/api/chat/messages/${messageId}/star`, {
+      const res = await apiRequest(`/api/workshop-chat/messages/${messageId}/star`, {
         method: 'POST',
       })
       if (res.ok) {
@@ -1529,7 +1560,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     if (messageIds.length === 0) return
     try {
       const idsParam = messageIds.join(',')
-      const res = await apiRequest(`/api/chat/messages/reactions/batch?ids=${idsParam}`)
+      const res = await apiRequest(`/api/workshop-chat/messages/reactions/batch?ids=${idsParam}`)
       if (res.ok) {
         const data: Record<string, ReactionGroup[]> = await res.json()
         for (const [idStr, groups] of Object.entries(data)) {
@@ -1545,7 +1576,7 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     if (messageIds.length === 0) return
     try {
       const idsParam = messageIds.join(',')
-      const res = await apiRequest(`/api/chat/messages/starred/batch?ids=${idsParam}`)
+      const res = await apiRequest(`/api/workshop-chat/messages/starred/batch?ids=${idsParam}`)
       if (res.ok) {
         const data: number[] = await res.json()
         for (const id of data) {
@@ -1561,11 +1592,14 @@ export const useWorkshopChatStore = defineStore('workshopChat', () => {
     if (messageIds.length === 0) return
     try {
       const idsParam = messageIds.join(',')
-      const res = await apiRequest(`/api/chat/messages/attachments/batch?ids=${idsParam}`)
+      const res = await apiRequest(`/api/workshop-chat/messages/attachments/batch?ids=${idsParam}`)
       if (res.ok) {
         const data: Record<string, FileAttachment[]> = await res.json()
         for (const [idStr, atts] of Object.entries(data)) {
-          messageAttachments.value.set(Number(idStr), atts)
+          messageAttachments.value.set(
+            Number(idStr),
+            atts.filter((attachment) => isWorkshopAttachmentPath(attachment.file_path))
+          )
         }
       }
     } catch {

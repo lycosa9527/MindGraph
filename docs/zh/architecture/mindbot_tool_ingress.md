@@ -6,6 +6,10 @@
 
 ## 流水线位置
 
+在钉钉中填写管理端为该机器人生成的回调地址：`/api/mindbot/dingtalk/callback/t/{token}`。消息和事件订阅使用 `POST`，连通性检查使用 `GET`。钉钉登录使用独立的 `/api/auth/oauth/dingtalk/callback`。
+
+共享地址 `/api/mindbot/dingtalk/callback` 仍支持通过 `GET` 和空 `POST` 检查连通性。发送到该地址的消息会收到 HTTP 200 和 `X-MindBot-Error-Code: MINDBOT_PATH_CALLBACK_REQUIRED`，但不会被转发。事件订阅也必须使用对应机器人的回调地址。
+
 ```
 DingTalk callback → validate → try_handle_mindbot_tools() → Dify (if None)
 ```

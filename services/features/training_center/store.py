@@ -241,7 +241,7 @@ def _cover_url(course: TrainingCenterCourse) -> str:
     if not cover_key_allowed(course.cover_key or "", course.id):
         return ""
     version = hashlib.sha256((course.cover_key or "").encode()).hexdigest()[:12]
-    return f"/api/certification/center/courses/{course.id}/cover?v={version}"
+    return f"/api/certification/courses/{course.id}/cover?v={version}"
 
 
 async def _course(db: AsyncSession, course_id: str, *, lock: bool = False) -> TrainingCenterCourse:

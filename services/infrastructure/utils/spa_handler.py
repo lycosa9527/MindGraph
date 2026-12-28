@@ -290,7 +290,6 @@ _NON_SPA_PREFIXES = (
     "/assets",
     "/gallery",
     "/ws",
-    "/thinking_mode",
 )
 
 _NON_SPA_EXACT_PATHS = frozenset(

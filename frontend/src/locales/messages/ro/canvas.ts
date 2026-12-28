@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Vă rugăm să selectați o sursă de pictograme pentru fiecare parte.',
   'canvas.import.invalidFile': 'Fișier diagramă nevalid. Alegeți MindGraph .mg, .cmap, .xmind, .mm sau .emmx.',
   'canvas.import.invalidMgFile': 'Fișier .mg nevalid. Vă rugăm să selectați un fișier grafic exportat din MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Nu se poate analiza fișierul imagine, vă rugăm să încercați din nou',
   'canvas.import.cmapHeuristicSemantics': 'Acest fișier CmapTools folosește regresia secvenței de text pentru a deduce relația de conexiune. Verificați-l față de imaginea originală de pe pânză.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Comutați aspectul echilibrat sau în creștere în dreapta',
   'canvas.ribbon.tip.save': 'Salvați această hartă mentală și înregistrați o versiune istorică',
   'canvas.ribbon.saveMenu': 'Opțiuni de salvare',
+  'canvas.ribbon.saveToLibrary': 'Salvați în biblioteca de rezultate',
+  'canvas.ribbon.saveToLibraryTip': 'Salvați această imagine în folderul bibliotecă de rezultate',
   'canvas.ribbon.saveToFolder': 'Salvați în folderul specificat',
   'canvas.ribbon.saveToFolderEmpty': 'Niciun folder încă',
   'canvas.ribbon.saveToFolderNew': 'Creați un folder nou și salvați-l',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Salvați în biblioteca de rezultate',
-  'canvas.ribbon.saveToLibraryTip': 'Salvați această imagine în folderul bibliotecă de rezultate',
 } as const

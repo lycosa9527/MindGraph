@@ -25,7 +25,7 @@ _REQUEST = {
     "skill": "private skill",
     "previous": "<html><body>private draft</body></html>",
 }
-_STREAM = "/interactive-pages/page/stream"
+_STREAM = "/teaching-workspace/page/stream"
 _READS = {
     "tool_calls": [
         {"id": name, "function": {"name": name, "arguments": "{}"}}
@@ -56,7 +56,7 @@ def fixture_studio(monkeypatch: pytest.MonkeyPatch):
     """The real page routes, with a teacher identity and no live database or model."""
     monkeypatch.setenv("MINDMATE_DIFY_USER_PREFIX", "dev_test")
     app = FastAPI()
-    app.include_router(interactive_pages.router)
+    app.include_router(interactive_pages.router, prefix="/teaching-workspace")
     app.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=19, organization_id=2)
     chat = AsyncMock()
     stream = AsyncMock()

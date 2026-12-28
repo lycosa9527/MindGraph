@@ -33,6 +33,7 @@ except ImportError:
 from utils.auth.bayi_mode import same_account_key
 from utils.auth.connection_types import HttpOrWebSocket
 from utils.auth.mg_client import bind_mg_client_from_connection, mg_client_display_label
+from utils.auth.org_sso_lock import load_user_org, raise_if_org_sso_locked, sso_lock_allows_path
 from utils.auth.org_subscription import enforce_org_accessible_or_raise
 from utils.auth.request_helpers import get_client_ip
 from utils.auth.school_tier import TIER_FEATURE_API_TOKEN, user_has_school_tier_feature
@@ -62,17 +63,30 @@ async def _load_user(user_id: int) -> Optional[User]:
         return row
 
 
-async def _check_org_access_async(user: User) -> None:
+async def _check_org_access_async(
+    user: User,
+    request: Optional[HttpOrWebSocket] = None,
+) -> None:
     """Check org access async."""
     if not user.organization_id:
         return
-    if not _redis.available or not _redis.org_cache:
+    org_row = None
+    if _redis.available and _redis.org_cache:
+        org_row = await _redis.org_cache.get_by_id(user.organization_id)
+        if org_row:
+            await enforce_org_accessible_or_raise(org_row, "en", user)
+    path = _connection_path(request) if request is not None else ""
+    if path.startswith("/api/") and sso_lock_allows_path(path):
         return
-    org_row = await _redis.org_cache.get_by_id(user.organization_id)
-    if not org_row:
-        return
+    if org_row is None:
+        org_row = await load_user_org(user)
     lang: Language = "en"
-    await enforce_org_accessible_or_raise(org_row, lang, user)
+    if request is not None:
+        lang = get_request_language(
+            request.headers.get("X-Language"),
+            request.headers.get("Accept-Language", ""),
+        )
+    await raise_if_org_sso_locked(user, org_row, lang)
 
 
 def _connection_path(connection: HttpOrWebSocket) -> str:
@@ -165,7 +179,7 @@ async def validate_user_token(
     if not same_account_key(user.phone, account_number):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired token")
 
-    await _check_org_access_async(user)
+    await _check_org_access_async(user, request)
     async with user_rls_session(int(user.id), getattr(user, "organization_id", None)) as db:
         allowed = await user_has_school_tier_feature(db, user, TIER_FEATURE_API_TOKEN)
     if not allowed:

@@ -296,7 +296,6 @@ async def patch_pilot(
 
 
 @router.delete("/admin/pilots/{pilot_id}")
-@router.post("/admin/pilots/{pilot_id}/delete")
 async def delete_pilot(
     pilot_id: int,
     scope: AdminScope = Depends(_require_ls_edit),
@@ -481,7 +480,6 @@ async def admin_import_students(
     return {"created": result.created, "failed": result.failed}
 
 
-@router.get("/admin/classes/{class_id}/import-accounts/candidates")
 @router.get("/admin/classes/{class_id}/import/accounts/candidates")
 async def admin_import_account_candidates(
     class_id: int,
@@ -505,7 +503,6 @@ async def admin_import_account_candidates(
     return {"items": items}
 
 
-@router.post("/admin/classes/{class_id}/import-accounts/preview")
 @router.post("/admin/classes/{class_id}/import/accounts/preview")
 async def admin_import_accounts_preview(
     class_id: int,
@@ -534,8 +531,6 @@ async def admin_import_accounts_preview(
     }
 
 
-@router.post("/admin/classes/{class_id}/import-accounts")
-@router.post("/admin/classes/{class_id}/import-accounts/run")
 @router.post("/admin/classes/{class_id}/import/accounts")
 async def admin_import_accounts(
     class_id: int,
@@ -806,7 +801,6 @@ async def teacher_create_assignment(
 
 
 @router.delete("/teacher/assignments/{assignment_id}")
-@router.post("/teacher/assignments/{assignment_id}/delete")
 async def teacher_delete_assignment(
     assignment_id: int,
     current_user: User = Depends(get_current_user),

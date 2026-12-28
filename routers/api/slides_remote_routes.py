@@ -65,7 +65,6 @@ def _user_id(user: User) -> int:
 
 
 @router.put("/sessions")
-@router.post("/sessions")
 async def publish_session(
     body: SnapshotBody,
     current_user: User = Depends(get_current_user),

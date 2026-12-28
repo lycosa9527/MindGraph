@@ -1,7 +1,7 @@
 """研习社 attachment bytes: private COS, local disk only when COS is off.
 
 Message text stays in Postgres. ``file_attachments`` keeps metadata and a
-logical key. Clients always fetch via ``/api/chat/attachments/{id}/download``.
+logical key. Clients always fetch via ``/api/workshop-chat/attachments/{id}/download``.
 """
 
 from __future__ import annotations

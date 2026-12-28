@@ -105,7 +105,7 @@ async def kitty_rest_mobile_open_bootstrap(
     *,
     suggested_scope: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Mobile preflight before ``/ws/kitty``."""
+    """Mobile preflight before ``/api/ws/kitty``."""
     if not config.FEATURE_KITTY_WS_ENABLED:
         return KITTY_MOBILE_BOOTSTRAP_DISABLED_BODY
     if not await kitty_http_allowed(current_user):

@@ -8,7 +8,6 @@ Proprietary License
 
 from __future__ import annotations
 
-import logging
 from typing import Any
 
 from fastapi import APIRouter, Depends, Path, Request, Response
@@ -26,13 +25,12 @@ from services.mindbot.integrations.dingtalk.inbound_log import (
 from services.mindbot.integrations.dingtalk.platform_event import (
     dingtalk_platform_event_response,
     is_dingtalk_platform_event_request,
-    shared_url_platform_event_error,
 )
 from services.mindbot.pipeline.callback import (
     mindbot_accept_ack_headers,
     schedule_dingtalk_pipeline_background,
-    validate_callback_fast,
 )
+from services.mindbot.pipeline.callback_validate import validate_callback_fast
 from services.mindbot.platforms.dingtalk.auth.verify import extract_dingtalk_robot_auth_headers
 from services.mindbot.telemetry.metrics import mindbot_metrics
 from utils.db.rls_context import RlsContext, apply_rls_context_async
@@ -40,8 +38,6 @@ from utils.db.rls_request import (
     bind_mindbot_callback_rls,
     bind_mindbot_callback_rls_from_path_dependency,
 )
-
-logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -54,14 +50,14 @@ async def _dingtalk_robot_message_response_after_config(
     debug_route_label: str,
     request: Request,
 ) -> Response:
-    """Shared path: validate, schedule background pipeline, return 200 ACCEPTED or early error."""
+    """Validate, schedule background pipeline, return 200 ACCEPTED or early error."""
     ts, sg = extract_dingtalk_robot_auth_headers(request.headers)
     dbg = debug_callback_failure_logging_enabled()
     ok, early, ctx = await validate_callback_fast(
         timestamp_header=ts,
         sign_header=sg,
         body=body,
-        resolved_config=cfg,
+        cfg=cfg,
         debug_route_label=debug_route_label,
         debug_raw_body=raw if dbg else None,
         debug_request_headers=dict(request.headers) if dbg else None,
@@ -92,65 +88,31 @@ async def _dingtalk_robot_message_response_after_config(
 
 @router.get("/dingtalk/callback")
 async def dingtalk_callback_shared_get(request: Request) -> Response:
-    """Optional GET reachability check (some DingTalk flows probe the URL with GET)."""
+    """Keep the shared connectivity check used by existing DingTalk installations."""
     _require_mindbot_feature()
     log_dingtalk_inbound(request, b"", "shared_get")
-    return Response(
-        status_code=200,
-        headers=mindbot_error_headers(MindbotErrorCode.OK),
-    )
+    return Response(status_code=200, headers=mindbot_error_headers(MindbotErrorCode.OK))
 
 
 @router.post("/dingtalk/callback")
-async def dingtalk_callback_shared(
-    request: Request,
-) -> Response:
-    """
-    Shared URL (legacy): connectivity probe only.
-
-    Real message delivery must use ``POST /dingtalk/callback/t/{public_callback_token}``
-    so the tenant is chosen from the path, not from JSON ``robotCode`` (DingTalk often
-    sends a placeholder that does not match the stored robot code).
-
-    The pipeline is scheduled in the background (same as the per-token route)
-    so a slow Dify response does not block the HTTP worker.
-    """
+async def dingtalk_callback_shared(request: Request) -> Response:
+    """Acknowledge probes only. Never select a school from a message's robotCode."""
     _require_mindbot_feature()
     raw = await request.body()
     body = _dict_from_dingtalk_raw_body(raw)
     log_dingtalk_inbound(request, raw, "shared", parsed_body=body)
+    timestamp, signature = extract_dingtalk_robot_auth_headers(request.headers)
+    status_code = 200
     if is_dingtalk_platform_event_request(request, body):
-        resp = shared_url_platform_event_error()
-        mindbot_metrics.record_from_headers(dict(resp.headers))
-        return resp
-    ts, sg = extract_dingtalk_robot_auth_headers(request.headers)
-    dbg = debug_callback_failure_logging_enabled()
-    ok, early, ctx = await validate_callback_fast(
-        timestamp_header=ts,
-        sign_header=sg,
-        body=body,
-        debug_route_label="shared",
-        debug_raw_body=raw if dbg else None,
-        debug_request_headers=dict(request.headers) if dbg else None,
-    )
-    if not ok:
-        if early is None:
-            resp_headers = mindbot_error_headers(MindbotErrorCode.DIFY_FAILED)
-            mindbot_metrics.record_from_headers(resp_headers)
-            return Response(status_code=500, headers=resp_headers)
-        code, resp_headers = early
-        if code == 404:
-            resp_headers = mindbot_error_headers(MindbotErrorCode.PATH_CALLBACK_REQUIRED)
-        mindbot_metrics.record_from_headers(resp_headers)
-        return Response(status_code=200 if code == 404 else code, headers=resp_headers)
-    if ctx is None:
-        resp_headers = mindbot_error_headers(MindbotErrorCode.DIFY_FAILED)
-        mindbot_metrics.record_from_headers(resp_headers)
-        return Response(status_code=500, headers=resp_headers)
-    schedule_dingtalk_pipeline_background(ctx)
-    ack_headers = mindbot_accept_ack_headers(ctx.cfg)
-    mindbot_metrics.record_from_headers(ack_headers)
-    return Response(status_code=200, headers=ack_headers)
+        status_code = 400
+        code = MindbotErrorCode.EVENT_USE_PER_ORG_URL
+    elif body or timestamp or signature:
+        code = MindbotErrorCode.PATH_CALLBACK_REQUIRED
+    else:
+        code = MindbotErrorCode.OK
+    headers = mindbot_error_headers(code)
+    mindbot_metrics.record_from_headers(headers)
+    return Response(status_code=status_code, headers=headers)
 
 
 @router.get("/dingtalk/callback/t/{public_callback_token}")

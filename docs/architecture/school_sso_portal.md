@@ -2,7 +2,7 @@
 
 **English** · [中文](../zh/architecture/school_sso_portal.md)
 
-The `/auth` card has a **校外登录** tab next to student login. Bayi is a token-jump adapter. OAuth schools are saved in 组织管理 → SSO设置 and listed under the organization display name. After the first successful jump, MindGraph stores `mg_school_sso` so a later visit can reopen the session without another school login.
+The `/auth` card has a **校外登录** tab next to student login. Bayi is a token-jump adapter. OAuth schools are saved in 组织管理 → SSO设置. Teachers enter from the school platform; the tab only shows 加入我们. After the first successful jump, MindGraph stores `mg_school_sso` so a later visit can reopen the session without another school login.
 
 Existing 小致 links keep using `/loginByXz?token=`.
 
@@ -19,22 +19,26 @@ WeChat and DingTalk QR login stay a separate system. See [oauth_qr_login.md](oau
 
 A leftover adapter is only needed for a school that is not OAuth, such as Bayi. OAuth clients live on the organization SSO row, not in `.env`.
 
-Bayi owns jump aliases, portal toast/hint, readiness, token resolve, legacy-account lookup, and the name-save prompt. OAuth schools use the shared client: authorization code with PKCE S256, one-time Redis `state`, exact `redirect_uri`, and a server-side token exchange.
+Bayi owns jump aliases, readiness, token resolve, legacy-account lookup, and the name-save prompt. OAuth schools use the shared client: authorization code with PKCE S256, one-time Redis `state`, exact `redirect_uri`, and a server-side token exchange.
 
-The portal lists Bayi from the adapter and every organization whose SSO toggle is on. Do not hardcode a new slug in the Vue panel.
+The portal does not list Bayi or OAuth schools. Teachers enter from the school platform. Do not hardcode a new slug in the Vue panel.
 
-When 组织管理 → SSO设置 is on for a school, 校外登录 lists that organization under its display name (or internal name when the display name is empty), with the slug's login entry and callback URL.
+When 组织管理 → SSO设置 is on for a school, the login entry and callback URL stay on that admin tab. 校外登录 only shows 加入我们.
 
-The third portal option is **加入我们**. It is not a school adapter. Clicking it opens a Swiss glass modal with the loaded login-entry template, callback template, and contact QRs. `GET /api/auth/school-sso/schools` returns the public `origin`, each school's `jump_url`, `callback_url`, and `login_mode`, and a `join` block (`jump_url_template`, `callback_url_template`, optional `wecom_qr_url` / `mp_qr_url`). Empty QR env vars fall back to the bundled contact images. The login tab shows those URLs so a school can copy the OAuth start and callback addresses.
+The remaining portal option is **加入我们**. It is not a school adapter. Clicking it opens a Swiss glass modal with the loaded login-entry template, callback template, and contact QRs. `GET /api/auth/school-sso/schools` returns the public `origin`, an empty `schools` list, and a `join` block (`jump_url_template`, `callback_url_template`, optional `wecom_qr_url` / `mp_qr_url`). Empty QR env vars fall back to the bundled contact images. The join modal shows those URL templates so a school can copy the OAuth start and callback addresses.
 
 ## Portal
 
 | School | Start URL | Adapter policy |
 |--------|-----------|----------------|
-| 北京八一学校 | `/sso/bayi?token=` or `/loginByXz?token=` | Decrypt the 小致 AES payload (`from`, `timestamp`, `userId`) with `BAYI_DECRYPTION_KEY`. Portal click shows a DingTalk toast. Missing names use `八一用户` and the teacher is asked to save a real name. Legacy UUID phones still map to the old Bayi accounts. |
-| 雁南小学 | `/sso/gxzh` | OAuth 2.0 authorization code + PKCE. Public slug `gxzh` is 雁南小学 (yannan); the school registered that path. Callback `/sso/gxzh/callback`. The school appears on 校外登录 after 组织管理 → SSO设置 is saved with the toggle on, under the organization display name. When the client is complete, **前往该校授权页** starts the authorize redirect. |
+| 北京八一学校 | `/sso/bayi?token=` or `/loginByXz?token=` | Decrypt the 小致 AES payload (`from`, `timestamp`, `userId`) with `BAYI_DECRYPTION_KEY`. Missing names use `八一用户` and the teacher is asked to save a real name. Legacy UUID phones still map to the old Bayi accounts. |
+| 雁南小学 | `/sso/gxzh` | OAuth 2.0 authorization code + PKCE. Public slug `gxzh` is 雁南小学 (yannan); the school registered that path. Callback `/sso/gxzh/callback`. The school is not listed on 校外登录. When the client is complete, opening `/sso/gxzh` starts the authorize redirect. |
 
-`GET /api/auth/school-sso/schools` lists the schools, including each adapter's `pick_toast_key`, `pick_hint_key`, and `login_mode`. `POST /api/auth/school-sso/resume` restores login from the cookie. A failed school login returns to 校外登录 without starting a resume attempt.
+`GET /api/auth/school-sso/schools` returns an empty `schools` list and a `join` block. `POST /api/auth/school-sso/resume` restores login from the cookie. A failed school login returns to 校外登录 without starting a resume attempt.
+
+## SSO lock
+
+组织管理 → **SSO设置** has **SSO锁定** under the enable toggle. The lock lives on `organizations.sso_locked`, so Bayi can be locked without an OAuth row. Login and school jumps still succeed. After the session exists, school members see the live app under a 50% grey overlay and a toast asking them to contact the administrator. They can look, cannot operate, and can still sign out. Platform admins (`superadmin`, `platform_bd`, `expert`, `regional_expert`) bypass the lock. Product APIs return 403 `organization_sso_locked`. `/api/auth/me`, logout, refresh, session-status, and school-sso resume stay open.
 
 ## OAuth 2.0 school contract
 
@@ -57,7 +61,7 @@ Userinfo must include a stable user id. OpenID Connect `sub` is preferred; `user
 
 ## 雁南小学 client
 
-Paste the school-issued values in 组织管理 → **SSO设置** for that organization: slug `gxzh`, authorize/token/userinfo URLs, client id, and client secret. The tab shows the login entry and callback URL to send back to the school. Do not reuse `BAYI_DECRYPTION_KEY`. Until the toggle is on and the client is complete, 雁南小学 stays off 校外登录 or shows as not ready.
+Paste the school-issued values in 组织管理 → **SSO设置** for that organization: slug `gxzh`, authorize/token/userinfo URLs, client id, and client secret. The tab shows the login entry and callback URL to send back to the school. Do not reuse `BAYI_DECRYPTION_KEY`. Until the toggle is on and the client is complete, opening `/sso/gxzh` returns the teacher to 校外登录.
 
 ## Cookies
 

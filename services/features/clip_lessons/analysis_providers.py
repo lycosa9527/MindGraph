@@ -135,7 +135,7 @@ async def teaching_activities(cues: Items, user_id: int, organization_id: int) -
         user_id=user_id,
         organization_id=organization_id,
         request_type="clip_lesson_analysis",
-        endpoint_path="/api/clip-lessons/{lesson_id}/analysis",
+        endpoint_path="/api/clip-teaching/{lesson_id}/analysis",
         response_format={"type": "json_object"},
     )
     outline = _Outline.model_validate_json(answer)

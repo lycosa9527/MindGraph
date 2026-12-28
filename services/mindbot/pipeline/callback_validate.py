@@ -33,8 +33,6 @@ from services.mindbot.infra.circuit_breaker import check_circuit_breaker
 from services.mindbot.infra.rate_limit import check_org_rate_limit
 from services.mindbot.infra.redis_async import redis_setnx_ttl
 from services.mindbot.integrations.dingtalk.inbound_log import (
-    debug_callback_failure_logging_enabled,
-    dingtalk_inbound_logging_enabled,
     log_dingtalk_callback_failure_details,
 )
 from services.mindbot.platforms.dingtalk import (
@@ -152,7 +150,7 @@ async def validate_callback_fast(
     timestamp_header: Optional[str],
     sign_header: Optional[str],
     body: dict[str, Any],
-    resolved_config: Optional[OrganizationMindbotConfig] = None,
+    cfg: OrganizationMindbotConfig,
     debug_route_label: Optional[str] = None,
     debug_raw_body: Optional[bytes] = None,
     debug_request_headers: Optional[dict[str, str]] = None,
@@ -167,37 +165,6 @@ async def validate_callback_fast(
 
     ts_missing = not (timestamp_header or "").strip()
     sg_missing = not (sign_header or "").strip()
-    if resolved_config is None and body == {} and ts_missing and sg_missing:
-        logger.debug("[MindBot] shared_callback probe empty_body no_signature")
-        return False, (200, mindbot_error_headers(MindbotErrorCode.OK)), None
-
-    cfg = resolved_config
-    if cfg is None:
-        _hint = ""
-        if not dingtalk_inbound_logging_enabled():
-            _hint = (
-                " MindBot callback logging is off (set MINDBOT_LOG_CALLBACK_INBOUND=1 or "
-                "MINDBOT_LOG_CALLBACK_INBOUND_FULL=1 to enable inbound logging)."
-            )
-        elif not debug_callback_failure_logging_enabled():
-            _hint = (
-                " Full failure body dumps are disabled by default (set "
-                "MINDBOT_LOG_CALLBACK_DEBUG=1 to enable — only in controlled environments)."
-            )
-        logger.warning(
-            "[MindBot] Path-based callback URL required (use /dingtalk/callback/t/<token>); "
-            "message delivery is not routed via the shared /dingtalk/callback URL.%s",
-            _hint,
-        )
-        _log_callback_debug_failure(
-            debug_route_label=debug_route_label,
-            debug_raw_body=debug_raw_body,
-            debug_request_headers=debug_request_headers,
-            body=body,
-            reason="path_callback_required",
-            extra={},
-        )
-        return False, (404, mindbot_error_headers(MindbotErrorCode.PATH_CALLBACK_REQUIRED)), None
     if not cfg.is_enabled:
         logger.warning(
             "[MindBot] MindBot config is disabled organization_id=%s robot_code=%s",
@@ -240,23 +207,22 @@ async def validate_callback_fast(
         )
         return False, org_error, None
 
-    if resolved_config is not None:
-        rc_in_body = body.get("robotCode") or body.get("robot_code")
-        if isinstance(rc_in_body, str) and rc_in_body.strip():
-            if rc_in_body.strip() != cfg.dingtalk_robot_code.strip():
-                logger.debug(
-                    "[MindBot] body robotCode=%r differs from stored dingtalk_robot_code=%r "
-                    "(ignored; inbound routing is path-based)",
-                    rc_in_body.strip(),
-                    cfg.dingtalk_robot_code.strip(),
-                )
-        if body == {} and ts_missing and sg_missing:
+    rc_in_body = body.get("robotCode") or body.get("robot_code")
+    if isinstance(rc_in_body, str) and rc_in_body.strip():
+        if rc_in_body.strip() != cfg.dingtalk_robot_code.strip():
             logger.debug(
-                "[MindBot] path_callback probe org_id=%s robot=%s",
-                cfg.organization_id,
+                "[MindBot] body robotCode=%r differs from stored dingtalk_robot_code=%r "
+                "(ignored; inbound routing is path-based)",
+                rc_in_body.strip(),
                 cfg.dingtalk_robot_code.strip(),
             )
-            return False, (200, hdr_for_cfg(cfg, MindbotErrorCode.OK)), None
+    if body == {} and ts_missing and sg_missing:
+        logger.debug(
+            "[MindBot] path_callback probe org_id=%s robot=%s",
+            cfg.organization_id,
+            cfg.dingtalk_robot_code.strip(),
+        )
+        return False, (200, hdr_for_cfg(cfg, MindbotErrorCode.OK)), None
 
     if not verify_dingtalk_sign(timestamp_header, sign_header, cfg.dingtalk_app_secret.strip()):
         logger.warning("[MindBot] Invalid DingTalk signature")

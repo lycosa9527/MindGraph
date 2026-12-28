@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Խնդրում ենք ընտրել պատկերակի աղբյուր յուրաքանչյուր կողմի համար:',
   'canvas.import.invalidFile': 'Անվավեր գրաֆիկական ֆայլ, խնդրում ենք ընտրել MindGraph-ի կողմից արտահանված MG ֆայլը կամ CmapTools-ի CMAP ֆայլը, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Անվավեր .mg ֆայլ: Խնդրում ենք ընտրել MindGraph-ից արտահանված գրաֆիկական ֆայլ:',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Հնարավոր չէ վերլուծել պատկերի ֆայլը, խնդրում ենք կրկին փորձել',
   'canvas.import.cmapHeuristicSemantics': 'Այս CmapTools ֆայլը օգտագործում է տեքստային հաջորդականության ռեգրեսիա՝ կապի հարաբերությունները պարզելու համար: Խնդրում ենք ստուգել այն ըստ կտավի բնօրինակ պատկերի:',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Փոխարկել հավասարակշռված կամ աջ աճող դասավորությունը',
   'canvas.ribbon.tip.save': 'Պահպանեք այս մտքի քարտեզը և գրանցեք պատմական տարբերակը',
   'canvas.ribbon.saveMenu': 'Պահպանեք ընտրանքները',
+  'canvas.ribbon.saveToLibrary': 'Պահել արդյունքների գրադարանում',
+  'canvas.ribbon.saveToLibraryTip': 'Պահպանեք այս նկարը արդյունքների գրադարանի պանակում',
   'canvas.ribbon.saveToFolder': 'Պահել նշված թղթապանակում',
   'canvas.ribbon.saveToFolderEmpty': 'Թղթապանակ դեռ չկա',
   'canvas.ribbon.saveToFolderNew': 'Ստեղծեք նոր թղթապանակ և պահպանեք այն',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Պահել արդյունքների գրադարանում',
-  'canvas.ribbon.saveToLibraryTip': 'Պահպանեք այս նկարը արդյունքների գրադարանի պանակում',
 } as const

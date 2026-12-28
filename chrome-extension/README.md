@@ -47,7 +47,7 @@ bash chrome-extension/scripts/manual_push_edge.sh
 
 Then Partner Center → your extension → upload `chrome-extension/dist/mindgraph-extension.zip` → submit from the UI.
 
-Same store zip is also served by the backend: `GET /api/downloads/mindgraph-chrome-extension` (or `/api/downloads/mindgraph-extension`).
+Same store zip is also served by the backend: `GET /api/downloads/mindgraph-chrome-extension`.
 
 ### Package only (store zip)
 
@@ -185,7 +185,7 @@ Errors from **page** scripts (e.g. news sites) appear in that **page’s** DevTo
 
 1. Open a normal **http** or **https** web page (internal `chrome://` pages and most non-web URLs are blocked; built-in PDF / `file://` are not supported).
 2. Click the extension icon → **Generate**, or right-click the page → **Generate mind map PNG**, or use the optional keyboard shortcut.
-3. After a successful library save, the link under the button opens **this mind map** on canvas; on any other page it opens **your library** (`/library`). One page is remembered for the browser session (`chrome.storage.session`).
+3. After a successful library save, the link under the button opens **this mind map** on canvas; on any other page it opens **your diagram library** (`/mindgraph`). One page is remembered for the browser session (`chrome.storage.session`).
 4. **Mixed capture:** DOM/selection markdown is merged with PDFs found on the page (up to three `.pdf` links, fetched with your login). Image-only PDFs and thin canvas readers go through server OCR (`/api/extension/extract_pdf_text`), then everything is sent as one markdown payload to the mind-map API (900k character cap, about the model input budget). Optional: select text first to prioritize a passage as the web section.
 
 The server must be reachable from your machine and Playwright must be able to render the Vue app for PNG export.

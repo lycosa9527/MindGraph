@@ -172,7 +172,6 @@ const version = readFileSync(resolve(__dirname, '../VERSION'), 'utf-8').trim()
 // Default to localhost for normal development
 // For WSL: Use Windows host IP (e.g., VITE_BACKEND_HOST=http://172.x.x.x:9527)
 const backendHost = process.env.VITE_BACKEND_HOST || 'http://localhost:9527'
-const backendHostWs = backendHost.replace('http://', 'ws://').replace('https://', 'wss://')
 /** Origin header sent to the API on proxied WebSocket upgrades (Host must align; see node-http-proxy + changeOrigin). */
 const backendOrigin = backendHost.replace(/\/$/, '')
 
@@ -435,7 +434,7 @@ export default defineConfig({
       '/api': {
         target: backendHost,
         changeOrigin: true,
-        // Workshop chat + canvas-asr + voice-notes: browser opens ws(s)://dev-host/api/ws/...
+        // All browser sockets, including Kitty, use /api/ws/...
         ws: true,
         // Long-lived WS/SSE: avoid proxy closing idle connections too eagerly
         timeout: 0,
@@ -455,24 +454,6 @@ export default defineConfig({
             proxyReq.setHeader('origin', backendOrigin)
             socket.on('error', () => {
               /* peer closed during WebSocket upgrade or teardown */
-            })
-          })
-        },
-      },
-      '/thinking_mode': {
-        target: backendHost,
-        changeOrigin: true,
-        timeout: 0, // SSE streams: prevent proxy from buffering/closing long-lived connections
-      },
-      '/ws': {
-        target: backendHostWs,
-        changeOrigin: true,
-        ws: true,
-        configure: (proxy) => {
-          proxy.on('proxyReqWs', (proxyReq, _req, socket) => {
-            proxyReq.setHeader('origin', backendOrigin)
-            socket.on('error', () => {
-              /* same Origin alignment as /api WS proxy */
             })
           })
         },

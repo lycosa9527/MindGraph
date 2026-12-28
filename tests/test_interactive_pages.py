@@ -22,9 +22,9 @@ from services.library import course_resource_storage as storage
 from utils.auth import get_current_user
 from utils.auth.thinking_coin_config import STANDARD_REQUEST_TYPES
 
-_TEMPLATE_URL = "/api/interactive-pages/canvas-template"
-_PLAN_URL = "/api/interactive-pages/plan"
-_PAGE_URL = "/api/interactive-pages/page"
+_TEMPLATE_URL = "/api/teaching-workspace/canvas-template"
+_PLAN_URL = "/api/teaching-workspace/plan"
+_PAGE_URL = "/api/teaching-workspace/page"
 _STREAM_URL = f"{_PAGE_URL}/stream"
 _PAGE_HTML = (
     "<!doctype html><html><head><title>水的沸点</title></head>"
@@ -83,7 +83,7 @@ def test_workspace_student_access(api: FastAPI) -> None:
     api.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=9, role="student")
     client = TestClient(api)
     for path in ("canvas-template", "skills", "tasks", "catalog?q=ppt"):
-        assert client.get(f"/api/interactive-pages/{path}").status_code == 403
+        assert client.get(f"/api/teaching-workspace/{path}").status_code == 403
     assert client.post(_PLAN_URL, json=_REQUEST).status_code == 403
     assert client.post(_STREAM_URL, json=_REQUEST).status_code == 403
 

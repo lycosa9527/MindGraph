@@ -26,7 +26,6 @@ from contextlib import asynccontextmanager
 import httpx2
 from fastapi import FastAPI
 
-from agents.inline_recommendations import start_inline_rec_cleanup_scheduler
 from config.celery import CeleryStartupError, init_celery_worker_check
 from config.settings import config
 from services.auth.geoip_country import log_geolite_country_mmdb_startup_status
@@ -382,15 +381,6 @@ async def lifespan(fastapi_app: FastAPI):
         except BACKGROUND_INFRA_ERRORS as e:
             if is_main_worker:
                 logger.warning("Failed to start performance sample log: %s", e)
-
-    # Start inline recommendations cleanup scheduler (prunes stale sessions)
-    try:
-        asyncio.create_task(start_inline_rec_cleanup_scheduler(interval_minutes=30))
-        if is_main_worker:
-            logger.debug("Inline recommendations cleanup scheduler started")
-    except BACKGROUND_INFRA_ERRORS as e:
-        if is_main_worker:
-            logger.warning("Failed to start inline rec cleanup scheduler: %s", e)
 
     # Start database backup scheduler (daily automatic backups)
     # Backs up database daily, keeps configurable retention (default: 2 backups)

@@ -35,7 +35,7 @@ from utils.chinese_language_policy import coerce_generation_language, guard_user
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/concept_map", tags=["concept_map"])
+router = APIRouter(tags=["concept-maps"])
 
 FOCUS_MODELS: Tuple[str, ...] = ("express",)
 FOCUS_SUGGESTION_COUNT = 5
@@ -267,7 +267,7 @@ async def _validate_one_model(
             user,
             user_id,
             organization_id,
-            "/api/concept_map/focus_question_review/validate",
+            "/api/concept-maps/focus_question_review/validate",
             "concept_map_focus_validate",
             2200,
         )
@@ -312,7 +312,7 @@ async def _suggestions_for_model_task(
             user,
             user_id,
             organization_id,
-            "/api/concept_map/focus_question_review/suggestions/stream",
+            "/api/concept-maps/focus_question_review/suggestions/stream",
             "concept_map_focus_suggestions",
             1600,
         )
@@ -355,7 +355,7 @@ async def _root_suggestions_for_model_task(
             user,
             user_id,
             organization_id,
-            "/api/concept_map/root_concept/suggestions/stream",
+            "/api/concept-maps/root_concept/suggestions/stream",
             "concept_map_root_concept_suggestions",
             1600,
         )
@@ -402,7 +402,7 @@ async def root_concept_generate(
             user,
             user_id,
             org_id,
-            "/api/concept_map/root_concept/generate",
+            "/api/concept-maps/root_concept/generate",
             "concept_map_root_concept",
             3200,
         )

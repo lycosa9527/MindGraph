@@ -318,7 +318,7 @@ export function useKittyAgent(options: KittyAgentOptions = {}) {
       }
 
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-      const wsUrl = `${protocol}//${window.location.host}/ws/kitty/${diagSessionId}`
+      const wsUrl = `${protocol}//${window.location.host}/api/ws/kitty/${diagSessionId}`
       const socket = new WebSocket(wsUrl)
       ws.value = socket
       activeConnectAttempt = { socket, scope: diagSessionId, settleReject }

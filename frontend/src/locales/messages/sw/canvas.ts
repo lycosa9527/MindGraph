@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Tafadhali chagua chanzo cha ikoni kwa kila upande.',
   'canvas.import.invalidFile': 'Faili ya grafu si sahihi, tafadhali chagua faili ya MG iliyosafirishwa na MindGraph au faili ya CMAP ya CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.invalidMgFile': 'Faili ya .mg si sahihi. Tafadhali chagua faili ya grafu iliyohamishwa kutoka MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Imeshindwa kuchanganua faili ya picha, tafadhali jaribu tena',
   'canvas.import.cmapHeuristicSemantics': 'Faili hii ya CmapTools hutumia urejeshaji wa mfuatano wa maandishi ili kubaini uhusiano wa muunganisho. Tafadhali ithibitishe dhidi ya picha asili kwenye turubai.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Geuza mpangilio wa usawa au unaokua kulia',
   'canvas.ribbon.tip.save': 'Hifadhi ramani hii ya mawazo na urekodi toleo la kihistoria',
   'canvas.ribbon.saveMenu': 'Hifadhi chaguo',
+  'canvas.ribbon.saveToLibrary': 'Hifadhi kwenye maktaba ya matokeo',
+  'canvas.ribbon.saveToLibraryTip': 'Hifadhi picha hii kwenye folda ya maktaba ya matokeo',
   'canvas.ribbon.saveToFolder': 'Hifadhi kwenye folda maalum',
   'canvas.ribbon.saveToFolderEmpty': 'Bado hakuna folda',
   'canvas.ribbon.saveToFolderNew': 'Unda folda mpya na uihifadhi',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Hifadhi kwenye maktaba ya matokeo',
-  'canvas.ribbon.saveToLibraryTip': 'Hifadhi picha hii kwenye folda ya maktaba ya matokeo',
 } as const

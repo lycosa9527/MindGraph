@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Lütfən, hər tərəf üçün simvol mənbəyi seçin.',
   'canvas.import.invalidFile': 'Yanlış diaqram faylı. MindGraph .mg, .cmap, .xmind, .mm və ya .emmx seçin.',
   'canvas.import.invalidMgFile': 'Yanlış .mg faylı. MindGraph-dan ixrac edilmiş qrafik faylı seçin.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'JSON faylı oxunmadı, yenidən cəhd edin',
   'canvas.import.cmapHeuristicSemantics': 'Bu CmapTools faylı linklər üçün mətn sırası ehtiyatından istifadə edib — əlaqələri orijinal xəritə ilə yoxlayın.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Balanslaşdırılmış və ya sağa böyüyən düzümü dəyişin',
   'canvas.ribbon.tip.save': 'Bu ağıl xəritəsini saxla və tarixi versiyanı qeyd et',
   'canvas.ribbon.saveMenu': 'Seçimləri yadda saxlayın',
+  'canvas.ribbon.saveToLibrary': 'Nəticələr kitabxanasında yadda saxlayın',
+  'canvas.ribbon.saveToLibraryTip': 'Bu şəkli nəticələr kitabxanası qovluğunda saxlayın',
   'canvas.ribbon.saveToFolder': 'Müəyyən edilmiş qovluğa saxla',
   'canvas.ribbon.saveToFolderEmpty': 'Hələ qovluq yoxdur',
   'canvas.ribbon.saveToFolderNew': 'Yeni qovluq yaradın və onu yadda saxlayın',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Nəticələr kitabxanasında yadda saxlayın',
-  'canvas.ribbon.saveToLibraryTip': 'Bu şəkli nəticələr kitabxanası qovluğunda saxlayın',
 } as const

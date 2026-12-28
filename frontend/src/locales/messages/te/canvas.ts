@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'దయచేసి ప్రతి వైపు ఐకాన్ సోర్స్‌ని ఎంచుకోండి.',
   'canvas.import.invalidFile': 'చెల్లని రేఖాచిత్ర ఫైల్. MindGraph .mg, .cmap, .xmind, .mm లేదా .emmx ఎంచుకోండి.',
   'canvas.import.invalidMgFile': 'చెల్లని .mg ఫైల్. దయచేసి MindGraph నుండి ఎగుమతి చేయబడిన గ్రాఫ్ ఫైల్‌ను ఎంచుకోండి.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'చిత్ర ఫైల్‌ను అన్వయించడం సాధ్యం కాలేదు, దయచేసి మళ్లీ ప్రయత్నించండి',
   'canvas.import.cmapHeuristicSemantics': 'ఈ CmapTools ఫైల్ కనెక్షన్ సంబంధాన్ని తగ్గించడానికి టెక్స్ట్ సీక్వెన్స్ రిగ్రెషన్‌ని ఉపయోగిస్తుంది. దయచేసి కాన్వాస్‌పై అసలైన చిత్రానికి వ్యతిరేకంగా దీన్ని ధృవీకరించండి.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'సమతుల్య లేదా కుడి-పెరుగుతున్న లేఅవుట్‌ను టోగుల్ చేయండి',
   'canvas.ribbon.tip.save': 'ఈ మైండ్ మ్యాప్‌ను సేవ్ చేసి, చారిత్రక సంస్కరణను రికార్డ్ చేయండి',
   'canvas.ribbon.saveMenu': 'ఎంపికలను సేవ్ చేయండి',
+  'canvas.ribbon.saveToLibrary': 'ఫలితాల లైబ్రరీకి సేవ్ చేయండి',
+  'canvas.ribbon.saveToLibraryTip': 'ఈ చిత్రాన్ని ఫలితాల లైబ్రరీ ఫోల్డర్‌లో సేవ్ చేయండి',
   'canvas.ribbon.saveToFolder': 'పేర్కొన్న ఫోల్డర్‌లో సేవ్ చేయండి',
   'canvas.ribbon.saveToFolderEmpty': 'ఇంకా ఫోల్డర్ లేదు',
   'canvas.ribbon.saveToFolderNew': 'కొత్త ఫోల్డర్‌ని సృష్టించి, దాన్ని సేవ్ చేయండి',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'ఫలితాల లైబ్రరీకి సేవ్ చేయండి',
-  'canvas.ribbon.saveToLibraryTip': 'ఈ చిత్రాన్ని ఫలితాల లైబ్రరీ ఫోల్డర్‌లో సేవ్ చేయండి',
 } as const

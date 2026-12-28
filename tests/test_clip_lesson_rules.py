@@ -187,7 +187,7 @@ async def test_feature_gate_blocks_clip_lessons_when_flag_is_off(path: str) -> N
         "services.infrastructure.http.feature_gate.config",
         SimpleNamespace(FEATURE_CLIP_TEACHING=False, FEATURE_VOD=True),
     ):
-        response = await feature_flag_gate(_request("/api/clip-lessons" + path), call_next)
+        response = await feature_flag_gate(_request("/api/clip-teaching" + path), call_next)
     assert response.status_code == 404
     call_next.assert_not_called()
 
@@ -200,5 +200,5 @@ async def test_feature_gate_allows_clip_lessons_when_flag_is_on() -> None:
         "services.infrastructure.http.feature_gate.config",
         SimpleNamespace(FEATURE_CLIP_TEACHING=True, FEATURE_VOD=False),
     ):
-        await feature_flag_gate(_request("/api/clip-lessons"), call_next)
+        await feature_flag_gate(_request("/api/clip-teaching"), call_next)
     call_next.assert_awaited()

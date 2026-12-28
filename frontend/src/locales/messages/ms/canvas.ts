@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Sila pilih sumber ikon untuk setiap bahagian.',
   'canvas.import.invalidFile': 'Fail rajah tidak sah. Pilih MindGraph .mg, .cmap, .xmind, .mm atau .emmx.',
   'canvas.import.invalidMgFile': 'Fail .mg tidak sah. Sila pilih fail graf yang dieksport daripada MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Gagal mengurai file rajah, coba lagi',
   'canvas.import.cmapHeuristicSemantics': 'File CmapTools ini menggunakan penggantian urutan teks untuk tautan—verifikasi hubungan dengan peta asli Anda.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Togol susun atur seimbang atau berkembang kanan',
   'canvas.ribbon.tip.save': 'Simpan peta minda ini dan rekod versi sejarah',
   'canvas.ribbon.saveMenu': 'Simpan pilihan',
+  'canvas.ribbon.saveToLibrary': 'Simpan ke pustaka hasil',
+  'canvas.ribbon.saveToLibraryTip': 'Simpan gambar ini ke folder perpustakaan hasil',
   'canvas.ribbon.saveToFolder': 'Simpan ke folder yang ditentukan',
   'canvas.ribbon.saveToFolderEmpty': 'Tiada folder lagi',
   'canvas.ribbon.saveToFolderNew': 'Buat folder baharu dan simpannya',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Simpan ke pustaka hasil',
-  'canvas.ribbon.saveToLibraryTip': 'Simpan gambar ini ke folder perpustakaan hasil',
 } as const

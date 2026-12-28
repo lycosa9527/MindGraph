@@ -2,7 +2,7 @@
 
 **中文** · [English](../../architecture/school_sso_portal.md)
 
-`/auth` 卡片在学生登录旁有一个 **校外登录** 页签。八一是 token 跳转适配器。OAuth 学校保存在组织管理 → SSO设置，并按组织显示名列出。首次成功跳转后，MindGraph 会存储 `mg_school_sso`，以便之后访问无需再次学校登录即可重新打开会话。
+`/auth` 卡片在学生登录旁有一个 **校外登录** 页签。八一是 token 跳转适配器。OAuth 学校保存在组织管理 → SSO设置。教师从学校平台进入，该页签只显示加入我们。首次成功跳转后，MindGraph 会存储 `mg_school_sso`，以便之后访问无需再次学校登录即可重新打开会话。
 
 现有小致链接继续使用 `/loginByXz?token=`。
 
@@ -19,22 +19,26 @@
 
 只有非 OAuth 学校（例如八一）才需要遗留适配器。OAuth 客户端保存在组织 SSO 记录中，不写在 `.env`。
 
-八一拥有跳转别名、门户 toast/hint、就绪状态、token 解析、旧账号查找，以及缺失姓名提示。OAuth 学校走共享客户端：带 PKCE S256 的授权码、一次性 Redis `state`、精确 `redirect_uri`，以及服务端 token 交换。
+八一拥有跳转别名、就绪状态、token 解析、旧账号查找，以及缺失姓名提示。OAuth 学校走共享客户端：带 PKCE S256 的授权码、一次性 Redis `state`、精确 `redirect_uri`，以及服务端 token 交换。
 
-门户列出八一适配器，以及所有已打开 SSO 开关的组织。不要在 Vue 面板中硬编码新的 slug。
+门户不列出八一适配器和已打开 SSO 的组织。教师从学校平台进入。不要在 Vue 面板中硬编码新的 slug。
 
-组织管理 → SSO设置 打开后，校外登录会列出该组织，名称用显示名（没有显示名时用内部名称），并带上该 slug 的登录入口和回调地址。
+组织管理 → SSO设置 打开后，登录入口和回调地址留在该管理页。校外登录只显示加入我们。
 
-第三个门户选项是 **加入我们**。它不是学校适配器。点击后打开瑞士玻璃弹窗，显示已加载的登录入口模板、回调模板和联系二维码。`GET /api/auth/school-sso/schools` 返回公开的 `origin`、每所学校的 `jump_url`、`callback_url` 和 `login_mode`，以及一个 `join` 块（`jump_url_template`、`callback_url_template`，可选 `wecom_qr_url` / `mp_qr_url`）。空的二维码环境变量回退到打包的联系图片。登录页签显示这些 URL，以便学校复制 OAuth 起始和回调地址。
+剩下的门户选项是 **加入我们**。它不是学校适配器。点击后打开瑞士玻璃弹窗，显示已加载的登录入口模板、回调模板和联系二维码。`GET /api/auth/school-sso/schools` 返回公开的 `origin`、空的 `schools` 列表，以及一个 `join` 块（`jump_url_template`、`callback_url_template`，可选 `wecom_qr_url` / `mp_qr_url`）。空的二维码环境变量回退到打包的联系图片。加入我们弹窗显示这些 URL 模板，以便学校复制 OAuth 起始和回调地址。
 
 ## 门户
 
 | 学校 | 起始 URL | 适配器策略 |
 |--------|-----------|----------------|
-| 北京八一学校 | `/sso/bayi?token=` 或 `/loginByXz?token=` | 用 `BAYI_DECRYPTION_KEY` 解密小致 AES 载荷（`from`、`timestamp`、`userId`）。门户点击显示钉钉 toast。缺失姓名使用 `八一用户`，并请教师保存真实姓名。旧的 UUID 手机号仍映射到旧的八一账号。 |
-| 雁南小学 | `/sso/gxzh` | OAuth 2.0 授权码 + PKCE。公开 slug `gxzh` 即雁南小学（yannan），学校按该路径登记。回调 `/sso/gxzh/callback`。在组织管理 → SSO设置 保存并打开开关后，校外登录按该组织显示名列出这所学校。客户端配齐后，**前往该校授权页** 开始授权重定向。 |
+| 北京八一学校 | `/sso/bayi?token=` 或 `/loginByXz?token=` | 用 `BAYI_DECRYPTION_KEY` 解密小致 AES 载荷（`from`、`timestamp`、`userId`）。缺失姓名使用 `八一用户`，并请教师保存真实姓名。旧的 UUID 手机号仍映射到旧的八一账号。 |
+| 雁南小学 | `/sso/gxzh` | OAuth 2.0 授权码 + PKCE。公开 slug `gxzh` 即雁南小学（yannan），学校按该路径登记。回调 `/sso/gxzh/callback`。校外登录不列出这所学校。客户端配齐后，打开 `/sso/gxzh` 开始授权重定向。 |
 
-`GET /api/auth/school-sso/schools` 列出学校，包括每个适配器的 `pick_toast_key`、`pick_hint_key` 和 `login_mode`。`POST /api/auth/school-sso/resume` 从 Cookie 恢复登录。校外登录失败时返回校外登录页签，不自动恢复旧账号。
+`GET /api/auth/school-sso/schools` 返回空的 `schools` 列表和 `join` 块。`POST /api/auth/school-sso/resume` 从 Cookie 恢复登录。校外登录失败时返回校外登录页签，不自动恢复旧账号。
+
+## SSO 锁定
+
+组织管理 → **SSO设置** 在启用开关下方有 **SSO锁定**。锁定记在 `organizations.sso_locked`，因此八一即使没有 OAuth 记录也可以锁定。登录和学校跳转仍然成功。会话建立后，该校成员会看到半透明灰色遮罩和提示，请联系管理员开通。可以查看，不能操作，仍可退出登录。平台管理员（`superadmin`、`platform_bd`、`expert`、`regional_expert`）不受锁定。产品接口返回 403 `organization_sso_locked`。`/api/auth/me`、登出、刷新、session-status 和 school-sso resume 保持开放。
 
 ## OAuth 2.0 学校约定
 
@@ -57,7 +61,7 @@ Userinfo 必须包含稳定的用户 id。优先 OpenID Connect `sub`；也接�
 
 ## 雁南小学客户端
 
-在该组织的组织管理 → **SSO设置** 中粘贴学校签发的值：slug `gxzh`、授权/token/userinfo 地址、client id 和 client secret。页签会显示登录入口和回调地址，发给学校登记。不要复用 `BAYI_DECRYPTION_KEY`。开关打开且客户端配齐之前，雁南小学不会出现在校外登录，或显示为未就绪。
+在该组织的组织管理 → **SSO设置** 中粘贴学校签发的值：slug `gxzh`、授权/token/userinfo 地址、client id 和 client secret。页签会显示登录入口和回调地址，发给学校登记。不要复用 `BAYI_DECRYPTION_KEY`。开关打开且客户端配齐之前，打开 `/sso/gxzh` 会把教师送回校外登录。
 
 ## Cookie
 

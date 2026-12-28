@@ -166,8 +166,8 @@ describe('Academy media library', () => {
       'trainingCenter.library.present'
     )
     expect(api.json.mock.calls.map(([path]) => path)).toEqual([
-      '/api/certification/center/program',
-      '/api/certification/center/studio/courses/zgq/assets',
+      '/api/certification/courses/program',
+      '/api/certification/courses/studio/zgq/assets',
     ])
     root.querySelector<HTMLButtonElement>('[data-section=jobs]')?.click()
     await vi.waitFor(() => expect(root.textContent).toContain('trainingCenter.library.noJobs'))
@@ -231,7 +231,7 @@ describe('Academy media library', () => {
     root.querySelectorAll<HTMLButtonElement>('.library-video .preview')[2].click()
     await vi.waitFor(() =>
       expect(root.querySelector('dialog video')?.getAttribute('src')).toBe(
-        '/api/certification/center/studio/lessons/lesson-3/preview/index.m3u8'
+        '/api/certification/courses/studio/lessons/lesson-3/preview/index.m3u8'
       )
     )
     expect(root.textContent).toContain('The selected passage')
@@ -260,7 +260,7 @@ describe('Academy media library', () => {
       )
     )
     vi.unstubAllGlobals()
-    expect(api.json.mock.calls[3][0]).toBe('/api/certification/center/lessons/lesson-3/study')
+    expect(api.json.mock.calls[3][0]).toBe('/api/certification/courses/lessons/lesson-3/study')
     expect(api.json).toHaveBeenCalledTimes(4)
     expect(api.post).not.toHaveBeenCalled()
     root.querySelector<HTMLDialogElement>('dialog')?.close()
@@ -358,7 +358,7 @@ describe('Academy media library', () => {
     })
     input.dispatchEvent(new Event('change'))
     await vi.waitFor(() =>
-      expect(uploaded).toEqual(Array(2).fill('/api/certification/center/studio/courses/draft/jobs'))
+      expect(uploaded).toEqual(Array(2).fill('/api/certification/courses/studio/draft/jobs'))
     )
     expect(root.textContent).toContain('trainingCenter.studio.skipped')
     expect(api.json.mock.calls.filter(([path]) => path.endsWith('/assets'))).toHaveLength(1)

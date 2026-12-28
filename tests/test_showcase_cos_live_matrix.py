@@ -38,7 +38,7 @@ from services.utils.tencent_cos_client import (
     upload_bytes,
 )
 from utils.db.session_open import system_rls_session
-from tests.test_showcase_e2e_smoke import _ensure_smoke_identity
+from tests.showcase_smoke_identity import ensure_smoke_identity
 
 PNG_BYTES = (
     b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
@@ -208,7 +208,7 @@ async def test_live_missing_in_cos_when_db_key_absent_from_bucket() -> None:
     if not storage.cos_showcase_enabled():
         pytest.skip("COS showcase not enabled")
 
-    await _ensure_smoke_identity()
+    await ensure_smoke_identity()
 
     post_id = str(uuid.uuid4())
     missing_key = storage.build_object_key(post_id, "thumbnail", ".png")

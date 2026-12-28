@@ -99,18 +99,18 @@ export async function listClipLessons(): Promise<{
   items: ClipLessonSummary[]
   can_manage: boolean
 }> {
-  return apiRequestJson('/api/clip-lessons')
+  return apiRequestJson('/api/clip-teaching')
 }
 
 export async function createClipLesson(title: string): Promise<ClipLessonDetail> {
-  return apiRequestJson<ClipLessonDetail>('/api/clip-lessons', {
+  return apiRequestJson<ClipLessonDetail>('/api/clip-teaching', {
     method: 'POST',
     body: JSON.stringify({ title }),
   })
 }
 
 export async function fetchClipLesson(lessonId: string): Promise<ClipLessonDetail> {
-  return apiRequestJson<ClipLessonDetail>(`/api/clip-lessons/${lessonId}`)
+  return apiRequestJson<ClipLessonDetail>(`/api/clip-teaching/${lessonId}`)
 }
 
 export interface SpeechScan {
@@ -154,7 +154,7 @@ export async function scanClipSpeech(
   signal: AbortSignal,
   progress: (ms: number) => void
 ): Promise<SpeechScan> {
-  const url = `/api/clip-lessons/${lessonId}/ai-cut?source_version=${version}`
+  const url = `/api/clip-teaching/${lessonId}/ai-cut?source_version=${version}`
   let result: SpeechScan | undefined
   for await (const event of audioEvents<SpeechScan | { scanned_ms: number }>(url, {
     method: 'POST',
@@ -178,7 +178,7 @@ export async function fetchClipWaveform(
   signal: AbortSignal,
   update: (wave: ClipWaveform) => void
 ): Promise<void> {
-  const url = `/api/clip-lessons/${lessonId}/waveform?source_version=${version}`
+  const url = `/api/clip-teaching/${lessonId}/waveform?source_version=${version}`
   const events = audioEvents<{ step_ms: number; peaks: string; complete: boolean }>(url, { signal })
   let storage = new Uint8Array(0)
   let length = 0
@@ -223,7 +223,7 @@ export interface ClipAnalysis {
 }
 
 export function fetchClipAnalysis(lessonId: string, signal: AbortSignal): Promise<ClipAnalysis> {
-  return apiRequestJson(`/api/clip-lessons/${lessonId}/analysis`, { signal })
+  return apiRequestJson(`/api/clip-teaching/${lessonId}/analysis`, { signal })
 }
 
 export function startClipAnalysis(
@@ -232,7 +232,7 @@ export function startClipAnalysis(
   revision: number,
   signal?: AbortSignal
 ): Promise<ClipAnalysis> {
-  return apiRequestJson(`/api/clip-lessons/${lessonId}/analysis`, {
+  return apiRequestJson(`/api/clip-teaching/${lessonId}/analysis`, {
     method: 'POST',
     body: JSON.stringify({ source_version: sourceVersion, revision }),
     signal,
@@ -245,21 +245,21 @@ export async function saveClipSequence(
   revision: number,
   slices: ClipSlice[]
 ): Promise<ClipLessonDetail> {
-  return apiRequestJson<ClipLessonDetail>(`/api/clip-lessons/${lessonId}/sequence`, {
+  return apiRequestJson<ClipLessonDetail>(`/api/clip-teaching/${lessonId}/sequence`, {
     method: 'PUT',
     body: JSON.stringify({ title, revision, slices }),
   })
 }
 
 export async function deleteClipLesson(lessonId: string): Promise<void> {
-  const response = await apiDelete(`/api/clip-lessons/${lessonId}`)
+  const response = await apiDelete(`/api/clip-teaching/${lessonId}`)
   if (!response.ok) {
     throw new Error('save_failed')
   }
 }
 
 export async function signClipUpload(lessonId: string): Promise<ClipUploadSign> {
-  return apiRequestJson<ClipUploadSign>(`/api/clip-lessons/${lessonId}/uploads/sign`, {
+  return apiRequestJson<ClipUploadSign>(`/api/clip-teaching/${lessonId}/uploads/sign`, {
     method: 'POST',
     body: JSON.stringify({}),
   })
@@ -271,7 +271,7 @@ export async function registerClipMedia(
   revision: number
 ): Promise<ClipLessonDetail> {
   return apiRequestJson<ClipLessonDetail>(
-    `/api/clip-lessons/${lessonId}/media?revision=${revision}`,
+    `/api/clip-teaching/${lessonId}/media?revision=${revision}`,
     {
       method: 'POST',
       body: JSON.stringify({
@@ -297,7 +297,7 @@ export async function playClipLesson(
   lessonId: string,
   sourceVersion: number
 ): Promise<ClipPlayTicket> {
-  return apiRequestJson(`/api/clip-lessons/${lessonId}/play?source_version=${sourceVersion}`)
+  return apiRequestJson(`/api/clip-teaching/${lessonId}/play?source_version=${sourceVersion}`)
 }
 
 export async function uploadClipVideoToCos(
@@ -310,7 +310,7 @@ export async function uploadClipVideoToCos(
     put_url: string
     key: string
     headers: Record<string, string>
-  }>(`/api/clip-lessons/${lessonId}/uploads/cos`, {
+  }>(`/api/clip-teaching/${lessonId}/uploads/cos`, {
     method: 'POST',
     body: JSON.stringify({
       filename: file.name || 'video.mp4',
@@ -335,7 +335,7 @@ export async function uploadClipVideoToCos(
     xhr.send(file)
   })
   return apiRequestJson<ClipLessonDetail>(
-    `/api/clip-lessons/${lessonId}/video/complete?revision=${revision}`,
+    `/api/clip-teaching/${lessonId}/video/complete?revision=${revision}`,
     {
       method: 'POST',
       body: JSON.stringify({ key: grant.key }),
@@ -350,7 +350,10 @@ export async function uploadClipVideo(
 ): Promise<ClipLessonDetail> {
   const form = new FormData()
   form.append('upload', file)
-  const response = await apiUpload(`/api/clip-lessons/${lessonId}/video?revision=${revision}`, form)
+  const response = await apiUpload(
+    `/api/clip-teaching/${lessonId}/video?revision=${revision}`,
+    form
+  )
   if (!response.ok) {
     const payload = await response.json().catch(() => null)
     const detail =
@@ -363,7 +366,7 @@ export async function uploadClipVideo(
 export async function uploadClipDeck(lessonId: string, file: File): Promise<ClipLessonDetail> {
   const form = new FormData()
   form.append('upload', file)
-  const response = await apiUpload(`/api/clip-lessons/${lessonId}/deck`, form)
+  const response = await apiUpload(`/api/clip-teaching/${lessonId}/deck`, form)
   if (!response.ok) {
     const payload = await response.json().catch(() => null)
     const detail =
@@ -374,7 +377,7 @@ export async function uploadClipDeck(lessonId: string, file: File): Promise<Clip
 }
 
 export async function fetchClipPreview(lessonId: string): Promise<Uint8Array> {
-  const response = await apiGet(`/api/clip-lessons/${lessonId}/deck/preview`)
+  const response = await apiGet(`/api/clip-teaching/${lessonId}/deck/preview`)
   if (!response.ok) {
     throw new Error('preview_pending')
   }
@@ -383,7 +386,7 @@ export async function fetchClipPreview(lessonId: string): Promise<Uint8Array> {
 
 export async function listClipComments(lessonId: string): Promise<ClipComment[]> {
   const payload = await apiRequestJson<{ items: ClipComment[] }>(
-    `/api/clip-lessons/${lessonId}/comments`
+    `/api/clip-teaching/${lessonId}/comments`
   )
   return payload.items
 }
@@ -395,7 +398,7 @@ export async function addClipComment(
   anchor?: ClipAnchor
 ): Promise<ClipComment[]> {
   const payload = await apiRequestJson<{ items: ClipComment[] }>(
-    `/api/clip-lessons/${lessonId}/comments`,
+    `/api/clip-teaching/${lessonId}/comments`,
     {
       method: 'POST',
       body: JSON.stringify({ body, parent_id: parentId, ...anchor }),
@@ -409,7 +412,7 @@ export async function deleteClipComment(
   commentId: number
 ): Promise<ClipComment[]> {
   const payload = await apiRequestJson<{ items: ClipComment[] }>(
-    `/api/clip-lessons/${lessonId}/comments/${commentId}`,
+    `/api/clip-teaching/${lessonId}/comments/${commentId}`,
     { method: 'DELETE' }
   )
   return payload.items

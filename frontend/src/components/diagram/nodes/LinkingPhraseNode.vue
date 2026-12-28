@@ -95,18 +95,7 @@ const unsubEditorClosed = eventBus.on('node_editor:closed', (payload: { nodeId?:
   isEditing.value = false
 })
 
-const unsubInlineRecommendationApplied = eventBus.on(
-  'inline_recommendation:applied',
-  (payload: { nodeId?: string }) => {
-    if (payload.nodeId !== props.id) return
-    isEditing.value = false
-  }
-)
-
-onUnmounted(() => {
-  unsubEditorClosed()
-  unsubInlineRecommendationApplied()
-})
+onUnmounted(unsubEditorClosed)
 </script>
 
 <template>

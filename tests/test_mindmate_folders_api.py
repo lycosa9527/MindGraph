@@ -84,7 +84,7 @@ def test_mindmate_folder_lifecycle(client: TestClient) -> None:
     app.dependency_overrides[get_async_db] = _override_get_async_db
 
     create_folder = client.post(
-        "/api/mindmate-folders",
+        "/api/my-library/folders",
         json={"name": "pytest mindmate", "style": "orange"},
     )
     assert create_folder.status_code == 200, create_folder.text
@@ -94,32 +94,32 @@ def test_mindmate_folder_lifecycle(client: TestClient) -> None:
     conversation_id = "11111111-1111-4111-8111-111111111111"
 
     move = client.put(
-        f"/api/mindmate-folders/conversations/{conversation_id}",
+        f"/api/my-library/folders/conversations/{conversation_id}",
         json={"folder_id": folder_id},
     )
     assert move.status_code == 200, move.text
     assert move.json()["folder_id"] == folder_id
 
-    listed = client.get("/api/mindmate-folders")
+    listed = client.get("/api/my-library/folders")
     assert listed.status_code == 200, listed.text
     body = listed.json()
     assert any(folder["id"] == folder_id for folder in body["folders"])
     assert {"conversation_id": conversation_id, "folder_id": folder_id} in body["assignments"]
 
-    renamed = client.patch(f"/api/mindmate-folders/{folder_id}", json={"name": "renamed mindmate"})
+    renamed = client.patch(f"/api/my-library/folders/{folder_id}", json={"name": "renamed mindmate"})
     assert renamed.status_code == 200, renamed.text
     assert renamed.json()["name"] == "renamed mindmate"
     assert renamed.json()["style"] == "orange"
 
-    restyled = client.patch(f"/api/mindmate-folders/{folder_id}", json={"style": "teal"})
+    restyled = client.patch(f"/api/my-library/folders/{folder_id}", json={"style": "teal"})
     assert restyled.status_code == 200, restyled.text
     assert restyled.json()["name"] == "renamed mindmate"
     assert restyled.json()["style"] == "teal"
 
-    deleted = client.delete(f"/api/mindmate-folders/{folder_id}")
+    deleted = client.delete(f"/api/my-library/folders/{folder_id}")
     assert deleted.status_code == 200, deleted.text
 
-    listed_after = client.get("/api/mindmate-folders")
+    listed_after = client.get("/api/my-library/folders")
     assert listed_after.status_code == 200, listed_after.text
     after = listed_after.json()
     assert all(folder["id"] != folder_id for folder in after["folders"])
@@ -132,24 +132,24 @@ def test_mindmate_folder_idor_other_user_denied(client: TestClient) -> None:
     app.dependency_overrides[get_current_user] = lambda: _make_user(6)
     app.dependency_overrides[get_async_db] = _override_get_async_db
 
-    create_folder = client.post("/api/mindmate-folders", json={"name": "owner mindmate"})
+    create_folder = client.post("/api/my-library/folders", json={"name": "owner mindmate"})
     assert create_folder.status_code == 200, create_folder.text
     folder_id = create_folder.json()["id"]
 
     app.dependency_overrides[get_current_user] = lambda: _make_user(7)
 
-    rename = client.patch(f"/api/mindmate-folders/{folder_id}", json={"name": "hijacked"})
+    rename = client.patch(f"/api/my-library/folders/{folder_id}", json={"name": "hijacked"})
     assert rename.status_code in (403, 404), rename.text
 
     move = client.put(
-        "/api/mindmate-folders/conversations/22222222-2222-4222-8222-222222222222",
+        "/api/my-library/folders/conversations/22222222-2222-4222-8222-222222222222",
         json={"folder_id": folder_id},
     )
     assert move.status_code in (403, 404), move.text
 
-    delete_folder = client.delete(f"/api/mindmate-folders/{folder_id}")
+    delete_folder = client.delete(f"/api/my-library/folders/{folder_id}")
     assert delete_folder.status_code in (403, 404), delete_folder.text
 
     app.dependency_overrides[get_current_user] = lambda: _make_user(6)
-    cleanup = client.delete(f"/api/mindmate-folders/{folder_id}")
+    cleanup = client.delete(f"/api/my-library/folders/{folder_id}")
     assert cleanup.status_code == 200, cleanup.text

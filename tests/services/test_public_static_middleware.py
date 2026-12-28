@@ -58,7 +58,7 @@ def test_is_public_static_path_true(path: str) -> None:
         "/api/auth/me",
         "/mindgraph",
         "/canvas",
-        "/login",
+        "/auth",
         "/",
     ],
 )
@@ -211,7 +211,7 @@ async def test_general_exception_handler_treats_client_disconnect_as_204() -> No
 async def test_general_exception_handler_treats_websocket_disconnect_as_204() -> None:
     """A client that drops a socket is not an application fault."""
     request = MagicMock()
-    request.url = SimpleNamespace(path="/ws/kitty/abc")
+    request.url = SimpleNamespace(path="/api/ws/kitty/abc")
     request.state = SimpleNamespace(request_id=None)
 
     response = await general_exception_handler(request, WebSocketDisconnect())
@@ -351,8 +351,8 @@ def test_gzip_skips_seminar_preview_path() -> None:
 
 def test_gzip_skips_library_learning_sheet_file_path() -> None:
     """Saved learning-sheet downloads have no .pdf suffix but still return file bytes."""
-    assert gzip_skips_path("/api/library-learning-sheets/abc/file") is True
-    assert gzip_skips_path("/api/library-learning-sheets") is False
+    assert gzip_skips_path("/api/my-library/learning-sheets/abc/file") is True
+    assert gzip_skips_path("/api/my-library/learning-sheets") is False
 
 
 def test_selective_gzip_middleware_skips_seminar_preview() -> None:

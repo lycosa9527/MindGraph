@@ -18,8 +18,8 @@ from services.features import teaching_workspace as storage
 from services.utils import tencent_cos_client as cos
 from utils.auth import get_current_user
 
-_TASKS = "/api/interactive-pages/tasks"
-_SKILLS = "/api/interactive-pages/skills"
+_TASKS = "/api/teaching-workspace/tasks"
+_SKILLS = "/api/teaching-workspace/skills"
 _ID = "ba5db116-8534-4890-b980-0d8835b35e27"
 _TASK = f"{_TASKS}/{_ID}"
 _SKILL = f"{_SKILLS}/{_ID}"

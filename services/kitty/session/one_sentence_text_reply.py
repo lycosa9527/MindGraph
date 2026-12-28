@@ -122,7 +122,7 @@ async def reply_text_only_conversational(
             request_type="one_sentence_chat",
             diagram_type=diagram_type,
             session_id=voice_session_id,
-            endpoint_path="/ws/kitty",
+            endpoint_path="/api/ws/kitty",
         )
     except LLM_PIPELINE_ERRORS as exc:
         logger.warning("[OneSentenceTextReply] LLM failed session=%s: %s", voice_session_id, exc)

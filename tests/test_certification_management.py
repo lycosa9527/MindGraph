@@ -92,9 +92,10 @@ def _actor() -> User:
 async def _api(db: AsyncSession, actor: User, monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[AsyncClient]:
     """Mount only these two routers. Do not connect to the application, Redis or COS."""
     app = FastAPI()
-    for routes in (cert, center):
-        app.include_router(routes.router, prefix="/api")
-        monkeypatch.setattr(routes, "system_rls_session", lambda: nullcontext(db))
+    app.include_router(cert.router, prefix="/api")
+    app.include_router(center.router, prefix="/api/certification/courses")
+    monkeypatch.setattr(cert, "system_rls_session", lambda: nullcontext(db))
+    monkeypatch.setattr(center, "system_rls_session", lambda: nullcontext(db))
     app.dependency_overrides[cert.get_current_user] = lambda: actor
     monkeypatch.setattr(center, "check_endpoint_rate_limit", AsyncMock())
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test/api/certification/") as client:
@@ -129,9 +130,9 @@ async def test_management_denied(api: AsyncClient, actor: User, role: str, monke
         ("PUT", "library/blueprint", _BLUEPRINT),
         ("GET", "certificates", None),
         ("POST", f"certificates/{_NUMBER}/revoke", None),
-        ("GET", "center/settings", None),
-        ("PUT", "center/settings", _SETTINGS),
-        ("POST", "center/certificate/preview", _DESIGN),
+        ("GET", "courses/settings", None),
+        ("PUT", "courses/settings", _SETTINGS),
+        ("POST", "courses/certificate/preview", _DESIGN),
     ):
         response = await api.request(method, path, json=body)
         assert response.status_code == 403, (method, path, response.text)
@@ -159,14 +160,14 @@ async def test_program_and_learner_access(
 ) -> None:
     """Course authors retain draft access, but even their program excludes certificate settings."""
     actor.role = role
-    created = await api.post("center/courses", json={"title": "Draft"})
+    created = await api.post("courses", json={"title": "Draft"})
     assert created.status_code == (200 if author else 403)
     expected = 200 if learner else 403
-    program = await api.get("center/program")
+    program = await api.get("courses/program")
     assert program.status_code == expected
     assert (await api.get("exams")).status_code == expected
-    assert (await api.get("center/certificate")).status_code == expected
-    assert (await api.get("center/certificate.pdf")).status_code == (409 if learner else 403)
+    assert (await api.get("courses/certificate")).status_code == expected
+    assert (await api.get("courses/certificate.pdf")).status_code == (409 if learner else 403)
     assert (await api.post(f"exams/{SEED_EXAM_ID}/attempts")).status_code == expected
     if learner:
         body = program.json()
@@ -181,11 +182,11 @@ async def test_manage_library_and_settings(api: AsyncClient, db: AsyncSession) -
     other = CertExam(id="other", title={"zh": "其他"}, slots=[])
     db.add(other)
     await db.commit()
-    assert (await api.get("center/settings")).json()["watch_percent"] == 95
-    assert (await api.put("center/settings", json=_SETTINGS)).json() == {"ok": True}
-    assert (await api.get("center/settings")).json() == _SETTINGS
-    assert (await api.put("center/settings", json={**_SETTINGS, "watch_percent": 49})).status_code == 400
-    assert (await api.get("center/program")).json() == {"author": True, "watch_percent": 85, "courses": []}
+    assert (await api.get("courses/settings")).json()["watch_percent"] == 95
+    assert (await api.put("courses/settings", json=_SETTINGS)).json() == {"ok": True}
+    assert (await api.get("courses/settings")).json() == _SETTINGS
+    assert (await api.put("courses/settings", json={**_SETTINGS, "watch_percent": 49})).status_code == 400
+    assert (await api.get("courses/program")).json() == {"author": True, "watch_percent": 85, "courses": []}
 
     added = (await api.post("library/questions", json=_QUESTION)).json()["id"]
     assert (await api.put("library/blueprint", json=_BLUEPRINT)).json() == {"ok": True}
@@ -267,7 +268,7 @@ async def test_only_zgq_can_start_new_papers(api: AsyncClient, db: AsyncSession)
     assert [card["id"] for card in home["exams"]] == [SEED_EXAM_ID]
     assert home["certificates"][0]["title"] == "旧考试"
     assert (await api.get(f"verify/{_NUMBER}")).json()["status"] == "active"
-    assert not (await api.get("center/certificate")).json()["exam_passed"]
+    assert not (await api.get("courses/certificate")).json()["exam_passed"]
     assert (await api.post("exams/other/attempts")).status_code == 404
     assert not await db.scalar(select(CertAttempt))
 
@@ -312,34 +313,34 @@ async def test_shared_catalog_exam_and_pdf_scope(
             )
         )
     await db.commit()
-    status = (await api.get("center/certificate")).json()
+    status = (await api.get("courses/certificate")).json()
     assert status["ready"] and status["lesson_total"] == status["lesson_done"] == 30
 
     studio["status"] = "published"
     publish()
     card = (await api.get("library")).json()["exam"]
     assert card["ready"] and (card["lesson_count"], card["pool_size"], card["question_count"]) == (30, 600, 50)
-    status = (await api.get("center/certificate")).json()
+    status = (await api.get("courses/certificate")).json()
     assert status["exam_passed"] and status["lesson_done"] == 30 and status["lesson_total"] == 31
     watch = TrainingCenterWatch(user_id=23, lesson_id=new_lesson["id"], watched_ranges=[[0, 3_420_000]])
     db.add(watch)
     await db.commit()
-    assert (await api.get("center/certificate.pdf")).status_code == 409
+    assert (await api.get("courses/certificate.pdf")).status_code == 409
     render.assert_not_called()
     watch.quiz_score = 0
     await db.commit()
-    assert (await api.get("center/certificate.pdf")).content == b"PDF"
+    assert (await api.get("courses/certificate.pdf")).content == b"PDF"
     assert render.call_args.kwargs["number"] == _NUMBER
 
     lessons[0]["status"] = "draft"
     publish()
     assert not (await api.get("exams")).json()["exams"][0]["ready"]
     assert (await api.post(f"exams/{SEED_EXAM_ID}/attempts")).status_code == 503
-    assert (await api.get("center/certificate")).json()["lesson_total"] == 30
+    assert (await api.get("courses/certificate")).json()["lesson_total"] == 30
     zgq["status"] = "draft"
     publish()
     assert not (await api.get("library")).json()["exam"]["ready"]
-    status = (await api.get("center/certificate")).json()
+    status = (await api.get("courses/certificate")).json()
     assert status["ready"] and status["lesson_total"] == 1 and status["certificate_number"] == _NUMBER
 
 
@@ -370,7 +371,7 @@ async def test_certificate_sample_does_not_issue_or_publish(api: AsyncClient, mo
     monkeypatch.setattr(center, "certificate_sample", sample)
     monkeypatch.setattr(center, "system_rls_session", Mock(side_effect=AssertionError("unexpected DB access")))
     for output, mime in (("jpeg", "image/jpeg"), ("pdf", "application/pdf")):
-        response = await api.post(f"center/certificate/preview?output={output}", json=_DESIGN)
+        response = await api.post(f"courses/certificate/preview?output={output}", json=_DESIGN)
         assert response.headers["content-type"] == mime
         assert response.headers["cache-control"] == "private, no-store"
         assert response.content == b"preview"
@@ -385,9 +386,9 @@ async def test_certificate_sample_does_not_issue_or_publish(api: AsyncClient, mo
         {"holder_name": "Name"},
         {"number": "MG-T-0000-00000"},
     ):
-        response = await api.post("center/certificate/preview", json={**_DESIGN, **invalid})
+        response = await api.post("courses/certificate/preview", json={**_DESIGN, **invalid})
         assert response.status_code == 422
-        assert (await api.put("center/settings", json={**_SETTINGS, **invalid})).status_code == 422
+        assert (await api.put("courses/settings", json={**_SETTINGS, **invalid})).status_code == 422
     assert sample.call_count == 2
 
 
@@ -452,7 +453,7 @@ async def test_credential_track_title(
     db.add_all([CertExam(id=SEED_EXAM_ID, title=stored, slots=[]), attempt, cert_row])
     await db.commit()
     assert (await api.put("library/blueprint", json=_BLUEPRINT)).status_code == 200
-    assert (await api.get("center/certificate")).json()["exam_passed"]
+    assert (await api.get("courses/certificate")).json()["exam_passed"]
     for lang, title in expected.items():
         headers = {"X-Language": lang}
         assert (await api.get(f"verify/{_NUMBER}", headers=headers)).json()["title"] == title
@@ -499,7 +500,7 @@ async def test_pass_revoke_and_pdf(
     """Issue through a real sitting, then revoke without losing verification or reopening the PDF."""
     render = Mock(return_value=b"PDF")
     monkeypatch.setattr(store, "build_certificate_pdf", render)
-    assert (await api.put("center/settings", json=_SETTINGS)).status_code == 200
+    assert (await api.put("courses/settings", json=_SETTINGS)).status_code == 200
     actor.role = "teacher"
     step = (await api.post(f"exams/{SEED_EXAM_ID}/attempts")).json()
     attempt = await db.get(CertAttempt, step["attempt_id"])
@@ -512,23 +513,23 @@ async def test_pass_revoke_and_pdf(
     assert number.startswith("MS-26-") and len(number) == 21
     actor.role = "superadmin"
     revised = {**_SETTINGS, "certificate_title": "New title", "issuer_name": "New", "template_id": "blueprint"}
-    assert (await api.put("center/settings", json={**revised, "serial_prefix": "NEW"})).status_code == 200
+    assert (await api.put("courses/settings", json={**revised, "serial_prefix": "NEW"})).status_code == 200
     actor.role = "teacher"
     verified = (await api.get(f"verify/{number.lower()}")).json()
     assert verified["certificate_title"] == "Completion"
     assert verified["issuer_name"] == "Institute"
-    assert (await api.get("center/certificate.pdf")).status_code == 409
+    assert (await api.get("courses/certificate.pdf")).status_code == 409
     db.add(TrainingCenterCourse(id="course", title="Course", status="published"))
     db.add(TrainingCenterLesson(id="lesson", course_id="course", title="Lesson", duration_ms=1000, status="published"))
     watch = TrainingCenterWatch(user_id=actor.id, lesson_id="lesson", credited_ms=849)
     db.add(watch)
     await db.commit()
-    assert (await api.get("center/certificate.pdf")).status_code == 409
+    assert (await api.get("courses/certificate.pdf")).status_code == 409
     render.assert_not_called()
     watch.credited_ms = 850
     await db.commit()
-    assert (await api.get("center/certificate")).json()["ready"]
-    assert (await api.get("center/certificate.pdf")).content == b"PDF"
+    assert (await api.get("courses/certificate")).json()["ready"]
+    assert (await api.get("courses/certificate.pdf")).content == b"PDF"
     assert render.call_args.kwargs["number"] == number
     assert render.call_args.kwargs["title"] == _SETTINGS["certificate_title"]
     assert render.call_args.kwargs["issuer"] == _SETTINGS["issuer_name"]
@@ -556,8 +557,8 @@ async def test_pass_revoke_and_pdf(
         ]
     )
     await db.commit()
-    status = (await api.get("center/certificate")).json()
+    status = (await api.get("courses/certificate")).json()
     assert status["hours_ready"] and not status["ready"] and not status["exam_passed"]
     assert status["certificate_number"] is None and status["holder_name"] is None
-    assert (await api.get("center/certificate.pdf")).status_code == 409
+    assert (await api.get("courses/certificate.pdf")).status_code == 409
     render.assert_called_once()

@@ -171,7 +171,7 @@ async def _read_upload(
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
-@router.get("/library-course-resources", response_model=LibraryCourseResourceListResponse)
+@router.get("/my-library/course-resources", response_model=LibraryCourseResourceListResponse)
 async def list_library_course_resources(
     request: Request,
     current_user: User = Depends(get_current_user),
@@ -199,7 +199,7 @@ async def list_library_course_resources(
     return LibraryCourseResourceListResponse(items=[_item(row, counts.get(row.id, 0)) for row in rows])
 
 
-@router.post("/library-course-resources", response_model=LibraryCourseResourceItem)
+@router.post("/my-library/course-resources", response_model=LibraryCourseResourceItem)
 async def save_library_course_resource(
     request: Request,
     current_user: User = Depends(get_current_user),
@@ -238,7 +238,7 @@ async def save_library_course_resource(
     return _item(row, 0)
 
 
-@router.patch("/library-course-resources/{resource_id}", response_model=LibraryCourseResourceItem)
+@router.patch("/my-library/course-resources/{resource_id}", response_model=LibraryCourseResourceItem)
 async def rename_library_course_resource(
     resource_id: str,
     body: CourseResourceRenameRequest,
@@ -274,7 +274,7 @@ async def rename_library_course_resource(
 
 
 @router.patch(
-    "/library-course-resources/{resource_id}/share",
+    "/my-library/course-resources/{resource_id}/share",
     response_model=LibraryCourseResourceItem,
 )
 async def update_library_course_resource_share(
@@ -341,7 +341,7 @@ async def _change_course_site(
 
 
 @router.post(
-    "/library-course-resources/{resource_id}/replace",
+    "/my-library/course-resources/{resource_id}/replace",
     response_model=LibraryCourseResourceItem,
 )
 async def replace_library_course_resource(
@@ -360,7 +360,7 @@ async def replace_library_course_resource(
     return await _item_for(row)
 
 
-@router.delete("/library-course-resources/{resource_id}")
+@router.delete("/my-library/course-resources/{resource_id}")
 async def delete_library_course_resource(
     resource_id: str,
     request: Request,

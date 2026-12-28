@@ -3,7 +3,7 @@
 One backend package (Kitty-style domain + infra). Public routes live in
 `routers/features/showcase/`. Admin routes live in
 `routers/features/showcase/admin.py` and are mounted from
-`routers/auth/admin/__init__.py` at `/admin/showcase/*`.
+`routers/api/__init__.py` at `/api/showcase/admin/*`.
 
 ## Layout
 
@@ -19,7 +19,7 @@ One backend package (Kitty-style domain + infra). Public routes live in
 | `services/showcase/staff_permissions.py` | Permission matrix |
 | `services/showcase/field_options.py` | Subject/grade/tag meta |
 | `routers/features/showcase/` | Public `/api/showcase/*` (`routes_feed`, `routes_posts`, `routes_uploads`, `routes_ai`, `routes_covers`, `routes_actions`) |
-| `routers/features/showcase/admin.py` | Admin stats, grants, fields, storage (`/admin/showcase/*`) |
+| `routers/features/showcase/admin.py` | Admin stats, grants, fields, storage (`/api/showcase/admin/*`) |
 
 ## Gallery limits (diagram case / template)
 
@@ -118,7 +118,7 @@ no image DPI downscale) to `preview.pdf`. The detail reader is **pdf.js only** (
 | Reader | Detail pdf.js loads `/api/showcase/assets/…?proxy=1` (AuthZ + server bytes); HiDPI canvas, natural page width. Default asset GET stays 302→COS for ``<img>`` thumbs — credentialed `fetch` following that redirect fails browser CORS |
 | Backfill | `GET /posts/{id}` + cover-stream re-enqueue when Office attachment lacks `preview_path` **and** the same key is not cold-`succeeded` or still in-flight |
 | Manifesto | Postgres `case_square_cover_jobs` (one row/post): `queued`/`running`/`succeeded`/`failed` + attempts JSON. Admin lists read this cold — **no per-row COS HEAD**. Mark `succeeded` only after storage put + path commit. |
-| Admin refresh | `POST /api/auth/admin/showcase/posts/{id}/refresh-cover` force-requeues even when `succeeded` (Published + moderation Refresh status button) |
+| Admin refresh | `POST /api/showcase/admin/posts/{id}/refresh-cover` force-requeues even when `succeeded` (Published + moderation Refresh status button) |
 | Celery retry | `showcase.generate_cover` total tries = `max_attempts` (3); exponential backoff; re-queues manifesto during backoff (not terminal `failed`); permanent reasons do not retry; stale in-flight (>270s) is reclaimable by admin Refresh |
 | Events | Redis pub/sub → `GET …/posts/{id}/cover-stream` SSE (`cover_ready` / `cover_fail`); FE no poll. Redis fail TTL is live-only; admin uses manifesto. |
 | Hard stop | LO 120s; Celery soft 180 / hard 210; SSE max 210s then `cover_fail` reason=timeout |
@@ -155,9 +155,9 @@ Postgres keys are source of truth. Reconcile diffs bucket objects under
 
 Admin API:
 
-- `GET /api/auth/admin/showcase/storage/status`
-- `GET /api/auth/admin/showcase/storage/reconcile`
-- `POST /api/auth/admin/showcase/storage/purge-orphans` `{ "dry_run": true }`  
+- `GET /api/showcase/admin/storage/status`
+- `GET /api/showcase/admin/storage/reconcile`
+- `POST /api/showcase/admin/storage/purge-orphans` `{ "dry_run": true }`
   (apply purge requires `showcase.delete`; default dry_run)
 
 CLI:

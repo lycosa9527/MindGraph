@@ -83,7 +83,7 @@ Redis 键位于 `mindmate_seminar:*`；扇出房间前缀为 `mms:{CODE}`。
 - **组织联系人：** 共享的 `frontend/src/composables/social/` 模块 — `OrgContactsPanel`，`source="mindmate-seminar"`（协作 API + 通知 WS 在线状态；名单不需要 `FEATURE_WORKSHOP_CHAT`）。在线和离线使用与工作坊聊天相同的 Redis `po` 扇出，投递到 `/api/ws/mindmate-notify`。
 - **工作坊对齐：** 同一面板/composables，`source="workshop"`（工作坊 store + 聊天 WS 在线状态）。
 - **未来 IM 小组件：** 在任意页面挂载 `OrgContactsPanel` 或调用 `useOrgRosterPanel()`。
-- **私信：** `MindmateDmDrawer` 通过 `/api/chat/dm/*`（需要 `FEATURE_WORKSHOP_CHAT`）；组织隔离由 `access_dm_partner` 强制。
+- **私信：** `MindmateDmDrawer` 通过 `/api/workshop-chat/dm/*`（需要 `FEATURE_WORKSHOP_CHAT`）；组织隔离由 `access_dm_partner` 强制。
 
 ## 深链
 

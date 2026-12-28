@@ -21,7 +21,7 @@ One backend package. There is no separate `kitty_voice` module.
 | `services/kitty/infra/scope/` | Scope validation and library access |
 | `services/kitty/infra/bootstrap/` | Start-time context hydrate, vocabulary |
 | `services/kitty/infra/guards/` | HTTP gates, production checks |
-| `routers/features/kitty/` | FastAPI route wiring (`/ws/kitty`, `/api/kitty/*`) |
+| `routers/features/kitty/` | FastAPI route wiring (`/api/ws/kitty`, `/api/kitty/*`) |
 | `services/agent_hub/` | Authoritative hub mutations (separate on purpose) |
 
 ## Acknowledgment templates (`services/kitty/ack/`)
@@ -59,7 +59,7 @@ FE facade: `frontend/src/composables/kitty/useKittySessionManager.ts` (`beginKit
 
 ## Session scopes (`diagram_session_id`)
 
-The URL path `/ws/kitty/{diagram_session_id}` defines a **scope**:
+The URL path `/api/ws/kitty/{diagram_session_id}` defines a **scope**:
 
 | Client | Typical scope | Notes |
 |--------|----------------|-------|
@@ -108,7 +108,7 @@ Refcount Lua defaults to **EVALSHA** (per-worker script cache). Set **`KITTY_REF
 
 ## Load balancing
 
-Use **sticky sessions** (cookie- or IP-based) to `/ws/kitty` so the same client reconnects the same worker during a session. Preempt and refcount still coordinate across workers, but sticky routing reduces redundant churn. Cross-device **apply** does not depend on sticky WS affinity: Redis ``kitty:desktop_wake:{user_id}`` already reaches the desktop browser SSE. Verified edits and canvas actions fan out on that channel; only the pending mutation **ack** future needs a small Redis control relay when the desktop Kitty WS and mobile ingress sit on different workers. For metrics, `ws_kitty_refcount_meta_drift_total` bumps when `build_desktop_pairing_snapshot` sees sessionmeta and refcount disagree (investigate stale clients or partial failures).
+Use **sticky sessions** (cookie- or IP-based) to `/api/ws/kitty` so the same client reconnects the same worker during a session. Preempt and refcount still coordinate across workers, but sticky routing reduces redundant churn. Cross-device **apply** does not depend on sticky WS affinity: Redis ``kitty:desktop_wake:{user_id}`` already reaches the desktop browser SSE. Verified edits and canvas actions fan out on that channel; only the pending mutation **ack** future needs a small Redis control relay when the desktop Kitty WS and mobile ingress sit on different workers. For metrics, `ws_kitty_refcount_meta_drift_total` bumps when `build_desktop_pairing_snapshot` sees sessionmeta and refcount disagree (investigate stale clients or partial failures).
 
 ## Cross-device sync contract (mobile ↔ desktop)
 
@@ -185,7 +185,7 @@ Control pub/sub is **at-most-once**; a restarting worker can miss a single “ki
 
 The 1.85C watch is a **mobile-lane** Kitty client (`client_lane: mobile`). Auth is baked at flash time (`CONFIG_MINDGRAPH_KITTY_MGAT` + `CONFIG_MINDGRAPH_KITTY_ACCOUNT` in gitignored `sdkconfig.defaults.local`).
 
-Watch `GET /api/kitty/mobile_open_bootstrap` then `WS /ws/kitty/{scope}` with `Authorization: Bearer` / `X-MG-Account` and `{type:"start", client_lane:"mobile"}`. After `connected`, clients send `{type:"hello", listen_mode, firmware, device_id}` (manual PTT default; `auto` is half-duplex). Super Kitty (`com.mindgraph.super_kitty`) sends `firmware: "super_kitty"` and `listen_mode: "auto"`; it stays awake while the tile is Running and only starts Fun-ASR after English MultiNet hears **ni hao kitty**. `abort` cancels the in-flight turn Task and CosyVoice generation. Admin device list is `GET /admin/kitty-llmops/devices`.
+Watch `GET /api/kitty/mobile_open_bootstrap` then `WS /api/ws/kitty/{scope}` with `Authorization: Bearer` / `X-MG-Account` and `{type:"start", client_lane:"mobile"}`. After `connected`, clients send `{type:"hello", listen_mode, firmware, device_id}` (manual PTT default; `auto` is half-duplex). Super Kitty (`com.mindgraph.super_kitty`) sends `firmware: "super_kitty"` and `listen_mode: "auto"`; it stays awake while the tile is Running and only starts Fun-ASR after English MultiNet hears **ni hao kitty**. `abort` cancels the in-flight turn Task and CosyVoice generation. Admin device list is `GET /api/auth/admin/kitty-llmops/devices`.
 
 ## REST cleanup
 

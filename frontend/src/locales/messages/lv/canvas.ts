@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Lūdzu, katrai pusei atlasiet ikonas avotu.',
   'canvas.import.invalidFile': 'Nederīgs grafikas fails. Lūdzu, atlasiet MindGraph eksportēto MG failu vai CmapTools CMAP failu, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.invalidMgFile': 'Nederīgs .mg fails. Lūdzu, atlasiet grafikas failu, kas eksportēts no MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Nevar parsēt attēla failu. Lūdzu, mēģiniet vēlreiz',
   'canvas.import.cmapHeuristicSemantics': 'Šis CmapTools fails izmanto teksta secības regresiju, lai secinātu savienojuma attiecības. Lūdzu, pārbaudiet to, salīdzinot ar sākotnējo attēlu uz audekla.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Pārslēgt līdzsvarotu vai pa labi augošu izkārtojumu',
   'canvas.ribbon.tip.save': 'Saglabājiet šo domu karti un ierakstiet vēsturisko versiju',
   'canvas.ribbon.saveMenu': 'Saglabājiet opcijas',
+  'canvas.ribbon.saveToLibrary': 'Saglabāt rezultātu bibliotēkā',
+  'canvas.ribbon.saveToLibraryTip': 'Saglabājiet šo attēlu rezultātu bibliotēkas mapē',
   'canvas.ribbon.saveToFolder': 'Saglabāt norādītajā mapē',
   'canvas.ribbon.saveToFolderEmpty': 'Vēl nav mapes',
   'canvas.ribbon.saveToFolderNew': 'Izveidojiet jaunu mapi un saglabājiet to',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Saglabāt rezultātu bibliotēkā',
-  'canvas.ribbon.saveToLibraryTip': 'Saglabājiet šo attēlu rezultātu bibliotēkas mapē',
 } as const

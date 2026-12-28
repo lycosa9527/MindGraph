@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'ກະລຸນາເລືອກແຫຼ່ງໄອຄອນສຳລັບແຕ່ລະດ້ານ.',
   'canvas.import.invalidFile': 'ໄຟລ໌ແຜນຜັງບໍ່ຖືກຕ້ອງ. ເລືອກ MindGraph .mg, .cmap, .xmind, .mm ຫຼື .emmx.',
   'canvas.import.invalidMgFile': 'ໄຟລ໌ .mg ບໍ່ຖືກຕ້ອງ. ກະລຸນາເລືອກໄຟລ໌ກຣາຟທີ່ສົ່ງອອກມາຈາກ MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'ບໍ່ສາມາດວິເຄາະໄຟລ໌ຮູບພາບໄດ້, ກະລຸນາລອງໃໝ່ອີກຄັ້ງ',
   'canvas.import.cmapHeuristicSemantics': 'ໄຟລ໌ CmapTools ນີ້ໃຊ້ regression ລໍາດັບຂໍ້ຄວາມເພື່ອ deduce ການພົວພັນການເຊື່ອມຕໍ່. ກະລຸນາຢັ້ງຢືນມັນຕໍ່ກັບຮູບຕົ້ນສະບັບໃນຜ້າໃບ.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'ສະຫຼັບໂຄງຮ່າງທີ່ສົມດູນ ຫຼື ຂະຫຍາຍທາງຂວາ',
   'canvas.ribbon.tip.save': 'ບັນທຶກແຜນທີ່ໃຈນີ້ແລະບັນທຶກສະບັບປະຫວັດສາດ',
   'canvas.ribbon.saveMenu': 'ບັນທຶກທາງເລືອກ',
+  'canvas.ribbon.saveToLibrary': 'ບັນທຶກໃສ່ຫ້ອງສະຫມຸດຜົນໄດ້ຮັບ',
+  'canvas.ribbon.saveToLibraryTip': 'ບັນທຶກຮູບນີ້ໃສ່ໂຟນເດີຫ້ອງສະໝຸດຜົນໄດ້ຮັບ',
   'canvas.ribbon.saveToFolder': 'ບັນທຶກໃສ່ໂຟນເດີທີ່ລະບຸ',
   'canvas.ribbon.saveToFolderEmpty': 'ບໍ່ມີໂຟນເດີເທື່ອ',
   'canvas.ribbon.saveToFolderNew': 'ສ້າງໂຟນເດີໃຫມ່ແລະບັນທຶກມັນ',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'ບັນທຶກໃສ່ຫ້ອງສະຫມຸດຜົນໄດ້ຮັບ',
-  'canvas.ribbon.saveToLibraryTip': 'ບັນທຶກຮູບນີ້ໃສ່ໂຟນເດີຫ້ອງສະໝຸດຜົນໄດ້ຮັບ',
 } as const

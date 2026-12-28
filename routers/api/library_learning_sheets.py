@@ -59,7 +59,7 @@ async def _owned_diagram_id(user_id: int, diagram_id: str | None) -> str | None:
     return cleaned
 
 
-@router.get("/library-learning-sheets", response_model=LibraryLearningSheetListResponse)
+@router.get("/my-library/learning-sheets", response_model=LibraryLearningSheetListResponse)
 async def list_library_learning_sheets(
     request: Request,
     current_user=Depends(get_current_user),
@@ -87,7 +87,7 @@ async def list_library_learning_sheets(
     return LibraryLearningSheetListResponse(sheets=[_sheet_item(row) for row in rows])
 
 
-@router.post("/library-learning-sheets", response_model=LibraryLearningSheetItem)
+@router.post("/my-library/learning-sheets", response_model=LibraryLearningSheetItem)
 async def save_library_learning_sheet(
     request: Request,
     current_user=Depends(get_current_user),
@@ -146,7 +146,7 @@ async def save_library_learning_sheet(
     return _sheet_item(row)
 
 
-@router.get("/library-learning-sheets/{sheet_id}/file")
+@router.get("/my-library/learning-sheets/{sheet_id}/file")
 async def download_library_learning_sheet(
     sheet_id: str,
     request: Request,
@@ -180,7 +180,7 @@ async def download_library_learning_sheet(
     )
 
 
-@router.delete("/library-learning-sheets/{sheet_id}")
+@router.delete("/my-library/learning-sheets/{sheet_id}")
 async def delete_library_learning_sheet(
     sheet_id: str,
     request: Request,

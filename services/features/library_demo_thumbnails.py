@@ -31,7 +31,7 @@ def library_demo_thumbnail_key(user_id: int, diagram_id: str) -> str:
 
 def library_demo_thumbnail_path(diagram_id: str) -> str:
     """Same-origin URL the browser can show without COS credentials."""
-    return f"/api/auth/library-demo/thumbnails/{diagram_id}"
+    return f"/api/auth/demo/thumbnails/{diagram_id}"
 
 
 def png_is_acceptable(payload: bytes) -> bool:

@@ -65,7 +65,6 @@ export function isThinkingCoinOverviewView(
 export function resolveThinkingCoinAdminSubtab(
   value: string | null | undefined
 ): ThinkingCoinAdminSubtab {
-  if (value === 'wallets') return 'users'
   if (isThinkingCoinAdminSubtab(value)) return value
   return 'dashboard'
 }

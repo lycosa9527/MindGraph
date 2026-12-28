@@ -104,6 +104,8 @@ export interface User {
   schoolTierFeatures?: SchoolTierFeatures | null
   /** True when the school contract end date has passed (tier downgraded to trial) */
   subscriptionExpired?: boolean
+  /** True when the school SSO usage lock is on */
+  ssoLocked?: boolean
   /** Trial-teacher thinking coin wallet summary from /me */
   thinkingCoins?: ThinkingCoinsSummary
   /** Per-user daily LLM token budget from /me */
@@ -150,6 +152,7 @@ export interface BackendUser {
         school_tier?: string | null
         school_tier_features?: SchoolTierFeatures | null
         subscription_expired?: boolean
+        sso_locked?: boolean
         custom_llm_enabled?: boolean
         custom_llm_model?: string | null
       }

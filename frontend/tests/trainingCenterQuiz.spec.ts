@@ -72,7 +72,7 @@ describe('Lesson quiz', () => {
     expect(request).not.toHaveBeenCalled()
     state.lesson.video_complete = true
     await vi.waitFor(() => expect(root.textContent).toContain(prompt.stem))
-    expect(request.mock.calls[0][0]).toBe('/api/certification/center/lessons/first/quiz')
+    expect(request.mock.calls[0][0]).toBe('/api/certification/courses/lessons/first/quiz')
     expect(answered).toHaveBeenCalledWith(18)
     expect(root.querySelector('button')?.disabled).toBe(true)
     const first = root.querySelector('input')

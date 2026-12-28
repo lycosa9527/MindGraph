@@ -5,7 +5,11 @@
 import { ref } from 'vue'
 
 import { useNotifications } from '@/composables/core/useNotifications'
-import type { LibraryDemoThumbnail } from '@/composables/demo/libraryDemoApi'
+import {
+  DEMO_THUMBNAILS_PATH,
+  type LibraryDemoThumbnail,
+  demoThumbnailUrl,
+} from '@/composables/demo/libraryDemoApi'
 import { type SavedDiagram, useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { apiUpload } from '@/utils/apiClient'
 import { fetchDiagramSpecPngBlob } from '@/utils/showcaseDiagramThumbnail'
@@ -58,6 +62,8 @@ export function useDemoListThumbnails() {
   }
 
   async function uploadOne(diagram: SavedDiagram, token: number): Promise<boolean> {
+    const url = demoThumbnailUrl(diagram.id)
+    if (!url) return false
     const spec = await specFor(diagram.id)
     if (token !== job || !spec) return false
     const blob = await fetchDiagramSpecPngBlob(spec, diagram.diagram_type)
@@ -66,13 +72,13 @@ export function useDemoListThumbnails() {
     form.append('diagram_id', diagram.id)
     form.append('file', blob, 'thumbnail.png')
     try {
-      const response = await apiUpload('/api/auth/library-demo/thumbnails', form)
+      const response = await apiUpload(DEMO_THUMBNAILS_PATH, form)
       if (token !== job || !response.ok) return false
       const payload = (await response.json()) as { url?: unknown }
-      if (token !== job || typeof payload.url !== 'string' || !payload.url) return false
+      if (token !== job || payload.url !== url) return false
       thumbnails.value = {
         ...thumbnails.value,
-        [diagram.id]: { url: payload.url, updatedAt: diagram.updated_at },
+        [diagram.id]: { url, updatedAt: diagram.updated_at },
       }
       return true
     } catch {

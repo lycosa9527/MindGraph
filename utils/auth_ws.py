@@ -18,6 +18,7 @@ from fastapi import HTTPException, WebSocket
 from services.auth.bearer_token import extract_bearer_token_from_websocket
 from services.infrastructure.utils.log_user_context import bind_log_user
 from utils.auth.auth_resolution import load_user_from_jwt_session_token
+from utils.auth.org_sso_lock import raise_if_user_org_sso_locked
 from utils.auth.user_tokens import validate_user_token
 
 
@@ -57,10 +58,32 @@ async def authenticate_websocket_user(
                 return None, detail
             return None, "Invalid token"
         bind_log_user(user)
+        locked = await _websocket_sso_lock_reason(user)
+        if locked:
+            return None, locked
         return user, None
 
     user = await load_user_from_jwt_session_token(token)
     if user is not None:
         bind_log_user(user)
+        locked = await _websocket_sso_lock_reason(user)
+        if locked:
+            return None, locked
         return user, None
     return None, "Invalid token"
+
+
+async def _websocket_sso_lock_reason(user: object) -> str | None:
+    """Reject WebSocket use while the school SSO lock is on."""
+    try:
+        await raise_if_user_org_sso_locked(user)
+    except HTTPException as exc:
+        detail = exc.detail
+        if isinstance(detail, dict):
+            message = detail.get("message")
+            if isinstance(message, str) and message.strip():
+                return message
+        if isinstance(detail, str) and detail.strip():
+            return detail
+        return "School is locked"
+    return None

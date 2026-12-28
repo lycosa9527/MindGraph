@@ -53,7 +53,6 @@ from services.mindbot.infra.task_registry import register as register_background
 from services.mindbot.pipeline.callback_validate import (
     MindbotPipelineContext,
     hdr_for_cfg,
-    validate_callback_fast,
 )
 from services.mindbot.pipeline.context import DifyReplyContext
 from services.mindbot.pipeline.dify_paths import (
@@ -791,41 +790,6 @@ async def run_pipeline_background(ctx: MindbotPipelineContext) -> None:
                 "error_code": MindbotErrorCode.PIPELINE_INTERNAL_ERROR.value,
             },
         )
-
-
-async def process_dingtalk_callback(
-    *,
-    timestamp_header: Optional[str],
-    sign_header: Optional[str],
-    body: dict[str, Any],
-    resolved_config: Optional[OrganizationMindbotConfig] = None,
-    debug_route_label: Optional[str] = None,
-    debug_raw_body: Optional[bytes] = None,
-    debug_request_headers: Optional[dict[str, str]] = None,
-) -> tuple[int, dict[str, str]]:
-    """
-    Handle one DingTalk callback (full request scope: shared URL / tests).
-
-    Returns (http_status, response_headers including X-MindBot-Error-Code).
-    """
-    ok, early, ctx = await validate_callback_fast(
-        timestamp_header=timestamp_header,
-        sign_header=sign_header,
-        body=body,
-        resolved_config=resolved_config,
-        debug_route_label=debug_route_label,
-        debug_raw_body=debug_raw_body,
-        debug_request_headers=debug_request_headers,
-    )
-    if not ok:
-        if early is None:
-            logger.error("[MindBot] validate_callback_fast returned ok=False with None early — invariant violated")
-            return 500, mindbot_error_headers(MindbotErrorCode.PIPELINE_INTERNAL_ERROR)
-        return early[0], early[1]
-    if ctx is None:
-        logger.error("[MindBot] validate_callback_fast returned ok=True with ctx=None — invariant violated")
-        return 500, mindbot_error_headers(MindbotErrorCode.PIPELINE_INTERNAL_ERROR)
-    return await execute_mindbot_pipeline(ctx)
 
 
 def schedule_dingtalk_pipeline_background(ctx: MindbotPipelineContext) -> None:

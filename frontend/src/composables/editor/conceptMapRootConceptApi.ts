@@ -18,7 +18,7 @@ export async function generateRootConceptFromFocusQuestion(
   lang: string,
   signal?: AbortSignal
 ): Promise<RootConceptGenerateResult> {
-  const response = await authFetch('/api/concept_map/root_concept/generate', {
+  const response = await authFetch('/api/concept-maps/root_concept/generate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ question, language: lang }),
@@ -45,7 +45,7 @@ export async function streamRootConceptSuggestions(
   onWarning: (msg: string) => void,
   onError: (msg: string) => void
 ): Promise<void> {
-  const response = await authFetch('/api/concept_map/root_concept/suggestions/stream', {
+  const response = await authFetch('/api/concept-maps/root_concept/suggestions/stream', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({

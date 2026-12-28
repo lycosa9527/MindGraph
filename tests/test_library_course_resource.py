@@ -228,7 +228,8 @@ def test_anonymous_share_link_shows_login_gate(monkeypatch: pytest.MonkeyPatch) 
     assert response.status_code == 200
     assert "请登录后查看这份互动网页。" in response.text
     assert f"/auth?redirect=%2Fc%2F{token}" in response.text
-    assert "background:rgba(28,25,23,.8)" in response.text
+    assert "background:transparent" in response.text
+    assert "background:rgba(245,245,244,.5)" in response.text
     assert "toast-jump" in response.text
     assert "toast-ring-travel" in response.text
     assert "transform:translateY(-10px)" in response.text

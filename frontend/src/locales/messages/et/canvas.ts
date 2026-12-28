@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Valige kummagi külje jaoks ikooniallikas.',
   'canvas.import.invalidFile': 'Vigane graafikufail, palun valige MindGraphi eksporditud MG-fail või CmapToolsi CMAP-fail, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Kehtetu .mg-fail. Valige MindGraphist eksporditud graafikufail.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Pildifaili ei saa sõeluda, proovige uuesti',
   'canvas.import.cmapHeuristicSemantics': 'See CmapToolsi fail kasutab ühenduse seose tuletamiseks tekstijada regressiooni. Kontrollige seda lõuendil oleva originaalpildiga.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Tasakaalustatud või paremale kasvava paigutuse vahetamine',
   'canvas.ribbon.tip.save': 'Salvestage see mõttekaart ja salvestage ajalooline versioon',
   'canvas.ribbon.saveMenu': 'Salvesta valikud',
+  'canvas.ribbon.saveToLibrary': 'Salvestage tulemuste kogu',
+  'canvas.ribbon.saveToLibraryTip': 'Salvestage see pilt tulemuste teegi kausta',
   'canvas.ribbon.saveToFolder': 'Salvestage määratud kausta',
   'canvas.ribbon.saveToFolderEmpty': 'Kausta veel pole',
   'canvas.ribbon.saveToFolderNew': 'Looge uus kaust ja salvestage see',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Salvestage tulemuste kogu',
-  'canvas.ribbon.saveToLibraryTip': 'Salvestage see pilt tulemuste teegi kausta',
 } as const

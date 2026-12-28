@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Lütfen her bir taraf için bir simge kaynağı seçin.',
   'canvas.import.invalidFile': 'Geçersiz diyagram dosyası. MindGraph .mg, .cmap, .xmind, .mm veya .emmx seçin.',
   'canvas.import.invalidMgFile': 'Geçersiz .mg dosyası. Lütfen MindGraph\'tan dışa aktarılan bir grafik dosyası seçin.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Diyagram dosyası ayrıştırılamadı, lütfen tekrar deneyin',
   'canvas.import.cmapHeuristicSemantics': 'Bu CmapTools dosyası bağlantılar için metin sırası yedeklemesi kullandı — ilişkileri orijinal haritanızla doğrulayın.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Dengeli veya sağa doğru büyüyen düzeni değiştir',
   'canvas.ribbon.tip.save': 'Bu zihin haritasını kaydedin ve tarihsel bir versiyonunu kaydedin',
   'canvas.ribbon.saveMenu': 'Seçenekleri kaydet',
+  'canvas.ribbon.saveToLibrary': 'Sonuç kitaplığına kaydet',
+  'canvas.ribbon.saveToLibraryTip': 'Bu resmi sonuçlar kitaplığı klasörüne kaydedin',
   'canvas.ribbon.saveToFolder': 'Belirtilen klasöre kaydet',
   'canvas.ribbon.saveToFolderEmpty': 'Henüz klasör yok',
   'canvas.ribbon.saveToFolderNew': 'Yeni bir klasör oluşturun ve kaydedin',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Sonuç kitaplığına kaydet',
-  'canvas.ribbon.saveToLibraryTip': 'Bu resmi sonuçlar kitaplığı klasörüne kaydedin',
 } as const

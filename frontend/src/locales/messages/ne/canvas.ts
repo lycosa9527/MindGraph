@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'कृपया प्रत्येक पक्षको लागि आइकन स्रोत चयन गर्नुहोस्।',
   'canvas.import.invalidFile': 'अमान्य ग्राफ फाइल, कृपया MindGraph द्वारा निर्यात गरिएको MG फाइल वा CmapTools को CMAP फाइल चयन गर्नुहोस्।, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'अमान्य .mg फाइल। कृपया MindGraph बाट निर्यात गरिएको ग्राफ फाइल चयन गर्नुहोस्।',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'छवि फाइल पार्स गर्न असमर्थ, कृपया पुन: प्रयास गर्नुहोस्',
   'canvas.import.cmapHeuristicSemantics': 'यो CmapTools फाइलले जडान सम्बन्ध निकाल्न पाठ अनुक्रम प्रतिगमन प्रयोग गर्दछ। कृपया यसलाई क्यानभासमा रहेको मूल छवि विरुद्ध प्रमाणित गर्नुहोस्।',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'सन्तुलित वा दायाँ-बढ्दो लेआउट टगल गर्नुहोस्',
   'canvas.ribbon.tip.save': 'यो मन नक्सा बचत गर्नुहोस् र ऐतिहासिक संस्करण रेकर्ड गर्नुहोस्',
   'canvas.ribbon.saveMenu': 'विकल्पहरू बचत गर्नुहोस्',
+  'canvas.ribbon.saveToLibrary': 'परिणाम पुस्तकालयमा बचत गर्नुहोस्',
+  'canvas.ribbon.saveToLibraryTip': 'यो चित्रलाई नतिजा लाइब्रेरी फोल्डरमा बचत गर्नुहोस्',
   'canvas.ribbon.saveToFolder': 'निर्दिष्ट फोल्डरमा बचत गर्नुहोस्',
   'canvas.ribbon.saveToFolderEmpty': 'अहिलेसम्म कुनै फोल्डर छैन',
   'canvas.ribbon.saveToFolderNew': 'नयाँ फोल्डर सिर्जना गर्नुहोस् र यसलाई बचत गर्नुहोस्',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'परिणाम पुस्तकालयमा बचत गर्नुहोस्',
-  'canvas.ribbon.saveToLibraryTip': 'यो चित्रलाई नतिजा लाइब्रेरी फोल्डरमा बचत गर्नुहोस्',
 } as const

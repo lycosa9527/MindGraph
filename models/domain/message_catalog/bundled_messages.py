@@ -537,6 +537,11 @@ ERRORS = {
             "administratoru ilə əlaqə saxlayın."
         ),
     },
+    "organization_sso_locked": {
+        "zh": "该校尚未解锁。请联系管理员开通后再使用平台。",
+        "en": "This school is not unlocked yet. Contact the administrator to use the platform.",
+        "az": "Bu məktəb hələ açılmayıb. Platformadan istifadə üçün administratorla əlaqə saxlayın.",
+    },
     "sms_service_not_configured": {
         "zh": "短信服务未配置。请联系支持或使用基于密码的认证。",
         "en": ("SMS service is not configured. Please contact support or use password-based authentication instead."),

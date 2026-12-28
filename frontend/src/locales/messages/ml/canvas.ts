@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'ഓരോ വശത്തിനും ഒരു ഐക്കൺ ഉറവിടം തിരഞ്ഞെടുക്കുക.',
   'canvas.import.invalidFile': 'അസാധുവായ ഡയഗ്രം ഫയൽ. MindGraph .mg, .cmap, .xmind, .mm അല്ലെങ്കിൽ .emmx തിരഞ്ഞെടുക്കുക.',
   'canvas.import.invalidMgFile': 'അസാധുവായ .mg ഫയൽ. MindGraph-ൽ നിന്ന് കയറ്റുമതി ചെയ്ത ഒരു ഗ്രാഫ് ഫയൽ തിരഞ്ഞെടുക്കുക.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'ഇമേജ് ഫയൽ പാഴ്‌സ് ചെയ്യാൻ കഴിയുന്നില്ല, ദയവായി വീണ്ടും ശ്രമിക്കുക',
   'canvas.import.cmapHeuristicSemantics': 'ഈ CmapTools ഫയൽ, കണക്ഷൻ ബന്ധം കുറയ്ക്കുന്നതിന് ടെക്സ്റ്റ് സീക്വൻസ് റിഗ്രഷൻ ഉപയോഗിക്കുന്നു. ക്യാൻവാസിലെ യഥാർത്ഥ ചിത്രത്തിന് എതിരായി ഇത് പരിശോധിക്കുക.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'സമതുലിതമായ അല്ലെങ്കിൽ വലത്-വളരുന്ന ലേഔട്ട് ടോഗിൾ ചെയ്യുക',
   'canvas.ribbon.tip.save': 'ഈ മൈൻഡ് മാപ്പ് സംരക്ഷിച്ച് ഒരു ചരിത്ര പതിപ്പ് റെക്കോർഡ് ചെയ്യുക',
   'canvas.ribbon.saveMenu': 'ഓപ്ഷനുകൾ സംരക്ഷിക്കുക',
+  'canvas.ribbon.saveToLibrary': 'ഫല ലൈബ്രറിയിലേക്ക് സംരക്ഷിക്കുക',
+  'canvas.ribbon.saveToLibraryTip': 'ഫലങ്ങളുടെ ലൈബ്രറി ഫോൾഡറിലേക്ക് ഈ ചിത്രം സംരക്ഷിക്കുക',
   'canvas.ribbon.saveToFolder': 'നിർദ്ദിഷ്ട ഫോൾഡറിലേക്ക് സംരക്ഷിക്കുക',
   'canvas.ribbon.saveToFolderEmpty': 'ഇതുവരെ ഒരു ഫോൾഡറും ഇല്ല',
   'canvas.ribbon.saveToFolderNew': 'ഒരു പുതിയ ഫോൾഡർ സൃഷ്ടിച്ച് അത് സംരക്ഷിക്കുക',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'ഫല ലൈബ്രറിയിലേക്ക് സംരക്ഷിക്കുക',
-  'canvas.ribbon.saveToLibraryTip': 'ഫലങ്ങളുടെ ലൈബ്രറി ഫോൾഡറിലേക്ക് ഈ ചിത്രം സംരക്ഷിക്കുക',
 } as const

@@ -177,7 +177,7 @@
    * @returns {string}
    */
   function buildLibraryUrl(baseUrl) {
-    return `${resolveMindGraphBaseUrl(baseUrl)}/library`;
+    return `${resolveMindGraphBaseUrl(baseUrl)}/mindgraph`;
   }
 
   /**

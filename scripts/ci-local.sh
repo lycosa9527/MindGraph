@@ -152,7 +152,8 @@ run_backend() {
     tests/db/test_feature_transaction_boundaries.py tests/test_mindmate_export_classroom_jobs.py \
     tests/test_knowledge_document_transactions.py tests/test_doc_summary_storage_conflict.py \
     tests/test_vibeflow_publication_content.py tests/test_document_quota.py tests/test_document_filenames.py \
-    tests/test_package_readiness.py tests/test_knowledge_settings.py tests/test_knowledge_settings_api.py \
+    tests/test_package_readiness.py tests/test_knowledge_settings.py tests/test_endpoint_paths.py tests/db/test_persisted_endpoint_urls.py \
+    tests/test_markets_postgres.py \
     tests/test_doc_summary_session.py tests/test_doc_summary_storage.py tests/test_workshop_diagram_put.py \
     tests/test_chat_handoff_lifecycle.py tests/test_chat_handoff_ingest.py \
     tests/test_chat_handoff_api.py tests/test_chat_handoff_revoke.py \
@@ -419,6 +420,12 @@ run_frontend() {
   log "Typecheck (vue-tsc)"
   npm run check:types
 
+  log "Vitest (endpoint contracts)"
+  npx vitest run tests/endpointCutover.spec.ts tests/useCanvasSelectionReset.spec.ts tests/useKittyAgentConnection.spec.ts tests/mobileRouterRedirects.spec.ts tests/marketPagePay.spec.ts
+
+  log "Vitest (VOD browser compatibility and locale compilation)"
+  npx vitest run tests/vodSdkUuidCompat.spec.ts tests/workshopI18nLiteralAt.spec.ts
+
   log "Vitest (MindSchool)"
   npx vitest run tests/trainingCenter*.spec.ts tests/certification*.spec.ts tests/studioReports.spec.ts
 
@@ -508,12 +515,11 @@ run_frontend() {
     tests/trainingCourses.spec.ts tests/trainingCourseTitle.spec.ts \
     tests/trainingOverlayDrag.spec.ts \
     tests/presentationSpotlight.spec.ts tests/applyTrainingUiTarget.spec.ts \
-    tests/trainingUiLock.spec.ts tests/trainingDeckNav.spec.ts tests/deliverExportFile.spec.ts tests/schoolDiagramCard.spec.ts \
+    tests/trainingUiLock.spec.ts tests/trainingDeckNav.spec.ts tests/deliverExportFile.spec.ts \
     tests/trainingStageThumb.spec.ts tests/trainingBuilderStore.spec.ts \
     tests/trainingRoles.spec.ts tests/trainingTextBubbles.spec.ts \
     tests/trainingPlayControls.spec.ts tests/requiredTrainingGate.spec.ts tests/trainingFriendLine.spec.ts \
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
-    tests/mindmateWelcomeLayout.spec.ts \
     tests/mindmateHomeModeSwitch.spec.ts tests/recentHistory.spec.ts tests/sidebarNavIconMotion.spec.ts \
     tests/myResourceLibrary.spec.ts tests/libraryMembership.spec.ts tests/saveMindmateClipToLibrary.spec.ts tests/saveMindmateReplyToLibrary.spec.ts tests/mindmateSharePairs.spec.ts tests/mindmateHiddenMessages.spec.ts tests/myLibraryListTime.spec.ts tests/mindMateStoreConversationRoute.spec.ts tests/orgPrivatization.spec.ts tests/persistWorksheetLibrarySave.spec.ts tests/adminCapabilities.spec.ts tests/libraryCourseResources.spec.ts tests/courseResourceFolderPack.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
     tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \

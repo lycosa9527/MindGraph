@@ -45,7 +45,7 @@ export interface StudioReview {
 export type StudioAction = 'cover' | 'retry' | 'discard' | 'release'
 export const PART_SIZE = 4 * 1024 * 1024
 export const QUIZ_SIZE = 20
-const base = '/api/certification/center/studio'
+const base = '/api/certification/courses/studio'
 
 export function supportsStudio(course: CenterCourse): boolean {
   return (
@@ -63,7 +63,7 @@ export function fetchLessonAssets(
   courseId: string,
   signal: AbortSignal
 ): Promise<{ items: LessonAssets[] }> {
-  return apiRequestJson(`${base}/courses/${encodeURIComponent(courseId)}/assets`, { signal })
+  return apiRequestJson(`${base}/${encodeURIComponent(courseId)}/assets`, { signal })
 }
 
 export function previewPath(source: 'jobs' | 'lessons', id: string): string {
@@ -81,7 +81,7 @@ export function createStudioJob(
   size: number,
   requestId: string
 ): Promise<StudioJob> {
-  return apiRequestJson(`${base}/courses/${encodeURIComponent(courseId)}/jobs`, {
+  return apiRequestJson(`${base}/${encodeURIComponent(courseId)}/jobs`, {
     method: 'POST',
     body: JSON.stringify({ title, sort_order: order, size, request_id: requestId }),
     signal: AbortSignal.timeout(60000),

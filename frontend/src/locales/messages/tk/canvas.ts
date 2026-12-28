@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Her tarap üçin nyşan çeşmesini saýlaň.',
   'canvas.import.invalidFile': 'Nädogry grafik faýly, MindGraph tarapyndan eksport edilen MG faýlyny ýa-da CmapTools-yň CMAP faýlyny saýlaň, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Nädogry .mg faýly MindGraph-dan eksport edilen grafiki faýly saýlaň.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Surat faýlyny derňäp bolmaýar, gaýtadan synanyşyň',
   'canvas.import.cmapHeuristicSemantics': 'Bu CmapTools faýly, baglanyşyk gatnaşyklaryny kesgitlemek üçin tekst yzygiderliligi regressiýasyny ulanýar. Tuwaletdäki asyl surata garşy barlaň.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Deňagramly ýa-da sag ösýän tertibi üýtgediň',
   'canvas.ribbon.tip.save': 'Bu pikir kartasyny ýazdyryň we taryhy wersiýany ýazga alyň',
   'canvas.ribbon.saveMenu': 'Saýlawlary ýazdyryň',
+  'canvas.ribbon.saveToLibrary': 'Netijeler kitaphanasyna ýazdyryň',
+  'canvas.ribbon.saveToLibraryTip': 'Bu suraty netijeler kitaphanasynyň bukjasyna ýazdyryň',
   'canvas.ribbon.saveToFolder': 'Görkezilen bukja ýazdyryň',
   'canvas.ribbon.saveToFolderEmpty': 'Entek bukja ýok',
   'canvas.ribbon.saveToFolderNew': 'Täze bukja dörediň we ýazdyryň',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Netijeler kitaphanasyna ýazdyryň',
-  'canvas.ribbon.saveToLibraryTip': 'Bu suraty netijeler kitaphanasynyň bukjasyna ýazdyryň',
 } as const

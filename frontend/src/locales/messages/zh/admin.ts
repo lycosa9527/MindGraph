@@ -980,6 +980,9 @@ export default {
   'admin.schoolSso.hint':
     '把学校提供的授权地址、令牌地址、用户信息地址、Client ID 和 Client Secret 贴在这里。登录入口和回调地址由 slug 自动生成，发给学校登记。保存后即可登录，不必再改 .env。',
   'admin.schoolSso.enabled': '启用学校 SSO',
+  'admin.schoolSso.locked': 'SSO锁定',
+  'admin.schoolSso.lockedHint':
+    '开启后，该校成员仍可从学校平台跳转登录，但只能看到平台，不能使用。合同就绪后关闭锁定。',
   'admin.schoolSso.slug': 'Slug',
   'admin.schoolSso.slugPlaceholder': '例如 gxzh',
   'admin.schoolSso.slugHint': '小写字母开头，2–32 位字母、数字或连字符。雁南小学使用 gxzh。',

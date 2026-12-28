@@ -20,7 +20,7 @@ import os
 import time
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from starlette.middleware.gzip import GZipMiddleware
@@ -36,6 +36,7 @@ from services.auth.vpn_geo_enforcement import maybe_enforce_vpn_cn_geo_async
 from services.infrastructure.http.course_resource_middleware import course_resource_host_gate
 from services.infrastructure.http.db_restore_middleware import db_restore_gate_middleware
 from services.infrastructure.http.feature_gate import feature_flag_gate
+from services.infrastructure.http.sso_lock_middleware import school_sso_lock_middleware
 from services.infrastructure.security.abuseipdb_middleware import abuseipdb_middleware
 from services.infrastructure.utils.log_user_context import bind_log_user, reset_log_user
 from services.infrastructure.utils.spa_handler import (
@@ -72,6 +73,7 @@ from utils.auth.course_resource_host import (
     is_course_resource_host_header,
 )
 from utils.auth.mg_client import REQUEST_STATE_MG_CLIENT
+from utils.auth.org_sso_lock import is_org_sso_locked_http_exception
 from utils.auth.request_helpers import (
     CSRF_COOKIE_NAME,
     CSRF_HEADER_NAME,
@@ -192,14 +194,14 @@ def max_request_body_size_for_path(path: str) -> int:
         return WORKSHEET_DOCX_MAX_BODY_SIZE
     if path == "/api/training/assets/complete":
         return TRAINING_ASSET_MAX_BODY_SIZE
-    if path.startswith("/api/clip-lessons/") and path.endswith("/video"):
+    if path.startswith("/api/clip-teaching/") and path.endswith("/video"):
         return TRAINING_ASSET_MAX_BODY_SIZE
     if path == DIFY_FILES_UPLOAD_PATH:
         return DIFY_FILES_UPLOAD_MAX_BODY_SIZE
     if path == SEMINAR_BACKGROUND_UPLOAD_PATH:
         return SEMINAR_BACKGROUND_UPLOAD_MAX_BODY_SIZE
-    if path == "/api/library-course-resources" or (
-        path.startswith("/api/library-course-resources/") and path.endswith("/replace")
+    if path == "/api/my-library/course-resources" or (
+        path.startswith("/api/my-library/course-resources/") and path.endswith("/replace")
     ):
         return COURSE_RESOURCE_UPLOAD_MAX_BODY_SIZE
     if path.startswith("/api/knowledge-space/packages/") and path.endswith("/documents/upload"):
@@ -209,7 +211,7 @@ def max_request_body_size_for_path(path: str) -> int:
     showcase_paths = (
         path == "/api/showcase/posts"
         or path.startswith("/api/showcase/posts/")
-        or path == "/api/auth/admin/showcase/posts/proxy"
+        or path == "/api/showcase/admin/posts/proxy"
     )
     if showcase_paths:
         if cos_showcase_enabled():
@@ -228,14 +230,19 @@ _EMBEDDABLE_SHOWCASE_SUFFIXES = (".pdf", ".doc", ".docx")
 _STREAMING_STATIC_SUFFIXES = (".mp4", ".webm", ".mov", ".m4v", ".m4a")
 
 
+def _is_library_file(path: str) -> bool:
+    """Library files need byte ranges both before and after compression middleware."""
+    return (path.startswith("/api/library/documents/") and "/file" in path) or (
+        path.startswith("/api/my-library/learning-sheets/") and path.endswith("/file")
+    )
+
+
 def gzip_skips_path(path: str) -> bool:
     """True when gzip would break range-friendly PDF or media bodies."""
     lower = path.lower()
     if lower.endswith(_STREAMING_STATIC_SUFFIXES) or lower.endswith(".pdf"):
         return True
-    if path.startswith("/api/library/documents/") and "/file" in path:
-        return True
-    if path.startswith("/api/library-learning-sheets/") and path.endswith("/file"):
+    if _is_library_file(path):
         return True
     return "/background-files/" in lower and lower.endswith("/preview")
 
@@ -257,7 +264,7 @@ async def block_chat_static_uploads(request: Request, call_next):
     Block direct HTTP access to workshop chat uploads on disk.
 
     Chat attachments must be fetched via authenticated
-    ``/api/chat/attachments/{id}/download`` instead of world-readable
+    ``/api/workshop-chat/attachments/{id}/download`` instead of world-readable
     ``/static/chat/`` URLs.
     """
     if request.url.path.startswith("/static/chat/"):
@@ -355,7 +362,6 @@ async def csrf_protection(request: Request, call_next):
             "/api/auth/register",
             "/api/auth/tsec/exchange",
             "/api/frontend_log",
-            "/api/frontend_log_batch",
             "/api/mindbot",
             "/api/mcp",
             "/health",
@@ -692,9 +698,7 @@ async def ensure_pdf_range_support(request: Request, call_next):
     content_type = response.headers.get("Content-Type", "")
     path = request.url.path
 
-    learning_sheet_file = path.startswith("/api/library-learning-sheets/") and path.endswith("/file")
-    library_document_file = path.startswith("/api/library/documents/") and "/file" in path
-    if content_type == "application/pdf" or library_document_file or learning_sheet_file:
+    if content_type == "application/pdf" or _is_library_file(path):
         # Ensure Accept-Ranges is set for range request support
         if "Accept-Ranges" not in response.headers:
             response.headers["Accept-Ranges"] = "bytes"
@@ -729,7 +733,12 @@ async def auth_context_middleware(request: Request, call_next):
             return await call_next(request)
         finally:
             reset_rls_context(token)
-    user = await resolve_authenticated_user_optional(request)
+    try:
+        user = await resolve_authenticated_user_optional(request)
+    except HTTPException as exc:
+        if is_org_sso_locked_http_exception(exc):
+            return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+        raise
     log_user_token = None
     if user is not None:
         setattr(request.state, AUTH_CONTEXT_USER_ATTR, user)
@@ -825,7 +834,7 @@ async def log_requests(request: Request, call_next):
             request.url.path,
             response_time,
         )
-    elif "thinking_mode" in request.url.path and response_time > 10:
+    elif request.url.path.startswith("/api/thinking/") and response_time > 10:
         # LLM calls take 3-8s normally
         logger.warning(
             "Slow thinking mode: %s %s took %.3fs",
@@ -946,6 +955,7 @@ def setup_middleware(app: FastAPI):
     # Register geo before auth_context: Starlette runs last-added middleware first, so
     # auth_context resolves User/RLS, then vpn_cn_geo reuses request.state (see docstring).
     app.middleware("http")(vpn_cn_geo_middleware)
+    app.middleware("http")(school_sso_lock_middleware)
     app.middleware("http")(auth_context_middleware)
     # Last registered runs first: pause API/health before auth opens a DB session.
     app.middleware("http")(db_restore_gate_middleware)

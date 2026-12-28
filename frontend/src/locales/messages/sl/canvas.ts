@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Izberite vir ikon za vsako stran.',
   'canvas.import.invalidFile': 'Neveljavna datoteka z grafom, izberite datoteko MG, ki jo je izvozil MindGraph, ali datoteko CMAP orodja CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Neveljavna datoteka .mg. Izberite datoteko z grafom, izvoženo iz MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Slikovne datoteke ni mogoče razčleniti, poskusite znova',
   'canvas.import.cmapHeuristicSemantics': 'Ta datoteka CmapTools uporablja regresijo zaporedja besedila za izpeljavo razmerja povezave. Preverite glede na izvirno sliko na platnu.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Preklopi na uravnoteženo ali desno rastočo postavitev',
   'canvas.ribbon.tip.save': 'Shranite ta miselni zemljevid in posnemite zgodovinsko različico',
   'canvas.ribbon.saveMenu': 'Možnosti shranjevanja',
+  'canvas.ribbon.saveToLibrary': 'Shrani v knjižnico rezultatov',
+  'canvas.ribbon.saveToLibraryTip': 'Shranite to sliko v mapo knjižnice rezultatov',
   'canvas.ribbon.saveToFolder': 'Shrani v določeno mapo',
   'canvas.ribbon.saveToFolderEmpty': 'Še ni mape',
   'canvas.ribbon.saveToFolderNew': 'Ustvarite novo mapo in jo shranite',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Shrani v knjižnico rezultatov',
-  'canvas.ribbon.saveToLibraryTip': 'Shranite to sliko v mapo knjižnice rezultatov',
 } as const

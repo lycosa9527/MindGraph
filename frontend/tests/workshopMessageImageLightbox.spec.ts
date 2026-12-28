@@ -21,7 +21,7 @@ function clickOn(target: EventTarget): Event {
 
 describe('isWorkshopLightboxImage', () => {
   it('accepts library and attachment images', () => {
-    expect(isWorkshopLightboxImage(makeImg('/api/chat/attachments/9/download'))).toBe(true)
+    expect(isWorkshopLightboxImage(makeImg('/api/workshop-chat/attachments/9/download'))).toBe(true)
   })
 
   it('skips Course Builder role stickers', () => {
@@ -34,14 +34,20 @@ describe('isWorkshopLightboxImage', () => {
 describe('filenameFromWorkshopImage', () => {
   it('uses a human alt over mg:uuid', () => {
     expect(
-      filenameFromWorkshopImage(makeImg('/api/chat/attachments/9/download', '背影.png'), '图示')
+      filenameFromWorkshopImage(
+        makeImg('/api/workshop-chat/attachments/9/download', '背影.png'),
+        '图示'
+      )
     ).toBe('背影.png')
   })
 
   it('falls back for library mg:uuid alt', () => {
     const id = 'd1d7a7fc-eaa1-436d-abd2-2a7b1230c537'
     expect(
-      filenameFromWorkshopImage(makeImg('/api/chat/attachments/9/download', `mg:${id}`), '图示')
+      filenameFromWorkshopImage(
+        makeImg('/api/workshop-chat/attachments/9/download', `mg:${id}`),
+        '图示'
+      )
     ).toBe('图示')
   })
 
@@ -55,12 +61,12 @@ describe('filenameFromWorkshopImage', () => {
 describe('workshopImageLightboxFromClick', () => {
   it('opens a library diagram image and stops the link', () => {
     const img = makeImg(
-      '/api/chat/attachments/9/download',
+      '/api/workshop-chat/attachments/9/download',
       'mg:d1d7a7fc-eaa1-436d-abd2-2a7b1230c537'
     )
     const event = clickOn(img)
     const hit = workshopImageLightboxFromClick(event, '图示')
-    expect(hit).toEqual({ src: '/api/chat/attachments/9/download', filename: '图示' })
+    expect(hit).toEqual({ src: '/api/workshop-chat/attachments/9/download', filename: '图示' })
     expect(event.defaultPrevented).toBe(true)
   })
 

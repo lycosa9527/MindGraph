@@ -30,9 +30,9 @@ describe('workshop markdown fences', () => {
 
   it('keeps markdown images so library diagrams show in messages', () => {
     const html = renderRichMarkdownHtmlImpl(
-      '![mg:550e8400-e29b-41d4-a716-446655440000](/api/chat/attachments/3/download)'
+      '![mg:550e8400-e29b-41d4-a716-446655440000](/api/workshop-chat/attachments/3/download)'
     )
     expect(html).toContain('<img')
-    expect(html).toContain('/api/chat/attachments/3/download')
+    expect(html).toContain('/api/workshop-chat/attachments/3/download')
   })
 })

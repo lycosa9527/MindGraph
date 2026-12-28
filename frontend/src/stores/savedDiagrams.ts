@@ -658,7 +658,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
       return false
     }
     try {
-      const response = await authFetch(`/api/diagrams/${diagramId}/workshop/stop`, {
+      const response = await authFetch(`/api/diagrams/${diagramId}/canvas-collab/stop`, {
         method: 'POST',
       })
       if (!response.ok) {

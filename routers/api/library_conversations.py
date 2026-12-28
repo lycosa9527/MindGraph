@@ -39,7 +39,7 @@ def _clean_conversation_id(raw: str) -> str:
     return conversation_id
 
 
-@router.get("/mindmate/library/conversations")
+@router.get("/my-library/conversations")
 async def list_library_conversations(
     request: Request,
     current_user: User = Depends(get_current_user),
@@ -72,7 +72,7 @@ async def list_library_conversations(
     }
 
 
-@router.post("/mindmate/library/conversations/backfill")
+@router.post("/my-library/conversations/backfill")
 async def backfill_library_conversations(
     payload: LibraryConversationBackfillRequest,
     request: Request,
@@ -96,7 +96,7 @@ async def backfill_library_conversations(
     return {"ids": [str(row[0]) for row in rows if row[0]], "backfilled": True}
 
 
-@router.put("/mindmate/library/conversations/{conversation_id}")
+@router.put("/my-library/conversations/{conversation_id}")
 async def save_library_conversation(
     conversation_id: str,
     request: Request,

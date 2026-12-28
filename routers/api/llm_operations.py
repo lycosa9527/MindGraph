@@ -3,8 +3,6 @@ LLM Operations API Router
 ==========================
 
 API endpoints for LLM service operations:
-- /api/llm/metrics: Get performance metrics for LLM models
-- /api/llm/health: Health check for LLM service
 - /api/generate_multi_parallel: Parallel multi-LLM generation
 - /api/generate_multi_progressive: Progressive multi-LLM generation with SSE
 
@@ -20,16 +18,15 @@ from types import SimpleNamespace
 from typing import Any, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import StreamingResponse
 
 from agents.core.workflow import agent_graph_workflow_with_styles
-from models import GenerateRequest, LLMHealthResponse, Messages, get_request_language
+from models import GenerateRequest, Messages, get_request_language
 from models.domain.auth import User
 from services.diagram.generation_result_cache import load_or_generate_cached_result
-from services.llm import llm_service
 from services.monitoring.module_activity import schedule_module_activity
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS
-from utils.auth import get_current_user, get_current_user_or_api_key
+from utils.auth import get_current_user_or_api_key
 from utils.chinese_language_policy import (
     coerce_generation_language,
     coerce_secondary_language,
@@ -99,103 +96,6 @@ async def _cached_multi_model_workflow(
         )
 
     return await load_or_generate_cached_result(prepared, _generate)
-
-
-@router.get("/llm/metrics")
-async def get_llm_metrics(model: Optional[str] = None, _current_user: User = Depends(get_current_user)):
-    """
-    Get performance metrics for LLM models.
-
-    Requires authentication to prevent information leakage about system internals.
-
-    Query Parameters:
-        model (optional): Specific model name to get metrics for
-
-    Returns:
-        JSON with performance metrics including:
-        - Total requests
-        - Success/failure counts
-        - Response times (avg, min, max)
-        - Circuit breaker state
-        - Recent errors
-
-    Examples:
-        GET /api/llm/metrics - Get metrics for all models
-        GET /api/llm/metrics?model=qwen - Get metrics for specific model
-    """
-    try:
-        metrics = llm_service.get_performance_metrics(model)
-
-        return JSONResponse(
-            content={
-                "status": "success",
-                "metrics": metrics,
-                "timestamp": int(time.time()),
-            }
-        )
-
-    except BACKGROUND_INFRA_ERRORS as e:
-        logger.error("Error getting LLM metrics: %s", e, exc_info=True)
-        raise HTTPException(status_code=500, detail="Failed to retrieve metrics") from e
-
-
-@router.get("/llm/health", response_model=LLMHealthResponse)
-async def llm_health_check(_current_user: User = Depends(get_current_user)):
-    """
-    Health check for LLM service.
-
-    Requires authentication to prevent information leakage about system internals.
-
-    Returns:
-        JSON with service health status including:
-        - Available models
-        - Circuit breaker states
-        - Rate limiter status
-
-    HTTP Status Codes:
-        - 200 OK: All models healthy
-        - 503 Service Unavailable: Some models unhealthy (degraded state)
-        - 500 Internal Server Error: Health check itself failed
-
-    Example:
-        GET /api/llm/health
-    """
-    try:
-        health_data = await llm_service.health_check()
-
-        # Add circuit breaker states
-        metrics = llm_service.get_performance_metrics()
-        circuit_states = {model: data.get("circuit_state", "closed") for model, data in metrics.items()}
-
-        health_data["circuit_states"] = circuit_states
-
-        # Check if any models are unhealthy
-        available_models = health_data.get("available_models", [])
-        unhealthy_count = sum(
-            1 for model in available_models if model in health_data and health_data[model].get("status") != "healthy"
-        )
-
-        response_data = {
-            "status": "success",
-            "health": health_data,
-            "timestamp": int(time.time()),
-        }
-
-        # Return appropriate HTTP status code based on health
-        if unhealthy_count == 0:
-            status_code = 200  # All healthy
-        else:
-            status_code = 503  # Degraded (some unhealthy)
-            response_data["degraded"] = True
-            response_data["unhealthy_count"] = unhealthy_count
-            response_data["total_models"] = len(available_models)
-            response_data["healthy_count"] = len(available_models) - unhealthy_count
-
-        return JSONResponse(content=response_data, status_code=status_code)
-
-    except BACKGROUND_INFRA_ERRORS as e:
-        logger.error("LLM health check error: %s", e, exc_info=True)
-        raise HTTPException(status_code=500, detail="Health check failed") from e
 
 
 @router.post("/generate_multi_parallel")
@@ -396,7 +296,7 @@ async def generate_multi_progressive(
     Progressive parallel generation - send results as each LLM completes.
 
     Uses SSE (Server-Sent Events) to stream results progressively.
-    Same pattern as /ai_assistant/stream and /thinking_mode/stream.
+    Same pattern as /ai_assistant/stream.
 
     Returns:
         SSE stream with events:

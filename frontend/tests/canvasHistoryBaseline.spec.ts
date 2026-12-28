@@ -5,7 +5,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { applyCanvasHistoryNavigationSync } from '@/composables/canvasPage/applyCanvasHistoryNavigationSync'
 import { tryCollabGuardedUndo } from '@/composables/canvasPage/useCanvasCollabHistoryGuard'
 import { useDiagramStore } from '@/stores/diagram'
-import { useInlineRecommendationsStore } from '@/stores/inlineRecommendations'
 import { useLLMResultsStore } from '@/stores/llmResults'
 import { useMindMapSubgraphPreviewStore } from '@/stores/mindMapSubgraphPreview'
 
@@ -60,15 +59,12 @@ describe('canvas undo/redo baseline', () => {
     llmStore.addAbortController(controller)
     llmStore.startGeneration('sess-undo', 'mindmap')
 
-    const inlineRecStore = useInlineRecommendationsStore()
-    inlineRecStore.setStreamPhase('streaming')
     useMindMapSubgraphPreviewStore().beginGeneration('branch-1')
 
     applyCanvasHistoryNavigationSync()
 
     expect(aborted).toBe(true)
     expect(llmStore.isGenerating).toBe(false)
-    expect(inlineRecStore.streamPhase).toBe('idle')
     expect(useMindMapSubgraphPreviewStore().isGenerating).toBe(false)
   })
 })

@@ -72,18 +72,8 @@ def _run_flow(base: str, access_token: str) -> None:
         assert geo.status_code == 200, geo.text
         assert geo.json().get("type") == "FeatureCollection"
 
-        page = client.get("/dashboard", follow_redirects=False)
-        assert page.status_code in {301, 302, 307, 308}, page.text
-        assert "tab=settings" in page.headers.get("location", "")
-        assert "subtab=public_dashboard" in page.headers.get("location", "")
-
-        admin_page = client.get("/admin?tab=settings&subtab=public_dashboard")
+        admin_page = client.get("/admin?tab=settings&subtab=public_dashboard", follow_redirects=False)
         assert admin_page.status_code == 200, admin_page.text
-
-        for path in ("/dashboard/login", "/pub-dash"):
-            legacy = client.get(path, follow_redirects=False)
-            assert legacy.status_code in {301, 302, 307, 308}, f"{path} -> {legacy.status_code}"
-            assert "subtab=public_dashboard" in legacy.headers.get("location", "")
 
         with client.stream("GET", "/api/public/activity-stream", timeout=20.0) as stream:
             assert stream.status_code == 200

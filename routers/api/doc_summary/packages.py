@@ -21,7 +21,6 @@ from models.domain.knowledge_space import DocumentBatch
 from models.requests.requests_knowledge_space import (
     PackageCreateRequest,
     PackageIngestTextRequest,
-    PackageIngestWebRequest,
     PackageIngestWebUrlRequest,
     PackageUpdateRequest,
 )
@@ -142,25 +141,6 @@ async def ingest_text(
     """Paste text into a Document Summary package."""
     await _require_doc_summary_package(package_id, current_user, db)
     return await ks_packages.ingest_text(
-        package_id,
-        request,
-        http_request,
-        current_user,
-        db,
-    )
-
-
-@router.post("/packages/{package_id}/documents/ingest-web")
-async def ingest_web(
-    package_id: int,
-    request: PackageIngestWebRequest,
-    http_request: Request,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
-):
-    """Ingest a web snapshot body into a Document Summary package."""
-    await _require_doc_summary_package(package_id, current_user, db)
-    return await ks_packages.ingest_web(
         package_id,
         request,
         http_request,

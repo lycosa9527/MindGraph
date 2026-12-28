@@ -169,5 +169,5 @@ async def _canvas_translate_session(websocket: WebSocket, user: object) -> None:
             request_type="canvas_live_translate",
             model_alias="qwen3-livetranslate-flash-realtime",
             started_at=started_at,
-            endpoint_path="/ws/canvas-translate",
+            endpoint_path="/api/ws/canvas-translate",
         )

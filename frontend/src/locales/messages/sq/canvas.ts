@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Ju lutemi zgjidhni një burim ikonë për secilën anë.',
   'canvas.import.invalidFile': 'Skedar diagrami i pavlefshëm. Zgjidhni MindGraph .mg, .cmap, .xmind, .mm ose .emmx.',
   'canvas.import.invalidMgFile': 'Skedar .mg i pavlefshëm. Ju lutemi zgjidhni një skedar grafiku të eksportuar nga MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Analiza e skedarit të diagramit dështoi, ju lutemi provoni përsëri',
   'canvas.import.cmapHeuristicSemantics': 'Ky skedar CmapTools përdori renditjen e tekstit si rezervë për lidhjet—verifikoni marrëdhëniet me hartën tuaj origjinale.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Ndrysho paraqitjen e balancuar ose me rritje djathtas',
   'canvas.ribbon.tip.save': 'Ruani këtë hartë mendore dhe regjistroni një version historik',
   'canvas.ribbon.saveMenu': 'Ruaj opsionet',
+  'canvas.ribbon.saveToLibrary': 'Ruaje në bibliotekën e rezultateve',
+  'canvas.ribbon.saveToLibraryTip': 'Ruaje këtë fotografi në dosjen e bibliotekës së rezultateve',
   'canvas.ribbon.saveToFolder': 'Ruaje në dosjen e specifikuar',
   'canvas.ribbon.saveToFolderEmpty': 'Ende nuk ka dosje',
   'canvas.ribbon.saveToFolderNew': 'Krijoni një dosje të re dhe ruani atë',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Ruaje në bibliotekën e rezultateve',
-  'canvas.ribbon.saveToLibraryTip': 'Ruaje këtë fotografi në dosjen e bibliotekës së rezultateve',
 } as const

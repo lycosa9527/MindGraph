@@ -96,7 +96,7 @@ Configure in external consoles (DingTalk requires **exact** URL match):
 ## Security
 
 - Redis OAuth `state` — 10 minute TTL, one-time use (matches WeChat `code` lifetime).
-- Anonymous WeChat/DingTalk login callbacks bind `system_bootstrap` RLS (same as `/login`) so `resolve_login_user` can load the bound `users` row. Without it, deny-default RLS finds the link then returns `oauth_not_linked` (`user missing`).
+- Anonymous WeChat/DingTalk login callbacks bind `system_bootstrap` RLS (same as `/api/auth/login`) so `resolve_login_user` can load the bound `users` row. Without it, deny-default RLS finds the link then returns `oauth_not_linked` (`user missing`).
 - DingTalk `authCode` — exchange immediately on receipt; no retry queue.
 - When `dingtalk_corp_id` is set, validate `corpId` from the token response (`oauth_corp_mismatch` on mismatch).
 - Production guard warns when OAuth is enabled without HTTPS `EXTERNAL_BASE_URL`.

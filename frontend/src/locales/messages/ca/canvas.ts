@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Seleccioneu una font d\'icones per a cada costat.',
   'canvas.import.invalidFile': 'Fitxer gràfic no vàlid, seleccioneu el fitxer MG exportat per MindGraph o el fitxer CMAP de CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Fitxer .mg no vàlid. Seleccioneu un fitxer gràfic exportat des de MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'No es pot analitzar el fitxer d\'imatge, torneu-ho a provar',
   'canvas.import.cmapHeuristicSemantics': 'Aquest fitxer CmapTools utilitza la regressió de la seqüència de text per deduir la relació de connexió. Si us plau, verifiqueu-ho amb la imatge original del llenç.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Canvia el disseny equilibrat o de creixement a la dreta',
   'canvas.ribbon.tip.save': 'Deseu aquest mapa mental i enregistreu una versió històrica',
   'canvas.ribbon.saveMenu': 'Desa opcions',
+  'canvas.ribbon.saveToLibrary': 'Desa a la biblioteca de resultats',
+  'canvas.ribbon.saveToLibraryTip': 'Desa aquesta imatge a la carpeta de la biblioteca de resultats',
   'canvas.ribbon.saveToFolder': 'Desa a la carpeta especificada',
   'canvas.ribbon.saveToFolderEmpty': 'Encara no hi ha cap carpeta',
   'canvas.ribbon.saveToFolderNew': 'Creeu una carpeta nova i deseu-la',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Desa a la biblioteca de resultats',
-  'canvas.ribbon.saveToLibraryTip': 'Desa aquesta imatge a la carpeta de la biblioteca de resultats',
 } as const

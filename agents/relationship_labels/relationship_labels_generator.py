@@ -335,7 +335,7 @@ class RelationshipLabelsGenerator:
             organization_id=organization_id,
             request_type="relationship_labels",
             diagram_type="concept_map",
-            endpoint_path=endpoint_path or "/thinking_mode/relationship_labels/start",
+            endpoint_path=endpoint_path or "/api/thinking/relationship_labels/start",
             session_id=session_id,
         ):
             async for evt in self._process_stream_chunk(chunk, session_id, state):

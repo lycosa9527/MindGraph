@@ -1,16 +1,10 @@
 /**
  * Stash canvas-only Kitty voice actions while the user is on `/m/kitty`.
  */
-export type KittyPendingCanvasAction =
-  | {
-      kind: 'inline_recommendations'
-      nodeId?: string
-      nodeIndex?: number
-    }
-  | {
-      kind: 'add_node_with_recommendations'
-      text?: string
-    }
+export type KittyPendingCanvasAction = {
+  kind: 'add_node_with_recommendations'
+  text?: string
+}
 
 const KITTY_PENDING_CANVAS_ACTION_KEY = 'mindgraph:kitty_pending_canvas_action'
 const KITTY_PENDING_DESKTOP_EXPLAIN_KEY = 'mindgraph:kitty_pending_desktop_explain'
@@ -33,10 +27,7 @@ export function consumeKittyPendingCanvasAction(): KittyPendingCanvasAction | nu
   sessionStorage.removeItem(KITTY_PENDING_CANVAS_ACTION_KEY)
   try {
     const parsed = JSON.parse(raw) as KittyPendingCanvasAction
-    if (
-      parsed.kind === 'inline_recommendations' ||
-      parsed.kind === 'add_node_with_recommendations'
-    ) {
+    if (parsed.kind === 'add_node_with_recommendations') {
       return parsed
     }
     return null

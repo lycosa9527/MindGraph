@@ -33,7 +33,7 @@ never start learner sessions. The course cover substitutes for missing thumbnail
 处理任务 (`?view=media&section=jobs`) shows this deployment's jobs by course and
 stage. Selecting a job opens the corresponding course. These views share an upload
 queue in the same browser tab.
-学习数据 (`?view=reports`, author-only `GET /api/certification/center/studio/reports`)
+学习数据 (`?view=reports`, author-only `GET /api/certification/courses/studio/reports`)
 counts participants with credited viewing in this environment, excluding authors.
 It reports aggregate completions against current published requirements, not
 enrollment or historical cohort data.
@@ -75,7 +75,7 @@ libmp3lame, free temporary disk for the MP4 and HLS, and DashScope credentials
 (`DASHSCOPE_API_KEY` or `QWEN_API_KEY`). ASR uses `DASHSCOPE_ASR_FILETRANS_MODEL`
 and a one-hour signed URL for temporary audio. Qwen uses `QWEN_MODEL_GENERATION`.
 Processing can incur provider charges. Allow 5 MiB request bodies for the 4 MiB
-multipart chunks. Keep the entire `/api/certification/center/studio/` private
+multipart chunks. Keep the entire `/api/certification/courses/studio/` private
 and uncached, including preview media and answer keys.
 
 `MINDSCHOOL_STUDIO_WORKERS` sets parallel slots per main server worker (default
@@ -156,7 +156,7 @@ grant learner access. Only a validated, conditional catalog write can do that.
   who reaches the end by jumping still needs 95% unique coverage. 素养评测
   groups published quizzes by course and resumes the same attempt as the player.
   The separate certificate exam retains its own pass mark and timer.
-- `POST /api/certification/center/lessons/{lesson_id}/quiz` with no body starts
+- `POST /api/certification/courses/lessons/{lesson_id}/quiz` with no body starts
   or resumes a quiz. The response contains one question, four shuffled choices,
   a single-use token and the current index. Send `{ "token": "...", "choice": 0 }`
   with a zero-based displayed position to save one answer. After a lost response,
@@ -200,8 +200,7 @@ grant learner access. Only a validated, conditional catalog write can do that.
   destinations: 评测管理 (`/certification/manage`) and 证书管理
   (`/certification/certificate/manage`). Each editor keeps its own URL
   and unsaved-edit guard. Only superadmins can manage the question bank, exam
-  blueprint, certificate settings and issued credentials. The old
-  `/certification/library` link redirects to 评测管理. The API checks these
+  blueprint, certificate settings and issued credentials. The API checks these
   permissions independently. Deploy the UI and API together.
 - A passing assessment issues a verifiable number. The completion PDF also
   requires every currently published lesson to be complete, with at least one
@@ -217,7 +216,7 @@ grant learner access. Only a validated, conditional catalog write can do that.
   template at issuance, not on first download. The course requirement and
   credited hours are still evaluated at download time.
 - 证书管理 offers classic gold, geometric blue and jade landscape designs.
-  `POST /api/certification/center/certificate/preview?output=jpeg` (or `pdf`)
+  `POST /api/certification/courses/certificate/preview?output=jpeg` (or `pdf`)
   renders an unsaved, marked sample with fictional data, without allocating
   a number. A prefix such as `MS-2026` replaces `MG-T` for future numbers.
 - Preview and sample PDF QR codes open `/certificate/sample`, which explains
@@ -271,7 +270,7 @@ MP4 and fallback HLS intact. All servers reading this bucket see the new levels.
 
 ## Production rollout
 
-- Serve the player and `/api/certification/center/` from the same HTTPS origin.
+- Serve the player and `/api/certification/courses/` from the same HTTPS origin.
   Keep these responses out of proxy and service-worker caches. Preserve the
   Fetch Metadata headers. Enforce request-size limits at the ingress, including
   enough multipart overhead for a 2 MiB cover. New covers are decoded and

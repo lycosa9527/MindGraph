@@ -158,6 +158,7 @@ export function normalizeAuthUser(source: BackendUser | User): User {
   const subscriptionExpired = orgIsObject
     ? org.subscription_expired === true
     : raw.subscriptionExpired === true
+  const ssoLocked = orgIsObject ? org.sso_locked === true : raw.ssoLocked === true
   const customLlmEnabled = orgIsObject
     ? org.custom_llm_enabled === true
     : raw.customLlmEnabled === true
@@ -263,6 +264,7 @@ export function normalizeAuthUser(source: BackendUser | User): User {
     schoolTier: schoolTier ?? null,
     schoolTierFeatures: schoolTierFeatures ?? null,
     subscriptionExpired: subscriptionExpired ?? false,
+    ssoLocked: ssoLocked ?? false,
     thinkingCoins: resolveThinkingCoins(raw),
     dailyTokens: resolveDailyTokens(raw),
     customLlmEnabled,

@@ -24,7 +24,7 @@ Unpacked HTML, CSS, JS, and assets count toward the school's 资源空间. The t
 - WorkBuddy: `save_course_resource` writes the same library row as 上传. The returned `share_url` is the 复制链接. `share_expire` and `share_max_viewers` use the same presets as that dialog. `share_course_resource` keeps the remaining expiry and viewer cap unless those fields are passed. `open_url` only opens the page in the WorkBuddy browser. For an interactive diagram instead of a PNG, WorkBuddy copies the canvas-only teacher handout, replaces the boot spec, and saves the page.
 - New uploads start with a 1-day share expiry. Copy link opens a modal for expiry and a unique-viewer cap. Expiry is 1 day, 7 days, 30 days, or never. Copying without changing those controls keeps the remaining expiry. The viewer cap defaults to no limit. The viewer cap counts signed-in accounts other than the owner
 - Open: any signed-in MindGraph account that has the link, until the link expires or the viewer cap is full
-- Unsigned visitors see a full-page gate with an 80% overlay and a toast that stays until they sign in. The toast jumps and a highlight travels around its border. Copy follows the `mg_ui_language` cookie from the app, and defaults to Simplified Chinese. Login returns to `/c/{token}`, then the same handoff
+- Unsigned visitors see a full-page gate with a transparent page background, a light 50% overlay, and a toast that stays until they sign in. The toast jumps and a highlight travels around its border. Copy follows the `mg_ui_language` cookie from the app, and defaults to Simplified Chinese. Login returns to `/c/{token}`, then the same handoff
 - An expired link or a full viewer cap shows the same gate with a matching toast
 - The course-host cookie `mg_course` is not the MindGraph `access_token`
 - Opening `/c/{token}` checks expiry and the viewer cap. The unique viewer is recorded when the course host first serves a file for that account
@@ -37,7 +37,7 @@ Unpacked HTML, CSS, JS, and assets count toward the school's 资源空间. The t
 - MindGraph logout revokes the course-host session
 - The COS bucket stays private. The course host streams each file. Browsers do not need a public COS URL
 
-`FEATURE_AI_COURSE_RESOURCE` defaults off. The library tab, `/api/library-course-resources`, and `/c/{token}` stay hidden until it is on.
+`FEATURE_AI_COURSE_RESOURCE` defaults off. The library tab, `/api/my-library/course-resources`, and `/c/{token}` stay hidden until it is on.
 
 ## Operator notes
 

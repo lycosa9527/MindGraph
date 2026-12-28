@@ -5,8 +5,8 @@ import { buildDiagramData } from '@/composables/aiBrainstorm/diagramDataBuilder'
 
 describe('AI brainstorm payload for every diagram', () => {
   it('posts to the renamed brainstorm routes', () => {
-    expect(AI_BRAINSTORM_START).toBe('/thinking_mode/ai_brainstorm/start')
-    expect(AI_BRAINSTORM_NEXT).toBe('/thinking_mode/ai_brainstorm/next_batch')
+    expect(AI_BRAINSTORM_START).toBe('/api/thinking/ai_brainstorm/start')
+    expect(AI_BRAINSTORM_NEXT).toBe('/api/thinking/ai_brainstorm/next_batch')
   })
 
   it('builds the center field each diagram type sends to start', () => {

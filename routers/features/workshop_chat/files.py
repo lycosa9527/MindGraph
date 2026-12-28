@@ -75,7 +75,7 @@ async def embed_library_diagram_png(
     """Render a library diagram to PNG, store it on COS, return a download URL.
 
     Compose inserts markdown only. Message viewers load
-    ``/api/chat/attachments/{id}/download``, which 302s to COS.
+    ``/api/workshop-chat/attachments/{id}/download``, which 302s to COS.
     """
     identifier = get_rate_limit_identifier(current_user, request)
     await check_endpoint_rate_limit(

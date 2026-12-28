@@ -118,7 +118,7 @@ class BaseBrainstormGenerator(ABC):
             center_topic: Center node text from diagram
             educational_context: Educational context (grade, subject, etc.)
             nodes_per_llm: Nodes to request from each LLM (default: 15)
-            endpoint_path: API endpoint path for token tracking (e.g., '/thinking_mode/ai_brainstorm/start')
+            endpoint_path: API endpoint path for token tracking (e.g., '/api/thinking/ai_brainstorm/start')
 
         Yields:
             Dict events:
@@ -204,7 +204,7 @@ class BaseBrainstormGenerator(ABC):
             organization_id=organization_id,
             request_type="ai_brainstorm",
             diagram_type=diagram_type,
-            endpoint_path=endpoint_path or "/thinking_mode/ai_brainstorm/start",
+            endpoint_path=endpoint_path or "/api/thinking/ai_brainstorm/start",
             session_id=session_id,
             # Node palette generates concept labels from a topic, not answers against
             # the user's knowledge base. Skip knowledge enhancement on every palette click.

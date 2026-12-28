@@ -107,16 +107,16 @@ def test_important_member_actions_are_classified() -> None:
     assert classify_member_activity("DELETE", "/api/diagrams/map-1") == "diagram.delete"
     assert classify_member_activity("PUT", "/api/diagrams/map-1/shares") == "diagram.share"
     assert classify_member_activity("POST", "/api/showcase/posts") == "showcase.submit"
-    assert classify_member_activity("POST", "/api/showcase/posts/post-1/delete") == "showcase.delete"
+    assert classify_member_activity("DELETE", "/api/showcase/posts/post-1") == "showcase.delete"
     assert classify_member_activity("DELETE", "/api/knowledge-space/documents/4") == "knowledge.delete"
-    assert classify_member_activity("POST", "/api/knowledge-space/documents/batch-upload") == "knowledge.upload"
+    assert classify_member_activity("POST", "/api/knowledge-space/packages/3/documents/upload") == "knowledge.upload"
     assert (
         classify_member_activity("POST", "/api/learning-space/teacher/students/9/reset-password")
         == "learning_space.teacher_password_reset"
     )
     assert classify_member_activity("POST", "/api/markets/orders") == "billing.order"
     assert classify_member_activity("DELETE", "/api/training/courses/course-1") == "course.delete"
-    assert classify_member_activity("POST", "/api/chat/channels/3/invite") == "chat.channel_invite"
+    assert classify_member_activity("POST", "/api/workshop-chat/channels/3/invite") == "chat.channel_invite"
 
 
 def test_everyday_member_use_is_not_classified() -> None:
@@ -125,8 +125,8 @@ def test_everyday_member_use_is_not_classified() -> None:
     assert classify_member_activity("PUT", "/api/diagrams/map-1") is None
     assert classify_member_activity("POST", "/api/diagrams/map-1/pin") is None
     assert classify_member_activity("DELETE", "/api/diagrams/map-1/snapshots/2") is None
-    assert classify_member_activity("POST", "/api/chat/channels/3/messages") is None
-    assert classify_member_activity("POST", "/api/chat/channels/initialize") is None
+    assert classify_member_activity("POST", "/api/workshop-chat/channels/3/messages") is None
+    assert classify_member_activity("POST", "/api/workshop-chat/channels/initialize") is None
     assert classify_member_activity("POST", "/api/showcase/posts/post-1/like") is None
     assert classify_member_activity("POST", "/api/library/documents/4/bookmarks") is None
     assert classify_member_activity("POST", "/api/learning-space/student/assignments/1/submit") is None

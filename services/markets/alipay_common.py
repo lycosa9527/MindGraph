@@ -16,6 +16,7 @@ from urllib.parse import urlencode
 
 from services.markets.alipay_settings import AlipayEnvConfig
 
+UPGRADE_RETURN_PATH = "/thinking-coins/upgrade"
 PAGE_PAY_PRODUCT_CODE = "FAST_INSTANT_TRADE_PAY"
 PAGE_PAY_SUBJECT_MAX = 256
 _PAGE_PAY_SUBJECT_FORBIDDEN = ("/", "=", "&")
@@ -33,7 +34,7 @@ def markets_return_url(
     external_base: str,
     *,
     order_id: int | None = None,
-    return_path: str = "/template",
+    return_path: str = UPGRADE_RETURN_PATH,
     extra_query: Optional[Mapping[str, str]] = None,
 ) -> str | None:
     """Browser return after page pay. Payment result still comes from notify/query."""

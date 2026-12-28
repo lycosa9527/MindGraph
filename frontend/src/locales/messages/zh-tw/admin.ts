@@ -979,6 +979,9 @@ export default {
   'admin.schoolSso.hint':
     '把學校提供的授權地址、令牌地址、用戶信息地址、Client ID 和 Client Secret 貼在這裡。登錄入口和回調地址由 slug 自動生成，發給學校登記。保存後即可登錄，不必再改 .env。',
   'admin.schoolSso.enabled': '啟用學校 SSO',
+  'admin.schoolSso.locked': 'SSO鎖定',
+  'admin.schoolSso.lockedHint':
+    '開啟後，該校成員仍可從學校平臺跳轉登錄，但只能看到平臺，不能使用。合同就緒後關閉鎖定。',
   'admin.schoolSso.slug': 'Slug',
   'admin.schoolSso.slugPlaceholder': '例如 gxzh',
   'admin.schoolSso.slugHint': '小寫字母開頭，2–32 位字母、數字或連字符。雁南小學使用 gxzh。',

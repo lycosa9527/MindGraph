@@ -74,13 +74,6 @@ export interface IngestTextPayload {
   language?: string
 }
 
-export interface IngestWebPayload {
-  page_content: string
-  page_url?: string
-  page_title?: string
-  language?: string
-}
-
 export interface IngestWebUrlPayload {
   page_url: string
   language?: string
@@ -275,17 +268,6 @@ export function useFileCenterMutations(options?: { apiMode?: FileCenterApiMode }
       notify.error(mutationErrorMessage(error, t('fileCenter.ingestFailed'))),
   })
 
-  const ingestWeb = useMutation({
-    mutationFn: (vars: { packageId: number; payload: IngestWebPayload }) =>
-      apiRequestJson<KnowledgeDocument>(`${packagesBase}/${vars.packageId}/documents/ingest-web`, {
-        method: 'POST',
-        body: JSON.stringify(vars.payload),
-      }),
-    onSuccess: (_data, vars) => invalidatePackage(vars.packageId),
-    onError: (error: Error) =>
-      notify.error(mutationErrorMessage(error, t('fileCenter.ingestFailed'))),
-  })
-
   const ingestWebUrl = useMutation({
     mutationFn: (vars: { packageId: number; payload: IngestWebUrlPayload }) =>
       apiRequestJson<KnowledgeDocument>(
@@ -322,7 +304,6 @@ export function useFileCenterMutations(options?: { apiMode?: FileCenterApiMode }
     deletePackage,
     uploadFile,
     ingestText,
-    ingestWeb,
     ingestWebUrl,
     deleteSource,
     startProcessing,

@@ -43,7 +43,7 @@ export async function validateFocusQuestionParallel(
     out[m] = { ...empty(), loading: true }
   }
 
-  const response = await authFetch('/api/concept_map/focus_question_review/validate', {
+  const response = await authFetch('/api/concept-maps/focus_question_review/validate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ question, language: lang }),
@@ -96,7 +96,7 @@ export async function streamFocusSuggestions(
   onWarning: (msg: string) => void,
   onError: (msg: string) => void
 ): Promise<void> {
-  const response = await authFetch('/api/concept_map/focus_question_review/suggestions/stream', {
+  const response = await authFetch('/api/concept-maps/focus_question_review/suggestions/stream', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({

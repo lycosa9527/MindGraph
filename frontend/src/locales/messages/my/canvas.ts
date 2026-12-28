@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'ဘေးတစ်ဖက်စီအတွက် အိုင်ကွန်အရင်းအမြစ်တစ်ခုကို ရွေးပါ။',
   'canvas.import.invalidFile': 'မမှန်ကန်သော ပုံကြမ်းဖိုင်။ MindGraph .mg၊ .cmap၊ .xmind၊ .mm သို့မဟုတ် .emmx ကို ရွေးပါ။',
   'canvas.import.invalidMgFile': '.mg ဖိုင် မမှန်ကန်ပါ။ MindGraph မှ ထုတ်ယူထားသော ဂရပ်ဖိုင်ကို ရွေးပါ။',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'ပုံဖိုင်ကို ခွဲခြမ်းစိတ်ဖြာ၍မရပါ၊ ကျေးဇူးပြု၍ ထပ်စမ်းကြည့်ပါ။',
   'canvas.import.cmapHeuristicSemantics': 'ဤ CmapTools ဖိုင်သည် ချိတ်ဆက်မှု ဆက်နွယ်မှုကို ဖြတ်တောက်ရန် စာသား sequence ဆုတ်ယုတ်မှုကို အသုံးပြုသည်။ ကျေးဇူးပြု၍ ကင်းဗတ်စ်ပေါ်ရှိ မူရင်းပုံနှင့် ဆန့်ကျင်၍ အတည်ပြုပါ။',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'ဟန်ချက်ညီသော သို့မဟုတ် ညာဘက်ကြီးထွားနေသော အပြင်အဆင်ကို ပြောင်းပါ။',
   'canvas.ribbon.tip.save': 'ဤစိတ်မြေပုံကို သိမ်းဆည်းပြီး သမိုင်းဝင်ဗားရှင်းကို မှတ်တမ်းတင်ပါ။',
   'canvas.ribbon.saveMenu': 'ရွေးချယ်စရာများကို သိမ်းဆည်းပါ။',
+  'canvas.ribbon.saveToLibrary': 'ရလဒ်များကို ဒစ်ဂျစ်တိုက်တွင် သိမ်းဆည်းပါ။',
+  'canvas.ribbon.saveToLibraryTip': 'ဤပုံကို ရလဒ်ဒစ်ဂျစ်တိုက်ဖိုင်တွဲတွင် သိမ်းဆည်းပါ။',
   'canvas.ribbon.saveToFolder': 'သတ်မှတ်ထားသောဖိုင်တွဲသို့ သိမ်းဆည်းပါ။',
   'canvas.ribbon.saveToFolderEmpty': 'ဖိုင်တွဲမရှိသေးပါ။',
   'canvas.ribbon.saveToFolderNew': 'ဖိုင်တွဲအသစ်တစ်ခုဖန်တီးပြီး ၎င်းကိုသိမ်းဆည်းပါ။',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'ရလဒ်များကို ဒစ်ဂျစ်တိုက်တွင် သိမ်းဆည်းပါ။',
-  'canvas.ribbon.saveToLibraryTip': 'ဤပုံကို ရလဒ်ဒစ်ဂျစ်တိုက်ဖိုင်တွဲတွင် သိမ်းဆည်းပါ။',
 } as const

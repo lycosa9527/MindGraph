@@ -31,7 +31,7 @@ let workshopChatSession: WorkshopChatSession | null = null
 function buildWsUrl(): string {
   const proto = window.location.protocol === 'https:' ? 'wss' : 'ws'
   const host = window.location.host
-  return `${proto}://${host}/api/ws/chat`
+  return `${proto}://${host}/api/ws/workshop-chat`
 }
 
 function createWorkshopChatSession() {

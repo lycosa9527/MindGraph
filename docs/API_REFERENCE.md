@@ -73,11 +73,9 @@ Generates a PNG image directly from a text prompt.
 
 ```http
 POST /api/generate_png
-POST /generate_png
 ```
 
-**Authentication**: Required (API key) | 必需（API密钥）  
-**Note**: Both endpoints are supported for backward compatibility.
+**Authentication**: Required (API key) | 必需（API密钥）
 
 #### Request
 
@@ -176,7 +174,7 @@ Plain text (not JSON):
 ![](https://www.mindspringedu.com/api/zhihui/assets/zhihui/generations/<uuid>.png?sig=...&exp=...)
 ```
 
-Asset URLs are signed (long TTL). Prefer conversation APIs below; legacy admin list: `GET /api/zhihui/history`.
+Asset URLs are signed (long TTL). Admin listing uses the conversation APIs below.
 
 #### ZhiHui conversations (admin UI)
 
@@ -226,7 +224,6 @@ Generates a PNG image for DingTalk platform and returns markdown format with ima
 
 ```http
 POST /api/generate_dingtalk
-POST /generate_dingtalk
 ```
 
 **Authentication**: Required (API key) | 必需（API密钥）
@@ -234,7 +231,6 @@ POST /generate_dingtalk
 **Production Endpoint**: `https://www.mindspringedu.com/api/generate_dingtalk`  
 **生产环境端点**: `https://www.mindspringedu.com/api/generate_dingtalk`
 
-**Note**: Both endpoints are supported for backward compatibility.
 
 #### Request
 
@@ -291,11 +287,9 @@ Generates an interactive D3.js visualization with JSON data.
 
 ```http
 POST /api/generate_graph
-POST /generate_graph
 ```
 
 **Authentication**: Required (API key) | 必需（API密钥）  
-**Note**: Both endpoints are supported for backward compatibility.
 
 #### Request
 
@@ -596,11 +590,9 @@ Generates an interactive D3.js visualization with JSON data.
 
 ```http
 POST /api/generate_graph
-POST /generate_graph
 ```
 
 **Authentication**: Required (API key) | 必需（API密钥）  
-**Note**: Both endpoints are supported for backward compatibility.
 
 #### Request
 

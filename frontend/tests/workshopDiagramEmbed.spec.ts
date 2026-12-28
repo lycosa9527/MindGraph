@@ -20,7 +20,7 @@ describe('workshopDiagramEmbed', () => {
     apiPost.mockResolvedValue({
       ok: true,
       json: async () => ({
-        file_path: '/api/chat/attachments/9/download',
+        file_path: '/api/workshop-chat/attachments/9/download',
         filename: '背影.png',
       }),
     })
@@ -28,9 +28,9 @@ describe('workshopDiagramEmbed', () => {
     const id = 'd1d7a7fc-eaa1-436d-abd2-2a7b1230c537'
     const markdown = await embedWorkshopLibraryDiagram({ id, title: '背影' })
 
-    expect(apiPost).toHaveBeenCalledWith(`/api/chat/library-diagrams/${id}`)
+    expect(apiPost).toHaveBeenCalledWith(`/api/workshop-chat/library-diagrams/${id}`)
     expect(markdown).toBe(
-      `![mg:${id}](/api/chat/attachments/9/download)\n<!-- mg-diagram-id:${id} -->`
+      `![mg:${id}](/api/workshop-chat/attachments/9/download)\n<!-- mg-diagram-id:${id} -->`
     )
   })
 
@@ -47,7 +47,9 @@ describe('workshopDiagramEmbed', () => {
 describe('buildWorkshopDiagramMarkdown', () => {
   it('embeds a library uuid in alt text and a comment', () => {
     const id = '550e8400-e29b-41d4-a716-446655440000'
-    const md = buildWorkshopDiagramMarkdown(id, '背影', '/api/chat/attachments/9/download')
-    expect(md).toBe(`![mg:${id}](/api/chat/attachments/9/download)\n<!-- mg-diagram-id:${id} -->`)
+    const md = buildWorkshopDiagramMarkdown(id, '背影', '/api/workshop-chat/attachments/9/download')
+    expect(md).toBe(
+      `![mg:${id}](/api/workshop-chat/attachments/9/download)\n<!-- mg-diagram-id:${id} -->`
+    )
   })
 })

@@ -96,7 +96,7 @@ flowchart LR
 ## 安全
 
 - Redis OAuth `state` — 10 分钟 TTL，一次性使用（与微信 `code` 有效期一致）。
-- 匿名微信/钉钉登录回调绑定 `system_bootstrap` RLS（与 `/login` 相同），以便 `resolve_login_user` 能加载已绑定的 `users` 行。否则，默认拒绝的 RLS 会找到链接然后返回 `oauth_not_linked`（`user missing`）。
+- 匿名微信/钉钉登录回调绑定 `system_bootstrap` RLS（与 `/api/auth/login` 相同），以便 `resolve_login_user` 能加载已绑定的 `users` 行。否则，默认拒绝的 RLS 会找到链接然后返回 `oauth_not_linked`（`user missing`）。
 - 钉钉 `authCode` — 收到后立即交换；没有重试队列。
 - 设置了 `dingtalk_corp_id` 时，校验 token 响应中的 `corpId`（不匹配则为 `oauth_corp_mismatch`）。
 - 生产守卫在启用 OAuth 但没有 HTTPS `EXTERNAL_BASE_URL` 时发出警告。

@@ -11,8 +11,8 @@ from services.infrastructure.utils.spa_handler import is_spa_route, should_apply
 
 _ROUTER_PATH = Path(__file__).resolve().parents[2] / "frontend" / "src" / "router" / "index.ts"
 
-_NON_SPA_PREFIXES = ("/api", "/static", "/assets", "/gallery", "/ws", "/thinking_mode")
-_NON_SPA_EXACT = frozenset({"/health", "/healthz", "/ready", "/docs", "/redoc", "/openapi.json"})
+_NON_SPA_PREFIXES = ("/api", "/static", "/assets", "/gallery", "/ws")
+_NON_SPA_EXACT = frozenset({"/health", "/healthz", "/ready", "/docs", "/redoc", "/openapi.json", "/privacy"})
 
 
 def _router_paths() -> list[str]:
@@ -49,19 +49,18 @@ def test_vue_router_extensionless_paths_are_spa_routes(path: str) -> None:
     "path",
     [
         "/",
-        "/editor",
         "/admin",
-        "/login",
         "/auth",
-        "/dashboard",
-        "/dashboard/login",
-        "/pub-dash",
         "/mindmate",
         "/mindgraph",
         "/canvas",
         "/export-render",
         "/showcase",
-        "/knowledge-space",
+        "/my-library",
+        "/teaching-workspace",
+        "/workshop-chat",
+        "/clip-teaching",
+        "/certification/courses",
         "/index.html",
     ],
 )

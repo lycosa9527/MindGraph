@@ -64,4 +64,4 @@ def test_frontend_publish_and_filters_consume_showcase_meta() -> None:
     assert "queryKey: ['showcaseMeta']" in fields_admin
     assert "invalidateQueries" in fields_admin
     assert "/api/showcase/meta" in api
-    assert "/api/auth/admin/showcase/field-options" in api
+    assert "/api/showcase/admin/field-options" in api

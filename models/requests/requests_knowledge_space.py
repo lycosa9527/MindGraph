@@ -18,22 +18,6 @@ from pydantic import BaseModel, Field, model_validator
 ChatHandoffPlatform = Literal["wechat", "dingtalk", "wecom"]
 
 
-class KnowledgeSpaceSettingsUpdateRequest(BaseModel):
-    """Request model for updating user Knowledge Space preferences."""
-
-    default_method: str = Field(default="hybrid", pattern="^(semantic|keyword|hybrid)$")
-    top_k: int = Field(default=5, ge=1, le=20)
-    score_threshold: float = Field(default=0.5, ge=0.0, le=1.0)
-    chunk_size: int = Field(default=500, ge=100, le=2000)
-    chunk_overlap: int = Field(default=50, ge=0, le=200)
-
-
-class ProcessSelectedRequest(BaseModel):
-    """Request model for processing selected documents."""
-
-    document_ids: List[int] = Field(..., min_length=1)
-
-
 class PackageCreateRequest(BaseModel):
     """Request model for creating a File Center package."""
 
@@ -60,15 +44,6 @@ class PackageIngestTextRequest(BaseModel):
         max_length=32,
         pattern="^(paste|voice_notes)$",
     )
-
-
-class PackageIngestWebRequest(BaseModel):
-    """Request model for ingesting a web content snapshot into a package."""
-
-    page_content: str = Field(..., min_length=1, max_length=900_000)
-    page_url: Optional[str] = Field(default=None, max_length=2000)
-    page_title: Optional[str] = Field(default=None, max_length=300)
-    language: Optional[str] = Field(default=None, max_length=10)
 
 
 class PackageIngestWebUrlRequest(BaseModel):

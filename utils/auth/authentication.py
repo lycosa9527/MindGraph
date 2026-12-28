@@ -46,6 +46,7 @@ from .auth_resolution import AUTH_CONTEXT_USER_ATTR, raise_if_org_locked_or_expi
 from .config import JWT_ALGORITHM
 from .jwt_secret import get_jwt_secret
 from .mg_client import bind_mg_client_for_web
+from .org_sso_lock import is_org_sso_locked_http_exception, raise_if_request_org_sso_locked
 from .tokens import api_key_header, decode_access_token, security
 from .user_tokens import validate_user_token
 
@@ -97,6 +98,7 @@ async def get_current_user(request: Request, credentials: HTTPAuthorizationCrede
     if cached is not None:
         if not _is_logout_request(request):
             await raise_if_org_locked_or_expired_async(cached)
+            await raise_if_request_org_sso_locked(cached, request)
         bind_log_user(cached)
         return cached
 
@@ -119,6 +121,8 @@ async def get_current_user(request: Request, credentials: HTTPAuthorizationCrede
     if token.startswith("mgat_"):
         account_number = request.headers.get("X-MG-Account", "").strip()
         mgat_user = await validate_user_token(token, account_number, request=request)
+        if not _is_logout_request(request):
+            await raise_if_request_org_sso_locked(mgat_user, request)
         bind_log_user(mgat_user)
         return mgat_user
 
@@ -182,6 +186,7 @@ async def get_current_user(request: Request, credentials: HTTPAuthorizationCrede
 
     if not _is_logout_request(request):
         await raise_if_org_locked_or_expired_async(user)
+        await raise_if_request_org_sso_locked(user, request)
     bind_mg_client_for_web(request)
     bind_log_user(user)
 
@@ -280,6 +285,7 @@ async def get_current_user_or_api_key(
     if token:
         cached = getattr(request.state, AUTH_CONTEXT_USER_ATTR, None)
         if cached is not None:
+            await raise_if_request_org_sso_locked(cached, request)
             return cached
         if token.startswith("mgat_"):
             account_number = request.headers.get("X-MG-Account", "").strip()
@@ -288,7 +294,9 @@ async def get_current_user_or_api_key(
                     status_code=status.HTTP_401_UNAUTHORIZED,
                     detail="X-MG-Account header required with API token",
                 )
-            return await validate_user_token(token, account_number, request=request)
+            mgat_user = await validate_user_token(token, account_number, request=request)
+            await raise_if_request_org_sso_locked(mgat_user, request)
+            return mgat_user
         try:
             payload = decode_access_token(token)
             user_id = payload.get("sub")
@@ -319,9 +327,11 @@ async def get_current_user_or_api_key(
                         worker_id,
                         endpoint,
                     )
+                    await raise_if_request_org_sso_locked(user, request)
                     return user
-        except HTTPException:
-            pass
+        except HTTPException as exc:
+            if is_org_sso_locked_http_exception(exc):
+                raise
 
     if api_key:
         async with rls_async_session(RlsContext.system_bootstrap()) as db:

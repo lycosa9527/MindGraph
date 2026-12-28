@@ -6,9 +6,10 @@ import os
 from pathlib import Path
 
 import pytest
-from sqlalchemy import text
+from sqlalchemy import insert, text
 
 import config.database as _database_bootstrap
+from models.domain.learning_space import LearningAssignment, LearningClass, LearningClassMembership
 from utils.db.rls_context import RlsContext, rls_async_session
 
 assert _database_bootstrap.AsyncSessionLocal is not None
@@ -83,6 +84,9 @@ async def test_two_schools_cannot_see_each_others_learning_space() -> None:
     codes_sql = "SELECT class_code FROM learning_classes WHERE class_code IN (:a, :b)"
     homework_sql = "SELECT title FROM learning_assignments WHERE class_id IN (:ca, :cb)"
     async with rls_async_session(RlsContext(mode="system")) as session:
+        assert await session.scalar(text("SELECT row_security_active('learning_classes')")), (
+            "Run the school isolation check with the application role, not the migration role"
+        )
         await session.execute(
             text("DELETE FROM learning_classes WHERE class_code IN (:a, :b)"),
             {"a": code_a, "b": code_b},
@@ -104,42 +108,25 @@ async def test_two_schools_cannot_see_each_others_learning_space() -> None:
         teacher_a = int(row_a[0])
         teacher_b = int(row_b[0])
         org_b = int(row_b[1])
-        await session.execute(
-            text(
-                """
-                INSERT INTO learning_classes (
-                    name, class_code, teacher_user_id, organization_id, status, max_students
-                ) VALUES
-                    ('LS RLS A', :ca, :ta, 1, 'active', 60),
-                    ('LS RLS B', :cb, :tb, :ob, 'active', 60)
-                """
-            ),
-            {"ca": code_a, "cb": code_b, "ta": teacher_a, "tb": teacher_b, "ob": org_b},
+        org_a = 1
+        assert org_a != org_b
+        classes = await session.execute(
+            insert(LearningClass).returning(LearningClass.class_code, LearningClass.id),
+            [
+                {"name": "LS RLS A", "class_code": code_a, "teacher_user_id": teacher_a, "organization_id": org_a},
+                {"name": "LS RLS B", "class_code": code_b, "teacher_user_id": teacher_b, "organization_id": org_b},
+            ],
         )
-        ids = (
-            await session.execute(
-                text("SELECT id, organization_id, class_code FROM learning_classes WHERE class_code IN (:a, :b)"),
-                {"a": code_a, "b": code_b},
-            )
-        ).all()
-        await session.commit()
-    class_by_code = {row[2]: (int(row[0]), int(row[1])) for row in ids}
-    class_a_id, org_a = class_by_code[code_a]
-    class_b_id, org_b = class_by_code[code_b]
-    assert org_a != org_b
-
-    async with rls_async_session(RlsContext(mode="system")) as session:
+        class_by_code = {row.class_code: row.id for row in classes}
+        class_a_id, class_b_id = class_by_code[code_a], class_by_code[code_b]
         await session.execute(
-            text(
-                """
-                INSERT INTO learning_assignments (
-                    class_id, title, instructions, template_diagram_id,
-                    organization_id, created_by, status
-                ) VALUES
-                    (:cid, 'Homework A', '', 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee', :oa, :ta, 'active')
-                """
-            ),
-            {"cid": class_a_id, "oa": org_a, "ta": teacher_a},
+            insert(LearningAssignment).values(
+                class_id=class_a_id,
+                title="Homework A",
+                template_diagram_id="aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+                organization_id=org_a,
+                created_by=teacher_a,
+            )
         )
         await session.commit()
 
@@ -192,14 +179,9 @@ async def test_two_schools_cannot_see_each_others_learning_space() -> None:
             ).first()
             if guest is not None:
                 await session.execute(
-                    text(
-                        """
-                        INSERT INTO learning_class_memberships (
-                            class_id, user_id, organization_id, role
-                        ) VALUES (:cid, :uid, :oa, 'learner')
-                        """
-                    ),
-                    {"cid": class_a_id, "uid": int(guest[0]), "oa": org_a},
+                    insert(LearningClassMembership).values(
+                        class_id=class_a_id, user_id=int(guest[0]), organization_id=org_a, role="learner"
+                    )
                 )
                 await session.commit()
                 guest_ids = (int(guest[0]), int(guest[1]))

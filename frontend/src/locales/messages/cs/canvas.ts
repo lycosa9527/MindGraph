@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Vyberte zdroj ikon pro každou stranu.',
   'canvas.import.invalidFile': 'Neplatný soubor diagramu. Vyberte MindGraph .mg, .cmap, .xmind, .mm nebo .emmx.',
   'canvas.import.invalidMgFile': 'Neplatný soubor .mg. Vyberte soubor grafu exportovaný z MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Soubor obrázku nelze analyzovat, zkuste to prosím znovu',
   'canvas.import.cmapHeuristicSemantics': 'Tento soubor CmapTools používá regresi textové sekvence k odvození vztahu připojení. Ověřte to prosím podle původního obrázku na plátně.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Přepnout vyvážené nebo vpravo rostoucí rozvržení',
   'canvas.ribbon.tip.save': 'Uložte si tuto myšlenkovou mapu a zaznamenejte historickou verzi',
   'canvas.ribbon.saveMenu': 'Uložit možnosti',
+  'canvas.ribbon.saveToLibrary': 'Uložit do knihovny výsledků',
+  'canvas.ribbon.saveToLibraryTip': 'Uložte tento obrázek do složky knihovny výsledků',
   'canvas.ribbon.saveToFolder': 'Uložit do zadané složky',
   'canvas.ribbon.saveToFolderEmpty': 'Zatím žádná složka',
   'canvas.ribbon.saveToFolderNew': 'Vytvořte novou složku a uložte ji',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Uložit do knihovny výsledků',
-  'canvas.ribbon.saveToLibraryTip': 'Uložte tento obrázek do složky knihovny výsledků',
 } as const

@@ -1,8 +1,8 @@
 import type { LocationQueryValue } from 'vue-router'
 
-/** Guest sign-in routes where UI locale should follow the browser, not stored prefs. */
+/** Guest sign-in page where UI locale should follow the browser, not stored prefs. */
 export function isGuestAuthPath(pathname: string): boolean {
-  return pathname === '/auth' || pathname === '/login'
+  return pathname === '/auth'
 }
 
 /** Desktop module opened when the visitor had no specific page. */

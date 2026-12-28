@@ -22,10 +22,10 @@ from services.showcase import storage
 from services.showcase.storage import backend as storage_backend
 from services.utils.error_types import DATABASE_ERRORS
 from services.utils.tencent_cos_client import list_prefix
+from tests.showcase_smoke_identity import SMOKE_PHONE, ensure_smoke_identity
 from utils.auth import get_current_user
 from utils.auth.auth_resolution import AUTH_CONTEXT_USER_ATTR
 from utils.db.rls_context import RlsContext, reset_rls_context, set_rls_context
-from utils.db.session_open import system_rls_session
 
 PNG_BYTES = (
     b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
@@ -33,9 +33,6 @@ PNG_BYTES = (
     b"\x00\x00\x05\x00\x01\r\n-\xb4\x00\x00\x00\x00IEND\xaeB`\x82"
 )
 
-# Stable phone used as cross-env identity (prod/test MG ids often differ).
-SMOKE_PHONE = "19900000661"
-SMOKE_ORG_CODE = "showcase-cos-smoke"
 # Isolate live COS objects from prod/test shared prefixes during smoke.
 SMOKE_COS_PREFIX = "showcase/mindgraph-e2e-smoke"
 
@@ -73,72 +70,10 @@ def _make_user(user_id: int, organization_id: int) -> SimpleNamespace:
     return user
 
 
-async def _ensure_smoke_identity() -> tuple[int, int]:
-    """Create org+user keyed by phone so MG id can differ across envs."""
-    async with system_rls_session() as session:
-        org = (
-            await session.execute(
-                text("SELECT id FROM organizations WHERE code = :code"),
-                {"code": SMOKE_ORG_CODE},
-            )
-        ).fetchone()
-        if org is None:
-            org_id = (
-                await session.execute(
-                    text(
-                        """
-                        INSERT INTO organizations (code, name, school_tier, is_active, created_at)
-                        VALUES (
-                            :code, 'Showcase COS Smoke', 'trial', true,
-                            now() AT TIME ZONE 'utc'
-                        )
-                        RETURNING id
-                        """
-                    ),
-                    {"code": SMOKE_ORG_CODE},
-                )
-            ).scalar_one()
-        else:
-            org_id = int(org[0])
-
-        user = (
-            await session.execute(
-                text("SELECT id FROM users WHERE phone = :phone"),
-                {"phone": SMOKE_PHONE},
-            )
-        ).fetchone()
-        if user is None:
-            user_id = (
-                await session.execute(
-                    text(
-                        """
-                        INSERT INTO users (
-                            phone, password_hash, name, organization_id, role,
-                            created_at, login_password_set,
-                            allows_simplified_chinese, email_login_whitelisted_from_cn,
-                            match_prompt_to_ui
-                        )
-                        VALUES (
-                            :phone, 'smoke-hash', 'Showcase COS Smoke', :org_id, 'teacher',
-                            now() AT TIME ZONE 'utc', false,
-                            true, false, true
-                        )
-                        RETURNING id
-                        """
-                    ),
-                    {"phone": SMOKE_PHONE, "org_id": org_id},
-                )
-            ).scalar_one()
-        else:
-            user_id = int(user[0])
-        await session.commit()
-        return int(user_id), int(org_id)
-
-
 @pytest.fixture(name="smoke_identity")
 def fixture_smoke_identity() -> tuple[int, int]:
     """Ensure a real DB user exists (FK + RLS) for Showcase smoke routes."""
-    return asyncio.run(_ensure_smoke_identity())
+    return asyncio.run(ensure_smoke_identity())
 
 
 def _override_get_async_db_factory(user: SimpleNamespace):

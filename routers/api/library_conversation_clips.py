@@ -97,7 +97,7 @@ async def _owned_clip(user_id: int, clip_id: str) -> LibraryConversationClip | N
         )
 
 
-@router.get("/library-conversation-clips", response_model=LibraryConversationClipListResponse)
+@router.get("/my-library/clips", response_model=LibraryConversationClipListResponse)
 async def list_library_conversation_clips(
     request: Request,
     current_user=Depends(get_current_user),
@@ -125,7 +125,7 @@ async def list_library_conversation_clips(
     return LibraryConversationClipListResponse(clips=[_clip_item(row) for row in rows])
 
 
-@router.post("/library-conversation-clips", response_model=LibraryConversationClipItem)
+@router.post("/my-library/clips", response_model=LibraryConversationClipItem)
 async def save_library_conversation_clip(
     payload: LibraryConversationClipCreate,
     request: Request,
@@ -171,7 +171,7 @@ async def save_library_conversation_clip(
     return _clip_item(row)
 
 
-@router.get("/library-conversation-clips/{clip_id}", response_model=LibraryConversationClipDetail)
+@router.get("/my-library/clips/{clip_id}", response_model=LibraryConversationClipDetail)
 async def get_library_conversation_clip(
     clip_id: str,
     request: Request,
@@ -195,7 +195,7 @@ async def get_library_conversation_clip(
     return _clip_detail(row)
 
 
-@router.patch("/library-conversation-clips/{clip_id}", response_model=LibraryConversationClipItem)
+@router.patch("/my-library/clips/{clip_id}", response_model=LibraryConversationClipItem)
 async def rename_library_conversation_clip(
     clip_id: str,
     payload: LibraryConversationClipRename,
@@ -231,7 +231,7 @@ async def rename_library_conversation_clip(
         raise HTTPException(status_code=500, detail="Failed to rename conversation excerpt") from exc
 
 
-@router.delete("/library-conversation-clips/{clip_id}")
+@router.delete("/my-library/clips/{clip_id}")
 async def delete_library_conversation_clip(
     clip_id: str,
     request: Request,

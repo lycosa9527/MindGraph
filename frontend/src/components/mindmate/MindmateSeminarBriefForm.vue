@@ -573,10 +573,7 @@ async function loadMembers(query = '', options?: { forceHome?: boolean }): Promi
     if (orgId != null) {
       params.set('org_id', String(orgId))
     }
-    const fromSeminar = await readRoster(`/api/mindmate/org-members?${params}`)
-    const fromChat = fromSeminar ?? (await readRoster(`/api/chat/org-members?${params}`))
-    const page =
-      fromChat ?? (await readRoster(`/api/mindmate/seminar/org-members?${params.toString()}`))
+    const page = await readRoster(`/api/mindmate/org-members?${params}`)
     if (page) {
       rememberMembers(page)
       members.value = page

@@ -155,6 +155,19 @@ async def test_login_and_resume_without_resetting_remembered_lifetime(db: AsyncS
 
 
 @pytest.mark.asyncio
+async def test_sso_lock_saves_without_an_oauth_client(db: AsyncSession) -> None:
+    """Bayi and other schools can lock SSO usage before an OAuth client exists."""
+    await save_org_sso_config(db, 7, {"enabled": False, "locked": True})
+    await db.commit()
+    org = await db.get(Organization, 7)
+    assert org is not None
+    assert org.sso_locked is True
+    row = await load_org_sso_row(db, 7)
+    assert row is not None
+    assert row.enabled is False
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("change", ["disabled", "locked", "expired", "moved", "unbound", "evicted"])
 async def test_resume_requires_current_enrollment(db: AsyncSession, sessions: MagicMock, change: str) -> None:
     """A stale remembered login is discarded before any new session is issued."""

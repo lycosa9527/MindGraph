@@ -1,4 +1,4 @@
-"""Bayi / 小致 encrypted-token adapter for the school SSO portal."""
+"""Bayi / 小致 encrypted-token adapter for school SSO jumps."""
 
 from __future__ import annotations
 
@@ -119,9 +119,6 @@ async def find_legacy_bayi_user(db: AsyncSession, subject: str) -> User | None:
 
 BAYI_ADAPTER = SchoolSsoAdapter(
     slug=SCHOOL_SSO_BAYI,
-    name_key="auth.schoolSso.bayiName",
-    pick_toast_key="auth.schoolSso.bayiDingTalkHint",
-    pick_hint_key="auth.schoolSso.bayiDingTalkHint",
     ready=bayi_adapter_ready,
     resolve=resolve_bayi_profile,
     matches_org=bayi_org_matches,

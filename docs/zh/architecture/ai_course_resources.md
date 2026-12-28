@@ -24,7 +24,7 @@ WorkBuddy 做好 HTML 后，`save_course_resource` 一步写入 **我的成果�
 - WorkBuddy：`save_course_resource` 写入与 **上传** 相同的资料库行。返回的 `share_url` 就是 **复制链接**。`share_expire` 和 `share_max_viewers` 使用该弹窗的同一组选项。未传入这些字段时，`share_course_resource` 保留剩余有效期和查看人数上限。`open_url` 只在 WorkBuddy 浏览器里打开页面。用户要互动图示而不是图片时，WorkBuddy 复制已去掉图库的教师版画布页，替换启动 spec，再保存。
 - 新上传默认 1 天分享有效期。复制链接会打开有效期与独立查看者上限的弹窗。有效期为 1 天、7 天、30 天或永不。不改这些控件直接复制会保留剩余有效期。查看者上限默认为不限制。查看者上限统计所有者以外的已登录账号
 - 打开：持有该链接的任意已登录 MindGraph 账号，直到链接过期或查看者上限已满
-- 未登录访客会看到带 80% 遮罩的全页门禁，以及一条持续到他们登录为止的 toast。toast 会上下跳动，边框上有一圈流动高亮。文案跟随应用写入的 `mg_ui_language` Cookie，默认简体中文。登录后回到 `/c/{token}`，然后走同一交接
+- 未登录访客会看到全页门禁：页面背景透明，浅色 50% 遮罩，以及一条持续到他们登录为止的 toast。toast 会上下跳动，边框上有一圈流动高亮。文案跟随应用写入的 `mg_ui_language` Cookie，默认简体中文。登录后回到 `/c/{token}`，然后走同一交接
 - 过期链接或已满的查看者上限会显示同样的门禁和对应 toast
 - 课程主机 Cookie `mg_course` 不是 MindGraph 的 `access_token`
 - 打开 `/c/{token}` 会检查有效期和查看者上限。课程主机首次为该账号提供文件时，会记录该独立查看者
@@ -37,7 +37,7 @@ WorkBuddy 做好 HTML 后，`save_course_resource` 一步写入 **我的成果�
 - MindGraph 登出会撤销课程主机会话
 - COS 桶保持私有。课程主机流式传输每个文件。浏览器不需要公开的 COS URL
 
-`FEATURE_AI_COURSE_RESOURCE` 默认关闭。资料库页签、`/api/library-course-resources` 和 `/c/{token}` 在打开之前保持隐藏。
+`FEATURE_AI_COURSE_RESOURCE` 默认关闭。资料库页签、`/api/my-library/course-resources` 和 `/c/{token}` 在打开之前保持隐藏。
 
 ## 运维说明
 

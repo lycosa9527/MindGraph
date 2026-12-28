@@ -70,11 +70,9 @@ API 还需要通过环境变量配置 LLM 服务 API 密钥：
 
 ```http
 POST /api/generate_png
-POST /generate_png
 ```
 
-**认证**：必需（API 密钥）  
-**说明**：为向后兼容，两个端点均受支持。
+**认证**：必需（API 密钥）
 
 #### 请求
 
@@ -173,7 +171,7 @@ X-API-Key: your_api_key_here
 ![](https://www.mindspringedu.com/api/zhihui/assets/zhihui/generations/<uuid>.png?sig=...&exp=...)
 ```
 
-资源 URL 已签名（较长 TTL）。优先使用下方的会话 API；旧版管理列表：`GET /api/zhihui/history`。
+资源 URL 已签名（较长 TTL）。管理列表使用下方的会话 API。
 
 #### 智绘会话（管理界面）
 
@@ -223,14 +221,12 @@ POST /api/zhihui/diagram-lesson
 
 ```http
 POST /api/generate_dingtalk
-POST /generate_dingtalk
 ```
 
 **认证**：必需（API 密钥）
 
 **生产环境端点**：`https://www.mindspringedu.com/api/generate_dingtalk`
 
-**说明**：为向后兼容，两个端点均受支持。
 
 #### 请求
 
@@ -287,11 +283,9 @@ Content-Type: text/plain; charset=utf-8
 
 ```http
 POST /api/generate_graph
-POST /generate_graph
 ```
 
 **认证**：必需（API 密钥）  
-**说明**：为向后兼容，两个端点均受支持。
 
 #### 请求
 
@@ -584,11 +578,9 @@ curl -X POST https://www.mindspringedu.com/api/generate_png \
 
 ```http
 POST /api/generate_graph
-POST /generate_graph
 ```
 
 **认证**：必需（API 密钥）  
-**说明**：为向后兼容，两个端点均受支持。
 
 #### 请求
 

@@ -26,6 +26,8 @@ export default {
   'app.schoolExpired.host': '{school} · ended {date}',
   'app.schoolExpired.signOut': 'Sign out',
   'app.schoolExpired.title': 'School subscription ended',
+  'app.schoolSsoLocked.toast': 'This school is not unlocked yet. Contact the administrator to use the platform.',
+  'app.schoolSsoLocked.signOut': 'Sign out',
   'askOnce.apply': 'Apply',
   'askOnce.clearDraft': 'Clear',
   'askOnce.newChat': 'New Chat',

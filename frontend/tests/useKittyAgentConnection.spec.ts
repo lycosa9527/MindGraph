@@ -1,6 +1,12 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createPinia, setActivePinia } from 'pinia'
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useKittyAgent } from '@/composables/kitty/useKittyAgent'
+
+vi.mock('@/stores/ui', () => ({
+  useUIStore: () => ({ language: 'en', languagePolicyAllowZh: true }),
+}))
 
 vi.mock('@/stores/kittySession', () => ({
   useKittySessionStore: () => ({
@@ -69,7 +75,12 @@ class FakeWebSocket {
 }
 
 describe('useKittyAgent connection', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
   afterEach(() => {
+    setActivePinia(undefined)
     vi.unstubAllGlobals()
     SuspendedAudioContext.instances = []
     FakeWebSocket.instances = []
@@ -90,7 +101,7 @@ describe('useKittyAgent connection', () => {
     expect(FakeWebSocket.instances).toHaveLength(1)
 
     const socket = FakeWebSocket.instances[0]
-    expect(socket?.url).toContain('/ws/kitty/mobile-scope')
+    expect(new URL(socket.url).pathname).toBe('/api/ws/kitty/mobile-scope')
     socket?.open()
     expect(socket?.sent[0]).toMatchObject({
       type: 'start',

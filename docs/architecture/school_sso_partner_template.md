@@ -34,7 +34,7 @@
 - 登录入口：`https://www.mindspringedu.com/sso/gxzh`（`gxzh` 即雁南小学）
 - 回调地址：`https://www.mindspringedu.com/sso/gxzh/callback`
 
-登录入口不需要拼接 token。老师可以从贵校平台直接打开登录入口。也可以打开我们登录页的「校外登录」，选择贵校后查看登录入口和回调地址；对接完成后，再点击「前往该校授权页」。
+登录入口不需要拼接 token。老师从贵校平台直接打开登录入口。登录页的「校外登录」只保留加入我们，不列出学校，也不提供按校授权按钮。
 
 ### 2. 请发给我们客户端编号和密钥
 
@@ -267,4 +267,4 @@ Authorization: Bearer 【access_token】
 
 1. 打开该校的组织管理 → **SSO设置**，打开开关，粘贴 slug、三个 HTTPS 地址、`client_id` 和 `client_secret`。
 2. 请对方登记页签上的登录入口和回调 `https://www.mindspringedu.com/sso/【学校简称】/callback`。
-3. 从 `/sso/【学校简称】` 走一次完整授权。校外登录会按该组织显示名列出这所学校。
+3. 从 `/sso/【学校简称】` 走一次完整授权。校外登录不列出学校，只保留加入我们。

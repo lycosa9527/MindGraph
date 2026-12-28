@@ -71,7 +71,7 @@ class MindMapNodeExplainGenerator:
         audience_level: Optional[str] = None,
         user_id: Optional[int] = None,
         organization_id: Optional[int] = None,
-        endpoint_path: str = "/thinking_mode/mindmap/explain_node",
+        endpoint_path: str = "/api/thinking/mindmap/explain_node",
         diagram_id: Optional[str] = None,
         session_id: Optional[str] = None,
         request_token: Optional[str] = None,

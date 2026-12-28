@@ -1310,39 +1310,6 @@ function handleMouseDown(event: MouseEvent): void {
 // Subscribe to edit request from context menu
 const unsubEditRequested = eventBus.on('node:edit_requested', handleEditRequested)
 
-// When user selects an inline recommendation (number key), apply text and exit edit mode
-// so we don't overwrite with stale editText on blur
-function handleRecommendationApplied(payload: {
-  nodeId?: string
-  text?: string
-  appliedToConnectionId?: string
-}): void {
-  if (payload?.appliedToConnectionId) {
-    if (payload.nodeId !== props.nodeId || !localIsEditing.value) return
-    releaseMindMapPendingEditIfMine()
-    localIsEditing.value = false
-    eventBus.emit('node_editor:closed', { nodeId: props.nodeId })
-    emit('cancel')
-    return
-  }
-  if (payload?.nodeId !== props.nodeId || !payload?.text) return
-  if (!localIsEditing.value) return
-  if (props.focusQuestionEditableSplit) {
-    editBody.value = stripConceptMapFocusQuestionPrefix(payload.text)
-  } else {
-    editText.value = payload.text
-    originalText.value = payload.text
-  }
-  releaseMindMapPendingEditIfMine()
-  localIsEditing.value = false
-  eventBus.emit('node_editor:closed', { nodeId: props.nodeId })
-  emit('cancel')
-}
-const unsubRecommendationApplied = eventBus.on(
-  'inline_recommendation:applied',
-  handleRecommendationApplied
-)
-
 function insertSnippetAtCaret(snippet: string): boolean {
   const el = inputRef.value
   if (!el || props.readonly) return false
@@ -1477,7 +1444,6 @@ onUnmounted(() => {
   syncDocumentOutsideEditListeners(false)
   detachInputEnterCapture()
   unsubEditRequested()
-  unsubRecommendationApplied()
   unsubInsertText()
   unsubInsertLineBreak()
   unsubNodeEditDenied()

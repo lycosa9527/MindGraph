@@ -912,6 +912,8 @@ export default {
   'admin.schoolSso.sectionTitle': 'School SSO',
   'admin.schoolSso.hint': 'Paste the authorize URL, token URL, userinfo URL, client ID, and client secret from the school. The login and callback URLs are built from the slug for the school to register. After you save, login works without editing .env.',
   'admin.schoolSso.enabled': 'Enable school SSO',
+  'admin.schoolSso.locked': 'SSO lock',
+  'admin.schoolSso.lockedHint': 'When on, members of this school can still jump in from the school platform, but they can only see the platform and cannot use it. Turn the lock off when the contract is ready.',
   'admin.schoolSso.slug': 'Slug',
   'admin.schoolSso.slugPlaceholder': 'e.g. gxzh',
   'admin.schoolSso.slugHint': 'Start with a lowercase letter, 2–32 letters, digits, or hyphens. 雁南小学 uses gxzh.',

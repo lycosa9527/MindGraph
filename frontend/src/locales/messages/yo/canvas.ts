@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Jọwọ yan orisun aami fun ẹgbẹ kọọkan.',
   'canvas.import.invalidFile': 'Faili ayaworan ti ko tọ, jọwọ yan faili MG ti MindGraph ṣe okeere tabi faili CMAP ti CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Faili .mg ti ko tọ. Jọwọ yan faili ayaworan kan ti a firanṣẹ si okeere lati MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Ko le ṣe itupalẹ faili aworan, jọwọ gbiyanju lẹẹkansi',
   'canvas.import.cmapHeuristicSemantics': 'Faili CmapTools yii nlo ipadasẹhin ọkọọkan ọrọ lati yọkuro ibatan asopọ. Jọwọ jẹrisi rẹ lodi si aworan atilẹba lori kanfasi naa.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Yi iwọntunwọnsi tabi ifilelẹ ti ndagba ọtun',
   'canvas.ribbon.tip.save': 'Ṣafipamọ maapu ọkan yii ki o ṣe igbasilẹ ẹya itan kan',
   'canvas.ribbon.saveMenu': 'Fi awọn aṣayan pamọ',
+  'canvas.ribbon.saveToLibrary': 'Fipamọ si ile-ikawe esi',
+  'canvas.ribbon.saveToLibraryTip': 'Fi aworan yii pamọ si folda ikawe abajade',
   'canvas.ribbon.saveToFolder': 'Fipamọ si folda kan pato',
   'canvas.ribbon.saveToFolderEmpty': 'Ko si folda sibẹsibẹ',
   'canvas.ribbon.saveToFolderNew': 'Ṣẹda folda tuntun ki o fipamọ',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Fipamọ si ile-ikawe esi',
-  'canvas.ribbon.saveToLibraryTip': 'Fi aworan yii pamọ si folda ikawe abajade',
 } as const

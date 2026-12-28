@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Wybierz źródło ikon dla każdej strony.',
   'canvas.import.invalidFile': 'Nieprawidłowy plik diagramu. Wybierz MindGraph .mg, .cmap, .xmind, .mm lub .emmx.',
   'canvas.import.invalidMgFile': 'Nieprawidłowy plik .mg. Wybierz plik wykresu wyeksportowany z MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Nie udało się przetworzyć pliku diagramu, spróbuj ponownie',
   'canvas.import.cmapHeuristicSemantics': 'Ten plik CmapTools użył kolejności tekstu dla połączeń — sprawdź relacje z oryginalną mapą.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Przełącz układ zrównoważony lub rosnący w prawo',
   'canvas.ribbon.tip.save': 'Zapisz tę mapę myśli i zapisz wersję historyczną',
   'canvas.ribbon.saveMenu': 'Zapisz opcje',
+  'canvas.ribbon.saveToLibrary': 'Zapisz w bibliotece wyników',
+  'canvas.ribbon.saveToLibraryTip': 'Zapisz to zdjęcie w folderze biblioteki wyników',
   'canvas.ribbon.saveToFolder': 'Zapisz w określonym folderze',
   'canvas.ribbon.saveToFolderEmpty': 'Nie ma jeszcze folderu',
   'canvas.ribbon.saveToFolderNew': 'Utwórz nowy folder i zapisz go',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Zapisz w bibliotece wyników',
-  'canvas.ribbon.saveToLibraryTip': 'Zapisz to zdjęcie w folderze biblioteki wyników',
 } as const

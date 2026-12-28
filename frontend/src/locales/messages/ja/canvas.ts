@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'それぞれの面のアイコンソースを選択してください。',
   'canvas.import.invalidFile': '無効な図ファイルです。MindGraph .mg、.cmap、.xmind、.mm、.emmx のいずれかを選択してください。',
   'canvas.import.invalidMgFile': '無効な .mg ファイルです。 MindGraph からエクスポートされたグラフ ファイルを選択してください。',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': '図ファイルを解析できません，もう一度お試しください',
   'canvas.import.cmapHeuristicSemantics': 'この CmapTools ファイルはリンクにテキスト順フォールバックを使用しています。キャンバス上で原図と照合してください。',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'バランスの取れたレイアウトまたは右成長レイアウトを切り替えます',
   'canvas.ribbon.tip.save': 'このマインド マップを保存し、履歴バージョンを記録します',
   'canvas.ribbon.saveMenu': '保存オプション',
+  'canvas.ribbon.saveToLibrary': '結果ライブラリに保存',
+  'canvas.ribbon.saveToLibraryTip': 'この画像を結果ライブラリ フォルダーに保存します',
   'canvas.ribbon.saveToFolder': '指定したフォルダーに保存',
   'canvas.ribbon.saveToFolderEmpty': 'まだフォルダーがありません',
   'canvas.ribbon.saveToFolderNew': '新しいフォルダーを作成して保存します',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': '結果ライブラリに保存',
-  'canvas.ribbon.saveToLibraryTip': 'この画像を結果ライブラリ フォルダーに保存します',
 } as const

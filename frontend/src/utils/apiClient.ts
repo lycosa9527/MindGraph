@@ -18,6 +18,7 @@ import { useUIStore } from '@/stores/ui'
 import { hasAuthSessionHint } from '@/utils/authSessionHint'
 import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { emitSchoolExpiredFromPayload } from '@/utils/schoolExpiredLockout'
+import { emitSchoolSsoLockFromPayload } from '@/utils/schoolSsoLockout'
 import {
   ensureFreshSessionAfterAuthFailure,
   getSessionRefreshEpoch,
@@ -27,20 +28,14 @@ import { notifyIfAiRequestUsesSimplifiedChinese } from '@/utils/simplifiedChines
 
 const API_BASE = '/api'
 
-const SHOWCASE_DEV_DIRECT_UPLOAD_PREFIXES = ['/api/showcase/', '/api/auth/admin/showcase/'] as const
-
-/** Dev: bypass Vite proxy only for large showcase multipart publishes. */
-function shouldBypassViteProxyInDev(path: string): boolean {
-  return SHOWCASE_DEV_DIRECT_UPLOAD_PREFIXES.some((prefix) => path.startsWith(prefix))
-}
-
 function resolveUploadFetchTarget(endpoint: string): {
   url: string
   credentials: RequestCredentials
 } {
   const path = endpoint.startsWith('/') ? endpoint : `${API_BASE}/${endpoint}`
   const devOrigin = typeof __DEV_API_ORIGIN__ === 'string' ? __DEV_API_ORIGIN__.trim() : ''
-  if (import.meta.env.PROD || !devOrigin || !shouldBypassViteProxyInDev(path)) {
+  // Only showcase multipart uploads bypass the dev proxy, including admin publishes.
+  if (import.meta.env.PROD || !devOrigin || !path.startsWith('/api/showcase/')) {
     return { url: path, credentials: 'same-origin' }
   }
   return { url: `${devOrigin}${path}`, credentials: 'include' }
@@ -128,6 +123,7 @@ async function noticeSchoolExpiredResponse(response: Response): Promise<void> {
     .json()
     .catch(() => null)
   emitSchoolExpiredFromPayload(payload)
+  emitSchoolSsoLockFromPayload(payload)
 }
 
 function handleUnauthorizedAfterFailedRefresh(): void {
@@ -343,6 +339,11 @@ function cloneFormData(formData: FormData): FormData {
   return copy
 }
 
+function uploadFailure(cause: unknown): Error {
+  if (cause instanceof Error && cause.message !== 'Failed to fetch') return cause
+  return Object.assign(new Error('NETWORK_ERROR'), { cause })
+}
+
 /**
  * Upload a file with automatic token refresh
  */
@@ -371,8 +372,7 @@ export async function apiUpload(
   try {
     response = await uploadOnce()
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Failed to fetch'
-    throw new Error(message === 'Failed to fetch' ? 'NETWORK_ERROR' : message)
+    throw uploadFailure(err)
   }
 
   // If unauthorized, attempt token refresh and retry
@@ -389,8 +389,7 @@ export async function apiUpload(
       try {
         response = await uploadOnce()
       } catch (err) {
-        const message = err instanceof Error ? err.message : 'Failed to fetch'
-        throw new Error(message === 'Failed to fetch' ? 'NETWORK_ERROR' : message)
+        throw uploadFailure(err)
       }
       if (response.status === 401) {
         handleUploadUnauthorizedAfterRetry()
@@ -432,8 +431,7 @@ export async function apiPutFormData(
   try {
     response = await uploadOnce()
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Failed to fetch'
-    throw new Error(message === 'Failed to fetch' ? 'NETWORK_ERROR' : message)
+    throw uploadFailure(err)
   }
 
   if (response.status === 401) {
@@ -449,8 +447,7 @@ export async function apiPutFormData(
       try {
         response = await uploadOnce()
       } catch (err) {
-        const message = err instanceof Error ? err.message : 'Failed to fetch'
-        throw new Error(message === 'Failed to fetch' ? 'NETWORK_ERROR' : message)
+        throw uploadFailure(err)
       }
       if (response.status === 401) {
         handleUploadUnauthorizedAfterRetry()
@@ -732,15 +729,7 @@ export async function getShowcasePost(postId: string): Promise<ShowcasePost & { 
 export async function createShowcasePost(
   formData: FormData
 ): Promise<{ message: string; post: ShowcasePost }> {
-  let response: Response
-  try {
-    response = await apiUpload('/api/showcase/posts', formData)
-  } catch (e) {
-    if (e instanceof Error && e.message === 'NETWORK_ERROR') {
-      throw new Error('NETWORK_ERROR')
-    }
-    throw e
-  }
+  const response = await apiUpload('/api/showcase/posts', formData)
   if (!response.ok) {
     if (response.status === 401) {
       throw new Error('SESSION_EXPIRED')
@@ -843,15 +832,7 @@ export async function updateShowcasePost(
   if (!id) {
     throw new Error('Missing case id')
   }
-  let response: Response
-  try {
-    response = await apiPutFormData(`/api/showcase/posts/${id}`, formData)
-  } catch (e) {
-    if (e instanceof Error && e.message === 'NETWORK_ERROR') {
-      throw new Error('NETWORK_ERROR')
-    }
-    throw e
-  }
+  const response = await apiPutFormData(`/api/showcase/posts/${id}`, formData)
   if (!response.ok) {
     if (response.status === 401) {
       throw new Error('SESSION_EXPIRED')
@@ -869,15 +850,7 @@ export async function uploadShowcaseGalleryImages(
   if (!id) {
     throw new Error('Missing case id')
   }
-  let response: Response
-  try {
-    response = await apiUpload(`/api/showcase/posts/${id}/gallery-images`, formData)
-  } catch (e) {
-    if (e instanceof Error && e.message === 'NETWORK_ERROR') {
-      throw new Error('NETWORK_ERROR')
-    }
-    throw e
-  }
+  const response = await apiUpload(`/api/showcase/posts/${id}/gallery-images`, formData)
   if (!response.ok) {
     if (response.status === 401) {
       throw new Error('SESSION_EXPIRED')
@@ -940,7 +913,7 @@ export async function deleteShowcasePost(postId: string): Promise<{ message: str
   if (!id) {
     throw new Error('Missing case id')
   }
-  const response = await apiPost(`/api/showcase/posts/${id}/delete`, {})
+  const response = await apiDelete(`/api/showcase/posts/${id}`)
   if (!response.ok) {
     const err = await response.json().catch(() => ({ detail: 'Failed to delete case' }))
     throw new Error(err.detail || 'Failed to delete case')
@@ -955,7 +928,7 @@ export async function refreshAdminShowcaseCover(
   if (!id) {
     throw new Error('Missing case id')
   }
-  const response = await apiPost(`/api/auth/admin/showcase/posts/${id}/refresh-cover`, {})
+  const response = await apiPost(`/api/showcase/admin/posts/${id}/refresh-cover`, {})
   if (!response.ok) {
     const err = await response.json().catch(() => ({ detail: 'Failed to refresh cover' }))
     throw new Error(err.detail || 'Failed to refresh cover')
@@ -969,7 +942,7 @@ export async function deleteAdminShowcasePost(postId: string): Promise<{ message
   if (!id) {
     throw new Error('Missing case id')
   }
-  const response = await apiPost(`/api/auth/admin/showcase/posts/${id}/delete`, {})
+  const response = await apiDelete(`/api/showcase/admin/posts/${id}`)
   if (!response.ok) {
     const err = await response.json().catch(() => ({ detail: 'Failed to delete case' }))
     throw new Error(err.detail || 'Failed to delete case')
@@ -1055,7 +1028,7 @@ export async function reviewAdminShowcasePost(
   if (!id) {
     throw new Error('Missing case id')
   }
-  const response = await apiPost(`/api/auth/admin/showcase/posts/${id}/review`, {
+  const response = await apiPost(`/api/showcase/admin/posts/${id}/review`, {
     action,
     rejection_reason: rejectionReason ?? null,
   })
@@ -1108,7 +1081,7 @@ export interface ShowcaseStatsOverview {
 }
 
 export async function getAdminShowcaseStats(): Promise<ShowcaseStatsOverview> {
-  const response = await apiGet('/api/auth/admin/showcase/stats/overview')
+  const response = await apiGet('/api/showcase/admin/stats/overview')
   if (!response.ok) {
     const err = await response.json().catch(() => ({ detail: 'Failed to load showcase stats' }))
     const detail = err.detail
@@ -1136,7 +1109,7 @@ export async function getAdminShowcaseStaffGrants(): Promise<{
   grants: ShowcaseStaffGrantRow[]
   builtin: ShowcaseStaffGrantRow[]
 }> {
-  const response = await apiGet('/api/auth/admin/showcase/staff-grants')
+  const response = await apiGet('/api/showcase/admin/staff-grants')
   if (!response.ok) {
     const err = await response.json().catch(() => ({ detail: 'Failed to load staff grants' }))
     throw new Error(typeof err.detail === 'string' ? err.detail : 'Failed to load staff grants')
@@ -1149,7 +1122,7 @@ export async function saveAdminShowcaseStaffGrant(body: {
   permissions: string[]
   note?: string
 }): Promise<void> {
-  const response = await apiPost('/api/auth/admin/showcase/staff-grants', body)
+  const response = await apiPost('/api/showcase/admin/staff-grants', body)
   if (!response.ok) {
     const err = await response.json().catch(() => ({ detail: 'Failed to save grant' }))
     const detail = err.detail
@@ -1158,7 +1131,7 @@ export async function saveAdminShowcaseStaffGrant(body: {
 }
 
 export async function deleteAdminShowcaseStaffGrant(userId: number): Promise<void> {
-  const response = await apiDelete(`/api/auth/admin/showcase/staff-grants/${userId}`)
+  const response = await apiDelete(`/api/showcase/admin/staff-grants/${userId}`)
   if (!response.ok) {
     throw new Error('Failed to delete grant')
   }
@@ -1178,7 +1151,7 @@ export async function getAdminShowcaseFieldOptions(includeInactive = true): Prom
   options: ShowcaseFieldOptionRow[]
 }> {
   const params = includeInactive ? '?include_inactive=true' : ''
-  const response = await apiGet(`/api/auth/admin/showcase/field-options${params}`)
+  const response = await apiGet(`/api/showcase/admin/field-options${params}`)
   if (!response.ok) {
     throw new Error('Failed to load field options')
   }
@@ -1192,7 +1165,7 @@ export async function createAdminShowcaseFieldOption(body: {
   sort_order?: number
   is_active?: boolean
 }): Promise<void> {
-  const response = await apiPost('/api/auth/admin/showcase/field-options', body)
+  const response = await apiPost('/api/showcase/admin/field-options', body)
   if (!response.ok) {
     throw new Error('Failed to create field option')
   }
@@ -1202,7 +1175,7 @@ export async function patchAdminShowcaseFieldOption(
   id: number,
   body: Partial<{ label_zh: string; sort_order: number; is_active: boolean }>
 ): Promise<void> {
-  const response = await apiRequest(`/api/auth/admin/showcase/field-options/${id}`, {
+  const response = await apiRequest(`/api/showcase/admin/field-options/${id}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -1213,22 +1186,14 @@ export async function patchAdminShowcaseFieldOption(
 }
 
 export async function deleteAdminShowcaseFieldOption(id: number): Promise<void> {
-  const response = await apiDelete(`/api/auth/admin/showcase/field-options/${id}`)
+  const response = await apiDelete(`/api/showcase/admin/field-options/${id}`)
   if (!response.ok) {
     throw new Error('Failed to delete field option')
   }
 }
 
 export async function proxyCreateShowcasePost(formData: FormData): Promise<{ post: ShowcasePost }> {
-  let response: Response
-  try {
-    response = await apiUpload('/api/auth/admin/showcase/posts/proxy', formData)
-  } catch (e) {
-    if (e instanceof Error && e.message === 'NETWORK_ERROR') {
-      throw new Error('NETWORK_ERROR')
-    }
-    throw e
-  }
+  const response = await apiUpload('/api/showcase/admin/posts/proxy', formData)
   if (!response.ok) {
     const err = await response.json().catch(() => ({ detail: 'Failed to create proxy case' }))
     throw new Error(parseApiErrorDetail(err, 'Failed to create proxy case'))

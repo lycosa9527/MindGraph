@@ -1,5 +1,5 @@
 /**
- * Workshop Chat org roster backend — uses Pinia store + /api/chat/org-members.
+ * Workshop Chat org roster backend — uses Pinia store + /api/workshop-chat/org-members.
  */
 import { computed } from 'vue'
 

@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Kies asseblief \'n ikoonbron vir elke kant.',
   'canvas.import.invalidFile': 'Ongeldige diagramlêer. Kies MindGraph .mg, .cmap, .xmind, .mm of .emmx.',
   'canvas.import.invalidMgFile': 'Ongeldige .mg-lêer. Kies asseblief \'n grafieklêer wat vanaf MindGraph uitgevoer is.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Kon nie die diagramlêer ontled nie, probeer asseblief weer',
   'canvas.import.cmapHeuristicSemantics': 'Hierdie CmapTools-lêer het teksvolgorde-rugsteun vir skakels gebruik—verifieer verhoudings teen u oorspronklike kaart.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Wissel gebalanseerde of regsgroeiende uitleg',
   'canvas.ribbon.tip.save': 'Stoor hierdie breinkaart en teken \'n historiese weergawe aan',
   'canvas.ribbon.saveMenu': 'Stoor opsies',
+  'canvas.ribbon.saveToLibrary': 'Stoor na resultate biblioteek',
+  'canvas.ribbon.saveToLibraryTip': 'Stoor hierdie prent in die resultate-biblioteeklêergids',
   'canvas.ribbon.saveToFolder': 'Stoor in gespesifiseerde vouer',
   'canvas.ribbon.saveToFolderEmpty': 'Nog geen gids nie',
   'canvas.ribbon.saveToFolderNew': 'Skep \'n nuwe gids en stoor dit',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Stoor na resultate biblioteek',
-  'canvas.ribbon.saveToLibraryTip': 'Stoor hierdie prent in die resultate-biblioteeklêergids',
 } as const

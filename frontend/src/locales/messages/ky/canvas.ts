@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Ар бир тарап үчүн сөлөкөт булагын тандаңыз.',
   'canvas.import.invalidFile': 'Жараксыз график файлы, MindGraph тарабынан экспорттолгон MG файлын же CmapTools CMAP файлын тандаңыз, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': '.mg файлы жараксыз. MindGraphтан экспорттолгон график файлын тандаңыз.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Сүрөт файлын талдоо мүмкүн эмес, кайра аракет кылыңыз',
   'canvas.import.cmapHeuristicSemantics': 'Бул CmapTools файлы байланыш байланышын чыгаруу үчүн текст ырааттуулугунун регрессиясын колдонот. Сураныч, аны кенептеги оригиналдуу сүрөт менен текшериңиз.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Теңдештирилген же оңго өсүүчү макетти которуштуруу',
   'canvas.ribbon.tip.save': 'Бул акыл картасын сактап, тарыхый версиясын жазыңыз',
   'canvas.ribbon.saveMenu': 'Параметрлерди сактоо',
+  'canvas.ribbon.saveToLibrary': 'Натыйжалар китепканасына сактоо',
+  'canvas.ribbon.saveToLibraryTip': 'Бул сүрөттү натыйжалар китепканасынын папкасына сактаңыз',
   'canvas.ribbon.saveToFolder': 'Белгиленген папкага сактоо',
   'canvas.ribbon.saveToFolderEmpty': 'Азырынча папка жок',
   'canvas.ribbon.saveToFolderNew': 'Жаңы папка түзүп, аны сактаңыз',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Натыйжалар китепканасына сактоо',
-  'canvas.ribbon.saveToLibraryTip': 'Бул сүрөттү натыйжалар китепканасынын папкасына сактаңыз',
 } as const

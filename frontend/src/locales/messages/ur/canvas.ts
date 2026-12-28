@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'براہ کرم ہر طرف کے لیے ایک آئیکن سورس منتخب کریں۔',
   'canvas.import.invalidFile': 'غلط گراف فائل، براہ کرم MindGraph کے ذریعے برآمد کردہ MG فائل یا CmapTools کی CMAP فائل کو منتخب کریں۔, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'غلط .mg فائل۔ براہ کرم MindGraph سے برآمد کردہ گراف فائل منتخب کریں۔',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'تصویری فائل کو پارس کرنے سے قاصر، براہ کرم دوبارہ کوشش کریں۔',
   'canvas.import.cmapHeuristicSemantics': 'یہ CmapTools فائل کنکشن کے تعلق کا اندازہ لگانے کے لیے ٹیکسٹ سیکوینس ریگریشن کا استعمال کرتی ہے۔ براہ کرم کینوس پر موجود اصل تصویر کے خلاف اس کی تصدیق کریں۔',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'متوازن یا دائیں طرف بڑھتی ہوئی ترتیب کو ٹوگل کریں۔',
   'canvas.ribbon.tip.save': 'اس دماغی نقشے کو محفوظ کریں اور تاریخی ورژن ریکارڈ کریں۔',
   'canvas.ribbon.saveMenu': 'اختیارات محفوظ کریں۔',
+  'canvas.ribbon.saveToLibrary': 'نتائج کی لائبریری میں محفوظ کریں۔',
+  'canvas.ribbon.saveToLibraryTip': 'اس تصویر کو رزلٹ لائبریری فولڈر میں محفوظ کریں۔',
   'canvas.ribbon.saveToFolder': 'مخصوص فولڈر میں محفوظ کریں۔',
   'canvas.ribbon.saveToFolderEmpty': 'ابھی تک کوئی فولڈر نہیں ہے۔',
   'canvas.ribbon.saveToFolderNew': 'ایک نیا فولڈر بنائیں اور اسے محفوظ کریں۔',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'نتائج کی لائبریری میں محفوظ کریں۔',
-  'canvas.ribbon.saveToLibraryTip': 'اس تصویر کو رزلٹ لائبریری فولڈر میں محفوظ کریں۔',
 } as const

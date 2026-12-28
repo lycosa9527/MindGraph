@@ -16,7 +16,7 @@ from utils.auth.roles import is_student
 
 from .helpers import check_endpoint_rate_limit, get_rate_limit_identifier
 
-router = APIRouter(prefix="/interactive-pages/catalog", tags=["interactive-pages"])
+router = APIRouter(prefix="/catalog", tags=["teaching-workspace"])
 _TIME_LIMIT = 20.0
 
 

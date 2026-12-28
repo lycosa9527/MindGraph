@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'প্রতিটি পক্ষের জন্য একটি আইকন উৎস নির্বাচন করুন.',
   'canvas.import.invalidFile': 'অবৈধ গ্রাফ ফাইল, অনুগ্রহ করে MindGraph দ্বারা এক্সপোর্ট করা MG ফাইল বা CmapTools-এর CMAP ফাইল নির্বাচন করুন, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'অবৈধ .mg ফাইল। MindGraph থেকে এক্সপোর্ট করা একটি গ্রাফ ফাইল নির্বাচন করুন।',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'ইমেজ ফাইল পার্স করতে অক্ষম, আবার চেষ্টা করুন',
   'canvas.import.cmapHeuristicSemantics': 'এই CmapTools ফাইলটি সংযোগ সম্পর্ক নির্ণয় করতে পাঠ্য অনুক্রম রিগ্রেশন ব্যবহার করে। ক্যানভাসে আসল ছবির বিপরীতে এটি যাচাই করুন।',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'ভারসাম্যপূর্ণ বা ডান-বর্ধমান লেআউট টগল করুন',
   'canvas.ribbon.tip.save': 'এই মন মানচিত্র সংরক্ষণ করুন এবং একটি ঐতিহাসিক সংস্করণ রেকর্ড করুন',
   'canvas.ribbon.saveMenu': 'বিকল্পগুলি সংরক্ষণ করুন',
+  'canvas.ribbon.saveToLibrary': 'ফলাফল লাইব্রেরিতে সংরক্ষণ করুন',
+  'canvas.ribbon.saveToLibraryTip': 'ফলাফল লাইব্রেরি ফোল্ডারে এই ছবি সংরক্ষণ করুন',
   'canvas.ribbon.saveToFolder': 'নির্দিষ্ট ফোল্ডারে সংরক্ষণ করুন',
   'canvas.ribbon.saveToFolderEmpty': 'এখনো কোনো ফোল্ডার নেই',
   'canvas.ribbon.saveToFolderNew': 'একটি নতুন ফোল্ডার তৈরি করুন এবং এটি সংরক্ষণ করুন',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'ফলাফল লাইব্রেরিতে সংরক্ষণ করুন',
-  'canvas.ribbon.saveToLibraryTip': 'ফলাফল লাইব্রেরি ফোল্ডারে এই ছবি সংরক্ষণ করুন',
 } as const

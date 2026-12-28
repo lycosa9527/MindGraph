@@ -69,9 +69,9 @@ import {
   getDiagramOperations,
   getPanelCoordinator,
   useCanvasKittyDesktopPairing,
+  useCanvasSelectionReset,
   useDiagramSpecForPersist,
   useEventBus,
-  useInlineRecommendationsCoordinator,
   useKittyDesktopRemoteSync,
   useLanguage,
   useNotifications,
@@ -775,7 +775,7 @@ const mindMatePanelRight = computed(() => {
   return `${base}px`
 })
 
-const inlineRecCoordinator = useInlineRecommendationsCoordinator()
+useCanvasSelectionReset()
 
 const { showKittyDesktopIndicator } = useCanvasKittyDesktopPairing({
   currentDiagramId,
@@ -1373,9 +1373,6 @@ watch(
 onMounted(async () => {
   await ensureFontsForLanguageCode(uiStore.promptLanguage)
 
-  // Initialize inline recommendations coordinator (topic updates, pane click, etc.)
-  inlineRecCoordinator.setup()
-
   const openingDiagramIdRaw = route.query.diagramId ?? route.query.diagram_id
   const openingDiagramId =
     typeof openingDiagramIdRaw === 'string'
@@ -1563,7 +1560,6 @@ onUnmounted(() => {
   const homeworkAssignmentId = learningAssignmentCanvas.assignmentId
   const flushPromise = diagramAutoSave.flushOnLeave()
   diagramAutoSave.teardown()
-  inlineRecCoordinator.teardown()
   eventBus.removeAllListenersForOwner('CanvasPage')
 
   // Shared Pinia / module clears (LLM, panels, translate, relationship, Kitty

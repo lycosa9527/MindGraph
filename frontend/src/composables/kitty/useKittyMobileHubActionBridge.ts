@@ -32,18 +32,6 @@ export function useKittyMobileHubActionBridge(router: Router): void {
   }
 
   eventBus.onWithOwner(
-    'kitty:inline_recommendations_requested',
-    (data) => {
-      goCanvasForAction({
-        kind: 'inline_recommendations',
-        nodeId: data.nodeId,
-        nodeIndex: data.nodeIndex,
-      })
-    },
-    OWNER
-  )
-
-  eventBus.onWithOwner(
     'kitty:add_node_with_recommendations_requested',
     (data) => {
       goCanvasForAction({
@@ -79,13 +67,6 @@ export function useKittyMobileHubActionBridge(router: Router): void {
 export function replayKittyPendingCanvasAction(): void {
   const pending = consumeKittyPendingCanvasAction()
   if (!pending) {
-    return
-  }
-  if (pending.kind === 'inline_recommendations') {
-    eventBus.emit('kitty:inline_recommendations_requested', {
-      nodeId: pending.nodeId,
-      nodeIndex: pending.nodeIndex,
-    })
     return
   }
   eventBus.emit('kitty:add_node_with_recommendations_requested', {

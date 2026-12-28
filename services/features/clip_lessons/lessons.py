@@ -552,7 +552,7 @@ async def play_lesson(
         return {
             "mode": "local",
             "source_version": row.source_version,
-            "url": f"/api/clip-lessons/{row.id}/video?source_version={row.source_version}",
+            "url": f"/api/clip-teaching/{row.id}/video?source_version={row.source_version}",
         }
     if row.local_video_key:
         url = presign_clip_get(row.local_video_key)

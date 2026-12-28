@@ -319,7 +319,7 @@ async def settle_kitty_asr_usage(session: dict[str, Any], nbytes: int, text: str
         request_type="kitty_asr",
         model_alias="fun-asr-realtime",
         usage_data=usage,
-        endpoint_path="/ws/kitty",
+        endpoint_path="/api/ws/kitty",
         response_time=seconds,
         bill_coins=True,
     )
@@ -336,7 +336,7 @@ async def settle_kitty_tts_usage(session: dict[str, Any], text: str) -> None:
         request_type="kitty_tts",
         model_alias="cosyvoice",
         usage_data=usage,
-        endpoint_path="/ws/kitty",
+        endpoint_path="/api/ws/kitty",
         response_time=0.0,
         bill_coins=True,
     )

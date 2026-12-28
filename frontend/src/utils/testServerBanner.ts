@@ -4,7 +4,7 @@
  * Show when:
  * - once per calendar day on normal visits
  * - every interactive login
- * - every visit to /auth (and /login) — always, ignoring the daily gate
+ * - every visit to /auth — always, ignoring the daily gate
  *
  * Modal: @/components/common/SwissWarningModal.vue
  */

@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Әр жақ үшін белгіше көзін таңдаңыз.',
   'canvas.import.invalidFile': 'Жарамсыз графикалық файл, MindGraph арқылы экспортталған MG файлын немесе CmapTools CMAP файлын таңдаңыз, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.invalidMgFile': 'Жарамсыз .mg файлы. MindGraph қолданбасынан экспортталған графикалық файлды таңдаңыз.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Кескін файлын талдау мүмкін емес, әрекетті қайталаңыз',
   'canvas.import.cmapHeuristicSemantics': 'Бұл CmapTools файлы қосылым қатынасын шығару үшін мәтін реттілігінің регрессиясын пайдаланады. Оны кенептегі түпнұсқа суретпен салыстырыңыз.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Теңгерімді немесе оңға өсетін орналасуды ауыстырып-қосыңыз',
   'canvas.ribbon.tip.save': 'Осы ақыл-ой картасын сақтаңыз және тарихи нұсқасын жазыңыз',
   'canvas.ribbon.saveMenu': 'Опцияларды сақтау',
+  'canvas.ribbon.saveToLibrary': 'Нәтижелер кітапханасына сақтаңыз',
+  'canvas.ribbon.saveToLibraryTip': 'Бұл суретті нәтижелер кітапханасы қалтасына сақтаңыз',
   'canvas.ribbon.saveToFolder': 'Белгіленген қалтаға сақтаңыз',
   'canvas.ribbon.saveToFolderEmpty': 'Әлі қалта жоқ',
   'canvas.ribbon.saveToFolderNew': 'Жаңа қалта жасаңыз және оны сақтаңыз',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Нәтижелер кітапханасына сақтаңыз',
-  'canvas.ribbon.saveToLibraryTip': 'Бұл суретті нәтижелер кітапханасы қалтасына сақтаңыз',
 } as const

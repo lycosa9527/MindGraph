@@ -26,7 +26,7 @@ from models.domain.diagrams import Diagram
 from models.domain.knowledge_space import DocumentBatch, KnowledgeDocument
 from models.domain.library import LibraryDocument
 from models.domain.registry import Base
-from routers.api.knowledge_space.documents import get_batch_status
+from routers.api.knowledge_space.packages import get_package
 from services.auth.user_fk_cleanup import delete_user_fk_dependent_rows, evict_deleted_user
 from services.knowledge import doc_summary_storage
 from services.knowledge.doc_summary_ingest import DocSummaryIngestService
@@ -352,8 +352,10 @@ async def _verify_uploads(user_id: int) -> None:
             assert restored and restored.has_corpus and restored.revisions == scope.revisions
             stats = (await packages.get_package_stats([package_id]))[package_id]
             assert stats == {"total": 1, "failed": 1, "processing": 0, "completed": 0, "available": 1}
-            batch = await get_batch_status(package_id, User(id=user_id), db)
-            assert batch.status == "failed" and batch.failed_count == batch.total_count == 1
+            detail = await get_package(package_id, User(id=user_id), db)
+            assert detail.package.failed_count == detail.package.document_count == 1
+            assert detail.documents[0].status == "failed"
+            assert detail.package.personal_rag_ready
             note = await packages.add_text_source(package_id, "hello 世界", "Note")
             assert Path(note.file_path).read_text(encoding="utf-8") == "hello 世界"
             with patch("services.knowledge.document_cleanup.delete_document_objects"):

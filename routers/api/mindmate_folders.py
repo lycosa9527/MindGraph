@@ -80,7 +80,7 @@ def _folder_response(folder: MindmateFolder) -> MindmateFolderResponse:
     )
 
 
-@router.get("/mindmate-folders", response_model=MindmateFolderListResponse)
+@router.get("/my-library/folders", response_model=MindmateFolderListResponse)
 async def list_mindmate_folders(
     request: Request,
     current_user=Depends(get_current_user),
@@ -124,7 +124,7 @@ async def list_mindmate_folders(
     )
 
 
-@router.post("/mindmate-folders", response_model=MindmateFolderResponse)
+@router.post("/my-library/folders", response_model=MindmateFolderResponse)
 async def create_mindmate_folder(
     req: MindmateFolderCreateRequest,
     request: Request,
@@ -160,7 +160,7 @@ async def create_mindmate_folder(
     return _folder_response(folder)
 
 
-@router.patch("/mindmate-folders/{folder_id}", response_model=MindmateFolderResponse)
+@router.patch("/my-library/folders/{folder_id}", response_model=MindmateFolderResponse)
 async def update_mindmate_folder(
     folder_id: str,
     req: MindmateFolderUpdateRequest,
@@ -196,7 +196,7 @@ async def update_mindmate_folder(
     return _folder_response(folder)
 
 
-@router.delete("/mindmate-folders/{folder_id}")
+@router.delete("/my-library/folders/{folder_id}")
 async def delete_mindmate_folder(
     folder_id: str,
     request: Request,
@@ -229,7 +229,7 @@ async def delete_mindmate_folder(
     return {"success": True, "message": "Folder deleted"}
 
 
-@router.put("/mindmate-folders/conversations/{conversation_id}")
+@router.put("/my-library/folders/conversations/{conversation_id}")
 async def move_mindmate_conversation(
     conversation_id: str,
     req: MindmateMoveFolderRequest,

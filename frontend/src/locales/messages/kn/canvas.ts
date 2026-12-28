@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'ದಯವಿಟ್ಟು ಪ್ರತಿ ಬದಿಗೆ ಐಕಾನ್ ಮೂಲವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
   'canvas.import.invalidFile': 'ಅಮಾನ್ಯ ರೇಖಾಚಿತ್ರ ಫೈಲ್. MindGraph .mg, .cmap, .xmind, .mm ಅಥವಾ .emmx ಆಯ್ಕೆಮಾಡಿ.',
   'canvas.import.invalidMgFile': 'ಅಮಾನ್ಯ .mg ಫೈಲ್. ದಯವಿಟ್ಟು MindGraph ನಿಂದ ರಫ್ತು ಮಾಡಲಾದ ಗ್ರಾಫ್ ಫೈಲ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'ಇಮೇಜ್ ಫೈಲ್ ಅನ್ನು ಪಾರ್ಸ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ, ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
   'canvas.import.cmapHeuristicSemantics': 'ಈ CmapTools ಫೈಲ್ ಸಂಪರ್ಕ ಸಂಬಂಧವನ್ನು ಕಳೆಯಲು ಪಠ್ಯ ಅನುಕ್ರಮ ರಿಗ್ರೆಶನ್ ಅನ್ನು ಬಳಸುತ್ತದೆ. ಕ್ಯಾನ್ವಾಸ್‌ನಲ್ಲಿರುವ ಮೂಲ ಚಿತ್ರದ ವಿರುದ್ಧ ದಯವಿಟ್ಟು ಅದನ್ನು ಪರಿಶೀಲಿಸಿ.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'ಸಮತೋಲಿತ ಅಥವಾ ಬಲಕ್ಕೆ ಬೆಳೆಯುತ್ತಿರುವ ಲೇಔಟ್ ಅನ್ನು ಟಾಗಲ್ ಮಾಡಿ',
   'canvas.ribbon.tip.save': 'ಈ ಮನಸ್ಸಿನ ನಕ್ಷೆಯನ್ನು ಉಳಿಸಿ ಮತ್ತು ಐತಿಹಾಸಿಕ ಆವೃತ್ತಿಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ',
   'canvas.ribbon.saveMenu': 'ಆಯ್ಕೆಗಳನ್ನು ಉಳಿಸಿ',
+  'canvas.ribbon.saveToLibrary': 'ಫಲಿತಾಂಶಗಳ ಲೈಬ್ರರಿಗೆ ಉಳಿಸಿ',
+  'canvas.ribbon.saveToLibraryTip': 'ಈ ಚಿತ್ರವನ್ನು ಫಲಿತಾಂಶಗಳ ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್‌ಗೆ ಉಳಿಸಿ',
   'canvas.ribbon.saveToFolder': 'ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ ಫೋಲ್ಡರ್‌ಗೆ ಉಳಿಸಿ',
   'canvas.ribbon.saveToFolderEmpty': 'ಇನ್ನೂ ಯಾವುದೇ ಫೋಲ್ಡರ್ ಇಲ್ಲ',
   'canvas.ribbon.saveToFolderNew': 'ಹೊಸ ಫೋಲ್ಡರ್ ರಚಿಸಿ ಮತ್ತು ಅದನ್ನು ಉಳಿಸಿ',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'ಫಲಿತಾಂಶಗಳ ಲೈಬ್ರರಿಗೆ ಉಳಿಸಿ',
-  'canvas.ribbon.saveToLibraryTip': 'ಈ ಚಿತ್ರವನ್ನು ಫಲಿತಾಂಶಗಳ ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್‌ಗೆ ಉಳಿಸಿ',
 } as const

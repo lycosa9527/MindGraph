@@ -37,9 +37,7 @@ from models.domain.auth import User
 from models.domain.user_activity_log import UserActivityLog
 from models.requests.requests_thinking import (
     AiBrainstormCleanupRequest,
-    AiBrainstormFinishRequest,
     AiBrainstormNextRequest,
-    AiBrainstormSelectionRequest,
     AiBrainstormStartRequest,
 )
 from routers.ai_brainstorm_streaming import stream_ai_brainstorm
@@ -154,7 +152,7 @@ def _log_topic_and_firing(req: AiBrainstormStartRequest, center_topic: str, sess
 # ============================================================================
 
 
-@router.post("/thinking_mode/ai_brainstorm/start")
+@router.post("/api/thinking/ai_brainstorm/start")
 async def start_ai_brainstorm(
     req: AiBrainstormStartRequest,
     request: Request,
@@ -231,7 +229,7 @@ async def start_ai_brainstorm(
                 center_topic=center_topic,
                 generator=generator,
                 current_user=current_user,
-                endpoint_path="/thinking_mode/ai_brainstorm/start",
+                endpoint_path="/api/thinking/ai_brainstorm/start",
             ),
             media_type="text/event-stream",
             headers={
@@ -246,7 +244,7 @@ async def start_ai_brainstorm(
         raise HTTPException(status_code=500, detail=str(e)) from e
 
 
-@router.post("/thinking_mode/ai_brainstorm/next_batch")
+@router.post("/api/thinking/ai_brainstorm/next_batch")
 async def get_next_batch(req: AiBrainstormNextRequest, current_user: User = Depends(get_current_user)):
     """
     Generate next batch with the Express LLM.
@@ -276,7 +274,7 @@ async def get_next_batch(req: AiBrainstormNextRequest, current_user: User = Depe
                 center_topic=req.center_topic,
                 generator=generator,
                 current_user=current_user,
-                endpoint_path="/thinking_mode/ai_brainstorm/next_batch",
+                endpoint_path="/api/thinking/ai_brainstorm/next_batch",
                 log_prefix="[AiBrainstorm-API] Next batch",
             ),
             media_type="text/event-stream",
@@ -292,100 +290,7 @@ async def get_next_batch(req: AiBrainstormNextRequest, current_user: User = Depe
         raise HTTPException(status_code=500, detail=str(e)) from e
 
 
-@router.post("/thinking_mode/ai_brainstorm/select_node")
-async def log_node_selection(req: AiBrainstormSelectionRequest, _current_user: User = Depends(get_current_user)):
-    """
-    Log node selection/deselection event for analytics.
-
-    Called from frontend when user selects/deselects nodes.
-    Frontend batches these calls (every 5 selections).
-    """
-    session_id = req.session_id
-    node_id = req.node_id
-    selected = req.selected
-    node_text = req.node_text
-
-    action = "selected" if selected else "deselected"
-    logger.debug(
-        "[AiBrainstorm-Selection] User %s node | Session: %s | Node: '%s' | ID: %s",
-        action,
-        session_id[:8],
-        node_text[:50],
-        node_id,
-    )
-
-    return {"status": "logged"}
-
-
-@router.post("/thinking_mode/ai_brainstorm/finish")
-async def log_finish_selection(req: AiBrainstormFinishRequest, current_user: User = Depends(get_current_user)):
-    """
-    Log when user finishes AI brainstorm and return to diagram.
-
-    Called when user clicks "Finish" button.
-    Logs final metrics and cleans up session.
-    """
-    session_id = req.session_id
-    selected_count = len(req.selected_node_ids)
-    total_generated = req.total_nodes_generated
-    batches_loaded = req.batches_loaded
-    user_id = current_user.id if current_user else None
-    selection_rate = (selected_count / max(total_generated, 1)) * 100
-
-    # Log at INFO level for user activity tracking
-    logger.info(
-        "[AiBrainstorm] Completed: Session %s (User: %s, Generated: %d nodes, "
-        "Selected: %d nodes, Selection rate: %.1f%%, Batches: %d)",
-        session_id[:8],
-        user_id,
-        total_generated,
-        selected_count,
-        selection_rate,
-        batches_loaded,
-    )
-
-    # NOTE: Do NOT end the session here!
-    # Session should persist throughout the entire canvas session.
-    # User may return to AI brainstorm multiple times to add more nodes.
-    # The session stays open so the user can reopen AI brainstorm on the same canvas.
-    # Idle sweep or POST /cleanup ends it.
-
-    return {"status": "closed"}
-
-
-@router.post("/thinking_mode/ai_brainstorm/cancel")
-async def ai_brainstorm_cancel(request: AiBrainstormFinishRequest, current_user: User = Depends(get_current_user)):
-    """
-    Handle AI brainstorm cancellation.
-
-    User clicked Cancel button - log the event and end session without adding nodes.
-    """
-    session_id = request.session_id
-    selected_count = len(request.selected_node_ids)  # Use the correct field from request model
-    total_generated = request.total_nodes_generated
-    batches_loaded = request.batches_loaded
-    user_id = current_user.id if current_user else None
-
-    # Log at INFO level for user activity tracking
-    logger.info(
-        "[AiBrainstorm] Cancelled: Session %s (User: %s, Generated: %d nodes, "
-        "Selected: %d nodes, NOT added, Batches: %d)",
-        session_id[:8],
-        user_id,
-        total_generated,
-        selected_count,
-        batches_loaded,
-    )
-
-    # NOTE: Do NOT end the session here!
-    # User may have clicked Cancel by mistake and want to reopen.
-    # The session stays open so a mistaken cancel can be reopened.
-    # Idle sweep or POST /cleanup ends it.
-
-    return {"status": "cancelled"}
-
-
-@router.post("/thinking_mode/ai_brainstorm/cleanup")
+@router.post("/api/thinking/ai_brainstorm/cleanup")
 async def ai_brainstorm_cleanup(request: AiBrainstormCleanupRequest, _current_user: User = Depends(get_current_user)):
     """
     Clean up AI brainstorm session when user leaves canvas.

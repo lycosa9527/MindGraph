@@ -107,8 +107,8 @@ describe('AgentScope teaching page stream', () => {
       expect(await generatePage(plan, signal, vi.fn())).toEqual(page)
       const options = { method: 'POST', body: JSON.stringify(plan), signal }
       expect(api.mock.calls).toEqual([
-        ['/api/interactive-pages/page/stream', options],
-        ['/api/interactive-pages/page', options],
+        ['/api/teaching-workspace/page/stream', options],
+        ['/api/teaching-workspace/page', options],
       ])
     }
   )

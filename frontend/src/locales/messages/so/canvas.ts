@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Fadlan u dooro isha icon dhinac kasta.',
   'canvas.import.invalidFile': 'Fayl garaaf aan sax ahayn, fadlan dooro faylka MG ay dhoofisay MindGraph ama faylka CMAP ee CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': '.mg aan sax ahayn Fadlan dooro garaaf garaaf laga dhoofiyay MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Ma awoodo in la kala saaro faylka sawirka, fadlan isku day mar kale',
   'canvas.import.cmapHeuristicSemantics': 'Faylkan CmapTools wuxuu isticmaalaa dib u noqoshada isku xigxiga qoraalka si uu u soo saaro xiriirka xiriirka. Fadlan ka cadee si lid ku ah sawirka asalka ah ee shiraaca.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Beddel qaabka dheelitiran ama saxda u koraya',
   'canvas.ribbon.tip.save': 'Badbaadi khariidadda maskaxda oo duub nooc taariikhi ah',
   'canvas.ribbon.saveMenu': 'Keydi ikhtiyaaraadka',
+  'canvas.ribbon.saveToLibrary': 'Ku keydi maktabadda natiijooyinka',
+  'canvas.ribbon.saveToLibraryTip': 'Ku keydi sawirkaan galka maktabadda natiijada',
   'canvas.ribbon.saveToFolder': 'Ku keydi gal la cayimay',
   'canvas.ribbon.saveToFolderEmpty': 'Wali ma jiro gal',
   'canvas.ribbon.saveToFolderNew': 'Samee gal cusub oo kaydi',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Ku keydi maktabadda natiijooyinka',
-  'canvas.ribbon.saveToLibraryTip': 'Ku keydi sawirkaan galka maktabadda natiijada',
 } as const

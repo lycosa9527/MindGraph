@@ -63,7 +63,6 @@ import { isMindMapSummaryNodeId } from '@/utils/mindMapSummary'
 import { nodeIdsWithImage } from '@/utils/nodeImageFrame'
 import { safeRandomUUID } from '@/utils/safeRandomUUID'
 
-import { useInlineRecommendationsStore } from '../inlineRecommendations'
 import { useMindMapSubgraphPreviewStore } from '../mindMapSubgraphPreview'
 import {
   distributeBranchesClockwise,
@@ -1000,8 +999,6 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
 
     if (balanced.redistributed) {
       commitMindMapReload(ctx, result)
-      // Survivor layout ids change side/index; drop inline-rec state keyed by old ids.
-      useInlineRecommendationsStore().invalidateAll()
     } else {
       const collapsedPaths = getMindMapCollapsedPaths(data.value)
       const collapsedNodeIds = getMindMapCollapsedNodeIds(
@@ -1183,14 +1180,6 @@ export function useMindMapOpsSlice(ctx: DiagramContext) {
     emitCtxEvent(ctx, 'diagram:operation_completed', { operation: 'move_branch' })
     // Fit via branch_moved only — do not emit diagram:loaded (that resets palette/AI/fit flags).
     ctx.viewBus.emit('diagram:branch_moved', {})
-
-    const targetDescendantIds =
-      (targetType === 'sibling' && targetId) || (targetType === 'child' && targetId)
-        ? getMindMapDescendantIds(targetId)
-        : new Set<string>()
-    ;[...descendantIds, ...targetDescendantIds].forEach((id) => {
-      useInlineRecommendationsStore().invalidateForNode(id)
-    })
 
     return true
   }

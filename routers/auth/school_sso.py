@@ -22,7 +22,7 @@ _RESUME_ERRORS = (*BACKGROUND_INFRA_ERRORS, *DATABASE_ERRORS)
 
 @router.get("/school-sso/schools")
 async def list_school_sso_portal(request: Request):
-    """School names, login entries, callback URLs, and 加入我们 fields for 校外登录."""
+    """Origin and 加入我们 fields for 校外登录. School jump rows stay off this list."""
     return await school_sso_portal_payload(str(request.base_url))
 
 

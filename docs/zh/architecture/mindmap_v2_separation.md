@@ -117,7 +117,7 @@ Legacy 消毒会去掉 `nodeShape`、`backgroundColor`、`borderColor`、`fontFa
 
 | 行为 | 门禁 |
 |----------|------|
-| 侧栏工具栏 + Document Summary | `useMindMapV2Chrome` + `FEATURE_KNOWLEDGE_SPACE` |
+| 侧栏工具栏 + Document Summary | `useMindMapV2Chrome`（`DOC_SUMMARY_LITE_UI`） |
 | 初始布局加载器 | `readMindMapV2VisualDesignActive` → legacy 与 v2 布局文件 |
 | 连线描边颜色 | Legacy：`syncLegacyMindMapConnectionStrokeColors`。V2：`syncMindMapConnectionStrokeColors` |
 | 正交边 | `getEdgeTypeForDiagram(..., mode)` |

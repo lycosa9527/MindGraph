@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Har bir tomon uchun piktogramma manbasini tanlang.',
   'canvas.import.invalidFile': 'Diagramma fayli yaroqsiz. MindGraph .mg, .cmap, .xmind, .mm yoki .emmx ni tanlang.',
   'canvas.import.invalidMgFile': '.mg fayli noto‘g‘ri. MindGraph’dan eksport qilingan grafik faylni tanlang.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'JSON fayli oxunmadi, qayta urinib ko’ring',
   'canvas.import.cmapHeuristicSemantics': 'Bu CmapTools fayli havolaler uchun metn sirasi ehtiyatindan foydalanish edib — elaqeleri orijinal xerite bilan tekshiring.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Balanslangan yoki o\'ng tomonga o\'suvchi tartibni o\'zgartirish',
   'canvas.ribbon.tip.save': 'Ushbu aql xaritasini saqlang va tarixiy versiyani yozib oling',
   'canvas.ribbon.saveMenu': 'Variantlarni saqlash',
+  'canvas.ribbon.saveToLibrary': 'Natijalar kutubxonasiga saqlang',
+  'canvas.ribbon.saveToLibraryTip': 'Ushbu rasmni natijalar kutubxonasi jildiga saqlang',
   'canvas.ribbon.saveToFolder': 'Belgilangan jildga saqlang',
   'canvas.ribbon.saveToFolderEmpty': 'Hozircha jild yo‘q',
   'canvas.ribbon.saveToFolderNew': 'Yangi jild yarating va uni saqlang',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Natijalar kutubxonasiga saqlang',
-  'canvas.ribbon.saveToLibraryTip': 'Ushbu rasmni natijalar kutubxonasi jildiga saqlang',
 } as const

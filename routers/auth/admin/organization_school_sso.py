@@ -13,12 +13,14 @@ from routers.auth.dependencies import (
     require_global_organizations_edit,
     require_global_organizations_read,
 )
+from models.domain.auth import Organization
 from services.auth.school_sso.org_config import load_org_sso_row
 from services.auth.school_sso.org_config_admin import (
     SchoolSsoConfigError,
     admin_sso_payload,
     save_org_sso_config,
 )
+from services.redis.cache.redis_org_cache import org_cache
 from services.utils.error_types import DATABASE_ERRORS
 from utils.auth.admin_scope import AdminScope
 
@@ -32,6 +34,7 @@ class OrganizationSchoolSsoResponse(BaseModel):
 
     organization_id: int
     enabled: bool = False
+    locked: bool = False
     slug: str = ""
     authorize_url: str = ""
     token_url: str = ""
@@ -48,6 +51,7 @@ class OrganizationSchoolSsoUpdate(BaseModel):
     """Patch body for org school SSO settings."""
 
     enabled: bool = False
+    locked: bool = False
     slug: str = ""
     authorize_url: str = Field("", alias="authorizeUrl")
     token_url: str = Field("", alias="tokenUrl")
@@ -71,7 +75,8 @@ async def get_organization_school_sso(
     """Load school SSO settings for one organization."""
     try:
         row = await load_org_sso_row(db, org_id)
-        return admin_sso_payload(org_id, row, str(request.base_url))
+        org = await db.get(Organization, int(org_id))
+        return admin_sso_payload(org_id, row, str(request.base_url), org)
     except DATABASE_ERRORS as exc:
         logger.error("Failed to load school SSO config: %s", exc, exc_info=True)
         raise HTTPException(
@@ -92,7 +97,10 @@ async def update_organization_school_sso(
     try:
         row = await save_org_sso_config(db, org_id, body.model_dump())
         await db.commit()
-        return admin_sso_payload(org_id, row, str(request.base_url))
+        org = await db.get(Organization, int(org_id))
+        if org is not None:
+            await org_cache.write_through(org, org.code, org.invitation_code)
+        return admin_sso_payload(org_id, row, str(request.base_url), org)
     except SchoolSsoConfigError as exc:
         await db.rollback()
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc

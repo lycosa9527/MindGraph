@@ -243,10 +243,10 @@ def test_html_request_accepts_skill_ids() -> None:
 
 def test_package_is_private_to_the_owner(client: TestClient, api: FastAPI, tmp_path: Path) -> None:
     """A stored archive stays on the installing account and disappears on uninstall."""
-    assert client.put(f"/api/interactive-pages/skills/{_SKILL}", json=_BUNDLE).status_code == 200
+    assert client.put(f"/api/teaching-workspace/skills/{_SKILL}", json=_BUNDLE).status_code == 200
     payload = _zip({"SKILL.md": b"# Deck", "scripts/build.py": b"print('ok')\n"})
     stored = client.put(
-        f"/api/interactive-pages/skills/{_SKILL}/package",
+        f"/api/teaching-workspace/skills/{_SKILL}/package",
         files={"file": ("skill.zip", payload, "application/zip")},
     )
     assert stored.status_code == 204
@@ -256,13 +256,13 @@ def test_package_is_private_to_the_owner(client: TestClient, api: FastAPI, tmp_p
     other = TestClient(api)
     assert (
         other.put(
-            f"/api/interactive-pages/skills/{_SKILL}/package",
+            f"/api/teaching-workspace/skills/{_SKILL}/package",
             files={"file": ("skill.zip", payload, "application/zip")},
         ).status_code
         == 404
     )
     api.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=42, organization_id=7)
-    assert client.delete(f"/api/interactive-pages/skills/{_SKILL}").status_code == 204
+    assert client.delete(f"/api/teaching-workspace/skills/{_SKILL}").status_code == 204
     assert not archive.exists()
 
 
@@ -288,7 +288,7 @@ def test_page_tools_stay_guidance_only_without_packages(client: TestClient, monk
     )
     monkeypatch.setattr(interactive_pages, "check_endpoint_rate_limit", AsyncMock())
     monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
-    response = client.post("/api/interactive-pages/page", json={**_REQUEST, "skill_ids": [_SKILL]})
+    response = client.post("/api/teaching-workspace/page", json={**_REQUEST, "skill_ids": [_SKILL]})
     assert response.status_code == 200
     names = [tool["function"]["name"] for tool in chat.await_args_list[0].kwargs["tools"]]
     assert names == [
@@ -324,15 +324,15 @@ def test_page_agent_reads_sandbox_inventory(client: TestClient, monkeypatch: pyt
     )
     monkeypatch.setattr(interactive_pages, "check_endpoint_rate_limit", AsyncMock())
     monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
-    assert client.put(f"/api/interactive-pages/skills/{_SKILL}", json=_BUNDLE).status_code == 200
+    assert client.put(f"/api/teaching-workspace/skills/{_SKILL}", json=_BUNDLE).status_code == 200
     payload = _zip({"SKILL.md": b"# Deck", "references/scene.md": b"Pick a classroom scene.\n"})
     stored = client.put(
-        f"/api/interactive-pages/skills/{_SKILL}/package",
+        f"/api/teaching-workspace/skills/{_SKILL}/package",
         files={"file": ("skill.zip", payload, "application/zip")},
     )
     assert stored.status_code == 204
     response = client.post(
-        "/api/interactive-pages/page",
+        "/api/teaching-workspace/page",
         json={**_REQUEST, "skill": "Use cards.", "skill_ids": [_SKILL]},
     )
     assert response.status_code == 200

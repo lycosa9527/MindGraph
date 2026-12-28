@@ -4,11 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from agents.inline_recommendations.context_extractors import (
-    extract_bubble_map_context,
-    extract_circle_map_context,
-    extract_double_bubble_context,
-)
 from services.diagram.mindmap_identity import is_machine_node_id
 from services.diagram_edit.effects import build_expected_effect
 from services.diagram_edit.types import DiagramEditCommand
@@ -291,59 +286,6 @@ def test_leftover_live_key_rejects_unmapped_thinking_map_id() -> None:
     child = next(node for node in nodes if node.get("text") == "蒸发")
     assert child["id"] != "context-0"
     assert child["data"]["circleMapLegacyId"] == "context-0"
-
-
-def test_inline_rec_extractors_use_stamps_not_leftover_ids() -> None:
-    """UUID Thinking Map nodes still yield rec context after leftover migrate."""
-    circle = extract_circle_map_context(
-        [
-            {"id": "topic", "type": "topic", "text": "水"},
-            {
-                "id": "uid-evap",
-                "type": "bubble",
-                "text": "蒸发",
-                "data": {"circleMapUid": "uid-evap", "circleMapLegacyId": "context-0"},
-            },
-        ]
-    )
-    assert circle["context_texts"] == ["蒸发"]
-    bubble = extract_bubble_map_context(
-        [
-            {"id": "topic", "type": "topic", "text": "苹果"},
-            {
-                "id": "uid-red",
-                "type": "bubble",
-                "text": "红",
-                "data": {"bubbleMapUid": "uid-red", "bubbleMapLegacyId": "bubble-0"},
-            },
-        ]
-    )
-    assert bubble["attribute_texts"] == ["红"]
-    double = extract_double_bubble_context(
-        [
-            {"id": "left-topic", "text": "猫"},
-            {"id": "right-topic", "text": "狗"},
-            {
-                "id": "uid-sim",
-                "text": "宠物",
-                "data": {"doubleBubbleRole": "similarity", "groupIndex": 0},
-            },
-            {
-                "id": "uid-ld",
-                "text": "喵",
-                "data": {"doubleBubbleRole": "leftDiff", "groupIndex": 0},
-            },
-            {
-                "id": "uid-rd",
-                "text": "汪",
-                "data": {"doubleBubbleRole": "rightDiff", "groupIndex": 0},
-            },
-        ],
-        current_node_id="uid-ld",
-    )
-    assert double["similarity_texts"] == ["宠物"]
-    assert double["difference_texts"] == ["喵 | 汪"]
-    assert double["mode"] == "differences"
 
 
 def test_showcase_outline_splits_uuid_double_bubble_diffs() -> None:

@@ -57,7 +57,7 @@ async def test_store_library_diagram_png() -> None:
     """Rendered bytes are persisted as a draft attachment."""
     png = b"\x89PNG" + b"x" * 80
     stored = {
-        "file_path": "/api/chat/attachments/9/download",
+        "file_path": "/api/workshop-chat/attachments/9/download",
         "filename": "背影.png",
     }
     with patch(

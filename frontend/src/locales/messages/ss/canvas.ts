@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Sicela ukhetse umtfombo wesithonjana seluhlangotsi ngalunye.',
   'canvas.import.invalidFile': 'Ifayela legrafu lelingasebenti, sicela ukhetse lifayela le-MG lelitfunyelwe yi-MindGraph noma lifayela le-CMAP le-CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Ifayela le .mg lelingasebenti. Sicela ukhetse ifayela legrafu lelitfunyelwe kusuka ku-MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Awukhoni kuhlatiya lifayela lesitfombe, sicela uphindze uzame',
   'canvas.import.cmapHeuristicSemantics': 'Leli fayela le-CmapTools lisebentisa kulandzelana kwembhalo regression kuphetsa budlelwane bekuxhumana. Sicela ucinisekise ngekumelene nesitfombe sekucala ku-canvas.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Gucula indlela lelinganiselako noma lekhula ngasekudla',
   'canvas.ribbon.tip.save': 'Gcina lelibalave lengcondvo bese urekhoda luhlobo lwemlandvo',
   'canvas.ribbon.saveMenu': 'Gcina lokukhetsako',
+  'canvas.ribbon.saveToLibrary': 'Gcina emtapweni wemiphumela',
+  'canvas.ribbon.saveToLibraryTip': 'Gcina lesitfombe kufolda yemtapo wemiphumela',
   'canvas.ribbon.saveToFolder': 'Gcina kufolda lechaziwe',
   'canvas.ribbon.saveToFolderEmpty': 'Kute ifolda',
   'canvas.ribbon.saveToFolderNew': 'Dala ifolda lensha bese uyayigcina',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Gcina emtapweni wemiphumela',
-  'canvas.ribbon.saveToLibraryTip': 'Gcina lesitfombe kufolda yemtapo wemiphumela',
 } as const

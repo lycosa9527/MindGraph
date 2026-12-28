@@ -68,7 +68,7 @@ function asAssignment(row: unknown): MindmateFolderAssignment | null {
 }
 
 async function fetchMindmateFolders(): Promise<MindmateFolderSnapshot> {
-  const response = await authFetch('/api/mindmate-folders')
+  const response = await authFetch('/api/my-library/folders')
   if (!response.ok) {
     if (response.status === 401) handle401()
     throw new Error('Failed to fetch MindMate folders')
@@ -89,7 +89,7 @@ async function createMindmateFolder(
   name: string,
   style: LibraryFolderStyle = DEFAULT_LIBRARY_FOLDER_STYLE
 ): Promise<MindmateFolder> {
-  const response = await authFetch('/api/mindmate-folders', {
+  const response = await authFetch('/api/my-library/folders', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, style: normalizeFolderStyle(style) }),
@@ -114,7 +114,7 @@ async function patchMindmateFolder(
   if (patch.style !== undefined) {
     body.style = normalizeFolderStyle(patch.style)
   }
-  const response = await authFetch(`/api/mindmate-folders/${folderId}`, {
+  const response = await authFetch(`/api/my-library/folders/${folderId}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
@@ -130,7 +130,7 @@ async function renameMindmateFolder(folderId: string, name: string): Promise<voi
 }
 
 async function deleteMindmateFolder(folderId: string): Promise<void> {
-  const response = await authFetch(`/api/mindmate-folders/${folderId}`, {
+  const response = await authFetch(`/api/my-library/folders/${folderId}`, {
     method: 'DELETE',
   })
   if (!response.ok) {
@@ -144,7 +144,7 @@ async function moveMindmateConversation(
   folderId: string | null
 ): Promise<void> {
   const response = await authFetch(
-    `/api/mindmate-folders/conversations/${encodeURIComponent(conversationId)}`,
+    `/api/my-library/folders/conversations/${encodeURIComponent(conversationId)}`,
     {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },

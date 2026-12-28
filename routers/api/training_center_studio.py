@@ -149,7 +149,7 @@ def _item(job: TrainingCenterJob) -> dict[str, Any]:
         "error": job.error,
         "version": job.version,
         "duration_ms": job.duration_ms,
-        "thumbnail_url": f"/api/certification/center/studio/jobs/{job.id}/thumbnail" if job.thumbnail_key else "",
+        "thumbnail_url": f"/api/certification/courses/studio/jobs/{job.id}/thumbnail" if job.thumbnail_key else "",
         "has_captions": bool(job.caption_digest),
         "has_quiz": bool(job.quiz_digest),
     }
@@ -161,7 +161,7 @@ async def studio_reports(db: _Db) -> dict[str, list[CourseReport]]:
     return {"courses": await course_reports(db)}
 
 
-@router.get("/courses/{course_id}/assets")
+@router.get("/{course_id}/assets")
 async def studio_assets(course_id: str) -> dict[str, list[LessonAssets]]:
     """Read the current course's file inventory independently of this server's jobs."""
     return {"items": await asyncio.to_thread(course_assets, course_id)}
@@ -178,7 +178,7 @@ async def list_studio_jobs(db: _Db) -> dict[str, Any]:
     return {"items": [_item(row) for row in await db.scalars(query)]}
 
 
-@router.post("/courses/{course_id}/jobs")
+@router.post("/{course_id}/jobs")
 async def create_studio_job(course_id: str, body: NewUpload, db: _Db, user: _Author) -> dict[str, Any]:
     """Allocate one private multipart upload for this course."""
     job = await create_job(db, course_id, int(user.id), body.title, body.sort_order, body.size, body.request_id)

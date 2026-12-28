@@ -135,9 +135,4 @@ export const trainingCenterRoutes: RouteRecordRaw[] = [
       titleKey: 'meta.pageTitle.trainingCenterLesson',
     },
   },
-  {
-    path: '/certification/library',
-    name: 'CertificationLibrary',
-    redirect: { name: 'CertificationManage' },
-  },
 ]

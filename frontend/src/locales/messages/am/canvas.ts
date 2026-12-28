@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'እባክዎ ለእያንዳንዱ ጎን የአዶ ምንጭ ይምረጡ።',
   'canvas.import.invalidFile': 'ልክ ያልሆነ የግራፍ ፋይል፣ እባክዎ በMindGraph ወደ ውጭ የተላከውን የMG ፋይል ወይም የCMAP የCmapTools ፋይል ይምረጡ።, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'ልክ ያልሆነ .mg ፋይል። እባክዎ ከ MindGraph ወደ ውጭ የተላከ የግራፍ ፋይል ይምረጡ።',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'የምስል ፋይልን መተንተን አልተቻለም፣ እባክዎ እንደገና ይሞክሩ',
   'canvas.import.cmapHeuristicSemantics': 'ይህ የCmapTools ፋይል የግንኙነቱን ግንኙነቱን ለማወቅ የጽሑፍ ቅደም ተከተል መልሶ ማግኛን ይጠቀማል። እባክዎ በሸራው ላይ ካለው የመጀመሪያው ምስል ጋር ያረጋግጡት።',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'የተመጣጠነ ወይም ትክክለኛ እድገት አቀማመጥን ቀይር',
   'canvas.ribbon.tip.save': 'ይህንን የአዕምሮ ካርታ ያስቀምጡ እና ታሪካዊ ቅጂ ይቅረጹ',
   'canvas.ribbon.saveMenu': 'አማራጮችን ያስቀምጡ',
+  'canvas.ribbon.saveToLibrary': 'በውጤቶች ቤተ-መጽሐፍት ውስጥ ያስቀምጡ',
+  'canvas.ribbon.saveToLibraryTip': 'ይህንን ምስል ወደ የውጤት ቤተ-መጽሐፍት አቃፊ ያስቀምጡ',
   'canvas.ribbon.saveToFolder': 'ወደተገለጸው አቃፊ አስቀምጥ',
   'canvas.ribbon.saveToFolderEmpty': 'እስካሁን ምንም አቃፊ የለም።',
   'canvas.ribbon.saveToFolderNew': 'አዲስ አቃፊ ይፍጠሩ እና ያስቀምጡት።',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'በውጤቶች ቤተ-መጽሐፍት ውስጥ ያስቀምጡ',
-  'canvas.ribbon.saveToLibraryTip': 'ይህንን ምስል ወደ የውጤት ቤተ-መጽሐፍት አቃፊ ያስቀምጡ',
 } as const

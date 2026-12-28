@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'გთხოვთ, აირჩიოთ ხატის წყარო თითოეული მხარისთვის.',
   'canvas.import.invalidFile': 'გრაფის ფაილი არასწორია, გთხოვთ, აირჩიოთ MindGraph-ის მიერ ექსპორტირებული MG ფაილი ან CmapTools-ის CMAP ფაილი, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'არასწორი .mg ფაილი. გთხოვთ, აირჩიოთ MindGraph-დან ექსპორტირებული გრაფიკული ფაილი.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'სურათის ფაილის გარჩევა შეუძლებელია, გთხოვთ, სცადოთ ხელახლა',
   'canvas.import.cmapHeuristicSemantics': 'ეს CmapTools ფაილი იყენებს ტექსტის თანმიმდევრობის რეგრესიას კავშირის ურთიერთობის დასადგენად. გთხოვთ, გადაამოწმოთ იგი ტილოზე თავდაპირველ სურათზე.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'დაბალანსებული ან მარჯვნივ მზარდი განლაგების გადართვა',
   'canvas.ribbon.tip.save': 'შეინახეთ ეს გონებრივი რუკა და ჩაწერეთ ისტორიული ვერსია',
   'canvas.ribbon.saveMenu': 'პარამეტრების შენახვა',
+  'canvas.ribbon.saveToLibrary': 'შენახვა შედეგების ბიბლიოთეკაში',
+  'canvas.ribbon.saveToLibraryTip': 'შეინახეთ ეს სურათი შედეგების ბიბლიოთეკის საქაღალდეში',
   'canvas.ribbon.saveToFolder': 'შენახვა მითითებულ საქაღალდეში',
   'canvas.ribbon.saveToFolderEmpty': 'საქაღალდე ჯერ არ არის',
   'canvas.ribbon.saveToFolderNew': 'შექმენით ახალი საქაღალდე და შეინახეთ იგი',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'შენახვა შედეგების ბიბლიოთეკაში',
-  'canvas.ribbon.saveToLibraryTip': 'შეინახეთ ეს სურათი შედეგების ბიბლიოთეკის საქაღალდეში',
 } as const

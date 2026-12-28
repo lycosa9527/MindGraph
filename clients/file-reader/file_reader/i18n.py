@@ -91,13 +91,23 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "send.overlay": "Connect your account to send chat exports",
         "platform.title": "Local client",
         "platform.hint": "Tip: You can also export chats to a folder on the left instead.",
-        "platform.hint.wechat_live": "Check one or more chats on the left, preview a chat by clicking its name, then upload when the pairing code appears.",
-        "platform.hint.wechat_hook": "First-time setup: run as Administrator, connect once, log out and back into WeChat. After that it remembers you.",
-        "platform.hint.wechat_hook_active": "Do this now in WeChat: log out, then log in again while this app is waiting.",
+        "platform.hint.wechat_live": (
+            "Check one or more chats on the left, preview a chat by clicking "
+            "its name, then upload when the pairing code appears."
+        ),
+        "platform.hint.wechat_hook": (
+            "First-time setup: run as Administrator, connect once, log out "
+            "and back into WeChat. After that it remembers you."
+        ),
+        "platform.hint.wechat_hook_active": (
+            "Do this now in WeChat: log out, then log in again while this app is waiting."
+        ),
         "platform.hint.wechat_connecting": "Keep WeChat open. This usually takes a few seconds.",
         "platform.hint.wechat_cached": "This WeChat account is already unlocked on this PC — chats load automatically.",
         "platform.hint.wechat_failed": "Could not connect. Try the steps below, or export chats manually on the left.",
-        "platform.hint.wechat_version_changed": "WeChat was updated ({old} → {new}). Click «Connect to WeChat» or «Read chats» to unlock again.",
+        "platform.hint.wechat_version_changed": (
+            "WeChat was updated ({old} → {new}). Click «Connect to WeChat» or «Read chats» to unlock again."
+        ),
         "platform.wechat.start": "Connect to WeChat",
         "platform.wechat.read_db": "Read chats",
         "platform.wechat.starting": "Connecting…",
@@ -152,11 +162,21 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "send.chat_preview_error": "Could not load messages: {detail}",
         "send.chat_preview_count": "{count} message(s) · showing last {shown}",
         "send.keys_scan_failed": "Database key scan failed — use export folder or retry",
-        "error.wechat_keys_v3_short": "Passphrase not found in WeChat memory. Keep WeChat open and retry, or export manually.",
-        "error.wechat_keys_v4_short": "x'hex' keys not found in Weixin memory. Browse a few chats and retry, or export manually.",
-        "error.wechat_keys_v41_hook_short": "wx_key hook did not capture a key. Run as Administrator, log out and log back in to Weixin, then retry.",
-        "error.wechat_wx_key_dll_missing": "wx_key.dll is required for Weixin 4.1.10.31+ but was not found beside the app.",
-        "error.wechat_wx_key_hook_failed": "wx_key.dll hook failed. Run as Administrator, log out and log back in to Weixin, then retry.",
+        "error.wechat_keys_v3_short": (
+            "Passphrase not found in WeChat memory. Keep WeChat open and retry, or export manually."
+        ),
+        "error.wechat_keys_v4_short": (
+            "x'hex' keys not found in Weixin memory. Browse a few chats and retry, or export manually."
+        ),
+        "error.wechat_keys_v41_hook_short": (
+            "wx_key hook did not capture a key. Run as Administrator, log out and log back in to Weixin, then retry."
+        ),
+        "error.wechat_wx_key_dll_missing": (
+            "wx_key.dll is required for Weixin 4.1.10.31+ but was not found beside the app."
+        ),
+        "error.wechat_wx_key_hook_failed": (
+            "wx_key.dll hook failed. Run as Administrator, log out and log back in to Weixin, then retry."
+        ),
         "status.sync.wechat_scanning": "Scanning Weixin process memory for SQLCipher keys…",
         "platform.dingtalk.process": "DingTalk — manual export",
         "platform.dingtalk.login": "Export from DingTalk desktop",
@@ -187,13 +207,17 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "platform.dingtalk.decrypt_failed": "Could not decrypt DingTalk database",
         "platform.hint.dingtalk_connecting": "Click Start to read chats from the local DingTalk database.",
         "platform.hint.dingtalk_ready": "Local database detected · click Start to load chats",
-        "platform.hint.dingtalk_live": "Local DingTalk chats loaded · pick chats and upload when the pairing code appears",
+        "platform.hint.dingtalk_live": (
+            "Local DingTalk chats loaded · pick chats and upload when the pairing code appears"
+        ),
         "platform.hint.dingtalk_failed": "Database read failed · use manual export folder or retry",
         "send.scanning_dingtalk_db": "Reading DingTalk chat database…",
         "send.dingtalk_scan_failed": "DingTalk database read failed — use export folder or retry",
         "error.dingtalk_db_read": "Could not read DingTalk database: {detail}",
         "status.sync.dingtalk_ready": "DingTalk DB detected · click Start on the right to load chats",
-        "status.sync.dingtalk_live": "Local DingTalk chats loaded · pick chats and upload when the pairing code appears",
+        "status.sync.dingtalk_live": (
+            "Local DingTalk chats loaded · pick chats and upload when the pairing code appears"
+        ),
         "platform.wecom.hint": "Keep WeCom (企业微信) open and logged in, then click Start to scan keys and load chats.",
         "platform.wecom.section_status": "Status",
         "platform.wecom.section_next": "Next steps",
@@ -239,14 +263,18 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "status.sync.wecom_live": "Local WeCom chats loaded · pick chats and upload when the pairing code appears",
         "status.sync.primary": "Synced with MindGraph website",
         "status.sync.secondary": "Signed in as {name} · open Chat history import on the website or canvas",
-        "status.sync.wechat_ready": "WeChat DB detected · export to the folder and upload when the pairing code appears",
+        "status.sync.wechat_ready": (
+            "WeChat DB detected · export to the folder and upload when the pairing code appears"
+        ),
         "status.sync.wechat_live": "Local WeChat chats loaded · pick a chat and upload when the pairing code appears",
         "status.ready.chat": "Ready · {chat} → {package}",
         "status.ready.chats": "Ready · {count} chats → {package}",
         "status.pairing.primary": "Pairing code · {code}",
         "status.pairing.secondary": "Website opened chat import · {package}",
         "status.ready.export": "Ready · {file} → {package}",
-        "dialog.open_web_import": "Open Chat history import on the MindGraph website first. The pairing code will appear here automatically.",
+        "dialog.open_web_import": (
+            "Open Chat history import on the MindGraph website first. The pairing code will appear here automatically."
+        ),
         "dialog.title": "MindGraph File Reader",
         "dialog.pick_session": "Select a live website session first.",
         "dialog.pick_file": "Select a chat export file first.",
@@ -291,8 +319,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "error.auth_failed": "Sign-in failed. Check your API token and phone number.",
         "error.profile_failed": "Could not load your profile.",
         "error.feature_disabled": (
-            "Knowledge Space is disabled on this server. "
-            "Ask your admin to set FEATURE_KNOWLEDGE_SPACE=True and deploy the latest backend."
+            "A required feature is disabled on this server. Ask your admin to enable it and deploy the latest backend."
         ),
         "error.api_missing": (
             "This server does not support Document Summary yet. Deploy the latest MindGraph backend."
@@ -582,9 +609,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "error.network": "无法连接服务器，请检查地址和网络。",
         "error.auth_failed": "登录失败，请检查 API 令牌和手机号。",
         "error.profile_failed": "无法加载用户资料。",
-        "error.feature_disabled": (
-            "此服务器未启用知识空间。请联系管理员设置 FEATURE_KNOWLEDGE_SPACE=True 并部署最新后端。"
-        ),
+        "error.feature_disabled": "此服务器未启用所需功能。请联系管理员开启该功能并部署最新后端。",
         "error.api_missing": "此服务器尚不支持文档总结，请部署最新 MindGraph 后端。",
         "error.packages_failed": "无法加载资料包：{detail}",
         "error.connection_failed": "连接失败。",

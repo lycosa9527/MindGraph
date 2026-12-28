@@ -1,7 +1,7 @@
 """Load a library diagram and store a rendered PNG as a 研习社 attachment.
 
 Bytes go to COS (local disk only when COS is off). Compose inserts markdown
-that points at ``/api/chat/attachments/{id}/download``; peers pull the same
+that points at ``/api/workshop-chat/attachments/{id}/download``; peers pull the same
 URL and get a short-lived COS redirect.
 
 Playwright capture stays in the route so this module never imports ``routers.api``.

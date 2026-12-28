@@ -6,6 +6,7 @@ import { TRAINING_ROLES } from '@/config/trainingRoles'
 import { type OrgMember, useWorkshopChatStore } from '@/stores/workshopChat'
 import { apiUpload } from '@/utils/apiClient'
 import { stripMindmateDiagramIdComments } from '@/utils/mindmateDiagramMeta'
+import { workshopAttachmentMarkdown } from '@/utils/workshopAttachment'
 import {
   type ComposeFormatType,
   applyComposeFormat,
@@ -205,14 +206,10 @@ export function useWorkshopComposeDraft() {
     try {
       const formData = new FormData()
       formData.append('file', file)
-      const res = await apiUpload('/api/chat/upload', formData)
+      const res = await apiUpload('/api/workshop-chat/upload', formData)
       if (res.ok) {
-        const data = (await res.json()) as { filename?: string; file_path?: string }
-        if (!data.file_path) return
-        const isImage = file.type.startsWith('image/')
-        const mdLink = isImage
-          ? `![${data.filename || file.name}](${data.file_path})`
-          : `[${data.filename || file.name}](${data.file_path})`
+        const mdLink = workshopAttachmentMarkdown(await res.json(), file)
+        if (!mdLink) return
         const el = textareaRef.value
         const start = el?.selectionStart ?? content.value.length
         const end = el?.selectionEnd ?? start

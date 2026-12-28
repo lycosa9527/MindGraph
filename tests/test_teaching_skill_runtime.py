@@ -97,10 +97,10 @@ def test_connector_url_rejects_private_targets() -> None:
 
 def test_skill_env_is_sealed_and_private(client: TestClient, tmp_path: Path) -> None:
     """Saved values stay encrypted on disk and never come back in the API."""
-    saved = client.put("/api/interactive-pages/skill-env", json={"values": {"GEMINI_API_KEY": "secret-key"}})
+    saved = client.put("/api/teaching-workspace/skill-env", json={"values": {"GEMINI_API_KEY": "secret-key"}})
     assert saved.status_code == 200
     assert saved.json() == {"saved": ["GEMINI_API_KEY"]}
-    listed = client.get("/api/interactive-pages/skill-env")
+    listed = client.get("/api/teaching-workspace/skill-env")
     assert listed.json() == {"saved": ["GEMINI_API_KEY"]}
     blob = (tmp_path / "workspace" / "42" / "secrets" / "env.sealed").read_bytes()
     assert b"secret-key" not in blob
@@ -109,45 +109,45 @@ def test_skill_env_is_sealed_and_private(client: TestClient, tmp_path: Path) -> 
 
 def test_needed_skill_env_blocks_generation_until_saved(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """A skill that names an API key pauses generation until the teacher saves it."""
-    assert client.put(f"/api/interactive-pages/skills/{_SKILL}", json=_BUNDLE).status_code == 200
+    assert client.put(f"/api/teaching-workspace/skills/{_SKILL}", json=_BUNDLE).status_code == 200
     stored = client.put(
-        f"/api/interactive-pages/skills/{_SKILL}/package",
+        f"/api/teaching-workspace/skills/{_SKILL}/package",
         files={"file": ("skill.zip", _zip("# Deck\nUse GEMINI_API_KEY.\n"), "application/zip")},
     )
     assert stored.status_code == 204
-    needed = client.get(f"/api/interactive-pages/skill-env/needed?skill_ids={_SKILL}")
+    needed = client.get(f"/api/teaching-workspace/skill-env/needed?skill_ids={_SKILL}")
     assert needed.json()["missing"] == ["GEMINI_API_KEY"]
     chat = AsyncMock()
     monkeypatch.setattr(interactive_pages, "check_endpoint_rate_limit", AsyncMock())
     monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
-    blocked = client.post("/api/interactive-pages/page", json={**_REQUEST, "skill_ids": [_SKILL]})
+    blocked = client.post("/api/teaching-workspace/page", json={**_REQUEST, "skill_ids": [_SKILL]})
     assert blocked.status_code == 409
     assert blocked.json()["detail"]["missing"] == ["GEMINI_API_KEY"]
     chat.assert_not_called()
-    client.put("/api/interactive-pages/skill-env", json={"values": {"GEMINI_API_KEY": "secret-key"}})
-    ready = client.get(f"/api/interactive-pages/skill-env/needed?skill_ids={_SKILL}")
+    client.put("/api/teaching-workspace/skill-env", json={"values": {"GEMINI_API_KEY": "secret-key"}})
+    ready = client.get(f"/api/teaching-workspace/skill-env/needed?skill_ids={_SKILL}")
     assert ready.json()["missing"] == []
 
 
 def test_connector_store_hides_token(client: TestClient) -> None:
     """Connector tokens stay write-only and private to the installing account."""
     saved = client.put(
-        f"/api/interactive-pages/connectors/{_CONNECTOR}",
+        f"/api/teaching-workspace/connectors/{_CONNECTOR}",
         json={"name": "Campus MCP", "url": "https://mcp.example.com/api", "token": "tok-secret"},
     )
     assert saved.status_code == 200
     assert saved.json()["has_token"] is True
     assert "tok-secret" not in saved.text
-    listed = client.get("/api/interactive-pages/connectors")
+    listed = client.get("/api/teaching-workspace/connectors")
     assert listed.json()["items"][0]["name"] == "Campus MCP"
     assert "tok-secret" not in listed.text
-    assert client.delete(f"/api/interactive-pages/connectors/{_CONNECTOR}").status_code == 204
-    assert client.get("/api/interactive-pages/connectors").json()["total"] == 0
+    assert client.delete(f"/api/teaching-workspace/connectors/{_CONNECTOR}").status_code == 204
+    assert client.get("/api/teaching-workspace/connectors").json()["total"] == 0
 
 
 def test_oversized_env_preserves_previous_values(client: TestClient) -> None:
     """Reject an encoded map larger than the read budget before replacing the old record."""
-    url = "/api/interactive-pages/skill-env"
+    url = "/api/teaching-workspace/skill-env"
     assert client.put(url, json={"values": {"FIRST": "keep"}}).status_code == 200
     updates = {f"VALUE_{number}": "x" * 4096 for number in range(12)}
     assert client.put(url, json={"values": updates}).status_code == 413
@@ -158,7 +158,7 @@ def test_oversized_env_preserves_previous_values(client: TestClient) -> None:
 def test_page_agent_routes_connector_arguments(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     """Distinct remote names that normalize alike must still reach the right MCP method."""
     url = "https://mcp.example.com/api"
-    saved = client.put(f"/api/interactive-pages/connectors/{_CONNECTOR}", json={"name": "Lessons", "url": url})
+    saved = client.put(f"/api/teaching-workspace/connectors/{_CONNECTOR}", json={"name": "Lessons", "url": url})
     assert saved.status_code == 200
     schema = {"type": "object", "properties": {"topic": {"type": "string"}}}
     tools = [{"name": name, "schema": schema} for name in ("find.lesson", "find_lesson")]
@@ -179,7 +179,7 @@ def test_page_agent_routes_connector_arguments(client: TestClient, monkeypatch: 
         ]
     )
     monkeypatch.setattr(interactive_pages.llm_service, "chat_raw", chat)
-    response = client.post("/api/interactive-pages/page", json=_REQUEST)
+    response = client.post("/api/teaching-workspace/page", json=_REQUEST)
     assert response.status_code == 200
     invoke.assert_awaited_once_with(url, "", "find_lesson", {"topic": "water"})
 

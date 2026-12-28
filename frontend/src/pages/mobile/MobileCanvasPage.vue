@@ -45,8 +45,8 @@ import {
   getDiagramBrainstorm,
   getDiagramOperations,
   getPanelCoordinator,
+  useCanvasSelectionReset,
   useCanvasToolbarApps,
-  useInlineRecommendationsCoordinator,
   useLanguage,
   useNodeActions,
   useNotifications,
@@ -175,7 +175,7 @@ useDiagramSnapshotCapture({
   isDiagramOwner: computed(() => diagramStore.collabIsDiagramOwner),
 })
 const previewStore = useMindMapSubgraphPreviewStore()
-const inlineRecCoordinator = useInlineRecommendationsCoordinator()
+useCanvasSelectionReset()
 useNodeActions()
 
 useKittyVoiceSelectionBus('MobileCanvasPage')
@@ -286,7 +286,6 @@ useMobileCanvasRouteLoader({
   llmResultsStore,
   savedDiagramsStore,
   featureFlagsStore,
-  inlineRecCoordinator,
   diagramType,
   currentLanguage,
   promptLanguage,
@@ -351,7 +350,6 @@ useNewCanvasTypeQueryBootstrap({
 })
 
 onUnmounted(() => {
-  inlineRecCoordinator.teardown()
   mobileCanvasEvents.teardown()
   const flushPromise = diagramAutoSave.flushOnLeave()
   void flushPromise.finally(() => {

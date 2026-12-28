@@ -72,7 +72,7 @@ export {
   useConceptMapRelationship,
   CONCEPT_MAP_GENERATING_KEY,
 } from './editor/useConceptMapRelationship'
-export { useInlineRecommendationsCoordinator } from './editor/useInlineRecommendationsCoordinator'
+export { useCanvasSelectionReset } from './canvasPage/useCanvasSelectionReset'
 export { useWorkshop } from './workshop/useWorkshop'
 export type { WorkshopUpdate } from './workshop/useWorkshop'
 export { useSnapshotHistory } from './editor/useSnapshotHistory'

@@ -32,6 +32,7 @@ const saving = ref(false)
 const config = ref<AdminOrganizationSchoolSsoConfig | null>(null)
 
 const enabled = ref(false)
+const locked = ref(false)
 const slug = ref('')
 const authorizeUrl = ref('')
 const tokenUrl = ref('')
@@ -85,6 +86,7 @@ const callbackUrl = computed(() => {
 function applyRow(row: AdminOrganizationSchoolSsoConfig): void {
   config.value = row
   enabled.value = row.enabled
+  locked.value = row.locked === true
   slug.value = row.slug
   authorizeUrl.value = row.authorize_url
   tokenUrl.value = row.token_url
@@ -137,6 +139,7 @@ async function saveConfig(): Promise<boolean> {
   try {
     const body: Parameters<typeof updateAdminOrganizationSchoolSso>[1] = {
       enabled: enabled.value,
+      locked: locked.value,
       slug: slug.value.trim(),
       authorizeUrl: authorizeUrl.value.trim(),
       tokenUrl: tokenUrl.value.trim(),
@@ -228,6 +231,17 @@ defineExpose({ saveConfig, saving })
           :disabled="fieldsReadOnly"
         />
       </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <span :class="labelClass"><I18nText k="admin.schoolSso.locked" /></span>
+        <el-switch
+          v-model="locked"
+          :disabled="fieldsReadOnly"
+        />
+      </div>
+      <p class="mindbot-swiss-hint text-xs m-0 sm:pl-[178px]">
+        <I18nText k="admin.schoolSso.lockedHint" />
+      </p>
 
       <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
         <span :class="labelClass"><I18nText k="admin.schoolSso.slug" /></span>

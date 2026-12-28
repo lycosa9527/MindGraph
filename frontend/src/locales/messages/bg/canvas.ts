@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Моля, изберете източник на икона за всяка страна.',
   'canvas.import.invalidFile': 'Невалиден файл с диаграма. Изберете MindGraph .mg, .cmap, .xmind, .mm или .emmx.',
   'canvas.import.invalidMgFile': 'Невалиден .mg файл. Моля, изберете графичен файл, експортиран от MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Файлът с изображение не може да бъде анализиран, моля, опитайте отново',
   'canvas.import.cmapHeuristicSemantics': 'Този файл на CmapTools използва регресия на текстова последователност, за да изведе връзката на връзката. Моля, проверете го спрямо оригиналното изображение на платното.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Превключване на балансирано или растящо надясно оформление',
   'canvas.ribbon.tip.save': 'Запазете тази мисловна карта и запишете историческа версия',
   'canvas.ribbon.saveMenu': 'Опции за запазване',
+  'canvas.ribbon.saveToLibrary': 'Запазване в библиотека с резултати',
+  'canvas.ribbon.saveToLibraryTip': 'Запазете тази снимка в папката на библиотеката с резултати',
   'canvas.ribbon.saveToFolder': 'Запазване в определена папка',
   'canvas.ribbon.saveToFolderEmpty': 'Все още няма папка',
   'canvas.ribbon.saveToFolderNew': 'Създайте нова папка и я запазете',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Запазване в библиотека с резултати',
-  'canvas.ribbon.saveToLibraryTip': 'Запазете тази снимка в папката на библиотеката с резултати',
 } as const

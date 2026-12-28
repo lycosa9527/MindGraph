@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'โปรดเลือกแหล่งที่มาของไอคอนสำหรับแต่ละด้าน',
   'canvas.import.invalidFile': 'ไฟล์แผนภาพไม่ถูกต้อง เลือก MindGraph .mg, .cmap, .xmind, .mm หรือ .emmx',
   'canvas.import.invalidMgFile': 'ไฟล์ .mg ไม่ถูกต้อง โปรดเลือกไฟล์กราฟที่ส่งออกจาก MindGraph',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'ไม่สามารถแยกวิเคราะห์ไฟล์ไดอแกรม กรุณาลองอีกครั้ง',
   'canvas.import.cmapHeuristicSemantics': 'ไฟล์ CmapTools นี้ใช้การถอยกลับตามลำดับข้อความสำหรับลิงก์—โปรดตรวจความสัมพันธ์กับแผนที่ต้นฉบับ',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'สลับเค้าโครงที่สมดุลหรือขยายไปทางขวา',
   'canvas.ribbon.tip.save': 'บันทึกแผนที่ความคิดนี้และบันทึกเวอร์ชันทางประวัติศาสตร์',
   'canvas.ribbon.saveMenu': 'บันทึกตัวเลือก',
+  'canvas.ribbon.saveToLibrary': 'บันทึกลงในไลบรารีผลลัพธ์',
+  'canvas.ribbon.saveToLibraryTip': 'บันทึกรูปภาพนี้ลงในโฟลเดอร์ไลบรารีผลลัพธ์',
   'canvas.ribbon.saveToFolder': 'บันทึกไปยังโฟลเดอร์ที่ระบุ',
   'canvas.ribbon.saveToFolderEmpty': 'ยังไม่มีโฟลเดอร์',
   'canvas.ribbon.saveToFolderNew': 'สร้างโฟลเดอร์ใหม่และบันทึก',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'บันทึกลงในไลบรารีผลลัพธ์',
-  'canvas.ribbon.saveToLibraryTip': 'บันทึกรูปภาพนี้ลงในโฟลเดอร์ไลบรารีผลลัพธ์',
 } as const

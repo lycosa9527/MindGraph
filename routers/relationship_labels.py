@@ -58,9 +58,7 @@ async def _stream_labels(req, user: User | None, is_next: bool):
     generator = get_relationship_labels_generator()
     user_id = user.id if user and hasattr(user, "id") else None
     org_id = getattr(user, "organization_id", None) if user else None
-    endpoint = (
-        "/thinking_mode/relationship_labels/next_batch" if is_next else "/thinking_mode/relationship_labels/start"
-    )
+    endpoint = "/api/thinking/relationship_labels/next_batch" if is_next else "/api/thinking/relationship_labels/start"
     chunk_count = 0
     raw_lang = (getattr(req, "language", None) or "en").strip().lower()
     text_blobs = collect_relationship_label_text_blobs(req)
@@ -112,7 +110,7 @@ async def _stream_labels(req, user: User | None, is_next: bool):
             yield sse_data({"event": "error", "message": "No response"})
 
 
-@router.post("/thinking_mode/relationship_labels/start")
+@router.post("/api/thinking/relationship_labels/start")
 async def start_relationship_labels(
     req: RelationshipLabelsStartRequest,
     request: Request,
@@ -172,7 +170,7 @@ async def start_relationship_labels(
     )
 
 
-@router.post("/thinking_mode/relationship_labels/next_batch")
+@router.post("/api/thinking/relationship_labels/next_batch")
 async def next_relationship_labels_batch(
     req: RelationshipLabelsNextRequest,
     current_user: User = Depends(get_current_user),
@@ -199,7 +197,7 @@ async def next_relationship_labels_batch(
     )
 
 
-@router.post("/thinking_mode/relationship_labels/cleanup")
+@router.post("/api/thinking/relationship_labels/cleanup")
 async def cleanup_relationship_labels(
     req: RelationshipLabelsCleanupRequest,
     _current_user: User = Depends(get_current_user),

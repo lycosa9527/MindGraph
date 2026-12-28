@@ -22,7 +22,6 @@ from config.settings import config
 from models import (
     GenerateMindmapFromPackageRequest,
     Messages,
-    WebContentGenerateRequest,
     WebContentMindmapPngRequest,
     get_request_language,
 )
@@ -414,36 +413,6 @@ def _sanitize_correlation_header(value: Optional[str], max_len: int = 128) -> Op
     if not stripped:
         return None
     return stripped[:max_len]
-
-
-@router.post("/generate_from_web_content")
-async def generate_from_web_content(
-    req: WebContentGenerateRequest,
-    request: Request,
-    current_user: Optional[User] = Depends(get_current_user_or_api_key),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
-):
-    """
-    Generate a mind map specification from extracted web page text (mind map only).
-
-    Rate limited: 100 requests per minute per user/IP.
-    """
-    if current_user is not None:
-        await assert_student_ai_capability(db, current_user, request, "web_generate")
-    return await _generate_mindmap_from_resolved_content(
-        page_content=req.page_content.strip(),
-        language=req.language,
-        content_format=req.content_format,
-        page_title=req.page_title,
-        page_url=req.page_url,
-        request=request,
-        current_user=current_user,
-        endpoint_path="/api/generate_from_web_content",
-        rate_limit_key="generate_from_web_content",
-        require_chrome_tier=True,
-        diagram_type=req.diagram_type,
-        ai_content_level=req.ai_content_level,
-    )
 
 
 @router.post("/canvas/generate_mindmap_from_image")

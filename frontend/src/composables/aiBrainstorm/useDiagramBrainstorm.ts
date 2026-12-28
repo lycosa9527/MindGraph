@@ -2,7 +2,7 @@
  * useDiagramBrainstorm - Composable for AI brainstorm (瀑布流) AI-suggested nodes
  *
  * Handles:
- * - SSE streaming from /thinking_mode/ai_brainstorm/start and /next_batch
+ * - SSE streaming from /api/thinking/ai_brainstorm/start and /next_batch
  * - Session management
  * - Multi-select and assembly to diagram
  *

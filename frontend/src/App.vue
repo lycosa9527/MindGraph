@@ -47,6 +47,8 @@ import { isMindgraphHeadlessExportSurface } from '@/utils/headlessExportSession'
 import { privacyPageDocumentTitle, privacyPageHtmlLang } from '@/utils/privacyPageLocale'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
 import type { SchoolExpiredInfo } from '@/utils/schoolExpiredLockout'
+import { schoolSsoLockForced } from '@/utils/schoolSsoLockout'
+import { PLATFORM_USER_ROLES } from '@/utils/userRoleDisplay'
 import {
   shouldShowTestServerBannerOnVisit,
   shouldShowTestServerWatermark,
@@ -126,6 +128,9 @@ const GeoLiteNotification = defineAsyncComponent(
 const VersionNotification = defineAsyncComponent(
   () => import('@/components/common/VersionNotification.vue')
 )
+const SchoolSsoLockOverlay = defineAsyncComponent(
+  () => import('@/components/auth/SchoolSsoLockOverlay.vue')
+)
 const BrowserLocaleHintDialog = defineAsyncComponent(
   () => import('@/components/settings/BrowserLocaleHintDialog.vue')
 )
@@ -184,13 +189,26 @@ const elLocale = shallowRef<Language | undefined>(undefined)
 const showBrowserLocaleHint = ref(false)
 const showAccountInfo = ref(false)
 const bayiNameToastSent = ref(false)
+
+const showSchoolSsoLock = computed(() => {
+  const user = authStore.user
+  if (!user) {
+    return false
+  }
+  if ((PLATFORM_USER_ROLES as readonly string[]).includes(user.role)) {
+    return false
+  }
+  return user.ssoLocked === true || schoolSsoLockForced.value
+})
+
 // Open only after /me. A cached profile must not show this once a name exists.
 // Closing does not clear the flag, so the next 小致 jump opens it again.
 watch(
   () =>
     authStore.isAuthSessionVerified &&
     authStore.user?.needsDisplayName === true &&
-    !isMindgraphHeadlessExportSurface(route.path),
+    !isMindgraphHeadlessExportSurface(route.path) &&
+    !showSchoolSsoLock.value,
   (needsName) => {
     if (!needsName) {
       showAccountInfo.value = false
@@ -523,9 +541,9 @@ onUnmounted(() => {
 
       <GeoLiteNotification />
 
-      <ChatMessageToast />
-      <ThinkingCoinInsufficientHost />
-      <WorkshopChatWsHost />
+      <ChatMessageToast v-if="!showSchoolSsoLock" />
+      <ThinkingCoinInsufficientHost v-if="!showSchoolSsoLock" />
+      <WorkshopChatWsHost v-if="!showSchoolSsoLock" />
 
       <SessionExpiredAuthCard
         :visible="authStore.showSessionExpiredModal"
@@ -533,7 +551,7 @@ onUnmounted(() => {
       />
 
       <UserSettingsModal
-        v-if="showAccountInfo"
+        v-if="showAccountInfo && !showSchoolSsoLock"
         v-model:visible="showAccountInfo"
         initial-tab="account"
       />
@@ -541,6 +559,7 @@ onUnmounted(() => {
       <BrowserLocaleHintDialog v-model="showBrowserLocaleHint" />
 
       <!-- SwissWarningModal: reusable Swiss Design warning chrome; see component file header. -->
+      <SchoolSsoLockOverlay v-if="showSchoolSsoLock" />
       <SwissWarningModal v-model="showSwissWarning" />
       <SwissWarningModal
         v-model="showSchoolExpired"
@@ -566,7 +585,7 @@ onUnmounted(() => {
       />
     </template>
 
-    <template v-if="!certExamLock && !headlessExportSurface">
+    <template v-if="!certExamLock && !headlessExportSurface && !showSchoolSsoLock">
       <VoiceNotesFab />
       <QuickAccessRemote v-if="showQuickAccessRemote" />
       <FloatingAccountMenu v-if="showFloatingAccountMenu" />

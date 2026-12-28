@@ -7,7 +7,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { storeToRefs } from 'pinia'
 
 import { defaultDataCenterView, isDataCenterView } from '@/composables/admin/adminDataCenterViews'
-import { LEGACY_FEATURE_DEV_SETTINGS_SUBTABS } from '@/composables/admin/adminFeatureDevNav'
 import { defaultShowcaseSubtab, isShowcaseSubtab } from '@/composables/admin/adminShowcaseNav'
 import { resolveThinkingCoinAdminSubtab } from '@/composables/admin/adminThinkingCoinNav'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
@@ -76,46 +75,6 @@ export function useAdminRouteSync(options: UseAdminRouteSyncOptions) {
         activeDataCenterView.value = next
       }
     }
-  )
-
-  watch(
-    () => [route.query.tab, route.query.subtab] as const,
-    ([tab, subtab]) => {
-      if (
-        tab === 'settings' &&
-        typeof subtab === 'string' &&
-        LEGACY_FEATURE_DEV_SETTINGS_SUBTABS.includes(subtab)
-      ) {
-        void router.replace({
-          query: { ...route.query, tab: 'feature_dev', subtab },
-        })
-        return
-      }
-      if (tab === 'feature_dev' && subtab === 'features') {
-        void router.replace({
-          query: { ...route.query, tab: 'settings', subtab: 'features' },
-        })
-        return
-      }
-      if (tab === 'settings' && subtab === 'thinking_coins') {
-        void router.replace({
-          query: { ...route.query, tab: 'thinking_coins', subtab: 'config' },
-        })
-        return
-      }
-      if (tab === 'billing') {
-        void router.replace({
-          query: { ...route.query, tab: 'thinking_coins', subtab: 'orders' },
-        })
-        return
-      }
-      if (tab === 'thinking_coins' && subtab === 'wallets') {
-        void router.replace({
-          query: { ...route.query, tab: 'thinking_coins', subtab: 'users' },
-        })
-      }
-    },
-    { immediate: true }
   )
 
   watch(activeTab, (tab) => {

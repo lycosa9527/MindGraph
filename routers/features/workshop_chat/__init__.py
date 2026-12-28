@@ -35,7 +35,6 @@ from routers.features.workshop_chat.reactions import router as reactions_router
 from routers.features.workshop_chat.topics import router as topics_router
 
 router = APIRouter(
-    prefix="/api/chat",
     tags=["Workshop Chat"],
     dependencies=[Depends(require_workshop_chat_access)],
 )

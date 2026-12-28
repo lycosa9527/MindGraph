@@ -22,7 +22,7 @@ All Rights Reserved
 Proprietary License
 """
 
-from . import ai_brainstorm, api, auth, inline_recommendations, public_dashboard, relationship_labels
+from . import ai_brainstorm, api, auth, public_dashboard, relationship_labels
 from .admin import env_router as admin_env
 from .admin import logs_router as admin_logs
 from .admin import realtime_router as admin_realtime
@@ -38,7 +38,6 @@ __all__ = [
     "admin_realtime",
     "ai_brainstorm",
     "relationship_labels",
-    "inline_recommendations",
     "kitty",
     "update_notification",
     "public_dashboard",

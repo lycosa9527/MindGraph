@@ -35,7 +35,7 @@ proof (`diagramEditHubPersist`); legacy non-verified voice edits may still use
 
 ## Kitty WebSocket → hub call sequence (reference)
 
-Typical successful `/ws/kitty/{diagram_session_id}` session matches this order in
+Typical successful `/api/ws/kitty/{diagram_session_id}` session matches this order in
 [`services/kitty/ws/realtime.py`](../kitty/ws/realtime.py)
 (registration under [`routers/features/kitty/kitty_routes.py`](../../routers/features/kitty/kitty_routes.py)):
 
@@ -70,12 +70,12 @@ Register at startup: `register_channel_adapter("mindmate")`. Future MindMate dia
 
 Cross-device **pairing and navigation** use Redis helpers that are intentionally **narrow**:
 
-- [`kitty_desktop_focus.py`](../kitty/infra/desktop/kitty_desktop_focus.py) — last library/diagram id the user focused on desktop (mobile aligns `/ws/kitty/{scope}`). **Not** a channel for `diagram_data`.
+- [`kitty_desktop_focus.py`](../kitty/infra/desktop/kitty_desktop_focus.py) — last library/diagram id the user focused on desktop (mobile aligns `/api/ws/kitty/{scope}`). **Not** a channel for `diagram_data`.
 - [`kitty_desktop_action_queue.py`](../kitty/infra/desktop/kitty_desktop_action_queue.py) — FIFO for `kind: open_canvas` only (slug + seeds). **Not** full specs or hub patches.
 
 Authoritative canvas edits and merged specs remain **`apply_diagram_spec_mutation`**, hub revision, and **`kitty:live_spec`** (including [`GET /api/kitty/live_context/...`](../kitty/http/handlers.py) on desktop). Conversation photo upload uses [`POST /api/kitty/conversation_image`](../kitty/http/conversation_image_handler.py) (vision classify → hand-drawn rebuild + outline extract, or OCR extract).
 
-**Load balancer:** prefer **sticky sessions** to `/ws/kitty` across workers (latency); refcount remains authoritative for correctness.
+**Load balancer:** prefer **sticky sessions** to `/api/ws/kitty` across workers (latency); refcount remains authoritative for correctness.
 
 ## Environment
 
@@ -86,7 +86,7 @@ Authoritative canvas edits and merged specs remain **`apply_diagram_spec_mutatio
 ## Production checklist
 
 - Redis reachable from every API worker; identical `KITTY_CONTROL_*` and channel across processes.
-- Invalid control scopes are rejected before dispatch; prefer sticky LB to `/ws/kitty` for lower churn.
+- Invalid control scopes are rejected before dispatch; prefer sticky LB to `/api/ws/kitty` for lower churn.
 - Watch `ws_kitty_*` metrics and Agent Hub **warning** logs for refcount attach/detach failures (Redis outages).
 
 ## Structured logging

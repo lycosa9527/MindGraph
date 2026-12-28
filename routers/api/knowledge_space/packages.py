@@ -31,7 +31,6 @@ from models.domain.knowledge_space import KnowledgeDocument
 from models.requests.requests_knowledge_space import (
     PackageCreateRequest,
     PackageIngestTextRequest,
-    PackageIngestWebRequest,
     PackageIngestWebUrlRequest,
     PackageUpdateRequest,
 )
@@ -41,7 +40,6 @@ from models.responses import (
     PackageListResponse,
 )
 from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identifier
-from services.knowledge import package_wiki_store
 from services.knowledge.audio_hosting import resolve_audio_path
 from services.knowledge.doc_summary_ingest import DOC_SUMMARY_SOURCE, DocSummaryIngestService
 from services.knowledge.doc_summary_limits import (
@@ -64,7 +62,6 @@ from services.monitoring.module_activity import schedule_module_activity
 from services.utils.error_types import BACKGROUND_INFRA_ERRORS, DATABASE_ERRORS
 from tasks.knowledge_space_tasks import process_document_task
 from utils.auth import get_current_user
-from utils.chinese_language_policy import guard_user_visible
 
 logger = logging.getLogger(__name__)
 
@@ -412,71 +409,6 @@ async def ingest_text(
         raise HTTPException(status_code=500, detail="Ingest failed") from e
 
 
-@router.post("/packages/{package_id}/documents/ingest-web")
-async def ingest_web(
-    package_id: int,
-    request: PackageIngestWebRequest,
-    http_request: Request,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
-):
-    """Ingest a web content snapshot (text + URL) as a source in a package."""
-    package_service = KnowledgePackageService(db, current_user.id)
-    package = await package_service.get_package(package_id)
-    if not package:
-        raise HTTPException(status_code=404, detail="Package not found")
-    try:
-        if request.page_url:
-            existing = await package_service.find_document_by_url(package_id, request.page_url)
-            if existing:
-                return _package_document_response(current_user.id, package_id, existing, package_source=package.source)
-
-        title = request.page_title or request.page_url or "Web snapshot"
-        if package.source == "doc_summary":
-            ingest = DocSummaryIngestService(db, current_user.id)
-            document = await ingest.ingest_text(
-                package_id,
-                content=request.page_content,
-                title=title,
-                source_kind="web",
-                page_url=request.page_url,
-                language=request.language,
-            )
-        else:
-            document = await package_service.add_text_source(
-                package_id,
-                content=request.page_content,
-                title=title,
-                source_kind="web",
-                page_url=request.page_url,
-                language=request.language,
-            )
-        is_doc_summary = package.source == "doc_summary"
-        schedule_module_activity(
-            user=current_user,
-            module="doc_summary" if is_doc_summary else "knowledge",
-            redis_activity_type="doc_summary" if is_doc_summary else "knowledge_space",
-            request=http_request,
-            details={"package_id": package_id, "endpoint": "ingest-web"},
-            detail=f"ingest_web package={package_id}",
-            usage_source="mindgraph",
-            usage_action="knowledge_ingest",
-            title=title,
-            prompt_preview=title,
-        )
-        return _package_document_response(current_user.id, package_id, document, package_source=package.source)
-    except DocSummaryContentTooLongError as e:
-        raise HTTPException(
-            status_code=413,
-            detail=content_too_long_detail(char_count=e.char_count),
-        ) from e
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e)) from e
-    except DATABASE_ERRORS as e:
-        logger.error("[FileCenter] Ingest web to package %s failed: %s", package_id, e)
-        raise HTTPException(status_code=500, detail="Ingest failed") from e
-
-
 @router.post("/packages/{package_id}/documents/ingest-web-url")
 async def ingest_web_url(
     package_id: int,
@@ -550,24 +482,6 @@ async def ingest_web_url(
         raise HTTPException(status_code=500, detail="Ingest failed") from e
 
 
-@router.get("/packages/{package_id}/wiki")
-async def get_package_wiki(
-    package_id: int,
-    slug: Optional[str] = None,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
-):
-    """List the package's compiled wiki pages, and optionally read one (v2a)."""
-    service = KnowledgePackageService(db, current_user.id)
-    package = await service.get_package(package_id)
-    if not package:
-        raise HTTPException(status_code=404, detail="Package not found")
-
-    pages = package_wiki_store.list_pages(current_user.id, package_id)
-    body = package_wiki_store.read_page(current_user.id, package_id, slug) if slug else None
-    return guard_user_visible({"pages": pages, "slug": slug, "body": body})
-
-
 @router.get("/audio-fetch/{token}")
 async def fetch_hosted_audio(token: str):
     """Public, token-gated fetch so DashScope ASR can pull a hosted audio file.
@@ -627,17 +541,3 @@ async def start_package_processing(
         "message": f"Started processing {processed_count} document(s)",
         "processed_count": processed_count,
     }
-
-
-@router.post("/packages/{package_id}/documents/reindex-sections")
-async def reindex_package_sections(
-    package_id: int,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
-):
-    """Re-process completed sources so hierarchical section metadata is rebuilt."""
-    package_service = KnowledgePackageService(db, current_user.id)
-    try:
-        return await package_service.reindex_package_sections(package_id, process_document_task.delay)
-    except ValueError as exc:
-        raise HTTPException(status_code=404, detail=str(exc)) from exc

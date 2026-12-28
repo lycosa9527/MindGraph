@@ -48,6 +48,7 @@ ORG_CACHE_TTL = _keys.TTL_ORG
 # Hashes written before this field existed must miss and reload, or school
 # hosts stay blank until the 24h TTL expires.
 _ORG_HASH_SCHEMA_FIELD = "city"
+_ORG_SSO_LOCKED_FIELD = "sso_locked"
 # Bumped when expires_at moved to UTC digits, so a hash from the old clock reloads.
 _ORG_EXPIRES_CLOCK_FIELD = "expires_clock"
 
@@ -98,6 +99,7 @@ class OrganizationCache:
             "expires_at": expires_at_val.isoformat() if expires_at_val else "",
             _ORG_EXPIRES_CLOCK_FIELD: "utc",
             "is_active": "1" if is_active_val else "0",
+            "sso_locked": "1" if getattr(org, "sso_locked", False) else "0",
             "school_tier": str(getattr(org, "school_tier", None) or "trial"),
             "extra_member_seats": str(int(getattr(org, "extra_member_seats", 0) or 0)),
             "teaching_design_template_key": str(getattr(org, "teaching_design_template_key", None) or ""),
@@ -113,7 +115,11 @@ class OrganizationCache:
     def _hash_schema_current(self, data: Mapping[Any, Any]) -> bool:
         """False when a cached hash predates the current org fields."""
         normalized = redis_hash_to_str(data)
-        return _ORG_HASH_SCHEMA_FIELD in normalized and _ORG_EXPIRES_CLOCK_FIELD in normalized
+        return (
+            _ORG_HASH_SCHEMA_FIELD in normalized
+            and _ORG_EXPIRES_CLOCK_FIELD in normalized
+            and _ORG_SSO_LOCKED_FIELD in normalized
+        )
 
     def _deserialize_org(self, data: dict[bytes | str, bytes | str]) -> Organization:
         """
@@ -165,6 +171,9 @@ class OrganizationCache:
         # Parse boolean
         if hasattr(Organization, "is_active"):
             setattr(org, "is_active", normalized.get("is_active", "0") == "1")
+
+        if hasattr(Organization, "sso_locked"):
+            setattr(org, "sso_locked", normalized.get("sso_locked", "0") == "1")
 
         if hasattr(Organization, "school_tier"):
             setattr(org, "school_tier", normalized.get("school_tier") or "trial")

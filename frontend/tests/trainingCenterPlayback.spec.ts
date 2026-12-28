@@ -109,7 +109,7 @@ describe('training center coverage playback', () => {
     expect(await playback.jumpToNode('cue-8', 'rev')).toBe(true)
     expect(post.mock.calls[0][1].method).toBe('POST')
     expect(requests()[0]).toEqual({
-      path: '/api/certification/center/lessons/section%2F1/map-jump',
+      path: '/api/certification/courses/lessons/section%2F1/map-jump',
       body: { session_id: expect.any(String), node_id: 'cue-8', revision: 'rev' },
     })
     fire('loadedmetadata')

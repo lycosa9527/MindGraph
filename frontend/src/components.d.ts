@@ -551,6 +551,7 @@ declare module 'vue' {
     SchoolFeatureUsageProcessSection: typeof import('./components/school/SchoolFeatureUsageProcessSection.vue')['default']
     SchoolInviteCopyButton: typeof import('./components/admin/SchoolInviteCopyButton.vue')['default']
     SchoolSsoJoinModal: typeof import('./components/auth/SchoolSsoJoinModal.vue')['default']
+    SchoolSsoLockOverlay: typeof import('./components/auth/SchoolSsoLockOverlay.vue')['default']
     SeminarFaceChatNotesDock: typeof import('./components/sidebar/SeminarFaceChatNotesDock.vue')['default']
     SessionExpiredAuthCard: typeof import('./components/auth/SessionExpiredAuthCard.vue')['default']
     SetPasswordWithSmsModal: typeof import('./components/auth/SetPasswordWithSmsModal.vue')['default']

@@ -54,6 +54,7 @@ import {
   emitSchoolExpiredLockout,
   resetSchoolExpiredLockoutEmit,
 } from '@/utils/schoolExpiredLockout'
+import { clearSchoolSsoLockForced } from '@/utils/schoolSsoLockout'
 import {
   ensureFreshSessionAfterAuthFailure,
   getSessionRefreshEpoch,
@@ -327,6 +328,9 @@ export const useAuthStore = defineStore('auth', () => {
     // Normalize backend user format to frontend format
     const normalizedUser = normalizeAuthUser(newUser)
     user.value = normalizedUser
+    if (normalizedUser.ssoLocked !== true) {
+      clearSchoolSsoLockForced()
+    }
     sessionEducationStage.value = normalizedUser.educationStage ?? null
     useAiContentLevelStore().hydrateFromProfile(normalizedUser.aiContentLevel ?? null)
     maybeNotifySubscriptionExpired(normalizedUser)
@@ -495,6 +499,7 @@ export const useAuthStore = defineStore('auth', () => {
     }
     resetWorkshopChatOnAuthClear(workshopUserId)
     user.value = null
+    clearSchoolSsoLockForced()
     hasVerifiedAuthThisSession.value = false // Reset verification flag
     languagePrefsSeededForUserId.value = null
     languagePrefsSeedInFlight = false

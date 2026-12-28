@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Sicela ukhethe umthombo wesithonjana ohlangothini ngalunye.',
   'canvas.import.invalidFile': 'Ifayela legrafu elingavumelekile, sicela ukhethe ifayela le-MG elithunyelwe yi-MindGraph noma ifayela le-CMAP le-CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Ifayela elingu-.mg elingavumelekile. Sicela ukhethe ifayela legrafu elikhishwe ku-MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Ayikwazi ukuhlaziya ifayela lesithombe, sicela uzame futhi',
   'canvas.import.cmapHeuristicSemantics': 'Leli fayela le-CmapTools lisebenzisa ukuhlehla kokulandelana kombhalo ukuze kutholwe ubudlelwano bokuxhumana. Sicela uyiqinisekise ngokumelene nesithombe sangempela esikukhanvasi.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Guqula isakhiwo esikhulayo noma esikhulayo',
   'canvas.ribbon.tip.save': 'Londoloza leli mephu yengqondo futhi urekhode inguqulo yomlando',
   'canvas.ribbon.saveMenu': 'Londoloza izinketho',
+  'canvas.ribbon.saveToLibrary': 'Londoloza kulabhulali yemiphumela',
+  'canvas.ribbon.saveToLibraryTip': 'Londoloza lesi sithombe kufolda yelabhulali yemiphumela',
   'canvas.ribbon.saveToFolder': 'Londoloza kufolda ethile',
   'canvas.ribbon.saveToFolderEmpty': 'Ayikho ifolda okwamanje',
   'canvas.ribbon.saveToFolderNew': 'Dala ifolda entsha bese uyigcina',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Londoloza kulabhulali yemiphumela',
-  'canvas.ribbon.saveToLibraryTip': 'Londoloza lesi sithombe kufolda yelabhulali yemiphumela',
 } as const

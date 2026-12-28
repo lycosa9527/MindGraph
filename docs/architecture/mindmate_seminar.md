@@ -83,7 +83,7 @@ Server → client: `joined`, `snapshot`, `user_message`, `ai_message_chunk`, `ai
 - **Org contacts:** shared `frontend/src/composables/social/` module — `OrgContactsPanel` with `source="mindmate-seminar"` (collab API + notify WS presence; no `FEATURE_WORKSHOP_CHAT` required for roster). Online and offline use the same Redis `po` fan-out as workshop chat, delivered to `/api/ws/mindmate-notify`.
 - **Workshop parity:** same panel/composables with `source="workshop"` (workshop store + chat WS presence).
 - **Future IM widget:** mount `OrgContactsPanel` or call `useOrgRosterPanel()` from any page.
-- **DMs:** `MindmateDmDrawer` via `/api/chat/dm/*` (requires `FEATURE_WORKSHOP_CHAT`); org isolation enforced by `access_dm_partner`.
+- **DMs:** `MindmateDmDrawer` via `/api/workshop-chat/dm/*` (requires `FEATURE_WORKSHOP_CHAT`); org isolation enforced by `access_dm_partner`.
 
 ## Deep links
 

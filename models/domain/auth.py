@@ -71,6 +71,7 @@ class Organization(Base):
 
     expires_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    sso_locked: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     school_tier: Mapped[str] = mapped_column(String(32), nullable=False, default="trial")
     extra_member_seats: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     teaching_design_template_key: Mapped[str | None] = mapped_column(String(32), nullable=True)

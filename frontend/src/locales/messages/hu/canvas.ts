@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Kérjük, válasszon egy ikonforrást minden oldalhoz.',
   'canvas.import.invalidFile': 'Érvénytelen diagramfájl. Válasszon MindGraph .mg, .cmap, .xmind, .mm vagy .emmx fájlt.',
   'canvas.import.invalidMgFile': 'Érvénytelen .mg fájl. Kérjük, válasszon ki egy MindGraphból exportált grafikonfájlt.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Nem sikerült elemezni a képfájlt, próbálkozzon újra',
   'canvas.import.cmapHeuristicSemantics': 'Ez a CmapTools fájl szövegsorozat regressziót használ a kapcsolati kapcsolat kikövetkeztetésére. Kérjük, ellenőrizze a vásznon lévő eredeti képhez képest.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Váltás a kiegyensúlyozott vagy a jobbra növekvő elrendezés között',
   'canvas.ribbon.tip.save': 'Mentse el ezt a gondolattérképet, és rögzítse a történelmi változatot',
   'canvas.ribbon.saveMenu': 'Mentse el az opciókat',
+  'canvas.ribbon.saveToLibrary': 'Mentés az eredmények könyvtárába',
+  'canvas.ribbon.saveToLibraryTip': 'Mentse ezt a képet az eredménykönyvtár mappájába',
   'canvas.ribbon.saveToFolder': 'Mentés a megadott mappába',
   'canvas.ribbon.saveToFolderEmpty': 'Még nincs mappa',
   'canvas.ribbon.saveToFolderNew': 'Hozzon létre egy új mappát, és mentse el',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Mentés az eredmények könyvtárába',
-  'canvas.ribbon.saveToLibraryTip': 'Mentse ezt a képet az eredménykönyvtár mappájába',
 } as const

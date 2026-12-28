@@ -350,7 +350,7 @@ export async function listVisibleTeacherAssignments(): Promise<{ items: Learning
 }
 
 export async function deleteTeacherAssignment(assignmentId: number): Promise<{ ok: boolean }> {
-  return postJson(`${BASE}/teacher/assignments/${assignmentId}/delete`)
+  return apiRequestJson(`${BASE}/teacher/assignments/${assignmentId}`, { method: 'DELETE' })
 }
 
 export async function fetchAssignmentAiPermissions(assignmentId: number): Promise<{
@@ -450,8 +450,7 @@ export async function patchAdminPilot(
 }
 
 export async function deleteAdminPilot(pilotId: number): Promise<{ ok: boolean; id: number }> {
-  // Prefer POST action path — some reloads only had PATCH on /pilots/{id} (405 on DELETE).
-  return postJson(`${BASE}/admin/pilots/${pilotId}/delete`)
+  return apiRequestJson(`${BASE}/admin/pilots/${pilotId}`, { method: 'DELETE' })
 }
 
 export async function listAdminClasses(): Promise<{ items: LearningClassRow[] }> {

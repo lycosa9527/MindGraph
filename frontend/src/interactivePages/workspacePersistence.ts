@@ -4,7 +4,7 @@ import { authFetch } from '@/utils/api'
 
 import { type TaskEntry, type WorkspaceState, compactState, restoreState } from './workspaceState'
 
-export const tasksUrl = '/api/interactive-pages/tasks'
+export const tasksUrl = '/api/teaching-workspace/tasks'
 export const TEACHING_TASKS_CHANGED = 'mg:teaching-tasks-changed'
 const maxBytes = 5 * 1024 * 1024
 const autosaveMs = 1200

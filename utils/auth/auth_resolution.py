@@ -31,6 +31,7 @@ except ImportError:
     get_session_manager = None
 
 from utils.auth.mg_client import bind_mg_client_for_web
+from utils.auth.org_sso_lock import is_org_sso_locked_http_exception
 from utils.auth.org_subscription import enforce_org_accessible_or_raise
 from utils.auth.tokens import decode_access_token
 from utils.auth.user_tokens import validate_user_token
@@ -81,7 +82,9 @@ async def resolve_authenticated_user_optional(request: Request) -> Optional[User
             return None
         try:
             return await validate_user_token(token, account, request=request)
-        except HTTPException:
+        except HTTPException as exc:
+            if is_org_sso_locked_http_exception(exc):
+                raise
             return None
     try:
         payload = decode_access_token(token)

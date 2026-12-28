@@ -46,7 +46,7 @@ function isClip(value: unknown): value is LibraryConversationClip {
 }
 
 export async function listLibraryConversationClips(): Promise<LibraryConversationClip[]> {
-  const response = await apiGet('/api/library-conversation-clips')
+  const response = await apiGet('/api/my-library/clips')
   if (!response.ok) {
     throw new Error(`list-failed:${response.status}`)
   }
@@ -61,7 +61,7 @@ export async function saveLibraryConversationClip(input: {
   title: string
   messages: LibraryConversationClipMessage[]
 }): Promise<string | null> {
-  const response = await apiPost('/api/library-conversation-clips', input)
+  const response = await apiPost('/api/my-library/clips', input)
   if (!response.ok) {
     return null
   }
@@ -76,7 +76,7 @@ export async function saveLibraryConversationClip(input: {
 export async function fetchLibraryConversationClip(
   clipId: string
 ): Promise<LibraryConversationClipDetail | null> {
-  const response = await apiGet(`/api/library-conversation-clips/${clipId}`)
+  const response = await apiGet(`/api/my-library/clips/${clipId}`)
   if (!response.ok) {
     return null
   }
@@ -94,11 +94,11 @@ export async function renameLibraryConversationClip(
   clipId: string,
   title: string
 ): Promise<boolean> {
-  const response = await apiPatch(`/api/library-conversation-clips/${clipId}`, { title })
+  const response = await apiPatch(`/api/my-library/clips/${clipId}`, { title })
   return response.ok
 }
 
 export async function deleteLibraryConversationClip(clipId: string): Promise<boolean> {
-  const response = await apiDelete(`/api/library-conversation-clips/${clipId}`)
+  const response = await apiDelete(`/api/my-library/clips/${clipId}`)
   return response.ok
 }

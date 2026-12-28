@@ -61,7 +61,7 @@ export async function fetchCloudDraft(
 ): Promise<ClipSlice[] | undefined> {
   const { id, source_version: version, duration_ms: duration } = lesson
   const result = await apiRequestJson<CloudDraft>(
-    `/api/clip-lessons/${id}/draft?source_version=${version}`,
+    `/api/clip-teaching/${id}/draft?source_version=${version}`,
     { signal, cache: 'no-store' }
   )
   if (result.source_version !== version) throw new Error('source_changed')
@@ -76,7 +76,7 @@ export async function saveCloudDraft(
   signal: AbortSignal
 ): Promise<ClipSlice[]> {
   const { id, source_version: version, duration_ms: duration } = lesson
-  const result = await apiRequestJson<CloudDraft>(`/api/clip-lessons/${id}/draft`, {
+  const result = await apiRequestJson<CloudDraft>(`/api/clip-teaching/${id}/draft`, {
     method: 'PUT',
     body: JSON.stringify({ source_version: version, slices }),
     signal,

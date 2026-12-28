@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Odaberite izvor ikone za svaku stranu.',
   'canvas.import.invalidFile': 'Nevažeća datoteka dijagrama. Odaberite MindGraph .mg, .cmap, .xmind, .mm ili .emmx.',
   'canvas.import.invalidMgFile': 'Nevažeća .mg datoteka. Odaberite datoteku grafikona izvezenu iz MindGrapha.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Nije moguće analizirati slikovnu datoteku, pokušajte ponovno',
   'canvas.import.cmapHeuristicSemantics': 'Ova CmapTools datoteka koristi regresiju slijeda teksta za izvođenje odnosa veze. Molimo provjerite to u odnosu na izvornu sliku na platnu.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Uključite/isključite uravnoteženi izgled ili izgled koji raste udesno',
   'canvas.ribbon.tip.save': 'Spremite ovu mentalnu mapu i snimite povijesnu verziju',
   'canvas.ribbon.saveMenu': 'Mogućnosti spremanja',
+  'canvas.ribbon.saveToLibrary': 'Spremi u knjižnicu rezultata',
+  'canvas.ribbon.saveToLibraryTip': 'Spremite ovu sliku u mapu knjižnice rezultata',
   'canvas.ribbon.saveToFolder': 'Spremi u navedenu mapu',
   'canvas.ribbon.saveToFolderEmpty': 'Još nema mape',
   'canvas.ribbon.saveToFolderNew': 'Napravite novu mapu i spremite je',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Spremi u knjižnicu rezultata',
-  'canvas.ribbon.saveToLibraryTip': 'Spremite ovu sliku u mapu knjižnice rezultata',
 } as const

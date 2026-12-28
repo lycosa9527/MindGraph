@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'الرجاء تحديد مصدر رمز لكل جانب.',
   'canvas.import.invalidFile': 'ملف مخطط غير صالح. اختر MindGraph .mg أو .cmap أو .xmind أو .mm أو .emmx.',
   'canvas.import.invalidMgFile': 'ملف .mg غير صالح. الرجاء تحديد ملف رسم بياني تم تصديره من MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'غير قادر على تحليل ملف الصورة، يرجى المحاولة مرة أخرى',
   'canvas.import.cmapHeuristicSemantics': 'يستخدم ملف CmapTools هذا انحدار تسلسل النص لاستنتاج علاقة الاتصال. يرجى التحقق من ذلك مقابل الصورة الأصلية الموجودة على القماش.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'تبديل التخطيط المتوازن أو الصحيح النمو',
   'canvas.ribbon.tip.save': 'احفظ هذه الخريطة الذهنية وسجل نسخة تاريخية',
   'canvas.ribbon.saveMenu': 'حفظ الخيارات',
+  'canvas.ribbon.saveToLibrary': 'حفظ في مكتبة النتائج',
+  'canvas.ribbon.saveToLibraryTip': 'احفظ هذه الصورة في مجلد مكتبة النتائج',
   'canvas.ribbon.saveToFolder': 'حفظ إلى المجلد المحدد',
   'canvas.ribbon.saveToFolderEmpty': 'لا يوجد مجلد حتى الآن',
   'canvas.ribbon.saveToFolderNew': 'أنشئ مجلدًا جديدًا واحفظه',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'حفظ في مكتبة النتائج',
-  'canvas.ribbon.saveToLibraryTip': 'احفظ هذه الصورة في مجلد مكتبة النتائج',
 } as const

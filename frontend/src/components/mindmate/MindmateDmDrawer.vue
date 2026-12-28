@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Zulip-style DM drawer for MindMate collab — optimistic send via /api/chat/dm.
+ * Zulip-style DM drawer for MindMate collab — optimistic send via /api/workshop-chat/dm.
  */
 import { computed, ref, watch } from 'vue'
 
@@ -75,7 +75,7 @@ async function sendMessage(): Promise<void> {
   sending.value = true
 
   try {
-    const response = await authFetch(`/api/chat/dm/${partnerId}/messages`, {
+    const response = await authFetch(`/api/workshop-chat/dm/${partnerId}/messages`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ content: trimmed, message_type: 'text' }),

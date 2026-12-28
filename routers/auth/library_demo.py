@@ -46,7 +46,7 @@ def _stored_document(payload: object) -> LibraryDemoDocumentModel:
         return _EMPTY
 
 
-@router.get("/library-demo", response_model=LibraryDemoDocumentModel)
+@router.get("/demo", response_model=LibraryDemoDocumentModel)
 async def read_library_demo(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_async_db, scope="function"),
@@ -58,7 +58,7 @@ async def read_library_demo(
     return _stored_document(row.payload)
 
 
-@router.put("/library-demo", response_model=LibraryDemoDocumentModel)
+@router.put("/demo", response_model=LibraryDemoDocumentModel)
 async def write_library_demo(
     body: dict[str, Any],
     current_user: User = Depends(get_current_user),
@@ -89,7 +89,7 @@ async def write_library_demo(
     return document
 
 
-@router.post("/library-demo/thumbnails")
+@router.post("/demo/thumbnails")
 async def upload_library_demo_thumbnail(
     diagram_id: str = Form(...),
     file: UploadFile = File(...),
@@ -111,7 +111,7 @@ async def upload_library_demo_thumbnail(
     return {"url": library_demo_thumbnail_path(cleaned)}
 
 
-@router.get("/library-demo/thumbnails/{diagram_id}")
+@router.get("/demo/thumbnails/{diagram_id}")
 async def read_library_demo_thumbnail_image(
     diagram_id: str,
     current_user: User = Depends(get_current_user),

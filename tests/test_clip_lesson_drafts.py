@@ -18,7 +18,7 @@ from routers.features.clip_lessons import routes
 from services.features.clip_lessons import drafts
 
 _LESSON_ID = str(uuid4())
-_PATH = f"/api/clip-lessons/{_LESSON_ID}/draft"
+_PATH = f"/api/clip-teaching/{_LESSON_ID}/draft"
 _SLICE = {"id": str(uuid4()), "title": "讨论", "start_ms": 200, "end_ms": None}
 _BODY = {"source_version": 2, "slices": [_SLICE]}
 
@@ -71,7 +71,7 @@ async def _api(
     monkeypatch.setattr(drafts.cos, "upload_bytes", upload)
     monkeypatch.setattr(drafts.cos, "get_cos_client", Mock(side_effect=AssertionError("unexpected COS call")))
     app = FastAPI()
-    app.include_router(routes.router)
+    app.include_router(routes.router, prefix="/api/clip-teaching")
     app.dependency_overrides[routes.get_current_user] = lambda: actor
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         yield client

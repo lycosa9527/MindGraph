@@ -177,7 +177,7 @@ def register_workbuddy_library_tools(mcp: MCPServer) -> None:
         if status >= 400:
             return rest_error(status, rows)
         sheets = [row for row in rows if row.get("is_learning_sheet")]
-        file_status, files = await rest_json("GET", "/api/library-learning-sheets", headers or {})
+        file_status, files = await rest_json("GET", "/api/my-library/learning-sheets", headers or {})
         if file_status >= 400:
             return rest_error(file_status, files)
         return _json(

@@ -47,7 +47,7 @@ async def _owner_has_active_workshop(diagram_id: str, user_id: int) -> bool:
         return bool(code and str(code).strip())
 
 
-@router.post("/diagrams/{diagram_id}/workshop/start")
+@router.post("/diagrams/{diagram_id}/canvas-collab/start")
 async def start_workshop(
     diagram_id: str,
     request: Request,
@@ -106,7 +106,7 @@ async def start_workshop(
     return payload
 
 
-@router.post("/diagrams/{diagram_id}/workshop/stop")
+@router.post("/diagrams/{diagram_id}/canvas-collab/stop")
 async def stop_workshop(
     diagram_id: str,
     request: Request,
@@ -148,7 +148,7 @@ async def stop_workshop(
     }
 
 
-@router.get("/diagrams/{diagram_id}/workshop/status")
+@router.get("/diagrams/{diagram_id}/canvas-collab/status")
 async def get_workshop_status(
     diagram_id: str,
     request: Request,
@@ -172,7 +172,7 @@ async def get_workshop_status(
     return status
 
 
-@router.post("/workshop/join")
+@router.post("/canvas-collab/join")
 async def join_workshop(
     request: Request,
     code: str = Query(..., description="Presentation code (xxx-xxx format)"),
@@ -215,7 +215,7 @@ async def join_workshop(
     return payload
 
 
-@router.get("/workshop/organization/sessions")
+@router.get("/canvas-collab/organization/sessions")
 async def list_organization_workshop_sessions(
     request: Request,
     current_user: User = Depends(get_current_user),
@@ -230,7 +230,7 @@ async def list_organization_workshop_sessions(
     return {"success": True, "sessions": sessions}
 
 
-@router.post("/workshop/join-organization")
+@router.post("/canvas-collab/join-organization")
 async def join_workshop_organization(
     request: Request,
     body: WorkshopJoinOrganizationRequest,

@@ -77,6 +77,24 @@ async def test_page_pay_uses_frozen_order(checkout: MarketOrder) -> None:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["template", "course"])
+async def test_catalog_checkout_returns_to_mindgraph(
+    checkout: MarketOrder, monkeypatch: pytest.MonkeyPatch, kind: str
+) -> None:
+    """Catalog checkout and the Alipay webhook target different, direct routes."""
+    monkeypatch.setattr(helpers, "config", SimpleNamespace(FEATURE_MARKETS=True, FEATURE_THINKING_COINS=False))
+    monkeypatch.setenv("EXTERNAL_BASE_URL", "https://shop.example.com")
+    checkout.listing.listing_kind = kind
+    checkout.listing.slug = "lesson"
+    checkout.listing.is_active = True
+    with patch(f"{_ROUTES}.build_page_pay_form_html", return_value="<form></form>") as build:
+        await pay_order(checkout.id, None, AsyncMock(spec=AsyncSession), User(id=2))
+    args = build.call_args.kwargs
+    assert args["return_url"] == "https://shop.example.com/mindgraph?alipay=return&order_id=10"
+    assert args["notify_url"] == "https://example.org/api/markets/payments/alipay/notify"
+
+
+@pytest.mark.asyncio
 async def test_expired_checkout_never_reopens(checkout: MarketOrder) -> None:
     """An old pending checkout cannot obtain a new cashier form."""
     checkout.created_at = utc_now_naive() - CASHIER_WINDOW

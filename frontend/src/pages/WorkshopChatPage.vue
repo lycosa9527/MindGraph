@@ -834,7 +834,7 @@ async function showSendMentionError(res: Response): Promise<boolean> {
 
 async function handleSendChannelMessage(content: string): Promise<void> {
   if (!store.currentChannelId) return
-  const res = await apiRequest(`/api/chat/channels/${store.currentChannelId}/messages`, {
+  const res = await apiRequest(`/api/workshop-chat/channels/${store.currentChannelId}/messages`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ content }),
@@ -854,7 +854,7 @@ async function handleSendTopicMessage(content: string): Promise<void> {
   if (!store.currentChannelId || !store.currentTopicId) return
   if (store.currentChannel?.channel_type === 'announce' && !isAdmin.value) return
   const res = await apiRequest(
-    `/api/chat/channels/${store.currentChannelId}/topics/${store.currentTopicId}/messages`,
+    `/api/workshop-chat/channels/${store.currentChannelId}/topics/${store.currentTopicId}/messages`,
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -874,7 +874,7 @@ async function handleSendTopicMessage(content: string): Promise<void> {
 
 async function handleSendDM(content: string): Promise<void> {
   if (!store.currentDMPartnerId) return
-  const res = await apiRequest(`/api/chat/dm/${store.currentDMPartnerId}/messages`, {
+  const res = await apiRequest(`/api/workshop-chat/dm/${store.currentDMPartnerId}/messages`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ content }),
@@ -1045,7 +1045,7 @@ async function handleCreateTopic(): Promise<void> {
     description: newTopicDescription.value.trim() || null,
   }
 
-  await apiRequest(`/api/chat/channels/${store.currentChannelId}/topics`, {
+  await apiRequest(`/api/workshop-chat/channels/${store.currentChannelId}/topics`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

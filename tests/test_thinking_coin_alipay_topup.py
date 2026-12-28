@@ -35,7 +35,6 @@ def test_return_url_opens_personal_tab() -> None:
     url = markets_return_url(
         "https://mg.example.com",
         order_id=9,
-        return_path=topup.TOPUP_RETURN_PATH,
         extra_query={"tab": "personal"},
     )
     assert url == ("https://mg.example.com/thinking-coins/upgrade?alipay=return&tab=personal&order_id=9")

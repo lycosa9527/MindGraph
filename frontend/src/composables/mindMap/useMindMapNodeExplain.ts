@@ -157,7 +157,7 @@ export function useMindMapNodeExplain() {
     let research = emptyExplainResearchState()
 
     try {
-      const response = await authFetch('/thinking_mode/mindmap/explain_node', {
+      const response = await authFetch('/api/thinking/mindmap/explain_node', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),

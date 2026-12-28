@@ -80,7 +80,7 @@ std::string kitty_net_ws_url(const std::string &scope)
     } else if (origin.rfind("http://", 0) == 0) {
         origin.replace(0, 4, "ws");
     }
-    return origin + "/ws/kitty/" + scope;
+    return origin + "/api/ws/kitty/" + scope;
 }
 
 bool kitty_net_load_token(std::string &token)

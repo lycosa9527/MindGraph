@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Veuillez sélectionner une source d\'icône pour chaque côté.',
   'canvas.import.invalidFile': 'Fichier de diagramme invalide. Choisissez MindGraph .mg, .cmap, .xmind, .mm ou .emmx.',
   'canvas.import.invalidMgFile': 'Fichier .mg invalide. Veuillez sélectionner un fichier graphique exporté depuis MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Échec de l’analyse du fichier diagramme, veuillez réessayer',
   'canvas.import.cmapHeuristicSemantics': 'Ce fichier CmapTools a utilisé un repli par ordre de texte pour les liens — vérifiez les relations par rapport à votre carte d’origine.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Basculer la mise en page équilibrée ou croissante à droite',
   'canvas.ribbon.tip.save': 'Enregistrez cette carte mentale et enregistrez une version historique',
   'canvas.ribbon.saveMenu': 'Enregistrer les options',
+  'canvas.ribbon.saveToLibrary': 'Enregistrer dans la bibliothèque de résultats',
+  'canvas.ribbon.saveToLibraryTip': 'Enregistrez cette image dans le dossier de la bibliothèque de résultats',
   'canvas.ribbon.saveToFolder': 'Enregistrer dans le dossier spécifié',
   'canvas.ribbon.saveToFolderEmpty': 'Pas encore de dossier',
   'canvas.ribbon.saveToFolderNew': 'Créez un nouveau dossier et enregistrez-le',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Enregistrer dans la bibliothèque de résultats',
-  'canvas.ribbon.saveToLibraryTip': 'Enregistrez cette image dans le dossier de la bibliothèque de résultats',
 } as const

@@ -21,11 +21,11 @@ _KEY = "dimtm5evg50ijsx2hvuwyfoiu65"
 def _client(monkeypatch: pytest.MonkeyPatch) -> TestClient:
     """Mount the course router without a database."""
     app = FastAPI()
-    app.include_router(routes.router)
+    app.include_router(routes.router, prefix="/certification/courses")
     app.dependency_overrides[routes.get_current_user] = lambda: User(id=23, role="teacher")
     monkeypatch.setattr(routes, "check_endpoint_rate_limit", AsyncMock())
     monkeypatch.setattr(routes, "system_rls_session", nullcontext)
-    return TestClient(app, base_url="http://testserver/certification/center/")
+    return TestClient(app, base_url="http://testserver/certification/courses/")
 
 
 def test_type_a_matches_the_cdn_example() -> None:

@@ -2,7 +2,7 @@
 Workshop Chat WebSocket Router
 ================================
 
-WebSocket endpoint at /api/ws/chat for real-time messaging.
+WebSocket endpoint at /api/ws/workshop-chat for real-time messaging.
 Handles authentication, message routing, typing indicators, and presence.
 
 Per-topic read receipts and unread counts use REST, not this socket.
@@ -113,7 +113,7 @@ async def _ws_channel_post_gate(
     return channel
 
 
-@router.websocket("/api/ws/chat")
+@router.websocket("/api/ws/workshop-chat")
 async def chat_websocket(websocket: WebSocket):
     """
     WebSocket endpoint for workshop chat real-time messaging.

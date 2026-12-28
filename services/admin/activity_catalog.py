@@ -20,6 +20,7 @@ _MUTATING = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 
 _PREFIXES = (
     "/api/auth/admin/",
+    "/api/showcase/admin/",
     "/api/mindbot/admin/",
     "/api/library/admin/",
     "/api/learning-space/admin/",
@@ -65,7 +66,7 @@ _SECRET_MARKERS = (
 
 _BROAD_PREFIXES: tuple[tuple[str, str], ...] = (
     ("/api/vod/", "vod.change"),
-    ("/api/auth/admin/showcase/", "showcase.change"),
+    ("/api/showcase/admin/", "showcase.change"),
     ("/api/library/", "library.change"),
     ("/api/auth/admin/thinking-coins/", "thinking_coins.change"),
     ("/api/auth/admin/teaching-design-template", "teaching_design.change"),
@@ -132,7 +133,6 @@ _RULES: tuple[_Rule, ...] = (
     _rule("POST", r"^/api/learning-space/admin/pilots$", "learning_space.pilot_create"),
     _rule("PATCH", r"^/api/learning-space/admin/pilots/\d+$", "learning_space.pilot_update"),
     _rule("DELETE", r"^/api/learning-space/admin/pilots/\d+$", "learning_space.pilot_delete"),
-    _rule("POST", r"^/api/learning-space/admin/pilots/\d+/delete$", "learning_space.pilot_delete"),
     _rule("POST", r"^/api/learning-space/admin/classes$", "learning_space.class_create"),
     _rule("PATCH", r"^/api/learning-space/admin/classes/\d+$", "learning_space.class_update"),
     _rule("POST", r"^/api/learning-space/admin/classes/\d+/rotate-code$", "learning_space.code_rotate"),

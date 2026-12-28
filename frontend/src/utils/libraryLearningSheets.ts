@@ -25,7 +25,7 @@ export function isLibraryLearningSheetFormat(value: string): value is LibraryLea
 }
 
 export async function listLibraryLearningSheets(): Promise<LibraryLearningSheet[]> {
-  const response = await authFetch('/api/library-learning-sheets')
+  const response = await authFetch('/api/my-library/learning-sheets')
   if (!response.ok) {
     throw new Error(`list-failed:${response.status}`)
   }
@@ -48,7 +48,7 @@ export async function saveLibraryLearningSheet(input: {
   if (input.diagramId) {
     formData.append('diagram_id', input.diagramId)
   }
-  const response = await apiUpload('/api/library-learning-sheets', formData)
+  const response = await apiUpload('/api/my-library/learning-sheets', formData)
   if (!response.ok) {
     return null
   }
@@ -61,7 +61,7 @@ export async function saveLibraryLearningSheet(input: {
 }
 
 export async function fetchLibraryLearningSheetBlob(sheetId: string): Promise<Blob | null> {
-  const response = await authFetch(`/api/library-learning-sheets/${sheetId}/file`)
+  const response = await authFetch(`/api/my-library/learning-sheets/${sheetId}/file`)
   if (!response.ok) {
     return null
   }
@@ -92,7 +92,7 @@ export async function downloadLibraryLearningSheet(
 }
 
 export async function deleteLibraryLearningSheet(sheetId: string): Promise<boolean> {
-  const response = await authFetch(`/api/library-learning-sheets/${sheetId}`, {
+  const response = await authFetch(`/api/my-library/learning-sheets/${sheetId}`, {
     method: 'DELETE',
   })
   return response.ok

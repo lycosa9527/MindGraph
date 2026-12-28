@@ -110,7 +110,7 @@ async function refreshConnectors() {
   const request = new AbortController()
   connectorRequest = request
   try {
-    const response = await authFetch('/api/interactive-pages/connectors?limit=8&offset=0', {
+    const response = await authFetch('/api/teaching-workspace/connectors?limit=8&offset=0', {
       signal: request.signal,
     })
     const body = response.ok ? await response.json() : { items: [] }

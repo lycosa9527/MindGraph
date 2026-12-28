@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'ھەر بىر تەرەپ ئۈچۈن سىنبەلگە مەنبەسىنى تاللاڭ.',
   'canvas.import.invalidFile': 'ئىناۋەتسىز گرافىك ھۆججىتى ، MindGraph ئېكسپورت قىلغان MG ھۆججىتىنى ياكى CmapTools نىڭ CMAP ھۆججىتىنى تاللاڭ, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.invalidMgFile': 'ئىناۋەتسىز .mg ھۆججىتى MindGraph دىن چىقىرىلغان گرافىك ھۆججىتىنى تاللاڭ.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'رەسىم ھۆججىتىنى تەھلىل قىلىشقا ئامالسىز ، قايتا سىناڭ',
   'canvas.import.cmapHeuristicSemantics': 'بۇ CmapTools ھۆججىتى تېكىست تەرتىپىنى تەڭشەش ئارقىلىق ئۇلىنىش مۇناسىۋىتىنى يەكۈنلەيدۇ. كانايدىكى ئەسلى رەسىمگە قارشى دەلىللەڭ.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'تەڭپۇڭ ياكى توغرا ئۆسكەن ئورۇنلاشتۇرۇش',
   'canvas.ribbon.tip.save': 'بۇ ئەقىل خەرىتىسىنى ساقلاڭ ۋە تارىخى نۇسخىسىنى خاتىرىلەڭ',
   'canvas.ribbon.saveMenu': 'تاللاشلارنى ساقلاش',
+  'canvas.ribbon.saveToLibrary': 'نەتىجە ئامبىرىغا ساقلاڭ',
+  'canvas.ribbon.saveToLibraryTip': 'بۇ رەسىمنى نەتىجە كۈتۈپخانىسى قىسقۇچىغا ساقلاڭ',
   'canvas.ribbon.saveToFolder': 'بەلگىلەنگەن ھۆججەت قىسقۇچقا ساقلاڭ',
   'canvas.ribbon.saveToFolderEmpty': 'ھۆججەت قىسقۇچ يوق',
   'canvas.ribbon.saveToFolderNew': 'يېڭى ھۆججەت قىسقۇچ قۇرۇپ ئۇنى ساقلاڭ',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'نەتىجە ئامبىرىغا ساقلاڭ',
-  'canvas.ribbon.saveToLibraryTip': 'بۇ رەسىمنى نەتىجە كۈتۈپخانىسى قىسقۇچىغا ساقلاڭ',
 } as const

@@ -258,7 +258,7 @@ watch(
 async function checkWorkshopStatusWithId(diagramId: string) {
   if (!diagramId) return
   try {
-    const response = await authFetch(`/api/diagrams/${diagramId}/workshop/status`)
+    const response = await authFetch(`/api/diagrams/${diagramId}/canvas-collab/status`)
     if (response.ok) {
       const data = await response.json()
       isActive.value = data.active || false
@@ -304,7 +304,7 @@ async function startWorkshopWithId(diagramId: string) {
     if (orgId !== null) {
       body.org_id = orgId
     }
-    const response = await authFetch(`/api/diagrams/${diagramId}/workshop/start`, {
+    const response = await authFetch(`/api/diagrams/${diagramId}/canvas-collab/start`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -402,7 +402,7 @@ async function endCollaboration() {
   resolvedDiagramId.value = diagramId
   isLoading.value = true
   try {
-    const response = await authFetch(`/api/diagrams/${diagramId}/workshop/stop`, {
+    const response = await authFetch(`/api/diagrams/${diagramId}/canvas-collab/stop`, {
       method: 'POST',
     })
     if (response.ok || response.status === 404) {

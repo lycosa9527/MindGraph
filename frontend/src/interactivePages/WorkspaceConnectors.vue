@@ -46,7 +46,7 @@ let catalog: AbortController | undefined
 onScopeDispose(() => catalog?.abort())
 
 async function load() {
-  const response = await authFetch('/api/interactive-pages/connectors')
+  const response = await authFetch('/api/teaching-workspace/connectors')
   if (!response.ok) throw new Error('load')
   const body = await response.json()
   items.value = Array.isArray(body?.items) ? body.items : []
@@ -67,7 +67,7 @@ async function browse(term: string, nextPage = 1) {
     for (let index = nextPage; index <= 6; index++) {
       const params = new URLSearchParams({ page: String(index) })
       if (term) params.set('q', term)
-      const response = await authFetch(`/api/interactive-pages/connectors/catalog?${params}`, {
+      const response = await authFetch(`/api/teaching-workspace/connectors/catalog?${params}`, {
         signal: request.signal,
       })
       if (!response.ok) throw new Error('catalog')
@@ -135,7 +135,7 @@ async function save() {
   busy.value = true
   error.value = ''
   try {
-    const response = await authFetch(`/api/interactive-pages/connectors/${crypto.randomUUID()}`, {
+    const response = await authFetch(`/api/teaching-workspace/connectors/${crypto.randomUUID()}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: name.value.trim(), url: url.value.trim(), token: token.value }),
@@ -157,7 +157,7 @@ async function install(item: CatalogRow) {
   busy.value = true
   error.value = ''
   try {
-    const response = await authFetch(`/api/interactive-pages/connectors/${crypto.randomUUID()}`, {
+    const response = await authFetch(`/api/teaching-workspace/connectors/${crypto.randomUUID()}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: item.name, url: item.url, token: '' }),
@@ -181,7 +181,7 @@ async function upload(event: Event) {
   try {
     const body = new FormData()
     body.append('upload', chosen)
-    const response = await authFetch('/api/interactive-pages/connectors/upload', {
+    const response = await authFetch('/api/teaching-workspace/connectors/upload', {
       method: 'POST',
       body,
     })
@@ -200,7 +200,7 @@ async function remove(id: string) {
   busy.value = true
   error.value = ''
   try {
-    const response = await authFetch(`/api/interactive-pages/connectors/${id}`, {
+    const response = await authFetch(`/api/teaching-workspace/connectors/${id}`, {
       method: 'DELETE',
     })
     if (!response.ok) throw new Error('delete')

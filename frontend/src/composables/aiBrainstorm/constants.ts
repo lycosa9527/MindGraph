@@ -2,8 +2,8 @@
  * AI brainstorm constants - API paths and diagram type groupings
  */
 
-export const AI_BRAINSTORM_START = '/thinking_mode/ai_brainstorm/start'
-export const AI_BRAINSTORM_NEXT = '/thinking_mode/ai_brainstorm/next_batch'
+export const AI_BRAINSTORM_START = '/api/thinking/ai_brainstorm/start'
+export const AI_BRAINSTORM_NEXT = '/api/thinking/ai_brainstorm/next_batch'
 
 /** Drag payload MIME for concept-map palette → canvas drops (see DiagramCanvas, RootConceptModal) */
 export const BRAINSTORM_CONCEPT_DRAG_MIME = 'application/mindgraph-brainstorm-concept'
@@ -14,11 +14,9 @@ export const BRAINSTORM_MINDMAP_DRAG_MIME = 'application/mindgraph-brainstorm-mi
 /** Single LLM × 6 nodes ≈ 6 suggestions per parking-lot source (concept parking lot uses one model). */
 export const MINDMAP_WATERFALL_NODES_PER_LLM = 6
 
-export const RELATIONSHIP_LABELS_START = '/thinking_mode/relationship_labels/start'
-export const RELATIONSHIP_LABELS_NEXT = '/thinking_mode/relationship_labels/next_batch'
-export const RELATIONSHIP_LABELS_CLEANUP = '/thinking_mode/relationship_labels/cleanup'
-
-export const INLINE_RECOMMENDATIONS_CLEANUP = '/thinking_mode/inline_recommendations/cleanup'
+export const RELATIONSHIP_LABELS_START = '/api/thinking/relationship_labels/start'
+export const RELATIONSHIP_LABELS_NEXT = '/api/thinking/relationship_labels/next_batch'
+export const RELATIONSHIP_LABELS_CLEANUP = '/api/thinking/relationship_labels/cleanup'
 
 export const INLINE_RECOMMENDATIONS_SUPPORTED_TYPES = [
   'flow_map',

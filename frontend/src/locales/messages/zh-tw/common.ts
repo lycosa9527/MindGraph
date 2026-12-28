@@ -27,6 +27,8 @@ export default {
   'app.schoolExpired.host': '{school} · 到期日 {date}',
   'app.schoolExpired.signOut': '退出登錄',
   'app.schoolExpired.title': '學校訂閱已到期',
+  'app.schoolSsoLocked.toast': '該校尚未解鎖，請聯繫管理員開通後再使用平臺。',
+  'app.schoolSsoLocked.signOut': '退出登錄',
   'askOnce.apply': '應用',
   'askOnce.clearDraft': '清空',
   'askOnce.newChat': '新建對話',

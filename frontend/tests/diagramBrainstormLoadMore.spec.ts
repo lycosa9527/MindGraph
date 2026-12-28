@@ -65,7 +65,7 @@ describe('AI brainstorm load more', () => {
 
     await streamBrainstormBatch(
       streamDeps,
-      '/thinking_mode/ai_brainstorm/next_batch',
+      '/api/thinking/ai_brainstorm/next_batch',
       {},
       {
         append: true,
@@ -82,7 +82,7 @@ describe('AI brainstorm load more', () => {
     const previous: NodeSuggestion = { id: 'old-1', text: 'earlier', type: 'bubble' }
     const { streamDeps, items } = deps([previous])
 
-    await streamBrainstormBatch(streamDeps, '/thinking_mode/ai_brainstorm/start', {})
+    await streamBrainstormBatch(streamDeps, '/api/thinking/ai_brainstorm/start', {})
 
     expect(items().map((item) => item.id)).toEqual(['new-1'])
   })

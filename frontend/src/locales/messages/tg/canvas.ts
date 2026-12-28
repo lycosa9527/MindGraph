@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Лутфан манбаи нишонаро барои ҳар як тараф интихоб кунед.',
   'canvas.import.invalidFile': 'Файли графикии нодуруст, лутфан файли MG-ро, ки аз ҷониби MindGraph содир шудааст ё файли CMAP аз CmapTools интихоб кунед, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Файли .mg нодуруст. Лутфан файли графикиро, ки аз MindGraph содир шудааст, интихоб кунед.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Файли тасвирро таҳлил кардан ғайриимкон аст, лутфан дубора кӯшиш кунед',
   'canvas.import.cmapHeuristicSemantics': 'Ин файли CmapTools регрессияи пайдарпаии матнро барои муайян кардани робитаи пайваст истифода мебарад. Лутфан онро бо тасвири аслӣ дар рони санҷед.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Гузаронидани тарҳбандии мутавозин ё рост афзоянда',
   'canvas.ribbon.tip.save': 'Ин харитаи ақлро захира кунед ва нусхаи таърихиро сабт кунед',
   'canvas.ribbon.saveMenu': 'Параметрҳоро захира кунед',
+  'canvas.ribbon.saveToLibrary': 'Дар китобхонаи натиҷаҳо захира кунед',
+  'canvas.ribbon.saveToLibraryTip': 'Ин расмро дар папкаи китобхонаи натиҷаҳо захира кунед',
   'canvas.ribbon.saveToFolder': 'Дар ҷузвдони муайяншуда захира кунед',
   'canvas.ribbon.saveToFolderEmpty': 'Ҳанӯз ягон папка нест',
   'canvas.ribbon.saveToFolderNew': 'Папкаи нав эҷод кунед ва онро захира кунед',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Дар китобхонаи натиҷаҳо захира кунед',
-  'canvas.ribbon.saveToLibraryTip': 'Ин расмро дар папкаи китобхонаи натиҷаҳо захира кунед',
 } as const

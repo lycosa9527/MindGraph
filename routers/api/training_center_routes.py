@@ -126,7 +126,7 @@ async def _course_request(request: Request, response: Response, current_user: Us
     )
 
 
-router = APIRouter(prefix="/certification/center", tags=["training-center"], dependencies=[Depends(_course_request)])
+router = APIRouter(tags=["training-center"], dependencies=[Depends(_course_request)])
 _SessionId = Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{8,36}$")]
 _Revision = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 _Order = Annotated[int, Field(ge=0, le=1000)]
@@ -334,7 +334,7 @@ async def post_certificate_preview(
     return Response(content=payload, media_type=media_type, headers=_PRIVATE)
 
 
-@router.post("/courses")
+@router.post("")
 async def post_course(body: CourseBody, current_user: User = Depends(get_current_user)) -> dict[str, Any]:
     """Add a draft course. Publishing requires a released, playable lesson."""
     _require_author(current_user)
@@ -358,7 +358,7 @@ async def post_course(body: CourseBody, current_user: User = Depends(get_current
     return {"id": course_id}
 
 
-@router.patch("/courses/{course_id}")
+@router.patch("/{course_id}")
 async def patch_course(
     course_id: str,
     body: CoursePatch,
@@ -382,7 +382,7 @@ async def patch_course(
     return {"id": course_id, "edit_revision": revision}
 
 
-@router.put("/courses/{course_id}/outline")
+@router.put("/{course_id}/outline")
 async def put_outline(
     course_id: str, body: OutlineBody, current_user: User = Depends(get_current_user)
 ) -> dict[str, str]:
@@ -396,7 +396,7 @@ async def put_outline(
     return {"revision": revision}
 
 
-@router.post("/courses/{course_id}/cover")
+@router.post("/{course_id}/cover")
 async def post_course_cover(
     course_id: str,
     file: UploadFile = File(...),
@@ -416,7 +416,7 @@ async def post_course_cover(
     return {"ok": True}
 
 
-@router.get("/courses/{course_id}/cover")
+@router.get("/{course_id}/cover")
 async def get_course_cover(course_id: str, current_user: User = Depends(get_current_user)) -> Response:
     """The cover image. A draft cover is only for someone who can edit courses."""
     _require_sitter(current_user)
@@ -428,7 +428,7 @@ async def get_course_cover(course_id: str, current_user: User = Depends(get_curr
     return Response(content=raw, media_type=media_type, headers=_PRIVATE)
 
 
-@router.delete("/courses/{course_id}")
+@router.delete("/{course_id}")
 async def remove_course(course_id: str, current_user: User = Depends(get_current_user)) -> dict[str, Any]:
     """Delete a course."""
     _require_author(current_user)

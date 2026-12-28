@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Тал тус бүрийн дүрсийн эх үүсвэрийг сонгоно уу.',
   'canvas.import.invalidFile': 'Буруу график файл, MindGraph-ийн экспортолсон MG файл эсвэл CmapTools-ын CMAP файлыг сонгоно уу, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.invalidMgFile': 'Буруу .mg файл. MindGraph-аас экспортолсон график файлыг сонгоно уу.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Зургийн файлыг задлан шинжлэх боломжгүй байна, дахин оролдоно уу',
   'canvas.import.cmapHeuristicSemantics': 'Энэ CmapTools файл нь холболтын хамаарлыг гаргахын тулд текст дарааллын регрессийг ашигладаг. Үүнийг зотон дээрх анхны зурагтай тулгаж баталгаажуулна уу.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Тэнцвэртэй эсвэл баруун тийш өсөн нэмэгдэж буй бүдүүвчийг асаах/унтраах',
   'canvas.ribbon.tip.save': 'Энэ оюун ухааны газрын зургийг хадгалж, түүхэн хувилбарыг бичээрэй',
   'canvas.ribbon.saveMenu': 'Сонголтуудыг хадгалах',
+  'canvas.ribbon.saveToLibrary': 'Үр дүнгийн санд хадгалах',
+  'canvas.ribbon.saveToLibraryTip': 'Энэ зургийг үр дүнгийн номын сангийн хавтсанд хадгална уу',
   'canvas.ribbon.saveToFolder': 'Заасан фолдерт хадгалах',
   'canvas.ribbon.saveToFolderEmpty': 'Одоогоор хавтас алга',
   'canvas.ribbon.saveToFolderNew': 'Шинэ хавтас үүсгээд хадгална уу',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Үр дүнгийн санд хадгалах',
-  'canvas.ribbon.saveToLibraryTip': 'Энэ зургийг үр дүнгийн номын сангийн хавтсанд хадгална уу',
 } as const

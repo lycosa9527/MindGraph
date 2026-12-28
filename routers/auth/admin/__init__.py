@@ -11,8 +11,6 @@ Proprietary License
 
 from fastapi import APIRouter
 
-from routers.features.showcase import admin as showcase
-
 from . import (
     activity_log,
     api_keys,
@@ -67,7 +65,6 @@ admin_router.include_router(school_feature_usage.router)
 admin_router.include_router(school_seminars.router)
 admin_router.include_router(settings.router)
 admin_router.include_router(stats.router)
-admin_router.include_router(showcase.router)
 admin_router.include_router(stats_trends.router)
 admin_router.include_router(performance.router)
 admin_router.include_router(errors.router)

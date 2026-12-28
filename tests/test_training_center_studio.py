@@ -44,6 +44,7 @@ from services.features.training_center.studio_content import render_captions
 from services.features.training_center.zgq_outline import COURSE_ID, SECTIONS
 from tests.training_center_quiz_support import quiz_bank as sample_bank
 
+_COURSES = "http://testserver/api/certification/courses"
 _VIDEO = b"\x00\x00\x00\x18ftypisom0000"
 _ROWS = [(i * 1000, f"第{i}句") for i in range(22)]
 
@@ -158,16 +159,16 @@ def _team(monkeypatch: pytest.MonkeyPatch, bucket: Bucket) -> Iterator[tuple[Tes
         monkeypatch.setattr(module, "system_rls_session", session)
     monkeypatch.setattr(routes, "check_endpoint_rate_limit", AsyncMock())
     app = FastAPI()
-    app.include_router(routes.router)
+    app.include_router(routes.router, prefix="/api/certification/courses")
     user = User(id=23, role="expert")
     app.dependency_overrides[routes.get_current_user] = lambda: user
-    with TestClient(app, base_url="http://testserver/certification/center/") as client:
+    with TestClient(app, base_url=f"{_COURSES}/") as client:
         yield client, user, bucket
     engine.dispose()
 
 
 def _upload(client: TestClient, course: str, title: str = "Lesson") -> str:
-    created = client.post(f"studio/courses/{course}/jobs", json={"title": title, "size": len(_VIDEO), "sort_order": 1})
+    created = client.post(f"studio/{course}/jobs", json={"title": title, "size": len(_VIDEO), "sort_order": 1})
     assert created.status_code == 200, created.text
     job_id = created.json()["id"]
     response = client.put(f"studio/jobs/{job_id}/parts/1", files={"file": ("lesson.mp4", _VIDEO)})
@@ -187,31 +188,30 @@ def test_course_metadata_retry_and_publication(team: tuple[TestClient, User, Buc
     """Only released media can go live, and a failed cover upload can reuse the saved edit token."""
     client, user, _ = team
     body = {"title": "New", "status": "published"}
-    assert client.post("courses", json=body).status_code == 409
-    course = client.post("courses", json={"title": "Draft"}).json()["id"]
-    path = f"courses/{course}"
-    assert client.patch(path, json=body).json() == {"detail": "not_ready"}
+    assert client.post(_COURSES, json=body).status_code == 409
+    course = client.post(_COURSES, json={"title": "Draft"}).json()["id"]
+    assert client.patch(course, json=body).json() == {"detail": "not_ready"}
     before = client.get("program").json()["courses"][0]["edit_revision"]
     assert len(before) == 64
-    assert client.patch(path, json={"title": "X", "edit_revision": "invalid"}).status_code == 422
+    assert client.patch(course, json={"title": "X", "edit_revision": "invalid"}).status_code == 422
     edit = {"title": "A", "summary": "Text", "sort_order": 2, "edit_revision": before}
-    saved = client.patch(path, json=edit).json()
+    saved = client.patch(course, json=edit).json()
     assert saved["id"] == course and saved["edit_revision"] != before
-    assert client.post(f"{path}/cover", files={"file": ("bad.webp", b"bad")}).status_code == 400
-    stale = client.patch(path, json=edit)
+    assert client.post(f"{course}/cover", files={"file": ("bad.webp", b"bad")}).status_code == 400
+    stale = client.patch(course, json=edit)
     assert stale.status_code == 409 and stale.json() == {"detail": "conflict"}
-    assert client.patch(path, json={**edit, "edit_revision": saved["edit_revision"]}).json() == saved
+    assert client.patch(course, json={**edit, "edit_revision": saved["edit_revision"]}).json() == saved
     _upload(client, course)
     job = asyncio.run(_work())
     assert client.post(f"studio/jobs/{job.id}/release", json={"version": job.version}).status_code == 200
-    assert client.patch(path, json={**body, "edit_revision": saved["edit_revision"]}).status_code == 409
+    assert client.patch(course, json={**body, "edit_revision": saved["edit_revision"]}).status_code == 409
     released = client.get("program").json()["courses"][0]["edit_revision"]
-    live = client.patch(path, json={**body, "edit_revision": released}).json()
+    live = client.patch(course, json={**body, "edit_revision": released}).json()
     assert live["edit_revision"] == client.get("program").json()["courses"][0]["edit_revision"]
     user.role = "teacher"
     assert "edit_revision" not in client.get("program").json()["courses"][0]
     user.role = "expert"
-    hidden = client.patch(path, json={"title": "New", "status": "draft", "edit_revision": live["edit_revision"]})
+    hidden = client.patch(course, json={"title": "New", "status": "draft", "edit_revision": live["edit_revision"]})
     assert hidden.status_code == 200
     user.role = "teacher"
     assert client.get("program").json()["courses"] == []
@@ -237,14 +237,14 @@ def test_imported_course_media_without_studio_jobs(
     ]
     monkeypatch.setattr(studio_library, "get_cos_client", lambda: cos)
     assert client.get("studio/jobs").json() == {"items": []}
-    assets = f"studio/courses/{COURSE_ID}/assets"
+    assets = f"studio/{COURSE_ID}/assets"
     preview = f"studio/lessons/{first.lesson_id}/preview"
     user.role = "teacher"
     assert client.get(assets).status_code == 403
     assert client.get(f"{preview}/index.m3u8").status_code == 403
     cos.list_objects.assert_not_called()
     user.role = "expert"
-    assert client.get("studio/courses/unknown/assets").status_code == 404
+    assert client.get("studio/unknown/assets").status_code == 404
     result = client.get(assets)
     assert result.status_code == 200
     rows = result.json()["items"]
@@ -292,7 +292,7 @@ def test_draft_media_and_planned_sections_do_not_enable_publish(team: tuple[Test
     item = client.get("program").json()["courses"][0]
     assert {row["status"] for row in item["lessons"]} == {"draft", "planned"}
     body = {"title": "ZGQ", "status": "published", "edit_revision": item["edit_revision"]}
-    response = client.patch(f"courses/{COURSE_ID}", json=body)
+    response = client.patch(COURSE_ID, json=body)
     assert response.status_code == 409 and response.json() == {"detail": "not_ready"}
     assert bucket.objects[CATALOG_OBJECT_KEY] == original
 
@@ -303,7 +303,7 @@ def test_remote_course_edit_conflict(
 ) -> None:
     """A remote edit before the read or during the conditional PUT must survive a stale author."""
     client, _, bucket = team
-    course = client.post("courses", json={"title": "Draft"}).json()["id"]
+    course = client.post(_COURSES, json={"title": "Draft"}).json()["id"]
     _upload(client, course)
     job = asyncio.run(_work())
     assert client.post(f"studio/jobs/{job.id}/release", json={"version": job.version}).status_code == 200
@@ -327,7 +327,7 @@ def test_remote_course_edit_conflict(
     else:
         bucket.objects[CATALOG_OBJECT_KEY] = newer
     body = {"title": "Stale", "status": "published", "edit_revision": before}
-    response = client.patch(f"courses/{course}", json=body)
+    response = client.patch(course, json=body)
     assert response.status_code == 409 and response.json() == {"detail": "conflict"}
     assert bucket.objects[CATALOG_OBJECT_KEY] == newer
     assert client.get("program").json()["courses"][0]["edit_revision"] != before
@@ -338,7 +338,7 @@ def test_course_visibility_changed_during_release(
 ) -> None:
     """A remote publication between preflight and commit must prompt an explicit live release."""
     client, _, bucket = team
-    course = client.post("courses", json={"title": "Draft"}).json()["id"]
+    course = client.post(_COURSES, json={"title": "Draft"}).json()["id"]
     _upload(client, course)
     first = asyncio.run(_work())
     assert client.post(f"studio/jobs/{first.id}/release", json={"version": first.version}).status_code == 200
@@ -374,12 +374,12 @@ def test_course_visibility_changed_during_release(
 def test_two_courses_review_release_and_study(team: tuple[TestClient, User, Bucket]) -> None:
     """Two authors, independent queues, conflict checks, course visibility and learner playback metadata."""
     client, user, bucket = team
-    first, second = [client.post("courses", json={"title": name}).json()["id"] for name in ("一", "二")]
+    first, second = [client.post(_COURSES, json={"title": name}).json()["id"] for name in ("一", "二")]
     lesson = _upload(client, first)
     user.id = 34
     other = _upload(client, second)
-    assert client.patch(f"courses/{first}", json={"title": "一", "status": "published"}).status_code == 409
-    assert client.delete(f"courses/{first}").status_code == 409
+    assert client.patch(first, json={"title": "一", "status": "published"}).status_code == 409
+    assert client.delete(first).status_code == 409
     assert client.post("lessons", json={"course_id": first, "title": "VOD"}).status_code == 409
     assert {asyncio.run(_work()).id, asyncio.run(_work()).id} == {lesson, other}
     jobs = client.get("studio/jobs")
@@ -408,7 +408,7 @@ def test_two_courses_review_release_and_study(team: tuple[TestClient, User, Buck
     assert client.get("program").json()["courses"] == []
     assert client.get(f"lessons/{lesson}/study").status_code == 404
     user.role = "superadmin"
-    assert client.patch(f"courses/{first}", json={"title": "一", "status": "published"}).status_code == 200
+    assert client.patch(first, json={"title": "一", "status": "published"}).status_code == 200
     other_path = f"studio/jobs/{other}"
     other_version = client.get(f"{other_path}/review").json()["version"]
     assert client.post(f"{other_path}/release", json={"version": other_version}).status_code == 200
@@ -427,7 +427,7 @@ def test_two_courses_review_release_and_study(team: tuple[TestClient, User, Buck
 def test_retry_and_duplicate_questions(team: tuple[TestClient, User, Bucket], monkeypatch: pytest.MonkeyPatch) -> None:
     """Failed quiz calls do not discard captions; a repeated bank cannot enter the same course."""
     client, _, _ = team
-    course = client.post("courses", json={"title": "Test"}).json()["id"]
+    course = client.post(_COURSES, json={"title": "Test"}).json()["id"]
     first = _upload(client, course)
     monkeypatch.setattr(studio_worker, "generate_quiz", Mock(side_effect=TrainingCenterError("quiz_failed")))
     asyncio.run(_work())
@@ -451,7 +451,7 @@ def test_manual_captions_with_private_preview(
 ) -> None:
     """ASR downtime still permits review, timed manual captions, and quiz-only processing."""
     client, user, _ = team
-    course = client.post("courses", json={"title": "Test"}).json()["id"]
+    course = client.post(_COURSES, json={"title": "Test"}).json()["id"]
     job_id = _upload(client, course)
     path = f"studio/jobs/{job_id}"
     monkeypatch.setattr(studio_worker, "generate_captions", Mock(side_effect=TrainingCenterError("asr_failed")))
@@ -485,7 +485,7 @@ def test_concurrent_course_release_preserves_other_edits(
 ) -> None:
     """A competing catalog PUT is merged on a fresh version without repeating the new lesson."""
     client, _, bucket = team
-    first, second = [client.post("courses", json={"title": name}).json()["id"] for name in ("A", "B")]
+    first, second = [client.post(_COURSES, json={"title": name}).json()["id"] for name in ("A", "B")]
     _upload(client, first)
     job = asyncio.run(_work())
     assert client.post(f"studio/jobs/{job.id}/release", json={"version": job.version}).status_code == 200
@@ -510,8 +510,8 @@ def test_concurrent_course_release_preserves_other_edits(
 def test_retry_upload_reservation(team: tuple[TestClient, User, Bucket], monkeypatch: pytest.MonkeyPatch) -> None:
     """Retrying a lost POST reuses the same upload even if the course is now at capacity."""
     client, user, bucket = team
-    course = client.post("courses", json={"title": "Draft"}).json()["id"]
-    path = f"studio/courses/{course}/jobs"
+    course = client.post(_COURSES, json={"title": "Draft"}).json()["id"]
+    path = f"studio/{course}/jobs"
     details = {"title": "Video", "size": len(_VIDEO), "sort_order": 1, "request_id": "same-request-1234"}
     first = client.post(path, json=details)
     assert first.status_code == 200
@@ -532,8 +532,8 @@ def test_multipart_boundaries_and_permissions(
     """A teammate can review, but not inject bytes into somebody else's upload."""
     client, user, bucket = team
     monkeypatch.setattr(studio_upload, "PART_BYTES", 12)
-    course = client.post("courses", json={"title": "Test"}).json()["id"]
-    create = f"studio/courses/{course}/jobs"
+    course = client.post(_COURSES, json={"title": "Test"}).json()["id"]
+    create = f"studio/{course}/jobs"
     details = {"title": "Video", "size": len(_VIDEO), "sort_order": 1}
     assert client.post(create, json={**details, "object_key": "other.mp4"}).status_code == 422
     job = client.post(create, json=details).json()
@@ -556,7 +556,7 @@ def test_multipart_boundaries_and_permissions(
 async def test_expired_worker_cannot_overwrite_retry(team: tuple[TestClient, User, Bucket]) -> None:
     """A lost lease becomes actionable by the team instead of silently repaying for ASR."""
     client, _, _ = team
-    course = client.post("courses", json={"title": "Lease"}).json()["id"]
+    course = client.post(_COURSES, json={"title": "Lease"}).json()["id"]
     _upload(client, course)
     async with studio_worker.system_rls_session() as db:
         original = await studio_worker.claim(db)

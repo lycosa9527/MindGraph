@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Vui lòng chọn một nguồn biểu tượng cho mỗi bên.',
   'canvas.import.invalidFile': 'Tệp sơ đồ không hợp lệ. Chọn MindGraph .mg, .cmap, .xmind, .mm hoặc .emmx.',
   'canvas.import.invalidMgFile': 'Tệp .mg không hợp lệ. Vui lòng chọn tệp biểu đồ được xuất từ ​​MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Không thể phân tích cú pháp tệp sơ đồ, vui lòng thử lại',
   'canvas.import.cmapHeuristicSemantics': 'Tệp CmapTools này sử dụng tính năng dự phòng theo thứ tự văn bản cho các liên kết—xác minh mối quan hệ với bản đồ gốc của bạn.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Chuyển đổi bố cục cân bằng hoặc phát triển phù hợp',
   'canvas.ribbon.tip.save': 'Lưu bản đồ tư duy này và ghi lại phiên bản lịch sử',
   'canvas.ribbon.saveMenu': 'Lưu tùy chọn',
+  'canvas.ribbon.saveToLibrary': 'Lưu vào thư viện kết quả',
+  'canvas.ribbon.saveToLibraryTip': 'Lưu ảnh này vào thư mục thư viện kết quả',
   'canvas.ribbon.saveToFolder': 'Lưu vào thư mục được chỉ định',
   'canvas.ribbon.saveToFolderEmpty': 'Chưa có thư mục nào',
   'canvas.ribbon.saveToFolderNew': 'Tạo một thư mục mới và lưu nó',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Lưu vào thư viện kết quả',
-  'canvas.ribbon.saveToLibraryTip': 'Lưu ảnh này vào thư mục thư viện kết quả',
 } as const

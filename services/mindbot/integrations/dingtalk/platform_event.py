@@ -91,11 +91,3 @@ def dingtalk_platform_event_response(
     )
     payload = crypto.get_encrypted_map("success")
     return JSONResponse(content=payload)
-
-
-def shared_url_platform_event_error() -> Response:
-    """Event subscription needs the per-bot token callback URL (/dingtalk/callback/t/<token>)."""
-    return Response(
-        status_code=400,
-        headers=mindbot_error_headers(MindbotErrorCode.EVENT_USE_PER_ORG_URL),
-    )

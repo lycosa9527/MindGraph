@@ -143,12 +143,12 @@ def _overrides() -> Generator[None, None, None]:
 
 
 def test_old_node_palette_path_is_gone(client: TestClient) -> None:
-    """Clients must use /thinking_mode/ai_brainstorm."""
+    """Clients must use /api/thinking/ai_brainstorm."""
     paths = [getattr(route, "path", "") for route in router.routes]
-    assert "/thinking_mode/ai_brainstorm/start" in paths
-    assert "/thinking_mode/ai_brainstorm/next_batch" in paths
+    assert "/api/thinking/ai_brainstorm/start" in paths
+    assert "/api/thinking/ai_brainstorm/next_batch" in paths
     assert not any("node_palette" in path for path in paths)
-    response = client.post("/thinking_mode/node_palette/start", json={})
+    response = client.post("/api/thinking/node_palette/start", json={})
     assert response.status_code == 404
 
 
@@ -165,7 +165,7 @@ def test_start_streams_a_node_for_diagram(case: dict[str, Any], client: TestClie
     with pytest.MonkeyPatch.context() as patch:
         _silence_side_effects(patch)
         patch.setattr(llm_service, "stream_progressive", _fake_stream)
-        response = client.post("/thinking_mode/ai_brainstorm/start", json=_payload(case))
+        response = client.post("/api/thinking/ai_brainstorm/start", json=_payload(case))
 
     assert response.status_code == 200, response.text
     events = _sse_events(response.text)
@@ -180,7 +180,7 @@ def test_concept_map_domain_bootstrap(client: TestClient) -> None:
 
     async def _fake_chat(**kwargs: Any) -> str:
         assert kwargs.get("request_type") == "ai_brainstorm"
-        assert "/thinking_mode/ai_brainstorm/start" in str(kwargs.get("endpoint_path", ""))
+        assert "/api/thinking/ai_brainstorm/start" in str(kwargs.get("endpoint_path", ""))
         assert "生态系统" in str(kwargs.get("prompt", ""))
         return "能量流\n物质循环\n"
 
@@ -188,7 +188,7 @@ def test_concept_map_domain_bootstrap(client: TestClient) -> None:
         _silence_side_effects(patch)
         patch.setattr(llm_service, "chat", _fake_chat)
         response = client.post(
-            "/thinking_mode/ai_brainstorm/start",
+            "/api/thinking/ai_brainstorm/start",
             json={
                 "session_id": "audit-concept-bootstrap",
                 "diagram_type": "concept_map",
@@ -211,8 +211,8 @@ def test_concept_map_domain_bootstrap(client: TestClient) -> None:
 
 
 @pytest.mark.parametrize("case", _CASES, ids=[f"life-{case['diagram_type']}" for case in _CASES])
-def test_next_select_finish_cancel_and_cleanup(case: dict[str, Any], client: TestClient) -> None:
-    """Load-more, selection, finish, cancel, and cleanup stay on the brainstorm routes."""
+def test_next_batch_and_cleanup(case: dict[str, Any], client: TestClient) -> None:
+    """Load-more and cleanup use the same diagram generator."""
     generator = _GETTERS[case["diagram_type"]]()
     closed: list[tuple[str, str]] = []
     original_end = generator.end_session
@@ -230,28 +230,14 @@ def test_next_select_finish_cancel_and_cleanup(case: dict[str, Any], client: Tes
         _silence_side_effects(patch)
         patch.setattr(generator, "end_session", _end)
         patch.setattr(llm_service, "stream_progressive", _fake_stream)
-        nxt = client.post("/thinking_mode/ai_brainstorm/next_batch", json=_next_payload(case, session_id))
-        selected = client.post(
-            "/thinking_mode/ai_brainstorm/select_node",
-            json={
-                "session_id": session_id,
-                "node_id": "n1",
-                "selected": True,
-                "node_text": _NODE_TEXT,
-            },
-        )
-        finished = client.post("/thinking_mode/ai_brainstorm/finish", json=_finish_payload(session_id))
-        cancelled = client.post("/thinking_mode/ai_brainstorm/cancel", json=_finish_payload(session_id))
+        nxt = client.post("/api/thinking/ai_brainstorm/next_batch", json=_next_payload(case, session_id))
         cleaned = client.post(
-            "/thinking_mode/ai_brainstorm/cleanup",
+            "/api/thinking/ai_brainstorm/cleanup",
             json={"session_id": session_id, "diagram_type": case["diagram_type"]},
         )
 
     assert nxt.status_code == 200, nxt.text
     assert any(event.get("event") == "node_generated" for event in _sse_events(nxt.text))
-    assert selected.json()["status"] == "logged"
-    assert finished.json()["status"] == "closed"
-    assert cancelled.json()["status"] == "cancelled"
     assert cleaned.json()["status"] == "session_cleaned"
     assert closed == [(_CLASS_NAMES[case["diagram_type"]], "canvas_exit")]
 
@@ -261,15 +247,6 @@ def _next_payload(case: dict[str, Any], session_id: str) -> dict[str, Any]:
     body["session_id"] = session_id
     body["center_topic"] = "类比"
     return body
-
-
-def _finish_payload(session_id: str) -> dict[str, Any]:
-    return {
-        "session_id": session_id,
-        "selected_node_ids": ["n1"],
-        "total_nodes_generated": 1,
-        "batches_loaded": 1,
-    }
 
 
 def _payload(case: dict[str, Any]) -> dict[str, Any]:

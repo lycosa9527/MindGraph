@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Ka kopo, khetha mohloli oa letšoao bakeng sa lehlakore ka leng.',
   'canvas.import.invalidFile': 'Faele e fosahetseng ea kerafo, ka kopo khetha faele ea MG e rometsoeng ka MindGraph kapa faele ea CMAP ea CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx.',
   'canvas.import.invalidMgFile': 'Faele ea .mg e sa sebetseng. Ka kopo, khetha faele ea kerafo e rometsoeng ho tsoa ho MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Ha re khone ho hlahloba faele ea setšoantšo, ka kopo leka hape',
   'canvas.import.cmapHeuristicSemantics': 'Faele ena ea CmapTools e sebelisa tatellano ea tatellano ea mongolo ho fumana kamano ea khokahano. Ka kopo, e netefatse khahlano le setšoantšo sa mantlha se leng seile.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Fetolela sebopeho se leka-lekaneng kapa se holang ka ho le letona',
   'canvas.ribbon.tip.save': 'Boloka \'mapa ona oa mehopolo\' me u tlalehe mofuta oa nalane',
   'canvas.ribbon.saveMenu': 'Boloka likhetho',
+  'canvas.ribbon.saveToLibrary': 'Boloka ho laeborari ea liphetho',
+  'canvas.ribbon.saveToLibraryTip': 'Boloka setšoantšo sena ho sephutheli sa pokello ea liphetho',
   'canvas.ribbon.saveToFolder': 'Boloka ho sephutheli se boletsoeng',
   'canvas.ribbon.saveToFolderEmpty': 'Ha ho sephutheli hajoale',
   'canvas.ribbon.saveToFolderNew': 'Theha foldara e ncha \'me u e boloke',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Boloka ho laeborari ea liphetho',
-  'canvas.ribbon.saveToLibraryTip': 'Boloka setšoantšo sena ho sephutheli sa pokello ea liphetho',
 } as const

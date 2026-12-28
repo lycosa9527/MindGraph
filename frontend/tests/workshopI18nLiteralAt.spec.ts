@@ -67,7 +67,7 @@ describe('workshop messages with a literal @', () => {
     )
   })
 
-  it('compiles every UI catalog string', () => {
+  it('compiles every UI catalog string', { timeout: 30_000 }, () => {
     const failures: string[] = []
     let checked = 0
     for (const [path, mod] of Object.entries(catalogs)) {

@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'אנא בחר מקור סמל עבור כל צד.',
   'canvas.import.invalidFile': 'קובץ גרף לא חוקי, אנא בחר את קובץ ה-MG המיוצא על ידי MindGraph או את קובץ ה-CMAP של CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'קובץ ‎.mg לא חוקי. אנא בחר קובץ גרף המיוצא מ-MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'לא ניתן לנתח את קובץ התמונה, אנא נסה שוב',
   'canvas.import.cmapHeuristicSemantics': 'קובץ CmapTools זה משתמש ברגרסיה של רצף טקסט כדי להסיק את קשר החיבור. נא לאמת זאת מול התמונה המקורית על הבד.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'החלף בין פריסה מאוזנת או צומחת ימינה',
   'canvas.ribbon.tip.save': 'שמור את מפת החשיבה הזו והקלט גרסה היסטורית',
   'canvas.ribbon.saveMenu': 'שמור אפשרויות',
+  'canvas.ribbon.saveToLibrary': 'שמור בספריית התוצאות',
+  'canvas.ribbon.saveToLibraryTip': 'שמור תמונה זו בתיקיית ספריית התוצאות',
   'canvas.ribbon.saveToFolder': 'שמור בתיקייה שצוינה',
   'canvas.ribbon.saveToFolderEmpty': 'עדיין אין תיקיה',
   'canvas.ribbon.saveToFolderNew': 'צור תיקיה חדשה ושמור אותה',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'שמור בספריית התוצאות',
-  'canvas.ribbon.saveToLibraryTip': 'שמור תמונה זו בתיקיית ספריית התוצאות',
 } as const

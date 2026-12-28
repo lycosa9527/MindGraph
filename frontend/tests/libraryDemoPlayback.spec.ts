@@ -210,13 +210,21 @@ describe('library demo playback', () => {
   it('keeps a fresh list thumbnail and refreshes one after the diagram changes', () => {
     const stored = parseLibraryDemoThumbnails({
       'diagram-1': {
-        url: '/api/auth/library-demo/thumbnails/diagram-1',
+        url: '/api/auth/demo/thumbnails/diagram-1',
+        updatedAt: '2026-09-30T00:00:00Z',
+      },
+      'diagram-2': {
+        url: '/api/auth/demo/thumbnails/diagram-1',
+        updatedAt: '2026-09-30T00:00:00Z',
+      },
+      'diagram-3': {
+        url: '/api/auth/other/thumbnails/diagram-3',
         updatedAt: '2026-09-30T00:00:00Z',
       },
       bad: { url: 'https://example.test/x.png', updatedAt: '2026-09-30T00:00:00Z' },
     })
-    expect(stored['diagram-1']?.url).toContain('/diagram-1')
-    expect(stored.bad).toBeUndefined()
+    expect(Object.keys(stored)).toEqual(['diagram-1'])
+    expect(stored['diagram-1']?.url).toBe('/api/auth/demo/thumbnails/diagram-1')
     expect(demoThumbnailIsStale(stored['diagram-1'], '2026-09-30T00:00:00Z')).toBe(false)
     expect(demoThumbnailIsStale(stored['diagram-1'], '2026-09-30T01:00:00Z')).toBe(true)
     expect(demoThumbnailIsStale(undefined, '2026-09-30T01:00:00Z')).toBe(true)

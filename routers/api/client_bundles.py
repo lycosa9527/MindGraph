@@ -46,8 +46,6 @@ _OPENCLAW_SKILL_DIR = _PROJECT_ROOT / "openclaw" / "skills" / "mindgraph"
 _FILE_READER_DIR = _PROJECT_ROOT / "clients" / "file-reader"
 _FILE_READER_EXE = _FILE_READER_DIR / "dist" / "mindgraph-file-reader.exe"
 _FILE_READER_ZIP = _PROJECT_ROOT / "frontend" / "public" / "downloads" / "mindgraph-file-reader.zip"
-# Legacy names kept for backward-compatible download requests.
-_LEGACY_FILE_READER_ZIP = _PROJECT_ROOT / "frontend" / "public" / "downloads" / "mindgraph-chat-reader.zip"
 
 
 def _should_skip_path(relative: Path) -> bool:
@@ -160,15 +158,6 @@ async def download_chrome_extension_zip(
     return _bundle_response(data, "mindgraph-chrome-extension.zip")
 
 
-@router.get("/downloads/mindgraph-extension")
-async def download_extension_zip(
-    current_user: User = Depends(get_current_user),
-    lang: Language = Depends(get_language_dependency),
-) -> Response:
-    """Alias for mindgraph-chrome-extension (same store-ready zip)."""
-    return await download_chrome_extension_zip(current_user=current_user, lang=lang)
-
-
 @router.get("/downloads/mindgraph-word-addin")
 async def download_word_addin_zip(
     request: Request,
@@ -221,8 +210,6 @@ async def download_file_reader_zip(
         )
     if _FILE_READER_ZIP.is_file():
         return _bundle_response(_FILE_READER_ZIP.read_bytes(), "mindgraph-file-reader.zip")
-    if _LEGACY_FILE_READER_ZIP.is_file():
-        return _bundle_response(_LEGACY_FILE_READER_ZIP.read_bytes(), "mindgraph-file-reader.zip")
     if _FILE_READER_EXE.is_file():
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -237,12 +224,3 @@ async def download_file_reader_zip(
         logger.warning("[ClientBundles] File reader dir missing: %s", _FILE_READER_DIR)
         raise HTTPException(status_code=404, detail="File reader bundle not available on this server") from None
     return _bundle_response(data, "mindgraph-file-reader-source.zip")
-
-
-@router.get("/downloads/mindgraph-chat-reader")
-async def download_file_reader_zip_legacy(
-    current_user: User = Depends(get_current_user),
-    lang: Language = Depends(get_language_dependency),
-) -> Response:
-    """Backward-compatible alias for mindgraph-file-reader download."""
-    return await download_file_reader_zip(current_user=current_user, lang=lang)

@@ -14,14 +14,12 @@ const NOTICE_ZH_TW = '海外用戶暫不支援簡體中文。'
 const AI_REQUEST_MARKERS = [
   '/generate_graph',
   '/generate_multi_',
-  '/generate_from_web_content',
   '/generate_mindmap_from_',
-  '/thinking_mode/',
+  '/api/thinking/',
   '/canvas/translate',
   '/canvas/generate_mindmap',
-  '/concept_map',
+  '/api/concept-maps/',
   '/mind-classroom',
-  '/mind_classroom',
   '/zhihui',
   '/generate-text-to-image',
   '/showcase/ai',
@@ -42,12 +40,7 @@ export function simplifiedChineseUnsupportedMessage(uiLanguage: string): string 
 
 function isTraditionalUiCode(code: string): boolean {
   const lower = code.trim().toLowerCase()
-  return (
-    lower === 'zh-tw' ||
-    lower.startsWith('zh-hant') ||
-    lower === 'zh-hk' ||
-    lower === 'zh-mo'
-  )
+  return lower === 'zh-tw' || lower.startsWith('zh-hant') || lower === 'zh-hk' || lower === 'zh-mo'
 }
 
 function treeHasSimplifiedChinese(value: unknown, budget: { left: number }): boolean {
@@ -79,7 +72,8 @@ function payloadRequestsSimplifiedChinese(parsed: unknown): boolean {
   if (language === 'zh' && !isTraditionalUiCode(uiLocale)) {
     return true
   }
-  const target = typeof record.target_language === 'string' ? record.target_language.trim().toLowerCase() : ''
+  const target =
+    typeof record.target_language === 'string' ? record.target_language.trim().toLowerCase() : ''
   if (target === 'zh' && !isTraditionalUiCode(uiLocale)) {
     return true
   }

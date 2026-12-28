@@ -115,7 +115,7 @@ export function courseShareExpiresAtForCopy(
 }
 
 export async function listLibraryCourseResources(): Promise<LibraryCourseResource[]> {
-  const response = await authFetch('/api/library-course-resources')
+  const response = await authFetch('/api/my-library/course-resources')
   if (!response.ok) {
     throw new Error(`list-failed:${response.status}`)
   }
@@ -140,7 +140,7 @@ export async function saveLibraryCourseResource(input: {
   if (input.title) {
     formData.append('title', input.title)
   }
-  const response = await apiUpload('/api/library-course-resources', formData, {
+  const response = await apiUpload('/api/my-library/course-resources', formData, {
     signal: input.signal,
   })
   if (!response.ok) {
@@ -162,7 +162,10 @@ export async function replaceLibraryCourseResource(
 ): Promise<LibraryCourseResource | null> {
   const formData = new FormData()
   formData.append('file', file, file.name)
-  const response = await apiUpload(`/api/library-course-resources/${resourceId}/replace`, formData)
+  const response = await apiUpload(
+    `/api/my-library/course-resources/${resourceId}/replace`,
+    formData
+  )
   if (!response.ok) {
     return null
   }
@@ -181,7 +184,7 @@ export async function renameLibraryCourseResource(
   resourceId: string,
   title: string
 ): Promise<LibraryCourseResource | null> {
-  const response = await authFetch(`/api/library-course-resources/${resourceId}`, {
+  const response = await authFetch(`/api/my-library/course-resources/${resourceId}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ title }),
@@ -196,7 +199,7 @@ export async function updateLibraryCourseResourceShare(
   resourceId: string,
   input: { share_expires_at: string | null; share_max_viewers: number | null }
 ): Promise<LibraryCourseResource | null> {
-  const response = await authFetch(`/api/library-course-resources/${resourceId}/share`, {
+  const response = await authFetch(`/api/my-library/course-resources/${resourceId}/share`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
@@ -208,7 +211,7 @@ export async function updateLibraryCourseResourceShare(
 }
 
 export async function deleteLibraryCourseResource(resourceId: string): Promise<boolean> {
-  const response = await authFetch(`/api/library-course-resources/${resourceId}`, {
+  const response = await authFetch(`/api/my-library/course-resources/${resourceId}`, {
     method: 'DELETE',
   })
   return response.ok

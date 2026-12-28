@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': '각 측면의 아이콘 소스를 선택하세요.',
   'canvas.import.invalidFile': '잘못된 다이어그램 파일입니다. MindGraph .mg, .cmap, .xmind, .mm, .emmx 중에서 선택하세요.',
   'canvas.import.invalidMgFile': '.mg 파일이 잘못되었습니다. MindGraph에서 내보낸 그래프 파일을 선택하세요.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': '다이어그램 파일 구문 분석에 실패했습니다. 다시 시도하세요',
   'canvas.import.cmapHeuristicSemantics': '이 CmapTools 파일은 링크에 텍스트 순서 대체 방식을 사용했습니다. 원본 맵과 관계를 확인하세요.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': '균형 잡힌 레이아웃 또는 오른쪽으로 성장하는 레이아웃 전환',
   'canvas.ribbon.tip.save': '이 마인드맵을 저장하고 과거 버전을 기록하세요.',
   'canvas.ribbon.saveMenu': '저장 옵션',
+  'canvas.ribbon.saveToLibrary': '결과 라이브러리에 저장',
+  'canvas.ribbon.saveToLibraryTip': '이 사진을 결과 라이브러리 폴더에 저장',
   'canvas.ribbon.saveToFolder': '지정된 폴더에 저장',
   'canvas.ribbon.saveToFolderEmpty': '아직 폴더가 없습니다.',
   'canvas.ribbon.saveToFolderNew': '새 폴더를 만들고 저장하세요.',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': '결과 라이브러리에 저장',
-  'canvas.ribbon.saveToLibraryTip': '이 사진을 결과 라이브러리 폴더에 저장',
 } as const

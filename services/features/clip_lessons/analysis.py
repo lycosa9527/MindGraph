@@ -283,7 +283,7 @@ async def _settle_clip_asr(job: AnalysisJob, cues: providers.Items, started: flo
             request_type="clip_lesson_asr",
             model_alias="qwen-audio-3.1-asr-flash-filetrans",
             usage_data=usage,
-            endpoint_path="/api/clip-lessons/{lesson_id}/analysis",
+            endpoint_path="/api/clip-teaching/{lesson_id}/analysis",
             response_time=max(0.0, time.monotonic() - started),
             bill_coins=True,
         )

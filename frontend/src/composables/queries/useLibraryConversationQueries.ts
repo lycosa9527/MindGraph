@@ -27,7 +27,7 @@ function parseSnapshot(payload: unknown): LibraryConversationSnapshot {
 }
 
 export async function fetchLibraryConversations(): Promise<LibraryConversationSnapshot> {
-  const response = await authFetch('/api/mindmate/library/conversations')
+  const response = await authFetch('/api/my-library/conversations')
   if (!response.ok) {
     throw new Error('Failed to fetch library conversations')
   }
@@ -36,7 +36,7 @@ export async function fetchLibraryConversations(): Promise<LibraryConversationSn
 
 export async function saveLibraryConversation(conversationId: string): Promise<void> {
   const response = await authFetch(
-    `/api/mindmate/library/conversations/${encodeURIComponent(conversationId)}`,
+    `/api/my-library/conversations/${encodeURIComponent(conversationId)}`,
     { method: 'PUT' }
   )
   if (!response.ok) {

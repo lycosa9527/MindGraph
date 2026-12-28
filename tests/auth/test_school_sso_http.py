@@ -75,39 +75,17 @@ def _patch_gxzh_settings(
     monkeypatch.setattr(_PAGES, "resolve_school_oauth_settings", _resolve)
 
 
-def test_portal_lists_oauth_and_token_schools(
+def test_portal_hides_school_jump_rows(
     client: TestClient,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """校外登录 lists Bayi as a token jump and an enabled org SSO school."""
+    """校外登录 keeps 加入我们 and does not list Bayi or 雁南."""
     monkeypatch.setenv("EXTERNAL_BASE_URL", _WWW)
-
-    async def fake_oauth_schools() -> list[dict[str, object]]:
-        return [
-            {
-                "slug": "gxzh",
-                "name": "雁南小学实操培训",
-                "name_key": "",
-                "ready": True,
-            }
-        ]
-
-    monkeypatch.setattr(
-        "services.auth.school_sso.portal.list_portal_oauth_schools",
-        fake_oauth_schools,
-    )
     response = client.get("/api/auth/school-sso/schools")
     assert response.status_code == 200
     payload = response.json()
     assert payload["origin"] == _WWW
-    rows = {row["slug"]: row for row in payload["schools"]}
-    assert rows["bayi"]["login_mode"] == "token"
-    assert rows["bayi"]["jump_url"] == f"{_WWW}/sso/bayi?token="
-    assert rows["bayi"]["callback_url"] == ""
-    assert rows["gxzh"]["login_mode"] == "oauth"
-    assert rows["gxzh"]["name"] == "雁南小学实操培训"
-    assert rows["gxzh"]["jump_url"] == f"{_WWW}/sso/gxzh"
-    assert rows["gxzh"]["callback_url"] == f"{_WWW}/sso/gxzh/callback"
+    assert payload["schools"] == []
     assert payload["join"]["jump_url_template"] == f"{_WWW}/sso/{{slug}}"
     assert payload["join"]["callback_url_template"] == f"{_WWW}/sso/{{slug}}/callback"
 

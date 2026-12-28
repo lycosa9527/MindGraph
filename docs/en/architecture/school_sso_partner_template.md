@@ -34,7 +34,7 @@ Example (Yannan Primary School, 雁南小学):
 - Login entry: `https://www.mindspringedu.com/sso/gxzh` (`gxzh` is 雁南小学)
 - Callback URL: `https://www.mindspringedu.com/sso/gxzh/callback`
 
-The login entry does not need a token appended. Teachers can open the login entry directly from your school platform. They can also open “School portal” (校外登录) on our login page, choose your school, and view the login entry and callback URL. After the connection is complete, they click “Open school authorization page” (前往该校授权页).
+The login entry does not need a token appended. Teachers open the login entry from your school platform. The login page “School portal” (校外登录) tab only shows Join us. It does not list schools or offer a per-school authorize button.
 
 ### 2. Please send us a client id and secret
 
@@ -267,4 +267,4 @@ If field names or scope do not match the text above exactly, please send the API
 
 1. Open that school’s 组织管理 → **SSO settings**, turn the toggle on, and paste the slug, three HTTPS URLs, `client_id`, and `client_secret`.
 2. Ask the other side to register the login entry and callback `https://www.mindspringedu.com/sso/[school slug]/callback` shown on that tab.
-3. Run one full authorization from `/sso/[school slug]`. 校外登录 lists the school under the organization display name.
+3. Run one full authorization from `/sso/[school slug]`. 校外登录 does not list schools; it only shows Join us.

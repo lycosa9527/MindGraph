@@ -42,7 +42,7 @@ const emit = defineEmits<{
 .session-auth-overlay {
   position: fixed;
   inset: 0;
-  z-index: 4100;
+  z-index: 12200;
   display: flex;
   align-items: center;
   justify-content: center;

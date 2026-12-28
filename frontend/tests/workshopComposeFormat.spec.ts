@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { workshopAttachmentMarkdown } from '@/utils/workshopAttachment'
 import { applyComposeFormat, insertTextAtCursor } from '@/utils/workshopComposeFormat'
 import { buildWorkshopDiagramMarkdown } from '@/utils/workshopDiagramEmbed'
 import { buildWorkshopRoleMarkdown, inlineWorkshopRoleMarkdown } from '@/utils/workshopRoleEmbed'
@@ -57,16 +58,44 @@ describe('insertTextAtCursor', () => {
   })
 })
 
+describe('workshop attachments', () => {
+  it('uses the authenticated path for both images and files', () => {
+    const path = '/api/workshop-chat/attachments/9/download'
+    const image = new File([], 'photo.jpg', { type: 'image/jpeg' })
+    const document = new File([], 'report.pdf', { type: 'application/pdf' })
+    expect(workshopAttachmentMarkdown({ file_path: path }, image)).toBe(`![photo.jpg](${path})`)
+    expect(workshopAttachmentMarkdown({ file_path: path, filename: 'notes.pdf' }, document)).toBe(
+      `[notes.pdf](${path})`
+    )
+  })
+
+  it.each([
+    '/api/other/attachments/9/download',
+    '/api/workshop-chat/attachments/9',
+    '/api/workshop-chat/attachments/9/download?ref=external',
+    'https://example.test/image.png',
+  ])('does not insert a noncanonical upload or diagram URL (%s)', (path) => {
+    expect(workshopAttachmentMarkdown({ file_path: path }, new File([], 'x'))).toBeNull()
+    expect(buildWorkshopDiagramMarkdown('local', 'My map', path)).toBeNull()
+  })
+})
+
 describe('buildWorkshopDiagramMarkdown', () => {
   it('embeds a library uuid in alt text and a comment', () => {
     const id = '550e8400-e29b-41d4-a716-446655440000'
-    const md = buildWorkshopDiagramMarkdown(id, '背影', '/api/chat/attachments/9/download')
-    expect(md).toBe(`![mg:${id}](/api/chat/attachments/9/download)\n<!-- mg-diagram-id:${id} -->`)
+    const md = buildWorkshopDiagramMarkdown(id, '背影', '/api/workshop-chat/attachments/9/download')
+    expect(md).toBe(
+      `![mg:${id}](/api/workshop-chat/attachments/9/download)\n<!-- mg-diagram-id:${id} -->`
+    )
   })
 
   it('falls back to the title when the id is not a uuid', () => {
-    const md = buildWorkshopDiagramMarkdown('local', 'My map', '/api/chat/attachments/1/download')
-    expect(md).toBe('![My map](/api/chat/attachments/1/download)')
+    const md = buildWorkshopDiagramMarkdown(
+      'local',
+      'My map',
+      '/api/workshop-chat/attachments/1/download'
+    )
+    expect(md).toBe('![My map](/api/workshop-chat/attachments/1/download)')
   })
 })
 

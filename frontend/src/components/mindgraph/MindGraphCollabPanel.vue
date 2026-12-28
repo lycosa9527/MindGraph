@@ -101,7 +101,7 @@ async function joinWorkshop() {
   }
   isJoining.value = true
   try {
-    const response = await authFetch(`/api/workshop/join?code=${code}`, { method: 'POST' })
+    const response = await authFetch(`/api/canvas-collab/join?code=${code}`, { method: 'POST' })
     if (response.ok) {
       const data = await response.json()
       applyThinkingCoinMutation(extractThinkingCoinsFooter(data as Record<string, unknown>))
@@ -122,7 +122,7 @@ async function joinWorkshop() {
 async function fetchOrgSessions(showLoadingSpinner = true) {
   if (showLoadingSpinner) orgSessionsLoading.value = true
   try {
-    const response = await authFetch('/api/workshop/organization/sessions', { method: 'GET' })
+    const response = await authFetch('/api/canvas-collab/organization/sessions', { method: 'GET' })
     if (response.ok) {
       const data = await response.json()
       orgSessions.value = data.sessions || []
@@ -151,7 +151,7 @@ async function openOrgPanel() {
 async function joinOrgSession(session: { diagram_id: string }) {
   isJoining.value = true
   try {
-    const response = await authFetch('/api/workshop/join-organization', {
+    const response = await authFetch('/api/canvas-collab/join-organization', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ diagram_id: session.diagram_id }),

@@ -1,28 +1,40 @@
 """Payment concurrency and rollback tests in an isolated PostgreSQL cluster."""
 
 import asyncio
+import base64
 import os
 import runpy
 import shutil
 import subprocess
 import sys
+from collections.abc import AsyncIterator
+from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
+import httpx2
 import pytest
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+from fastapi import FastAPI
 from sqlalchemy import Connection, func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from alembic.migration import MigrationContext
 from alembic.operations import Operations
+from config.database import get_async_db
 from models.domain.markets import MarketEntitlement, MarketListing, MarketOrder, MarketPayment, MarketSubscription
 from models.domain.registry import Base
 from models.domain.thinking_coin import ThinkingCoinLedger, ThinkingCoinWallet
 from repositories.markets_repo import MarketListingRepository, MarketOrderRepository
+from routers.features.markets import router as markets_router
 from services.auth.thinking_coin.alipay_topup import create_topup_order
+from services.infrastructure.http import feature_gate
 from services.markets import notify_process, reconciliation
+from services.markets.alipay_certs import public_key_one_line
 from services.markets.alipay_common import add_billing_period, utc_now_naive
 from services.markets.alipay_settings import AlipayEnvConfig
 from services.markets.checkout import close_expired_orders, open_checkout
@@ -37,7 +49,7 @@ def _schema(connection: Connection) -> None:
     """Exercise existing-schema and fresh-schema paths without any app database."""
     assert not connection.scalar(text("SELECT to_regclass('users')"))
     connection.execute(text("CREATE TABLE users (id integer PRIMARY KEY)"))
-    connection.execute(text("INSERT INTO users VALUES (1), (2)"))
+    connection.execute(text("INSERT INTO users VALUES (1), (2), (3)"))
     coin_tables = ("thinking_coin_ledger", "thinking_coin_wallets", "thinking_coin_settings")
     tables = [t for name, t in Base.metadata.tables.items() if name.startswith("market_") or name in coin_tables]
     Base.metadata.create_all(connection, tables=tables)
@@ -299,6 +311,45 @@ async def _check_reconciliation_outage(sessions: _Sessions) -> None:
     assert await _notify(sessions, _receipt(order.out_trade_no, "T8")) == "success"
 
 
+async def _check_signed_callback(sessions: _Sessions) -> None:
+    """A signed HTTP delivery and its retry must make exactly one payment and credit."""
+    async with sessions() as db:
+        order = await create_topup_order(db, user_id=3)
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    cfg = replace(_CONFIG, alipay_public_key=public_key_one_line(key.public_key()))
+    fields = _receipt(order.out_trade_no, "T-http")
+    message = "&".join(f"{name}={fields[name]}" for name in sorted(fields))
+    signature = key.sign(message.encode(), padding.PKCS1v15(), hashes.SHA256())
+    fields.update(sign_type="RSA2", sign=base64.b64encode(signature).decode("ascii"))
+
+    async def payment_db() -> AsyncIterator[AsyncSession]:
+        """Keep settlement confined to the disposable cluster."""
+        async with sessions() as session:
+            yield session
+
+    app = FastAPI()
+    app.include_router(markets_router)
+    app.middleware("http")(feature_gate.feature_flag_gate)
+    app.dependency_overrides[get_async_db] = payment_db
+    flags = SimpleNamespace(FEATURE_MARKETS=False, FEATURE_THINKING_COINS=True)
+    url = "/api/markets/payments/alipay/notify"
+    with (
+        patch.object(feature_gate, "config", flags),
+        patch("routers.features.markets.helpers.config", flags),
+        patch("routers.features.markets.router.load_alipay_config", return_value=cfg),
+    ):
+        async with httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url="http://test") as client:
+            invalid = await client.post(url, data=dict(fields, notify_id="altered"))
+            assert invalid.status_code == 200 and invalid.text == "fail"
+            for _ in range(2):
+                result = await client.post(url, data=fields)
+                assert result.status_code == 200 and result.text == "success"
+    async with sessions() as db:
+        assert await db.scalar(select(func.count(MarketPayment.id)).where(MarketPayment.order_id == order.id)) == 1
+        assert await db.scalar(select(func.count(ThinkingCoinLedger.id)).where(ThinkingCoinLedger.user_id == 3)) == 1
+        assert await db.scalar(select(ThinkingCoinWallet.balance).where(ThinkingCoinWallet.user_id == 3)) == 200
+
+
 async def _exercise_cluster() -> None:
     assert os.environ.get("PAYMENT_TEST_CLUSTER") == "isolated" and os.environ.get("PGPORT")
     engine = create_async_engine("postgresql+psycopg://", connect_args={"options": "-c lock_timeout=5s"})
@@ -314,6 +365,7 @@ async def _exercise_cluster() -> None:
             await _check_quote_reuse(sessions)
             await _check_gateway_closure(sessions)
             await _check_reconciliation_outage(sessions)
+        await _check_signed_callback(sessions)
     finally:
         await engine.dispose()
 

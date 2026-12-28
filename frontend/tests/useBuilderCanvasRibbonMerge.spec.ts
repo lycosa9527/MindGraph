@@ -107,7 +107,7 @@ describe('useBuilderCanvasRibbonMerge', () => {
   })
 
   it('keeps canvas tab clicks local outside the course builder', () => {
-    routePath.value = '/editor'
+    routePath.value = '/canvas'
     const { api, selectTab, setActiveTab, stop } = mountRibbon()
     expect(builderCanvasRibbonHosted.value).toBe(false)
     api.onRibbonTab('file')

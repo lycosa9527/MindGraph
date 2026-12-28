@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'لطفاً یک منبع نماد برای هر طرف انتخاب کنید.',
   'canvas.import.invalidFile': 'فایل نمودار نامعتبر است. MindGraph .mg، .cmap، .xmind، .mm یا .emmx را انتخاب کنید.',
   'canvas.import.invalidMgFile': 'فایل .mg نامعتبر است. لطفاً یک فایل نمودار صادر شده از MindGraph را انتخاب کنید.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'تجزیه فایل تصویر ممکن نیست، لطفاً دوباره امتحان کنید',
   'canvas.import.cmapHeuristicSemantics': 'این فایل CmapTools از رگرسیون توالی متن برای استنتاج رابطه اتصال استفاده می کند. لطفاً آن را با تصویر اصلی روی بوم تأیید کنید.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'چیدمان متعادل یا رشد راست را تغییر دهید',
   'canvas.ribbon.tip.save': 'این نقشه ذهنی را ذخیره کنید و یک نسخه تاریخی را ثبت کنید',
   'canvas.ribbon.saveMenu': 'ذخیره گزینه ها',
+  'canvas.ribbon.saveToLibrary': 'ذخیره در کتابخانه نتایج',
+  'canvas.ribbon.saveToLibraryTip': 'این تصویر را در پوشه کتابخانه نتایج ذخیره کنید',
   'canvas.ribbon.saveToFolder': 'ذخیره در پوشه مشخص شده',
   'canvas.ribbon.saveToFolderEmpty': 'هنوز پوشه ای وجود ندارد',
   'canvas.ribbon.saveToFolderNew': 'یک پوشه جدید ایجاد کنید و آن را ذخیره کنید',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'ذخیره در کتابخانه نتایج',
-  'canvas.ribbon.saveToLibraryTip': 'این تصویر را در پوشه کتابخانه نتایج ذخیره کنید',
 } as const

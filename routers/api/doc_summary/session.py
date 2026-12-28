@@ -38,17 +38,6 @@ logger = logging.getLogger(__name__)
 router = APIRouter(tags=["doc-summary"])
 
 
-class DocSummaryExtractedAccessResponse(BaseModel):
-    """Ownership probe: is this caller allowed to use this package's COS object?"""
-
-    allowed: bool
-    package_id: int
-    object_id: Optional[str] = None
-    storage: Optional[str] = None
-    has_content: bool = False
-    reason: Optional[str] = None
-
-
 class DocSummaryExtractedContentResponse(BaseModel):
     """Owner-only extracted markdown payload (never a public COS URL)."""
 
@@ -187,46 +176,6 @@ async def clear_doc_summary_session(
     except DATABASE_ERRORS as exc:
         logger.error("[DocSummary] session/clear failed user=%s: %s", current_user.id, exc)
         raise HTTPException(status_code=500, detail="Session clear failed") from exc
-
-
-@router.get(
-    "/{package_id}/access",
-    response_model=DocSummaryExtractedAccessResponse,
-)
-async def authorize_extracted_access(
-    package_id: int,
-    current_user: User = Depends(get_current_user),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
-):
-    """Ask: is this caller allowed to use this package's extracted COS object?"""
-    try:
-        resolved = await resolve_owned_extracted(
-            db=db,
-            user_id=current_user.id,
-            package_id=package_id,
-        )
-    except DATABASE_ERRORS as exc:
-        logger.error(
-            "[DocSummary] extracted/access failed user=%s package=%s: %s",
-            current_user.id,
-            package_id,
-            exc,
-        )
-        raise HTTPException(status_code=500, detail="Access check failed") from exc
-
-    if not resolved.get("allowed") and resolved.get("reason") == "package_not_found":
-        raise HTTPException(status_code=404, detail="Package not found")
-    if not resolved.get("allowed") and resolved.get("reason") == "not_doc_summary":
-        raise HTTPException(status_code=400, detail="Package is not a Document Summary session")
-
-    return DocSummaryExtractedAccessResponse(
-        allowed=True,
-        package_id=package_id,
-        object_id=resolved.get("object_id"),
-        storage=resolved.get("storage"),
-        has_content=bool(resolved.get("has_content")),
-        reason=resolved.get("reason"),
-    )
 
 
 @router.get(

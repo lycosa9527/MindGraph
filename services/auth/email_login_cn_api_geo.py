@@ -38,15 +38,7 @@ def _email_cn_geo_api_path_matches(request_path: str) -> bool:
     """Includes /api/auth (e.g. api-token) unlike VPN middleware."""
     if request_path.startswith("/api/frontend_log"):
         return False
-    if request_path.startswith("/health"):
-        return False
-    if request_path.startswith("/api"):
-        return True
-    if request_path.startswith("/thinking_mode"):
-        return True
-    if request_path.startswith("/ws/"):
-        return True
-    return False
+    return request_path.startswith("/api/")
 
 
 def _email_cn_geo_prereqs_ok(connection: HttpOrWebSocket) -> bool:

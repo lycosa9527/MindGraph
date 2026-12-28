@@ -71,8 +71,7 @@ def require_teaching_workspace(user: User = Depends(get_current_user)) -> None:
 
 
 router = APIRouter(
-    prefix="/interactive-pages",
-    tags=["interactive-pages"],
+    tags=["teaching-workspace"],
     dependencies=[Depends(require_teaching_workspace)],
 )
 router.include_router(teaching_workspace_router)
@@ -197,7 +196,7 @@ async def plan_interactive_page(
             user_id=current_user.id,
             organization_id=current_user.organization_id,
             request_type=_PLAN_REQUEST_TYPE,
-            endpoint_path="/api/interactive-pages/plan",
+            endpoint_path="/api/teaching-workspace/plan",
         )
 
     raw = ""

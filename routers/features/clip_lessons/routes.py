@@ -41,7 +41,7 @@ from utils.auth import get_current_user
 from utils.auth.roles import is_school_admin
 from utils.db.session_open import actor_rls_session
 
-router = APIRouter(prefix="/api/clip-lessons", tags=["Clip teaching"])
+router = APIRouter(tags=["Clip teaching"])
 
 
 class CreateBody(BaseModel):

@@ -116,7 +116,7 @@ describe('private cloud cuts', () => {
       .mockResolvedValueOnce(remote)
       .mockResolvedValueOnce({ source_version: 3, slices: legacy })
     await mount()
-    expect(request).toHaveBeenCalledWith('/api/clip-lessons/lesson/draft?source_version=3', {
+    expect(request).toHaveBeenCalledWith('/api/clip-teaching/lesson/draft?source_version=3', {
       signal: expect.any(AbortSignal),
       cache: 'no-store',
     })
@@ -130,7 +130,7 @@ describe('private cloud cuts', () => {
     expect(button('.edit').textContent).toBe('Browser')
     expect(request).toHaveBeenCalledOnce()
     await click('.save')
-    expect(request).toHaveBeenLastCalledWith('/api/clip-lessons/lesson/draft', {
+    expect(request).toHaveBeenLastCalledWith('/api/clip-teaching/lesson/draft', {
       method: 'PUT',
       signal: expect.any(AbortSignal),
       body: JSON.stringify({ source_version: 3, slices: legacy }),

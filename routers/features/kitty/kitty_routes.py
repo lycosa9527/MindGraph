@@ -57,7 +57,7 @@ from services.kitty.ws.realtime import kitty_realtime_websocket
 from utils.auth import get_current_user
 
 
-@router.websocket("/ws/kitty/{diagram_session_id}")
+@router.websocket("/api/ws/kitty/{diagram_session_id}")
 async def kitty_conversation(websocket: WebSocket, diagram_session_id: str):
     """Kitty Agent multimodal WebSocket (Qwen Omni realtime)."""
     await kitty_realtime_websocket(websocket, diagram_session_id)
@@ -70,7 +70,7 @@ async def kitty_mobile_open_bootstrap(
 ):
     """
     Mobile Kitty preflight: resolve desktop_focus, prefer Redis live_spec (non-mobile desktop
-    Kitty on scope), else library row. Used before ``/ws/kitty/{scope}`` to avoid ephemeral
+    Kitty on scope), else library row. Used before ``/api/ws/kitty/{scope}`` to avoid ephemeral
     scope and empty context on first connect.
     """
     return await kitty_rest_mobile_open_bootstrap(current_user, suggested_scope=suggested_scope)
@@ -177,7 +177,7 @@ async def kitty_desktop_focus_get(current_user: User = Depends(get_current_user)
     Library diagram id the user last had open on desktop MindGraph, for mobile Kitty pairing.
 
     Mobile polls this when the local Pinia store has no ``activeDiagramId`` so
-    ``/ws/kitty/{scope}`` can align with the computer.
+    ``/api/ws/kitty/{scope}`` can align with the computer.
     """
     return await kitty_rest_desktop_focus_get(current_user)
 

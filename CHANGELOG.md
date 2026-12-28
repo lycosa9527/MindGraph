@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.303] - 2026-12-28
+
+> **The frontend, backend, and clients now use the same API and WebSocket paths. Existing MindBot, Alipay notification, and school SSO URLs stay valid.**
+
+### Changed
+
+- **接口切换** — Teaching Workspace, Clip Teaching, My Library, Workshop Chat, Canvas collaboration, certification courses, concept maps, and brainstorming now use their module paths. All WebSockets use `/api/ws/`, including Kitty on the ESP32. Retired handlers, redirects, and unused inline recommendation code were removed.
+- **外部入口** — The Chrome extension opens `/mindgraph`. Alipay returns to `/mindgraph` for catalog orders and `/thinking-coins/upgrade` for coin purchases and agreements. The shared DingTalk callback handles connectivity checks; messages and events still use the per-bot URL.
+- **学校登录** — Schools can lock access in 组织管理 → SSO设置. Members can sign in and sign out but cannot operate the app while locked. 校外登录 keeps 加入我们; teachers start SSO from their school's existing link.
+
+### Fixed
+
+- **画布与上传** — Clicking or tapping an empty canvas clears the selection and relationship suggestions. Tencent VOD uploads use the browser UUID implementation instead of Node crypto.
+- **多语言** — Repaired the Euler formula in Dhivehi, Serbian, and Setswana and the Kazakh training explanation so the message catalogs compile.
+
+### Deployment
+
+- Apply migrations `0224` and `0225` for school locks, saved workshop attachment links, and demo thumbnails. Deploy the backend and rebuilt frontend together. Update clients that use retired routes, including ESP32 firmware.
+
+### Tests
+
+- [Endpoint contracts](tests/test_endpoint_paths.py), [saved URL migration](tests/db/test_persisted_endpoint_urls.py), [frontend routes](frontend/tests/endpointCutover.spec.ts), and [Alipay settlement](tests/test_markets_postgres.py) cover the cutover, shared DingTalk probes, and duplicate payment notifications.
+
 ## [5.180.302] - 2026-12-28
 
 > **Concept maps use the Novak canvas: a focus question, concept boxes, and linking-phrase nodes. Old saved maps and leftover templates fold onto that canvas.**

@@ -60,6 +60,7 @@ def organization_session_payload(org, custom_llm: Optional[dict[str, Any]] = Non
             "school_tier": None,
             "school_tier_features": school_tier_features_for_no_org(),
             "subscription_expired": False,
+            "sso_locked": False,
             **llm_fields,
         }
     display_raw = getattr(org, "display_name", None)
@@ -77,5 +78,6 @@ def organization_session_payload(org, custom_llm: Optional[dict[str, Any]] = Non
         "school_tier": tier,
         "school_tier_features": school_tier_features_payload(tier),
         "subscription_expired": is_org_subscription_expired(org),
+        "sso_locked": bool(getattr(org, "sso_locked", False)),
         **llm_fields,
     }

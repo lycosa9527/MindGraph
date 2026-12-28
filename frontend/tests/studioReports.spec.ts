@@ -32,7 +32,7 @@ describe('StudioReports', () => {
     request.mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({ courses: [] })
     mount()
     expect(root.querySelector('[role="status"]')?.textContent).toContain('certification.loading')
-    expect(request).toHaveBeenCalledWith('/api/certification/center/studio/reports', {
+    expect(request).toHaveBeenCalledWith('/api/certification/courses/studio/reports', {
       signal: expect.any(AbortSignal),
     })
     await vi.waitFor(() => expect(root.querySelector('[role="alert"]')).not.toBeNull())

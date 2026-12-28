@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Виберіть джерело піктограм для кожної сторони.',
   'canvas.import.invalidFile': 'Недійсний файл діаграми. Виберіть MindGraph .mg, .cmap, .xmind, .mm або .emmx.',
   'canvas.import.invalidMgFile': 'Недійсний файл .mg. Виберіть файл графіка, експортований з MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Не вдалося розібрати файл діаграми, спробуйте ще раз',
   'canvas.import.cmapHeuristicSemantics': 'У цьому файлі CmapTools зв\'язки відновлено за порядком тексту — перевірте відносини з оригінальною картою.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Перемкніть збалансований або праворуч зростаючий макет',
   'canvas.ribbon.tip.save': 'Збережіть цю розумову карту та запишіть історичну версію',
   'canvas.ribbon.saveMenu': 'Параметри збереження',
+  'canvas.ribbon.saveToLibrary': 'Зберегти в бібліотеці результатів',
+  'canvas.ribbon.saveToLibraryTip': 'Збережіть це зображення в папці бібліотеки результатів',
   'canvas.ribbon.saveToFolder': 'Зберегти у вказану папку',
   'canvas.ribbon.saveToFolderEmpty': 'Папки ще немає',
   'canvas.ribbon.saveToFolderNew': 'Створіть нову папку та збережіть її',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Зберегти в бібліотеці результатів',
-  'canvas.ribbon.saveToLibraryTip': 'Збережіть це зображення в папці бібліотеки результатів',
 } as const

@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Odaberite izvor ikone za svaku stranu.',
   'canvas.import.invalidFile': 'Nevažeća datoteka grafikona, odaberite MG datoteku koju je izvezao MindGraph ili CMAP datoteku CmapTools-a, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'Nevažeći .mg fajl. Odaberite datoteku grafikona izvezenu iz MindGraph-a.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Nije moguće raščlaniti datoteku slike, pokušajte ponovo',
   'canvas.import.cmapHeuristicSemantics': 'Ova datoteka CmapTools koristi regresiju tekstualnog niza da bi zaključila odnos veze. Molimo provjerite u odnosu na originalnu sliku na platnu.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Uključite balansirani ili desno rastući raspored',
   'canvas.ribbon.tip.save': 'Sačuvajte ovu mapu uma i snimite istorijsku verziju',
   'canvas.ribbon.saveMenu': 'Sačuvaj opcije',
+  'canvas.ribbon.saveToLibrary': 'Sačuvaj u biblioteku rezultata',
+  'canvas.ribbon.saveToLibraryTip': 'Sačuvajte ovu sliku u folderu biblioteke rezultata',
   'canvas.ribbon.saveToFolder': 'Sačuvaj u navedeni folder',
   'canvas.ribbon.saveToFolderEmpty': 'Još nema foldera',
   'canvas.ribbon.saveToFolderNew': 'Kreirajte novi folder i sačuvajte ga',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Sačuvaj u biblioteku rezultata',
-  'canvas.ribbon.saveToLibraryTip': 'Sačuvajte ovu sliku u folderu biblioteke rezultata',
 } as const

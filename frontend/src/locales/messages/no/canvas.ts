@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Velg en ikonkilde for hver side.',
   'canvas.import.invalidFile': 'Ugyldig diagramfil. Velg MindGraph .mg, .cmap, .xmind, .mm eller .emmx.',
   'canvas.import.invalidMgFile': 'Ugyldig .mg-fil. Velg en graffil eksportert fra MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Kan ikke analysere bildefilen, prøv igjen',
   'canvas.import.cmapHeuristicSemantics': 'Denne CmapTools-filen bruker tekstsekvensregresjon for å utlede forbindelsesrelasjonen. Kontroller det mot originalbildet på lerretet.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Veksle balansert eller høyrevoksende layout',
   'canvas.ribbon.tip.save': 'Lagre dette tankekartet og ta opp en historisk versjon',
   'canvas.ribbon.saveMenu': 'Lagre alternativer',
+  'canvas.ribbon.saveToLibrary': 'Lagre i resultatbiblioteket',
+  'canvas.ribbon.saveToLibraryTip': 'Lagre dette bildet i resultatbiblioteksmappen',
   'canvas.ribbon.saveToFolder': 'Lagre i spesifisert mappe',
   'canvas.ribbon.saveToFolderEmpty': 'Ingen mappe ennå',
   'canvas.ribbon.saveToFolderNew': 'Opprett en ny mappe og lagre den',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Lagre i resultatbiblioteket',
-  'canvas.ribbon.saveToLibraryTip': 'Lagre dette bildet i resultatbiblioteksmappen',
 } as const

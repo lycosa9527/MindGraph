@@ -33,12 +33,11 @@ describe('testServerBanner', () => {
     expect(shouldShowTestServerBannerOnVisit('/mindmate')).toBe(false)
   })
 
-  it('always shows on /auth and /login even after daily dismiss', () => {
+  it('always shows on /auth even after daily dismiss', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-07-10T01:00:00Z'))
     markTestServerBannerShownToday()
     expect(shouldShowTestServerBannerOnVisit('/auth')).toBe(true)
-    expect(shouldShowTestServerBannerOnVisit('/login')).toBe(true)
   })
 
   it('shows again on the next calendar day', () => {

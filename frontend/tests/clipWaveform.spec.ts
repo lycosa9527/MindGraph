@@ -17,7 +17,7 @@ describe('audio peaks', () => {
       .mockResolvedValueOnce(new Response(part))
       .mockResolvedValueOnce(new Response(part + '{"error":"waveform_failed"}\n'))
     await fetchClipWaveform('lesson', 4, signal, update)
-    expect(apiRequest).toHaveBeenCalledWith('/api/clip-lessons/lesson/waveform?source_version=4', {
+    expect(apiRequest).toHaveBeenCalledWith('/api/clip-teaching/lesson/waveform?source_version=4', {
       signal,
     })
     expect(update).toHaveBeenNthCalledWith(1, { stepMs: 16, peaks: new Uint8Array([0, 255]) })

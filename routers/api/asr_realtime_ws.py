@@ -182,5 +182,5 @@ async def _canvas_asr_session(websocket: WebSocket, user: Any) -> None:
             request_type="canvas_asr",
             model_alias="qwen3-asr-flash-realtime",
             started_at=started_at,
-            endpoint_path="/ws/canvas-asr",
+            endpoint_path="/api/ws/canvas-asr",
         )

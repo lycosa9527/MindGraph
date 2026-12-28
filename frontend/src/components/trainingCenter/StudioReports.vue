@@ -26,7 +26,7 @@ async function load() {
   loading.value = true
   try {
     const report = await apiRequestJson<{ courses: CourseReport[] }>(
-      '/api/certification/center/studio/reports',
+      '/api/certification/courses/studio/reports',
       { signal: AbortSignal.timeout(30000) }
     )
     courses.value = report.courses

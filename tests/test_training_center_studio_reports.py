@@ -23,7 +23,7 @@ from routers.api import training_center_studio as studio
 from services.features.training_center import shared_catalog
 from utils.auth import env_superadmin
 
-_URL = "/api/certification/center/studio/reports"
+_URL = "/api/certification/courses/studio/reports"
 
 
 @pytest_asyncio.fixture(name="db")
@@ -67,7 +67,7 @@ def _actor() -> User:
 @pytest_asyncio.fixture(name="api")
 async def _api(db: AsyncSession, actor: User, monkeypatch: pytest.MonkeyPatch) -> AsyncIterator[AsyncClient]:
     app = FastAPI()
-    app.include_router(center.router, prefix="/api")
+    app.include_router(center.router, prefix="/api/certification/courses")
     app.dependency_overrides[studio.get_current_user] = lambda: actor
     monkeypatch.setattr(center, "check_endpoint_rate_limit", AsyncMock())
     monkeypatch.setattr(studio, "system_rls_session", lambda: nullcontext(db))

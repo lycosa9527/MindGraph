@@ -14,8 +14,11 @@ import { useDiagramStore } from '@/stores/diagram'
 import { usePanelsStore } from '@/stores/panels'
 
 vi.mock('vue-router', () => ({
-  useRoute: () => ({ query: {}, path: '/editor' }),
+  useRoute: () => ({ query: {}, path: '/canvas' }),
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+}))
+vi.mock('@/composables/mindMap/audience/useMindMapAudienceGenerate', () => ({
+  useMindMapAudienceGenerate: () => ({ handleMindMapAiGenerate: vi.fn() }),
 }))
 
 const doubleBubbleSpec = {
@@ -87,7 +90,9 @@ describe('one sentence and AI brainstorm exclusivity', () => {
   it('closes the brainstorm palette when 对话式修改 opens', () => {
     const panels = usePanelsStore()
     panels.openDiagramBrainstorm()
-    panels.setDiagramBrainstormSuggestions([{ id: 'sim-1', text: '看不见摸不着', type: 'similarity' }])
+    panels.setDiagramBrainstormSuggestions([
+      { id: 'sim-1', text: '看不见摸不着', type: 'similarity' },
+    ])
     expect(panels.diagramBrainstormPanel.isOpen).toBe(true)
 
     openTool('one_sentence')

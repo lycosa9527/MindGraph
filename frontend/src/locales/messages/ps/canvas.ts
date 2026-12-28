@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'مهرباني وکړئ د هر اړخ لپاره د آیکون سرچینه وټاکئ.',
   'canvas.import.invalidFile': 'غلط ګراف فایل، مهرباني وکړئ د MG فایل د MindGraph لخوا صادر شوی یا د CmapTools CMAP فایل غوره کړئ, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': 'ناسم .mg فایل. مهرباني وکړئ د MindGraph څخه صادر شوي ګراف فایل غوره کړئ.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'د انځور فایل پارس کولو توان نلري، مهرباني وکړئ بیا هڅه وکړئ',
   'canvas.import.cmapHeuristicSemantics': 'دا د CmapTools فایل د اتصال اړیکې کمولو لپاره د متن ترتیب ریګریشن کاروي. مهرباني وکړئ دا په کینوس کې د اصلي عکس پروړاندې تایید کړئ.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'متوازن یا سم وده کونکي ترتیب بدل کړئ',
   'canvas.ribbon.tip.save': 'دا د ذهن نقشه خوندي کړئ او تاریخي نسخه ثبت کړئ',
   'canvas.ribbon.saveMenu': 'اختیارونه خوندي کړئ',
+  'canvas.ribbon.saveToLibrary': 'د پایلو په کتابتون کې خوندي کړئ',
+  'canvas.ribbon.saveToLibraryTip': 'دا انځور د پایلو کتابتون فولډر کې وساتئ',
   'canvas.ribbon.saveToFolder': 'په ټاکل شوي فولډر کې خوندي کړئ',
   'canvas.ribbon.saveToFolderEmpty': 'تراوسه هیڅ فولډر نشته',
   'canvas.ribbon.saveToFolderNew': 'یو نوی فولډر جوړ کړئ او خوندي یې کړئ',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'د پایلو په کتابتون کې خوندي کړئ',
-  'canvas.ribbon.saveToLibraryTip': 'دا انځور د پایلو کتابتون فولډر کې وساتئ',
 } as const

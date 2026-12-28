@@ -237,8 +237,7 @@ export default {
   'canvas.worksheetText.compareNeedTwo': 'Da fatan za a zaɓi tushen gunki don kowane gefe.',
   'canvas.import.invalidFile': 'Fayil ɗin jadawali mara inganci, da fatan za a zaɓi fayil ɗin MG wanda MindGraph ya fitar ko fayil ɗin CMAP na CmapTools, XMind .xmind, FreeMind .mm, EdrawMind .emmx',
   'canvas.import.invalidMgFile': '.mg fayil mara inganci. Da fatan za a zaɓi fayil ɗin jadawali da aka fitar daga MindGraph.',
-  'canvas.import.conceptMapMgOnOtherType':
-    'This file is a concept map and cannot be imported into another diagram type.',
+  'canvas.import.conceptMapMgOnOtherType': 'This file is a concept map and cannot be imported into another diagram type.',
   'canvas.import.otherMgOnConceptMap': 'A concept map canvas can only import a concept map file.',
   'canvas.import.parseError': 'Ba a iya tantance fayil ɗin hoto ba, da fatan za a sake gwadawa',
   'canvas.import.cmapHeuristicSemantics': 'Wannan fayil ɗin CmapTools yana amfani da jujjuyawar jerin rubutu don yanke alaƙar haɗin gwiwa. Da fatan za a tabbatar da shi daidai da ainihin hoton da ke kan zane.',
@@ -1894,6 +1893,8 @@ export default {
   'canvas.ribbon.tip.structure': 'Juya daidaitacce ko shimfidar wuri mai girma dama',
   'canvas.ribbon.tip.save': 'Ajiye wannan taswirar hankali kuma yi rikodin sigar tarihi',
   'canvas.ribbon.saveMenu': 'Ajiye zaɓuɓɓuka',
+  'canvas.ribbon.saveToLibrary': 'Ajiye zuwa ɗakin karatu na sakamako',
+  'canvas.ribbon.saveToLibraryTip': 'Ajiye wannan hoton zuwa babban fayil ɗin ɗakin karatu',
   'canvas.ribbon.saveToFolder': 'Ajiye zuwa takamaiman babban fayil',
   'canvas.ribbon.saveToFolderEmpty': 'Babu babban fayil tukuna',
   'canvas.ribbon.saveToFolderNew': 'Ƙirƙiri sabon babban fayil kuma ajiye shi',
@@ -2147,6 +2148,4 @@ export default {
   'canvas.workbuddy.deleteRejected': 'That node cannot be deleted',
   'canvas.workbuddy.nodeAmbiguous': 'Several nodes match. Pass the node id instead',
   'canvas.workbuddy.staleSnapshot': 'The canvas changed. Retry with the latest nodes',
-  'canvas.ribbon.saveToLibrary': 'Ajiye zuwa ɗakin karatu na sakamako',
-  'canvas.ribbon.saveToLibraryTip': 'Ajiye wannan hoton zuwa babban fayil ɗin ɗakin karatu',
 } as const

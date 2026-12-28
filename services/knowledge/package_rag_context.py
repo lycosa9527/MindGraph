@@ -22,7 +22,6 @@ from services.knowledge import package_wiki_store as wiki_store
 from services.knowledge.package_rag_scope import (
     PERSONAL_KNOWLEDGE_SOURCES,
     PackageRagScope,
-    resolve_diagram_rag_scope,
     resolve_package_rag_scope_by_id,
 )
 from services.knowledge.section_query import is_section_summary_query
@@ -56,43 +55,6 @@ class WikiSnippet:
 
     title: str
     body: str
-
-
-async def resolve_package_context_block(
-    user_id: Optional[int],
-    diagram_id: Optional[str],
-    query: str,
-    language: str = "en",
-    top_k: Optional[int] = None,
-) -> PackageContextResult:
-    """Resolve a diagram's package scope and build a RAG context block.
-
-    Returns ``package_active=False`` (and an empty block) when the diagram has no
-    linked package with completed sources — the caller then keeps its existing
-    behavior. When active, the block holds package-scoped chunks ready to prepend
-    to an LLM prompt; callers should also suppress implicit whole-library RAG.
-    """
-    if not user_id or not diagram_id or not query:
-        return PackageContextResult(False, "")
-
-    # File Center is gated; skip package resolution entirely when disabled.
-    if not config.FEATURE_KNOWLEDGE_SPACE:
-        return PackageContextResult(False, "")
-
-    try:
-        async with user_rls_session(int(user_id)) as db:
-            scope = await resolve_diagram_rag_scope(db, int(user_id), str(diagram_id))
-        return await resolve_package_context_for_scope(
-            user_id,
-            scope,
-            query,
-            language,
-            top_k,
-            stage="inline_recommendations",
-        )
-    except LLM_PIPELINE_ERRORS as exc:
-        logger.warning("[FileCenterRAG] Failed to retrieve package context for diagram %s: %s", diagram_id, exc)
-        return PackageContextResult(False, "")
 
 
 def _retrieve_wiki_snippets(user_id: int, package_id: int, query: str) -> List[WikiSnippet]:

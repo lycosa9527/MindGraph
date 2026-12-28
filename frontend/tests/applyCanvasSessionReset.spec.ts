@@ -15,7 +15,6 @@ import { useConceptMapFocusReviewStore } from '@/stores/conceptMapFocusReview'
 import { useConceptMapRelationshipStore } from '@/stores/conceptMapRelationship'
 import { useDiagramStore } from '@/stores/diagram'
 import { useDiagramTranslateUiStore } from '@/stores/diagramTranslateUi'
-import { useInlineRecommendationsStore } from '@/stores/inlineRecommendations'
 import { useKittySessionStore } from '@/stores/kittySession'
 import { useLLMResultsStore } from '@/stores/llmResults'
 import { useMindMapSubgraphPreviewStore } from '@/stores/mindMapSubgraphPreview'
@@ -55,9 +54,6 @@ describe('applyCanvasSessionReset', () => {
     })
     llmStore.addAbortController(controller)
     llmStore.startGeneration('sess-1', 'mindmap')
-
-    const inlineRecStore = useInlineRecommendationsStore()
-    inlineRecStore.setStreamPhase('streaming')
 
     const previewStore = useMindMapSubgraphPreviewStore()
     previewStore.beginGeneration('branch-1')
@@ -106,7 +102,6 @@ describe('applyCanvasSessionReset', () => {
     expect(resetRequested).toHaveBeenCalledWith({ diagramId: 'diagram-a' })
     expect(aborted).toBe(true)
     expect(llmStore.isGenerating).toBe(false)
-    expect(inlineRecStore.streamPhase).toBe('idle')
     expect(previewStore.isGenerating).toBe(false)
     expect(previewStore.generatingNodeId).toBeNull()
     expect(diagramStore.selectedNodes).toEqual([])

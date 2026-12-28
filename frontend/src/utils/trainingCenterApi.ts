@@ -110,7 +110,7 @@ export interface CertificateStatus {
 }
 
 export function fetchTrainingProgram(): Promise<CenterProgram> {
-  return apiRequestJson('/api/certification/center/program')
+  return apiRequestJson('/api/certification/courses/program')
 }
 
 export function saveTrainingOutline(
@@ -118,21 +118,18 @@ export function saveTrainingOutline(
   revision: string,
   lessons: OutlineItem[]
 ): Promise<{ revision: string }> {
-  return apiRequestJson(
-    `/api/certification/center/courses/${encodeURIComponent(courseId)}/outline`,
-    {
-      method: 'PUT',
-      body: JSON.stringify({ revision, lessons }),
-    }
-  )
+  return apiRequestJson(`/api/certification/courses/${encodeURIComponent(courseId)}/outline`, {
+    method: 'PUT',
+    body: JSON.stringify({ revision, lessons }),
+  })
 }
 
 export function fetchTrainingHistory(): Promise<{ items: CenterActivity[] }> {
-  return apiRequestJson('/api/certification/center/history')
+  return apiRequestJson('/api/certification/courses/history')
 }
 
 export function fetchTrainingLesson(lessonId: string): Promise<CenterLesson> {
-  return apiRequestJson(`/api/certification/center/lessons/${encodeURIComponent(lessonId)}`)
+  return apiRequestJson(`/api/certification/courses/lessons/${encodeURIComponent(lessonId)}`)
 }
 
 export type QuizStep =
@@ -144,7 +141,7 @@ export function advanceLessonQuiz(
   signal: AbortSignal,
   answer?: { token: string; choice: number }
 ): Promise<QuizStep> {
-  return apiRequestJson(`/api/certification/center/lessons/${encodeURIComponent(lessonId)}/quiz`, {
+  return apiRequestJson(`/api/certification/courses/lessons/${encodeURIComponent(lessonId)}/quiz`, {
     method: 'POST',
     signal,
     body: answer ? JSON.stringify(answer) : undefined,
@@ -152,11 +149,11 @@ export function advanceLessonQuiz(
 }
 
 export function trainingLessonMediaPath(lessonId: string): string {
-  return `/api/certification/center/lessons/${encodeURIComponent(lessonId)}/media`
+  return `/api/certification/courses/lessons/${encodeURIComponent(lessonId)}/media`
 }
 
 export function playTrainingLesson(lessonId: string): Promise<PlayToken> {
-  return apiRequestJson(`/api/certification/center/lessons/${encodeURIComponent(lessonId)}/play`, {
+  return apiRequestJson(`/api/certification/courses/lessons/${encodeURIComponent(lessonId)}/play`, {
     method: 'POST',
   })
 }
@@ -168,7 +165,7 @@ export function beatTrainingLesson(
   action: 'watch' | 'seek' | 'release' = 'watch',
   ratePercent = 100
 ): Promise<BeatResult> {
-  return apiRequestJson(`/api/certification/center/lessons/${encodeURIComponent(lessonId)}/beat`, {
+  return apiRequestJson(`/api/certification/courses/lessons/${encodeURIComponent(lessonId)}/beat`, {
     method: 'POST',
     keepalive: true,
     signal: AbortSignal.timeout(8000),
@@ -189,7 +186,7 @@ export function jumpTrainingLesson(
   revision: string
 ): Promise<BeatResult> {
   return apiRequestJson(
-    `/api/certification/center/lessons/${encodeURIComponent(lessonId)}/map-jump`,
+    `/api/certification/courses/lessons/${encodeURIComponent(lessonId)}/map-jump`,
     {
       method: 'POST',
       signal: AbortSignal.timeout(8000),
@@ -199,11 +196,11 @@ export function jumpTrainingLesson(
 }
 
 export function fetchCertificateStatus(): Promise<CertificateStatus> {
-  return apiRequestJson('/api/certification/center/certificate')
+  return apiRequestJson('/api/certification/courses/certificate')
 }
 
 export async function downloadCertificatePdf(): Promise<Blob> {
-  const response = await apiGet('/api/certification/center/certificate.pdf')
+  const response = await apiGet('/api/certification/courses/certificate.pdf')
   if (!response.ok) {
     const payload = await response.json().catch(() => null)
     throw new Error(parseApiErrorDetail(payload, 'not_ready'))
@@ -214,7 +211,7 @@ export async function downloadCertificatePdf(): Promise<Blob> {
 }
 
 export function fetchTrainingSettings(): Promise<CenterSettings> {
-  return apiRequestJson('/api/certification/center/settings')
+  return apiRequestJson('/api/certification/courses/settings')
 }
 
 export async function previewCertificate(
@@ -223,7 +220,7 @@ export async function previewCertificate(
   signal: AbortSignal
 ): Promise<Blob> {
   const response = await apiPost(
-    `/api/certification/center/certificate/preview?output=${output}`,
+    `/api/certification/courses/certificate/preview?output=${output}`,
     design,
     { signal }
   )
@@ -237,7 +234,7 @@ export async function previewCertificate(
 }
 
 export function saveTrainingSettings(body: CenterSettings): Promise<{ ok: boolean }> {
-  return apiRequestJson('/api/certification/center/settings', {
+  return apiRequestJson('/api/certification/courses/settings', {
     method: 'PUT',
     body: JSON.stringify(body),
   })
@@ -248,7 +245,7 @@ export function createTrainingCourse(body: {
   summary: string
   status: string
 }): Promise<{ id: string }> {
-  return apiRequestJson('/api/certification/center/courses', {
+  return apiRequestJson('/api/certification/courses', {
     method: 'POST',
     body: JSON.stringify(body),
   })
@@ -264,7 +261,7 @@ export function updateTrainingCourse(
     edit_revision?: string
   }
 ): Promise<{ id: string; edit_revision?: string }> {
-  return apiRequestJson(`/api/certification/center/courses/${encodeURIComponent(courseId)}`, {
+  return apiRequestJson(`/api/certification/courses/${encodeURIComponent(courseId)}`, {
     method: 'PATCH',
     body: JSON.stringify(body),
   })
@@ -274,7 +271,7 @@ export async function uploadTrainingCourseCover(courseId: string, file: File): P
   const form = new FormData()
   form.append('file', file)
   const response = await apiUpload(
-    `/api/certification/center/courses/${encodeURIComponent(courseId)}/cover`,
+    `/api/certification/courses/${encodeURIComponent(courseId)}/cover`,
     form
   )
   if (!response.ok) {
@@ -284,13 +281,13 @@ export async function uploadTrainingCourseCover(courseId: string, file: File): P
 }
 
 export function deleteTrainingCourse(courseId: string): Promise<{ ok: boolean }> {
-  return apiRequestJson(`/api/certification/center/courses/${encodeURIComponent(courseId)}`, {
+  return apiRequestJson(`/api/certification/courses/${encodeURIComponent(courseId)}`, {
     method: 'DELETE',
   })
 }
 
 export function deleteTrainingLesson(lessonId: string): Promise<{ ok: boolean }> {
-  return apiRequestJson(`/api/certification/center/lessons/${encodeURIComponent(lessonId)}`, {
+  return apiRequestJson(`/api/certification/courses/lessons/${encodeURIComponent(lessonId)}`, {
     method: 'DELETE',
   })
 }
@@ -302,7 +299,7 @@ export function createTrainingLesson(body: {
   duration_ms: number
   status: string
 }): Promise<{ id: string }> {
-  return apiRequestJson('/api/certification/center/lessons', {
+  return apiRequestJson('/api/certification/courses/lessons', {
     method: 'POST',
     body: JSON.stringify(body),
   })
@@ -313,7 +310,7 @@ export function saveTrainingChapters(
   chapters: Array<{ title: string; start_ms: number }>
 ): Promise<{ ok: boolean }> {
   return apiRequestJson(
-    `/api/certification/center/lessons/${encodeURIComponent(lessonId)}/chapters`,
+    `/api/certification/courses/lessons/${encodeURIComponent(lessonId)}/chapters`,
     {
       method: 'PUT',
       body: JSON.stringify({ chapters }),

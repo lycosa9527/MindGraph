@@ -69,15 +69,7 @@ def _vpn_geo_path_matches(request_path: str) -> bool:
         return False
     if request_path.startswith("/api/frontend_log"):
         return False
-    if request_path.startswith("/health"):
-        return False
-    if request_path.startswith("/api"):
-        return True
-    if request_path.startswith("/thinking_mode"):
-        return True
-    if request_path.startswith("/ws/"):
-        return True
-    return False
+    return request_path.startswith("/api/")
 
 
 async def _refresh_geo_keys_ttl(redis: aioredis.Redis, user_id: int, ttl: int) -> None:

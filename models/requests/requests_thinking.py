@@ -47,7 +47,7 @@ def _validate_ai_brainstorm_language(value: str) -> str:
 
 
 class AiBrainstormStartRequest(BaseModel):
-    """Request model for /thinking_mode/ai_brainstorm/start endpoint"""
+    """Request model for /api/thinking/ai_brainstorm/start endpoint"""
 
     session_id: str = Field(..., min_length=1, max_length=100, description="AI brainstorm session ID")
     diagram_type: str = Field(
@@ -135,7 +135,7 @@ class AiBrainstormStartRequest(BaseModel):
 
 
 class AiBrainstormNextRequest(BaseModel):
-    """Request model for /thinking_mode/ai_brainstorm/next_batch endpoint"""
+    """Request model for /api/thinking/ai_brainstorm/next_batch endpoint"""
 
     session_id: str = Field(..., min_length=1, max_length=100, description="AI brainstorm session ID")
     diagram_type: str = Field(
@@ -210,53 +210,8 @@ class AiBrainstormNextRequest(BaseModel):
     )
 
 
-class AiBrainstormSelectionRequest(BaseModel):
-    """Request model for /thinking_mode/ai_brainstorm/select_node endpoint"""
-
-    session_id: str = Field(..., min_length=1, max_length=100, description="AI brainstorm session ID")
-    node_id: str = Field(..., description="ID of the node being selected/deselected")
-    selected: bool = Field(..., description="True if selected, False if deselected")
-    node_text: str = Field(..., max_length=200, description="Text content of the node")
-
-    model_config = ConfigDict(
-        json_schema_extra={
-            "example": {
-                "session_id": "palette_abc123",
-                "node_id": "palette_abc123_qwen_1_5",
-                "selected": True,
-                "node_text": "Chlorophyll pigments",
-            }
-        }
-    )
-
-
-class AiBrainstormFinishRequest(BaseModel):
-    """Request model for /thinking_mode/ai_brainstorm/finish endpoint"""
-
-    session_id: str = Field(..., min_length=1, max_length=100, description="AI brainstorm session ID")
-    selected_node_ids: List[str] = Field(..., min_length=0, description="List of selected node IDs")
-    total_nodes_generated: int = Field(..., ge=0, description="Total number of nodes generated")
-    batches_loaded: int = Field(..., ge=1, description="Number of batches loaded")
-    diagram_type: Optional[str] = Field(None, description="Diagram type for cleanup in generator")
-
-    model_config = ConfigDict(
-        json_schema_extra={
-            "example": {
-                "session_id": "palette_abc123",
-                "selected_node_ids": [
-                    "palette_abc123_qwen_1_5",
-                    "palette_abc123_qwen_1_12",
-                    "palette_abc123_doubao_2_3",
-                ],
-                "total_nodes_generated": 69,
-                "batches_loaded": 4,
-            }
-        }
-    )
-
-
 class RelationshipLabelsStartRequest(BaseModel):
-    """Request model for /thinking_mode/relationship_labels/start endpoint."""
+    """Request model for /api/thinking/relationship_labels/start endpoint."""
 
     session_id: str = Field(
         ...,
@@ -289,7 +244,7 @@ class RelationshipLabelsStartRequest(BaseModel):
 
 
 class RelationshipLabelsCleanupRequest(BaseModel):
-    """Request model for /thinking_mode/relationship_labels/cleanup endpoint."""
+    """Request model for /api/thinking/relationship_labels/cleanup endpoint."""
 
     connection_ids: List[str] = Field(
         default_factory=list,
@@ -299,7 +254,7 @@ class RelationshipLabelsCleanupRequest(BaseModel):
 
 
 class RelationshipLabelsNextRequest(BaseModel):
-    """Request model for /thinking_mode/relationship_labels/next_batch endpoint."""
+    """Request model for /api/thinking/relationship_labels/next_batch endpoint."""
 
     session_id: str = Field(..., min_length=1, max_length=100, description="Relationship labels session ID")
     concept_a: str = Field(..., description="Source concept text")
@@ -323,111 +278,8 @@ class RelationshipLabelsNextRequest(BaseModel):
         return _validate_ai_brainstorm_language(value)
 
 
-class InlineRecommendationsStartRequest(BaseModel):
-    """Request model for /thinking_mode/inline_recommendations/start endpoint."""
-
-    session_id: str = Field(
-        ...,
-        min_length=1,
-        max_length=100,
-        description="Session ID (typically node_id)",
-    )
-    diagram_type: str = Field(
-        ...,
-        description="Diagram type: mindmap, flow_map, tree_map, brace_map",
-    )
-    stage: str = Field(
-        ...,
-        description="Stage: branches, children, steps, substeps, categories, parts, subparts",
-    )
-    node_id: str = Field(
-        ...,
-        description="ID of the node being edited (for context)",
-    )
-    nodes: List[Dict[str, Any]] = Field(
-        default_factory=list,
-        description="Current diagram nodes",
-    )
-    connections: Optional[List[Dict[str, Any]]] = Field(
-        default_factory=list,
-        description="Current diagram connections",
-    )
-    language: str = Field(
-        "en",
-        description="Prompt / generation language code (see prompt output registry)",
-    )
-    count: int = Field(15, ge=5, le=30, description="Recommendations to generate per LLM")
-    models: Optional[List[str]] = Field(
-        default=None,
-        description="LLM models to use (e.g. ['qwen']). When set, only these models run.",
-    )
-    educational_context: Optional[Dict[str, Any]] = Field(
-        default=None,
-        description="Educational context (raw_message, grade, subject) for prompt enrichment",
-    )
-    diagram_id: Optional[str] = Field(
-        default=None,
-        description="Saved diagram id; when its File Center package has indexed sources, scope RAG to them",
-    )
-
-    @field_validator("language")
-    @classmethod
-    def validate_inline_recommendations_start_language(cls, value: str) -> str:
-        """Reject unknown generation language codes."""
-        return _validate_ai_brainstorm_language(value)
-
-
-class InlineRecommendationsNextRequest(BaseModel):
-    """Request model for /thinking_mode/inline_recommendations/next_batch."""
-
-    session_id: str = Field(
-        ...,
-        min_length=1,
-        max_length=100,
-        description="Session ID",
-    )
-    diagram_type: str = Field(..., description="Diagram type")
-    stage: str = Field(..., description="Stage")
-    node_id: str = Field(..., description="Node ID")
-    nodes: List[Dict[str, Any]] = Field(default_factory=list)
-    connections: Optional[List[Dict[str, Any]]] = Field(default_factory=list)
-    language: str = Field(
-        "en",
-        description="Prompt / generation language code (see prompt output registry)",
-    )
-    count: int = Field(15, ge=5, le=30, description="Recommendations per LLM")
-    models: Optional[List[str]] = Field(
-        default=None,
-        description="LLM models to use (e.g. ['qwen']). When set, only these models run.",
-    )
-    educational_context: Optional[Dict[str, Any]] = Field(
-        default=None,
-        description="Educational context for prompt enrichment",
-    )
-    diagram_id: Optional[str] = Field(
-        default=None,
-        description="Saved diagram id; when its File Center package has indexed sources, scope RAG to them",
-    )
-
-    @field_validator("language")
-    @classmethod
-    def validate_inline_recommendations_next_language(cls, value: str) -> str:
-        """Reject unknown generation language codes."""
-        return _validate_ai_brainstorm_language(value)
-
-
-class InlineRecommendationsCleanupRequest(BaseModel):
-    """Request model for /thinking_mode/inline_recommendations/cleanup."""
-
-    node_ids: List[str] = Field(
-        default_factory=list,
-        description="Node IDs (session_ids) to clean up",
-        max_length=100,
-    )
-
-
 class AiBrainstormCleanupRequest(BaseModel):
-    """Request model for /thinking_mode/ai_brainstorm/cleanup endpoint
+    """Request model for /api/thinking/ai_brainstorm/cleanup endpoint
 
     Simplified model for session cleanup - only requires session_id.
     Used when user leaves canvas or navigates away.
@@ -442,7 +294,7 @@ class AiBrainstormCleanupRequest(BaseModel):
 
 
 class MindMapNodeExplainRequest(BaseModel):
-    """Request model for /thinking_mode/mindmap/explain_node."""
+    """Request model for /api/thinking/mindmap/explain_node."""
 
     session_id: str = Field(
         ...,

@@ -238,7 +238,7 @@ export function useCanvasPageWorkshopCollab() {
   async function checkAndReconnectWorkshop(diagramId: string): Promise<void> {
     if (workshopCode.value) return // already connected
     try {
-      const res = await authFetch(`/api/diagrams/${diagramId}/workshop/status`)
+      const res = await authFetch(`/api/diagrams/${diagramId}/canvas-collab/status`)
       if (!res.ok) return
       const data = (await res.json()) as {
         active?: boolean

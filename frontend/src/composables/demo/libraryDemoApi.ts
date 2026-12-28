@@ -25,18 +25,23 @@ export interface LibraryDemoDocument {
   thumbnails: Record<string, LibraryDemoThumbnail>
 }
 
-const THUMB_URL = /^\/api\/auth\/library-demo\/thumbnails\/[A-Za-z0-9_-]{1,64}$/
+export const DEMO_THUMBNAILS_PATH = '/api/auth/demo/thumbnails'
+
+export function demoThumbnailUrl(id: string): string | null {
+  return /^[A-Za-z0-9_-]{1,64}$/.test(id) ? `${DEMO_THUMBNAILS_PATH}/${id}` : null
+}
 
 export function parseLibraryDemoThumbnails(raw: unknown): Record<string, LibraryDemoThumbnail> {
   if (!raw || typeof raw !== 'object') return {}
   const thumbnails: Record<string, LibraryDemoThumbnail> = {}
   for (const [id, value] of Object.entries(raw)) {
-    if (!THUMB_URL.test(`/api/auth/library-demo/thumbnails/${id}`)) continue
+    const expectedUrl = demoThumbnailUrl(id)
+    if (!expectedUrl) continue
     if (!value || typeof value !== 'object') continue
     const record = value as { url?: unknown; updatedAt?: unknown }
     if (typeof record.updatedAt !== 'string' || Number.isNaN(Date.parse(record.updatedAt))) continue
     const url = typeof record.url === 'string' ? record.url : ''
-    if (url !== '' && url !== `/api/auth/library-demo/thumbnails/${id}`) continue
+    if (url !== '' && url !== expectedUrl) continue
     thumbnails[id] = { url, updatedAt: record.updatedAt }
   }
   return thumbnails
@@ -71,7 +76,7 @@ function clearBrowserDocument(): void {
 }
 
 export async function loadLibraryDemo(): Promise<LibraryDemoDocument> {
-  const response = await apiGet('/api/auth/library-demo')
+  const response = await apiGet('/api/auth/demo')
   if (!response.ok) throw new Error('library demo load failed')
   const remote = parseLibraryDemoDocument(await response.json())
   if (remote.lists.length > 0 || Object.keys(remote.captions).length > 0) {
@@ -86,6 +91,6 @@ export async function loadLibraryDemo(): Promise<LibraryDemoDocument> {
 }
 
 export async function saveLibraryDemo(document: LibraryDemoDocument): Promise<void> {
-  const response = await apiPut('/api/auth/library-demo', document)
+  const response = await apiPut('/api/auth/demo', document)
   if (!response.ok) throw new Error('library demo save failed')
 }

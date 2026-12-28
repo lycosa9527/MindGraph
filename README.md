@@ -177,7 +177,6 @@ Default: `http://localhost:9527`
 | `/mindgraph` | Diagram gallery |
 | `/canvas` | Interactive diagram editor |
 | `/canvas?openDocSummary=1` | Canvas with Document Summary panel open |
-| `/knowledge-space` | Personal knowledge folders |
 | `/library` | Document library |
 | `/workshop-chat` | Workshop Chat — real-time teacher collaboration |
 | `/showcase` | Showcase — community case gallery |

@@ -47,7 +47,7 @@ vi.mock('@/components/common/I18nText.vue', () => ({
   default: { props: ['k'], template: '<span>{{ k }}</span>' },
 }))
 
-const center = '/api/certification/center'
+const center = '/api/certification/courses'
 const studio = `${center}/studio`
 const endpoint = `${studio}/jobs/lesson`
 
@@ -178,7 +178,7 @@ describe('team studio', () => {
     })
     const allocations: string[] = []
     await mount(courses, items, async (url, init) => {
-      if (url === `${center}/courses`) {
+      if (url === center) {
         courses.push(course('new'))
         return { id: 'new' }
       }
@@ -257,7 +257,7 @@ describe('team studio', () => {
     const items: StudioJob[] = []
     const parts: Array<[string, string | undefined, number]> = []
     await mount([course()], items, (url, init) => {
-      if (url === `${studio}/courses/course/jobs`) {
+      if (url === `${studio}/course/jobs`) {
         items.push(row)
         return { ...row }
       }
