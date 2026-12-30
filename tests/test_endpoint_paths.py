@@ -46,6 +46,7 @@ _CLIENT_PATHS = (
     ("PATCH", "/api/certification/courses/{course_id}"),
     ("GET", "/api/certification/courses/{course_id}/cover"),
     ("PUT", "/api/certification/courses/{course_id}/outline"),
+    ("GET", "/api/mindagent/threads"),
     ("GET", "/api/mindmate/seminar/my/hosted"),
     ("POST", "/api/mindmate/seminar/background-files"),
     ("POST", "/api/mindmate/seminar/{session_id}/messages"),
@@ -191,6 +192,7 @@ def test_socket_reaches_auth(path: str, monkeypatch: pytest.MonkeyPatch) -> None
         ("POST", "/api/canvas-collab/join"),
         ("GET", "/api/diagrams/1/canvas-collab/status"),
         ("GET", "/api/devices"),
+        ("GET", "/api/mindagent/threads"),
         ("GET", "/api/mindmate/org-members"),
         ("GET", "/api/doc-summary/chat-handoff/waiting"),
     ],
@@ -206,6 +208,7 @@ def test_protected_routes_reach_auth(method: str, path: str) -> None:
         FEATURE_AI_COURSE_RESOURCE=True,
         FEATURE_LIBRARY=False,
         FEATURE_KNOWLEDGE_SPACE=False,
+        FEATURE_MINDAGENT=True,
     )
     with patch.object(feature_gate, "config", flags):
         response = TestClient(app).request(method, path, follow_redirects=False)

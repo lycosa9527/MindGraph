@@ -16,6 +16,9 @@ thread import, workflow key, fallback provider for conversation state, or semina
   also makes two billable calls, using only the supplied synthetic case.
 - The user API is available to authenticated non-students. The operations API
   requires platform superadmin. School administration does not grant this access.
+- `FEATURE_MINDAGENT` defaults off. Set `FEATURE_MINDAGENT=True` on a development
+  or test server. Production stays closed until the module ships. When the flag
+  is off, `/mindagent` and `/api/mindagent` stay hidden.
 
 ## Scope and data
 

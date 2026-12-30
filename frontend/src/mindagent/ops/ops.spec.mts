@@ -165,10 +165,12 @@ describe('MindAgent operations', () => {
 
   it('excludes other settings users even with settings view access', () => {
     const { canViewSettingsSubtab } = useAdminAccess()
-    const settings = () => visibleSettingsSubtabs({ canViewSettingsSubtab, featureLibrary: false })
+    const settings = (featureMindagent = true) =>
+      visibleSettingsSubtabs({ canViewSettingsSubtab, featureLibrary: false, featureMindagent })
     expect(settings()).not.toContain('mindagent_ops')
     auth.isSuperAdmin = true
     expect(settings()).toContain('mindagent_ops')
+    expect(settings(false)).not.toContain('mindagent_ops')
   })
 
   it('deduplicates the history/live boundary and never shows future edges', () => {

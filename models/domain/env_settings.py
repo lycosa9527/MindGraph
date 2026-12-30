@@ -156,6 +156,10 @@ class FeatureFlagSettings(BaseModel):
     __category__ = "Feature Flags"
 
     FEATURE_MINDMATE: bool = Field(default=False, description="Enable MindMate AI Assistant button")
+    FEATURE_MINDAGENT: bool = Field(
+        default=False,
+        description="Enable the MindAgent teaching workspace. Off by default while in development.",
+    )
     FEATURE_SHOWCASE: bool = Field(
         default=True,
         description="Enable Showcase (案例广场) moderated public case gallery",

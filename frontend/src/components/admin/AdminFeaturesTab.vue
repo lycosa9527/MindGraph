@@ -58,6 +58,7 @@ interface FeatureFlagsPayload extends AdminFeatureFlagsPayload {
   feature_word_addin: boolean
   feature_mcp_http: boolean
   feature_concept_map: boolean
+  feature_mindagent: boolean
   feature_org_access?: Record<string, FeatureOrgAccessEntry>
 }
 
@@ -167,6 +168,12 @@ const ROWS: RowDef[] = [
     envKey: 'FEATURE_CONCEPT_MAP',
     labelKey: 'admin.feature.conceptMap',
     hintKey: 'admin.feature.conceptMapHint',
+  },
+  {
+    apiKey: 'feature_mindagent',
+    envKey: 'FEATURE_MINDAGENT',
+    labelKey: 'admin.feature.mindagent',
+    hintKey: 'admin.feature.mindagentHint',
   },
   {
     apiKey: 'feature_word_addin',

@@ -32,6 +32,16 @@ class FeaturesConfigMixin:
         return self._get_cached_value("FEATURE_MINDMATE", "False").lower() == "true"
 
     @property
+    def FEATURE_MINDAGENT(self):
+        """Enable the MindAgent teaching workspace.
+
+        Disabled by default while the module is in development. Set
+        FEATURE_MINDAGENT=True in .env to enable. When off, /mindagent and
+        /api/mindagent stay closed.
+        """
+        return self._get_cached_value("FEATURE_MINDAGENT", "False").lower() == "true"
+
+    @property
     def FEATURE_KITTY_WS_ENABLED(self):
         """Kitty Agent is a core module; its WebSocket is always served."""
         return True

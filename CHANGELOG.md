@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.305] - 2026-12-31
+
+> **MindAgent stays off unless `FEATURE_MINDAGENT` is on. Production keeps the teaching workspace closed while it is in development.**
+
+### Changed
+
+- **MindAgent** — `FEATURE_MINDAGENT` defaults to `False`. The sidebar entry, `/mindagent`, `/api/mindagent`, and 管理 → 设置 → MindAgent stay closed until the flag is on. Students still cannot open the workspace.
+
+### Deployment
+
+- Leave `FEATURE_MINDAGENT=False` on production. Set `FEATURE_MINDAGENT=True` only on a development or test server. Admin → 设置 → 功能开关 can toggle the same key.
+
+### Tests
+
+- [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py), [`tests/test_endpoint_paths.py`](tests/test_endpoint_paths.py), [`tests/routers/test_config_features_anonymous.py`](tests/routers/test_config_features_anonymous.py), [`tests/test_mindagent_runtime.py`](tests/test_mindagent_runtime.py), [`tests/test_mindagent_library.py`](tests/test_mindagent_library.py), [`tests/test_mindagent_diagrams.py`](tests/test_mindagent_diagrams.py), [`frontend/tests/mindagentChat.spec.ts`](frontend/tests/mindagentChat.spec.ts), [`frontend/tests/mindagentLanding.spec.ts`](frontend/tests/mindagentLanding.spec.ts), and [`frontend/src/mindagent/ops/ops.spec.mts`](frontend/src/mindagent/ops/ops.spec.mts) cover the MindAgent flag, route contracts, and workspace.
+
 ## [5.180.304] - 2026-12-29
 
 > **MindAgent is a separate teaching workspace with private threads, school materials, and confirmed mind-map edits. Bilibili video lessons now keep a complete soundtrack.**

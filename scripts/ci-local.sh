@@ -250,6 +250,8 @@ run_backend() {
     tests/test_security_production_hardening.py \
     tests/test_csrf_protection.py \
     tests/routers/test_health_status.py tests/routers/test_config_features_anonymous.py \
+    tests/test_feature_flag_hot_reload.py \
+    tests/test_mindagent_runtime.py tests/test_mindagent_library.py tests/test_mindagent_diagrams.py \
     tests/test_oauth_csp.py tests/test_embed_session_handoff.py tests/test_mcp_auth_middleware.py \
     tests/test_workbuddy_canvas_owner.py tests/test_workbuddy_cross_worker_owner.py \
     tests/test_workbuddy_course_resource.py \
@@ -422,6 +424,9 @@ run_frontend() {
 
   log "Vitest (endpoint contracts)"
   npx vitest run tests/endpointCutover.spec.ts tests/useCanvasSelectionReset.spec.ts tests/useKittyAgentConnection.spec.ts tests/mobileRouterRedirects.spec.ts tests/marketPagePay.spec.ts
+
+  log "Vitest (MindAgent)"
+  npx vitest run tests/mindagentChat.spec.ts tests/mindagentLanding.spec.ts src/mindagent/ops/ops.spec.mts
 
   log "Vitest (VOD browser compatibility and locale compilation)"
   npx vitest run tests/vodSdkUuidCompat.spec.ts tests/workshopI18nLiteralAt.spec.ts

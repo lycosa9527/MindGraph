@@ -56,6 +56,7 @@ export function settingsSubtabLabelKey(name: SettingsSubtab): string | null {
 export interface SettingsNavVisibilityOptions {
   canViewSettingsSubtab: (subtab: string) => boolean
   featureLibrary: boolean
+  featureMindagent: boolean
 }
 
 function canViewLeaf(name: SettingsSubtab, options: SettingsNavVisibilityOptions): boolean {
@@ -63,6 +64,9 @@ function canViewLeaf(name: SettingsSubtab, options: SettingsNavVisibilityOptions
     return false
   }
   if (name === 'library' && !options.featureLibrary) {
+    return false
+  }
+  if (name === 'mindagent_ops' && !options.featureMindagent) {
     return false
   }
   return true

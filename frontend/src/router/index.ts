@@ -604,6 +604,14 @@ router.beforeEach(async (to, from) => {
   if (to.name === 'Library' && !featureFlagsStore.getFeatureLibrary()) {
     return { name: 'MindMate' }
   }
+  if (to.name === 'MindAgent') {
+    if (authStore.user?.role === 'student') {
+      return { path: signedInHomePath(authStore.user.role, isMobile.value) }
+    }
+    if (!featureFlagsStore.getFeatureMindagent()) {
+      return { name: 'MindMate' }
+    }
+  }
   if (to.name === 'ThinkingCoinsUpgrade') {
     if (!featureFlagsStore.flags?.feature_thinking_coins) {
       return { name: 'MindMate' }

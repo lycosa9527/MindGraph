@@ -44,6 +44,7 @@
 | `COS_AUTH_LOGIN_ENABLED` | `true`（或省略）。`/auth` 以 302 提供四个静音 MP4。测试上 `DEBUG=true` 可以。测试/生产**不要**设置 `VITE_DEV_PORT`（该跳过仅用于本地 Vite）。 |
 | `COURSE_BUILDER_LOAD_FROM_COS` | `true`（或省略） |
 | `FEATURE_TRAINING` | `False`，直到 Course Builder 在生产就绪 |
+| `FEATURE_MINDAGENT` | `False`，直到 MindAgent 上线。默认关闭。 |
 | `FEATURE_AI_COURSE_RESOURCE` | `False`，直到课程主机指向本进程。生产使用 `course.mindspringedu.com`。测试主机使用 `course-test.mindspringedu.com`。公开 URL 省略 `:9527`。见 [互动网页](ai_course_resources.md)。 |
 | `COS_COURSE_RESOURCE_PREFIX` | 留空。生产随后写入 `course-resources/mindgraph`。保持桶私有。 |
 

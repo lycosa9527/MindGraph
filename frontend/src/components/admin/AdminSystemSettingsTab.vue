@@ -34,7 +34,7 @@ const MindAgentOpsTab = defineAsyncComponent(() => import('@/mindagent/ops/MindA
 const route = useRoute()
 const router = useRouter()
 const { canViewSettingsSubtab } = useAdminAccess()
-const { featureLibrary } = useFeatureFlags()
+const { featureLibrary, featureMindagent } = useFeatureFlags()
 
 const activeSubtab = ref<SettingsSubtab>(
   isSettingsSubtab(route.query.subtab as string)
@@ -46,6 +46,7 @@ const allowedSubtabs = computed(() =>
   visibleSettingsSubtabs({
     canViewSettingsSubtab,
     featureLibrary: featureLibrary.value,
+    featureMindagent: featureMindagent.value,
   })
 )
 
