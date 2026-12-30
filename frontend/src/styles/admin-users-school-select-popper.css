@@ -75,3 +75,58 @@
   .admin-swiss-school-option__label {
   color: #1b6be3;
 }
+
+/* Keep in sync with SWISS_GLASS_CARD_POPPER_Z. Overlay is 4000; EP poppers start near 2000. */
+.el-popper.admin-role-school-binding-popper,
+.el-select__popper.admin-role-school-binding-popper,
+body:has(.swiss-glass-card-overlay) .el-popper.admin-role-school-binding-popper,
+body:has(.swiss-glass-card-overlay) .el-select__popper.admin-role-school-binding-popper {
+  z-index: 4100 !important;
+  overflow: hidden !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 24px) !important;
+}
+
+.admin-role-school-binding-popper .el-select-dropdown__wrap,
+.admin-role-school-binding-popper .el-scrollbar__wrap {
+  max-height: 220px !important;
+}
+
+.admin-role-school-binding-popper .el-select-dropdown__list {
+  padding: 4px 0 !important;
+}
+
+.admin-role-school-binding-popper .el-select-dropdown__item {
+  overflow: hidden;
+}
+
+.admin-user-school-bindings-select .el-select__wrapper {
+  height: auto;
+  min-height: 32px;
+  align-items: flex-start;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.admin-user-school-bindings-select .el-select__selection {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.admin-user-school-bindings-select .el-select__selected-item {
+  max-width: 100%;
+}
+
+.admin-user-school-bindings-select .el-tag {
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+}
+
+.admin-user-school-bindings-select .el-tag .el-select__tags-text,
+.admin-user-school-bindings-select .el-tag .el-tag__content {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}

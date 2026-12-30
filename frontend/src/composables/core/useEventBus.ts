@@ -796,6 +796,7 @@ export type EventTypes = {
   'canvas:save_requested': { folderId?: string }
   'canvas:share_requested': Record<string, never>
   'canvas:share_seminar_requested': Record<string, never>
+  'canvas:new_diagram_requested': { diagramType: string }
 
   // Window Events
   'window:resized': { width: number; height: number }

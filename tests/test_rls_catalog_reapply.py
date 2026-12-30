@@ -83,6 +83,7 @@ _FORCED_TABLES = frozenset(
         "library_course_resource_viewers",
         "library_course_resources",
         "library_learning_sheets",
+        "library_teaching_designs",
         "maite_decompose_submissions",
         "maite_diagnosis_results",
         "maite_graph_node_progress",

@@ -102,6 +102,8 @@ const props = defineProps<{
   orgSchoolTier?: string | null
   orgCity?: string | null
   orgCityInferred?: boolean
+  orgInstitutionType?: string | null
+  orgInstitutionTypeInferred?: boolean
   orgExtraMemberSeats?: number
   orgCustomLlmApiType?: string | null
   orgCustomLlmBaseUrl?: string | null
@@ -336,6 +338,7 @@ const expiresAtEdit = ref<string | null>(null)
 const schoolTierEdit = ref<SchoolTier>('trial')
 const extraMemberSeatsEdit = ref(0)
 const cityEdit = ref('')
+const institutionTypeEdit = ref('')
 
 const selectedTierLimits = computed(() => SCHOOL_TIER_LIMITS[schoolTierEdit.value])
 
@@ -633,6 +636,8 @@ async function saveGeneralSettings() {
           school_tier: schoolTierEdit.value,
           extra_member_seats: schoolTierEdit.value === 'trial' ? 0 : extraMemberSeatsEdit.value,
           city: schoolTierEdit.value === 'trial' ? null : cityEdit.value.trim() || null,
+          institution_type:
+            schoolTierEdit.value === 'trial' ? null : institutionTypeEdit.value.trim() || null,
           ...(orgGeneralTabRef.value?.getCustomLlmPayload() ?? {}),
         },
       })
@@ -766,6 +771,7 @@ watch(
         schoolTierEdit.value = normalizeSchoolTier(props.orgSchoolTier)
         extraMemberSeatsEdit.value = Math.max(0, Math.trunc(props.orgExtraMemberSeats ?? 0))
         cityEdit.value = props.orgCity?.trim() ?? ''
+        institutionTypeEdit.value = props.orgInstitutionType?.trim() ?? ''
         loadGeneralTabData()
       }
     } else {
@@ -817,6 +823,7 @@ watch(
       props.orgExpiresAt,
       props.orgSchoolTier,
       props.orgCity,
+      props.orgInstitutionType,
       props.orgExtraMemberSeats,
       props.userId,
       props.userName,
@@ -838,6 +845,7 @@ watch(
       schoolTierEdit.value = normalizeSchoolTier(props.orgSchoolTier)
       extraMemberSeatsEdit.value = Math.max(0, Math.trunc(props.orgExtraMemberSeats ?? 0))
       cityEdit.value = props.orgCity?.trim() ?? ''
+      institutionTypeEdit.value = props.orgInstitutionType?.trim() ?? ''
       if (schoolDialogTab.value === 'general') {
         loadGeneralTabData()
       }
@@ -1040,6 +1048,7 @@ onBeforeUnmount(() => {
               v-model:school-tier-edit="schoolTierEdit"
               v-model:extra-member-seats-edit="extraMemberSeatsEdit"
               v-model:city-edit="cityEdit"
+              v-model:institution-type-edit="institutionTypeEdit"
               v-model:pending-manager-ids="pendingManagerIds"
               :org-id="orgId"
               :org-name="orgName"
@@ -1057,6 +1066,7 @@ onBeforeUnmount(() => {
               :custom-llm-api-key-masked="orgCustomLlmApiKeyMasked"
               :custom-llm-model="orgCustomLlmModel"
               :city-inferred="props.orgCityInferred === true"
+              :institution-type-inferred="props.orgInstitutionTypeInferred === true"
               @toggleLock="toggleLock"
               @addManagers="addManagers"
               @removeManager="removeManager"

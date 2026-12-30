@@ -27,10 +27,12 @@ import {
   seminarLiveMessages,
 } from '@/composables/mindmate/mindmateSeminarChrome'
 import { beijingWallClock, parseApiInstant } from '@/utils/beijingClock'
+import { parseMindmateDiagramLibraryId } from '@/utils/mindmateDiagramMeta'
 import { type SeminarBriefRole, seminarBriefRoleLabel } from '@/utils/mindmateSeminarBrief'
 import { seminarBubblePlainText } from '@/utils/mindmateSeminarFolder'
 import type { SeminarGroupMember } from '@/utils/mindmateSeminarGroup'
 import { resolveSeminarHighlightBodyText } from '@/utils/mindmateSeminarHighlights'
+import { formatSeminarShareLine } from '@/utils/mindmateSeminarShare'
 import { stripTeachingDesignFlags } from '@/utils/mindmateTeachingDesignFlag'
 import { seminarAvatarSurname, seminarAvatarTone } from '@/utils/seminarAvatarSurname'
 import { stripMindmateThinkingBlocks } from '@/utils/stripMindmateThinking'
@@ -103,6 +105,14 @@ function liveMessageText(messageId: number | null): string {
     return ''
   }
   return seminarBubblePlainText(row.content || '')
+}
+
+function liveMessageContent(messageId: number | null): string {
+  if (messageId == null || messageId <= 0) {
+    return ''
+  }
+  const row = seminarLiveMessages.value.find((item) => item.id === messageId)
+  return row?.content || ''
 }
 
 const previewBodyHtml = computed(() => {
@@ -191,14 +201,24 @@ const shareOpen = ref(false)
 const shareLines = ref<SeminarShareLine[]>([])
 
 function linesFromHighlights(items: SeminarHighlight[]): SeminarShareLine[] {
-  return items.map((item) => ({
-    key: item.id,
-    role: 'user',
-    authorName: item.authorName,
-    content: resolveSeminarHighlightBodyText(item.text, liveMessageText(item.messageId)),
-    createdAt: item.messageAt || item.createdAt,
-    highlighted: true,
-  }))
+  return items
+    .map((item) => {
+      const raw = resolveSeminarHighlightBodyText(item.text, liveMessageContent(item.messageId))
+      const formatted = formatSeminarShareLine(raw, t, { sessionId: props.sessionId })
+      return {
+        key: item.id,
+        role: 'user' as const,
+        authorName: item.authorName,
+        content: formatted.content,
+        badge: formatted.badge,
+        kind: formatted.kind,
+        libraryDiagramId:
+          formatted.libraryDiagramId || parseMindmateDiagramLibraryId(raw) || undefined,
+        createdAt: item.messageAt || item.createdAt,
+        highlighted: true,
+      }
+    })
+    .filter((line) => line.content.trim().length > 0)
 }
 
 function shareHighlights(items: SeminarHighlight[]): void {
@@ -599,6 +619,7 @@ onUnmounted(() => {
       :title="t('mindmate.highlights.title')"
       :lines="shareLines"
       :member-count="members.length"
+      heading-key="mindmate.shareSheet.heading"
       @close="shareOpen = false"
     />
   </aside>

@@ -11,7 +11,7 @@ See also [`alembic/README.md`](../alembic/README.md) for migration roles and ope
 | Role | Global tabs (users, orgs, stats, billing) | Invite tab | School dashboard |
 |------|---------------------------------------------|------------|------------------|
 | **superadmin** | Full read/write; RLS `panel_global_read=1` | Full | Full |
-| **platform_bd** | Read-only global; RLS `panel_global_read=1` | Invited orgs + legacy NULL `invited_by_user_id` | Read (data center) |
+| **platform_bd** | Read-only global; RLS `panel_global_read=1` | All schools | Read any school |
 | **expert** | Organizations tab: invited orgs only (no legacy); other global tabs Denied (403) | Invited orgs only (no legacy) | Denied |
 | **regional_expert** | Users and organizations: bound schools, read-only; RLS `readable_org_ids` = bound ∪ invited | Bound schools ∪ invited schools; invitation codes visible | Bound schools only; invitation codes visible for bound schools |
 | **school_admin** | Denied (403) | Denied | Own org only; RLS `readable_org_ids=<org>` |
@@ -22,7 +22,7 @@ See also [`alembic/README.md`](../alembic/README.md) for migration roles and ope
 |--------|---------|--------|
 | `true()` / no filter | Superadmin global lists | All rows (RLS still applies) |
 | `panel_org_table_filter` | `GET /admin/organizations` | Global cap → all orgs; expert → invited-only |
-| `invite_org_filter` | `GET /admin/invites/organizations` | BD: invited + legacy; expert: invited only; regional expert: bound ∪ invited |
+| `invite_org_filter` | `GET /admin/invites/organizations` | BD / superadmin: all schools; expert: invited only; regional expert: bound ∪ invited |
 | `org_filter` | Token stats with org scope | Org ID subquery for invited-org roles |
 | IDOR guards | Detail/mutation routes | `assert_panel_org_readable`, `assert_resource_org_in_scope` |
 
@@ -43,10 +43,11 @@ Built by [`admin_scope_to_session_vars()`](../utils/db/rls_admin_scope.py) and a
 
 **Order note:** `CAP_SCOPE_GLOBAL` is evaluated before invited-org mapping so platform_bd gets `panel_global_read`, not only `readable_org_ids`.
 
-## 3. Platform BD dual scope
+## 3. Teaching researcher global school scope
 
-- **Global tabs:** `scope.global` → RLS `panel_global_read=1`; application lists do not restrict by invited orgs.
-- **Invite tab:** `invite_org_filter` uses `panel_readable_org_condition` (invited orgs + legacy NULL for BD, invited-only for expert).
+- **Global tabs, invite tab, and school dashboard:** `scope.global` → RLS `panel_global_read=1`; application lists and IDOR guards do not restrict by invited orgs.
+- **Expert invite tab:** invited schools only.
+- **Regional expert invite tab:** bound schools plus schools this account invited.
 
 ## 3a. Regional expert bound-school scope
 
@@ -104,7 +105,7 @@ pytest tests/db/test_rls_explain_hot_paths.py -q
 
 **Manual smoke:**
 
-- Log in as **platform_bd** → data center user/org counts match superadmin (read-only).
+- Log in as **platform_bd** → data center, 组织管理, 邀请用户, and school dashboard list every school; counts match superadmin (read-only except invite writes).
 - Log in as **expert** → **组织管理** lists only created orgs; create school works; global stats 403.
 - **Expert creates org** → refresh succeeds after commit (panel GUC persists).
 

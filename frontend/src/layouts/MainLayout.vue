@@ -11,6 +11,7 @@ import { Lock } from '@lucide/vue'
 import { AppSidebar } from '@/components/sidebar'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { preloadMarkdownRendererForRoute } from '@/composables/core/useMarkdown'
+import { useCanvasSidebar } from '@/composables/sidebar/useCanvasSidebar'
 import { useTrainingBuilderSidebar } from '@/composables/training/useTrainingBuilderSidebar'
 import { useAuthStore } from '@/stores/auth'
 import { isTeacherOffline } from '@/teacher/runtime'
@@ -32,6 +33,7 @@ const authStore = useAuthStore()
 const { canViewSettingsSubtab } = useAdminAccess()
 
 useTrainingBuilderSidebar()
+useCanvasSidebar()
 
 const isGuest = computed(() => !authStore.isAuthenticated)
 
@@ -47,10 +49,14 @@ const shouldBlurGuestMain = computed(() => isGuest.value && route.name !== 'Cert
 
 /**
  * Overlay ICP when it would steal chat/canvas viewport:
- * MindGraph landing sheen, and MindMate full-page (composer already has bottom inset).
+ * MindGraph landing sheen, MindMate full-page (composer already has bottom inset),
+ * and the diagram canvas (status bar already sits on the bottom edge).
  */
 const overlayIcpOnLanding = computed(
-  () => route.path.startsWith('/mindgraph') || route.path.startsWith('/mindmate')
+  () =>
+    route.path.startsWith('/mindgraph') ||
+    route.path.startsWith('/mindmate') ||
+    route.path === '/canvas'
 )
 
 /** Course builder uses the full canvas; the filing number stays on other pages. */

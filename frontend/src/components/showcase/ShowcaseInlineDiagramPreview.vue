@@ -156,6 +156,7 @@ defineExpose({ captureThumbnail })
           :hand-tool-active="props.browse !== true"
           :presentation-hand-pan-mode="props.browse !== true"
         />
+        <slot name="chrome" />
       </DiagramSessionProvider>
       <div
         v-if="!isReady && !hasError"

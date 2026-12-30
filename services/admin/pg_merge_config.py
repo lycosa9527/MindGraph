@@ -167,6 +167,11 @@ TABLE_MERGE_CONFIG: Dict[str, Dict[str, Any]] = {
         "pk_type": "uuid",
         "fk_remaps": {"user_id": "users", "diagram_id": "diagrams"},
     },
+    "library_teaching_designs": {
+        "order": 4,
+        "pk_type": "uuid",
+        "fk_remaps": {"user_id": "users"},
+    },
     "mindmate_folders": {
         "order": 2,
         "pk_type": "uuid",

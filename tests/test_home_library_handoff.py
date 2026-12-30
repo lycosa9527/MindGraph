@@ -7,8 +7,10 @@ import pytest
 from models.domain.auth import User
 from services.diagram.home_library_handoff import (
     HomeLibraryHandoffHold,
+    apply_dify_history_home_handoffs,
     apply_home_library_handoff,
     embed_home_library_handoff,
+    strip_home_library_handoff,
     take_home_library_handoff,
     user_id_from_dify_key,
 )
@@ -94,6 +96,10 @@ async def test_apply_saves_for_the_carried_user() -> None:
             "services.diagram.home_library_handoff.store_generation_preview_outcome",
             new=AsyncMock(return_value=True),
         ) as stored,
+        patch(
+            "services.diagram.home_library_handoff.get_generation_preview_outcome",
+            new=AsyncMock(return_value=None),
+        ),
     ):
         result = await apply_home_library_handoff(embedded, _user(7, 3))
     save.assert_awaited_once()
@@ -123,10 +129,16 @@ async def test_apply_refuses_a_different_user() -> None:
         title="中国",
         language="zh",
     )
-    with patch(
-        "services.diagram.home_library_handoff.try_save_diagram_to_library",
-        new=AsyncMock(return_value="11111111-1111-1111-1111-111111111111"),
-    ) as save:
+    with (
+        patch(
+            "services.diagram.home_library_handoff.try_save_diagram_to_library",
+            new=AsyncMock(return_value="11111111-1111-1111-1111-111111111111"),
+        ) as save,
+        patch(
+            "services.diagram.home_library_handoff.get_generation_preview_outcome",
+            new=AsyncMock(return_value=None),
+        ),
+    ):
         result = await apply_home_library_handoff(embedded, _user(8, 3))
     save.assert_not_awaited()
     assert "MG_HOME_SAVE:" not in result
@@ -154,6 +166,10 @@ async def test_apply_seminar_saves_for_the_asker() -> None:
             "services.diagram.home_library_handoff.store_generation_preview_outcome",
             new=AsyncMock(return_value=True),
         ),
+        patch(
+            "services.diagram.home_library_handoff.get_generation_preview_outcome",
+            new=AsyncMock(return_value=None),
+        ),
     ):
         result = await apply_home_library_handoff(
             embedded,
@@ -178,7 +194,11 @@ async def test_apply_without_user_strips_the_block() -> None:
         title="中国",
         language="zh",
     )
-    result = await apply_home_library_handoff(embedded, None)
+    with patch(
+        "services.diagram.home_library_handoff.get_generation_preview_outcome",
+        new=AsyncMock(return_value=None),
+    ):
+        result = await apply_home_library_handoff(embedded, None)
     assert "MG_HOME_SAVE:" not in result
     assert _URL in result
 
@@ -210,3 +230,78 @@ async def test_apply_drops_a_dangling_block() -> None:
     result = await apply_home_library_handoff(dangling, _user(1, 1))
     assert result == preview
     assert "MG_HOME_SAVE:" not in result
+
+
+def test_strip_hides_complete_and_dangling_blocks() -> None:
+    """Visible reply text never keeps the base64 handoff payload."""
+    preview = f"![]({_URL})"
+    embedded = embed_home_library_handoff(
+        preview,
+        dify_user_key="bayi_mg_user_1",
+        spec=_SPEC,
+        diagram_type="circle_map",
+        title="中国",
+        language="zh",
+    )
+    assert strip_home_library_handoff(embedded) == preview
+    assert strip_home_library_handoff(f"{preview}\nMG_HOME_SAVE:aaaa") == preview
+
+
+@pytest.mark.asyncio
+async def test_apply_reuses_an_already_saved_preview() -> None:
+    """Reloading history must not file the same preview twice."""
+    preview = f"![]({_URL})"
+    embedded = embed_home_library_handoff(
+        preview,
+        dify_user_key="bayi_mg_user_7",
+        spec=_SPEC,
+        diagram_type="circle_map",
+        title="中国",
+        language="zh",
+    )
+    with (
+        patch(
+            "services.diagram.home_library_handoff.try_save_diagram_to_library",
+            new=AsyncMock(return_value="99999999-9999-9999-9999-999999999999"),
+        ) as save,
+        patch(
+            "services.diagram.home_library_handoff.get_generation_preview_outcome",
+            new=AsyncMock(return_value={"diagram_id": "11111111-1111-1111-1111-111111111111"}),
+        ),
+    ):
+        result = await apply_home_library_handoff(embedded, _user(7, 3))
+    save.assert_not_awaited()
+    assert "![mg:11111111-1111-1111-1111-111111111111]" in result
+    assert "MG_HOME_SAVE:" not in result
+
+
+@pytest.mark.asyncio
+async def test_history_rows_drop_the_handoff_block() -> None:
+    """Conversation reload shows the diagram, not the stored spec payload."""
+    preview = f"![]({_URL})"
+    embedded = embed_home_library_handoff(
+        preview,
+        dify_user_key="bayi_mg_user_7",
+        spec=_SPEC,
+        diagram_type="circle_map",
+        title="中国",
+        language="zh",
+    )
+    rows = [{"query": "画导图", "answer": embedded}]
+    with (
+        patch(
+            "services.diagram.home_library_handoff.try_save_diagram_to_library",
+            new=AsyncMock(return_value="11111111-1111-1111-1111-111111111111"),
+        ),
+        patch(
+            "services.diagram.home_library_handoff.store_generation_preview_outcome",
+            new=AsyncMock(return_value=True),
+        ),
+        patch(
+            "services.diagram.home_library_handoff.get_generation_preview_outcome",
+            new=AsyncMock(return_value=None),
+        ),
+    ):
+        await apply_dify_history_home_handoffs(rows, _user(7, 3))
+    assert "MG_HOME_SAVE:" not in rows[0]["answer"]
+    assert "![mg:11111111-1111-1111-1111-111111111111]" in rows[0]["answer"]

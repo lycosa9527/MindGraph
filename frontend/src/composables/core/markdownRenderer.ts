@@ -17,6 +17,8 @@ import {
   installMarkdownLinkSanitizeHook,
   markdownKatexDomPurifyConfig,
 } from '@/composables/core/markdownKatexSanitize'
+import { stripHomeLibraryHandoff } from '@/utils/mindmateHomeLibraryHandoff'
+import { stripTeachingDesignFlags } from '@/utils/mindmateTeachingDesignFlag'
 
 type MarkdownItInstance = InstanceType<typeof MarkdownIt>
 
@@ -71,7 +73,7 @@ md.use(markdownItWorkshopFences)
 
 export function renderRichMarkdownHtmlImpl(content: string): string {
   const prepared = normalizeKatexDelimitersForMarkdownIt(
-    replaceMathLivePlaceholdersForKatex(content)
+    replaceMathLivePlaceholdersForKatex(stripHomeLibraryHandoff(stripTeachingDesignFlags(content)))
   )
   const raw = md.render(prepared)
   installMarkdownLinkSanitizeHook()

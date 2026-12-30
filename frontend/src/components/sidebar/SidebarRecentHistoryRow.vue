@@ -9,6 +9,7 @@ import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus'
 
 import {
   Edit3,
+  FolderMinus,
   FolderPlus,
   LogOut,
   MoreHorizontal,
@@ -39,8 +40,10 @@ const props = defineProps<{
   recipient: boolean
   seminarLive: boolean
   seminarOwned: boolean
+  seminarInLibrary: boolean
   unreadCount: number
   canSaveToLibrary: boolean
+  canRemoveFromLibrary: boolean
 }>()
 
 const emit = defineEmits<{
@@ -178,7 +181,10 @@ function onMenuCommand(command: string): void {
             </ElDropdownItem>
           </template>
           <template v-else>
-            <ElDropdownItem command="pin">
+            <ElDropdownItem
+              v-if="props.item.kind !== 'seminar' || props.seminarInLibrary"
+              command="pin"
+            >
               <Pin
                 :size="14"
                 class="sidebar-recent-menu-icon"
@@ -208,6 +214,16 @@ function onMenuCommand(command: string): void {
                 class="sidebar-recent-menu-icon"
               />
               <I18nText k="sidebar.actions.share" />
+            </ElDropdownItem>
+            <ElDropdownItem
+              v-if="props.canRemoveFromLibrary"
+              command="remove-library"
+            >
+              <FolderMinus
+                :size="14"
+                class="sidebar-recent-menu-icon"
+              />
+              <I18nText k="sidebar.actions.removeFromWorksLibrary" />
             </ElDropdownItem>
             <ElDropdownItem
               v-if="props.item.kind === 'diagram' && props.collabLive"

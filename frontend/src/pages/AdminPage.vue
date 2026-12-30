@@ -5,25 +5,18 @@
 import { computed, defineAsyncComponent, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { storeToRefs } from 'pinia'
-
-import { Plus } from '@element-plus/icons-vue'
-
+import AdminDataCenterViewTabs from '@/components/admin/AdminDataCenterViewTabs.vue'
 import AdminFeaturesHeaderToolbar from '@/components/admin/AdminFeaturesHeaderToolbar.vue'
 import AdminMindMateExportHeaderToolbar from '@/components/admin/AdminMindMateExportHeaderToolbar.vue'
 import AdminRolesHeaderToolbar from '@/components/admin/AdminRolesHeaderToolbar.vue'
+import AdminSchoolDashboardFilterBar from '@/components/admin/AdminSchoolDashboardFilterBar.vue'
 import AdminTeachingDesignHeaderToolbar from '@/components/admin/AdminTeachingDesignHeaderToolbar.vue'
 import I18nText from '@/components/common/I18nText.vue'
-import SchoolDashboardOrgPicker from '@/components/school/SchoolDashboardOrgPicker.vue'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
-import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
 import { useAdminHeaderBreadcrumb } from '@/composables/admin/useAdminHeaderBreadcrumb'
 import { useAdminPanelTabs } from '@/composables/admin/useAdminPanelTabs'
 import { useAdminRouteSync } from '@/composables/admin/useAdminRouteSync'
-import { useAdminPanelStore } from '@/stores/adminPanel'
-import { useAuthStore } from '@/stores/auth'
 import { isAdminPublicDashboardRoute } from '@/utils/publicDashboardRoute'
-import { isSchoolDashboardGraphTab } from '@/utils/schoolDashboardGraphTab'
 
 /** Each tab is its own chunk, so the shell does not ship ECharts, the editor, or KaTeX. */
 const AdminDataCenterTab = defineAsyncComponent(
@@ -51,59 +44,22 @@ const AdminSystemSettingsTab = defineAsyncComponent(
 const AdminThinkingCoinManageTab = defineAsyncComponent(
   () => import('@/components/admin/AdminThinkingCoinManageTab.vue')
 )
-const AdminSchoolDashboardGraphExportToolbar = defineAsyncComponent(
-  () => import('@/components/admin/AdminSchoolDashboardGraphExportToolbar.vue')
+const AdminOrgCoopMapHeaderButton = defineAsyncComponent(
+  () => import('@/components/admin/AdminOrgCoopMapHeaderButton.vue')
 )
-
+const AdminSchoolAddMemberHeaderButton = defineAsyncComponent(
+  () => import('@/components/admin/AdminSchoolAddMemberHeaderButton.vue')
+)
 const route = useRoute()
-const { can, canEditTab, isTabReadOnly, loadCapabilities, isReadOnly, canViewSettingsSubtab } =
-  useAdminAccess()
+const { can, canEditTab, isTabReadOnly, loadCapabilities, canViewSettingsSubtab } = useAdminAccess()
 const { tabs } = useAdminPanelTabs({ loadOnMount: false })
 const { activeTab } = useAdminRouteSync({ tabs })
-const adminPanel = useAdminPanelStore()
-const authStore = useAuthStore()
-const { selectedOrgId, schoolDashboardTab } = storeToRefs(adminPanel)
-const { emit: emitAdminEvent } = useAdminEventBus('AdminPage')
-
-const hasGlobalScope = computed(() => can('scope.global'))
 
 const headerBreadcrumb = useAdminHeaderBreadcrumb({
   activeTab,
   route,
   tabs,
-  hasGlobalScope,
 })
-
-const showSchoolDashboardPicker = computed(() => {
-  if (activeTab.value !== 'data_center') {
-    return false
-  }
-  if (!(can('scope.global') || can('scope.bound_orgs'))) {
-    return false
-  }
-  if (route.query.view === 'school_dashboard') {
-    return true
-  }
-  return can('scope.bound_orgs') && !can('scope.global')
-})
-
-const showSchoolAddMemberButton = computed(
-  () =>
-    activeTab.value === 'data_center' &&
-    route.query.view === 'school_dashboard' &&
-    selectedOrgId.value != null &&
-    !isReadOnly.value &&
-    (can('tab.users.edit') ||
-      (can('scope.org') && (can('tab.school_dashboard.view') || can('tab.data_center.view'))))
-)
-
-const showSchoolGraphExportButton = computed(
-  () =>
-    authStore.isSuperAdmin &&
-    activeTab.value === 'data_center' &&
-    route.query.view === 'school_dashboard' &&
-    isSchoolDashboardGraphTab(schoolDashboardTab.value)
-)
 
 const showFeaturesApplyButton = computed(
   () =>
@@ -128,17 +84,16 @@ const showMindMateExportHeaderToolbar = computed(
 
 const showTabReadOnlyBadge = computed(() => isTabReadOnly(activeTab.value))
 
+const showDataCenterHeaderTabs = computed(() => activeTab.value === 'data_center')
+
+const showOrgCoopMapHeaderButton = computed(
+  () => activeTab.value === 'data_center' && can('scope.global')
+)
+
 /** Super-admin national map dashboard: full-bleed, no admin chrome. */
 const isPublicDashboardFullscreen = computed(
   () => isAdminPublicDashboardRoute(route) && canViewSettingsSubtab('public_dashboard')
 )
-
-function onHeaderAddSchoolMember(): void {
-  emitAdminEvent('admin:toolbar_action', {
-    action: 'open_add_school_member',
-    tab: 'data_center',
-  })
-}
 
 onMounted(async () => {
   await loadCapabilities()
@@ -154,70 +109,58 @@ onMounted(async () => {
       v-if="!isPublicDashboardFullscreen"
       class="admin-header min-h-16 px-4 py-2 flex items-center justify-between gap-3 shrink-0"
     >
-      <nav
-        aria-label="breadcrumb"
-        class="admin-breadcrumb flex-1 text-sm min-w-0"
-      >
-        <template
-          v-for="(segment, index) in headerBreadcrumb"
-          :key="index"
+      <div class="admin-header-lead">
+        <nav
+          aria-label="breadcrumb"
+          class="admin-breadcrumb text-sm min-w-0"
         >
-          <span
-            v-if="index > 0"
-            class="admin-breadcrumb-sep"
-            aria-hidden="true"
+          <template
+            v-for="(segment, index) in headerBreadcrumb"
+            :key="index"
           >
-            /
-          </span>
+            <span
+              v-if="index > 0"
+              class="admin-breadcrumb-sep"
+              aria-hidden="true"
+            >
+              /
+            </span>
+            <span
+              class="admin-breadcrumb-segment"
+              :class="
+                index === headerBreadcrumb.length - 1
+                  ? 'admin-breadcrumb-current font-semibold'
+                  : 'admin-breadcrumb-parent'
+              "
+            >
+              <I18nText
+                v-if="segment.labelKey"
+                :k="segment.labelKey"
+                dense
+              />
+              <template v-else>{{ segment.label }}</template>
+            </span>
+          </template>
           <span
-            class="admin-breadcrumb-segment"
-            :class="
-              index === headerBreadcrumb.length - 1
-                ? 'admin-breadcrumb-current font-semibold'
-                : 'admin-breadcrumb-parent'
-            "
+            v-if="showTabReadOnlyBadge"
+            class="text-[#8a9ab5] font-normal ml-2"
           >
-            <I18nText
-              v-if="segment.labelKey"
-              :k="segment.labelKey"
+            (<I18nText
+              k="admin.readOnly"
               dense
-            />
-            <template v-else>{{ segment.label }}</template>
+            />)
           </span>
-        </template>
-        <span
-          v-if="showTabReadOnlyBadge"
-          class="text-[#8a9ab5] font-normal ml-2"
-        >
-          (<I18nText
-            k="admin.readOnly"
-            dense
-          />)
-        </span>
-      </nav>
-      <div class="admin-header-actions flex flex-1 items-center justify-end gap-3 min-w-0">
+        </nav>
+        <AdminDataCenterViewTabs v-if="showDataCenterHeaderTabs" />
+        <AdminSchoolDashboardFilterBar v-if="showDataCenterHeaderTabs" />
+      </div>
+      <div class="admin-header-actions flex items-center justify-end gap-3 min-w-0">
         <AdminFeaturesHeaderToolbar v-if="showFeaturesApplyButton" />
         <AdminRolesHeaderToolbar v-if="showRolesHeaderToolbar" />
         <AdminTeachingDesignHeaderToolbar v-if="showTeachingDesignHeaderToolbar" />
         <AdminMindMateExportHeaderToolbar v-if="showMindMateExportHeaderToolbar" />
-        <SchoolDashboardOrgPicker
-          v-if="showSchoolDashboardPicker"
-          compact
-        />
-        <el-button
-          v-if="showSchoolAddMemberButton"
-          type="primary"
-          size="small"
-          class="admin-add-member-btn shrink-0"
-          @click="onHeaderAddSchoolMember"
-        >
-          <el-icon class="mr-1"><Plus /></el-icon>
-          <I18nText
-            k="admin.schoolAddMemberButton"
-            dense
-          />
-        </el-button>
-        <AdminSchoolDashboardGraphExportToolbar v-if="showSchoolGraphExportButton" />
+        <AdminSchoolAddMemberHeaderButton v-if="showDataCenterHeaderTabs" />
+        <AdminOrgCoopMapHeaderButton v-if="showOrgCoopMapHeaderButton" />
       </div>
     </div>
 
@@ -261,6 +204,14 @@ onMounted(async () => {
 .admin-header {
   background: var(--swiss-surface, #fff);
   box-shadow: var(--swiss-header-shadow, 0 2px 8px rgb(38 89 178 / 0.08));
+}
+
+.admin-header-lead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  flex: 1;
 }
 
 :global(html.dark) .admin-header {
@@ -343,21 +294,6 @@ onMounted(async () => {
   --el-button-active-bg-color: #eaf2fe;
   --el-button-active-border-color: #1b6be3;
   --el-button-text-color: #2c4467;
-  font-weight: 500;
-  border-radius: 6px;
-}
-
-.admin-add-member-btn {
-  --el-button-bg-color: #247aeb;
-  --el-button-border-color: #247aeb;
-  --el-button-text-color: #ffffff;
-  --el-button-hover-bg-color: #1b6be3;
-  --el-button-hover-border-color: #1b6be3;
-  --el-button-hover-text-color: #ffffff;
-  --el-button-active-bg-color: #1b6be3;
-  --el-button-active-border-color: #1b6be3;
-  background: linear-gradient(90deg, #247aeb 0%, #47adfa 100%);
-  box-shadow: 0 4px 10px rgb(38 115 217 / 0.25);
   font-weight: 500;
   border-radius: 6px;
 }

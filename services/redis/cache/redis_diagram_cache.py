@@ -522,6 +522,35 @@ class RedisDiagramCache:
         await self.invalidate_diagram(user_id, diagram_id)
         return saved_at.isoformat(), None
 
+    async def remove_diagram_from_library(self, user_id: int, diagram_id: str) -> Tuple[bool, Optional[str]]:
+        """Drop My library membership. The saved diagram stays in recent records."""
+        try:
+            async with user_rls_session(user_id) as db:
+                try:
+                    stmt = (
+                        sa_update(Diagram)
+                        .where(
+                            Diagram.id == diagram_id,
+                            Diagram.user_id == user_id,
+                            Diagram.is_deleted.is_(False),
+                        )
+                        .values(library_saved_at=None, folder_id=None)
+                    )
+                    result = await db.execute(stmt)
+                    if result_rowcount(result) == 0:
+                        return False, "Diagram not found"
+                    await db.commit()
+                except DATABASE_ERRORS as exc:
+                    await db.rollback()
+                    logger.error("[DiagramCache] Database library remove failed: %s", exc)
+                    return False, "Failed to remove diagram from library"
+        except DATABASE_ERRORS as exc:
+            logger.error("[DiagramCache] Library remove connection failed: %s", exc)
+            return False, "Database error"
+
+        await self.invalidate_diagram(user_id, diagram_id)
+        return True, None
+
     async def move_diagram_to_folder(
         self,
         user_id: int,

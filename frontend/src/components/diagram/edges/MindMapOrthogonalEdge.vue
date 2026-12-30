@@ -301,11 +301,19 @@ const underlineBarStyle = computed(() => ({
 <template>
   <path
     v-if="drawsBusSpine"
+    class="mindmap-orthogonal-edge-hit"
+    :d="path.edgePath"
+    fill="none"
+    pointer-events="stroke"
+  />
+  <path
+    v-if="drawsBusSpine"
     :id="id"
     class="vue-flow__edge-path mindmap-orthogonal-edge"
     :d="path.edgePath"
     fill="none"
     :style="edgeStyle"
+    pointer-events="none"
   />
   <path
     v-if="underlineBar"
@@ -320,5 +328,13 @@ const underlineBarStyle = computed(() => ({
 .mindmap-orthogonal-edge,
 .mindmap-underline-bar {
   fill: none;
+}
+
+.mindmap-orthogonal-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 </style>

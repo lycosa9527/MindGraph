@@ -35,6 +35,7 @@ import { resolveDiagramTitleForSave } from '@/utils/diagramTitleForSave'
 import { mindMapLiveSpecExtrasFingerprint } from '@/utils/mindMapLiveSpecExtras'
 
 import { useLanguage } from '../core/useLanguage'
+import { shouldSyncSavedDiagramIdIntoCanvasQuery } from './canvasAutosaveRouteSync'
 import { publishCanvasSessionDirty } from './canvasSessionDirty'
 import { saveFlushReasonForSkippedAutoSave } from './diagramAutoSaveSkip'
 import { canPerformDiagramSave, shouldAutoSaveAfterLlmModelCompleted } from './diagramSaveFeedback'
@@ -388,8 +389,7 @@ export function useDiagramAutoSave(options: UseDiagramAutoSaveOptions = {}) {
           })
           if ((result.action === 'saved' || result.action === 'updated') && result.diagramId) {
             const canvasPath = canvasEditorPathForRoute(route.path)
-            const currentId = route.query.diagramId
-            if (String(currentId ?? '') !== String(result.diagramId)) {
+            if (shouldSyncSavedDiagramIdIntoCanvasQuery(route.query.diagramId, result.diagramId)) {
               const nextQuery: LocationQuery = { ...route.query, diagramId: result.diagramId }
               delete nextQuery.diagram_id
               router.replace({ path: canvasPath, query: nextQuery })

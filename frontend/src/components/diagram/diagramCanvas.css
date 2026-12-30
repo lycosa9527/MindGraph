@@ -53,6 +53,12 @@
   cursor: grab;
 }
 
+/* V2 mind-map edges stay unselectable, but Vue Flow then marks them inactive
+   and drops pointer hits. Restore hover so a branch can show the collapse minus. */
+.diagram-canvas.mind-map-canvas .vue-flow__edge.inactive {
+  pointer-events: visibleStroke;
+}
+
 .diagram-canvas.diagram-canvas--hand-tool .vue-flow__pane.dragging .vue-flow__node,
 .diagram-canvas.diagram-canvas--hand-tool .vue-flow__pane.dragging .vue-flow__edge {
   cursor: grabbing;

@@ -10,8 +10,10 @@ import { useRouter } from 'vue-router'
 import { ElButton, ElDialog, ElPopover } from 'element-plus'
 
 import { ArrowLeft, Loader2 } from '@lucide/vue'
+import UserGroup from 'kubai-icons-vue/line/icons/user-group'
 
 import I18nText from '@/components/common/I18nText.vue'
+import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import MindmateSeminarBriefForm from '@/components/mindmate/MindmateSeminarBriefForm.vue'
 import MindmateSeminarStartPicker from '@/components/mindmate/MindmateSeminarStartPicker.vue'
 import { useLanguage, useNotifications } from '@/composables'
@@ -313,13 +315,23 @@ defineExpose({
 
 <template>
   <template v-if="inConversation">
-    <ElButton
-      type="default"
-      class="join-workshop-btn join-workshop-btn--label"
-      @click="briefDialogOpen = true"
+    <I18nTooltip
+      k="mindmate.collabLaunchTooltip"
+      placement="bottom"
     >
-      <I18nText k="mindmate.collabLaunchTooltip" />
-    </ElButton>
+      <button
+        type="button"
+        class="join-workshop-btn join-workshop-btn--icon"
+        :aria-label="t('mindmate.collabLaunchTooltip')"
+        @click="briefDialogOpen = true"
+      >
+        <UserGroup
+          class="join-workshop-btn__icon"
+          :size="20"
+          trigger="parent"
+        />
+      </button>
+    </I18nTooltip>
     <ElDialog
       v-model="briefDialogOpen"
       append-to-body
@@ -452,21 +464,39 @@ defineExpose({
 </template>
 
 <style scoped>
-.join-workshop-btn.join-workshop-btn--label {
-  --el-button-bg-color: #ede9fe;
-  --el-button-border-color: #c4b5fd;
-  --el-button-hover-bg-color: #ddd6fe;
-  --el-button-hover-border-color: #a78bfa;
-  --el-button-hover-text-color: #4c1d95;
-  --el-button-active-bg-color: #c4b5fd;
-  --el-button-text-color: #5b21b6;
-  height: auto;
-  min-height: 32px;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  font-size: 13px;
-  font-weight: 500;
-  background: #ede9fe;
+.join-workshop-btn.join-workshop-btn--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #6d5efc;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.join-workshop-btn.join-workshop-btn--icon:hover {
+  color: #5b4eeb;
+  background: #f5f3ff;
+}
+
+.join-workshop-btn__icon {
+  display: block;
+  overflow: visible;
+  color: inherit;
+}
+
+.dark .join-workshop-btn.join-workshop-btn--icon {
+  color: #c4b5fd;
+}
+
+.dark .join-workshop-btn.join-workshop-btn--icon:hover {
+  color: #ede9fe;
+  background: #4c1d95;
 }
 
 .collab-trigger-wrap--hidden {

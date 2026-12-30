@@ -3,6 +3,7 @@
 from services.auth.expert_school_binding import (
     binding_user_ids_to_add,
     binding_user_ids_to_remove,
+    bound_account_display_name,
     creator_should_auto_bind,
 )
 
@@ -28,3 +29,10 @@ def test_expert_created_orgs_auto_bind() -> None:
     assert not creator_should_auto_bind("teacher")
     assert not creator_should_auto_bind("superadmin")
     assert not creator_should_auto_bind(None)
+
+
+def test_bound_account_display_name_falls_back_to_phone_then_id() -> None:
+    """Org list labels stay visible when a bound expert has no display name."""
+    assert bound_account_display_name("  李老师  ", "13800000001", 9) == "李老师"
+    assert bound_account_display_name("  ", "13800000001", 9) == "13800000001"
+    assert bound_account_display_name(None, None, 9) == "9"

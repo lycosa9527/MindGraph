@@ -104,6 +104,7 @@ _FOLDER_TABLES = (
     "library_conversation_backfills",
     "library_course_resources",
     "library_learning_sheets",
+    "library_teaching_designs",
     "mindmate_folders",
     "mindmate_conversation_folders",
     "user_library_demos",

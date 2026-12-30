@@ -10,6 +10,7 @@ import { ElButton, ElDropdown, ElDropdownItem, ElDropdownMenu, ElMessageBox } fr
 import { ChevronDown, ExternalLink, FileText, MoreHorizontal, Quote, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
+import MindmateSeminarSummaryCard from '@/components/mindmate/MindmateSeminarSummaryCard.vue'
 import ShowcaseInlineDiagramPreview from '@/components/showcase/ShowcaseInlineDiagramPreview.vue'
 import { useLanguage, useNotifications } from '@/composables'
 import {
@@ -29,6 +30,7 @@ import {
 } from '@/composables/mindmate/mindmateSeminarChrome'
 import type { MindmateSeminarMessage } from '@/composables/mindmate/useMindmateSeminar'
 import { useAuthStore, useSavedDiagramsStore } from '@/stores'
+import { formatInBeijing } from '@/utils/beijingClock'
 import {
   type SeminarDiagramArtifact,
   type SeminarDocumentArtifact,
@@ -39,6 +41,7 @@ import {
   seminarDiagramCanvasId,
   seminarDiagramSaveTarget,
 } from '@/utils/mindmateSeminarArtifacts'
+import { type SeminarSummaryCardModel, emptySeminarSummary } from '@/utils/mindmateSeminarCards'
 import {
   collabDiagramSaveFailureKey,
   peekSharedCanvasDiagramPreview,
@@ -50,11 +53,16 @@ import {
   deleteSeminarBackgroundFile,
   pinSeminarBackgroundFile,
   promptSeminarBackgroundRename,
+  readSeminarFaceChatText,
   rememberSeminarBackgroundFile,
   renameSeminarBackgroundFile,
   seminarFileFailureMessage,
 } from '@/utils/mindmateSeminarFolder'
-import { isSeminarFaceChatFile } from '@/utils/seminarFaceChatDocument'
+import {
+  faceChatRecordName,
+  faceChatSummaryText,
+  isSeminarFaceChatFile,
+} from '@/utils/seminarFaceChatDocument'
 
 const props = withDefaults(
   defineProps<{
@@ -128,16 +136,50 @@ const documents = computed(() => {
   return mergeSeminarDocumentArtifacts(archived, extras)
 })
 
-const transcripts = computed(() =>
-  seminarServerArtifacts.value
-    .filter((file) => isSeminarFaceChatFile(file))
-    .map((file) => ({
-      id: `face:${file.id}`,
-      title: file.filename,
-      url: '',
-      messageId: file.sourceMessageId,
-      backgroundFileId: file.id,
-    }))
+const transcriptFiles = computed(() =>
+  seminarServerArtifacts.value.filter((file) => isSeminarFaceChatFile(file))
+)
+const transcriptCards = ref<SeminarSummaryCardModel[]>([])
+
+function artifactCard(file: SeminarBackgroundFile, markdown = ''): SeminarSummaryCardModel {
+  const model = emptySeminarSummary(t('mindmate.faceChat.scope'))
+  model.topic = faceChatRecordName(file.filename, t('mindmate.faceChat.notesTitle'))
+  model.fileId = file.id
+  model.startedAt = file.createdAt
+  model.timeRange = formatInBeijing(file.createdAt, undefined, {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  })
+  model.body = faceChatSummaryText(markdown)
+  model.structured = false
+  model.author = file.uploaderName
+  return model
+}
+
+watch(
+  transcriptFiles,
+  (files) => {
+    transcriptCards.value = files.map((file) => artifactCard(file))
+    const sessionId = props.sessionId.trim()
+    if (!sessionId) return
+    void Promise.all(
+      files.map(async (file) => {
+        try {
+          const markdown = await readSeminarFaceChatText(sessionId, file.id)
+          return artifactCard(file, markdown)
+        } catch {
+          return artifactCard(file)
+        }
+      })
+    ).then((cards) => {
+      transcriptCards.value = cards
+    })
+  },
+  { immediate: true }
 )
 
 function diagramLabel(label: string): string {
@@ -618,49 +660,22 @@ async function saveDiagram(item: SeminarDiagramArtifact): Promise<void> {
         />
       </button>
       <p
-        v-if="openSections.transcripts && transcripts.length === 0"
+        v-if="openSections.transcripts && transcriptCards.length === 0"
         class="mm-artifact-side__empty"
       >
         <I18nText k="mindmate.artifacts.emptyTranscripts" />
       </p>
-      <ul
+      <div
         v-else-if="openSections.transcripts"
-        class="mm-artifact-side__list"
+        class="mm-artifact-side__cards"
       >
-        <li
-          v-for="doc in transcripts"
-          :key="doc.id"
-          class="mm-artifact-side__file-row"
-        >
-          <button
-            type="button"
-            class="mm-artifact-side__file"
-            @click="openDocument(doc)"
-          >
-            <FileText
-              :size="15"
-              class="mm-artifact-side__file-icon"
-              aria-hidden="true"
-            />
-            <span class="mm-artifact-side__file-meta">
-              <span class="mm-artifact-side__name">{{ doc.title }}</span>
-            </span>
-          </button>
-          <button
-            v-if="doc.backgroundFileId && !seminarSpectator"
-            type="button"
-            class="mm-artifact-side__cite"
-            :aria-label="t('mindmate.docViewer.cite')"
-            :title="t('mindmate.docViewer.cite')"
-            @click="citeDocument(doc)"
-          >
-            <Quote
-              :size="15"
-              aria-hidden="true"
-            />
-          </button>
-        </li>
-      </ul>
+        <MindmateSeminarSummaryCard
+          v-for="card in transcriptCards"
+          :key="card.fileId"
+          :model="card"
+          :session-id="sessionId"
+        />
+      </div>
     </section>
   </aside>
 </template>
@@ -758,6 +773,13 @@ async function saveDiagram(item: SeminarDiagramArtifact): Promise<void> {
 
 .mm-artifact-side__chevron.is-closed {
   transform: rotate(-90deg);
+}
+
+.mm-artifact-side__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 12px 12px;
 }
 
 .mm-artifact-side__empty {

@@ -15,11 +15,22 @@ import {
 
 describe('RESOURCE_FILTERS', () => {
   it('puts AI course resources immediately after diagrams', () => {
-    expect(RESOURCE_FILTERS.slice(0, 3)).toEqual(['all', 'diagram', 'course_resource'])
+    expect(RESOURCE_FILTERS.slice(0, 4)).toEqual([
+      'all',
+      'teaching_design',
+      'diagram',
+      'course_resource',
+    ])
   })
 
   it('hides the course tab when the feature is off', () => {
-    expect(RESOURCE_FILTERS_WITHOUT_COURSES).toEqual(['all', 'diagram', 'conversation', 'seminar'])
+    expect(RESOURCE_FILTERS_WITHOUT_COURSES).toEqual([
+      'all',
+      'teaching_design',
+      'diagram',
+      'conversation',
+      'seminar',
+    ])
   })
 })
 

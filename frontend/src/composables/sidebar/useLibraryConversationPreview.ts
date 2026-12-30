@@ -1,5 +1,5 @@
 /**
- * First conversations page for 我的成果库, so the All tab does not wait for the full crawl.
+ * First conversations page for 我的作品库, so the All tab does not wait for the full crawl.
  */
 import { type Ref, ref } from 'vue'
 

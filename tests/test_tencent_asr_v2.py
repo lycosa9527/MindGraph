@@ -318,6 +318,17 @@ def test_transcript_store_keeps_streamed_history() -> None:
     assert updated[1].speaker_id == 1
 
 
+def test_transcript_store_keeps_speaker_id_when_later_frame_is_unknown() -> None:
+    """A later -1 speaker_id must not wipe a diarization result already assigned."""
+    store = TencentAsrTranscriptStore()
+    store.apply([TencentAsrSentence("你好", 0, 0, False, 0, 400)])
+    kept_live = store.apply([TencentAsrSentence("你好啊", 0, -1, False, 0, 600)])
+    assert kept_live[0].speaker_id == 0
+    kept_final = store.apply([TencentAsrSentence("你好啊。", 0, -1, True, 0, 800)])
+    assert kept_final[0].speaker_id == 0
+    assert kept_final[0].is_final is True
+
+
 def test_transcript_store_promotes_live_when_next_sentence_starts() -> None:
     """A new live line commits the previous tail if Tencent skipped type=1."""
     store = TencentAsrTranscriptStore()

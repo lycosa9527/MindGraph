@@ -63,7 +63,7 @@ from services.mindmate.dify_moderation_reply import (
 )
 from services.mindmate.teaching_design_flag import (
     ensure_teaching_instruction_marker,
-    is_teaching_instruction_text,
+    is_teaching_design_reply,
     mindmate_meta_from_workflow_chunk,
 )
 from services.redis.cache.redis_org_cache import org_cache
@@ -440,7 +440,7 @@ async def stream_assistant_reply(
             if created_stamp:
                 end_frame["created_at"] = created_stamp
         await broadcast_to_all(code, end_frame)
-        if assistant_id is not None and is_teaching_instruction_text(final_text):
+        if assistant_id is not None and is_teaching_design_reply(final_text):
             schedule_teaching_reply_artifact(
                 code=code,
                 session_id=session_id,

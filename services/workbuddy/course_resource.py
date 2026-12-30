@@ -1,4 +1,4 @@
-"""Pack WorkBuddy interactive-page uploads for 成果库.
+"""Pack WorkBuddy interactive-page uploads for 作品库.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved

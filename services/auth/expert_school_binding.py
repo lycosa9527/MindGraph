@@ -40,6 +40,17 @@ def creator_should_auto_bind(role: str | None) -> bool:
     return role in {ROLE_EXPERT, ROLE_REGIONAL_EXPERT}
 
 
+def bound_account_display_name(name: str | None, phone: str | None, user_id: int) -> str:
+    """Visible label for a bound account: name, then phone, then id."""
+    display = str(name or "").strip()
+    if display:
+        return display
+    phone_text = str(phone or "").strip()
+    if phone_text:
+        return phone_text
+    return str(int(user_id))
+
+
 def binding_user_ids_to_add(current: set[int], desired: set[int]) -> list[int]:
     """Expert ids to insert for this school. Other schools are not in ``current``."""
     return sorted(desired - current)
@@ -80,6 +91,29 @@ async def list_bound_org_ids(db: AsyncSession, user_id: int) -> list[int]:
     return [int(org_id) for org_id in rows.scalars().all()]
 
 
+async def bound_schools_by_user_ids(
+    db: AsyncSession,
+    user_ids: list[int],
+) -> dict[int, list[dict]]:
+    """Schools bound to each user, ordered by school name."""
+    if not user_ids:
+        return {}
+    rows = await db.execute(
+        select(
+            OrganizationExpertBinding.user_id,
+            Organization.id,
+            Organization.name,
+        )
+        .join(Organization, Organization.id == OrganizationExpertBinding.organization_id)
+        .where(OrganizationExpertBinding.user_id.in_(user_ids))
+        .order_by(Organization.name, Organization.id)
+    )
+    schools_by_user: dict[int, list[dict]] = {int(user_id): [] for user_id in user_ids}
+    for user_id, org_id, name in rows.all():
+        schools_by_user.setdefault(int(user_id), []).append({"id": int(org_id), "name": name})
+    return schools_by_user
+
+
 async def regional_admin_names_by_org_ids(
     db: AsyncSession,
     org_ids: list[int],
@@ -88,7 +122,7 @@ async def regional_admin_names_by_org_ids(
     if not org_ids:
         return {}
     rows = await db.execute(
-        select(OrganizationExpertBinding.organization_id, User.name)
+        select(OrganizationExpertBinding.organization_id, User.id, User.name, User.phone)
         .join(User, User.id == OrganizationExpertBinding.user_id)
         .where(
             OrganizationExpertBinding.organization_id.in_(org_ids),
@@ -97,11 +131,8 @@ async def regional_admin_names_by_org_ids(
         .order_by(OrganizationExpertBinding.organization_id, User.name, User.id)
     )
     names_by_org: dict[int, list[str]] = {}
-    for org_id, name in rows.all():
-        display = str(name or "").strip()
-        if not display:
-            continue
-        names_by_org.setdefault(int(org_id), []).append(display)
+    for org_id, user_id, name, phone in rows.all():
+        names_by_org.setdefault(int(org_id), []).append(bound_account_display_name(name, phone, int(user_id)))
     return names_by_org
 
 

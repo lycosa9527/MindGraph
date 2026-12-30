@@ -468,7 +468,7 @@ def _classify_topology(
 
     components = list(networkx.connected_components(undirected))
     if len(components) > 1:
-        isolated = [node_id for node_id, deg in undirected.degree() if deg == 0]
+        isolated = [node_id for node_id, deg in undirected.degree if deg == 0]
         issues.append(
             ValidationIssue(
                 code="DISCONNECTED_GRAPH",
@@ -663,7 +663,7 @@ def validate_novak_graph(
             )
         )
 
-    degrees = sorted(int(deg) for _, deg in undirected.degree())
+    degrees = sorted(int(deg) for _, deg in undirected.degree)
     mean_degree = sum(degrees) / len(degrees) if degrees else 0.0
     variance = sum((deg - mean_degree) ** 2 for deg in degrees) / len(degrees) if degrees else 0.0
     std_degree = math.sqrt(variance)

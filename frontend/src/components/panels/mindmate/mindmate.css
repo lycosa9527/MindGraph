@@ -152,6 +152,10 @@
   transition: opacity 0.2s;
 }
 
+.message-actions.action-bar {
+  padding: 0;
+}
+
 /* Action bar for AI messages */
 .action-bar {
   padding: 4px 0;
@@ -733,50 +737,62 @@
   font-style: italic;
 }
 
-/* Swiss stone pill — Word export (native, so the travel ring is not an ElButton spinner) */
-.mindmate-stone-btn {
+/* Ghost labeled actions — Word export / library save.
+   Native button so the travel ring is not an ElButton spinner.
+   :deep so MessageBubble scoped import still reaches MindmateMessageActionBar. */
+:deep(.mindmate-stone-btn) {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 28px;
-  height: auto;
-  padding: 3px 0.875rem;
-  border: 1px solid #d6d3d1;
-  border-radius: 9999px;
-  background: #fafaf9;
-  color: #1c1917;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  gap: 6px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #6b7280;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
   cursor: pointer;
   overflow: visible;
+  appearance: none;
 }
 
-.mindmate-stone-btn:hover:not(:disabled) {
-  background: #f5f5f4;
-  border-color: #a8a29e;
+:deep(.mindmate-stone-btn:hover:not(:disabled)) {
+  background: #f3f4f6;
+  color: #374151;
 }
 
-.mindmate-stone-btn:focus-visible {
-  outline: 2px solid #a8a29e;
+:deep(.mindmate-stone-btn:focus-visible) {
+  outline: 2px solid #93c5fd;
   outline-offset: 2px;
 }
 
-.mindmate-stone-btn.is-busy {
+:deep(.mindmate-stone-btn:disabled) {
   cursor: wait;
-  overflow: hidden;
-  background: #e7e5e4;
-  border-color: transparent;
+  opacity: 0.72;
 }
 
-.mindmate-stone-btn.is-busy .mindmate-stone-btn__label {
+:deep(.mindmate-stone-btn.is-busy) {
+  cursor: wait;
+  overflow: hidden;
+  background: #f3f4f6;
+  color: #374151;
+}
+
+:deep(.mindmate-stone-btn.is-busy .mindmate-stone-btn__label),
+:deep(.mindmate-stone-btn.is-busy svg) {
   position: relative;
   z-index: 1;
 }
 
-.mindmate-stone-btn.is-busy::before {
+:deep(.mindmate-stone-btn.is-busy::before) {
   content: '';
   position: absolute;
   top: 50%;
@@ -788,22 +804,22 @@
   z-index: 0;
   background: conic-gradient(
     from 0deg,
-    rgb(231 229 228 / 0) 0deg,
-    rgb(231 229 228 / 0) 250deg,
-    #d6d3d1 290deg,
-    #fafaf9 320deg,
-    #57534e 345deg,
-    rgb(231 229 228 / 0) 360deg
+    rgb(243 244 246 / 0) 0deg,
+    rgb(243 244 246 / 0) 250deg,
+    #d1d5db 290deg,
+    #f9fafb 320deg,
+    #6b7280 345deg,
+    rgb(243 244 246 / 0) 360deg
   );
   animation: mm-stone-ring-spin 1.1s linear infinite;
 }
 
-.mindmate-stone-btn.is-busy::after {
+:deep(.mindmate-stone-btn.is-busy::after) {
   content: '';
   position: absolute;
   inset: 2px;
   border-radius: inherit;
-  background: #e7e5e4;
+  background: #f3f4f6;
   pointer-events: none;
   z-index: 0;
 }
@@ -818,41 +834,40 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mindmate-stone-btn.is-busy::before {
+  :deep(.mindmate-stone-btn.is-busy::before) {
     animation: none;
   }
 }
 
-.dark .mindmate-stone-btn {
-  background: #292524;
-  border-color: #57534e;
-  color: #fafaf9;
+.dark :deep(.mindmate-stone-btn) {
+  background: transparent;
+  color: #9ca3af;
 }
 
-.dark .mindmate-stone-btn:hover:not(:disabled) {
-  background: #44403c;
-  border-color: #78716c;
+.dark :deep(.mindmate-stone-btn:hover:not(:disabled)) {
+  background: #4b5563;
+  color: #e5e7eb;
 }
 
-.dark .mindmate-stone-btn.is-busy {
-  background: #1c1917;
-  border-color: transparent;
+.dark :deep(.mindmate-stone-btn.is-busy) {
+  background: #374151;
+  color: #e5e7eb;
 }
 
-.dark .mindmate-stone-btn.is-busy::before {
+.dark :deep(.mindmate-stone-btn.is-busy::before) {
   background: conic-gradient(
     from 0deg,
-    rgb(28 25 23 / 0) 0deg,
-    rgb(28 25 23 / 0) 250deg,
-    #a8a29e 290deg,
-    #fafaf9 320deg,
-    #78716c 345deg,
-    rgb(28 25 23 / 0) 360deg
+    rgb(55 65 81 / 0) 0deg,
+    rgb(55 65 81 / 0) 250deg,
+    #9ca3af 290deg,
+    #e5e7eb 320deg,
+    #6b7280 345deg,
+    rgb(55 65 81 / 0) 360deg
   );
 }
 
-.dark .mindmate-stone-btn.is-busy::after {
-  background: #1c1917;
+.dark :deep(.mindmate-stone-btn.is-busy::after) {
+  background: #374151;
 }
 
 /* Canvas entry — Swiss stone pill in message action bar */
@@ -886,7 +901,7 @@
   --el-button-active-border-color: #a8a29e;
 }
 
-.action-bar .action-bar-canvas-btn {
+.action-bar :deep(.action-bar-canvas-btn) {
   align-self: center;
   margin-left: 4px;
 }

@@ -34,6 +34,7 @@ export async function draftFaceChatSummary(input: {
   const base = emptySeminarSummary(input.scope)
   base.topic = input.topic.trim()
   base.timeRange = minutesTimeRange([input.startedAt, new Date().toISOString()], input.zh)
+  base.startedAt = input.startedAt
   base.speakers = input.speakers.map((name) => ({ name, role: '' }))
   base.author = input.author
   base.goals = input.goals.filter(Boolean).map((goal) => ({ goal, status: 'open' as const }))
@@ -65,7 +66,7 @@ export async function draftFaceChatSummary(input: {
         observers: base.observers,
         author: base.author,
         structured: true,
-        body: '',
+        body: parsed.body?.trim() || '',
       }
     : fallbackMinutes(body, base)
   return seminarSummaryHasContent(draft) ? draft : null

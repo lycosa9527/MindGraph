@@ -1,21 +1,11 @@
 /**
- * Post-recording views copied from Tencent Meeting notes:
- * 纪要 templates, a timeline, and a verbatim transcript.
+ * Post-recording studio views: 纪要 templates, a timeline, and a verbatim transcript.
  */
 import type { VoiceNotesTurn } from '@/utils/voiceNotesTranscript'
 
-export const FACE_CHAT_TEMPLATE_IDS = [
-  'graphic',
-  'study',
-  'report',
-  'kickoff',
-  'meddicc',
-  'bant',
-] as const
+export const FACE_CHAT_TEMPLATE_IDS = ['graphic', 'collab'] as const
 
 export type FaceChatTemplateId = (typeof FACE_CHAT_TEMPLATE_IDS)[number]
-
-export type FaceChatReviewTab = 'minutes' | 'timeline' | 'verbatim'
 
 export type FaceChatMinutesBlock = {
   title: string
@@ -63,36 +53,16 @@ export type FaceChatVerbatimLine = {
   text: string
 }
 
-const DECISION = /确认|确定|敲定|决定|约定|明确/
 const TEMPLATE_TITLE_KEYS: Record<Exclude<FaceChatTemplateId, 'graphic'>, string[]> = {
-  study: [
-    'mindmate.faceChat.section.notes',
-    'mindmate.faceChat.section.examples',
-    'mindmate.faceChat.section.review',
-  ],
-  report: [
-    'mindmate.faceChat.section.progress',
-    'mindmate.faceChat.section.risks',
-    'mindmate.faceChat.section.next',
-  ],
-  kickoff: [
-    'mindmate.faceChat.section.goal',
-    'mindmate.faceChat.section.scope',
-    'mindmate.faceChat.section.milestone',
-  ],
-  meddicc: [
-    'mindmate.faceChat.section.metrics',
-    'mindmate.faceChat.section.buyer',
-    'mindmate.faceChat.section.criteria',
-    'mindmate.faceChat.section.process',
-    'mindmate.faceChat.section.pain',
-    'mindmate.faceChat.section.champion',
-  ],
-  bant: [
-    'mindmate.faceChat.section.budget',
-    'mindmate.faceChat.section.authority',
-    'mindmate.faceChat.section.need',
-    'mindmate.faceChat.section.timeline',
+  collab: [
+    'mindmate.faceChat.section.basics',
+    'mindmate.faceChat.section.start',
+    'mindmate.faceChat.section.links',
+    'mindmate.faceChat.section.debate',
+    'mindmate.faceChat.section.consensus',
+    'mindmate.faceChat.section.landing',
+    'mindmate.faceChat.section.open',
+    'mindmate.faceChat.section.thread',
   ],
 }
 
@@ -106,6 +76,12 @@ export function formatFaceChatStamp(startMs: number): string {
   const minutes = Math.floor((total % 3600) / 60)
   const seconds = total % 60
   return [hours, minutes, seconds].map((part) => String(part).padStart(2, '0')).join(':')
+}
+
+/** Live transcript clock: MM:SS under one hour, otherwise HH:MM:SS. */
+export function formatFaceChatLiveStamp(startMs: number): string {
+  const full = formatFaceChatStamp(startMs)
+  return full.startsWith('00:') ? full.slice(3) : full
 }
 
 function committedTurns(turns: VoiceNotesTurn[]): VoiceNotesTurn[] {
@@ -190,81 +166,6 @@ export function faceChatTimeline(turns: VoiceNotesTurn[]): FaceChatTimelineCard[
   return cards
 }
 
-function chunkBullets(lines: string[], size: number): string[][] {
-  const groups: string[][] = []
-  for (let index = 0; index < lines.length; index += size) {
-    groups.push(lines.slice(index, index + size))
-  }
-  return groups.filter((group) => group.length > 0)
-}
-
-function graphicMinutes(
-  turns: VoiceNotesTurn[],
-  labelForSpeakerId: (speakerId: number) => string
-): FaceChatMinutesModel {
-  const lines = committedTurns(turns).map((turn) => turn.text.trim())
-  const decisions = lines.filter((line) => DECISION.test(line))
-  const conclusions = (decisions.length ? decisions : lines.slice(0, 3)).slice(0, 4)
-  const rest = lines.filter((line) => !conclusions.includes(line))
-  const tones = ['green', 'orange'] as const
-  const sections: FaceChatMinutesSection[] = [
-    {
-      titleKey: 'mindmate.faceChat.conclusions',
-      titleText: '',
-      tone: 'blue',
-      badge: '',
-      bullets: conclusions,
-    },
-  ]
-  chunkBullets(rest, 3).forEach((bullets, index) => {
-    sections.push({
-      titleKey: '',
-      titleText: bullets[0],
-      tone: tones[index % tones.length],
-      badge: String(index + 1).padStart(2, '0'),
-      bullets: bullets.slice(1),
-    })
-  })
-  return {
-    title: lines[0] || '',
-    speakers: faceChatSpeakerList(turns, labelForSpeakerId),
-    summary: lines.slice(0, 2).join(''),
-    sections: sections.filter((section) => section.bullets.length > 0 || section.titleText),
-  }
-}
-
-function slottedMinutes(
-  template: Exclude<FaceChatTemplateId, 'graphic'>,
-  turns: VoiceNotesTurn[],
-  labelForSpeakerId: (speakerId: number) => string
-): FaceChatMinutesModel {
-  const lines = committedTurns(turns).map((turn) => turn.text.trim())
-  const keys = TEMPLATE_TITLE_KEYS[template]
-  const tones = ['blue', 'green', 'orange'] as const
-  const sections = keys.map((titleKey, index) => ({
-    titleKey,
-    titleText: '',
-    tone: tones[index % tones.length],
-    badge: String(index + 1).padStart(2, '0'),
-    bullets: lines.filter((_, lineIndex) => lineIndex % keys.length === index),
-  }))
-  return {
-    title: lines[0] || '',
-    speakers: faceChatSpeakerList(turns, labelForSpeakerId),
-    summary: lines.slice(0, 2).join(''),
-    sections: sections.filter((section) => section.bullets.length > 0),
-  }
-}
-
-export function faceChatMinutes(
-  template: FaceChatTemplateId,
-  turns: VoiceNotesTurn[],
-  labelForSpeakerId: (speakerId: number) => string
-): FaceChatMinutesModel {
-  if (template === 'graphic') return graphicMinutes(turns, labelForSpeakerId)
-  return slottedMinutes(template, turns, labelForSpeakerId)
-}
-
 export function faceChatPromptTranscript(
   turns: VoiceNotesTurn[],
   labelForSpeakerId: (speakerId: number) => string
@@ -284,9 +185,9 @@ function asLines(value: unknown): string[] {
   if (!Array.isArray(value)) return []
   const lines: string[] = []
   for (const item of value) {
-    const text = asText(item, 240)
+    const text = asText(item, 360)
     if (text) lines.push(text)
-    if (lines.length >= 8) break
+    if (lines.length >= 12) break
   }
   return lines
 }
@@ -427,7 +328,7 @@ function slottedFromDraft(
   return { title, speakers, summary, sections }
 }
 
-/** Model JSON for one template. Null keeps the local line layout. */
+/** Model JSON for one template. Null leaves the minutes pane empty. */
 export function faceChatMinutesFromTemplateDraft(
   template: FaceChatTemplateId,
   raw: string,
@@ -440,6 +341,19 @@ export function faceChatMinutesFromTemplateDraft(
 }
 
 const TIMELINE_STAMP = /^\d{2}:\d{2}:\d{2}$/
+const TIMELINE_STAMP_SHORT = /^\d{1,2}:\d{2}$/
+
+export function normalizeFaceChatTimelineStamp(raw: string): string {
+  const stamp = raw.trim()
+  if (TIMELINE_STAMP.test(stamp)) return stamp
+  if (TIMELINE_STAMP_SHORT.test(stamp)) {
+    const [minutes, seconds] = stamp.split(':')
+    return `00:${minutes.padStart(2, '0')}:${seconds}`
+  }
+  const loose = /^(\d{1,2}):(\d{2}):(\d{2})$/.exec(stamp)
+  if (!loose) return ''
+  return `${loose[1].padStart(2, '0')}:${loose[2]}:${loose[3]}`
+}
 
 /** Written timeline cards. Null keeps the local grouping of raw lines. */
 export function faceChatTimelineFromDraft(raw: string): FaceChatTimelineCard[] | null {
@@ -450,32 +364,26 @@ export function faceChatTimelineFromDraft(raw: string): FaceChatTimelineCard[] |
   for (const item of cards) {
     const record = asRecord(item)
     if (!record) continue
-    const stamp = asText(record.stamp, 8)
+    const stamp = normalizeFaceChatTimelineStamp(asText(record.stamp, 12))
     const title = asText(record.title, 80)
     const body = asText(record.body, 600)
-    if (!TIMELINE_STAMP.test(stamp) || !title) continue
+    if (!stamp || !title) continue
     parsed.push({ stamp, title, body })
     if (parsed.length >= 8) break
   }
   return parsed.length ? parsed : null
 }
 
-/** Translated lines in transcript order. A different count keeps the spoken text. */
-export function faceChatVerbatimFromDraft(
-  raw: string,
-  original: FaceChatVerbatimLine[]
-): FaceChatVerbatimLine[] | null {
-  const data = parseDraftObject(raw)
-  const lines = data?.lines
-  if (!Array.isArray(lines) || lines.length !== original.length || !original.length) return null
-  const translated: FaceChatVerbatimLine[] = []
-  for (let index = 0; index < original.length; index += 1) {
-    const record = asRecord(lines[index])
-    const source = original[index]
-    if (!record || !source) return null
-    const text = asText(record.text, 400)
-    if (!text) return null
-    translated.push({ speaker: source.speaker, stamp: source.stamp, text })
-  }
-  return translated
+export function repairFaceChatTimelineStamps(
+  cards: FaceChatTimelineCard[],
+  turns: VoiceNotesTurn[]
+): FaceChatTimelineCard[] {
+  if (!cards.length) return cards
+  if (cards.some((card) => card.stamp !== '00:00:00')) return cards
+  const local = faceChatTimeline(turns)
+  if (!local.some((card) => card.stamp !== '00:00:00')) return cards
+  return cards.map((card, index) => ({
+    ...card,
+    stamp: local[Math.min(index, local.length - 1)]?.stamp ?? card.stamp,
+  }))
 }

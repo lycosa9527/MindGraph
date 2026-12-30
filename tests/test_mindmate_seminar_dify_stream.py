@@ -329,7 +329,14 @@ async def test_workflow_flag_stamps_word_template_marker() -> None:
     mock_client = MagicMock()
 
     async def _flagged_stream(*_args, **_kwargs):
-        yield {"event": "message", "answer": "课例正文"}
+        yield {
+            "event": "message",
+            "answer": (
+                "## 基本信息\n课例名称：《呼吸作用》教学设计\n"
+                "## 教学内容分析\n本节围绕细胞呼吸展开。\n"
+                "## 学习活动设计\n环节一"
+            ),
+        }
         yield {
             "event": "workflow_finished",
             "data": {"outputs": {"export_word_template": True}},
@@ -402,7 +409,7 @@ async def test_workflow_flag_stamps_word_template_marker() -> None:
     persisted = mgr.persist_message.await_args.kwargs["content"]
     assert persisted == end_frames[0]["content"]
     chunks = [msg for msg in broadcasts if msg.get("type") == "ai_message_chunk"]
-    assert chunks[0]["content"] == "课例正文"
+    assert "课例名称：《呼吸作用》教学设计" in chunks[0]["content"]
 
 
 @pytest.mark.asyncio

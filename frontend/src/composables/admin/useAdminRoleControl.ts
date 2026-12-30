@@ -55,6 +55,11 @@ export interface ManagerUser {
   created_at: string | null
 }
 
+export interface PlatformRoleMemberSchool {
+  id: number
+  name: string | null
+}
+
 export interface PlatformRoleMember {
   id: number
   phone: string
@@ -62,6 +67,7 @@ export interface PlatformRoleMember {
   role: string
   source: 'database'
   created_at: string | null
+  bound_schools?: PlatformRoleMemberSchool[]
 }
 
 export type RoleMemberRow =

@@ -10,6 +10,7 @@ export type ResourceKind =
   | 'diagram'
   | 'learning_sheet'
   | 'course_resource'
+  | 'teaching_design'
 
 export type ResourceFilter = ResourceKind | 'all'
 
@@ -41,9 +42,10 @@ export interface ResourceGroup {
 
 export const RESOURCE_KINDS: readonly ResourceKind[] = ['conversation', 'seminar', 'diagram']
 
-/** Tabs on the library page. Diagrams sit immediately after All. */
+/** Tabs on the library page. Teaching designs sit immediately after All. */
 export const RESOURCE_FILTERS: readonly ResourceFilter[] = [
   'all',
+  'teaching_design',
   'diagram',
   'course_resource',
   'conversation',
@@ -53,6 +55,7 @@ export const RESOURCE_FILTERS: readonly ResourceFilter[] = [
 /** Tabs shown when AI course resources are off. */
 export const RESOURCE_FILTERS_WITHOUT_COURSES: readonly ResourceFilter[] = [
   'all',
+  'teaching_design',
   'diagram',
   'conversation',
   'seminar',

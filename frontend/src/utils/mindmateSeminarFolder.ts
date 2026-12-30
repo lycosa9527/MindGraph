@@ -465,6 +465,23 @@ export async function readSeminarFaceChatText(sessionId: string, fileId: string)
   return response.text()
 }
 
+export async function readSeminarFaceChatAudio(
+  sessionId: string,
+  fileId: string
+): Promise<Blob | null> {
+  const response = await apiRequest(
+    `/api/mindmate/seminar/${encodeURIComponent(sessionId)}/face-chat/audio?file_id=${encodeURIComponent(fileId)}`
+  )
+  if (response.status === 404) {
+    return null
+  }
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null)
+    throw new Error(parseApiErrorDetail(payload, response.statusText || 'read_failed'))
+  }
+  return response.blob()
+}
+
 export async function saveSeminarFaceChatAudio(
   sessionId: string,
   body: { fileId: string; token: string; wav: Blob }

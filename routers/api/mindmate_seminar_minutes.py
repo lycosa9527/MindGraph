@@ -192,14 +192,17 @@ async def create_face_chat_template_draft(
     request: Request,
     current_user: User = Depends(get_current_user),
 ) -> dict[str, str]:
-    """Return one 纪要, timeline, or verbatim draft as JSON."""
+    """Return one 纪要 or timeline draft as JSON."""
     await check_endpoint_rate_limit(
         "mindmate_seminar_face_chat_template",
         get_rate_limit_identifier(current_user, request),
         max_requests=30,
         window_seconds=60,
     )
-    await _writable_session(current_user, session_id)
+    try:
+        await load_folder_session(current_user, session_id)
+    except ValueError as exc:
+        raise _http_error(exc) from exc
     try:
         text = await draft_face_chat_template(
             template=body.template,

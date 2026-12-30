@@ -16,14 +16,20 @@ import { upsertSeminarServerArtifact } from '@/composables/mindmate/mindmateSemi
 import {
   seminarFaceChatDocked,
   setSeminarFaceChatDocked,
+  setSeminarFaceChatSessionOpen,
+  setSeminarFaceChatStarting,
 } from '@/composables/mindmate/seminarFaceChatDock'
 import { draftFaceChatSummary } from '@/composables/mindmate/seminarFaceChatSummary'
 import { confirmHideVoiceNotesWhileRecording } from '@/composables/voiceNotes/confirmVoiceNotesModalClose'
 import { useVoiceNotesStore } from '@/stores/voiceNotes'
-import { beginFaceChatAudioCapture, takeFaceChatAudioWav } from '@/utils/faceChatAudioCapture'
+import {
+  beginFaceChatAudioCapture,
+  peekFaceChatAudioWav,
+  takeFaceChatAudioWav,
+} from '@/utils/faceChatAudioCapture'
 import {
   type SeminarSummaryCardModel,
-  seminarMinutesMessage,
+  seminarFaceChatShareMessage,
   seminarSummaryPlainText,
 } from '@/utils/mindmateSeminarCards'
 import {
@@ -33,7 +39,13 @@ import {
   saveSeminarFaceChat,
   saveSeminarFaceChatAudio,
 } from '@/utils/mindmateSeminarFolder'
-import { composeFaceChatDocument, faceChatFilename } from '@/utils/seminarFaceChatDocument'
+import {
+  composeFaceChatDocument,
+  faceChatFilename,
+  faceChatRecordFilename,
+} from '@/utils/seminarFaceChatDocument'
+import { faceChatPromptTranscript } from '@/utils/seminarFaceChatReview'
+import { readFaceChatStudioTitle } from '@/utils/seminarFaceChatStudioCache'
 
 const props = withDefaults(
   defineProps<{
@@ -66,6 +78,7 @@ const fileId = ref('')
 const freshFile = ref(false)
 const startedAt = ref('')
 const draft = ref<SeminarSummaryCardModel | null>(null)
+const playbackWav = ref<Blob | null>(null)
 const closed = ref(false)
 let abort: AbortController | null = null
 let sessionTicket = 0
@@ -171,11 +184,25 @@ async function sink(markdown: string): Promise<void> {
   }
 }
 
+function recordTitle(fileIdValue: string, fallback: string): string {
+  return (
+    readFaceChatStudioTitle({ sessionId: props.sessionId, fileId: fileIdValue })?.title || fallback
+  )
+}
+
 async function persistSummary(model: SeminarSummaryCardModel): Promise<boolean> {
   const sessionId = props.sessionId
-  if (!sessionId) return false
+  if (!sessionId || !voiceNotes.transcriptText.trim()) return false
+  const title = recordTitle(fileId.value, model.topic.trim() || props.topic)
+  if (title) {
+    model.topic = title
+    filename.value = faceChatRecordFilename(title)
+  }
+  model.fileId = fileId.value
+  model.startedAt = model.startedAt || startedAt.value
+  model.elapsedMs = voiceNotes.elapsedMs
   const content = composeFaceChatDocument({
-    transcript: voiceNotes.transcriptText,
+    transcript: voiceNotes.transcriptMarkdown,
     summary: seminarSummaryPlainText(model),
     summaryHeading: t('mindmate.faceChat.summaryTitle'),
     notesHeading: t('mindmate.faceChat.notesTitle'),
@@ -189,6 +216,7 @@ async function persistSummary(model: SeminarSummaryCardModel): Promise<boolean> 
       token: recorderToken,
     })
     fileId.value = saved.id
+    model.fileId = saved.id
     upsertSeminarServerArtifact(saved)
     return true
   } catch {
@@ -223,6 +251,7 @@ async function begin(): Promise<void> {
   setSeminarFaceChatDocked(false)
   step.value = 'record'
   draft.value = null
+  playbackWav.value = null
   fileId.value = ''
   freshFile.value = false
   startedAt.value = new Date().toISOString()
@@ -241,40 +270,46 @@ async function begin(): Promise<void> {
 
 async function beginRecording(): Promise<void> {
   if (!armed.value || closed.value) return
-  if (releaseTask) await releaseTask
-  if (!armed.value || closed.value) return
-  const sessionId = props.sessionId
-  if (!sessionId) {
-    notify.warningKey('mindmate.collabNotConnected')
-    return
-  }
-  if (!recorderToken) {
-    const token = crypto.randomUUID()
-    try {
-      await claimSeminarFaceChat(sessionId, token)
-    } catch (error) {
-      const busy = error instanceof Error && error.message.includes('face_chat_busy')
-      notify.warningKey(busy ? 'mindmate.faceChat.busy' : 'mindmate.faceChat.saveFailed')
+  setSeminarFaceChatStarting(true)
+  try {
+    if (releaseTask) await releaseTask
+    if (!armed.value || closed.value) return
+    const sessionId = props.sessionId
+    if (!sessionId) {
+      notify.warningKey('mindmate.collabNotConnected')
       return
     }
-    if (closed.value) {
+    if (!recorderToken) {
+      const token = crypto.randomUUID()
       try {
-        await releaseSeminarFaceChat(sessionId, token)
-      } catch {
-        /* the lock expires on its own */
+        await claimSeminarFaceChat(sessionId, token)
+      } catch (error) {
+        const busy = error instanceof Error && error.message.includes('face_chat_busy')
+        notify.warningKey(busy ? 'mindmate.faceChat.busy' : 'mindmate.faceChat.saveFailed')
+        return
       }
+      if (closed.value) {
+        try {
+          await releaseSeminarFaceChat(sessionId, token)
+        } catch {
+          /* the lock expires on its own */
+        }
+        return
+      }
+      recorderToken = token
+      startBeat()
+    }
+    beginFaceChatAudioCapture()
+    await voiceNotes.startRecording()
+    setSeminarFaceChatStarting(false)
+    if (closed.value || !captureLive()) {
+      await endHold()
       return
     }
-    recorderToken = token
-    startBeat()
+    prepareNextTake()
+  } finally {
+    if (!captureLive()) setSeminarFaceChatStarting(false)
   }
-  beginFaceChatAudioCapture()
-  await voiceNotes.startRecording()
-  if (closed.value || !captureLive()) {
-    await endHold()
-    return
-  }
-  prepareNextTake()
 }
 
 function captureLive(): boolean {
@@ -316,8 +351,7 @@ function endHold(): Promise<void> {
 
 async function generateSummary(): Promise<void> {
   if (generating.value) return
-  const transcript = voiceNotes.transcriptText.trim()
-  if (!transcript) {
+  if (!voiceNotes.transcriptText.trim()) {
     notify.warningKey('mindmate.faceChat.empty')
     return
   }
@@ -333,9 +367,16 @@ async function generateSummary(): Promise<void> {
       await voiceNotes.stopRecording('user')
     }
     await voiceNotes.flushTranscriptIfEdited()
+    const transcript = faceChatPromptTranscript(voiceNotes.turns, (speakerId) =>
+      voiceNotes.labelForSpeakerId(speakerId)
+    ).trim()
+    if (!transcript) {
+      notify.warningKey('mindmate.faceChat.empty')
+      return
+    }
     const model = await draftFaceChatSummary({
       sessionId: props.sessionId,
-      transcript: voiceNotes.transcriptText,
+      transcript,
       topic: props.topic,
       goals: props.goals,
       speakers: speakerNames(),
@@ -354,7 +395,6 @@ async function generateSummary(): Promise<void> {
     if (!saved) return
     draft.value = model
     setSeminarFaceChatDocked(false)
-    step.value = 'preview'
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError') return
     notify.warningKey('mindmate.summary.failed')
@@ -366,6 +406,20 @@ async function generateSummary(): Promise<void> {
 function minimize(): void {
   setSeminarFaceChatDocked(true)
 }
+
+function cancelGenerate(): void {
+  abort?.abort()
+  generating.value = false
+}
+
+watch(
+  () => voiceNotes.stopping,
+  (stopping, wasStopping) => {
+    if (!wasStopping || stopping) return
+    playbackWav.value = peekFaceChatAudioWav()
+    if (voiceNotes.transcriptText.trim()) void generateSummary()
+  }
+)
 
 function prepareNextTake(): void {
   if (!fileId.value) return
@@ -387,6 +441,8 @@ async function shutdown(): Promise<void> {
   stopLiveShare()
   lastSharedText = ''
   setSeminarFaceChatDocked(false)
+  setSeminarFaceChatSessionOpen(false)
+  setSeminarFaceChatStarting(false)
   sessionTicket += 1
   abort?.abort()
   const task = (async () => {
@@ -408,20 +464,76 @@ async function shutdown(): Promise<void> {
   await task
 }
 
+async function persistTranscript(): Promise<boolean> {
+  const sessionId = props.sessionId
+  if (!sessionId) return false
+  const content = voiceNotes.transcriptMarkdown.trim()
+  if (!voiceNotes.transcriptText.trim()) return false
+  try {
+    const saved = await saveSeminarFaceChat(sessionId, {
+      content,
+      filename: filename.value,
+      fileId: fileId.value,
+      token: recorderToken,
+    })
+    fileId.value = saved.id
+    upsertSeminarServerArtifact(saved)
+    return true
+  } catch {
+    notify.warningKey('mindmate.faceChat.saveFailed')
+    return false
+  }
+}
+
+async function shareMinutes(sharedFileId: string): Promise<void> {
+  const historyId = sharedFileId.trim()
+  const currentId = fileId.value.trim()
+  const sharingHistory = Boolean(historyId && historyId !== currentId)
+  if (!sharingHistory) {
+    if (draft.value) {
+      const saved = await persistSummary(draft.value)
+      if (!saved) return
+    } else if (!currentId) {
+      const saved = await persistTranscript()
+      if (!saved) return
+    }
+  }
+  const fileIdToShare = sharingHistory ? historyId : fileId.value.trim() || historyId
+  if (!fileIdToShare) {
+    notify.warningKey('mindmate.faceChat.shareFailed')
+    return
+  }
+  const model = sharingHistory ? null : draft.value
+  const speakers = (
+    model?.speakers.length ? model.speakers : speakerNames().map((name) => ({ name, role: '' }))
+  ).filter((row) => row.name.trim())
+  emit(
+    'send',
+    seminarFaceChatShareMessage({
+      fileId: fileIdToShare,
+      topic: recordTitle(
+        fileIdToShare,
+        (model?.topic || props.topic || t('mindmate.faceChat.notesTitle')).trim()
+      ),
+      scope: t('mindmate.faceChat.scope'),
+      body: (model?.body || '').trim(),
+      timeRange: (model?.timeRange || '').trim(),
+      speakers,
+      startedAt: startedAt.value,
+      elapsedMs: voiceNotes.elapsedMs,
+      author: t('mindmate.summary.author'),
+    })
+  )
+  notify.successKey('mindmate.faceChat.shareSent')
+}
+
 async function finish(send: boolean): Promise<void> {
   const model = draft.value
   if (model) {
     const saved = await persistSummary(model)
     if (!saved) return
     if (send) {
-      emit(
-        'send',
-        seminarMinutesMessage({
-          ...model,
-          author: t('mindmate.summary.author'),
-          structured: true,
-        })
-      )
+      await shareMinutes(fileId.value)
     }
   }
   await shutdown()
@@ -438,7 +550,7 @@ function onBeforeClose(done: () => void): void {
       const ok = await confirmHideVoiceNotesWhileRecording((key) => t(key))
       if (!ok) return
     }
-    if (step.value === 'preview' && draft.value) {
+    if (draft.value) {
       const saved = await persistSummary(draft.value)
       if (!saved) return
     }
@@ -470,14 +582,19 @@ watch(
   (isOpen, wasOpen) => {
     if (isOpen && !wasOpen) {
       closed.value = false
+      setSeminarFaceChatSessionOpen(true)
       void begin()
     } else if (!isOpen && wasOpen) {
+      setSeminarFaceChatSessionOpen(false)
+      setSeminarFaceChatStarting(false)
       void shutdown()
     }
   }
 )
 
 onBeforeUnmount(() => {
+  setSeminarFaceChatSessionOpen(false)
+  setSeminarFaceChatStarting(false)
   void shutdown()
 })
 </script>
@@ -487,13 +604,21 @@ onBeforeUnmount(() => {
     v-if="open && step === 'record'"
     :visible="!seminarFaceChatDocked"
     :session-id="sessionId"
+    :topic="topic ?? ''"
+    :started-at="startedAt"
     :ready="armed"
     :generating="generating"
     :persisting="voiceNotes.ingesting"
+    :draft="draft"
+    :playback-wav="playbackWav"
+    :file-id="fileId"
     @minimize="minimize"
     @start="beginRecording"
     @request-close="onBeforeClose"
     @generate="generateSummary"
+    @cancel-generate="cancelGenerate"
+    @send-minutes="finish(true)"
+    @share-minutes="shareMinutes"
   />
   <ElDialog
     :model-value="open && step === 'preview'"

@@ -1,5 +1,5 @@
 /**
- * Share 我的成果库 thumbnail/list mode from the page shell to cards and panes.
+ * Share 我的作品库 thumbnail/list mode from the page shell to cards and panes.
  */
 import { type ComputedRef, type InjectionKey, type Ref, computed, inject, provide, ref } from 'vue'
 

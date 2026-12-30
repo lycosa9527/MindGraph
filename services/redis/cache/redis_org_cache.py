@@ -49,6 +49,7 @@ ORG_CACHE_TTL = _keys.TTL_ORG
 # hosts stay blank until the 24h TTL expires.
 _ORG_HASH_SCHEMA_FIELD = "city"
 _ORG_SSO_LOCKED_FIELD = "sso_locked"
+_ORG_INSTITUTION_TYPE_FIELD = "institution_type"
 # Bumped when expires_at moved to UTC digits, so a hash from the old clock reloads.
 _ORG_EXPIRES_CLOCK_FIELD = "expires_clock"
 
@@ -90,6 +91,7 @@ class OrganizationCache:
             "name": str(getattr(org, "name", None) or ""),
             "display_name": str(getattr(org, "display_name", None) or ""),
             "city": str(getattr(org, "city", None) or ""),
+            "institution_type": str(getattr(org, "institution_type", None) or ""),
             "public_subdomain": str(getattr(org, "public_subdomain", None) or ""),
             "mindmate_agent_name": str(getattr(org, "mindmate_agent_name", None) or ""),
             "mindmate_agent_alias": str(getattr(org, "mindmate_agent_alias", None) or ""),
@@ -119,6 +121,7 @@ class OrganizationCache:
             _ORG_HASH_SCHEMA_FIELD in normalized
             and _ORG_EXPIRES_CLOCK_FIELD in normalized
             and _ORG_SSO_LOCKED_FIELD in normalized
+            and _ORG_INSTITUTION_TYPE_FIELD in normalized
         )
 
     def _deserialize_org(self, data: dict[bytes | str, bytes | str]) -> Organization:
@@ -142,6 +145,8 @@ class OrganizationCache:
             setattr(org, "display_name", display_name_val)
         if hasattr(Organization, "city"):
             setattr(org, "city", normalized.get("city") or None)
+        if hasattr(Organization, "institution_type"):
+            setattr(org, "institution_type", normalized.get("institution_type") or None)
         if hasattr(Organization, "public_subdomain"):
             setattr(org, "public_subdomain", normalized.get("public_subdomain") or None)
         if hasattr(Organization, "mindmate_agent_name"):

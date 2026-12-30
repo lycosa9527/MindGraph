@@ -67,12 +67,12 @@ def test_expert_org_filter_still_scoped_without_global():
     assert clause is not None
 
 
-def test_platform_bd_invite_org_filter_uses_invited_ids():
-    """Test platform bd invite org filter uses invited ids."""
+def test_platform_bd_invite_org_filter_is_global():
+    """Teaching researchers see every school on the invite tab."""
     user = _User("platform_bd", user_id=9)
     scope = build_admin_scope(user, lang="en", invited_org_ids=frozenset({10, 20}))
     clause = invite_org_filter(scope, Organization.id)
-    assert clause is not None
+    assert clause.compare(sql_true())
 
 
 def test_invite_org_filter_excludes_all_orgs_when_expert_has_no_invited_ids():
@@ -103,13 +103,12 @@ def test_expert_org_filter_excludes_legacy_null_orgs():
     assert org_id_readable_in_panel_scope(scope, 999, None) is False
 
 
-def test_platform_bd_assert_resource_org_in_scope_blocks_foreign_org():
-    """Test platform bd assert resource org in scope blocks foreign org."""
+def test_platform_bd_assert_resource_org_in_scope_allows_foreign_org():
+    """Teaching researchers may read any school, including ones they did not invite."""
     user = _User("platform_bd", user_id=9)
     scope = build_admin_scope(user, lang="en", invited_org_ids=frozenset({10}))
-    with pytest.raises(HTTPException) as exc:
-        assert_resource_org_in_scope(scope, 99, "en", resource_invited_by_user_id=8)
-    assert exc.value.status_code == 404
+    assert_resource_org_in_scope(scope, 99, "en", resource_invited_by_user_id=8)
+    assert org_id_readable_in_panel_scope(scope, 99, 8) is True
 
 
 def test_platform_bd_assert_resource_org_in_scope_allows_owned_org():

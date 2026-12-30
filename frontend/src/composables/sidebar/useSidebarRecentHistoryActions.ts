@@ -16,7 +16,11 @@ import {
 } from '@/composables/queries'
 import { difyKeys } from '@/composables/queries/difyKeys'
 import type { DifyConversation } from '@/composables/queries/useDifyQueries'
-import { saveLibraryConversation } from '@/composables/queries/useLibraryConversationQueries'
+import {
+  removeLibraryConversation,
+  saveLibraryConversation,
+} from '@/composables/queries/useLibraryConversationQueries'
+import { seminarIsLive } from '@/composables/sidebar/librarySeminarPresentation'
 import type { LibrarySeminarRow } from '@/composables/sidebar/librarySeminars'
 import { promptSwissGlassName } from '@/composables/sidebar/promptSwissGlassName'
 import type { RecentHistoryRecord } from '@/composables/sidebar/recentHistory'
@@ -24,11 +28,16 @@ import { useTeachingWorkspaceStore } from '@/interactivePages/workspaceSessions'
 import { useMindMateStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { authFetch } from '@/utils/api'
+import { seminarInMyLibrary } from '@/utils/libraryMembership'
 import {
   confirmMindmateSeminarLeave,
   confirmMindmateSeminarStop,
 } from '@/utils/mindmateSeminarConfirm'
-import { leaveSavedMindmateSeminar, saveFinishedSeminar } from '@/utils/mindmateSeminarLibrarySave'
+import {
+  leaveSavedMindmateSeminar,
+  removeFinishedSeminarFromLibrary,
+  saveFinishedSeminar,
+} from '@/utils/mindmateSeminarLibrarySave'
 import {
   requestMindmateSeminarLeave,
   requestMindmateSeminarStop,
@@ -53,7 +62,26 @@ export function useSidebarRecentHistoryActions(options: {
   const queryClient = useQueryClient()
 
   async function saveHistoryItemToLibrary(item: RecentHistoryRecord): Promise<void> {
-    if (item.kind === 'seminar' || item.kind === 'task') {
+    if (item.kind === 'task') {
+      return
+    }
+    if (item.kind === 'seminar') {
+      const seminar = seminarOf(item)
+      if (
+        !seminar ||
+        seminar.owned === false ||
+        seminarIsLive(seminar) ||
+        seminarInMyLibrary(seminar)
+      ) {
+        return
+      }
+      const outcome = await saveFinishedSeminar(seminar.session_id, { openAfterSave: false })
+      if (outcome === 'failed') {
+        notify.errorKey('sidebar.recent.saveToLibraryFailed')
+        return
+      }
+      notify.successKey('sidebar.recent.savedToLibrary')
+      await options.loadSeminars()
       return
     }
     if (item.kind === 'diagram') {
@@ -71,6 +99,47 @@ export function useSidebarRecentHistoryActions(options: {
       notify.successKey('sidebar.recent.savedToLibrary')
     } catch {
       notify.errorKey('sidebar.recent.saveToLibraryFailed')
+    }
+  }
+
+  async function removeHistoryItemFromLibrary(item: RecentHistoryRecord): Promise<void> {
+    if (item.kind === 'task') {
+      return
+    }
+    if (item.kind === 'seminar') {
+      const seminar = seminarOf(item)
+      if (!seminar || seminar.owned === false || seminarIsLive(seminar)) {
+        return
+      }
+      const ok = await removeFinishedSeminarFromLibrary(seminar.session_id)
+      if (!ok) {
+        notify.errorKey('sidebar.recent.removeFromLibraryFailed')
+        return
+      }
+      options.seminars.value = options.seminars.value.map((row) =>
+        row.session_id === item.id ? { ...row, library_saved_at: null } : row
+      )
+      notify.successKey('sidebar.recent.removedFromLibrary')
+      return
+    }
+    if (item.kind === 'diagram') {
+      if (itemIsRecipient(item)) {
+        return
+      }
+      const ok = await savedDiagramsStore.removeDiagramFromLibrary(item.id)
+      if (ok) {
+        notify.successKey('sidebar.recent.removedFromLibrary')
+        return
+      }
+      notify.errorKey('sidebar.recent.removeFromLibraryFailed')
+      return
+    }
+    try {
+      await removeLibraryConversation(item.id)
+      await queryClient.invalidateQueries({ queryKey: difyKeys.libraryConversations() })
+      notify.successKey('sidebar.recent.removedFromLibrary')
+    } catch {
+      notify.errorKey('sidebar.recent.removeFromLibraryFailed')
     }
   }
 
@@ -306,6 +375,10 @@ export function useSidebarRecentHistoryActions(options: {
       void saveHistoryItemToLibrary(item)
       return
     }
+    if (command === 'remove-library') {
+      void removeHistoryItemFromLibrary(item)
+      return
+    }
     if (command === 'pin') {
       void pinHistoryItem(item)
       return
@@ -331,5 +404,5 @@ export function useSidebarRecentHistoryActions(options: {
     }
   }
 
-  return { itemIsRecipient, onRowCommand, saveHistoryItemToLibrary }
+  return { itemIsRecipient, onRowCommand, saveHistoryItemToLibrary, removeHistoryItemFromLibrary }
 }

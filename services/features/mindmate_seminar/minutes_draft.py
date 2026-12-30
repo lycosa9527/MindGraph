@@ -82,24 +82,31 @@ def build_minutes_prompt(draft: MinutesDraftInput) -> str:
     fact_block = "\n".join(line for line in facts if line)
     instruction = (
         [
-            "请根据研讨记录写一份教研纪要，只输出 JSON，不要 Markdown。",
-            "键：goals, consensus, open, materials, tasks, quotes。",
+            "请根据研讨记录写一份教研纪要。先通读并提炼，再按纪要框架填写。只输出 JSON，不要 Markdown。",
+            "键：summary, goals, consensus, open, materials, tasks, quotes。",
+            "summary 用两到三句写谈了什么、有没有说定结果。没有定论就写明还没定。",
             'goals 是数组，每项为 {"goal":"目标原文","status":"met|partial|open"}。'
             "status 只能是已回应 met、部分回应 partial、尚未讨论 open。",
-            "其余键是字符串数组。consensus 写已经说定的判断。open 写尚未决定的分歧，不要替组里选边。",
-            "materials 只写记录里真正用到的材料，以及它用来说明什么。tasks 写谁来做什么；没有说时间就不要写时间。",
+            "其余键是字符串数组。consensus 写已经说定的判断，每条是完整句子，不要照抄口头禅或逐字稿原句。",
+            "open 写尚未决定的分歧，不要替组里选边。",
+            "materials 只写记录里真正用到的材料，以及它用来说明什么。",
+            "tasks 只写有人认领或明确要会后做的事，写谁来做什么；没有说时间就不要写时间。不要把每句发言都改成待办。",
             "quotes 最多 12 条，优先使用已标精华，格式「姓名：原话」，有话题时写成「姓名 · 话题：原话」。",
             "没有依据的决定不要写。空的数组用 []。",
         ]
         if is_chinese_prompt_shell_language(draft.language)
         else [
-            "Write seminar minutes as JSON only, with no Markdown.",
-            "Keys: goals, consensus, open, materials, tasks, quotes.",
+            "Write seminar minutes as JSON only, with no Markdown. Read the record, then fill the minutes frame.",
+            "Keys: summary, goals, consensus, open, materials, tasks, quotes.",
+            "summary is two or three sentences: what they discussed, and whether anything was settled. "
+            "If nothing was settled, say so.",
             'goals is an array of {"goal":"...","status":"met|partial|open"} using the goal text given above.',
-            "The other keys are string arrays. consensus holds agreed points. "
+            "The other keys are string arrays. consensus holds agreed points as complete sentences. "
+            "Do not copy filler or transcript lines.",
             "open holds unresolved disagreements without picking a side.",
             "materials names only files actually used, and what they were used to show. "
-            "tasks name who does what, and include a time only if one was stated.",
+            "tasks name who does what after the meeting, and include a time only if one was stated. "
+            "Do not turn every utterance into a task.",
             'quotes has at most 12 lines, preferring the marked highlights, formatted as "Name: quote" '
             'or "Name · topic: quote" when a topic is stored.',
             "Do not invent decisions. Use [] for an empty array.",

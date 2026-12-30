@@ -12,6 +12,7 @@ import {
   clampClassroomRemotePosition,
   defaultClassroomRemotePosition,
   parseClassroomRemotePersisted,
+  readShellInsetLeftPx,
   resizeClassroomRemoteFrame,
 } from '@/composables/canvas/useClassroomRemotePosition'
 
@@ -31,6 +32,17 @@ describe('classroom remote position', () => {
     const pos = defaultClassroomRemotePosition(240, 400, 1280, 720)
     expect(pos.left).toBe(1024)
     expect(pos.top).toBe(264)
+  })
+
+  it('keeps the remote clear of the app sidebar', () => {
+    document.documentElement.style.setProperty('--mg-shell-inset-left', '240px')
+    expect(readShellInsetLeftPx()).toBe(240)
+    expect(clampClassroomRemotePosition(12, 40, 240, 400, 1280, 720, 8)).toEqual({
+      left: 248,
+      top: 40,
+    })
+    document.documentElement.style.removeProperty('--mg-shell-inset-left')
+    expect(readShellInsetLeftPx()).toBe(0)
   })
 
   it('parses a stored remote and rejects junk', () => {

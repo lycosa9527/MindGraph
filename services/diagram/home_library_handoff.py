@@ -21,7 +21,10 @@ from services.diagram.assistant_markdown import (
     extract_preview_unique_id,
 )
 from services.diagram.generation_library_save import SAVE_LIMIT_REACHED, try_save_diagram_to_library
-from services.diagram.generation_skip_registry import store_generation_preview_outcome
+from services.diagram.generation_skip_registry import (
+    get_generation_preview_outcome,
+    store_generation_preview_outcome,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -97,6 +100,14 @@ def _drop_dangling_handoff(text: str) -> str:
     return text[:start].rstrip()
 
 
+def strip_home_library_handoff(text: str) -> str:
+    """Remove a complete or unfinished handoff block from visible reply text."""
+    cleaned, _payload = take_home_library_handoff(text or "")
+    if _START in cleaned:
+        return _drop_dangling_handoff(cleaned)
+    return cleaned
+
+
 def _saved_markdown(source: str, diagram_id: str) -> str:
     url = extract_generate_dingtalk_preview_url(source)
     if not url:
@@ -137,6 +148,16 @@ async def apply_home_library_handoff(
     cleaned, payload = take_home_library_handoff(text)
     if payload is None:
         return _drop_dangling_handoff(cleaned)
+    preview_id = extract_preview_unique_id(cleaned)
+    if preview_id:
+        existing = await get_generation_preview_outcome(preview_id)
+        existing_id = ""
+        if isinstance(existing, dict):
+            raw_id = existing.get("diagram_id")
+            if isinstance(raw_id, str):
+                existing_id = raw_id.strip()
+        if existing_id:
+            return _saved_markdown(cleaned, existing_id)
     actor = actor_user_id
     org_id = organization_id
     if user is not None and hasattr(user, "id"):
@@ -208,3 +229,15 @@ class HomeLibraryHandoffHold:
         text = self._pending
         self._pending = ""
         return text
+
+
+async def apply_dify_history_home_handoffs(rows: object, user: Optional[User]) -> None:
+    """File and hide handoff blocks stored in Dify conversation history."""
+    if not isinstance(rows, list):
+        return
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        answer = row.get("answer")
+        if isinstance(answer, str) and _START in answer:
+            row["answer"] = await apply_home_library_handoff(answer, user)

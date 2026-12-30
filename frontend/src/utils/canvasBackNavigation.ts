@@ -17,9 +17,26 @@ export function isMindGraphLandingPath(path: string): boolean {
   return path === '/mindgraph' || path === '/m/mindgraph'
 }
 
+/** Pathname of a stored canvas entry, which may include a query string. */
+export function canvasEntryPathname(entry: string): string {
+  const queryAt = entry.indexOf('?')
+  const hashAt = entry.indexOf('#')
+  const cuts = [queryAt, hashAt].filter((index) => index >= 0)
+  if (cuts.length === 0) {
+    return entry
+  }
+  return entry.slice(0, Math.min(...cuts))
+}
+
 /** Routes canvas "back" may return to in one step (stored entry path). */
 export function isCanvasBackTargetPath(path: string): boolean {
-  return isMindGraphLandingPath(path) || path === '/mindmate' || path === '/m/mindmate'
+  const pathname = canvasEntryPathname(path)
+  return (
+    isMindGraphLandingPath(pathname) ||
+    pathname === '/mindmate' ||
+    pathname === '/m/mindmate' ||
+    pathname === '/my-library'
+  )
 }
 
 /**
@@ -57,7 +74,7 @@ export function navigateBackFromCanvas(router: Router, currentRoutePath: string)
   discardCanvasTranslatePreview()
   const entry = sessionStorage.getItem(CANVAS_ENTRY_PATH_KEY)
   if (entry && isCanvasBackTargetPath(entry)) {
-    void router.replace({ path: entry })
+    void router.replace(entry)
     return
   }
   void router.replace({ path: defaultMindGraphLandingPath(currentRoutePath) })

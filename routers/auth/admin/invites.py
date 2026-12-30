@@ -29,7 +29,7 @@ except ImportError:
 
 from services.admin.org_public_subdomain import public_subdomain_list_field
 from services.auth.org_mindmate_avatar_cos import mindmate_avatar_url_for_client
-from services.utils.error_types import DATABASE_ERRORS
+from services.utils.error_types import BACKGROUND_INFRA_ERRORS
 from utils.auth.admin_panel_permissions import CAP_TAB_INVITES_VIEW
 from utils.auth.admin_scope import (
     AdminScope,
@@ -37,8 +37,10 @@ from utils.auth.admin_scope import (
     invite_org_filter,
     mobile_created_orgs_filter,
 )
+from utils.auth.mindbot_token_stats import add_token_period, mindbot_totals_for_org_ids
 from utils.auth.org_privatization import org_privatization_list_field
 from utils.auth.role_constants import SCHOOL_ADMIN_ROLES
+from utils.auth.token_stats_queries import token_usage_excluding_mindbot_copy
 
 from ..dependencies import get_language_dependency, require_invite_org_create, require_panel_capability
 from ..helpers import utc_to_beijing_iso
@@ -99,6 +101,7 @@ async def _list_invite_organizations(
                     and_(
                         Organization.id == TokenUsage.organization_id,
                         TokenUsage.success,
+                        token_usage_excluding_mindbot_copy(),
                     ),
                 )
                 .where(org_clause)
@@ -110,7 +113,13 @@ async def _list_invite_organizations(
                     "output_tokens": int(org_stat.output_tokens or 0),
                     "total_tokens": int(org_stat.total_tokens or 0),
                 }
-        except DATABASE_ERRORS as exc:
+            totals = await mindbot_totals_for_org_ids(db, list(token_stats_by_org))
+            for org_key, mindbot_totals in totals.items():
+                token_stats_by_org[org_key] = add_token_period(
+                    token_stats_by_org[org_key],
+                    mindbot_totals,
+                )
+        except BACKGROUND_INFRA_ERRORS as exc:
             logger.debug("TokenUsage query failed: %s", exc)
 
     creator_ids = sorted(

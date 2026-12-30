@@ -47,13 +47,12 @@ def reopen_block_reason(
     *,
     owner_user_id: int,
     actor_user_id: int,
-    library_saved_at: Optional[datetime],
+    library_saved_at: Optional[datetime] = None,
 ) -> Optional[str]:
     """Return why this person cannot continue the seminar, or None when they can."""
+    del library_saved_at
     if owner_user_id != actor_user_id:
         return "not_owner"
-    if library_saved_at is None:
-        return "not_saved"
     return None
 
 

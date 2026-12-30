@@ -48,7 +48,7 @@ function writeHidden(conversationId: string | null | undefined, hidden: HiddenMi
 
 export function hideMindmateTurn(
   conversationId: string | null | undefined,
-  turn: { localIds: string[]; difyMessageId?: string }
+  turn: { localIds: string[]; difyMessageId?: string; difyMessageIds?: string[] }
 ): void {
   const hidden = readHidden(conversationId)
   const localIds = new Set(hidden.localIds)
@@ -59,9 +59,12 @@ export function hideMindmateTurn(
       localIds.add(trimmed)
     }
   }
-  const difyId = turn.difyMessageId?.trim()
-  if (difyId) {
-    difyIds.add(difyId)
+  const pendingDifyIds = [...(turn.difyMessageIds ?? []), turn.difyMessageId ?? '']
+  for (const difyId of pendingDifyIds) {
+    const trimmed = difyId.trim()
+    if (trimmed) {
+      difyIds.add(trimmed)
+    }
   }
   writeHidden(conversationId, {
     localIds: [...localIds],

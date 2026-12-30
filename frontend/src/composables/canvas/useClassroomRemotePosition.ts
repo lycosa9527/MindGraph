@@ -21,11 +21,22 @@ import {
   isClassroomRemoteTabId,
 } from '@/canvas-ribbon/mindMapClassroomRemoteTypes'
 import { useAuthStore } from '@/stores'
+import { useUIStore } from '@/stores/ui'
 import { isTeacherOffline } from '@/teacher/runtime'
 import { authFetch } from '@/utils/api'
 
 const CLASSROOM_REMOTE_PREFS_PATH = '/api/auth/diagram-preferences'
 const CLASSROOM_REMOTE_PREFS_DEBOUNCE_MS = 400
+
+/** App-sidebar width occupied on the left of the viewport, in CSS pixels. */
+export function readShellInsetLeftPx(): number {
+  if (typeof document === 'undefined' || typeof getComputedStyle === 'undefined') {
+    return 0
+  }
+  const raw = getComputedStyle(document.documentElement).getPropertyValue('--mg-shell-inset-left')
+  const parsed = Number.parseFloat(raw)
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0
+}
 
 export function clampClassroomRemotePosition(
   left: number,
@@ -36,10 +47,11 @@ export function clampClassroomRemotePosition(
   viewportH: number,
   margin = CLASSROOM_REMOTE_MARGIN_PX
 ): { left: number; top: number } {
-  const maxLeft = Math.max(margin, viewportW - width - margin)
+  const minLeft = margin + readShellInsetLeftPx()
+  const maxLeft = Math.max(minLeft, viewportW - width - margin)
   const maxTop = Math.max(margin, viewportH - height - margin)
   return {
-    left: Math.min(maxLeft, Math.max(margin, left)),
+    left: Math.min(maxLeft, Math.max(minLeft, left)),
     top: Math.min(maxTop, Math.max(margin, top)),
   }
 }
@@ -307,6 +319,7 @@ export function useClassroomRemoteVisibility() {
 }
 
 export function useClassroomRemotePosition() {
+  const uiStore = useUIStore()
   const stored = readStoredRemote()
   const fallback = defaultClassroomRemotePosition(
     CLASSROOM_REMOTE_DEFAULT_WIDTH_PX,
@@ -509,6 +522,13 @@ export function useClassroomRemotePosition() {
   watch(activeTab, () => {
     persist()
   })
+
+  watch(
+    () => uiStore.sidebarCollapsed,
+    () => {
+      clampToViewport()
+    }
+  )
 
   onMounted(() => {
     if (stored) {

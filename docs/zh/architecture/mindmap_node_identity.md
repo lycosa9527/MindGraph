@@ -47,7 +47,7 @@ Topic 保持 `id: "topic"`。
 
 ## 加载迁移
 
-已保存的成果库 spec、hub `live_spec` 和软加载
+已保存的作品库 spec、hub `live_spec` 和软加载
 （`preferLaidOutMindMapNodes`）把位置 id 改写为已有 uid
 （或新签发的 UUID），然后改写 connections、`_node_styles` 键，以及
 持久化的课堂 / 智绘 `focus_node_ids`。

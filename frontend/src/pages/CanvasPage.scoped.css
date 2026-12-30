@@ -182,7 +182,10 @@
 /* Spotlight overlay — z-index via spotlightStyle (PRESENTATION_Z.SPOTLIGHT) */
 .spotlight-overlay {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: var(--mg-shell-inset-left, 0px);
   pointer-events: none;
   /* background is set via inline :style (dynamic gradient position) */
   transition: opacity 0.18s ease;

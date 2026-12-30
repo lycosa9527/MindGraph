@@ -148,7 +148,7 @@ const railStyle = computed(() => {
 <style scoped>
 .collab-user-rail {
   position: fixed;
-  left: 0;
+  left: var(--mg-shell-inset-left, 0px);
   z-index: 30;
   display: flex;
   flex-direction: column;

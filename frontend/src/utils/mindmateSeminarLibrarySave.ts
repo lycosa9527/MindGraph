@@ -5,6 +5,7 @@ import { setEmbeddedCollabRoomCode } from '@/composables/mindmate/mindmateSemina
 import router from '@/router'
 import { type MindMateConversationRoute, useMindMateStore } from '@/stores/mindmate'
 import { authFetch } from '@/utils/api'
+import { markLibraryWorkReturn } from '@/utils/libraryWorkReturn'
 import { formatMindmateSeminarCode } from '@/utils/mindmateSeminarSessions'
 import { releaseMindmateSeminarClientState } from '@/utils/mindmateSeminarTeardown'
 
@@ -51,6 +52,7 @@ export function openSavedMindmateSeminar(sessionId: string): void {
   if (!id) {
     return
   }
+  markLibraryWorkReturn()
   releaseMindmateSeminarClientState()
   void router.push({ path: '/mindmate', query: { saved_seminar: id } })
 }
@@ -77,6 +79,7 @@ export function openLibraryMindmateSeminar(seminar: {
     leaveSavedMindmateSeminar()
     setEmbeddedCollabRoomCode(formatted)
     if (!libraryLiveSeminarStaysOnMindmate(router.currentRoute.value.path)) {
+      markLibraryWorkReturn()
       void router.push({ path: '/mindmate' })
     }
     return
@@ -134,6 +137,7 @@ export function openLibraryConversation(
   }
   store.setCurrentConversation(id, title)
   if (!router.currentRoute.value.path.startsWith('/mindmate')) {
+    markLibraryWorkReturn()
     void router.push('/mindmate')
   }
 }
@@ -145,6 +149,26 @@ async function requestSaveFinishedSeminar(sessionId: string): Promise<boolean> {
       { method: 'POST' }
     )
     return response.ok
+  } catch {
+    return false
+  }
+}
+
+export async function removeFinishedSeminarFromLibrary(sessionId: string): Promise<boolean> {
+  const id = sessionId.trim()
+  if (!id) {
+    return false
+  }
+  try {
+    const response = await authFetch(`/api/mindmate/seminar/${encodeURIComponent(id)}/library`, {
+      method: 'DELETE',
+    })
+    if (!response.ok) {
+      return false
+    }
+    savedSessionIds.delete(id)
+    notifyMindmateSeminarLibraryChanged({ sessionId: id })
+    return true
   } catch {
     return false
   }

@@ -2,7 +2,7 @@
 /**
  * Same account dropdown as the sidebar footer, for pages that do not mount
  * that sidebar (full-bleed admin views). A collapsed sidebar takes its chip
- * with it. Not used on canvas.
+ * with it. Not used on full-bleed canvas-layout pages.
  */
 import { provide } from 'vue'
 
@@ -15,8 +15,13 @@ import AppSidebarAccountFooter from './AppSidebarAccountFooter.vue'
 const sidebar = useAppSidebar()
 provide(appSidebarInjectionKey, sidebar)
 
-const { showUserSettingsModal, userSettingsTab, showLoginModal, showProductRoadmapModal, authStore } =
-  sidebar
+const {
+  showUserSettingsModal,
+  userSettingsTab,
+  showLoginModal,
+  showProductRoadmapModal,
+  authStore,
+} = sidebar
 </script>
 
 <template>

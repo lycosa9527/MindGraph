@@ -44,6 +44,7 @@ const props = defineProps<{
   isLastAssistantMessage?: (messageId: string) => boolean
   hasPreviousUserMessage?: (messageId: string) => boolean
   exportingWordTemplateId?: string | null
+  archivingTeachingDesignId?: string | null
   savingToLibraryId?: string | null
   selectMode?: boolean
   selectedMessageIds?: string[]
@@ -61,6 +62,7 @@ const emit = defineEmits<{
   (e: 'share', messageId: string): void
   (e: 'toggleSelect', messageId: string): void
   (e: 'exportWordTemplate', message: MindMateMessage): void
+  (e: 'archiveTeachingDesign', message: MindMateMessage): void
   (e: 'saveToLibrary', message: MindMateMessage): void
   (e: 'delete', messageId: string): void
   (e: 'messageHover', messageId: string | null): void
@@ -207,6 +209,7 @@ watch(
             :has-previous-user-message="hasPreviousUserMessage?.(message.id) ?? false"
             :is-loading="isLoading"
             :exporting-word-template="exportingWordTemplateId === message.id"
+            :archiving-teaching-design="archivingTeachingDesignId === message.id"
             :saving-to-library="savingToLibraryId === message.id"
             :select-mode="selectMode"
             :selected="selectedMessageIds?.includes(message.id) ?? false"
@@ -222,6 +225,7 @@ watch(
             @share="emit('share', $event)"
             @toggle-select="emit('toggleSelect', message.id)"
             @export-word-template="emit('exportWordTemplate', $event)"
+            @archive-teaching-design="emit('archiveTeachingDesign', $event)"
             @save-to-library="emit('saveToLibrary', $event)"
             @delete="emit('delete', $event)"
             @mouseenter="emit('messageHover', message.id)"

@@ -99,6 +99,7 @@ export function useCanvasPageLibrarySnapshots(options: {
       drainPersistQueue: () => diagramAutoSave.drainPersistQueue(),
       flushOnLeave: () => diagramAutoSave.flushOnLeave(),
       collabOwnsPersist: diagramStore.collabSessionActive,
+      hasPersistableCanvas: Boolean(diagramStore.type && diagramStore.data),
     })
     if (flushBeforeSwitch === 'failed') {
       notify.warningKey('canvas.library.saveBeforeSwitchFailed')

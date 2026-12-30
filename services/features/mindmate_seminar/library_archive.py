@@ -27,6 +27,7 @@ from services.features.mindmate_seminar.config import (
 )
 from services.features.mindmate_seminar.library_cards import attach_library_card_fields
 from services.features.mindmate_seminar.message_history import serialize_message_row
+from services.features.mindmate_seminar.org_listing import attach_cross_school_flags
 from services.features.mindmate_seminar.read_cursors import list_read_cursors
 from utils.db.session_open import system_rls_session, user_rls_session
 
@@ -81,8 +82,9 @@ def saved_seminar_edit_block_reason(
     library_saved_at: Optional[datetime],
     ended_at: Optional[datetime],
 ) -> Optional[str]:
-    """Return why this actor cannot rename, pin, or delete the saved seminar."""
-    if owner_user_id != actor_user_id or library_saved_at is None:
+    """Return why this actor cannot rename or delete an ended seminar they hosted."""
+    del library_saved_at
+    if owner_user_id != actor_user_id:
         return "not_found"
     if ended_at is None:
         return "still_live"
@@ -164,6 +166,40 @@ async def save_finished_seminar_for_owner(
             await db.commit()
             await db.refresh(session)
             logger.info("[MindmateSeminar] saved to library session=%s owner=%s", session_id, owner_user_id)
+        return saved_seminar_summary(session, owner_user_id), None
+
+
+async def remove_finished_seminar_from_library(
+    session_id: str,
+    owner_user_id: int,
+) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+    """Drop My library membership. The ended transcript stays in recent records."""
+    async with user_rls_session(owner_user_id) as db:
+        session = (
+            await db.execute(
+                select(MindmateSeminarSession).where(MindmateSeminarSession.id == session_id),
+            )
+        ).scalar_one_or_none()
+        if session is None:
+            return None, "not_found"
+        reason = finished_seminar_save_block_reason(
+            ended_at=session.ended_at,
+            owner_user_id=session.owner_user_id,
+            actor_user_id=owner_user_id,
+        )
+        if reason == "not_owner":
+            return None, "not_found"
+        if reason:
+            return None, reason
+        if session.library_saved_at is not None:
+            session.library_saved_at = None
+            await db.commit()
+            await db.refresh(session)
+            logger.info(
+                "[MindmateSeminar] removed from library session=%s owner=%s",
+                session_id,
+                owner_user_id,
+            )
         return saved_seminar_summary(session, owner_user_id), None
 
 
@@ -310,6 +346,7 @@ async def load_saved_seminar(
         ):
             return None
         summary = saved_seminar_summary(session, user_id)
+        await attach_cross_school_flags([summary], db)
         messages, truncated = await _load_transcript(db, session_id)
         read_cursors = await list_read_cursors(db, session_id)
         seminar_live = session.ended_at is None
@@ -371,6 +408,8 @@ async def update_saved_seminar(
         if title is not None:
             session.title = title
         if pinned is not None:
+            if session.library_saved_at is None:
+                return None, "not_found"
             session.library_pinned = pinned
         await db.commit()
         await db.refresh(session)

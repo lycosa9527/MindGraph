@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from models.domain.auth import User
@@ -122,4 +122,30 @@ async def save_library_conversation(
     except DATABASE_ERRORS as exc:
         logger.error("Failed to save library conversation: %s", exc)
         raise HTTPException(status_code=500, detail="Failed to save library conversation") from exc
+    return {"success": True, "conversation_id": cleaned}
+
+
+@router.delete("/my-library/conversations/{conversation_id}")
+async def remove_library_conversation(
+    conversation_id: str,
+    request: Request,
+    current_user: User = Depends(get_current_user),
+):
+    """Drop one MindMate conversation from My library. The chat stays in history."""
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit("library_conversations", identifier, max_requests=100, window_seconds=60)
+    cleaned = _clean_conversation_id(conversation_id)
+    user_id = int(current_user.id)
+    try:
+        async with user_rls_session(user_id) as db:
+            await db.execute(
+                delete(LibraryConversation).where(
+                    LibraryConversation.user_id == user_id,
+                    LibraryConversation.conversation_id == cleaned,
+                )
+            )
+            await db.commit()
+    except DATABASE_ERRORS as exc:
+        logger.error("Failed to remove library conversation: %s", exc)
+        raise HTTPException(status_code=500, detail="Failed to remove library conversation") from exc
     return {"success": True, "conversation_id": cleaned}

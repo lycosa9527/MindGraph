@@ -1,5 +1,5 @@
 /**
- * Current account shown in the 我的成果库 list owner column.
+ * Current account shown in the 我的作品库 list owner column.
  */
 import { computed } from 'vue'
 

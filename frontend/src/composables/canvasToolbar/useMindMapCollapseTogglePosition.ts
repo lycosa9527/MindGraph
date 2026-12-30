@@ -7,9 +7,12 @@ import {
   mindMapUnderlineStrokeWidth,
   readMindMapLayoutForMeasure,
 } from '@/config/mindMapLayoutOverrides'
-import { getMindMapVisibleCollapsedNodeIds } from '@/stores/diagram/mindMapCollapse'
+import {
+  getMindMapVisibleCollapsedNodeIds,
+  mindMapNodeHasChildren,
+} from '@/stores/diagram/mindMapCollapse'
 import type { Connection, DiagramNode, NodeStyle } from '@/types'
-import { mindMapNodeSide } from '@/utils/mindMapLocation'
+import { isMindMapAssociationConnection, mindMapNodeSide } from '@/utils/mindMapLocation'
 
 /** Match `.mind-map-collapse-overlay__btn--collapse` base size. */
 export const COLLAPSE_HANDLE_HALF = 9
@@ -34,7 +37,7 @@ export function isMindMapCollapseEligibleNode(
   connections: Connection[] | undefined
 ): boolean {
   if (!nodeId || nodeId === 'topic' || !connections?.length) return false
-  return connections.some((c) => c.source === nodeId)
+  return mindMapNodeHasChildren(nodeId, connections)
 }
 
 /** Resolve which branch should show collapse from a canvas hover/click target. */
@@ -49,8 +52,11 @@ export function resolveMindMapCollapseHoverNodeId(
     const edgeId = edgeEl.getAttribute('data-id')
     if (!edgeId) return null
     const conn = connections.find((c) => c.id === edgeId)
-    if (!conn?.source || conn.source === 'topic') return null
-    return isMindMapCollapseEligibleNode(conn.source, connections) ? conn.source : null
+    if (!conn || isMindMapAssociationConnection(conn)) return null
+    if (conn.source && conn.source !== 'topic') {
+      return isMindMapCollapseEligibleNode(conn.source, connections) ? conn.source : null
+    }
+    return isMindMapCollapseEligibleNode(conn.target, connections) ? conn.target : null
   }
 
   const nodeEl = target.closest('.vue-flow__node')
@@ -332,7 +338,7 @@ export function useMindMapCollapseOverlayPositions(options: {
       hoveredId !== 'topic' &&
       editingId !== hoveredId &&
       !collapsedNodeIds.has(hoveredId) &&
-      connections.some((c) => c.source === hoveredId)
+      mindMapNodeHasChildren(hoveredId, connections)
     ) {
       const handle = resolveToggleHandle(
         container,

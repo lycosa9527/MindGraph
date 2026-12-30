@@ -16,7 +16,7 @@ describe('floating account menu', () => {
     expect(app).toContain("route.meta.layout !== 'canvas'")
 
     const menu = readSrc('src/components/sidebar/FloatingAccountMenu.vue')
-    expect(menu).toContain('Not used on canvas')
+    expect(menu).toContain('Not used on full-bleed canvas-layout pages')
   })
 
   it('keeps the account chip inside the collapsing sidebar', () => {

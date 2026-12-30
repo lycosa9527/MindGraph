@@ -18,7 +18,12 @@ from utils.auth import get_current_user
 app = FastAPI()
 app.include_router(router, prefix="/api")
 
-_MARKED = "## 基本信息\n《呼吸作用》教学设计\n本节围绕细胞呼吸展开。\n<!-- mg-reply-kind:teaching_instruction -->"
+_MARKED = (
+    "## 基本信息\n课例名称：《呼吸作用》教学设计\n"
+    "## 教学内容分析\n本节围绕细胞呼吸展开。\n"
+    "## 学习活动设计\n环节一\n"
+    "<!-- mg-reply-kind:teaching_instruction -->"
+)
 
 
 def _make_user() -> SimpleNamespace:
@@ -59,6 +64,20 @@ def test_export_rejects_unmarked_markdown(client: TestClient) -> None:
     response = client.post(
         "/api/export_teaching_design_docx",
         json={"assistant_markdown": "普通问答，没有标记"},
+    )
+    assert response.status_code == 400
+    assert response.json()["detail"] == "teaching_design_not_flagged"
+
+
+def test_export_rejects_marked_follow_up_fragment(client: TestClient) -> None:
+    """A marked refinement of one lesson step is not a teaching-design document."""
+    app.dependency_overrides[get_current_user] = _make_user
+    response = client.post(
+        "/api/export_teaching_design_docx",
+        json={
+            "assistant_markdown": ("### 环节一：创设情境（细化版）\n<!-- mg-reply-kind:teaching_instruction -->"),
+            "reply_kind": "teaching_instruction",
+        },
     )
     assert response.status_code == 400
     assert response.json()["detail"] == "teaching_design_not_flagged"

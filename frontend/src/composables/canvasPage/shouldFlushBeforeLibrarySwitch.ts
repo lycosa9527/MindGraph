@@ -21,6 +21,8 @@ export async function flushCanvasBeforeLibrarySwitch(options: {
   drainPersistQueue: () => Promise<void>
   flushOnLeave: () => Promise<{ saved: boolean; reason?: string }>
   collabOwnsPersist: boolean
+  /** Empty canvas after a previous unload has nothing to persist. */
+  hasPersistableCanvas?: boolean
 }): Promise<'ok' | 'failed'> {
   await options.drainPersistQueue()
   if (!shouldFlushBeforeLibrarySwitch(options)) {
@@ -30,7 +32,8 @@ export async function flushCanvasBeforeLibrarySwitch(options: {
   if (
     !flushResult.saved &&
     flushResult.reason !== 'skipped_empty' &&
-    !(options.collabOwnsPersist && flushResult.reason === 'skipped_guards')
+    !(options.collabOwnsPersist && flushResult.reason === 'skipped_guards') &&
+    !(flushResult.reason === 'skipped_guards' && options.hasPersistableCanvas === false)
   ) {
     return 'failed'
   }

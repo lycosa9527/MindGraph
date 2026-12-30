@@ -1,12 +1,12 @@
 /**
- * Ask the seminar for one 纪要 template. The review keeps a local layout if this fails.
+ * Ask the seminar for one 纪要 template. A failed call leaves the minutes pane empty.
  */
 import { apiRequestJson } from '@/utils/apiClient'
 import type { FaceChatTemplateId } from '@/utils/seminarFaceChatReview'
 
 export async function requestFaceChatTemplateDraft(input: {
   sessionId: string
-  template: FaceChatTemplateId | 'timeline' | 'verbatim'
+  template: FaceChatTemplateId | 'timeline'
   language: string
   zh: boolean
   speakers: string

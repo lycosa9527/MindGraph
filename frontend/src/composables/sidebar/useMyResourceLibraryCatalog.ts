@@ -20,6 +20,10 @@ import {
 } from '@/composables/sidebar/librarySeminarPresentation'
 import { type LibrarySeminarRow, fetchLibrarySeminars } from '@/composables/sidebar/librarySeminars'
 import {
+  patchMyLibraryViewState,
+  readMyLibraryViewState,
+} from '@/composables/sidebar/myLibraryViewState'
+import {
   type ConversationLibraryKind,
   type DiagramSheetKind,
   type LibraryResource,
@@ -34,6 +38,7 @@ import {
 import { useLibraryConversationMembership } from '@/composables/sidebar/useLibraryConversationMembership'
 import { useLibraryConversationPreview } from '@/composables/sidebar/useLibraryConversationPreview'
 import { useLibraryCourseResources } from '@/composables/sidebar/useLibraryCourseResources'
+import { useLibraryTeachingDesigns } from '@/composables/sidebar/useLibraryTeachingDesigns'
 import { useAuthStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { learningSheetLibraryMeta } from '@/utils/learningSheetLibraryMeta'
@@ -44,7 +49,9 @@ import {
 } from '@/utils/libraryConversationClips'
 import { type LibraryCourseResource } from '@/utils/libraryCourseResources'
 import { type LibraryLearningSheet, listLibraryLearningSheets } from '@/utils/libraryLearningSheets'
-import { diagramInMyLibrary } from '@/utils/libraryMembership'
+import { diagramInMyLibrary, seminarInMyLibrary } from '@/utils/libraryMembership'
+import { type LibraryTeachingDesign } from '@/utils/libraryTeachingDesigns'
+import { clearLibraryWorkReturn } from '@/utils/libraryWorkReturn'
 import { MINDMATE_COLLAB_LIBRARY_CHANGED_EVENT } from '@/utils/mindmateSeminarLibrarySave'
 
 const KNOWN_DIAGRAM_TYPES = new Set([
@@ -81,11 +88,12 @@ export function useMyResourceLibraryCatalog() {
   const { data: conversationFolders, isError: conversationFoldersLoadFailed } = useMindmateFolders()
   const { conversationKeptInLibrary } = useLibraryConversationMembership()
 
-  const filter = ref<ResourceFilter>('all')
-  const sheetKind = ref<DiagramSheetKind>('all')
-  const seminarKind = ref<SeminarLibraryKind>('all')
-  const conversationKind = ref<ConversationLibraryKind>('all')
-  const searchQuery = ref('')
+  const storedView = readMyLibraryViewState()
+  const filter = ref<ResourceFilter>(storedView.filter)
+  const sheetKind = ref<DiagramSheetKind>(storedView.sheetKind)
+  const seminarKind = ref<SeminarLibraryKind>(storedView.seminarKind)
+  const conversationKind = ref<ConversationLibraryKind>(storedView.conversationKind)
+  const searchQuery = ref(storedView.searchQuery)
   const seminars = ref<LibrarySeminarRow[]>([])
   const seminarsLoading = ref(false)
   const seminarsLoadFailed = ref(false)
@@ -105,6 +113,15 @@ export function useMyResourceLibraryCatalog() {
     upsertCourse,
     loadCourses,
   } = useLibraryCourseResources()
+  const {
+    designs,
+    designsLoading,
+    designsLoadFailed,
+    designOfId,
+    removeDesign,
+    upsertDesign,
+    loadDesigns,
+  } = useLibraryTeachingDesigns()
   const filters = computed((): ResourceFilter[] =>
     courseFeatureOn.value ? [...RESOURCE_FILTERS] : [...RESOURCE_FILTERS_WITHOUT_COURSES]
   )
@@ -118,6 +135,9 @@ export function useMyResourceLibraryCatalog() {
     }
     if (kind === 'course_resource') {
       return t('sidebar.resource.courseResource')
+    }
+    if (kind === 'teaching_design') {
+      return t('sidebar.resource.teachingDesign')
     }
     return t(`sidebar.resource.${kind}`)
   }
@@ -203,18 +223,20 @@ export function useMyResourceLibraryCatalog() {
           (pinnedIds instanceof Set && pinnedIds.has(conversation.id)),
         diagramType: '',
       }))
-    const rooms: LibraryResource[] = seminars.value.map((seminar) => ({
-      kind: 'seminar',
-      id: seminar.session_id,
-      title: seminar.title,
-      updatedAt:
-        stamp(seminar.last_message_at) ||
-        stamp(seminar.library_saved_at) ||
-        stamp(seminar.ended_at) ||
-        stamp(seminar.started_at),
-      pinned: Boolean(seminar.pinned),
-      diagramType: '',
-    }))
+    const rooms: LibraryResource[] = seminars.value
+      .filter((seminar) => seminarInMyLibrary(seminar))
+      .map((seminar) => ({
+        kind: 'seminar',
+        id: seminar.session_id,
+        title: seminar.title,
+        updatedAt:
+          stamp(seminar.last_message_at) ||
+          stamp(seminar.library_saved_at) ||
+          stamp(seminar.ended_at) ||
+          stamp(seminar.started_at),
+        pinned: Boolean(seminar.pinned),
+        diagramType: '',
+      }))
     const sheetRows: LibraryResource[] = sheets.value.map((sheet) => ({
       kind: 'learning_sheet',
       id: sheet.id,
@@ -241,7 +263,15 @@ export function useMyResourceLibraryCatalog() {
           diagramType: '',
         }))
       : []
-    return diagrams.concat(chats, clipRows, rooms, sheetRows, courseRows)
+    const designRows: LibraryResource[] = designs.value.map((design) => ({
+      kind: 'teaching_design',
+      id: design.id,
+      title: design.title,
+      updatedAt: Date.parse(design.updated_at) || Date.parse(design.created_at) || 0,
+      pinned: false,
+      diagramType: '',
+    }))
+    return diagrams.concat(chats, clipRows, rooms, sheetRows, courseRows, designRows)
   })
 
   function folderNameOf(item: LibraryResource): string {
@@ -309,6 +339,13 @@ export function useMyResourceLibraryCatalog() {
     return courseOfId(item.id)
   }
 
+  function designOf(item: LibraryResource): LibraryTeachingDesign | undefined {
+    if (item.kind !== 'teaching_design') {
+      return undefined
+    }
+    return designOfId(item.id)
+  }
+
   function removeSheet(sheetId: string): void {
     sheets.value = sheets.value.filter((sheet) => sheet.id !== sheetId)
   }
@@ -317,6 +354,7 @@ export function useMyResourceLibraryCatalog() {
     const seminar = seminarOf(item)
     const sheet = sheetOf(item)
     const course = courseOf(item)
+    const design = designOf(item)
     return [
       itemTitle(item),
       kindLabel(item.kind),
@@ -326,6 +364,7 @@ export function useMyResourceLibraryCatalog() {
       seminarMemberNames(seminar, currentLanguage.value),
       sheet?.filename ?? '',
       course?.filename ?? '',
+      design?.filename ?? '',
     ].join(' ')
   }
 
@@ -336,7 +375,8 @@ export function useMyResourceLibraryCatalog() {
       !seminarsLoading.value &&
       !sheetsLoading.value &&
       !clipsLoading.value &&
-      !coursesLoading.value
+      !coursesLoading.value &&
+      !designsLoading.value
   )
   const visibleResources = computed(() =>
     resources.value.filter((item) => {
@@ -358,7 +398,8 @@ export function useMyResourceLibraryCatalog() {
       seminarsLoading.value ||
       sheetsLoading.value ||
       clipsLoading.value ||
-      coursesLoading.value
+      coursesLoading.value ||
+      designsLoading.value
   )
   const hasAny = computed(() => resources.value.length > 0)
   const isSearching = computed(() => searchQuery.value.trim().length > 0)
@@ -390,7 +431,7 @@ export function useMyResourceLibraryCatalog() {
       const sheet = sheetOf(item)
       return learningSheetLibraryMeta(kindLabel(item.kind), sheet?.file_format ?? 'pdf', time)
     }
-    if (item.kind === 'course_resource') {
+    if (item.kind === 'course_resource' || item.kind === 'teaching_design') {
       const source = kindLabel(item.kind)
       return time ? `${source} | ${time}` : source
     }
@@ -453,7 +494,8 @@ export function useMyResourceLibraryCatalog() {
     if (
       item.kind === 'learning_sheet' ||
       item.kind === 'conversation_clip' ||
-      item.kind === 'course_resource'
+      item.kind === 'course_resource' ||
+      item.kind === 'teaching_design'
     ) {
       return true
     }
@@ -547,10 +589,12 @@ export function useMyResourceLibraryCatalog() {
       sheets.value = []
       clips.value = []
       courses.value = []
+      designs.value = []
       seminarsLoadFailed.value = false
       sheetsLoadFailed.value = false
       clipsLoadFailed.value = false
       coursesLoadFailed.value = false
+      designsLoadFailed.value = false
       clearPreview()
       return
     }
@@ -562,6 +606,7 @@ export function useMyResourceLibraryCatalog() {
     void loadSheets()
     void loadClips()
     void loadCourses()
+    void loadDesigns()
     void queryClient.invalidateQueries({ queryKey: difyKeys.conversations() })
     void queryClient.invalidateQueries({ queryKey: difyKeys.pinned() })
     void queryClient.invalidateQueries({ queryKey: difyKeys.mindmateFolders() })
@@ -575,6 +620,7 @@ export function useMyResourceLibraryCatalog() {
   }
 
   onMounted(() => {
+    clearLibraryWorkReturn()
     refreshLibrary()
     window.addEventListener(MINDMATE_COLLAB_LIBRARY_CHANGED_EVENT, refreshLibrary)
     window.addEventListener(MINDMATE_LIBRARY_CLIPS_CHANGED_EVENT, refreshLibrary)
@@ -601,6 +647,16 @@ export function useMyResourceLibraryCatalog() {
     void loadCourses()
   })
 
+  watch([filter, sheetKind, seminarKind, conversationKind, searchQuery], () => {
+    patchMyLibraryViewState({
+      filter: filter.value,
+      sheetKind: sheetKind.value,
+      seminarKind: seminarKind.value,
+      conversationKind: conversationKind.value,
+      searchQuery: searchQuery.value,
+    })
+  })
+
   return {
     t,
     conversationsData,
@@ -622,6 +678,9 @@ export function useMyResourceLibraryCatalog() {
     coursesLoading,
     coursesLoadFailed,
     courseFeatureOn,
+    designs,
+    designsLoading,
+    designsLoadFailed,
     filter,
     sheetKind,
     seminarKind,
@@ -652,8 +711,11 @@ export function useMyResourceLibraryCatalog() {
     sheetOf,
     clipOf,
     courseOf,
+    designOf,
     removeCourse,
     upsertCourse,
+    removeDesign,
+    upsertDesign,
     diagramMenuList,
     conversationFiled,
     removeSheet,

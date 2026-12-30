@@ -2,25 +2,52 @@
 /**
  * Assign schools to one expert or regional expert from the user editor.
  */
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
+import { useQueryClient } from '@tanstack/vue-query'
+
+import { SWISS_GLASS_CARD_POPPER_Z } from '@/components/common/swissGlassStack'
 import { useLanguage, useNotifications } from '@/composables'
 import {
   type UserSchoolBindingSchool,
   fetchAdminUserSchoolBindings,
   updateAdminUserSchoolBindings,
 } from '@/composables/queries/adminApi'
+import { adminKeys } from '@/composables/queries/adminKeys'
 
-const props = defineProps<{
-  userId: number
-  readOnly?: boolean
-  active?: boolean
-}>()
+const props = withDefaults(
+  defineProps<{
+    userId: number
+    readOnly?: boolean
+    active?: boolean
+    /** Light admin panel vs dark MindBot user editor. */
+    appearance?: 'mindbot' | 'swiss'
+  }>(),
+  {
+    readOnly: false,
+    active: true,
+    appearance: 'mindbot',
+  }
+)
 
 const { t } = useLanguage()
 const notify = useNotifications()
+const queryClient = useQueryClient()
 
 const MINDBOT_SELECT_POPPER_WIDE = 'mindbot-swiss-select-popper mindbot-swiss-select-popper--wide'
+const SWISS_SELECT_POPPER = 'admin-users-school-select-popper admin-role-school-binding-popper'
+
+const selectPopperClass = computed(() =>
+  props.appearance === 'swiss' ? SWISS_SELECT_POPPER : MINDBOT_SELECT_POPPER_WIDE
+)
+const selectPopperStyle = computed(() =>
+  props.appearance === 'swiss' ? { zIndex: SWISS_GLASS_CARD_POPPER_Z } : undefined
+)
+const selectClass = computed(() =>
+  props.appearance === 'swiss'
+    ? 'admin-user-school-bindings-select w-full'
+    : 'admin-user-school-bindings-select mindbot-swiss-select w-full'
+)
 
 const loading = ref(false)
 const ready = ref(false)
@@ -70,6 +97,10 @@ async function saveBindings(): Promise<boolean> {
     const data = await updateAdminUserSchoolBindings(props.userId, boundOrgIds.value)
     schools.value = data.schools
     boundOrgIds.value = [...data.bound_org_ids]
+    void queryClient.invalidateQueries({ queryKey: adminKeys.organizations() })
+    void queryClient.invalidateQueries({
+      queryKey: adminKeys.roles.platformMembers('regional_expert'),
+    })
     return true
   } catch (err) {
     const detail = err instanceof Error ? err.message : ''
@@ -101,23 +132,35 @@ defineExpose({ saveBindings })
       v-model="boundOrgIds"
       multiple
       filterable
-      collapse-tags
-      collapse-tags-tooltip
       :loading="loading"
       :disabled="props.readOnly || loading"
       :placeholder="t('admin.userSchoolBindingPlaceholder')"
-      class="mindbot-swiss-select w-full max-w-md"
+      :class="selectClass"
       teleported
-      :popper-class="MINDBOT_SELECT_POPPER_WIDE"
+      append-to="body"
+      :fit-input-width="appearance === 'swiss'"
+      :placement="appearance === 'swiss' ? 'bottom-start' : 'bottom'"
+      :popper-class="selectPopperClass"
+      :popper-style="selectPopperStyle"
     >
       <el-option
         v-for="row in schools"
         :key="row.id"
         :label="schoolLabel(row)"
         :value="row.id"
-      />
+      >
+        <span
+          v-if="appearance === 'swiss'"
+          class="admin-swiss-school-option__label"
+        >
+          {{ schoolLabel(row) }}
+        </span>
+      </el-option>
     </el-select>
-    <p class="mindbot-swiss-hint mt-2 text-xs leading-relaxed">
+    <p
+      class="mt-2 text-xs leading-relaxed"
+      :class="appearance === 'swiss' ? 'text-[#7a8ca6]' : 'mindbot-swiss-hint'"
+    >
       <I18nText k="admin.userSchoolBindingHint" />
     </p>
   </el-form-item>

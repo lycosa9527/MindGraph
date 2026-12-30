@@ -311,29 +311,34 @@ onBeforeUnmount(() => {
           @focusout="brandHovered = false"
           @click="onLogoClick"
         >
-          <el-button
-            v-if="showCollapsedLogoExpand"
-            text
-            circle
-            size="small"
-            class="sidebar-header-collapse shrink-0"
-            :title="sidebar.t('sidebar.expandSidebar')"
-            :aria-label="sidebar.t('sidebar.expandSidebar')"
-            @click.stop="toggleCollapsed()"
-          >
-            <PanelLeftOpen class="w-4.5 h-4.5" />
-          </el-button>
           <div
-            v-else
-            class="brand-logo bg-stone-900 flex items-center justify-center text-white font-semibold shrink-0"
-            :class="
-              brandHeaderLayout === 'compact' || isClosed
-                ? 'w-7 h-7 rounded-lg text-sm'
-                : 'w-10 h-10 rounded-xl text-lg'
-            "
-            aria-hidden="true"
+            class="brand-mark flex items-center justify-center shrink-0"
+            :class="{ 'brand-mark--collapsed': isClosed }"
           >
-            M
+            <el-button
+              v-if="showCollapsedLogoExpand"
+              text
+              circle
+              size="small"
+              class="sidebar-header-collapse sidebar-header-expand shrink-0"
+              :title="sidebar.t('sidebar.expandSidebar')"
+              :aria-label="sidebar.t('sidebar.expandSidebar')"
+              @click.stop="toggleCollapsed()"
+            >
+              <PanelLeftOpen class="w-4.5 h-4.5" />
+            </el-button>
+            <div
+              v-else
+              class="brand-logo bg-stone-900 flex items-center justify-center text-white font-semibold shrink-0"
+              :class="
+                brandHeaderLayout === 'compact' || isClosed
+                  ? 'w-7 h-7 rounded-lg text-sm'
+                  : 'w-10 h-10 rounded-xl text-lg'
+              "
+              aria-hidden="true"
+            >
+              M
+            </div>
           </div>
           <span
             v-if="!isClosed && brandHeaderLayout === 'compact'"
@@ -436,6 +441,9 @@ onBeforeUnmount(() => {
 
 .sidebar-header--collapsed {
   justify-content: center;
+  box-sizing: border-box;
+  height: 53px;
+  min-height: 53px;
   padding: 12px 8px;
 }
 
@@ -443,6 +451,19 @@ onBeforeUnmount(() => {
   flex: none;
   display: flex;
   justify-content: center;
+}
+
+.brand-mark--collapsed {
+  width: 28px;
+  height: 28px;
+}
+
+.sidebar-header--collapsed .sidebar-header-expand.el-button {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
 }
 
 .logo-link {

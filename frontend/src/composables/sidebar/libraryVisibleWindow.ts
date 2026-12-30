@@ -1,5 +1,5 @@
 /**
- * 我的成果库 shows the first batch of cards, then the next batch on scroll.
+ * 我的作品库 shows the first batch of cards, then the next batch on scroll.
  */
 
 export const LIBRARY_VISIBLE_BATCH = 30

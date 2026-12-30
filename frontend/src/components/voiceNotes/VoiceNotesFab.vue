@@ -14,6 +14,7 @@ import { storeToRefs } from 'pinia'
 import { Mic } from '@lucide/vue'
 
 import { useLanguage } from '@/composables/core/useLanguage'
+import { seminarFaceChatSessionOpen } from '@/composables/mindmate/seminarFaceChatDock'
 import { isMobileAppPath } from '@/composables/voiceNotes/mobileVoiceNotesFinish'
 import { useVoiceNotesGenerate } from '@/composables/voiceNotes/useVoiceNotesGenerate'
 import { useVoiceNotesSessionChrome } from '@/composables/voiceNotes/useVoiceNotesSessionChrome'
@@ -33,6 +34,7 @@ const { actions } = useVoiceNotesSessionChrome({
   persisting: session.persisting,
 })
 const isMobileShell = computed(() => route.meta.layout === 'mobile' || isMobileAppPath(route.path))
+const faceChatActive = computed(() => seminarFaceChatSessionOpen.value)
 
 const fabRef = ref<HTMLElement | null>(null)
 const menuOpen = ref(false)
@@ -263,7 +265,7 @@ onUnmounted(() => {
 <template>
   <Teleport to="body">
     <button
-      v-show="enabled && !isMobileShell"
+      v-show="enabled && !isMobileShell && !faceChatActive"
       ref="fabRef"
       type="button"
       class="voice-notes-fab"
@@ -293,7 +295,7 @@ onUnmounted(() => {
     </button>
 
     <div
-      v-if="enabled && !isMobileShell && menuOpen"
+      v-if="enabled && !isMobileShell && !faceChatActive && menuOpen"
       class="voice-notes-ctx"
       :class="{
         'voice-notes-ctx--up': menuOpenUp,

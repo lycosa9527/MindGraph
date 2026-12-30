@@ -56,7 +56,9 @@ def test_prompt_keeps_the_transcript_and_asks_for_json() -> None:
     """The model sees the seminar text and the minutes keys, not a chat opener."""
     prompt = build_minutes_prompt(_draft())
     assert "只输出 JSON" in prompt
+    assert "summary" in prompt
     assert "consensus" in prompt
+    assert "不要照抄口头禅" in prompt
     assert "先改导入" in prompt
     assert "框架.pdf" in prompt
     assert "这节课的导入太长" in prompt

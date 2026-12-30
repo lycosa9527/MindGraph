@@ -295,6 +295,13 @@ export default defineConfig({
       // Learning Space deadline field. Without this, the first /learning-space
       // visit discovers the date-picker CSS, then Vite reloads the whole page.
       'element-plus/es/components/date-picker/style/css',
+      // Cooperation cockpit and teacher usage import the modular ECharts build.
+      // Without include, the first admin/schools load can 504 "Outdated Optimize Dep".
+      'echarts/core',
+      'echarts/charts',
+      'echarts/components',
+      'echarts/features',
+      'echarts/renderers',
     ],
     // 插入公式: do not prebundle mathlive into .vite/deps/mathlive.js — that
     // URL 404s/504s when the dep cache is stale (WSL /mnt vs ~/src).

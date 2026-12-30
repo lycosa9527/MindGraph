@@ -93,12 +93,46 @@ describe('mindMateActiveThread helpers', () => {
       {
         id: 'dify-2',
         query: '请帮我生成《呼吸作用》的教学设计。',
-        answer: '课例正文\n[mg-reply-kind:teaching_instruction]',
+        answer: [
+          '## 基本信息',
+          '课例名称：《呼吸作用》教学设计',
+          '## 教学内容分析',
+          '本节围绕细胞呼吸展开。',
+          '## 学习活动设计',
+          '环节一',
+          '[mg-reply-kind:teaching_instruction]',
+        ].join('\n'),
         created_at: 100,
       },
     ])
     expect(mapped[1].exportWordTemplate).toBe(true)
     expect(mapped[1].replyKind).toBe('teaching_instruction')
+  })
+
+  it('mapDifyMessagesToMindMate leaves ordinary replies unflagged', () => {
+    const mapped = mapDifyMessagesToMindMate([
+      {
+        id: 'dify-3',
+        query: '什么是形成性评价？',
+        answer: '形成性评价是在教学过程中收集证据并调整教学。',
+        created_at: 100,
+      },
+    ])
+    expect(mapped[1].exportWordTemplate).toBeUndefined()
+    expect(mapped[1].replyKind).toBeUndefined()
+  })
+
+  it('mapDifyMessagesToMindMate leaves marked follow-up fragments unflagged', () => {
+    const mapped = mapDifyMessagesToMindMate([
+      {
+        id: 'dify-4',
+        query: '细化环节一',
+        answer: '### 环节一：创设情境（细化版）\n本环节承担三项功能。\n[mg-reply-kind:teaching_instruction]',
+        created_at: 100,
+      },
+    ])
+    expect(mapped[1].exportWordTemplate).toBeUndefined()
+    expect(mapped[1].replyKind).toBeUndefined()
   })
 
   it('threadsContentEqual compares role and content only', () => {

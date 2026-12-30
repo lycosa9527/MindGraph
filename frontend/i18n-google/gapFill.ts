@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { localeNamespaceBanner } from '../scripts/i18nFileBanner.ts'
-import { translateBatch } from './googleBatch.ts'
+import { placeholdersPreserved, translateBatch } from './googleBatch.ts'
 import { isKeepFill } from './keepFill.ts'
 import { type Namespace } from './namespaces.ts'
 
@@ -54,10 +54,7 @@ function escapeRegExp(s: string): string {
 
 /** Replace one message line. Leaves the rest of the file untouched. */
 export function replaceMessageLine(raw: string, key: string, value: string): string {
-  const re = new RegExp(
-    `^(\\s*'${escapeRegExp(key)}'\\s*:\\s*)'(?:\\\\'|[^'])*'(\\s*,?)\\s*$`,
-    'm'
-  )
+  const re = new RegExp(`^(\\s*'${escapeRegExp(key)}'\\s*:\\s*)'(?:\\\\'|[^'])*'(\\s*,?)\\s*$`, 'm')
   const quoted = `'${escapeSq(value)}'`
   if (!re.test(raw)) {
     return raw
@@ -144,7 +141,11 @@ export async function fillNamespace(
     let kept = 0
     for (let i = 0; i < gaps.length; i++) {
       const next = translated[i]
-      if (typeof next !== 'string' || next.trim().length === 0) {
+      if (
+        typeof next !== 'string' ||
+        next.trim().length === 0 ||
+        !placeholdersPreserved(gaps[i].zhText, next)
+      ) {
         failed += 1
         continue
       }
@@ -174,7 +175,11 @@ export async function fillNamespace(
   for (let i = 0; i < gaps.length; i++) {
     const { key } = gaps[i]
     const next = translated[i]
-    if (typeof next === 'string' && next.trim().length > 0) {
+    if (
+      typeof next === 'string' &&
+      next.trim().length > 0 &&
+      placeholdersPreserved(gaps[i].zhText, next)
+    ) {
       out[key] = next
       kept += 1
     } else {

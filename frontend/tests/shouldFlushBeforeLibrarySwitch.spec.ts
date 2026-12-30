@@ -90,4 +90,17 @@ describe('flushCanvasBeforeLibrarySwitch', () => {
       })
     ).resolves.toBe('ok')
   })
+
+  it('lets a switch continue when the canvas was already unloaded', async () => {
+    await expect(
+      flushCanvasBeforeLibrarySwitch({
+        isDirty: true,
+        isGenerating: false,
+        drainPersistQueue: async () => undefined,
+        flushOnLeave: async () => ({ saved: false, reason: 'skipped_guards' }),
+        collabOwnsPersist: false,
+        hasPersistableCanvas: false,
+      })
+    ).resolves.toBe('ok')
+  })
 })

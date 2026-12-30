@@ -3,6 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { renderRichMarkdownHtmlImpl } from '@/composables/core/markdownRenderer'
 
 describe('workshop markdown fences', () => {
+  it('hides teaching-instruction reply markers', () => {
+    const html = renderRichMarkdownHtmlImpl(
+      '心理准备。\n<!-- mg-reply-kind:teaching_instruction -->\n[mg-reply-kind:teaching_instruction]'
+    )
+    expect(html).toContain('心理准备。')
+    expect(html).not.toContain('mg-reply-kind')
+  })
+
   it('renders pipe tables', () => {
     const html = renderRichMarkdownHtmlImpl('| A | B |\n| --- | --- |\n| 1 | 2 |')
     expect(html).toContain('<table>')

@@ -46,12 +46,12 @@ const items: LibraryResource[] = [
 ]
 
 describe('RESOURCE_FILTERS', () => {
-  it('puts diagrams immediately after all', () => {
-    expect(RESOURCE_FILTERS.slice(0, 2)).toEqual(['all', 'diagram'])
+  it('puts teaching designs immediately after all', () => {
+    expect(RESOURCE_FILTERS.slice(0, 3)).toEqual(['all', 'teaching_design', 'diagram'])
   })
 
   it('puts AI course resources immediately after diagrams', () => {
-    expect(RESOURCE_FILTERS[2]).toBe('course_resource')
+    expect(RESOURCE_FILTERS[3]).toBe('course_resource')
   })
 })
 

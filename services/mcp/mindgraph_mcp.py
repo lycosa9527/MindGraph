@@ -128,7 +128,7 @@ def build_mindgraph_mcp() -> MCPServer:
         instructions=(
             "MindGraph canvas and library control for WorkBuddy. "
             "Open a diagram in the in-app browser, then edit the live canvas. "
-            "Save interactive HTML pages into 我的成果库 with save_course_resource. "
+            "Save interactive HTML pages into 我的作品库 with save_course_resource. "
             "That upload returns the same share link as 复制链接. "
             "Change expiry or the viewer cap later with share_course_resource. "
             "Omitting those fields keeps the remaining expiry, same as 复制链接. "

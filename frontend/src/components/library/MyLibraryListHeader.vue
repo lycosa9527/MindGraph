@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Column titles for the 我的成果库 list view.
+ * Column titles for the 我的作品库 list view.
  */
 </script>
 

@@ -163,7 +163,7 @@ it('offers a library link per revision, accepts a later request and never sends 
   try {
     canPublish.value = true
     await nextTick()
-    await submitPrompt('保存到成果库')
+    await submitPrompt('保存到作品库')
     expect(document.querySelector('.problem')?.textContent).toContain('canvas.web.needPage')
     expect(plans).toHaveLength(0)
     await send('Mars')

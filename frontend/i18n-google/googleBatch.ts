@@ -21,22 +21,44 @@ export function googleToForLocale(code: string, htmlLang: string): string {
   return seg
 }
 
+const BRAND_RE = /MindGraph|MindMate|MindBot/g
+
 export function protectPlaceholders(s: string): { text: string; tokens: string[] } {
   const tokens: string[] = []
   let i = 0
-  const text = s.replace(PLACEHOLDER_RE, (m) => {
-    tokens.push(m)
-    return `__MG_${i++}__`
-  })
+  const text = s
+    .replace(PLACEHOLDER_RE, (m) => {
+      tokens.push(m)
+      return `__MG_${i++}__`
+    })
+    .replace(BRAND_RE, (m) => {
+      tokens.push(m)
+      return `__MG_${i++}__`
+    })
   return { text, tokens }
 }
 
 export function restorePlaceholders(s: string, tokens: string[]): string {
   let out = s
   for (let i = 0; i < tokens.length; i++) {
-    out = out.replace(`__MG_${i}__`, tokens[i])
+    const exact = `__MG_${i}__`
+    if (out.includes(exact)) {
+      out = out.split(exact).join(tokens[i])
+      continue
+    }
+    const mutated = new RegExp(`_{1,2}\\s*[^_{}\\s]{1,12}\\s*\\.?\\s*${i}\\s*_{1,2}`, 'g')
+    out = out.replace(mutated, tokens[i])
   }
   return out
+}
+
+export function placeholdersPreserved(source: string, translated: string): boolean {
+  const sourceSlots = [...source.matchAll(PLACEHOLDER_RE)].map((match) => match[0]).sort()
+  const translatedSlots = [...translated.matchAll(PLACEHOLDER_RE)].map((match) => match[0]).sort()
+  if (sourceSlots.length !== translatedSlots.length) {
+    return false
+  }
+  return sourceSlots.every((slot, index) => slot === translatedSlots[index])
 }
 
 const BATCH_TIMEOUT_MS = 40_000
@@ -66,7 +88,11 @@ function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
   })
 }
 
-export async function translateBatch(texts: string[], to: string): Promise<string[]> {
+export async function translateBatch(
+  texts: string[],
+  to: string,
+  from = 'zh-CN'
+): Promise<string[]> {
   if (texts.length === 0) {
     return []
   }
@@ -84,7 +110,7 @@ export async function translateBatch(texts: string[], to: string): Promise<strin
       try {
         const res = await withTimeout(
           translate(inputs, {
-            from: 'zh-CN',
+            from,
             to,
             forceTo: true,
             forceBatch: true,

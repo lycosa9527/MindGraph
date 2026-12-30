@@ -50,7 +50,7 @@ Canvas workshop fan-out: [ARCHITECTURE.md](ARCHITECTURE.md) ([中文](zh/ARCHITE
 | [OAuth QR login](architecture/oauth_qr_login.md) | [中文](zh/architecture/oauth_qr_login.md) | WeChat and DingTalk / 微信与钉钉 |
 | [School public hosts](architecture/school_public_hosts.md) | [中文](zh/architecture/school_public_hosts.md) | `school.mindspringedu.com` from 组织管理 |
 | [Diagram share links](architecture/diagram_share_links.md) | [中文](zh/architecture/diagram_share_links.md) | Canvas 文件 → 分享 `/l/{token}` |
-| [Interactive pages](architecture/ai_course_resources.md) | [中文](zh/architecture/ai_course_resources.md) | 我的成果库 互动网页, `/c/{token}` |
+| [Interactive pages](architecture/ai_course_resources.md) | [中文](zh/architecture/ai_course_resources.md) | 我的作品库 互动网页, `/c/{token}` |
 | [Course study tabs](architecture/course_study_tabs.md) | [中文](zh/architecture/course_study_tabs.md) | Shared lessons, CDN, COS catalog / 共享课程 |
 | [Alipay operations](architecture/alipay_operations.md) | [中文](zh/architecture/alipay_operations.md) | Checkout rollout and reconciliation / 支付上线与对账 |
 | [School SSO portal](architecture/school_sso_portal.md) | [中文](zh/architecture/school_sso_portal.md) | 校外登录 adapters for Bayi and 雁南小学 |

@@ -5,6 +5,8 @@ from __future__ import annotations
 from services.diagram.assistant_markdown import strip_diagram_id_html_comments
 from services.mindmate.teaching_design_flag import (
     ensure_teaching_instruction_marker,
+    is_teaching_design_document,
+    is_teaching_design_reply,
     is_teaching_instruction_text,
     mindmate_meta_from_workflow_chunk,
     parse_reply_kind_from_outputs,
@@ -40,7 +42,20 @@ def test_workflow_outputs_and_request_gate() -> None:
     assert parse_reply_kind_from_outputs({"export_word_template": True})
     assert parse_reply_kind_from_outputs({"export_word_template": "true"})
     assert parse_reply_kind_from_outputs({"other": 1}) is None
-    assert teaching_instruction_from_request("teaching_instruction", "no marker") is True
+    complete = (
+        "## 基本信息\n课例名称：《呼吸作用》教学设计\n"
+        "## 教学内容分析\n本节围绕细胞呼吸展开。\n"
+        "## 学习活动设计\n环节一\n"
+    )
+    fragment = "### 环节一：创设情境（细化版）\n<!-- mg-reply-kind:teaching_instruction -->"
+    assert is_teaching_design_document(complete) is True
+    marked_complete = complete + "\n<!-- mg-reply-kind:teaching_instruction -->"
+    assert is_teaching_design_reply(marked_complete) is True
+    assert is_teaching_design_document(fragment) is False
+    assert is_teaching_design_reply(fragment) is False
+    assert teaching_instruction_from_request("teaching_instruction", complete) is True
+    assert teaching_instruction_from_request("teaching_instruction", "no marker") is False
+    assert teaching_instruction_from_request("teaching_instruction", fragment) is False
     assert teaching_instruction_from_request(None, "plain") is False
     meta = mindmate_meta_from_workflow_chunk(
         {"event": "workflow_finished", "data": {"outputs": {"mg_reply_kind": "teaching_instruction"}}}

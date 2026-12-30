@@ -13,6 +13,7 @@ from models.domain.mindmate_seminar import MindmateSeminarSession
 from services.features.mindmate_seminar.library_archive import (
     finished_seminar_save_block_reason,
     merge_library_sessions,
+    remove_finished_seminar_from_library,
     saved_seminar_edit_block_reason,
     saved_seminar_summary,
     saved_seminar_title_error,
@@ -48,6 +49,16 @@ def test_live_seminar_cannot_be_saved_yet() -> None:
     assert reason == "still_live"
 
 
+def test_live_seminar_cannot_leave_the_library_yet() -> None:
+    """Removing from the library waits until the room has ended."""
+    reason = finished_seminar_save_block_reason(
+        ended_at=None,
+        owner_user_id=7,
+        actor_user_id=7,
+    )
+    assert reason == "still_live"
+
+
 def test_only_the_owner_can_save() -> None:
     """Another participant is not the library owner."""
     reason = finished_seminar_save_block_reason(
@@ -59,10 +70,10 @@ def test_only_the_owner_can_save() -> None:
 
 
 def test_only_the_owner_can_reopen_a_saved_seminar() -> None:
-    """Continue session is refused for a joiner and for a seminar that was never saved."""
+    """Continue session is refused for a joiner. Leaving the library does not block it."""
     saved_at = datetime(2026, 9, 28, tzinfo=UTC)
     assert reopen_block_reason(owner_user_id=7, actor_user_id=8, library_saved_at=saved_at) == "not_owner"
-    assert reopen_block_reason(owner_user_id=7, actor_user_id=7, library_saved_at=None) == "not_saved"
+    assert reopen_block_reason(owner_user_id=7, actor_user_id=7, library_saved_at=None) is None
     assert reopen_block_reason(owner_user_id=7, actor_user_id=7, library_saved_at=saved_at) is None
 
 
@@ -153,7 +164,7 @@ def test_only_the_owner_can_edit_a_saved_seminar() -> None:
             library_saved_at=None,
             ended_at=saved_at,
         )
-        == "not_found"
+        is None
     )
     assert (
         saved_seminar_edit_block_reason(
@@ -284,3 +295,42 @@ async def test_library_card_fields_use_one_system_session() -> None:
     assert opened == 1
     assert rows[0]["members"][0]["user_id"] == 7
     assert rows[0]["cross_school"] is False
+
+
+@pytest.mark.asyncio
+async def test_remove_finished_seminar_clears_library_membership() -> None:
+    """Leaving 我的作品库 keeps the ended transcript and only drops membership."""
+    saved_at = datetime(2026, 9, 28, tzinfo=UTC)
+    session = MindmateSeminarSession(
+        id="session-1",
+        code="ABC-DEF",
+        owner_user_id=7,
+        title="Grade 5 seminar",
+        visibility="organization",
+        duration_preset="today",
+        started_at=saved_at,
+        ended_at=saved_at,
+        library_saved_at=saved_at,
+    )
+    result = MagicMock()
+    result.scalar_one_or_none.return_value = session
+    db = AsyncMock()
+    db.execute = AsyncMock(return_value=result)
+    db.commit = AsyncMock()
+    db.refresh = AsyncMock()
+
+    @asynccontextmanager
+    async def _session(_user_id: int) -> AsyncIterator[AsyncMock]:
+        yield db
+
+    with patch(
+        "services.features.mindmate_seminar.library_archive.user_rls_session",
+        _session,
+    ):
+        summary, reason = await remove_finished_seminar_from_library("session-1", 7)
+
+    assert reason is None
+    assert session.library_saved_at is None
+    assert summary is not None
+    assert summary["session_id"] == "session-1"
+    db.commit.assert_awaited()

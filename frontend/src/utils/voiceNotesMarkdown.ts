@@ -3,6 +3,7 @@
  * plus a trailing comment with talker slots, remaps, and voiceprint id.
  */
 import { DOC_SUMMARY_MAX_INPUT_CHARS } from '@/config/docSummaryApi'
+import { restoreFaceChatTurnClock } from '@/utils/faceChatTurnClock'
 import {
   type VoiceNotesTurn,
   mergeSpeakerSlots,
@@ -123,6 +124,33 @@ function applyTurnIds(turns: VoiceNotesTurn[], ids: number[]): VoiceNotesTurn[] 
   )
 }
 
+function parseStartTimes(raw: unknown): number[] {
+  if (!Array.isArray(raw)) return []
+  const starts: number[] = []
+  for (const value of raw) {
+    const ms = typeof value === 'number' ? value : Number(value)
+    if (!Number.isFinite(ms) || ms < 0) return []
+    starts.push(Math.floor(ms))
+  }
+  return starts
+}
+
+function applyTurnStarts(turns: VoiceNotesTurn[], starts: number[]): VoiceNotesTurn[] {
+  if (!starts.length || !turns.length) return turns
+  if (starts.length === turns.length) {
+    return turns.map((turn, index) =>
+      starts[index] === turn.startTime ? turn : { ...turn, startTime: starts[index] }
+    )
+  }
+  const last = Math.max(turns.length - 1, 1)
+  const sourceLast = Math.max(starts.length - 1, 0)
+  return turns.map((turn, index) => {
+    const source = Math.round((index * sourceLast) / last)
+    const startTime = starts[source] ?? turn.startTime
+    return startTime === turn.startTime ? turn : { ...turn, startTime }
+  })
+}
+
 export function serializeVoiceNotesMarkdown(input: {
   turns: VoiceNotesTurn[]
   speakerNames: Record<number, string>
@@ -169,6 +197,7 @@ function renderVoiceNotesMarkdown(
     ctx: normalizeVoiceNotesContextId(input.speakerContextId),
     saved_at: parseSavedAt(input.savedAt) ?? Date.now(),
     elapsed_ms: parseElapsedMs(input.elapsedMs),
+    starts: turns.map((turn) => Math.max(0, Math.floor(turn.startTime))),
   }
   return `${body}\n\n<!-- ${META_MARKER}:${VOICE_NOTES_MD_VERSION}\n${JSON.stringify(meta)}\n-->`
 }
@@ -202,7 +231,10 @@ export function parseVoiceNotesMarkdown(
   if (meta.v !== VOICE_NOTES_MD_VERSION) {
     return parseVoiceNotesMarkdown(body, defaultLabelTemplate)
   }
-  const turns = applyTurnIds(parsed.turns, parseSpeakerIds(meta.ids))
+  const elapsedMs = parseElapsedMs(meta.elapsed_ms)
+  const starts = parseStartTimes(meta.starts)
+  const timed = applyTurnStarts(applyTurnIds(parsed.turns, parseSpeakerIds(meta.ids)), starts)
+  const turns = starts.length ? timed : restoreFaceChatTurnClock(timed, elapsedMs)
   return {
     turns,
     speakerNames: parseNameMap(meta.names),
@@ -213,6 +245,6 @@ export function parseVoiceNotesMarkdown(
     speakerRemaps: parseRemapMap(meta.remaps),
     speakerContextId: typeof meta.ctx === 'string' ? normalizeVoiceNotesContextId(meta.ctx) : '',
     savedAt: parseSavedAt(meta.saved_at),
-    elapsedMs: parseElapsedMs(meta.elapsed_ms),
+    elapsedMs,
   }
 }

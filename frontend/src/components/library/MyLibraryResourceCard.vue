@@ -11,6 +11,8 @@ import { Archive, ChevronRight, MoreHorizontal } from '@lucide/vue'
 import FileText from 'kubai-icons-vue/duotone/icons/file-text'
 
 import ConversationSparkleIcon from '@/components/library/ConversationSparkleIcon.vue'
+import LibraryLearningSheetIcon from '@/components/library/LibraryLearningSheetIcon.vue'
+import LibraryWordFileIcon from '@/components/library/LibraryWordFileIcon.vue'
 import DiagramPreviewSvg from '@/components/mindgraph/DiagramPreviewSvg.vue'
 import MindMapNavIcon from '@/components/sidebar/MindMapNavIcon.vue'
 import { useLanguage } from '@/composables'
@@ -50,6 +52,7 @@ const props = withDefaults(
     sheetActions?: boolean
     clipActions?: boolean
     courseActions?: boolean
+    designActions?: boolean
     diagramType?: string
     showCopy?: boolean
     typeLabel?: string
@@ -62,6 +65,7 @@ const props = withDefaults(
     sheetActions: false,
     clipActions: false,
     courseActions: false,
+    designActions: false,
     diagramType: '',
     showCopy: false,
     typeLabel: '',
@@ -80,6 +84,7 @@ const { t, currentLanguage } = useLanguage()
 const isListView = useMyLibraryListView()
 const { ownerName, ownerAvatar } = useMyLibraryOwner()
 const markSize = computed(() => (isListView.value ? 18 : 26))
+const largeMarkSize = computed(() => (isListView.value ? 22 : 34))
 
 const previewType = computed((): DiagramType => {
   const mapped = props.diagramType === 'mind_map' ? 'mindmap' : props.diagramType
@@ -105,6 +110,9 @@ const listType = computed(() => {
   }
   if (props.kind === 'course_resource') {
     return t('sidebar.resource.courseResource')
+  }
+  if (props.kind === 'teaching_design') {
+    return t('sidebar.resource.teachingDesign')
   }
   if (props.kind === 'seminar') {
     return t('sidebar.resource.seminar')
@@ -138,8 +146,16 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
           class="my-library-card-mode"
           >{{ props.iconLabel }}</span
         >
+        <LibraryWordFileIcon
+          v-else-if="props.kind === 'teaching_design'"
+          :size="largeMarkSize"
+        />
+        <LibraryLearningSheetIcon
+          v-else-if="props.kind === 'learning_sheet'"
+          :size="largeMarkSize"
+        />
         <FileText
-          v-else-if="props.kind === 'learning_sheet' || props.kind === 'course_resource'"
+          v-else-if="props.kind === 'course_resource'"
           :size="markSize"
           trigger="none"
         />
@@ -149,7 +165,7 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
         />
         <MindMapNavIcon
           v-else
-          :size="18"
+          :size="markSize"
         />
       </span>
       <span class="my-library-card-copy">
@@ -213,7 +229,18 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
         </button>
         <template #dropdown>
           <ElDropdownMenu>
-            <template v-if="props.sheetActions">
+            <template v-if="props.designActions">
+              <ElDropdownItem command="download">
+                <I18nText k="sidebar.resource.teachingDesignDownload" />
+              </ElDropdownItem>
+              <ElDropdownItem command="rename">
+                <I18nText k="sidebar.actions.rename" />
+              </ElDropdownItem>
+              <ElDropdownItem command="delete">
+                <I18nText k="sidebar.resource.teachingDesignDelete" />
+              </ElDropdownItem>
+            </template>
+            <template v-else-if="props.sheetActions">
               <ElDropdownItem command="download">
                 <I18nText k="sidebar.resource.learningSheetDownload" />
               </ElDropdownItem>
@@ -328,6 +355,12 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
                   </template>
                 </ElDropdown>
               </ElDropdownItem>
+              <ElDropdownItem
+                v-if="props.kind === 'conversation' || props.kind === 'seminar'"
+                command="remove-library"
+              >
+                <I18nText k="sidebar.actions.removeFromWorksLibrary" />
+              </ElDropdownItem>
               <ElDropdownItem command="delete">
                 <I18nText k="sidebar.actions.delete" />
               </ElDropdownItem>
@@ -370,7 +403,15 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
   height: 40px;
   flex-shrink: 0;
   border-radius: 10px;
-  background: #f8fafc;
+  background: transparent;
+}
+
+.my-library-card-icon :deep(svg),
+.my-library-card-icon :deep(.library-word-file-icon),
+.my-library-card-icon :deep(.library-learning-sheet-icon),
+.my-library-card-icon :deep(.conversation-sparkle-icon) {
+  width: 26px;
+  height: 26px;
 }
 
 .my-library-card-icon.is-conversation {
@@ -397,9 +438,13 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
 }
 
 .my-library-card-icon.is-diagram,
-.my-library-card-icon.is-learning_sheet,
-.my-library-card-icon.is-course_resource {
+.my-library-card-icon.is-course_resource,
+.my-library-card-icon.is-teaching_design {
   color: #2563eb;
+}
+
+.my-library-card-icon.is-learning_sheet {
+  color: #22c55e;
 }
 
 .my-library-card-icon.is-diagram {
@@ -407,9 +452,19 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
 }
 
 .my-library-card-icon :deep(.diagram-preview) {
-  width: 40px;
-  height: 40px;
+  width: 26px;
+  height: 26px;
   aspect-ratio: auto;
+}
+
+.my-library-card-icon.is-diagram :deep(svg),
+.my-library-card-icon.is-diagram :deep(.diagram-preview),
+.my-library-card-icon.is-learning_sheet :deep(svg),
+.my-library-card-icon.is-learning_sheet :deep(.library-learning-sheet-icon),
+.my-library-card-icon.is-teaching_design :deep(svg),
+.my-library-card-icon.is-teaching_design :deep(.library-word-file-icon) {
+  width: 34px;
+  height: 34px;
 }
 
 .my-library-card-copy {
@@ -496,9 +551,25 @@ const listTime = computed(() => formatMyLibraryListTime(props.updatedAt, current
   background: transparent;
 }
 
+.my-library-card.is-list .my-library-card-icon :deep(svg),
+.my-library-card.is-list .my-library-card-icon :deep(.library-word-file-icon),
+.my-library-card.is-list .my-library-card-icon :deep(.library-learning-sheet-icon),
+.my-library-card.is-list .my-library-card-icon :deep(.conversation-sparkle-icon),
 .my-library-card.is-list .my-library-card-icon :deep(.diagram-preview) {
-  width: 28px;
-  height: 28px;
+  width: 18px;
+  height: 18px;
+}
+
+.my-library-card.is-list .my-library-card-icon.is-diagram :deep(svg),
+.my-library-card.is-list .my-library-card-icon.is-diagram :deep(.diagram-preview),
+.my-library-card.is-list .my-library-card-icon.is-learning_sheet :deep(svg),
+.my-library-card.is-list
+  .my-library-card-icon.is-learning_sheet
+  :deep(.library-learning-sheet-icon),
+.my-library-card.is-list .my-library-card-icon.is-teaching_design :deep(svg),
+.my-library-card.is-list .my-library-card-icon.is-teaching_design :deep(.library-word-file-icon) {
+  width: 22px;
+  height: 22px;
 }
 
 .my-library-card.is-list .my-library-card-mode {

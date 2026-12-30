@@ -8,7 +8,7 @@ import { ElButton, ElIcon } from 'element-plus'
 
 import { CopyDocument, RefreshRight, Share } from '@element-plus/icons-vue'
 
-import { CornerUpLeft, ThumbsDown, ThumbsUp } from '@lucide/vue'
+import { CornerUpLeft, Download, FileText, FolderPlus, ThumbsDown, ThumbsUp } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
@@ -26,6 +26,7 @@ const props = withDefaults(
     showConvertToDocument: boolean
     convertingDocument: boolean
     exportingWord: boolean
+    archivingTeachingDesign?: boolean
     showCanvas: boolean
     openingCanvas: boolean
     highlightState?: 'none' | 'mine' | 'other'
@@ -48,6 +49,7 @@ const emit = defineEmits<{
   (e: 'highlight'): void
   (e: 'multi'): void
   (e: 'exportWord'): void
+  (e: 'archiveTeachingDesign'): void
   (e: 'convertDocument'): void
   (e: 'openCanvas'): void
 }>()
@@ -185,9 +187,29 @@ function onHighlight(): void {
       :title="t('mindmate.tooltip.convertToDocument')"
       @click="emit('convertDocument')"
     >
+      <FileText :size="15" />
       <span class="mindmate-stone-btn__label">
         <I18nText
           k="mindmate.convertToDocument"
+          dense
+        />
+      </span>
+    </button>
+
+    <button
+      v-if="showWordTemplateExport && !showcase"
+      type="button"
+      class="mindmate-stone-btn action-bar-canvas-btn"
+      :class="{ 'is-busy': archivingTeachingDesign }"
+      :disabled="archivingTeachingDesign"
+      :aria-busy="archivingTeachingDesign"
+      :title="t('mindmate.tooltip.saveTeachingDesignToLibrary')"
+      @click="emit('archiveTeachingDesign')"
+    >
+      <FolderPlus :size="15" />
+      <span class="mindmate-stone-btn__label">
+        <I18nText
+          k="mindmate.saveTeachingDesignToLibrary"
           dense
         />
       </span>
@@ -203,6 +225,7 @@ function onHighlight(): void {
       :title="t('mindmate.tooltip.exportWordTemplate')"
       @click="emit('exportWord')"
     >
+      <Download :size="15" />
       <span class="mindmate-stone-btn__label">
         <I18nText
           k="mindmate.exportWordTemplate"

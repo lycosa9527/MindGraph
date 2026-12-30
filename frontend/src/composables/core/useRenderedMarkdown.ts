@@ -8,6 +8,7 @@ import {
   markdownRendererReady,
   renderRichMarkdownHtml,
 } from '@/composables/core/lazyMarkdown'
+import { stripHomeLibraryHandoff } from '@/utils/mindmateHomeLibraryHandoff'
 import { stripTeachingDesignFlags } from '@/utils/mindmateTeachingDesignFlag'
 import { stripMindmateThinkingBlocks } from '@/utils/stripMindmateThinking'
 
@@ -31,9 +32,9 @@ export function useRenderedMarkdown(
 
   const html = computed(() => {
     void markdownRendererReady.value
-    let text = source() || ''
+    let text = stripHomeLibraryHandoff(stripTeachingDesignFlags(source() || ''))
     if (toValue(options?.stripThinkBlocks)) {
-      text = stripTeachingDesignFlags(stripMindmateThinkingBlocks(text))
+      text = stripMindmateThinkingBlocks(text)
     }
     if (!text) {
       return ''

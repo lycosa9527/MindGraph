@@ -3,35 +3,36 @@
  */
 import type { UseLanguageTranslate } from '@/composables/core/useLanguage'
 import {
+  hasGeneratedDiagramImage,
+  parseMindmateDiagramLibraryId,
+  stripLibrarySaveSkipNotices,
+  stripMindmateDiagramIdComments,
+} from '@/utils/mindmateDiagramMeta'
+import { stripHomeLibraryHandoff } from '@/utils/mindmateHomeLibraryHandoff'
+import {
   type SeminarSummaryCardModel,
   parseSeminarBriefCard,
   parseSeminarSummaryCard,
   seminarBriefPlainText,
 } from '@/utils/mindmateSeminarCards'
-import {
-  hasGeneratedDiagramImage,
-  parseMindmateDiagramLibraryId,
-  stripMindmateDiagramIdComments,
-} from '@/utils/mindmateDiagramMeta'
-import {
-  isSeminarVoiceFilename,
-  splitSeminarMessageFiles,
-} from '@/utils/mindmateSeminarFolder'
+import { isSeminarVoiceFilename, splitSeminarMessageFiles } from '@/utils/mindmateSeminarFolder'
+import { stripTeachingDesignFlags } from '@/utils/mindmateTeachingDesignFlag'
 
 export type SeminarShareLineKind =
-  | 'text'
-  | 'summary'
-  | 'brief'
-  | 'diagram'
-  | 'image'
-  | 'file'
-  | 'voice'
+  'text' | 'summary' | 'brief' | 'diagram' | 'image' | 'file' | 'voice'
 
 export interface SeminarShareFormatted {
   kind: SeminarShareLineKind
   /** Shown above the bubble for card-like lines. */
   badge: string
   content: string
+  /** Library uuid kept after the visible markdown drops the HTML comment. */
+  libraryDiagramId?: string
+}
+
+export interface SeminarShareFormatOptions {
+  /** When set, seminar image attachments render as pictures instead of labels. */
+  sessionId?: string
 }
 
 type Translate = UseLanguageTranslate
@@ -67,9 +68,7 @@ function summaryShareText(model: SeminarSummaryCardModel, t: Translate): string 
   return [
     model.topic.trim(),
     model.scope.trim(),
-    model.timeRange
-      ? `${t('mindmate.summary.covered')} ${model.timeRange}`
-      : '',
+    model.timeRange ? `${t('mindmate.summary.covered')} ${model.timeRange}` : '',
     speakers.length ? `${t('mindmate.summary.speakers')} ${speakers.join('、')}` : '',
     model.observers.length
       ? `${t('mindmate.summary.observers')} ${model.observers.join('、')}`
@@ -95,12 +94,43 @@ function fileLabel(filename: string, t: Translate): string {
       ? t('mindmate.shareSheet.imageAttachment')
       : t('mindmate.shareSheet.imageNamed', { name: filename })
   }
-  return t('mindmate.shareSheet.fileAttachment', { name: filename || t('mindmate.shareSheet.fileFallback') })
+  return t('mindmate.shareSheet.fileAttachment', {
+    name: filename || t('mindmate.shareSheet.fileFallback'),
+  })
+}
+
+function seminarShareImageMarkdown(sessionId: string, fileId: string, filename: string): string {
+  const alt = looksLikeHashFilename(filename) ? '' : filename.replace(/[[\]]/g, '')
+  const src =
+    `/api/mindmate/seminar/background-files/${encodeURIComponent(fileId)}` +
+    `/content?session_id=${encodeURIComponent(sessionId)}`
+  return `![${alt}](${src})`
+}
+
+function shareFileLines(
+  files: Array<{ id: string; filename: string }>,
+  t: Translate,
+  sessionId?: string
+): string[] {
+  return files.map((file) => {
+    if (sessionId && isImageFilename(file.filename)) {
+      return seminarShareImageMarkdown(sessionId, file.id, file.filename)
+    }
+    return fileLabel(file.filename, t)
+  })
+}
+
+function hasMarkdownImage(content: string): boolean {
+  return /!\[[^\]]*]\([^)]+\)/.test(content)
 }
 
 /** Turn a raw seminar message into share-sheet copy (no markers / JSON dumps). */
-export function formatSeminarShareLine(content: string, t: Translate): SeminarShareFormatted {
-  const raw = (content || '').trim()
+export function formatSeminarShareLine(
+  content: string,
+  t: Translate,
+  options?: SeminarShareFormatOptions
+): SeminarShareFormatted {
+  const raw = stripHomeLibraryHandoff(stripTeachingDesignFlags((content || '').trim()))
   if (!raw) {
     return { kind: 'text', badge: '', content: '' }
   }
@@ -109,7 +139,7 @@ export function formatSeminarShareLine(content: string, t: Translate): SeminarSh
   if (summary) {
     return {
       kind: 'summary',
-      badge: t('mindmate.summary.cardKicker'),
+      badge: summary.fileId ? t('mindmate.faceChat.cardKind') : t('mindmate.summary.cardKicker'),
       content: summaryShareText(summary, t),
     }
   }
@@ -126,32 +156,35 @@ export function formatSeminarShareLine(content: string, t: Translate): SeminarSh
   const diagramId = parseMindmateDiagramLibraryId(raw)
   if (diagramId || hasGeneratedDiagramImage(raw)) {
     const split = splitSeminarMessageFiles(raw)
-    const caption = stripMindmateDiagramIdComments(split.text)
-      .replace(/!\[[^\]]*]\([^)]+\)/g, '')
+    const visible = stripLibrarySaveSkipNotices(stripMindmateDiagramIdComments(split.text))
       .replace(/\n{3,}/g, '\n\n')
       .trim()
+    const hasImage = hasMarkdownImage(visible)
     return {
       kind: 'diagram',
-      badge: t('mindmate.shareSheet.diagramAttachment'),
-      content: caption || t('mindmate.artifacts.diagramFallback'),
+      badge: hasImage ? '' : t('mindmate.shareSheet.diagramAttachment'),
+      content: visible || t('mindmate.artifacts.diagramFallback'),
+      libraryDiagramId: diagramId || undefined,
     }
   }
 
   const split = splitSeminarMessageFiles(raw)
-  const text = split.text
-    .replace(/!\[[^\]]*]\([^)]+\)/g, '')
-    .replace(/<!--\s*mg-diagram-id:[a-f0-9-]+\s*-->/gi, '')
+  const text = stripMindmateDiagramIdComments(split.text)
     .replace(/\n{3,}/g, '\n\n')
     .trim()
-  const fileLines = split.files.map((file) => fileLabel(file.filename, t))
+  const sessionId = options?.sessionId?.trim()
+  const fileLines = shareFileLines(split.files, t, sessionId)
   const onlyFiles = !text && fileLines.length > 0
+  const onlyImages = onlyFiles && split.files.every((file) => isImageFilename(file.filename))
   const kind: SeminarShareLineKind = onlyFiles
     ? isSeminarVoiceFilename(split.files[0]?.filename || '')
       ? 'voice'
-      : isImageFilename(split.files[0]?.filename || '')
+      : onlyImages
         ? 'image'
         : 'file'
-    : 'text'
+    : hasMarkdownImage(text)
+      ? 'image'
+      : 'text'
   return {
     kind,
     badge: '',

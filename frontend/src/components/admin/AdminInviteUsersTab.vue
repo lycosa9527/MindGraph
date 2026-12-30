@@ -164,7 +164,7 @@ function resetInviteFilters(): void {
 }
 
 const orgTableEmptyText = computed(() => {
-  if (can('scope.invited_orgs')) {
+  if ((can('scope.invited_orgs') || can('scope.bound_orgs')) && !can('scope.global')) {
     return t('admin.inviteOrgsEmpty')
   }
   return t('admin.noData')

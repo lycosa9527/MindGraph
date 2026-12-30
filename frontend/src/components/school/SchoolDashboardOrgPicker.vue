@@ -30,12 +30,14 @@ function measureTextWidthPx(text: string): number {
   return Math.ceil(ctx.measureText(text).width)
 }
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     /** Hide the "View school" label (management panel header). */
     compact?: boolean
+    /** Stretch the select to the filter field width. */
+    block?: boolean
   }>(),
-  { compact: false }
+  { compact: false, block: false }
 )
 
 const { t } = useLanguage()
@@ -50,6 +52,9 @@ const selectDisplayText = computed(() => {
 })
 
 const selectWidthStyle = computed(() => {
+  if (props.block) {
+    return { width: '100%' }
+  }
   const content = measureTextWidthPx(selectDisplayText.value) + SELECT_HORIZONTAL_PAD_PX
   const clamped = Math.min(SELECT_MAX_WIDTH_PX, Math.max(SELECT_MIN_WIDTH_PX, content))
   return { width: `${clamped}px` }
@@ -63,7 +68,8 @@ onMounted(() => {
 <template>
   <div
     v-if="showPicker"
-    class="school-dashboard-org-picker flex items-center gap-1.5 shrink-0 min-w-0"
+    class="school-dashboard-org-picker flex items-center gap-1.5 min-w-0"
+    :class="block ? 'w-full' : 'shrink-0'"
   >
     <span
       v-if="compact"
@@ -73,7 +79,7 @@ onMounted(() => {
       ◇
     </span>
     <span
-      v-else
+      v-else-if="!block"
       class="text-[#7a8ca6] text-xs font-medium uppercase tracking-wide whitespace-nowrap"
     >
       <I18nText k="admin.viewSchool" />

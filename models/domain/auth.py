@@ -59,6 +59,7 @@ class Organization(Base):
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     display_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     city: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    institution_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
     public_subdomain: Mapped[str | None] = mapped_column(String(63), unique=True, nullable=True)
     invitation_code: Mapped[str | None] = mapped_column(String(50), unique=True, nullable=True)
     invited_by_user_id: Mapped[int | None] = mapped_column(

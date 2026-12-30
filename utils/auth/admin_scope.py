@@ -312,8 +312,10 @@ def uses_bound_org_panel_scope(scope: AdminScope) -> bool:
 
 
 def uses_invited_org_panel_scope(scope: AdminScope) -> bool:
-    """True when the actor reads orgs via invited-org scope (BD / expert)."""
+    """True when the actor reads orgs via invited-org scope (expert)."""
     if is_superadmin(scope.actor):
+        return False
+    if CAP_SCOPE_GLOBAL in scope.capabilities:
         return False
     if uses_bound_org_panel_scope(scope):
         return False
@@ -363,7 +365,11 @@ def panel_org_table_filter(scope: AdminScope) -> ColumnElement:
 
 
 def invite_org_filter(scope: AdminScope, column: Any) -> ColumnElement:
-    """SQLAlchemy filter for invite-tab org lists (includes teaching researcher invited scope)."""
+    """SQLAlchemy filter for invite-tab org lists.
+
+    Teaching researchers and superadmins see every school. Experts see schools
+    they invited. Regional experts see bound schools plus schools they invited.
+    """
     if uses_bound_org_panel_scope(scope):
         bound_ids = scope.bound_org_ids if scope.bound_org_ids is not None else frozenset()
         invited_ids = scope.invited_org_ids if scope.invited_org_ids is not None else frozenset()
@@ -373,11 +379,11 @@ def invite_org_filter(scope: AdminScope, column: Any) -> ColumnElement:
         if column is Organization.id:
             return Organization.id.in_(ids)
         return column.in_(ids)
+    if CAP_SCOPE_GLOBAL in scope.capabilities:
+        return org_filter(scope, column)
     if CAP_SCOPE_INVITED_ORGS not in scope.capabilities:
         return org_filter(scope, column)
     if column is Organization.id:
-        if CAP_SCOPE_GLOBAL in scope.capabilities:
-            return panel_readable_org_condition(scope)
         return panel_org_table_filter(scope)
     return column.in_(panel_readable_org_id_subquery(scope))
 
@@ -491,7 +497,7 @@ async def assert_panel_org_readable(
     db: AsyncSession,
     lang: Language,
 ) -> None:
-    """Load org invited_by and enforce panel read scope for BD / expert."""
+    """Load org invited_by and enforce panel read scope for expert / regional expert."""
     if not uses_bound_org_panel_scope(scope) and not uses_invited_org_panel_scope(scope):
         return
     row = (await db.execute(select(Organization.invited_by_user_id).where(Organization.id == org_id))).first()

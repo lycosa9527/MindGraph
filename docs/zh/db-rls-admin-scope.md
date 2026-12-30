@@ -11,7 +11,7 @@
 | 角色 | 全局选项卡（用户、组织、统计、计费） | 邀请选项卡 | 学校仪表盘 |
 |------|---------------------------------------------|------------|------------------|
 | **superadmin** | 完整读写；RLS `panel_global_read=1` | 完整 | 完整 |
-| **platform_bd** | 全局只读；RLS `panel_global_read=1` | 受邀组织 + 旧的 NULL `invited_by_user_id` | 只读（数据中心） |
+| **platform_bd** | 全局只读；RLS `panel_global_read=1` | 全部学校 | 可查看任意学校 |
 | **expert** | 组织选项卡：仅受邀组织（无旧数据）；其他全局选项卡拒绝（403） | 仅受邀组织（无旧数据） | 拒绝 |
 | **school_admin** | 拒绝（403） | 拒绝 | 仅本组织；RLS `readable_org_ids=<org>` |
 
@@ -21,7 +21,7 @@
 |--------|---------|--------|
 | `true()` / 无过滤器 | 超级管理员全局列表 | 全部行（RLS 仍生效） |
 | `panel_org_table_filter` | `GET /admin/organizations` | 全局上限 → 全部组织；专家 → 仅受邀 |
-| `invite_org_filter` | `GET /admin/invites/organizations` | BD：受邀 + 旧数据；专家：仅受邀 |
+| `invite_org_filter` | `GET /admin/invites/organizations` | BD / 超级管理员：全部学校；专家：仅受邀；特邀专家：关联学校 ∪ 受邀 |
 | `org_filter` | 带组织范围的 token 统计 | 受邀组织角色的组织 ID 子查询 |
 | IDOR 守卫 | 详情/变更路由 | `assert_panel_org_readable`、`assert_resource_org_in_scope` |
 
@@ -41,10 +41,11 @@
 
 **顺序说明：** `CAP_SCOPE_GLOBAL` 在受邀组织映射之前求值，因此 platform_bd 得到 `panel_global_read`，而不仅是 `readable_org_ids`。
 
-## 3. 平台 BD 双重范围
+## 3. 教研员全局学校范围
 
-- **全局选项卡：** `scope.global` → RLS `panel_global_read=1`；应用列表不按受邀组织限制。
-- **邀请选项卡：** `invite_org_filter` 使用 `panel_readable_org_condition`（BD：受邀组织 + 旧 NULL；专家：仅受邀）。
+- **全局选项卡、邀请选项卡和学校仪表盘：** `scope.global` → RLS `panel_global_read=1`；应用列表和 IDOR 守卫不按受邀组织限制。
+- **专家邀请选项卡：** 仅受邀学校。
+- **特邀专家邀请选项卡：** 关联学校加上该帐号邀请的学校。
 
 ## 4. 会话生命周期
 
@@ -96,7 +97,7 @@ pytest tests/db/test_rls_explain_hot_paths.py -q
 
 **手动冒烟：**
 
-- 以 **platform_bd** 登录 → 数据中心用户/组织计数与超级管理员一致（只读）。
+- 以 **platform_bd** 登录 → 数据中心、组织管理、邀请用户和学校仪表盘列出全部学校；计数与超级管理员一致（除邀请写入外只读）。
 - 以 **expert** 登录 → **组织管理** 只列出已创建的组织；创建学校可用；全局统计 403。
 - **专家创建组织** → 提交后刷新成功（面板 GUC 持续存在）。
 

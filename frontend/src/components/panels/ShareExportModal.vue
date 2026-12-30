@@ -25,17 +25,15 @@ import { useAuthStore } from '@/stores'
 import { claimThinkingCoinEvent } from '@/utils/claimThinkingCoinEvent'
 import { dataUrlToBlob, deliverExportFile } from '@/utils/deliverExportFile'
 import {
-  parseMindmateDiagramLibraryId,
   rewriteMindmateTempImageUrls,
-  toPublicHttpsUrl,
   stripMindmateDiagramIdComments,
+  toPublicHttpsUrl,
 } from '@/utils/mindmateDiagramMeta'
 import {
   extractMindmatePreviewCacheKey,
   readMindmateDiagramPreview,
 } from '@/utils/mindmateDiagramPreviewCache'
-import { replaceMindmatePreviewImageUrl } from '@/utils/mindmateDiagramPreviewDisplay'
-import { resolveMindmateDiagramPreviewBlob } from '@/utils/mindmateDiagramPreviewResolve'
+import { stripMindmatePreviewImageMarkdown } from '@/utils/mindmateDiagramPreviewDisplay'
 import { resolveUserAvatarEmoji, userAvatarImageSrc } from '@/utils/userAvatarEmoji'
 
 const props = withDefaults(
@@ -75,49 +73,25 @@ const notify = useNotifications()
 const selectedMessageIds = ref<Set<string>>(new Set())
 const isExporting = ref(false)
 const previewRef = ref<HTMLElement | null>(null)
-const diagramPreviewBlobUrls = ref<Map<string, string>>(new Map())
-let diagramPreviewBlobUrlsActive: string[] = []
 
-// Filter only user and assistant messages (exclude system)
+function shareExportContent(message: MindMateMessage): string {
+  const stripped = stripMindmatePreviewImageMarkdown(
+    stripMindmateDiagramIdComments(message.content || '')
+  )
+  return stripped
+}
+
+// Filter only user and assistant messages (exclude system) and drop diagram-only turns.
 const selectableMessages = computed(() =>
-  props.messages.filter((m) => m.role === 'user' || m.role === 'assistant')
+  props.messages.filter(
+    (m) => (m.role === 'user' || m.role === 'assistant') && shareExportContent(m).length > 0
+  )
 )
 
 // Selected messages in order
 const selectedMessages = computed(() =>
   selectableMessages.value.filter((m) => selectedMessageIds.value.has(m.id))
 )
-
-function clearDiagramPreviewBlobUrls(): void {
-  for (const url of diagramPreviewBlobUrlsActive) {
-    URL.revokeObjectURL(url)
-  }
-  diagramPreviewBlobUrlsActive = []
-  diagramPreviewBlobUrls.value = new Map()
-}
-
-async function preloadDiagramPreviewBlobUrls(): Promise<void> {
-  clearDiagramPreviewBlobUrls()
-  const pageHost = typeof window !== 'undefined' ? window.location.host : undefined
-  const nextMap = new Map<string, string>()
-  for (const message of selectableMessages.value) {
-    if (message.role !== 'assistant') {
-      continue
-    }
-    const blob = await resolveMindmateDiagramPreviewBlob({
-      content: message.content,
-      pageHost,
-      libraryDiagramId: parseMindmateDiagramLibraryId(message.content),
-    })
-    if (!blob) {
-      continue
-    }
-    const url = URL.createObjectURL(blob)
-    nextMap.set(message.id, url)
-    diagramPreviewBlobUrlsActive.push(url)
-  }
-  diagramPreviewBlobUrls.value = nextMap
-}
 
 // Watch for dialog open to reset selection
 watch(
@@ -127,10 +101,7 @@ watch(
       void ensureMarkdownRenderer()
       // By default, select all messages
       selectedMessageIds.value = new Set(selectableMessages.value.map((m) => m.id))
-      void preloadDiagramPreviewBlobUrls()
-      return
     }
-    clearDiagramPreviewBlobUrls()
   }
 )
 
@@ -158,18 +129,13 @@ function deselectAll() {
 
 function renderMarkdown(message: MindMateMessage): string {
   void markdownRendererReady.value
-  if (!message.content) {
-    return ''
-  }
-  let content = rewriteMindmateTempImageUrls(
-    message.content,
+  const content = rewriteMindmateTempImageUrls(
+    shareExportContent(message),
     typeof window !== 'undefined' ? window.location.host : undefined
   )
-  const blobUrl = diagramPreviewBlobUrls.value.get(message.id)
-  if (blobUrl) {
-    content = replaceMindmatePreviewImageUrl(content, blobUrl)
+  if (!content) {
+    return ''
   }
-  content = stripMindmateDiagramIdComments(content)
   return renderRichMarkdownHtml(content)
 }
 
@@ -427,7 +393,8 @@ async function exportAsPng() {
                 {{ message.role === 'user' ? displayName : mindMateLabel }}
               </div>
               <div class="message-content-preview">
-                {{ message.content.slice(0, 120) }}{{ message.content.length > 120 ? '...' : '' }}
+                {{ shareExportContent(message).slice(0, 120)
+                }}{{ shareExportContent(message).length > 120 ? '...' : '' }}
               </div>
             </div>
           </div>

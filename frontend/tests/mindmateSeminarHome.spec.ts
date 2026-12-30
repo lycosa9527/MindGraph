@@ -393,6 +393,9 @@ describe('seminar cards', () => {
       quotes: [],
       author: '',
       structured: false,
+      fileId: '',
+      startedAt: '',
+      elapsedMs: 0,
     })
   })
 })
