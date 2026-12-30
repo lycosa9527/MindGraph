@@ -91,6 +91,8 @@ export default {
   'admin.feature.zhihuiHint': 'Text-to-image and lesson diagrams. On by default.',
   'admin.feature.conceptMap': 'Concept map',
   'admin.feature.conceptMapHint': 'When off, the gallery still shows concept maps and a new blank canvas stays closed. Saved diagrams and file import still open. Off by default.',
+  'admin.feature.mindagent': 'MindAgent',
+  'admin.feature.mindagentHint': 'Teacher planning workspace: private threads, school materials, and confirmed mind maps. In development; off by default.',
   'admin.feature.wordAddin': 'Word add-in',
   'admin.feature.wordAddinHint': 'Account plugin download and deploy zip. Off by default.',
   'admin.feature.mcpHttp': 'MCP / WorkBuddy',

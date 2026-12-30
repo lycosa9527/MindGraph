@@ -227,6 +227,7 @@ export interface AdminFeatureFlagsPayload {
   feature_word_addin?: boolean
   feature_mcp_http?: boolean
   feature_concept_map?: boolean
+  feature_mindagent?: boolean
   feature_kitty_agent?: boolean
   feature_mind_classroom_slide_deck?: boolean
   feature_org_access?: Record<string, FeatureOrgAccessEntry>

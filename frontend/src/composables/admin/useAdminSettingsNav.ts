@@ -16,6 +16,7 @@ import { useOpsNavLabel } from '@/mindagent/ops/navLabel'
 export function useAdminSettingsNav(options: {
   canViewSettingsSubtab: (subtab: string) => boolean
   featureLibrary: Ref<boolean>
+  featureMindagent: Ref<boolean>
   currentAdminTab: ComputedRef<string | null>
 }) {
   const router = useRouter()
@@ -38,6 +39,7 @@ export function useAdminSettingsNav(options: {
     visibleSettingsNavItems({
       canViewSettingsSubtab: options.canViewSettingsSubtab,
       featureLibrary: options.featureLibrary.value,
+      featureMindagent: options.featureMindagent.value,
     })
   )
 

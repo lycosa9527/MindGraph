@@ -129,6 +129,8 @@ jobs:
             tests/test_refresh_token_reuse.py tests/test_device_limit_kickoff.py tests/test_device_hash_refresh.py tests/test_session_live_redis.py tests/test_security_production_hardening.py \
             tests/test_csrf_protection.py \
             tests/routers/test_health_status.py tests/routers/test_config_features_anonymous.py \
+            tests/test_feature_flag_hot_reload.py \
+            tests/test_mindagent_runtime.py tests/test_mindagent_library.py tests/test_mindagent_diagrams.py \
             tests/test_oauth_csp.py tests/test_embed_session_handoff.py tests/test_mcp_auth_middleware.py \
             tests/test_workbuddy_canvas_owner.py tests/test_workbuddy_cross_worker_owner.py \
             tests/test_workbuddy_course_resource.py \
@@ -284,6 +286,8 @@ jobs:
         run: npm run check:types
       - name: Vitest (endpoint contracts)
         run: npx vitest run tests/endpointCutover.spec.ts tests/useCanvasSelectionReset.spec.ts tests/useKittyAgentConnection.spec.ts tests/mobileRouterRedirects.spec.ts tests/marketPagePay.spec.ts
+      - name: Vitest (MindAgent)
+        run: npx vitest run tests/mindagentChat.spec.ts tests/mindagentLanding.spec.ts src/mindagent/ops/ops.spec.mts
       - name: Vitest (VOD browser compatibility and locale compilation)
         run: npx vitest run tests/vodSdkUuidCompat.spec.ts tests/workshopI18nLiteralAt.spec.ts
       - name: Vitest (MindSchool)

@@ -238,7 +238,7 @@ function onMindGraphNavClick(): void {
           </el-tooltip>
 
           <el-tooltip
-            v-if="s.isAuthenticated && !s.isLearningSpaceStudent"
+            v-if="s.isAuthenticated && s.authStore.user?.role !== 'student' && s.featureMindagent"
             content="MindAgent"
             placement="right"
             :disabled="!s.isCollapsed"

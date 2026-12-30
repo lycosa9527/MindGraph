@@ -76,6 +76,7 @@ export function useAppSidebar() {
     featureShowcase,
     featureZhihui,
     featureLibrary,
+    featureMindagent,
     featureSmartResponse,
     featureTeacherUsage,
     featureKittyAgent,
@@ -351,6 +352,7 @@ export function useAppSidebar() {
   const settingsNav = useAdminSettingsNav({
     canViewSettingsSubtab,
     featureLibrary,
+    featureMindagent,
     currentAdminTab,
   })
 
@@ -869,6 +871,7 @@ export function useAppSidebar() {
     featureZhihui,
     showZhihuiNav,
     featureLibrary,
+    featureMindagent,
     featureVod,
     featureClipTeaching,
     featureSmartResponse,

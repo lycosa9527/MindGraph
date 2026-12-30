@@ -102,6 +102,9 @@ export default {
   'admin.feature.conceptMap': '概念图',
   'admin.feature.conceptMapHint':
     '关闭时图库仍显示概念图，新建空白画布保持关闭。已保存的图示和文件导入仍可打开。默认关闭。',
+  'admin.feature.mindagent': 'MindAgent',
+  'admin.feature.mindagentHint':
+    '教师备课工作区：独立会话、校本资料与确认后的思维导图。开发中，默认关闭。',
   'admin.feature.wordAddin': 'Word 插件',
   'admin.feature.wordAddinHint': '账户页的插件下载与部署包。默认关闭。',
   'admin.feature.mcpHttp': 'MCP / WorkBuddy',

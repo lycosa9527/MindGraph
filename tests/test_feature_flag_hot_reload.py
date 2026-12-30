@@ -325,6 +325,38 @@ def test_concept_map_flag_maps_to_config_attr():
     assert FEATURE_KEY_TO_CONFIG_ATTR["feature_concept_map"] == "FEATURE_CONCEPT_MAP"
 
 
+def test_mindagent_flag_maps_to_config_attr():
+    """MindAgent stays behind FEATURE_MINDAGENT."""
+    assert FEATURE_KEY_TO_CONFIG_ATTR["feature_mindagent"] == "FEATURE_MINDAGENT"
+
+
+@pytest.mark.asyncio
+async def test_feature_flag_gate_blocks_mindagent_when_disabled():
+    """MindAgent API is gated when FEATURE_MINDAGENT is off."""
+    call_next = AsyncMock(return_value=MagicMock(status_code=200))
+    with patch(
+        "services.infrastructure.http.feature_gate.config",
+        SimpleNamespace(FEATURE_MINDAGENT=False),
+    ):
+        response = await feature_flag_gate(_request("/api/mindagent/threads"), call_next)
+    assert response.status_code == 404
+    call_next.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_feature_flag_gate_allows_mindagent_when_enabled():
+    """MindAgent requests pass through when FEATURE_MINDAGENT is on."""
+    downstream = MagicMock(status_code=200)
+    call_next = AsyncMock(return_value=downstream)
+    with patch(
+        "services.infrastructure.http.feature_gate.config",
+        SimpleNamespace(FEATURE_MINDAGENT=True),
+    ):
+        response = await feature_flag_gate(_request("/api/mindagent/threads"), call_next)
+    assert response is downstream
+    call_next.assert_awaited_once()
+
+
 def test_workshop_chat_is_grant_gated_to_preview_orgs():
     """School admins do not auto-pass Workshop Chat; preview orgs gate the module."""
     assert FEATURE_KEY_TO_CONFIG_ATTR["feature_workshop_chat"] == "FEATURE_WORKSHOP_CHAT"
