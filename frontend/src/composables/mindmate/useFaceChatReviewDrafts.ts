@@ -1,5 +1,6 @@
 /**
- * Load one 纪要 template and the written timeline. A failed call keeps the local layout.
+ * Load one 纪要 template and the written timeline. A failed call leaves the draft empty.
+ * Generated drafts are cached so reopening the same transcript does not regenerate.
  */
 import { type Ref, onBeforeUnmount, ref, watch } from 'vue'
 
@@ -16,22 +17,23 @@ import {
   faceChatVerbatimFromDraft,
   faceChatVerbatimLines,
 } from '@/utils/seminarFaceChatReview'
+import {
+  type FaceChatStudioCacheScope,
+  clearFaceChatStudioDrafts,
+  faceChatTranscriptFingerprint,
+  readFaceChatStudioCache,
+  writeFaceChatStudioCache,
+} from '@/utils/seminarFaceChatStudioCache'
 import { requestFaceChatTemplateDraft } from '@/utils/seminarFaceChatTemplate'
 import type { VoiceNotesTurn } from '@/utils/voiceNotesTranscript'
-
-function transcriptFingerprint(text: string): string {
-  let hash = 0
-  for (let index = 0; index < text.length; index += 1) {
-    hash = (hash * 31 + text.charCodeAt(index)) | 0
-  }
-  return `${text.length}:${hash}`
-}
 
 export function useFaceChatReviewDrafts(input: {
   turns: Ref<VoiceNotesTurn[]>
   sessionId: Ref<string>
+  fileId: Ref<string>
   template: Ref<FaceChatTemplateId>
   labelForSpeakerId: (speakerId: number) => string
+  includeVerbatim?: boolean
 }): {
   drafted: Ref<FaceChatMinutesModel | null>
   drafting: Ref<boolean>
@@ -39,6 +41,7 @@ export function useFaceChatReviewDrafts(input: {
   verbatimDrafting: Ref<boolean>
   timelineDraft: Ref<FaceChatTimelineCard[] | null>
   verbatimDraft: Ref<FaceChatVerbatimLine[] | null>
+  retryDrafts: () => void
 } {
   const { isZh, promptLanguage } = useLanguage()
   const drafted = ref<FaceChatMinutesModel | null>(null)
@@ -52,9 +55,14 @@ export function useFaceChatReviewDrafts(input: {
   const verbatimCache = new Map<string, FaceChatVerbatimLine[]>()
   let cacheSession = ''
 
+  function cacheScope(): FaceChatStudioCacheScope {
+    return { sessionId: input.sessionId.value, fileId: input.fileId.value }
+  }
+
   function rememberSession(): void {
-    if (cacheSession === input.sessionId.value) return
-    cacheSession = input.sessionId.value
+    const token = `${input.sessionId.value}:${input.fileId.value}`
+    if (cacheSession === token) return
+    cacheSession = token
     draftCache.clear()
     timelineCache.clear()
     verbatimCache.clear()
@@ -66,14 +74,20 @@ export function useFaceChatReviewDrafts(input: {
   let verbatimTicket = 0
   let verbatimAbort: AbortController | null = null
 
+  function transcriptKey(): string {
+    const transcript = faceChatPromptTranscript(input.turns.value, input.labelForSpeakerId)
+    return faceChatTranscriptFingerprint(transcript)
+  }
+
   async function loadTemplateDraft(): Promise<void> {
     rememberSession()
     const transcript = faceChatPromptTranscript(input.turns.value, input.labelForSpeakerId)
+    const fingerprint = faceChatTranscriptFingerprint(transcript)
     const key = [
       input.sessionId.value,
       promptLanguage.value,
       input.template.value,
-      transcriptFingerprint(transcript),
+      fingerprint,
     ].join(':')
     const mine = ++draftTicket
     draftAbort?.abort()
@@ -81,6 +95,14 @@ export function useFaceChatReviewDrafts(input: {
     const cached = draftCache.get(key)
     if (cached) {
       drafted.value = cached
+      drafting.value = false
+      return
+    }
+    const stored = readFaceChatStudioCache(cacheScope(), promptLanguage.value, fingerprint)
+      ?.minutes[input.template.value]
+    if (stored) {
+      draftCache.set(key, stored)
+      drafted.value = stored
       drafting.value = false
       return
     }
@@ -106,7 +128,12 @@ export function useFaceChatReviewDrafts(input: {
       if (mine !== draftTicket) return
       const parsed = faceChatMinutesFromTemplateDraft(input.template.value, text, speakers)
       drafted.value = parsed
-      if (parsed) draftCache.set(key, parsed)
+      if (parsed) {
+        draftCache.set(key, parsed)
+        writeFaceChatStudioCache(cacheScope(), promptLanguage.value, fingerprint, {
+          minutes: { [input.template.value]: parsed },
+        })
+      }
     } catch (error) {
       if (mine !== draftTicket) return
       if (error instanceof DOMException && error.name === 'AbortError') return
@@ -119,17 +146,25 @@ export function useFaceChatReviewDrafts(input: {
   async function loadTimelineDraft(): Promise<void> {
     rememberSession()
     const transcript = faceChatPromptTranscript(input.turns.value, input.labelForSpeakerId)
-    const key = [
-      input.sessionId.value,
-      promptLanguage.value,
-      transcriptFingerprint(transcript),
-    ].join(':')
+    const fingerprint = faceChatTranscriptFingerprint(transcript)
+    const key = [input.sessionId.value, promptLanguage.value, fingerprint].join(':')
     const mine = ++timelineTicket
     timelineAbort?.abort()
     timelineAbort = null
     const cached = timelineCache.get(key)
     if (cached) {
       timelineDraft.value = cached
+      timelineDrafting.value = false
+      return
+    }
+    const stored = readFaceChatStudioCache(
+      cacheScope(),
+      promptLanguage.value,
+      fingerprint
+    )?.timeline
+    if (stored) {
+      timelineCache.set(key, stored)
+      timelineDraft.value = stored
       timelineDrafting.value = false
       return
     }
@@ -154,7 +189,12 @@ export function useFaceChatReviewDrafts(input: {
       if (mine !== timelineTicket) return
       const parsed = faceChatTimelineFromDraft(text)
       timelineDraft.value = parsed
-      if (parsed) timelineCache.set(key, parsed)
+      if (parsed) {
+        timelineCache.set(key, parsed)
+        writeFaceChatStudioCache(cacheScope(), promptLanguage.value, fingerprint, {
+          timeline: parsed,
+        })
+      }
     } catch (error) {
       if (mine !== timelineTicket) return
       if (error instanceof DOMException && error.name === 'AbortError') return
@@ -168,11 +208,8 @@ export function useFaceChatReviewDrafts(input: {
     rememberSession()
     const original = faceChatVerbatimLines(input.turns.value, input.labelForSpeakerId)
     const transcript = faceChatPromptTranscript(input.turns.value, input.labelForSpeakerId)
-    const key = [
-      input.sessionId.value,
-      promptLanguage.value,
-      transcriptFingerprint(transcript),
-    ].join(':')
+    const fingerprint = faceChatTranscriptFingerprint(transcript)
+    const key = [input.sessionId.value, promptLanguage.value, fingerprint].join(':')
     const mine = ++verbatimTicket
     verbatimAbort?.abort()
     verbatimAbort = null
@@ -219,7 +256,8 @@ export function useFaceChatReviewDrafts(input: {
         promptLanguage.value,
         input.template.value,
         input.sessionId.value,
-        input.turns.value,
+        input.fileId.value,
+        faceChatPromptTranscript(input.turns.value, input.labelForSpeakerId),
       ] as const,
     () => {
       void loadTemplateDraft()
@@ -228,13 +266,31 @@ export function useFaceChatReviewDrafts(input: {
   )
 
   watch(
-    () => [promptLanguage.value, input.sessionId.value, input.turns.value] as const,
+    () =>
+      [
+        promptLanguage.value,
+        input.sessionId.value,
+        input.fileId.value,
+        faceChatPromptTranscript(input.turns.value, input.labelForSpeakerId),
+      ] as const,
     () => {
       void loadTimelineDraft()
-      void loadVerbatimDraft()
+      if (input.includeVerbatim !== false) void loadVerbatimDraft()
     },
     { immediate: true }
   )
+
+  function retryDrafts(): void {
+    draftCache.clear()
+    timelineCache.clear()
+    clearFaceChatStudioDrafts(cacheScope(), promptLanguage.value, transcriptKey())
+    void loadTemplateDraft()
+    void loadTimelineDraft()
+    if (input.includeVerbatim !== false) {
+      verbatimCache.clear()
+      void loadVerbatimDraft()
+    }
+  }
 
   onBeforeUnmount(() => {
     draftAbort?.abort()
@@ -249,5 +305,6 @@ export function useFaceChatReviewDrafts(input: {
     verbatimDrafting,
     timelineDraft,
     verbatimDraft,
+    retryDrafts,
   }
 }

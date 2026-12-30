@@ -2,7 +2,7 @@
 
 **English** · [中文](../zh/architecture/ai_course_resources.md)
 
-WorkBuddy makes the HTML and `save_course_resource` uploads it into **我的成果库 → 互动网页** in one step. The library **上传** control writes the same row when the teacher uploads a zip, folder, or HTML file by hand. MindGraph unpacks the files onto private COS (or local disk when COS is off) and gives a share link on the host the teacher is using, such as `https://yannan.mindspringedu.com/c/{token}` or `https://test.mindspringedu.com/c/{token}`. Public share links omit the process bind port `:9527`. `share_url` from WorkBuddy is that same link.
+WorkBuddy makes the HTML and `save_course_resource` uploads it into **我的作品库 → 互动网页** in one step. The library **上传** control writes the same row when the teacher uploads a zip, folder, or HTML file by hand. MindGraph unpacks the files onto private COS (or local disk when COS is off) and gives a share link on the host the teacher is using, such as `https://yannan.mindspringedu.com/c/{token}` or `https://test.mindspringedu.com/c/{token}`. Public share links omit the process bind port `:9527`. `share_url` from WorkBuddy is that same link.
 
 Any signed-in MindGraph account that has the link can open it. The app host requires login, then hands the viewer to the dedicated course host so uploaded JavaScript cannot read MindGraph login cookies. Production uses `course.mindspringedu.com`. The test server (`ENVIRONMENT=test`, `https://test.mindspringedu.com`) uses `course-test.mindspringedu.com`. Local development uses `course.localhost` and keeps `:9527`.
 
@@ -20,7 +20,7 @@ Unpacked HTML, CSS, JS, and assets count toward the school's 资源空间. The t
 
 ## Access
 
-- Upload, rename, replace, delete, copy link: the owner, in 我的成果库
+- Upload, rename, replace, delete, copy link: the owner, in 我的作品库
 - WorkBuddy: `save_course_resource` writes the same library row as 上传. The returned `share_url` is the 复制链接. `share_expire` and `share_max_viewers` use the same presets as that dialog. `share_course_resource` keeps the remaining expiry and viewer cap unless those fields are passed. `open_url` only opens the page in the WorkBuddy browser. For an interactive diagram instead of a PNG, WorkBuddy copies the canvas-only teacher handout, replaces the boot spec, and saves the page.
 - New uploads start with a 1-day share expiry. Copy link opens a modal for expiry and a unique-viewer cap. Expiry is 1 day, 7 days, 30 days, or never. Copying without changing those controls keeps the remaining expiry. The viewer cap defaults to no limit. The viewer cap counts signed-in accounts other than the owner
 - Open: any signed-in MindGraph account that has the link, until the link expires or the viewer cap is full

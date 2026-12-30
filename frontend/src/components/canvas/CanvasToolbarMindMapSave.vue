@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * File-tab library control: save this diagram into a 成果库 folder.
+ * File-tab library control: save this diagram into a 作品库 folder.
  */
 import { computed, ref, watch } from 'vue'
 

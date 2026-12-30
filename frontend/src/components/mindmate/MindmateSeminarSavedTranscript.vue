@@ -32,6 +32,7 @@ const emit = defineEmits<{
     e: 'live',
     payload: { code: string; visibility?: string; title?: string; ownerUserId?: number }
   ): void
+  (e: 'meta', payload: { title: string; visibility?: string; crossSchool?: boolean }): void
 }>()
 
 const { t } = useLanguage()
@@ -86,7 +87,7 @@ async function loadTranscript(sessionId: string): Promise<void> {
       return
     }
     const data = (await response.json()) as {
-      session?: { title?: string; owned?: boolean; visibility?: string }
+      session?: { title?: string; owned?: boolean; visibility?: string; cross_school?: boolean }
       messages?: MindmateSeminarMessage[]
       truncated?: boolean
       live?: boolean
@@ -99,6 +100,11 @@ async function loadTranscript(sessionId: string): Promise<void> {
     title.value = data.session?.title?.trim() || t('mindmate.collabSavedLibraryTitle')
     truncated.value = Boolean(data.truncated)
     emit('ownership', data.session?.owned === true)
+    emit('meta', {
+      title: title.value,
+      visibility: data.session?.visibility,
+      crossSchool: data.session?.cross_school === true,
+    })
     if (data.live && data.code) {
       emit('live', {
         code: data.code,
@@ -128,6 +134,7 @@ function onLibraryChanged(event: Event): void {
     return
   }
   title.value = detail.title
+  emit('meta', { title: title.value })
 }
 
 onMounted(() => {
@@ -155,8 +162,7 @@ watch(
       <div class="mindmate-saved-seminar__column">
         <div class="mindmate-saved-seminar__banner">
           <h2 class="text-sm font-semibold text-stone-800 truncate">
-            <template v-if="title">{{ title }}</template
-            ><I18nText
+            <template v-if="title">{{ title }}</template><I18nText
               v-else
               k="mindmate.collabSavedLibraryTitle"
             />

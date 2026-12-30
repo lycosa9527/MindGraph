@@ -14,13 +14,21 @@ import {
   shouldShowCollabWordTemplateExport,
 } from '@/utils/mindmateSeminarDisplay'
 
-const TEACHING =
-  '课例正文\n<!-- mg-reply-kind:teaching_instruction -->\n[mg-reply-kind:teaching_instruction]'
+const TEACHING = [
+  '## 基本信息',
+  '课例名称：《呼吸作用》教学设计',
+  '## 教学内容分析',
+  '本节围绕细胞呼吸展开。',
+  '## 学习活动设计',
+  '环节一',
+  '<!-- mg-reply-kind:teaching_instruction -->',
+  '[mg-reply-kind:teaching_instruction]',
+].join('\n')
 
 describe('mindmateSeminarDisplay', () => {
   it('keeps peer text unchanged and strips MindMate reply-kind markers', () => {
     expect(displayMindmateSeminarContent('大家好', 'user')).toBe('大家好')
-    expect(displayMindmateSeminarContent(TEACHING, 'assistant')).toBe('课例正文')
+    expect(displayMindmateSeminarContent(TEACHING, 'assistant')).toContain('课例名称：《呼吸作用》教学设计')
     expect(displayMindmateSeminarContent(TEACHING, 'assistant')).not.toContain('mg-reply-kind')
   })
 
@@ -37,6 +45,13 @@ describe('mindmateSeminarDisplay', () => {
     expect(shouldShowCollabWordTemplateExport({ role: 'assistant', content: '普通问答' })).toBe(
       false
     )
+    expect(
+      shouldShowCollabWordTemplateExport({
+        role: 'assistant',
+        content:
+          '### 环节一：创设情境（细化版）\n<!-- mg-reply-kind:teaching_instruction -->',
+      })
+    ).toBe(false)
   })
 
   it('reads library diagram id from finished assistant markdown only', () => {
@@ -99,7 +114,16 @@ describe('mindmateSeminarDisplay', () => {
       { id: 2, role: 'assistant', content: TEACHING },
     ])
     expect(rows).toHaveLength(2)
-    expect(rows[1].content).toBe('课例正文')
+    expect(rows[1].content).toBe(
+      [
+        '## 基本信息',
+        '课例名称：《呼吸作用》教学设计',
+        '## 教学内容分析',
+        '本节围绕细胞呼吸展开。',
+        '## 学习活动设计',
+        '环节一',
+      ].join('\n')
+    )
     expect(rows[1].id).toBe('id-2')
   })
 

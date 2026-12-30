@@ -2,7 +2,7 @@
 /**
  * Seminar share sheet: a scrollable long-image preview, then a PNG download.
  */
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 
 import { ElDialog } from 'element-plus'
 
@@ -14,8 +14,16 @@ import {
   markdownRendererReady,
   renderRichMarkdownHtml,
 } from '@/composables/core/lazyMarkdown'
+import { useMindMateBranding } from '@/composables/mindmate/useMindMateBranding'
 import { beijingWallClock, parseApiInstant } from '@/utils/beijingClock'
 import { dataUrlToBlob, deliverExportFile } from '@/utils/deliverExportFile'
+import { replaceMindmatePreviewImageUrl } from '@/utils/mindmateDiagramPreviewDisplay'
+import { resolveSharePreviewBlob } from '@/utils/mindmateDiagramPreviewResolve'
+import { stripTeachingDesignFlags } from '@/utils/mindmateTeachingDesignFlag'
+import {
+  rewriteMindmateTempImageUrls,
+  sameOriginTempImageFetchUrl,
+} from '@/utils/mindmateTempImageUrl'
 import { seminarAvatarSurname, seminarAvatarTone } from '@/utils/seminarAvatarSurname'
 
 export interface SeminarShareLine {
@@ -28,6 +36,7 @@ export interface SeminarShareLine {
   /** Card / attachment label above the bubble body. */
   badge?: string
   kind?: 'text' | 'summary' | 'brief' | 'diagram' | 'image' | 'file' | 'voice'
+  libraryDiagramId?: string
 }
 
 const props = withDefaults(
@@ -50,9 +59,25 @@ const emit = defineEmits<{
 
 const { t } = useLanguage()
 const notify = useNotifications()
+const {
+  avatarUrl: brandedAvatarUrl,
+  defaultAvatar,
+  displayName: brandedDisplayName,
+} = useMindMateBranding('md')
 const cardRef = ref<HTMLElement | null>(null)
 const exporting = ref(false)
 const qrSrc = ref('')
+const agentAvatarSrc = ref(brandedAvatarUrl.value)
+
+watch(brandedAvatarUrl, (url) => {
+  agentAvatarSrc.value = url
+})
+
+function onAgentAvatarError(): void {
+  if (agentAvatarSrc.value !== defaultAvatar) {
+    agentAvatarSrc.value = defaultAvatar
+  }
+}
 
 const isDialogueShare = computed(() => props.headingKey === 'mindmate.shareSheet.headingDialogue')
 
@@ -67,11 +92,96 @@ onMounted(() => {
   void ensureMarkdownRenderer()
 })
 
+const previewBlobUrls = ref<Record<string, string>>({})
+const previewObjectUrls: string[] = []
+let previewResolveId = 0
+let previewReady: Promise<void> = Promise.resolve()
+
+function pageHost(): string | undefined {
+  return typeof window === 'undefined' ? undefined : window.location.host
+}
+
+function rewriteShareImageUrls(content: string): string {
+  const rewritten = rewriteMindmateTempImageUrls(content, pageHost())
+  return rewritten.replace(
+    /(!\[[^\]]*]\()([^)\s]+)(\))/g,
+    (full, open: string, src: string, close: string) => {
+      if (src.includes('/temp_images/')) {
+        return `${open}${sameOriginTempImageFetchUrl(src)}${close}`
+      }
+      return full
+    }
+  )
+}
+
+function applySharePreviewBlob(content: string, blobUrl: string): string {
+  const replaced = replaceMindmatePreviewImageUrl(content, blobUrl)
+  if (replaced !== content) {
+    return replaced
+  }
+  if (/!\[[^\]]*]\([^)]+\)/.test(content)) {
+    return content.replace(/(!\[[^\]]*]\()([^)\s]+)(\))/, `$1${blobUrl}$3`)
+  }
+  return `${content}\n![](${blobUrl})`.trim()
+}
+
+function shareLineMarkdown(line: SeminarShareLine): string {
+  const visible = stripTeachingDesignFlags(line.content)
+  const blobUrl = previewBlobUrls.value[line.key]
+  const withPreview = blobUrl ? applySharePreviewBlob(visible, blobUrl) : visible
+  return rewriteShareImageUrls(withPreview)
+}
+
+function revokeSharePreviews(): void {
+  for (const url of previewObjectUrls) {
+    URL.revokeObjectURL(url)
+  }
+  previewObjectUrls.length = 0
+  previewBlobUrls.value = {}
+}
+
+async function resolveSharePreviews(): Promise<void> {
+  const requestId = ++previewResolveId
+  revokeSharePreviews()
+  if (!props.open) {
+    return
+  }
+  const next: Record<string, string> = {}
+  await Promise.all(
+    props.lines.map(async (line) => {
+      const hasImage = /!\[[^\]]*]\([^)]+\)/.test(line.content)
+      if (line.kind !== 'diagram' && line.kind !== 'image' && !hasImage && !line.libraryDiagramId) {
+        return
+      }
+      const blob = await resolveSharePreviewBlob({
+        content: line.content,
+        pageHost: pageHost(),
+        libraryDiagramId: line.libraryDiagramId,
+      })
+      if (!blob || requestId !== previewResolveId) {
+        return
+      }
+      const url = URL.createObjectURL(blob)
+      if (requestId !== previewResolveId) {
+        URL.revokeObjectURL(url)
+        return
+      }
+      previewObjectUrls.push(url)
+      next[line.key] = url
+    })
+  )
+  if (requestId !== previewResolveId) {
+    return
+  }
+  previewBlobUrls.value = next
+}
+
 const renderedLines = computed(() => {
   void markdownRendererReady.value
+  void previewBlobUrls.value
   return props.lines.map((line) => ({
     ...line,
-    html: line.content ? renderRichMarkdownHtml(line.content) : '',
+    html: line.content ? renderRichMarkdownHtml(shareLineMarkdown(line)) : '',
   }))
 })
 
@@ -107,13 +217,65 @@ async function loadQr(): Promise<void> {
 }
 
 watch(
-  () => props.open,
-  (open) => {
+  () => [props.open, props.lines] as const,
+  ([open]) => {
     if (open) {
       void loadQr()
+      previewReady = resolveSharePreviews()
+      return
     }
-  }
+    previewResolveId += 1
+    revokeSharePreviews()
+  },
+  { immediate: true }
 )
+
+onUnmounted(() => {
+  previewResolveId += 1
+  revokeSharePreviews()
+})
+
+function blobToDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onloadend = () => {
+      if (typeof reader.result === 'string') {
+        resolve(reader.result)
+        return
+      }
+      reject(new Error('Failed to read image blob'))
+    }
+    reader.onerror = () => reject(reader.error ?? new Error('FileReader failed'))
+    reader.readAsDataURL(blob)
+  })
+}
+
+async function waitForCardImages(root: HTMLElement): Promise<void> {
+  const images = [...root.querySelectorAll('img')]
+  await Promise.all(images.map((img) => img.decode().catch(() => undefined)))
+}
+
+async function inlineCardImages(root: HTMLElement): Promise<void> {
+  const images = [...root.querySelectorAll('img')]
+  await Promise.all(
+    images.map(async (img) => {
+      const src = img.getAttribute('src')
+      if (!src || src.startsWith('data:')) {
+        return
+      }
+      try {
+        const response = await fetch(src, { credentials: 'same-origin' })
+        if (!response.ok) {
+          return
+        }
+        img.setAttribute('src', await blobToDataUrl(await response.blob()))
+        await img.decode().catch(() => undefined)
+      } catch {
+        return
+      }
+    })
+  )
+}
 
 async function download(): Promise<void> {
   const card = cardRef.value
@@ -122,6 +284,10 @@ async function download(): Promise<void> {
   }
   exporting.value = true
   try {
+    await previewReady
+    await nextTick()
+    await waitForCardImages(card)
+    await inlineCardImages(card)
     const { toPng } = await import('html-to-image')
     const dataUrl = await toPng(card, {
       backgroundColor: '#ffffff',
@@ -178,7 +344,13 @@ function close(): void {
         class="mm-share-card"
       >
         <header class="mm-share-card__banner">
-          <h3 class="mm-share-card__heading"><I18nText :k="headingKey" /></h3>
+          <h3 class="mm-share-card__heading">
+            <template v-if="isDialogueShare">{{ brandedDisplayName }}</template>
+            <I18nText
+              v-else
+              :k="headingKey"
+            />
+          </h3>
           <p
             v-if="title"
             class="mm-share-card__sub"
@@ -221,13 +393,24 @@ function close(): void {
           >
             <span
               class="mm-share-card__avatar"
-              :style="{
-                background: seminarAvatarTone(line.authorName).background,
-                color: seminarAvatarTone(line.authorName).color,
-              }"
+              :class="{ 'is-agent': line.role === 'assistant' }"
+              :style="
+                line.role === 'assistant'
+                  ? undefined
+                  : {
+                      background: seminarAvatarTone(line.authorName).background,
+                      color: seminarAvatarTone(line.authorName).color,
+                    }
+              "
               aria-hidden="true"
             >
-              {{ seminarAvatarSurname(line.authorName) }}
+              <img
+                v-if="line.role === 'assistant'"
+                :src="agentAvatarSrc"
+                alt=""
+                @error="onAgentAvatarError"
+              />
+              <template v-else>{{ seminarAvatarSurname(line.authorName) }}</template>
             </span>
             <div class="mm-share-card__body">
               <p class="mm-share-card__who">
@@ -300,7 +483,7 @@ function close(): void {
         <button
           type="button"
           class="mm-share-sheet__download"
-          :disabled="exporting || lines.length === 0"
+          :disabled="exporting || renderedLines.length === 0"
           @click="download"
         >
           <Download
@@ -465,9 +648,20 @@ function close(): void {
   flex: 0 0 auto;
   width: 32px;
   height: 32px;
+  overflow: hidden;
   border-radius: 50%;
   font-size: 13px;
   font-weight: 700;
+}
+
+.mm-share-card__avatar.is-agent {
+  background: #f4f4f6;
+}
+
+.mm-share-card__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .mm-share-card__body {
@@ -567,6 +761,14 @@ function close(): void {
 
 .mm-share-card__copy li {
   margin: 0.15em 0;
+}
+
+.mm-share-card__copy :where(img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 6px 0 0;
+  border-radius: 8px;
 }
 
 .mm-share-card__copy :where(code) {

@@ -38,7 +38,7 @@ import { useTeachingWorkspaceStore } from '@/interactivePages/workspaceSessions'
 import { useAuthStore, useMindMateStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import type { DiagramType } from '@/types'
-import { diagramInMyLibrary } from '@/utils/libraryMembership'
+import { diagramInMyLibrary, seminarInMyLibrary } from '@/utils/libraryMembership'
 import {
   MINDMATE_COLLAB_LIBRARY_CHANGED_EVENT,
   openLibraryConversation,
@@ -308,14 +308,25 @@ function diagramOf(item: RecentHistoryRecord) {
 }
 
 function itemCanSaveToLibrary(item: RecentHistoryRecord): boolean {
-  if (item.kind === 'seminar' || item.kind === 'task') {
+  if (item.kind === 'task') {
     return false
+  }
+  if (item.kind === 'seminar') {
+    const seminar = seminarOf(item)
+    return Boolean(
+      seminar && seminar.owned !== false && !seminarIsLive(seminar) && !seminarInMyLibrary(seminar)
+    )
   }
   if (item.kind === 'diagram') {
     const diagram = diagramOf(item)
     return diagram != null && !diagramInMyLibrary(diagram)
   }
   return !conversationKeptInLibrary(item.id)
+}
+
+function itemSeminarInLibrary(item: RecentHistoryRecord): boolean {
+  const seminar = seminarOf(item)
+  return Boolean(seminar && seminarInMyLibrary(seminar))
 }
 
 function itemCollabLive(item: RecentHistoryRecord): boolean {
@@ -563,6 +574,7 @@ watch(
           :recipient="itemIsRecipient(item)"
           :seminar-live="itemSeminarLive(item)"
           :seminar-owned="itemSeminarOwned(item)"
+          :seminar-in-library="itemSeminarInLibrary(item)"
           :unread-count="item.kind === 'seminar' ? unreadForSession(item.id) : 0"
           :can-save-to-library="itemCanSaveToLibrary(item)"
           @open="openItem(item)"

@@ -73,6 +73,7 @@ import {
 } from '@/composables/canvasToolbar/useMindMapSideToolbarState'
 import { eventBus } from '@/composables/core/useEventBus'
 import { DiagramSessionKey } from '@/composables/diagram/useDiagramSession'
+import { resolveCanvasPersistTargetId } from '@/composables/editor/canvasPersistTarget'
 import { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave'
 import { useSnapshotHistory } from '@/composables/editor/useSnapshotHistory'
 import { useKittyVoiceSelectionBus } from '@/composables/kitty/useKittyVoiceSelectionBus'
@@ -142,20 +143,14 @@ useTrainingCanvasGenerate(handleAIGenerate)
 const lsCanvas = useLearningAssignmentCanvasStore()
 useHomeworkCanvasRoute()
 const diagramAutoSave = useDiagramAutoSave({
-  getTargetDiagramId: () => {
-    const fromQuery = route.query.diagramId ?? route.query.diagram_id
-    const queryId = typeof fromQuery === 'string' && fromQuery ? fromQuery : null
-    const homeworkId = lsCanvas.assignment?.submission?.diagram_id ?? null
-    const activeId = savedDiagramsStore.activeDiagramId
-    if (lsCanvas.isActive) {
-      if (!lsCanvas.draftHydrated) return null
-      if (lsCanvas.isSubmitted) return null
-      if (activeId) return activeId
-      if (homeworkId) return homeworkId
-      return queryId
-    }
-    return activeId || queryId
-  },
+  getTargetDiagramId: () =>
+    resolveCanvasPersistTargetId({
+      activeId: savedDiagramsStore.activeDiagramId,
+      homeworkActive: lsCanvas.isActive,
+      homeworkHydrated: lsCanvas.draftHydrated,
+      homeworkSubmitted: lsCanvas.isSubmitted,
+      homeworkDiagramId: lsCanvas.assignment?.submission?.diagram_id ?? null,
+    }),
   onSaved: ({ diagramId }) => {
     if (!diagramId || !lsCanvas.isActive) return
     void lsCanvas.bindDraftDiagram(diagramId).catch((err: unknown) => {

@@ -17,6 +17,7 @@ import {
 import { difyKeys } from '@/composables/queries/difyKeys'
 import type { DifyConversation } from '@/composables/queries/useDifyQueries'
 import { saveLibraryConversation } from '@/composables/queries/useLibraryConversationQueries'
+import { seminarIsLive } from '@/composables/sidebar/librarySeminarPresentation'
 import type { LibrarySeminarRow } from '@/composables/sidebar/librarySeminars'
 import { promptSwissGlassName } from '@/composables/sidebar/promptSwissGlassName'
 import type { RecentHistoryRecord } from '@/composables/sidebar/recentHistory'
@@ -24,6 +25,7 @@ import { useTeachingWorkspaceStore } from '@/interactivePages/workspaceSessions'
 import { useMindMateStore } from '@/stores'
 import { useSavedDiagramsStore } from '@/stores/savedDiagrams'
 import { authFetch } from '@/utils/api'
+import { seminarInMyLibrary } from '@/utils/libraryMembership'
 import {
   confirmMindmateSeminarLeave,
   confirmMindmateSeminarStop,
@@ -53,7 +55,26 @@ export function useSidebarRecentHistoryActions(options: {
   const queryClient = useQueryClient()
 
   async function saveHistoryItemToLibrary(item: RecentHistoryRecord): Promise<void> {
-    if (item.kind === 'seminar' || item.kind === 'task') {
+    if (item.kind === 'task') {
+      return
+    }
+    if (item.kind === 'seminar') {
+      const seminar = seminarOf(item)
+      if (
+        !seminar ||
+        seminar.owned === false ||
+        seminarIsLive(seminar) ||
+        seminarInMyLibrary(seminar)
+      ) {
+        return
+      }
+      const outcome = await saveFinishedSeminar(seminar.session_id, { openAfterSave: false })
+      if (outcome === 'failed') {
+        notify.errorKey('sidebar.recent.saveToLibraryFailed')
+        return
+      }
+      notify.successKey('sidebar.recent.savedToLibrary')
+      await options.loadSeminars()
       return
     }
     if (item.kind === 'diagram') {

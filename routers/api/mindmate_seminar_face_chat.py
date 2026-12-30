@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import logging
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile, status
+from fastapi.responses import Response
 from pydantic import BaseModel, Field
 
 from models.domain.auth import User
@@ -13,6 +14,7 @@ from routers.api.helpers import check_endpoint_rate_limit, get_rate_limit_identi
 from services.features.mindmate_seminar.background_files import load_folder_session
 from services.features.mindmate_seminar.face_chat_audio import (
     FACE_CHAT_AUDIO_MAX_BYTES,
+    read_face_chat_audio,
     upsert_face_chat_audio,
 )
 from services.features.mindmate_seminar.face_chat_files import (
@@ -180,6 +182,32 @@ async def save_seminar_face_chat_audio(
             detail="upload_failed",
         ) from None
     return saved
+
+
+@router.get("/{session_id}/face-chat/audio")
+async def read_seminar_face_chat_audio(
+    session_id: str,
+    request: Request,
+    file_id: str = Query(..., min_length=36, max_length=36),
+    current_user: User = Depends(get_current_user),
+):
+    """Return the WAV for one saved face-chat transcript. Observers may listen."""
+    await check_endpoint_rate_limit(
+        "mindmate_seminar_face_chat_audio_read",
+        get_rate_limit_identifier(current_user, request),
+        max_requests=30,
+        window_seconds=60,
+    )
+    try:
+        session = await load_folder_session(current_user, session_id)
+        data, filename = await read_face_chat_audio(session.id, file_id)
+    except ValueError as exc:
+        raise _http_error(exc) from exc
+    return Response(
+        content=data,
+        media_type="audio/wav",
+        headers={"Content-Disposition": f'inline; filename="{filename}"'},
+    )
 
 
 @router.post("/{session_id}/face-chat/claim")

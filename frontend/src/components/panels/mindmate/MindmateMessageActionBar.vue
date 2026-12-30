@@ -6,11 +6,12 @@ import { ElButton, ElDropdown, ElDropdownItem, ElDropdownMenu, ElIcon } from 'el
 
 import { CopyDocument, RefreshRight } from '@element-plus/icons-vue'
 
-import { FolderPlus, MoreHorizontal, ThumbsDown, ThumbsUp } from '@lucide/vue'
+import { Download, FolderPlus, MoreHorizontal, ThumbsDown, ThumbsUp } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import MindmateShareArrowIcon from '@/components/panels/mindmate/MindmateShareArrowIcon.vue'
+import { useLanguage } from '@/composables'
 import type { FeedbackRating } from '@/composables/mindmate/useMindMate'
 
 defineProps<{
@@ -19,10 +20,13 @@ defineProps<{
   regenerateDisabled: boolean
   showWordTemplateExport: boolean
   exportingWordTemplate: boolean
+  archivingTeachingDesign: boolean
   showCanvasButton: boolean
   openingCanvas: boolean
   savingToLibrary: boolean
 }>()
+
+const { t } = useLanguage()
 
 const emit = defineEmits<{
   (e: 'copy'): void
@@ -33,6 +37,7 @@ const emit = defineEmits<{
   (e: 'saveToLibrary'): void
   (e: 'delete'): void
   (e: 'exportWordTemplate'): void
+  (e: 'archiveTeachingDesign'): void
   (e: 'openCanvas'): void
 }>()
 
@@ -160,10 +165,30 @@ function onMoreCommand(command: string | number | object): void {
       v-if="showWordTemplateExport"
       type="button"
       class="mindmate-stone-btn action-bar-canvas-btn"
+      :class="{ 'is-busy': archivingTeachingDesign }"
+      :disabled="archivingTeachingDesign"
+      :title="t('mindmate.tooltip.saveTeachingDesignToLibrary')"
+      @click="emit('archiveTeachingDesign')"
+    >
+      <FolderPlus :size="15" />
+      <span class="mindmate-stone-btn__label">
+        <I18nText
+          k="mindmate.saveTeachingDesignToLibrary"
+          dense
+        />
+      </span>
+    </button>
+
+    <button
+      v-if="showWordTemplateExport"
+      type="button"
+      class="mindmate-stone-btn action-bar-canvas-btn"
       :class="{ 'is-busy': exportingWordTemplate }"
       :disabled="exportingWordTemplate"
+      :title="t('mindmate.tooltip.exportWordTemplate')"
       @click="emit('exportWordTemplate')"
     >
+      <Download :size="15" />
       <span class="mindmate-stone-btn__label">
         <I18nText
           k="mindmate.exportWordTemplate"
@@ -188,6 +213,8 @@ function onMoreCommand(command: string | number | object): void {
 </template>
 
 <style scoped>
+@import './mindmate.css';
+
 .action-bar {
   gap: 4px;
 }

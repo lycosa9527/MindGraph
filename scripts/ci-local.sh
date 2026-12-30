@@ -185,6 +185,8 @@ run_backend() {
     tests/test_seminar_disk_names.py \
     tests/test_seminar_disk_cache_cleanup.py \
     tests/test_mindmate_seminar_dify_stream.py \
+    tests/test_mindmate_seminar_minutes_draft.py \
+    tests/test_face_chat_template_prompts.py \
     tests/test_mindmate_seminar_mention.py \
     tests/test_seminar_message.py \
     tests/test_seminar_office_text_preview.py \
@@ -211,6 +213,9 @@ run_backend() {
     tests/test_teaching_design_template_store.py \
     tests/test_teaching_design_template_admin.py \
     tests/test_teaching_design_docx_export_api.py \
+    tests/test_teaching_design_flag.py \
+    tests/test_library_teaching_design.py \
+    tests/test_home_library_handoff.py \
     tests/test_dify_user_key.py \
     tests/test_dify_file_upload_types.py \
     tests/test_org_dify_inputs.py \
@@ -323,6 +328,7 @@ run_backend() {
     tests/auth/test_expert_school_binding.py \
     tests/auth/test_admin_capabilities_frontend_sync.py \
     tests/test_org_city.py \
+    tests/test_org_institution_type.py \
     tests/test_library_conversation_clip.py \
     tests/test_diagram_library_saved_flag.py \
     tests/test_auth_login_hero.py \
@@ -455,6 +461,15 @@ run_frontend() {
     tests/importedDiagramSpec.spec.ts \
     tests/handdrawnImportManual.spec.ts tests/mindMapFileImport.spec.ts \
     tests/shouldFlushBeforeLibrarySwitch.spec.ts \
+    tests/canvasPersistTarget.spec.ts \
+    tests/restoreCanvasQueryAfterFailedLibrarySwitch.spec.ts \
+    tests/startNewCanvasDiagram.spec.ts \
+    tests/canvasBackNavigation.spec.ts \
+    tests/canvasShellLayout.spec.ts \
+    tests/canvasSidebarNav.spec.ts \
+    tests/useCanvasSidebar.spec.ts \
+    tests/useClassroomRemotePosition.spec.ts \
+    tests/mindMapCollapseOverlayTarget.spec.ts \
     tests/mindMapIdentityMigrate.spec.ts \
     tests/thinkingMapsIdentity.spec.ts \
     tests/doubleBubbleMapDelete.spec.ts \
@@ -521,7 +536,7 @@ run_frontend() {
     tests/trainingPlayControls.spec.ts tests/requiredTrainingGate.spec.ts tests/trainingFriendLine.spec.ts \
     tests/trainingRemoteView.spec.ts tests/mobileRouterRedirects.spec.ts \
     tests/mindmateHomeModeSwitch.spec.ts tests/recentHistory.spec.ts tests/sidebarNavIconMotion.spec.ts \
-    tests/myResourceLibrary.spec.ts tests/libraryMembership.spec.ts tests/saveMindmateClipToLibrary.spec.ts tests/saveMindmateReplyToLibrary.spec.ts tests/mindmateSharePairs.spec.ts tests/mindmateHiddenMessages.spec.ts tests/myLibraryListTime.spec.ts tests/mindMateStoreConversationRoute.spec.ts tests/orgPrivatization.spec.ts tests/persistWorksheetLibrarySave.spec.ts tests/adminCapabilities.spec.ts tests/libraryCourseResources.spec.ts tests/courseResourceFolderPack.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
+    tests/myResourceLibrary.spec.ts tests/libraryMembership.spec.ts tests/saveMindmateClipToLibrary.spec.ts tests/saveMindmateReplyToLibrary.spec.ts tests/mindmateSharePairs.spec.ts tests/mindmateHiddenMessages.spec.ts tests/myLibraryListTime.spec.ts tests/myLibraryViewState.spec.ts tests/libraryWorkReturn.spec.ts tests/mindmateTeachingDesignFlag.spec.ts tests/mindmateHomeLibraryHandoff.spec.ts tests/mindmateSeminarSharePlainText.spec.ts tests/mindmateSeminarDisplay.spec.ts tests/teachingDesignDocxMarkdown.spec.ts tests/floatingAccountMenu.spec.ts tests/workshopMarkdownFences.spec.ts tests/mindMateStoreConversationRoute.spec.ts tests/orgPrivatization.spec.ts tests/persistWorksheetLibrarySave.spec.ts tests/adminCapabilities.spec.ts tests/libraryCourseResources.spec.ts tests/courseResourceFolderPack.spec.ts tests/libraryFolderStyle.spec.ts tests/librarySeminarPresentation.spec.ts \
     tests/libraryFileImport.spec.ts tests/exportSavedDiagram.spec.ts tests/libraryLearningSheetPreview.spec.ts \
     tests/libraryDiagramCopy.spec.ts tests/savedDiagramsDuplicate.spec.ts tests/displayedNodeFontSize.spec.ts \
     tests/teacherBootPage.spec.ts \
@@ -532,7 +547,7 @@ run_frontend() {
     tests/workbuddyCanvasCommands.spec.ts tests/workbuddyCanvasAck.spec.ts tests/workbuddyDiagramSpecific.spec.ts \
     tests/mindMateActiveThread.spec.ts \
     tests/mindmateSeminarLibrarySave.spec.ts \
-    tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts tests/seminarDemo.spec.ts tests/seminarFaceChatDocument.spec.ts tests/seminarFaceChatLive.spec.ts tests/seminarFaceChatReview.spec.ts \
+    tests/mindmateSeminarHome.spec.ts tests/mindmateSeminarArtifacts.spec.ts tests/mindmateSeminarDocPane.spec.ts tests/mindmateSeminarGroup.spec.ts tests/mindmateSeminarHighlights.spec.ts tests/seminarQuestionSwap.spec.ts tests/seminarFilePreview.spec.ts tests/seminarDemo.spec.ts tests/seminarFaceChatDocument.spec.ts tests/seminarFaceChatLive.spec.ts tests/seminarFaceChatReview.spec.ts tests/seminarFaceChatMinutesView.spec.ts tests/seminarFaceChatMindmap.spec.ts tests/seminarFaceChatStudioCache.spec.ts tests/faceChatMicPermission.spec.ts tests/faceChatRecorderView.spec.ts tests/faceChatSpeakerMap.spec.ts tests/faceChatTurnClock.spec.ts \
     tests/mindmateSeminarRoleSelect.spec.ts \
     tests/seminarCustomRoles.spec.ts \
     tests/mindmateContinueSession.spec.ts \

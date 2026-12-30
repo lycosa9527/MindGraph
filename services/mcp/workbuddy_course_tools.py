@@ -1,4 +1,4 @@
-"""WorkBuddy MCP tools for 成果库 interactive pages.
+"""WorkBuddy MCP tools for 作品库 interactive pages.
 
 Copyright 2024-2025 北京思源智教科技有限公司 (Beijing Siyuan Zhijiao Technology Co., Ltd.)
 All Rights Reserved
@@ -183,7 +183,7 @@ async def _store_course_page(
 
 
 def register_workbuddy_course_tools(mcp: MCPServer) -> None:
-    """Attach 成果库 interactive-page tools."""
+    """Attach 作品库 interactive-page tools."""
 
     @mcp.tool()
     async def save_course_resource(
@@ -196,7 +196,7 @@ def register_workbuddy_course_tools(mcp: MCPServer) -> None:
         ctx: Context | None = None,
     ) -> str:
         """
-        Create an interactive page in 我的成果库 → 互动网页 and return its share link.
+        Create an interactive page in 我的作品库 → 互动网页 and return its share link.
 
         This is the same upload as the library. Prefer one self-contained HTML file.
         For an interactive MindGraph diagram, copy examples/mindgraph-canvas.html
@@ -269,7 +269,7 @@ def register_workbuddy_course_tools(mcp: MCPServer) -> None:
 
     @mcp.tool()
     async def list_course_resources(ctx: Context | None = None) -> str:
-        """List interactive pages saved in 我的成果库."""
+        """List interactive pages saved in 我的作品库."""
         headers, _user_id, error = await _headers(ctx)
         if error:
             return error

@@ -18,6 +18,8 @@ export type VoiceNotesPopoverPlacement = {
 
 export const VOICE_NOTES_POPOVER_PAD = 8
 export const VOICE_NOTES_POPOVER_GAP = 8
+/** Above seminar chrome (9999) and face-chat dialogs so speaker panels stay clickable. */
+export const VOICE_NOTES_POPOVER_Z_INDEX = '10200'
 const MIN_POPOVER_HEIGHT = 96
 const MIN_POPOVER_WIDTH = 120
 
@@ -78,6 +80,6 @@ export function popoverPlacementStyle(placed: VoiceNotesPopoverPlacement): Recor
     left: `${Math.round(placed.left)}px`,
     maxHeight: `${Math.round(placed.maxHeight)}px`,
     maxWidth: `${Math.round(placed.maxWidth)}px`,
-    zIndex: '4100',
+    zIndex: VOICE_NOTES_POPOVER_Z_INDEX,
   }
 }

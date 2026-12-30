@@ -18,12 +18,12 @@ from utils.prompt_locale import is_chinese_prompt_shell_language, output_languag
 
 logger = logging.getLogger(__name__)
 
-FACE_CHAT_TEMPLATE_IDS = ("graphic", "study", "report", "kickoff", "meddicc", "bant")
+FACE_CHAT_TEMPLATE_IDS = ("graphic", "collab", "study", "report", "kickoff", "meddicc", "bant")
 FACE_CHAT_DRAFT_IDS = (*FACE_CHAT_TEMPLATE_IDS, "timeline", "verbatim")
 FACE_CHAT_TEMPLATE_ENDPOINT = "/api/mindmate/seminar/{session_id}/face-chat-template"
 FACE_CHAT_TEMPLATE_REQUEST_TYPE = "mindmate"
 _TRANSCRIPT_LIMIT = 48_000
-_MAX_TOKENS = 4096
+_MAX_TOKENS = 6144
 _SPEAKER_LIMIT = 2000
 
 _JSON_TAIL_ZH = (
@@ -44,13 +44,13 @@ _JSON_TAIL_EN = (
 
 
 def _graphic(chinese: bool) -> str:
-    """图文总结: decisions first, then topic cards."""
+    """图文模板: decisions first, then topic cards."""
     if chinese:
         return "\n".join(
             [
-                "你在整理一场已经结束的面谈，写成「图文总结」。只依据逐字稿，只输出 JSON，不要 Markdown。",
+                "你在整理一场已经结束的面谈，写成「图文模板」。只依据逐字稿，只输出 JSON，不要 Markdown。",
                 "读者要先看见这场谈话定下了什么，再按话题翻后面的卡片。",
-                "title：不超过 18 个字，用谈话里的事命名。不要写成「会议纪要」或「图文总结」。",
+                "title：不超过 18 个字，用谈话里的事命名。不要写成「会议纪要」或「图文模板」。",
                 "summary：一段话，两到三句。先写谈了什么，再写定下的结果。没有定论就写明还没定。不要加「主题摘要」。",
                 "conclusions：核心结论，2 到 4 条。只收已经确认、确定、敲定、约定，或明确拒绝的事。"
                 "每条以这个判断开头，一句把结果和条件写全。不要复述怎么谈到那里的。",
@@ -88,6 +88,59 @@ def _graphic(chinese: bool) -> str:
             'JSON: {"title":"","summary":"","conclusions":[],"sections":[{"title":"","bullets":[],'
             '"items":[{"title":"","bullets":[]}],"steps":[{"when":"","who":"","text":""}],'
             '"todos":[{"text":"","owner":""}]}]}',
+            _JSON_TAIL_EN,
+        ]
+    )
+
+
+def _collab(chinese: bool) -> str:
+    """协同知识建构: a teaching-research review of how the group built understanding."""
+    if chinese:
+        return "\n".join(
+            [
+                "你在以协同知识建构视角，对这份学科集体教研转写内容做总结，面向教研组复盘。只依据逐字稿，只输出 JSON，不要 Markdown。",
+                "不编造观点。无法确认的应答关系不强行绑定。如果研讨缺少互动辨析，如实说明。",
+                "title：教研主题，不超过 18 个字。不要写成「会议纪要」或「协同知识建构」。",
+                "summary：两到三句。这次要解决什么，以及讨论后有没有形成可复盘的结果。没有定论就写明还没定。",
+                "sections 八个键都要在，没有依据就给空数组：",
+                "basics：基础信息。写教研主题、研讨类型。类型只根据谈话判断，例如集体备课、课例研讨、专题研修。判断不了就写「研讨类型未能从转写确认」。",
+                "start：研讨起点。本次要解决的核心问题，以及大家最初提出的设想。",
+                "links：观点联结与经验补充。教师之间互相延伸、分享教学经验与依据。写清是谁接了谁的话；接不上就只写各自补充了什么，不要硬配成应答。",
+                "debate：辨析与争议点。疑问、不同看法、教学两难、风险讨论。没有互动辨析时，写明本次缺少互动辨析。",
+                "consensus：修正与共建共识。经过讨论后共同敲定或调整后的教学方案与理解。共识和个人保留看法分开写，条目前标明「共识：」或「保留：」。",
+                "landing：落地安排。试教、分工、材料等。没人认领就不要写负责人，没说时间就不要写时间。",
+                "open：后续待探究新问题。本次没有解决、留到后续继续研究的内容。",
+                "thread：简短建构脉络小结。用两三条写问题如何被提出、补充、辨析，以及停在何处。不要复述上面各节的原句。",
+                'JSON：{"title":"","summary":"","sections":{"basics":[],"start":[],"links":[],'
+                '"debate":[],"consensus":[],"landing":[],"open":[],"thread":[]}}',
+                _JSON_TAIL_ZH,
+            ]
+        )
+    return "\n".join(
+        [
+            "Summarize this subject teaching-research transcript from a collaborative knowledge-building view, "
+            "for the teaching group to review. Use only the transcript. Output JSON only, no Markdown.",
+            "Do not invent views. Do not force a reply link you cannot confirm. "
+            "If the discussion never examined ideas with each other, say so.",
+            "title: the research topic, at most 12 words. Do not title it meeting notes.",
+            "summary: two or three sentences. What they needed to solve, and whether the talk produced a result "
+            "the group can review. If nothing was settled, say so.",
+            "sections must include all eight keys. Use an empty array when the transcript has no evidence:",
+            "basics: the research topic and the kind of discussion, such as joint lesson planning or a lesson study. "
+            "If the type cannot be confirmed, say so.",
+            "start: the core problem and the ideas people first proposed.",
+            "links: how teachers extended each other and shared teaching experience or evidence. "
+            "Name who built on whom only when that reply is clear. Otherwise record each addition on its own.",
+            "debate: questions, different views, teaching dilemmas, and risks. "
+            "If the talk never examined ideas together, say that the discussion lacked that exchange.",
+            "consensus: the teaching plan or understanding they adjusted or agreed after discussion. "
+            "Separate shared agreements from views someone still held, and mark each line as shared or reserved.",
+            "landing: trial teaching, owners, and materials. Do not add an owner or a time that was not said.",
+            "open: questions this session did not solve and left for later study.",
+            "thread: a short trace of how the idea was raised, extended, examined, and where it stopped. "
+            "Do not copy sentences already used above.",
+            'JSON: {"title":"","summary":"","sections":{"basics":[],"start":[],"links":[],'
+            '"debate":[],"consensus":[],"landing":[],"open":[],"thread":[]}}',
             _JSON_TAIL_EN,
         ]
     )
@@ -340,6 +393,7 @@ def _bant(chinese: bool) -> str:
 
 _PROMPTS = {
     "graphic": _graphic,
+    "collab": _collab,
     "study": _study,
     "report": _report,
     "kickoff": _kickoff,

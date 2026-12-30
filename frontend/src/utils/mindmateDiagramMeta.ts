@@ -1,4 +1,5 @@
 /** Parse diagram library metadata embedded in MindMate assistant markdown. */
+import { stripHomeLibraryHandoff } from '@/utils/mindmateHomeLibraryHandoff'
 import { stripTeachingDesignFlags } from '@/utils/mindmateTeachingDesignFlag'
 import { rewriteMindmateTempImageUrls } from '@/utils/mindmateTempImageUrl'
 
@@ -45,7 +46,7 @@ export function parseMindmateDiagramLibraryId(content: string): string | null {
 /** Remove embedded library-id HTML comments before rendering assistant markdown. */
 export function stripMindmateDiagramIdComments(content: string): string {
   const withoutDiagram = (content || '').replace(DIAGRAM_ID_COMMENT_STRIP_RE, '').trimEnd()
-  return stripTeachingDesignFlags(withoutDiagram)
+  return stripHomeLibraryHandoff(stripTeachingDesignFlags(withoutDiagram))
 }
 
 /** First markdown image src in assistant content (same-origin rewrite applied when pageHost set). */

@@ -13,6 +13,7 @@ import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import LibraryConversationClipViewer from '@/components/library/LibraryConversationClipViewer.vue'
 import LibraryDiagramCardMenu from '@/components/library/LibraryDiagramCardMenu.vue'
 import LibraryLearningSheetViewer from '@/components/library/LibraryLearningSheetViewer.vue'
+import LibraryTeachingDesignViewer from '@/components/library/LibraryTeachingDesignViewer.vue'
 import MyLibraryConversationPane from '@/components/library/MyLibraryConversationPane.vue'
 import MyLibraryCourseResourcePane from '@/components/library/MyLibraryCourseResourcePane.vue'
 import MyLibraryCourseShareDialog from '@/components/library/MyLibraryCourseShareDialog.vue'
@@ -21,6 +22,7 @@ import MyLibraryLearningSheetPane from '@/components/library/MyLibraryLearningSh
 import MyLibraryListHeader from '@/components/library/MyLibraryListHeader.vue'
 import MyLibraryResourceCard from '@/components/library/MyLibraryResourceCard.vue'
 import MyLibraryScrollSentinel from '@/components/library/MyLibraryScrollSentinel.vue'
+import MyLibraryTeachingDesignPane from '@/components/library/MyLibraryTeachingDesignPane.vue'
 import { useNotifications } from '@/composables'
 import { useLibraryVisibleWindow } from '@/composables/sidebar/useLibraryVisibleWindow'
 import { provideMyLibraryViewMode } from '@/composables/sidebar/useMyLibraryViewMode'
@@ -59,6 +61,9 @@ const {
   viewerTitle,
   viewerFormat,
   viewerBlob,
+  viewerDesign,
+  exportingDesign,
+  exportOpenDesign,
   clipViewer,
   kindLabel,
   filterLabel,
@@ -85,6 +90,11 @@ const {
   courses,
   coursesLoading,
   coursesLoadFailed,
+  designs,
+  designsLoading,
+  designsLoadFailed,
+  removeDesign,
+  upsertDesign,
   seminarsLoading,
   seminarsLoadFailed,
   diagramsLoadFailed,
@@ -170,7 +180,8 @@ const listLoadFailed = computed(
     seminarsLoadFailed.value ||
     sheetsLoadFailed.value ||
     clipsLoadFailed.value ||
-    coursesLoadFailed.value
+    coursesLoadFailed.value ||
+    designsLoadFailed.value
 )
 
 const { viewMode, setViewMode } = provideMyLibraryViewMode()
@@ -334,6 +345,15 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
         :load-failed="sheetsLoadFailed"
         @deleted="removeSheet"
       />
+      <MyLibraryTeachingDesignPane
+        v-if="filter === 'teaching_design'"
+        :search-query="searchQuery"
+        :designs="designs"
+        :loading="designsLoading"
+        :load-failed="designsLoadFailed"
+        @deleted="removeDesign"
+        @renamed="upsertDesign"
+      />
       <MyLibraryCourseResourcePane
         v-if="filter === 'course_resource'"
         :search-query="searchQuery"
@@ -398,6 +418,12 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
           <I18nText k="sidebar.resource.courseResourceLoadFailed" />
         </p>
         <p
+          v-if="designsLoadFailed"
+          class="my-library-empty"
+        >
+          <I18nText k="sidebar.resource.teachingDesignLoadFailed" />
+        </p>
+        <p
           v-if="isLoading && !hasAny"
           class="my-library-empty"
         >
@@ -440,6 +466,7 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
               :sheet-actions="item.kind === 'learning_sheet'"
               :clip-actions="item.kind === 'conversation_clip'"
               :course-actions="item.kind === 'course_resource'"
+              :design-actions="item.kind === 'teaching_design'"
               :diagram-type="item.diagramType"
               :show-copy="canCopyDiagram(item)"
               :folders="item.kind === 'conversation' ? conversationFolderOptions : []"
@@ -562,8 +589,17 @@ const searchPending = computed(() => isSearching.value && !catalogComplete.value
       multiple
       @change="onReplaceFolderPicked"
     />
+    <LibraryTeachingDesignViewer
+      v-if="viewerBlob && viewerDesign"
+      :title="viewerTitle"
+      :blob="viewerBlob"
+      :exporting="exportingDesign"
+      @close="closeViewer"
+      @failed="onViewerFailed"
+      @export-word="exportOpenDesign"
+    />
     <LibraryLearningSheetViewer
-      v-if="viewerBlob"
+      v-else-if="viewerBlob"
       :title="viewerTitle"
       :format="viewerFormat"
       :blob="viewerBlob"

@@ -138,6 +138,12 @@ function onCommand(command: string): void {
         >
           <I18nText k="sidebar.actions.rename" />
         </ElDropdownItem>
+        <ElDropdownItem
+          v-if="diagram.share_role !== 'recipient'"
+          command="remove-library"
+        >
+          <I18nText k="sidebar.actions.removeFromWorksLibrary" />
+        </ElDropdownItem>
         <ElDropdownItem command="delete">
           <I18nText
             v-if="diagram.share_role === 'recipient'"

@@ -86,7 +86,7 @@ const dashboardSection = computed((): 'operations' | 'usage' => {
 </script>
 
 <template>
-  <div>
+  <div class="admin-data-center-tab">
     <SchoolDashboardPage
       v-if="dataCenterView === 'school_dashboard'"
       embedded

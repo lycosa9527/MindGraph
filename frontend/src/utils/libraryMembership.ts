@@ -1,6 +1,8 @@
 /**
- * Whether a saved diagram or MindMate chat belongs in 我的成果库.
+ * Whether a saved diagram, MindMate chat, or seminar belongs in 我的作品库.
  */
+import { seminarIsLive } from '@/composables/sidebar/librarySeminarPresentation'
+import type { LibrarySeminarRow } from '@/composables/sidebar/librarySeminars'
 import type { SavedDiagram } from '@/stores/savedDiagrams'
 
 export function diagramInMyLibrary(diagram: SavedDiagram): boolean {
@@ -18,4 +20,11 @@ export function conversationInMyLibrary(
   libraryIds: ReadonlySet<string>
 ): boolean {
   return libraryIds.has(conversationId)
+}
+
+export function seminarInMyLibrary(seminar: LibrarySeminarRow): boolean {
+  if (seminarIsLive(seminar)) {
+    return true
+  }
+  return typeof seminar.library_saved_at === 'string' && seminar.library_saved_at.trim().length > 0
 }

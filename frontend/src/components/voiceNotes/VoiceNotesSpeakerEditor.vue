@@ -7,11 +7,12 @@ import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 import { onClickOutside, useEventListener } from '@vueuse/core'
 
-import { EllipsisVertical, Trash2 } from '@lucide/vue'
+import { EllipsisVertical, Trash2, UserPen } from '@lucide/vue'
 
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useVoiceNotesStore } from '@/stores/voiceNotes'
 import {
+  VOICE_NOTES_POPOVER_Z_INDEX,
   placePopoverNearTrigger,
   popoverPlacementStyle,
   visualViewportClip,
@@ -25,9 +26,10 @@ import {
 
 const props = withDefaults(
   defineProps<{
-    variant?: 'dock' | 'pill'
+    variant?: 'dock' | 'pill' | 'icon'
+    triggerLabel?: string
   }>(),
-  { variant: 'dock' }
+  { variant: 'dock', triggerLabel: '' }
 )
 
 const { t } = useLanguage()
@@ -39,14 +41,20 @@ const menuRef = ref<HTMLElement | null>(null)
 const mergeTriggerRef = ref<HTMLElement | null>(null)
 const open = ref(false)
 const mergeForId = ref<number | null>(null)
-const hiddenPlace = { position: 'fixed', visibility: 'hidden', top: '0', left: '0' }
+const hiddenPlace = {
+  position: 'fixed',
+  visibility: 'hidden',
+  top: '0',
+  left: '0',
+  zIndex: VOICE_NOTES_POPOVER_Z_INDEX,
+}
 const panelStyle = ref<Record<string, string>>({ ...hiddenPlace })
 const menuStyle = ref<Record<string, string>>({ ...hiddenPlace })
 
 onClickOutside(
   rootRef,
   () => {
-    mergeForId.value = null
+    closeFloating()
   },
   { ignore: [panelRef, menuRef] }
 )
@@ -95,8 +103,8 @@ watch([open, mergeForId, () => voiceNotes.speakerIds.length], () => {
 
 watch(
   () => voiceNotes.modalOpen,
-  (isOpen) => {
-    if (!isOpen) closeFloating()
+  (isOpen, wasOpen) => {
+    if (wasOpen && !isOpen) closeFloating()
   }
 )
 
@@ -111,6 +119,9 @@ if (visualView) {
 
 const placeholderSuffix = computed(() =>
   speakerLabelSuffix(String(t('auth.voiceNotes.speakerLabel', { n: 1 })))
+)
+const triggerTitle = computed(
+  () => props.triggerLabel.trim() || String(t('auth.voiceNotes.separateTalkers'))
 )
 
 function placeholderFor(speakerId: number): string {
@@ -182,13 +193,29 @@ function canReset(speakerId: number): boolean {
     <button
       ref="triggerRef"
       type="button"
-      :class="variant === 'pill' ? 'vn-pill vn-pill--ghost' : 'vn-swiss-opt'"
+      :class="
+        variant === 'icon'
+          ? 'vn-speaker-edit__more'
+          : variant === 'pill'
+            ? 'vn-pill vn-pill--ghost'
+            : 'vn-swiss-opt'
+      "
       :aria-expanded="open"
       :aria-controls="'vn-speaker-edit-panel'"
+      :aria-label="triggerTitle"
+      :title="triggerTitle"
       :disabled="voiceNotes.ingesting"
       @click="toggleOpen"
     >
-      <I18nText k="auth.voiceNotes.separateTalkers" />
+      <UserPen
+        v-if="variant === 'icon'"
+        :size="16"
+        :stroke-width="2"
+      />
+      <I18nText
+        v-else
+        k="auth.voiceNotes.separateTalkers"
+      />
     </button>
     <Teleport to="body">
       <div
@@ -197,9 +224,24 @@ function canReset(speakerId: number): boolean {
         ref="panelRef"
         class="vn-speaker-edit__panel"
         role="group"
-        :aria-label="t('auth.voiceNotes.separateTalkers')"
+        :aria-label="triggerTitle"
         :style="panelStyle"
       >
+        <p class="vn-speaker-edit__title">
+          <I18nText
+            :k="
+              variant === 'icon'
+                ? 'mindmate.faceChat.editSpeakers'
+                : 'auth.voiceNotes.separateTalkers'
+            "
+          />
+        </p>
+        <p
+          v-if="variant === 'icon'"
+          class="vn-speaker-edit__hint"
+        >
+          <I18nText k="mindmate.faceChat.editSpeakersHint" />
+        </p>
         <div
           v-for="speakerId in voiceNotes.speakerIds"
           :key="speakerId"
@@ -277,6 +319,38 @@ function canReset(speakerId: number): boolean {
   position: relative;
 }
 
+.vn-speaker-edit__more {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.vn-speaker-edit__more:hover:not(:disabled) {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.vn-speaker-edit__title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: #1c1917;
+}
+
+.vn-speaker-edit__hint {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #78716c;
+}
+
 .vn-speaker-edit__panel {
   display: flex;
   flex-direction: column;
@@ -290,6 +364,7 @@ function canReset(speakerId: number): boolean {
   border-radius: 0.75rem;
   background: #ffffff;
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+  z-index: 10200;
 }
 
 .vn-speaker-edit__row {

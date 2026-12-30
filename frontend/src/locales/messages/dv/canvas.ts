@@ -654,7 +654,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'ސައިން ތިއަރީ އެވެ',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'ކޯސައިން(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'ސައިން(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'ޑަބަލް އެންގަލް އެވެ',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+...+ނ',
   'canvas.toolbar.mathKeyboardEqArithAn': 'އެރިތްމެޓިކް ފާސް ޓާމް',

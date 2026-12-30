@@ -150,7 +150,7 @@ const routes: RouteRecordRaw[] = [
     path: '/canvas',
     name: 'Canvas',
     component: () => import('@/pages/CanvasPage.vue'),
-    meta: { requiresAuth: true, layout: 'canvas', ...pageTitle('canvas') },
+    meta: { requiresAuth: true, layout: 'main', ...pageTitle('canvas') },
   },
   {
     path: '/l/:token',
@@ -377,7 +377,7 @@ router.beforeEach(async (to, from) => {
   if (fromCanvas && !toCanvas) {
     sessionStorage.removeItem(CANVAS_ENTRY_PATH_KEY)
   } else if (toCanvas && !fromCanvas) {
-    sessionStorage.setItem(CANVAS_ENTRY_PATH_KEY, fromPath)
+    sessionStorage.setItem(CANVAS_ENTRY_PATH_KEY, from.fullPath || fromPath)
   }
   if (
     shouldClearWorkshopSessionOnNavigate(

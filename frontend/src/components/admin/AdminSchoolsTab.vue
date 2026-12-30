@@ -3,7 +3,7 @@
  * Admin Schools Tab - List organizations (Swiss panel)
  * Click school row to open chart + token cards modal
  */
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 import { Edit, Loading } from '@element-plus/icons-vue'
 
@@ -13,6 +13,10 @@ import mindmateAvatarMd from '@/assets/mindmate-avatar-md.png'
 import AdminSchoolsFilterBar from '@/components/admin/AdminSchoolsFilterBar.vue'
 import AdminSchoolsKpiCard from '@/components/admin/AdminSchoolsKpiCard.vue'
 import { useLanguage, useNotifications } from '@/composables'
+import {
+  loadRegionalAdminNamesByOrg,
+  regionalAdminNamesFromRow,
+} from '@/composables/admin/orgRegionalAdminNames'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import { useAdminEventBus } from '@/composables/admin/useAdminEventBus'
 import { useAdminSchoolsTableView } from '@/composables/admin/useAdminSchoolsTableView'
@@ -52,6 +56,9 @@ const canEditOrganizations = computed(() => can('tab.organizations.edit'))
 const canEditExpertBindings = computed(
   () => can('scope.global') && (can('tab.organizations.edit') || can('tab.users.view'))
 )
+const canFillRegionalAdmins = computed(() => can('scope.global') && can('tab.users.view'))
+const regionalAdminNamesByOrg = ref<Record<number, string[]>>({})
+const regionalAdminNamesLoading = ref(false)
 /** Experts (invited-org scope, no global): usage / teachers / activity only. */
 const schoolDialogMode = computed<'manage' | 'insights'>(() =>
   (can('scope.invited_orgs') || can('scope.bound_orgs')) && !can('scope.global')
@@ -67,7 +74,9 @@ const canCreateSchool = computed(
 
 const organizationsQuery = useAdminOrganizations()
 
-const isLoading = computed(() => organizationsQuery.isFetching.value)
+const isLoading = computed(
+  () => organizationsQuery.isFetching.value || regionalAdminNamesLoading.value
+)
 const schools = computed(
   () => (organizationsQuery.data.value ?? []) as unknown as Record<string, unknown>[]
 )
@@ -130,6 +139,8 @@ const trendOrg = ref<{
   school_tier?: string | null
   city?: string | null
   city_inferred?: boolean
+  institution_type?: string | null
+  institution_type_inferred?: boolean
   extra_member_seats?: number
   custom_llm_api_type?: string | null
   custom_llm_base_url?: string | null
@@ -152,12 +163,23 @@ const trendOrg = ref<{
 } | null>(null)
 
 function regionalAdminLabel(row: Record<string, unknown>): string {
-  const names = row.regional_admin_names
-  if (!Array.isArray(names)) {
-    return '—'
+  const fromRow = regionalAdminNamesFromRow(row)
+  if (fromRow.length > 0) {
+    return fromRow.join('、')
   }
-  const labels = names.map((name) => String(name ?? '').trim()).filter((name) => name !== '')
-  return labels.length > 0 ? labels.join('、') : '—'
+  const orgId = Number(row.id)
+  const fromBindings = Number.isFinite(orgId) ? (regionalAdminNamesByOrg.value[orgId] ?? []) : []
+  if (fromBindings.length > 0) {
+    return fromBindings.join('、')
+  }
+  return '—'
+}
+
+function openRegionalAdminBinding(row: Record<string, unknown>): void {
+  if (!canEditExpertBindings.value) {
+    return
+  }
+  openTrendModal(row, 'general')
 }
 
 function agentDisplayName(row: Record<string, unknown>): string {
@@ -205,6 +227,8 @@ function openTrendModal(
     school_tier: row.school_tier as string | null | undefined,
     city: (row.city as string | null | undefined) ?? null,
     city_inferred: row.city_inferred === true,
+    institution_type: (row.institution_type as string | null | undefined) ?? null,
+    institution_type_inferred: row.institution_type_inferred === true,
     extra_member_seats: (row.extra_member_seats as number | undefined) ?? 0,
     custom_llm_api_type: row.custom_llm_api_type as string | null | undefined,
     custom_llm_base_url: row.custom_llm_base_url as string | null | undefined,
@@ -272,6 +296,8 @@ function syncTrendOrgFromSchools() {
       school_tier: updated.school_tier as string | null | undefined,
       city: (updated.city as string | null | undefined) ?? null,
       city_inferred: updated.city_inferred === true,
+      institution_type: (updated.institution_type as string | null | undefined) ?? null,
+      institution_type_inferred: updated.institution_type_inferred === true,
       extra_member_seats: (updated.extra_member_seats as number | undefined) ?? 0,
       dify_api_base_url: updated.dify_api_base_url as string | null | undefined,
       dify_api_key_masked: updated.dify_api_key_masked as string | null | undefined,
@@ -296,10 +322,26 @@ function syncTrendOrgFromSchools() {
   }
 }
 
+async function fillRegionalAdminNames(): Promise<void> {
+  if (!canFillRegionalAdmins.value) {
+    regionalAdminNamesByOrg.value = {}
+    return
+  }
+  regionalAdminNamesLoading.value = true
+  try {
+    regionalAdminNamesByOrg.value = await loadRegionalAdminNamesByOrg()
+  } catch {
+    regionalAdminNamesByOrg.value = {}
+  } finally {
+    regionalAdminNamesLoading.value = false
+  }
+}
+
 async function loadSchools(_options?: { silent?: boolean }): Promise<void> {
   try {
     await organizationsQuery.refetch()
     syncTrendOrgFromSchools()
+    await fillRegionalAdminNames()
   } catch {
     notify.errorKey('admin.schoolsLoadError')
   }
@@ -357,6 +399,10 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
   if (domain === 'organizations' || domain === 'all') {
     void loadSchools({ silent: true })
   }
+})
+
+onMounted(() => {
+  void loadSchools({ silent: true })
 })
 </script>
 
@@ -724,7 +770,7 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
           </template>
         </el-table-column>
         <el-table-column
-          min-width="120"
+          min-width="160"
           fixed="right"
           align="center"
           header-align="center"
@@ -735,7 +781,20 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
             <I18nText k="admin.orgRegionalAdmin" />
           </template>
           <template #default="{ row }">
-            <span class="text-[#2c4467]">{{ regionalAdminLabel(row) }}</span>
+            <button
+              v-if="canEditExpertBindings"
+              type="button"
+              class="admin-schools-link max-w-full truncate"
+              @click.stop="openRegionalAdminBinding(row)"
+            >
+              {{ regionalAdminLabel(row) }}
+            </button>
+            <span
+              v-else
+              class="text-[#2c4467]"
+            >
+              {{ regionalAdminLabel(row) }}
+            </span>
           </template>
         </el-table-column>
       </el-table>
@@ -756,6 +815,8 @@ onAdminEvent('admin:refresh_requested', ({ domain }) => {
       :org-school-tier="trendOrg?.school_tier"
       :org-city="trendOrg?.city"
       :org-city-inferred="trendOrg?.city_inferred === true"
+      :org-institution-type="trendOrg?.institution_type"
+      :org-institution-type-inferred="trendOrg?.institution_type_inferred === true"
       :org-extra-member-seats="trendOrg?.extra_member_seats ?? 0"
       :org-custom-llm-api-type="trendOrg?.custom_llm_api_type"
       :org-custom-llm-base-url="trendOrg?.custom_llm_base_url"

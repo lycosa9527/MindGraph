@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  FACE_CHAT_PICKER_TEMPLATE_IDS,
   faceChatMinutes,
   faceChatMinutesFromTemplateDraft,
   faceChatPromptTranscript,
@@ -8,7 +9,10 @@ import {
   faceChatTimelineFromDraft,
   faceChatVerbatimFromDraft,
   faceChatVerbatimLines,
+  formatFaceChatLiveStamp,
   formatFaceChatStamp,
+  normalizeFaceChatTimelineStamp,
+  repairFaceChatTimelineStamps,
 } from '@/utils/seminarFaceChatReview'
 import type { VoiceNotesTurn } from '@/utils/voiceNotesTranscript'
 
@@ -19,9 +23,18 @@ function turn(text: string, startTime: number, speakerId = 0): VoiceNotesTurn {
 const label = (speakerId: number) => (speakerId === 0 ? '段艳艳' : '戴亚洁')
 
 describe('seminar face-chat review', () => {
+  it('offers the visual template and collaborative knowledge building', () => {
+    expect(FACE_CHAT_PICKER_TEMPLATE_IDS).toEqual(['graphic', 'collab'])
+  })
+
   it('formats elapsed time as HH:MM:SS', () => {
     expect(formatFaceChatStamp(4_140_000)).toBe('01:09:00')
     expect(formatFaceChatStamp(0)).toBe('00:00:00')
+  })
+
+  it('formats live transcript stamps as MM:SS under one hour', () => {
+    expect(formatFaceChatLiveStamp(7_000)).toBe('00:07')
+    expect(formatFaceChatLiveStamp(4_140_000)).toBe('01:09:00')
   })
 
   it('puts decisions in the blue conclusions card', () => {
@@ -119,6 +132,27 @@ describe('seminar face-chat review', () => {
     expect(minutes?.sections[3]?.todos?.[0]?.owner).toBe('戴亚洁')
   })
 
+  it('accepts a short transcript clock on timeline cards', () => {
+    expect(normalizeFaceChatTimelineStamp('1:09')).toBe('00:01:09')
+    const cards = faceChatTimelineFromDraft(
+      JSON.stringify({
+        cards: [{ stamp: '01:09', title: '确认网络。', body: '改用流量。' }],
+      })
+    )
+    expect(cards?.[0]?.stamp).toBe('00:01:09')
+  })
+
+  it('fills timeline stamps from the transcript when every card is zero', () => {
+    const repaired = repairFaceChatTimelineStamps(
+      [
+        { stamp: '00:00:00', title: '开场', body: '' },
+        { stamp: '00:00:00', title: '约定', body: '' },
+      ],
+      [turn('先看网络', 0), turn('再看画面', 10_000), turn('约定下次', 80_000)]
+    )
+    expect(repaired.map((card) => card.stamp)).toEqual(['00:00:00', '00:01:20'])
+  })
+
   it('keeps a written timeline card only when the stamp is copied', () => {
     const cards = faceChatTimelineFromDraft(
       JSON.stringify({
@@ -138,6 +172,42 @@ describe('seminar face-chat review', () => {
         title: '双方确认网络状况与分享设备。',
         body: '段艳艳提出网络卡顿，戴亚洁同意明天用流量测试。',
       },
+    ])
+  })
+
+  it('maps a collaborative knowledge-building draft onto the eight review headings', () => {
+    const minutes = faceChatMinutesFromTemplateDraft(
+      'collab',
+      JSON.stringify({
+        title: '一次函数导入',
+        summary: '这次要解决导入过长的问题。讨论后定了先出示生活情境。',
+        sections: {
+          basics: ['教研主题是一次函数导入。研讨类型是集体备课。'],
+          start: ['核心问题是导入怎样既有情境又不占课时。'],
+          links: ['李老师接着王老师的情境，补充了学生前测里的常见错答。'],
+          debate: ['本次缺少互动辨析。'],
+          consensus: ['共识：导入先出示购票情境。', '保留：张老师认为还可以用表格导入。'],
+          landing: ['周五由李老师试教。'],
+          open: ['情境导入后如何过渡到变量关系还没讨论。'],
+          thread: ['问题从导入时长提出，补充了错答依据，停在过渡环节。'],
+        },
+      }),
+      '王老师、李老师'
+    )
+    expect(minutes?.sections.map((section) => section.titleKey)).toEqual([
+      'mindmate.faceChat.section.basics',
+      'mindmate.faceChat.section.start',
+      'mindmate.faceChat.section.links',
+      'mindmate.faceChat.section.debate',
+      'mindmate.faceChat.section.consensus',
+      'mindmate.faceChat.section.landing',
+      'mindmate.faceChat.section.open',
+      'mindmate.faceChat.section.thread',
+    ])
+    expect(minutes?.sections[3]?.bullets).toEqual(['本次缺少互动辨析。'])
+    expect(minutes?.sections[4]?.bullets).toEqual([
+      '共识：导入先出示购票情境。',
+      '保留：张老师认为还可以用表格导入。',
     ])
   })
 

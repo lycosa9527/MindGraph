@@ -1,6 +1,7 @@
 <script setup lang="ts">
 /**
- * CanvasLayout - Full-screen layout for canvas editing
+ * CanvasLayout - Full-bleed layout for pages without the app sidebar
+ * (privacy, browser plugin, teacher handout). The diagram editor uses MainLayout.
  */
 import { ensureMarkdownRenderer } from '@/composables/core/useMarkdown'
 

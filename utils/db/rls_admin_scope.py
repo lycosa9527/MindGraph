@@ -39,6 +39,8 @@ def _uses_invited_org_panel_scope(scope: Any) -> bool:
     """Uses invited org panel scope."""
     if _is_scope_superadmin(scope.actor):
         return False
+    if CAP_SCOPE_GLOBAL in scope.capabilities:
+        return False
     if _uses_bound_org_panel_scope(scope):
         return False
     return CAP_SCOPE_INVITED_ORGS in scope.capabilities

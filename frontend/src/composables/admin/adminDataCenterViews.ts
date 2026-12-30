@@ -1,5 +1,5 @@
 /**
- * Data center sub-views (sidebar + AdminDataCenterTab).
+ * Data center sub-views (AdminDataCenterTab).
  */
 import type { AdminCapability } from '@/utils/adminCapabilities'
 

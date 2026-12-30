@@ -35,7 +35,7 @@ Voice edits go to MCP canvas tools, **not** `PATCH /api/diagrams/{id}/nodes`.
 4. 拖拽练习: `start_drag_practice` then `drop_drag_practice_chip`. During practice, 「挪到旁边」 means place a chip.
 5. 学习单: if the user did not name 全部留空 / 随机留空 / 自定义, ask once, then `start_learning_sheet`. Open a saved sheet with `open_learning_sheet`.
 6. Library: `list_diagrams`, `search_diagrams`, `open_library`, `open_gallery`, `open_share`, rename/duplicate/pin/delete, folders, `list_snapshots`, `export_diagram`, `export_diagram_png`.
-7. Interactive pages (互动网页): make the HTML, then `save_course_resource`. That one call uploads it to 我的成果库 and returns the same `share_url` as 复制链接. Do not ask the user to download and upload. When the page is a MindGraph diagram, use **Interactive diagram HTML**. **Do not** invent canvas `{nodes, connections}` or mind-map `_layout` for the live editor. Frontend lays out.
+7. Interactive pages (互动网页): make the HTML, then `save_course_resource`. That one call uploads it to 我的作品库 and returns the same `share_url` as 复制链接. Do not ask the user to download and upload. When the page is a MindGraph diagram, use **Interactive diagram HTML**. **Do not** invent canvas `{nodes, connections}` or mind-map `_layout` for the live editor. Frontend lays out.
 8. `canvas_command` covers native ribbon ops: insert_action, collapse/expand, format painter, icon/link/image/formula/summary/delete_summary/clear_adornments/association, outline, numbering, appearance, flow structure, classroom, share, presentation next/prev/exit, import_spec / import_mg, worksheet PDF/DOCX, knowledge folder, document/web generate. Destructive commands need `confirm=true`.
 9. Allow AI (`canvas_command` `auto_complete`, subgraph, 学习单, 联想推荐) when the user asks to generate or fill.
 10. Destructive actions (`delete_diagram`, `delete_folder`, `reset_template`, exit learning sheet) need `confirm=true` after the user agrees.
@@ -72,19 +72,19 @@ If they want the live MindGraph editor, use canvas tools instead of this HTML pa
 
 ## Interactive pages (互动网页)
 
-Creating the page, uploading it, and sharing it is one process. `save_course_resource` writes the same 我的成果库 row as 上传, and `share_url` is the same `/c/{token}` link as 复制链接.
+Creating the page, uploading it, and sharing it is one process. `save_course_resource` writes the same 我的作品库 row as 上传, and `share_url` is the same `/c/{token}` link as 复制链接.
 
 When the user asks for an interactive course page, HTML lesson, or WorkBuddy site:
 
 1. If the page is only a MindGraph diagram, use **Interactive diagram HTML**. Other lessons stay ordinary HTML.
 2. Prefer one **self-contained** HTML file whenever the lesson can live on a single page. Put CSS in `<style>` and JS in `<script>`. Embed small images, icons, and fonts as `data:` URIs. Keep CSS, JS, and fonts inside the file. Pass that page as `html`.
 3. Use a multi-file site when the page needs video, audio, wasm, sqlite, or images too large to inline. Then ship `index.html` plus relative assets.
-4. Call `save_course_resource` immediately. Pass `html` for one file. Pass `files_json` for a site: a JSON object of relative path → text, or base64 for images, fonts, audio, video, wasm, and sqlite. The page lands in **我的成果库 → 互动网页**.
+4. Call `save_course_resource` immediately. Pass `html` for one file. Pass `files_json` for a site: a JSON object of relative path → text, or base64 for images, fonts, audio, video, wasm, and sqlite. The page lands in **我的作品库 → 互动网页**.
 5. Share settings match 复制链接. On `save_course_resource`, default `share_expire` is `1d` and `share_max_viewers` is `0` (不限制). Pass `1d`, `7d`, `30d`, or `never`, and a viewer cap when the user asks. Later, call `share_course_resource` and omit those fields to keep the remaining expiry and viewer cap. Pass them only to change the link.
 6. Give the user `share_url` and `markdown_link`. Say the expiry and viewer cap. `open_url` only opens the page in the WorkBuddy browser.
 7. Open a saved page with `open_course_resource` (id, title, or `/c/{token}`). List them with `list_course_resources`.
 
-Do not tell the user to download the HTML and upload it in 成果库. Do not send `open_url` as the link for other people.
+Do not tell the user to download the HTML and upload it in 作品库. Do not send `open_url` as the link for other people.
 
 ## PNG fallback
 

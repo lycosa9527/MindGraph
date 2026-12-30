@@ -6,6 +6,7 @@ import {
   collectSnapshotSpeakerIds,
   commitLiveTurns,
   defaultSpeakerSlot,
+  findTurnIndexByStartTime,
   fitVoiceNotesTextarea,
   formatVoiceNotesSpeakerLine,
   joinVoiceNotesSentences,
@@ -13,6 +14,7 @@ import {
   mergeCaptureSnapshotTurns,
   mergeSpeakerSlots,
   parseVoiceNotesTranscript,
+  preserveAssignedSpeakerIds,
   relabelTranscriptLines,
   remainingVoiceNotesDurationMs,
   remapTurnSpeakerIds,
@@ -162,6 +164,24 @@ describe('splitVoiceNotesSnapshot', () => {
       committed: [],
       live: '',
     })
+  })
+})
+
+describe('live speaker ids', () => {
+  it('keeps a previously assigned speaker when a later snapshot reports unknown', () => {
+    const previous = turnsFromSnapshot([
+      { text: '你好。', speaker_id: 1, sentence_id: 0, start_time: 0, final: true },
+    ])
+    const incoming = turnsFromSnapshot([
+      { text: '你好。', speaker_id: -1, sentence_id: 0, start_time: 0, final: true },
+      { text: '还在说', speaker_id: -1, sentence_id: 1, start_time: 900, final: false },
+    ])
+    expect(preserveAssignedSpeakerIds(previous, incoming)).toEqual([
+      { speakerId: 1, text: '你好。', live: false, sentenceId: 0, startTime: 0 },
+      { speakerId: -1, text: '还在说', live: true, sentenceId: 1, startTime: 900 },
+    ])
+    expect(findTurnIndexByStartTime(previous, 0)).toBe(0)
+    expect(findTurnIndexByStartTime(previous, 900)).toBe(-1)
   })
 })
 

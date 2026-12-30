@@ -20,7 +20,7 @@ async def resolve_school_dashboard_org_id_scoped(
     db: AsyncSession,
     lang: Language,
 ) -> int:
-    """Resolve school dashboard org and enforce invited-org read scope for BD / expert."""
+    """Resolve school dashboard org and enforce invited-org read scope for expert."""
     org_id = resolve_effective_org_id(
         scope,
         organization_id,

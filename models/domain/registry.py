@@ -37,6 +37,7 @@ from models.domain.library_conversation_clips import LibraryConversationClip
 from models.domain.library_conversations import LibraryConversation, LibraryConversationBackfill
 from models.domain.library_course_resources import LibraryCourseResource, LibraryCourseResourceViewer
 from models.domain.library_learning_sheets import LibraryLearningSheet
+from models.domain.library_teaching_designs import LibraryTeachingDesign
 from models.domain.mindmate_folders import MindmateConversationFolder, MindmateFolder
 from models.domain.diagram_snapshots import DiagramSnapshot
 from models.domain.knowledge_space import (
@@ -187,6 +188,7 @@ __all__ = [
     "LibraryCourseResource",
     "LibraryCourseResourceViewer",
     "LibraryLearningSheet",
+    "LibraryTeachingDesign",
     "DiagramShare",
     "DiagramShareLink",
     "MindmateFolder",

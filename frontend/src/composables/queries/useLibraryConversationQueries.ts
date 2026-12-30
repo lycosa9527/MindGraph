@@ -1,5 +1,5 @@
 /**
- * MindMate conversation membership in 我的成果库.
+ * MindMate conversation membership in 我的作品库.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
 
@@ -41,6 +41,16 @@ export async function saveLibraryConversation(conversationId: string): Promise<v
   )
   if (!response.ok) {
     throw new Error('Failed to save conversation to library')
+  }
+}
+
+export async function removeLibraryConversation(conversationId: string): Promise<void> {
+  const response = await authFetch(
+    `/api/my-library/conversations/${encodeURIComponent(conversationId)}`,
+    { method: 'DELETE' }
+  )
+  if (!response.ok) {
+    throw new Error('Failed to remove conversation from library')
   }
 }
 

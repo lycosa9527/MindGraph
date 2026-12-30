@@ -240,7 +240,14 @@ export function parseMinutesDraft(raw: string): Partial<SeminarSummaryCardModel>
           })
           .filter((item): item is SeminarMinutesGoal => item != null)
       : []
+    const summary =
+      typeof parsed.summary === 'string'
+        ? parsed.summary.trim()
+        : typeof parsed.body === 'string'
+          ? parsed.body.trim()
+          : ''
     return {
+      body: summary,
       goals,
       consensus: minutesLines(minutesFieldText(parsed.consensus)),
       open: minutesLines(minutesFieldText(parsed.open)),

@@ -1,5 +1,5 @@
 /**
- * Device preference for 我的成果库: thumbnail cards or a compact list.
+ * Device preference for 我的作品库: thumbnail cards or a compact list.
  * Thumbnails stay the default until this browser stores a list choice.
  */
 export type MyLibraryViewMode = 'thumbnail' | 'list'

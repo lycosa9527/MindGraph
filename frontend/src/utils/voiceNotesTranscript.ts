@@ -174,6 +174,33 @@ export function joinVoiceNotesSentences(left: string, right: string): string {
   return `${head}${tail}`
 }
 
+export function preserveAssignedSpeakerIds(
+  previous: readonly VoiceNotesTurn[],
+  incoming: VoiceNotesTurn[]
+): VoiceNotesTurn[] {
+  if (previous.length === 0) return incoming
+  const bySentence = new Map<number, number>()
+  const byStart = new Map<number, number>()
+  for (const turn of previous) {
+    if (!Number.isInteger(turn.speakerId) || turn.speakerId < 0) continue
+    bySentence.set(turn.sentenceId, turn.speakerId)
+    byStart.set(turn.startTime, turn.speakerId)
+  }
+  return incoming.map((turn) => {
+    if (turn.speakerId >= 0) return turn
+    const kept = bySentence.get(turn.sentenceId) ?? byStart.get(turn.startTime)
+    if (typeof kept !== 'number') return turn
+    return { ...turn, speakerId: kept }
+  })
+}
+
+export function findTurnIndexByStartTime(
+  turns: readonly VoiceNotesTurn[],
+  startTime: number
+): number {
+  return turns.findIndex((turn) => turn.startTime === startTime)
+}
+
 export function turnsFromSnapshot(sentences: unknown): VoiceNotesTurn[] {
   if (!Array.isArray(sentences)) return []
   const turns: VoiceNotesTurn[] = []

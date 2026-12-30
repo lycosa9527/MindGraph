@@ -199,7 +199,10 @@ async def create_face_chat_template_draft(
         max_requests=30,
         window_seconds=60,
     )
-    await _writable_session(current_user, session_id)
+    try:
+        await load_folder_session(current_user, session_id)
+    except ValueError as exc:
+        raise _http_error(exc) from exc
     try:
         text = await draft_face_chat_template(
             template=body.template,

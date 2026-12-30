@@ -42,7 +42,7 @@
 | [OAuth 扫码登录](architecture/oauth_qr_login.md) | [English](../architecture/oauth_qr_login.md) | 微信与钉钉 |
 | [学校公网域名](architecture/school_public_hosts.md) | [English](../architecture/school_public_hosts.md) | 组织管理中的学校域名 |
 | [图示分享链接](architecture/diagram_share_links.md) | [English](../architecture/diagram_share_links.md) | 画布 文件 → 分享 `/l/{token}` |
-| [互动网页](architecture/ai_course_resources.md) | [English](../architecture/ai_course_resources.md) | 我的成果库 互动网页 |
+| [互动网页](architecture/ai_course_resources.md) | [English](../architecture/ai_course_resources.md) | 我的作品库 互动网页 |
 | [课程学习页](architecture/course_study_tabs.md) | [English](../architecture/course_study_tabs.md) | 共享课程、CDN、COS 目录 |
 | [支付宝运维](architecture/alipay_operations.md) | [English](../architecture/alipay_operations.md) | 支付上线与对账 |
 | [校外登录门户](architecture/school_sso_portal.md) | [English](../architecture/school_sso_portal.md) | 八一与雁南小学适配 |

@@ -20,6 +20,7 @@ from sqlalchemy.sql.functions import count as sa_count
 from config.database import get_async_db
 from models.domain.auth import Organization, User
 from models.domain.messages import Language, Messages
+from services.auth.expert_school_binding import bound_schools_by_user_ids
 from services.redis.cache.redis_user_cache import user_cache
 from services.utils.error_types import DATABASE_ERRORS, REDIS_ERRORS
 from utils.auth.config import ADMIN_PHONES, ADMIN_USER_IDS
@@ -37,7 +38,11 @@ from utils.auth.school_tier import assert_organization_has_manager_capacity
 
 from utils.auth.admin_scope import AdminScope
 
-from ..dependencies import get_language_dependency, require_settings_roles
+from ..dependencies import (
+    get_async_db_with_request_rls as panel_db,
+    get_language_dependency,
+    require_settings_roles,
+)
 from ..helpers import utc_to_beijing_iso
 
 logger = logging.getLogger(__name__)
@@ -182,7 +187,7 @@ def _mask_user_phone(phone: str | None) -> str:
 @router.get("/admin/platform-role-members", dependencies=[Depends(require_settings_roles)])
 async def list_platform_role_members(
     role: str = Query(..., description="platform_bd, expert, or regional_expert"),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
+    db: AsyncSession = Depends(panel_db),
 ):
     """
     List users with a platform-tier role (platform_bd, expert, or regional_expert).
@@ -195,19 +200,26 @@ async def list_platform_role_members(
 
     members_stmt = select(User).where(User.role == role).order_by(User.created_at.asc())
     members = (await db.execute(members_stmt)).scalars().all()
-
-    result = []
-    for user in members:
-        result.append(
-            {
-                "id": user.id,
-                "phone": _mask_user_phone(user.phone),
-                "name": user.name,
-                "role": normalize_role(user.role),
-                "source": "database",
-                "created_at": utc_to_beijing_iso(user.created_at),
-            }
+    schools_by_user: dict[int, list[dict]] = {}
+    if role == ROLE_REGIONAL_EXPERT:
+        schools_by_user = await bound_schools_by_user_ids(
+            db,
+            [int(user.id) for user in members],
         )
+
+    result: list[dict] = []
+    for user in members:
+        row: dict = {
+            "id": user.id,
+            "phone": _mask_user_phone(user.phone),
+            "name": user.name,
+            "role": normalize_role(user.role),
+            "source": "database",
+            "created_at": utc_to_beijing_iso(user.created_at),
+        }
+        if role == ROLE_REGIONAL_EXPERT:
+            row["bound_schools"] = schools_by_user.get(int(user.id), [])
+        result.append(row)
 
     return {"members": result}
 

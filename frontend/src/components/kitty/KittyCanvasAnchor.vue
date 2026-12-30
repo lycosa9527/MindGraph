@@ -29,6 +29,8 @@ const { t } = useLanguage()
 
 /** Clear the 40px mind-map status bar (大纲 / 节点 / 快捷键 / 手势) plus a small gap. */
 const fabBottom = 'calc(56px + env(safe-area-inset-bottom, 0px))'
+/** Sit on the canvas, clear of the app sidebar when MainLayout is mounted. */
+const fabLeft = 'calc(var(--mg-shell-inset-left, 0px) + max(12px, env(safe-area-inset-left)))'
 
 const emit = defineEmits<{
   click: []
@@ -163,7 +165,7 @@ const inlineShellClass = computed(() => {
       type="button"
       :class="fabShellClass"
       :style="{
-        left: 'max(12px, env(safe-area-inset-left))',
+        left: fabLeft,
         bottom: fabBottom,
       }"
       :aria-label="ariaLabel"
@@ -189,7 +191,7 @@ const inlineShellClass = computed(() => {
       role="status"
       :class="fabShellClass"
       :style="{
-        left: 'max(12px, env(safe-area-inset-left))',
+        left: fabLeft,
         bottom: fabBottom,
       }"
       :aria-label="ariaLabel"

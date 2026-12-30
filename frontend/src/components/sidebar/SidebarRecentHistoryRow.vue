@@ -39,6 +39,7 @@ const props = defineProps<{
   recipient: boolean
   seminarLive: boolean
   seminarOwned: boolean
+  seminarInLibrary: boolean
   unreadCount: number
   canSaveToLibrary: boolean
 }>()
@@ -178,7 +179,10 @@ function onMenuCommand(command: string): void {
             </ElDropdownItem>
           </template>
           <template v-else>
-            <ElDropdownItem command="pin">
+            <ElDropdownItem
+              v-if="props.item.kind !== 'seminar' || props.seminarInLibrary"
+              command="pin"
+            >
               <Pin
                 :size="14"
                 class="sidebar-recent-menu-icon"

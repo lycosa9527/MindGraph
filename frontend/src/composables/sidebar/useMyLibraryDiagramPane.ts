@@ -8,6 +8,10 @@ import { useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 
 import { useLanguage, useNotifications } from '@/composables'
+import {
+  patchMyLibraryViewState,
+  readMyLibraryViewState,
+} from '@/composables/sidebar/myLibraryViewState'
 import { type DiagramSheetKind, matchesSearchQuery } from '@/composables/sidebar/myResourceLibrary'
 import { promptLibraryName } from '@/composables/sidebar/promptLibraryName'
 import { diagramsInFolder } from '@/composables/sidebar/useDiagramArchiveHistory'
@@ -51,7 +55,7 @@ export function useMyLibraryDiagramPane(
   const notify = useNotifications()
   const router = useRouter()
   const savedDiagramsStore = useSavedDiagramsStore()
-  const enteredFolderId = ref<string | null>(null)
+  const enteredFolderId = ref<string | null>(readMyLibraryViewState().diagramFolderId)
   const createDialogOpen = ref(false)
   const importDialogOpen = ref(false)
   const styleDialogOpen = ref(false)
@@ -152,6 +156,10 @@ export function useMyLibraryDiagramPane(
     if (enteredFolderId.value && !folder) {
       enteredFolderId.value = null
     }
+  })
+
+  watch(enteredFolderId, (folderId) => {
+    patchMyLibraryViewState({ diagramFolderId: folderId })
   })
 
   function byRecent(a: SavedDiagram, b: SavedDiagram): number {
@@ -415,6 +423,18 @@ export function useMyLibraryDiagramPane(
     notify.errorKey('sidebar.diagramHistory.duplicateFailed')
   }
 
+  async function removeDiagramFromLibrary(diagram: SavedDiagram): Promise<void> {
+    if (diagram.share_role === 'recipient') {
+      return
+    }
+    const ok = await savedDiagramsStore.removeDiagramFromLibrary(diagram.id)
+    if (ok) {
+      notify.successKey('sidebar.recent.removedFromLibrary')
+    } else {
+      notify.errorKey('sidebar.recent.removeFromLibraryFailed')
+    }
+  }
+
   async function deleteDiagram(diagram: SavedDiagram): Promise<void> {
     const recipient = diagram.share_role === 'recipient'
     try {
@@ -464,6 +484,10 @@ export function useMyLibraryDiagramPane(
     }
     if (command === 'copy') {
       void copyDiagram(diagram)
+      return
+    }
+    if (command === 'remove-library') {
+      void removeDiagramFromLibrary(diagram)
       return
     }
     if (command === 'delete') {

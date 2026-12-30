@@ -54,6 +54,10 @@ export interface SeminarSummaryCardModel {
   author: string
   /** False for summaries saved before the structured minutes card. */
   structured: boolean
+  /** Face-chat transcript file. Empty on a normal seminar minutes card. */
+  fileId?: string
+  startedAt?: string
+  elapsedMs?: number
 }
 
 function stripNumber(line: string): string {
@@ -280,6 +284,9 @@ export function emptySeminarSummary(scope = ''): SeminarSummaryCardModel {
     quotes: [],
     author: '',
     structured: false,
+    fileId: '',
+    startedAt: '',
+    elapsedMs: 0,
   }
 }
 
@@ -311,6 +318,7 @@ export function parseSeminarSummaryCard(content: string): SeminarSummaryCardMode
     const materials = asLines(parsed.materials)
     const tasks = asLines(parsed.tasks)
     const quotes = asLines(parsed.quotes).slice(0, SEMINAR_MINUTES_QUOTES_LIMIT)
+    const fileId = typeof parsed.fileId === 'string' ? parsed.fileId.trim() : ''
     const structured = Boolean(
       parsed.structured ||
       goals.length ||
@@ -318,11 +326,14 @@ export function parseSeminarSummaryCard(content: string): SeminarSummaryCardMode
       open.length ||
       materials.length ||
       tasks.length ||
-      quotes.length
+      quotes.length ||
+      fileId
     )
     if (!body && !structured) {
       return null
     }
+    const elapsed =
+      typeof parsed.elapsedMs === 'number' ? parsed.elapsedMs : Number(parsed.elapsedMs)
     return {
       scope,
       body,
@@ -338,6 +349,9 @@ export function parseSeminarSummaryCard(content: string): SeminarSummaryCardMode
       quotes,
       author: typeof parsed.author === 'string' ? parsed.author.trim() : '',
       structured,
+      fileId,
+      startedAt: typeof parsed.startedAt === 'string' ? parsed.startedAt.trim() : '',
+      elapsedMs: Number.isFinite(elapsed) && elapsed > 0 ? Math.floor(elapsed) : 0,
     }
   } catch {
     return null
@@ -364,8 +378,36 @@ export function seminarMinutesMessage(model: SeminarSummaryCardModel): string {
     quotes: model.quotes.slice(0, SEMINAR_MINUTES_QUOTES_LIMIT),
     author: model.author,
     structured: true,
+    fileId: model.fileId?.trim() || '',
+    startedAt: model.startedAt?.trim() || '',
+    elapsedMs: model.elapsedMs && model.elapsedMs > 0 ? Math.floor(model.elapsedMs) : 0,
   }
   return `${SEMINAR_SUMMARY_MARKER}\n${JSON.stringify(payload)}`
+}
+
+export function seminarFaceChatShareMessage(input: {
+  fileId: string
+  topic: string
+  scope: string
+  body: string
+  timeRange: string
+  speakers: SeminarMinutesSpeaker[]
+  startedAt: string
+  elapsedMs: number
+  author: string
+}): string {
+  return seminarMinutesMessage({
+    ...emptySeminarSummary(input.scope),
+    topic: input.topic,
+    body: input.body,
+    timeRange: input.timeRange,
+    speakers: input.speakers,
+    author: input.author,
+    structured: true,
+    fileId: input.fileId,
+    startedAt: input.startedAt,
+    elapsedMs: input.elapsedMs,
+  })
 }
 
 function sectionBlock(title: string, rows: string[]): string {

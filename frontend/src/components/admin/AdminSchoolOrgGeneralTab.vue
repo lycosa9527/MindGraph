@@ -16,6 +16,10 @@ import {
 } from '@/composables/queries'
 import { CHINA_ORG_CITIES, chinaOrgCityMatches } from '@/constants/chinaOrgCities'
 import {
+  ORG_INSTITUTION_TYPES,
+  ORG_INSTITUTION_TYPE_LABEL_KEYS,
+} from '@/constants/orgInstitutionType'
+import {
   EXTRA_MEMBER_SEATS_MAX,
   EXTRA_MEMBER_SEAT_PRESETS,
   SCHOOL_TIER_LIMITS,
@@ -31,6 +35,7 @@ const expiresAtEdit = defineModel<string | null>('expiresAtEdit', { required: tr
 const schoolTierEdit = defineModel<SchoolTier>('schoolTierEdit', { required: true })
 const extraMemberSeatsEdit = defineModel<number>('extraMemberSeatsEdit', { required: true })
 const cityEdit = defineModel<string>('cityEdit', { required: true })
+const institutionTypeEdit = defineModel<string>('institutionTypeEdit', { required: true })
 
 const props = defineProps<{
   orgId: number
@@ -49,6 +54,7 @@ const props = defineProps<{
   customLlmApiKeyMasked?: string | null
   customLlmModel?: string | null
   cityInferred?: boolean
+  institutionTypeInferred?: boolean
 }>()
 
 const pendingManagerIds = defineModel<number[]>('pendingManagerIds', { required: true })
@@ -90,6 +96,7 @@ const effectiveMemberLimitValue = computed(() =>
 
 const showExtraMemberSeats = computed(() => schoolTierEdit.value !== 'trial')
 const showCityField = computed(() => schoolTierEdit.value !== 'trial')
+const showInstitutionTypeField = computed(() => schoolTierEdit.value !== 'trial')
 const cityOptions = ref<AdminOrganizationCityOption[]>([...CHINA_ORG_CITIES])
 const cityFilterQuery = ref('')
 const cityOptionGroups = computed(() => {
@@ -309,6 +316,39 @@ defineExpose({ saveOauthSettings, saveExpertBindings, getCustomLlmPayload })
             class="mindbot-swiss-hint text-xs m-0 leading-relaxed"
           >
             <I18nText k="admin.orgCityInferredHint" />
+          </p>
+        </div>
+      </div>
+
+      <div
+        v-if="showInstitutionTypeField"
+        class="flex flex-col gap-3 sm:flex-row sm:items-start"
+      >
+        <span :class="labelClass"><I18nText k="admin.orgInstitutionTypeLabel" /></span>
+        <div class="flex-1 min-w-0 max-w-2xl space-y-1.5">
+          <el-select
+            v-model="institutionTypeEdit"
+            clearable
+            :disabled="quotaFieldsReadOnly"
+            :placeholder="t('admin.orgInstitutionTypePlaceholder')"
+            class="mindbot-swiss-select w-full"
+            teleported
+            :popper-class="MINDBOT_SWISS_SELECT_POPPER_WIDE"
+          >
+            <el-option
+              v-for="typeId in ORG_INSTITUTION_TYPES"
+              :key="typeId"
+              :label="t(ORG_INSTITUTION_TYPE_LABEL_KEYS[typeId])"
+              :value="typeId"
+            >
+              <I18nText :k="ORG_INSTITUTION_TYPE_LABEL_KEYS[typeId]" />
+            </el-option>
+          </el-select>
+          <p
+            v-if="props.institutionTypeInferred && institutionTypeEdit"
+            class="mindbot-swiss-hint text-xs m-0 leading-relaxed"
+          >
+            <I18nText k="admin.orgInstitutionTypeInferredHint" />
           </p>
         </div>
       </div>

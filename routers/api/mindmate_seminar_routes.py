@@ -40,6 +40,7 @@ from services.features.mindmate_seminar.group_members import list_group_member_i
 from services.features.mindmate_seminar.library_archive import (
     list_saved_seminars,
     load_saved_seminar,
+    remove_finished_seminar_from_library,
     save_finished_seminar_for_owner,
 )
 from services.features.mindmate_seminar.manager_access import get_mindmate_seminar_manager
@@ -541,6 +542,28 @@ async def save_collab_seminar_to_library(
         window_seconds=60,
     )
     payload, error = await save_finished_seminar_for_owner(session_id, current_user.id)
+    if error == "still_live":
+        raise HTTPException(status_code=409, detail="Seminar is still live")
+    if payload is None:
+        raise HTTPException(status_code=404, detail="Room not found")
+    return {"success": True, "seminar": payload}
+
+
+@router.delete("/{session_id}/library")
+async def remove_collab_seminar_from_library(
+    request: Request,
+    session_id: str,
+    current_user: User = Depends(get_current_user),
+):
+    """Drop a finished seminar from My library. The transcript stays in recent records."""
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit(
+        "mindmate_seminar_library_remove",
+        identifier,
+        max_requests=10,
+        window_seconds=60,
+    )
+    payload, error = await remove_finished_seminar_from_library(session_id, current_user.id)
     if error == "still_live":
         raise HTTPException(status_code=409, detail="Seminar is still live")
     if payload is None:

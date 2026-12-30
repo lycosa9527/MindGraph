@@ -37,6 +37,19 @@ export function mindmateSharePairIds(
   return [current.id]
 }
 
+export function collectMindmatePairIds(
+  messages: readonly MindmateSharePairMessage[],
+  selectedIds: readonly string[]
+): string[] {
+  const wanted = new Set<string>()
+  for (const id of selectedIds) {
+    for (const pairId of mindmateSharePairIds(messages, id)) {
+      wanted.add(pairId)
+    }
+  }
+  return messages.filter((message) => wanted.has(message.id)).map((message) => message.id)
+}
+
 export function toggleMindmateSharePair(
   selectedIds: readonly string[],
   pairIds: readonly string[]

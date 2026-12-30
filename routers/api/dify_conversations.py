@@ -30,6 +30,7 @@ from config.database import get_async_db
 from models.domain.auth import User
 from models.domain.messages import get_request_language
 from models.domain.pinned_conversations import PinnedConversation
+from services.diagram.home_library_handoff import apply_dify_history_home_handoffs
 from services.dify.cached_conversation_list import list_cached_unified_conversations
 from services.dify.local_conversation_fallback import list_local_mindmate_conversations
 from services.dify.org_mindmate_client import resolve_mindmate_dify_client_short_lived
@@ -346,6 +347,7 @@ async def get_conversation_messages(
             request.headers.get("Accept-Language", ""),
         )
         rewrite_dify_history_answers(rows, lang)
+        await apply_dify_history_home_handoffs(rows, current_user)
         return {
             "success": True,
             "data": rows,

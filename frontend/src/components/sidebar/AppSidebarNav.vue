@@ -3,7 +3,9 @@
  * Sidebar feature navigation. MindGraph and MindMate history sits under the modules.
  */
 import { computed, defineAsyncComponent, inject, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
+
+import { ElPopover } from 'element-plus'
 
 import {
   BadgeCheck,
@@ -11,7 +13,9 @@ import {
   Bot,
   ChevronDown,
   Clapperboard,
+  FilePlus2,
   GraduationCap,
+  History,
   LayoutGrid,
   MessagesSquare,
   PanelsTopLeft,
@@ -24,9 +28,12 @@ import I18nText from '@/components/common/I18nText.vue'
 import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import { useSeminarUnreadSummary } from '@/composables/mindmate/useSeminarUnreadSummary'
 import { appSidebarInjectionKey } from '@/composables/sidebar/useAppSidebar'
+import { isCanvasEditorPath } from '@/composables/sidebar/useCanvasSidebar'
 import { useSidebarNavIconMotion } from '@/composables/sidebar/useSidebarNavIconMotion'
 import { isTeacherOffline } from '@/teacher/runtime'
 
+import CanvasSidebarHistoryFlyout from './CanvasSidebarHistoryFlyout.vue'
+import CanvasSidebarNewDiagramDialog from './CanvasSidebarNewDiagramDialog.vue'
 import DiscussLineIcon from './DiscussLineIcon.vue'
 import FrostedFolderIcon from './FrostedFolderIcon.vue'
 import LearningSpaceNavIcon from './LearningSpaceNavIcon.vue'
@@ -39,6 +46,11 @@ const ZhiHuiHistory = defineAsyncComponent(() => import('./ZhiHuiHistory.vue'))
 
 const teacherOffline = isTeacherOffline()
 const router = useRouter()
+const route = useRoute()
+const onCanvasEditor = computed(() => isCanvasEditorPath(route.path))
+const mindGraphNavKey = computed(() =>
+  onCanvasEditor.value ? 'sidebar.newDiagram' : 'sidebar.mindGraph'
+)
 
 const _raw = inject(appSidebarInjectionKey)
 if (!_raw) {
@@ -63,12 +75,21 @@ const libraryIconSize = 30
 const navRoot = ref<HTMLElement | null>(null)
 useSidebarNavIconMotion(navRoot)
 const myLibraryOpen = computed(() => router.currentRoute.value.path === '/my-library')
+const newDiagramPickerOpen = ref(false)
 
 function openMyLibrary(): void {
   if (myLibraryOpen.value) {
     return
   }
   void router.push('/my-library')
+}
+
+function onMindGraphNavClick(): void {
+  if (onCanvasEditor.value) {
+    newDiagramPickerOpen.value = true
+    return
+  }
+  s.setMode('mindgraph')
 }
 </script>
 
@@ -79,6 +100,7 @@ function openMyLibrary(): void {
     :class="{
       'sidebar-nav-scroll--collapsed': s.isCollapsed,
       'sidebar-nav-scroll--workshop': s.workshopExpanded && !s.isCollapsed,
+      'sidebar-nav-scroll--admin': s.managementPanelExpanded && !s.isCollapsed,
     }"
   >
     <div class="sidebar-nav-main">
@@ -90,17 +112,27 @@ function openMyLibrary(): void {
         }"
       >
         <I18nTooltip
-          k="sidebar.mindGraph"
+          :k="mindGraphNavKey"
           primary-only
           placement="right"
           :disabled="!s.isCollapsed"
         >
           <div
             class="nav-item"
-            :class="s.navItemClass('mindgraph')"
-            @click="s.setMode('mindgraph')"
+            :class="
+              onCanvasEditor
+                ? { 'nav-item--collapsed': s.isCollapsed }
+                : s.navItemClass('mindgraph')
+            "
+            @click="onMindGraphNavClick"
           >
+            <FilePlus2
+              v-if="onCanvasEditor"
+              class="nav-icon"
+              :size="navIconSize"
+            />
             <MindMapNavIcon
+              v-else
               class="nav-icon"
               :size="navIconSize"
               :filled="s.currentMode === 'mindgraph'"
@@ -109,13 +141,37 @@ function openMyLibrary(): void {
               v-if="!s.isCollapsed"
               class="nav-label"
               ><I18nText
-                k="sidebar.mindGraph"
+                :k="mindGraphNavKey"
                 primary-only
             /></span>
           </div>
         </I18nTooltip>
 
-        <template v-if="!teacherOffline">
+        <ElPopover
+          v-if="onCanvasEditor && s.isCollapsed"
+          trigger="hover"
+          placement="right-start"
+          :show-after="80"
+          :hide-after="160"
+          :width="280"
+          :offset="8"
+          popper-class="canvas-history-flyout-popper"
+        >
+          <template #reference>
+            <div
+              class="nav-item nav-item--collapsed"
+              data-canvas-history-nav
+            >
+              <History
+                class="nav-icon"
+                :size="navIconSize"
+              />
+            </div>
+          </template>
+          <CanvasSidebarHistoryFlyout />
+        </ElPopover>
+
+        <template v-if="!teacherOffline && !onCanvasEditor">
           <I18nTooltip
             v-if="!s.isLearningSpaceStudent && s.mindMateLabelKey"
             k="sidebar.mindMate"
@@ -242,7 +298,7 @@ function openMyLibrary(): void {
       </div>
 
       <div
-        v-if="!teacherOffline"
+        v-if="!teacherOffline && !onCanvasEditor"
         class="sidebar-nav-rest"
         :class="{
           'sidebar-nav-rest--below-history': s.showZhihuiNav && s.showPanel('zhihui'),
@@ -612,36 +668,7 @@ function openMyLibrary(): void {
               v-for="tab in s.adminNavTabs"
               :key="tab.name"
             >
-              <template v-if="tab.name === 'data_center'">
-                <button
-                  type="button"
-                  class="nav-subitem nav-subitem--parent"
-                  :class="s.adminSubItemClass('data_center')"
-                  @click="s.toggleDataCenterNav()"
-                >
-                  <span class="admin-subitem-label"><I18nText :k="tab.labelKey" /></span>
-                  <ChevronDown
-                    class="admin-expand-chevron admin-expand-chevron--nested"
-                    :class="{ 'admin-expand-chevron--open': s.dataCenterNavExpanded }"
-                  />
-                </button>
-                <div
-                  v-if="s.dataCenterNavExpanded"
-                  class="admin-subnav-nested"
-                >
-                  <button
-                    v-for="view in s.dataCenterNavViews"
-                    :key="view.name"
-                    type="button"
-                    class="nav-subitem nav-subitem--nested"
-                    :class="s.dataCenterSubItemClass(view.name)"
-                    @click="s.navigateDataCenterView(view.name)"
-                  >
-                    <span class="admin-subitem-label"><I18nText :k="view.labelKey" /></span>
-                  </button>
-                </div>
-              </template>
-              <template v-else-if="tab.name === 'feature_dev'">
+              <template v-if="tab.name === 'feature_dev'">
                 <button
                   type="button"
                   class="nav-subitem nav-subitem--parent"
@@ -769,11 +796,15 @@ function openMyLibrary(): void {
       :show-mindmate="showMindmateHistory"
       :show-tasks="showTeachingTasks"
     />
+    <CanvasSidebarNewDiagramDialog
+      v-if="onCanvasEditor"
+      v-model="newDiagramPickerOpen"
+    />
   </div>
 </template>
 
 <style scoped>
-/* Navigation: product modules then management panel in one scroll list */
+/* Function modules stay fully visible; recent history sits directly below. */
 .sidebar-nav-scroll {
   flex: 1;
   display: flex;
@@ -785,6 +816,7 @@ function openMyLibrary(): void {
 
 .sidebar-nav-main {
   flex: 0 0 auto;
+  min-height: auto;
   max-height: none;
   overflow: visible;
   display: flex;
@@ -792,7 +824,38 @@ function openMyLibrary(): void {
 }
 
 .sidebar-nav-scroll--workshop .sidebar-nav-main {
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: hidden;
+}
+
+.sidebar-nav-scroll--admin .sidebar-nav-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d6d3d1 transparent;
+}
+
+.sidebar-nav-scroll--admin .sidebar-nav-main::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-nav-scroll--admin .sidebar-nav-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav-scroll--admin .sidebar-nav-main::-webkit-scrollbar-thumb {
+  background-color: #d6d3d1;
+  border-radius: 2px;
+}
+
+.sidebar-nav-scroll--admin :deep(.sidebar-recent) {
+  flex: 0 1 auto;
+  min-height: 8.5rem;
+  max-height: 36%;
 }
 
 .sidebar-nav-mind-section {
@@ -823,9 +886,9 @@ function openMyLibrary(): void {
 }
 
 .sidebar-nav-scroll--collapsed .sidebar-nav-main {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   max-height: none;
-  overflow-y: auto;
+  overflow: visible;
 }
 
 /* Custom nav items (replaces el-menu for inline accordion support) */
@@ -895,6 +958,10 @@ button.nav-item {
 }
 .nav-item--library .nav-icon {
   color: inherit;
+}
+
+:global(.canvas-history-flyout-popper.el-popper) {
+  padding: 10px 8px;
 }
 
 .nav-label {

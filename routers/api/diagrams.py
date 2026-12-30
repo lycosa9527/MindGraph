@@ -807,6 +807,31 @@ async def save_diagram_to_library(
     return {"success": True, "library_saved_at": saved_at}
 
 
+@router.delete("/diagrams/{diagram_id}/library")
+async def remove_diagram_from_library(
+    diagram_id: str,
+    request: Request,
+    current_user: User = Depends(get_current_user),
+):
+    """Drop My library membership. Recent records keep the saved diagram."""
+    identifier = get_rate_limit_identifier(current_user, request)
+    await check_endpoint_rate_limit("diagrams", identifier, max_requests=100, window_seconds=60)
+
+    access = await _library_access_or_unavailable(int(current_user.id), diagram_id)
+    if access.role == "recipient":
+        raise HTTPException(status_code=403, detail="Shared diagrams stay until the share is removed")
+
+    cache = get_diagram_cache()
+    ok, error = await cache.remove_diagram_from_library(current_user.id, diagram_id)
+    if not ok:
+        if "not found" in (error or "").lower():
+            raise HTTPException(status_code=404, detail=error)
+        raise HTTPException(status_code=400, detail=error or "Failed to remove diagram from library")
+
+    logger.info("[Diagrams] Removed diagram %s from library for user %s", diagram_id, current_user.id)
+    return {"success": True}
+
+
 @router.post("/diagrams/{diagram_id}/folder")
 async def move_diagram_to_folder(
     diagram_id: str,

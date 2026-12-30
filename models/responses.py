@@ -260,6 +260,26 @@ class LibraryLearningSheetListResponse(BaseModel):
     sheets: List[LibraryLearningSheetItem] = Field(default_factory=list)
 
 
+class LibraryTeachingDesignItem(BaseModel):
+    """Saved teaching-design DOCX in My library."""
+
+    id: str = Field(..., description="Teaching design UUID")
+    title: str = Field(..., description="Display title")
+    filename: str = Field(..., description="Download filename")
+    file_format: str = Field(..., description="docx")
+    byte_size: int = Field(..., description="File size in bytes")
+    conversation_id: Optional[str] = Field(None, description="Source conversation id")
+    message_id: Optional[str] = Field(None, description="Source message id")
+    created_at: datetime = Field(..., description="Creation timestamp")
+    updated_at: datetime = Field(..., description="Last update timestamp")
+
+
+class LibraryTeachingDesignListResponse(BaseModel):
+    """List of saved teaching-design files."""
+
+    designs: List[LibraryTeachingDesignItem] = Field(default_factory=list)
+
+
 class LibraryConversationClipMessage(BaseModel):
     """One stored turn in a conversation excerpt."""
 

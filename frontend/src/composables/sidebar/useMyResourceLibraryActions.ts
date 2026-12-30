@@ -6,12 +6,16 @@ import { useRouter } from 'vue-router'
 
 import { ElMessageBox } from 'element-plus'
 
+import { useQueryClient } from '@tanstack/vue-query'
+
 import { useLanguage, useNotifications } from '@/composables'
+import { difyKeys } from '@/composables/queries/difyKeys'
 import {
   useDeleteConversation,
   usePinConversation,
   useRenameConversation,
 } from '@/composables/queries/useDifyMutations'
+import { removeLibraryConversation } from '@/composables/queries/useLibraryConversationQueries'
 import { useMoveMindmateConversation } from '@/composables/queries/useMindmateFolderQueries'
 import type { LibrarySeminarRow } from '@/composables/sidebar/librarySeminars'
 import type { LibraryResource } from '@/composables/sidebar/myResourceLibrary'
@@ -50,10 +54,18 @@ import {
   fetchLibraryLearningSheetBlob,
 } from '@/utils/libraryLearningSheets'
 import {
+  type LibraryTeachingDesign,
+  deleteLibraryTeachingDesign,
+  downloadLibraryTeachingDesign,
+  fetchLibraryTeachingDesignBlob,
+  renameLibraryTeachingDesign,
+} from '@/utils/libraryTeachingDesigns'
+import {
   notifyMindmateSeminarLibraryChanged,
   openLibraryConversation,
   openLibraryMindmateSeminar,
   openSavedMindmateSeminar,
+  removeFinishedSeminarFromLibrary,
 } from '@/utils/mindmateSeminarLibrarySave'
 import { notifyCanvasExportDelivered } from '@/utils/notifyCanvasExportDelivered'
 
@@ -73,9 +85,12 @@ export function useMyResourceLibraryActions(options: {
   sheetOf: (item: LibraryResource) => LibraryLearningSheet | undefined
   clipOf: (item: LibraryResource) => LibraryConversationClip | undefined
   courseOf: (item: LibraryResource) => LibraryCourseResource | undefined
+  designOf: (item: LibraryResource) => LibraryTeachingDesign | undefined
   canCopyDiagram: (item: LibraryResource) => boolean
   onCourseSaved: (row: LibraryCourseResource) => void
   onCourseDeleted: (resourceId: string) => void
+  onDesignSaved: (row: LibraryTeachingDesign) => void
+  onDesignDeleted: (designId: string) => void
 }) {
   const { t } = useLanguage()
   const notify = useNotifications()
@@ -86,10 +101,13 @@ export function useMyResourceLibraryActions(options: {
   const { mutate: renameConversation } = useRenameConversation()
   const { mutate: deleteConversation } = useDeleteConversation()
   const { mutateAsync: moveConversation } = useMoveMindmateConversation()
+  const queryClient = useQueryClient()
 
   const viewerTitle = ref('')
   const viewerFormat = ref<'pdf' | 'docx'>('pdf')
   const viewerBlob = ref<Blob | null>(null)
+  const viewerDesign = ref<LibraryTeachingDesign | null>(null)
+  const exportingDesign = ref(false)
   const clipViewer = ref<LibraryConversationClipDetail | null>(null)
   const openingSheetId = ref('')
   const replaceCourseId = ref('')
@@ -248,12 +266,18 @@ export function useMyResourceLibraryActions(options: {
   function closeViewer(): void {
     viewerTitle.value = ''
     viewerBlob.value = null
+    viewerDesign.value = null
     clipViewer.value = null
   }
 
   function onViewerFailed(): void {
+    const failedDesign = Boolean(viewerDesign.value)
     closeViewer()
-    notify.errorKey('sidebar.resource.learningSheetOpenFailed')
+    notify.errorKey(
+      failedDesign
+        ? 'sidebar.resource.teachingDesignOpenFailed'
+        : 'sidebar.resource.learningSheetOpenFailed'
+    )
   }
 
   async function openClip(clip: LibraryConversationClip): Promise<void> {
@@ -315,6 +339,7 @@ export function useMyResourceLibraryActions(options: {
       viewerTitle.value = sheet.title
       viewerFormat.value = sheet.file_format
       viewerBlob.value = blob
+      viewerDesign.value = null
     } catch {
       notify.errorKey('sidebar.resource.learningSheetOpenFailed')
     } finally {
@@ -327,6 +352,92 @@ export function useMyResourceLibraryActions(options: {
     if (result === 'failed') {
       notify.errorKey('sidebar.resource.learningSheetDownloadFailed')
     }
+  }
+
+  async function openDesign(design: LibraryTeachingDesign): Promise<void> {
+    if (openingSheetId.value) {
+      return
+    }
+    openingSheetId.value = design.id
+    try {
+      const blob = await fetchLibraryTeachingDesignBlob(design.id)
+      if (!blob) {
+        notify.errorKey('sidebar.resource.teachingDesignOpenFailed')
+        return
+      }
+      closeViewer()
+      viewerTitle.value = design.title
+      viewerFormat.value = 'docx'
+      viewerBlob.value = blob
+      viewerDesign.value = design
+    } catch {
+      notify.errorKey('sidebar.resource.teachingDesignOpenFailed')
+    } finally {
+      openingSheetId.value = ''
+    }
+  }
+
+  async function downloadDesign(design: LibraryTeachingDesign): Promise<void> {
+    if (exportingDesign.value) {
+      return
+    }
+    exportingDesign.value = true
+    try {
+      const result = await downloadLibraryTeachingDesign(design)
+      if (result === 'failed') {
+        notify.errorKey('sidebar.resource.teachingDesignDownloadFailed')
+      }
+    } finally {
+      exportingDesign.value = false
+    }
+  }
+
+  function exportOpenDesign(): void {
+    if (viewerDesign.value) {
+      void downloadDesign(viewerDesign.value)
+    }
+  }
+
+  async function renameDesign(design: LibraryTeachingDesign): Promise<void> {
+    const currentName = design.title.trim()
+    const name = await promptLibraryName(
+      t,
+      t('sidebar.resource.teachingDesignRenameTitle'),
+      t('sidebar.resource.teachingDesignRenamePrompt'),
+      currentName
+    )
+    if (!name || name === currentName) {
+      return
+    }
+    const ok = await renameLibraryTeachingDesign(design.id, name)
+    if (!ok) {
+      notify.errorKey('sidebar.resource.teachingDesignRenameFailed')
+      return
+    }
+    options.onDesignSaved({ ...design, title: name, updated_at: new Date().toISOString() })
+  }
+
+  async function deleteDesign(design: LibraryTeachingDesign): Promise<void> {
+    try {
+      await ElMessageBox.confirm(
+        t('sidebar.resource.teachingDesignDeleteConfirm'),
+        t('sidebar.resource.teachingDesignDeleteTitle'),
+        {
+          confirmButtonText: t('common.ok'),
+          cancelButtonText: t('common.cancel'),
+          type: 'warning',
+        }
+      )
+    } catch {
+      return
+    }
+    const ok = await deleteLibraryTeachingDesign(design.id)
+    if (!ok) {
+      notify.errorKey('sidebar.resource.teachingDesignDeleteFailed')
+      return
+    }
+    options.onDesignDeleted(design.id)
+    notify.successKey('sidebar.resource.teachingDesignDeleted')
   }
 
   async function deleteSheet(sheet: LibraryLearningSheet): Promise<void> {
@@ -471,6 +582,49 @@ export function useMyResourceLibraryActions(options: {
     )
   }
 
+  async function removeItemFromLibrary(item: LibraryResource): Promise<void> {
+    if (item.kind === 'diagram') {
+      const diagram = savedDiagramsStore.diagrams.find((row) => String(row.id) === item.id)
+      if (!diagram || diagram.share_role === 'recipient') {
+        return
+      }
+      const ok = await savedDiagramsStore.removeDiagramFromLibrary(item.id)
+      if (ok) {
+        notify.successKey('sidebar.recent.removedFromLibrary')
+      } else {
+        notify.errorKey('sidebar.recent.removeFromLibraryFailed')
+      }
+      return
+    }
+    if (item.kind === 'seminar') {
+      const ok = await removeFinishedSeminarFromLibrary(item.id)
+      if (!ok) {
+        notify.errorKey('sidebar.recent.removeFromLibraryFailed')
+        return
+      }
+      options.seminars.value = options.seminars.value.map((row) =>
+        row.session_id === item.id ? { ...row, library_saved_at: null } : row
+      )
+      notify.successKey('sidebar.recent.removedFromLibrary')
+      return
+    }
+    if (item.kind !== 'conversation') {
+      return
+    }
+    try {
+      await removeLibraryConversation(item.id)
+      await queryClient.invalidateQueries({ queryKey: difyKeys.libraryConversations() })
+      try {
+        await moveConversation({ conversationId: item.id, folderId: null })
+      } catch {
+        // Membership already dropped; a leftover folder assignment stays hidden.
+      }
+      notify.successKey('sidebar.recent.removedFromLibrary')
+    } catch {
+      notify.errorKey('sidebar.recent.removeFromLibraryFailed')
+    }
+  }
+
   async function moveConversationItem(
     item: LibraryResource,
     folderId: string | null
@@ -566,6 +720,21 @@ export function useMyResourceLibraryActions(options: {
       }
       return
     }
+    const design = options.designOf(item)
+    if (design) {
+      if (command === 'download') {
+        void downloadDesign(design)
+        return
+      }
+      if (command === 'rename') {
+        void renameDesign(design)
+        return
+      }
+      if (command === 'delete') {
+        void deleteDesign(design)
+      }
+      return
+    }
     const sheet = options.sheetOf(item)
     if (sheet) {
       if (command === 'download') {
@@ -587,6 +756,10 @@ export function useMyResourceLibraryActions(options: {
     }
     if (command === 'rename') {
       void renameItem(item)
+      return
+    }
+    if (command === 'remove-library') {
+      void removeItemFromLibrary(item)
       return
     }
     if (command === 'delete') {
@@ -633,6 +806,11 @@ export function useMyResourceLibraryActions(options: {
       )
       return
     }
+    const design = options.designOf(item)
+    if (design) {
+      void openDesign(design)
+      return
+    }
     const sheet = options.sheetOf(item)
     if (sheet) {
       void openSheet(sheet)
@@ -665,6 +843,9 @@ export function useMyResourceLibraryActions(options: {
     viewerTitle,
     viewerFormat,
     viewerBlob,
+    viewerDesign,
+    exportingDesign,
+    exportOpenDesign,
     clipViewer,
     onCardCommand,
     openItem,

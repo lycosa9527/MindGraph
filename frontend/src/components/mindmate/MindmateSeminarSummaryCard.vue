@@ -9,6 +9,7 @@ import { ElDialog } from 'element-plus'
 
 import { ArrowRight, Clock, Download, User } from '@lucide/vue'
 
+import MindmateSeminarFaceChatStudioDialog from '@/components/mindmate/MindmateSeminarFaceChatStudioDialog.vue'
 import MindmateSeminarSummaryPreview from '@/components/mindmate/MindmateSeminarSummaryPreview.vue'
 import { useLanguage } from '@/composables'
 import { deliverExportFile } from '@/utils/deliverExportFile'
@@ -20,10 +21,13 @@ import { seminarAvatarSurname, seminarAvatarTone } from '@/utils/seminarAvatarSu
 
 const props = defineProps<{
   model: SeminarSummaryCardModel
+  sessionId?: string
 }>()
 
 const { t } = useLanguage()
 const detailOpen = ref(false)
+const faceChatOpen = ref(false)
+const faceChatFileId = computed(() => props.model.fileId?.trim() || '')
 
 const topic = computed(() => props.model.topic.trim() || t('mindmate.summary.cardKicker'))
 
@@ -163,7 +167,9 @@ async function exportMinutes(): Promise<void> {
 <template>
   <article class="mm-sum-card">
     <div class="mm-sum-card__pills">
-      <span class="mm-sum-card__kind"><I18nText k="mindmate.summary.kind" /></span>
+      <span class="mm-sum-card__kind">
+        <I18nText :k="faceChatFileId ? 'mindmate.faceChat.cardKind' : 'mindmate.summary.kind'" />
+      </span>
       <span
         class="mm-sum-card__state"
         :class="`is-${overall}`"
@@ -259,7 +265,7 @@ async function exportMinutes(): Promise<void> {
       <button
         type="button"
         class="mm-sum-card__primary"
-        @click="detailOpen = true"
+        @click="faceChatFileId ? (faceChatOpen = true) : (detailOpen = true)"
       >
         <I18nText k="mindmate.summary.viewDetail" />
         <ArrowRight
@@ -299,6 +305,15 @@ async function exportMinutes(): Promise<void> {
         readonly
       />
     </ElDialog>
+    <MindmateSeminarFaceChatStudioDialog
+      :open="faceChatOpen"
+      :session-id="sessionId || ''"
+      :file-id="faceChatFileId"
+      :topic="topic"
+      :started-at="model.startedAt || ''"
+      :elapsed-ms="model.elapsedMs || 0"
+      @close="faceChatOpen = false"
+    />
   </article>
 </template>
 

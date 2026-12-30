@@ -423,6 +423,7 @@ def test_redis_org_cache_roundtrips_extra_member_seats():
     assert payload["public_subdomain"] == ""
     assert payload["city"] == ""
     assert payload["sso_locked"] == "0"
+    assert payload["institution_type"] == ""
     hash_schema_current = getattr(cache, "_hash_schema_current")
     assert hash_schema_current(payload) is True
 
@@ -434,7 +435,7 @@ def test_redis_org_cache_roundtrips_extra_member_seats():
     assert restored.show_chain_of_thought_internal_group is False
     assert restored.show_chain_of_thought_cross_org_group is True
 
-    legacy_schema = {key: value for key, value in payload.items() if key != "city"}
+    legacy_schema = {key: value for key, value in payload.items() if key != "institution_type"}
     assert hash_schema_current(legacy_schema) is False
     legacy_lock = {key: value for key, value in payload.items() if key != "sso_locked"}
     assert hash_schema_current(legacy_lock) is False

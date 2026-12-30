@@ -153,6 +153,15 @@ def snapshot_browser_payload(
     return payload
 
 
+def _kept_speaker_id(previous: int, incoming: int) -> int:
+    """Keep a diarization id when a later frame still reports unknown (-1)."""
+    if incoming >= 0:
+        return incoming
+    if previous >= 0:
+        return previous
+    return incoming
+
+
 def _same_live_span(left: TencentAsrSentence, right: TencentAsrSentence) -> bool:
     if left.start_time > 0 and left.start_time == right.start_time:
         return True
@@ -199,13 +208,17 @@ class TencentAsrTranscriptStore:
 
     def _apply_final(self, item: TencentAsrSentence) -> None:
         slot = item.sentence_id
+        previous_speaker = -1
         if self._live is not None and _same_live_span(self._live, item):
             slot = self._live.sentence_id
+            previous_speaker = self._live.speaker_id
             self._live = None
+        elif slot in self._committed:
+            previous_speaker = self._committed[slot].speaker_id
         self._committed[slot] = TencentAsrSentence(
             text=item.text,
             sentence_id=slot,
-            speaker_id=item.speaker_id,
+            speaker_id=_kept_speaker_id(previous_speaker, item.speaker_id),
             is_final=True,
             start_time=item.start_time,
             end_time=item.end_time,
@@ -216,7 +229,7 @@ class TencentAsrTranscriptStore:
             self._live = TencentAsrSentence(
                 text=item.text,
                 sentence_id=self._live.sentence_id,
-                speaker_id=item.speaker_id,
+                speaker_id=_kept_speaker_id(self._live.speaker_id, item.speaker_id),
                 is_final=False,
                 start_time=item.start_time,
                 end_time=item.end_time,

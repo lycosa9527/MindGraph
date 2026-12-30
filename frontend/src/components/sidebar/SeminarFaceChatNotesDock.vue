@@ -70,7 +70,10 @@ const elapsedLabel = computed(() => {
       </button>
     </header>
     <div class="seminar-face-notes__body">
-      <VoiceNotesTranscriptPane />
+      <VoiceNotesTranscriptPane
+        variant="timeline"
+        editable-speakers
+      />
     </div>
   </section>
 </template>

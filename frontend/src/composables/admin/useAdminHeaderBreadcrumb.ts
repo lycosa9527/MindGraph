@@ -6,11 +6,6 @@ import { computed, watch } from 'vue'
 import type { RouteLocationNormalizedLoaded } from 'vue-router'
 
 import {
-  DATA_CENTER_VIEWS,
-  defaultDataCenterView,
-  isDataCenterView,
-} from '@/composables/admin/adminDataCenterViews'
-import {
   defaultFeatureDevSubtab,
   featureDevSubtabLabelKey,
   resolveFeatureDevSubtab,
@@ -43,7 +38,6 @@ export function useAdminHeaderBreadcrumb(options: {
   activeTab: Ref<string>
   route: RouteLocationNormalizedLoaded
   tabs: ComputedRef<ReadonlyArray<{ name: string; labelKey: string }>>
-  hasGlobalScope: Ref<boolean> | ComputedRef<boolean>
 }) {
   const authStore = useAuthStore()
   const adminPanel = useAdminPanelStore()
@@ -104,18 +98,6 @@ export function useAdminHeaderBreadcrumb(options: {
         return [tabSegment, { label: schoolName }]
       }
       return [tabSegment]
-    }
-
-    if (options.activeTab.value === 'data_center') {
-      const raw = options.route.query.view
-      const viewKey =
-        typeof raw === 'string' && isDataCenterView(raw)
-          ? raw
-          : defaultDataCenterView(options.hasGlobalScope.value)
-      const view = DATA_CENTER_VIEWS.find((item) => item.name === viewKey)
-      if (view) {
-        return [tabSegment, { labelKey: view.labelKey }]
-      }
     }
 
     if (options.activeTab.value === 'feature_dev') {

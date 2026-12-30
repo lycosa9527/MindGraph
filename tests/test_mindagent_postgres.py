@@ -128,7 +128,10 @@ async def _exercise() -> None:
     events = await ops.run_events(outside, turn.timeline.run_id)
     assert events[1]["route"]["memory"] and events[1]["route"]["retrieval"]
     assert [item["node"] for item in events if item["status"] == "running" and "route" not in item] == [
-        "coordinator", "memory", "retrieval", "teaching"
+        "coordinator",
+        "memory",
+        "retrieval",
+        "teaching",
     ]
     assert "plants" not in json.dumps(events).lower()
     await _review_map(teacher, key)

@@ -29,6 +29,36 @@ describe('mindMap collapse overlay target', () => {
     expect(resolveMindMapCollapseHoverNodeId(path, connections)).toBe('branch-r-1-0')
   })
 
+  it('resolves the first-level branch when hovering the topic connector', () => {
+    const edge = document.createElement('g')
+    edge.className = 'vue-flow__edge'
+    edge.setAttribute('data-id', 'edge-topic-branch-r-1-0')
+    const path = document.createElement('path')
+    path.className = 'mindmap-orthogonal-edge-hit'
+    edge.appendChild(path)
+
+    expect(resolveMindMapCollapseHoverNodeId(path, connections)).toBe('branch-r-1-0')
+  })
+
+  it('ignores association connectors', () => {
+    const withAssociation: Connection[] = [
+      ...connections,
+      {
+        id: 'assoc-1',
+        source: 'branch-r-1-0',
+        target: 'branch-r-2-1',
+        edgeType: 'association',
+      },
+    ]
+    const edge = document.createElement('g')
+    edge.className = 'vue-flow__edge'
+    edge.setAttribute('data-id', 'assoc-1')
+    const path = document.createElement('path')
+    edge.appendChild(path)
+
+    expect(resolveMindMapCollapseHoverNodeId(path, withAssociation)).toBeNull()
+  })
+
   it('resolves branch when hovering a node', () => {
     const node = document.createElement('div')
     node.className = 'vue-flow__node'

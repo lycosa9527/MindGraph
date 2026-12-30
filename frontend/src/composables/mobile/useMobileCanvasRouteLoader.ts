@@ -18,6 +18,10 @@ import {
   shouldPriority3LoadDefaultTemplate,
 } from '@/composables/canvasPage/newCanvasBootstrap'
 import { redirectComingSoonBlankCanvas } from '@/composables/canvasPage/rejectComingSoonBlankCanvas'
+import {
+  canvasQueryAfterFailedLibrarySwitch,
+  shouldRestoreCanvasQueryAfterFailedLibrarySwitch,
+} from '@/composables/canvasPage/restoreCanvasQueryAfterFailedLibrarySwitch'
 import { flushCanvasBeforeLibrarySwitch } from '@/composables/canvasPage/shouldFlushBeforeLibrarySwitch'
 import { shouldSkipLibraryReloadDuringGeneration } from '@/composables/canvasPage/skipLibraryReloadDuringGeneration'
 import { unloadCanvasForLibrarySwitch } from '@/composables/canvasPage/unloadCanvasForLibrarySwitch'
@@ -138,6 +142,7 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
       drainPersistQueue: () => diagramAutoSave.drainPersistQueue(),
       flushOnLeave: () => diagramAutoSave.flushOnLeave(),
       collabOwnsPersist: diagramStore.collabSessionActive,
+      hasPersistableCanvas: Boolean(diagramStore.type && diagramStore.data),
     })
     if (flushBeforeSwitch === 'failed') {
       notifyWarning(translate('canvas.library.saveBeforeSwitchFailed'))
@@ -228,7 +233,23 @@ export function useMobileCanvasRouteLoader(options: UseMobileCanvasRouteLoaderOp
         ) {
           return
         }
-        await loadDiagramFromLibrary(newId)
+        const loaded = await loadDiagramFromLibrary(newId)
+        if (loaded) {
+          return
+        }
+        const fromQuery = route.query.diagramId ?? route.query.diagram_id
+        const routeDiagramId =
+          typeof fromQuery === 'string'
+            ? fromQuery
+            : Array.isArray(fromQuery)
+              ? fromQuery[0]
+              : undefined
+        if (shouldRestoreCanvasQueryAfterFailedLibrarySwitch(routeDiagramId, newId)) {
+          await router.replace({
+            path: route.path,
+            query: canvasQueryAfterFailedLibrarySwitch(route.query, oldId),
+          })
+        }
       }
     }
   )

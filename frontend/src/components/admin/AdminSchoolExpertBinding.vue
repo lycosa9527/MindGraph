@@ -6,12 +6,16 @@
  */
 import { ref, watch } from 'vue'
 
+import { useQueryClient } from '@tanstack/vue-query'
+
 import { useLanguage, useNotifications } from '@/composables'
+import { adminKeys } from '@/composables/queries/adminKeys'
 import {
   type ExpertSchoolBindingOption,
   fetchAdminExpertSchoolBinding,
   updateAdminExpertSchoolBinding,
 } from '@/composables/queries/adminApi'
+import { userRoleLabel } from '@/utils/userRoleDisplay'
 
 const props = defineProps<{
   orgId: number
@@ -21,6 +25,7 @@ const props = defineProps<{
 
 const { t } = useLanguage()
 const notify = useNotifications()
+const queryClient = useQueryClient()
 
 const MINDBOT_SWISS_SELECT_POPPER_WIDE =
   'mindbot-swiss-select-popper mindbot-swiss-select-popper--wide'
@@ -36,7 +41,11 @@ let loadGeneration = 0
 let pendingLoad: Promise<void> | null = null
 
 function expertLabel(row: ExpertSchoolBindingOption): string {
-  return row.name?.trim() || row.phone?.trim() || row.email?.trim() || String(row.id)
+  const name = row.name?.trim() || row.phone?.trim() || row.email?.trim() || String(row.id)
+  if (!row.role) {
+    return name
+  }
+  return `${name}（${userRoleLabel(t, row.role)}）`
 }
 
 async function loadBindings(): Promise<void> {
@@ -87,6 +96,10 @@ async function saveBindings(): Promise<boolean> {
     const data = await updateAdminExpertSchoolBinding(props.orgId, boundUserIds.value)
     experts.value = data.experts
     boundUserIds.value = [...data.bound_user_ids]
+    void queryClient.invalidateQueries({ queryKey: adminKeys.organizations() })
+    void queryClient.invalidateQueries({
+      queryKey: adminKeys.roles.platformMembers('regional_expert'),
+    })
     return true
   } catch (err) {
     const detail = err instanceof Error ? err.message : ''
@@ -120,8 +133,6 @@ defineExpose({ saveBindings })
           v-model="boundUserIds"
           multiple
           filterable
-          collapse-tags
-          collapse-tags-tooltip
           :loading="loading"
           :disabled="props.readOnly || loading || experts.length === 0"
           :placeholder="
@@ -129,7 +140,7 @@ defineExpose({ saveBindings })
               ? t('admin.expertSchoolBindingPlaceholder')
               : t('admin.expertSchoolBindingEmpty')
           "
-          class="mindbot-swiss-select w-full"
+          class="admin-user-school-bindings-select mindbot-swiss-select w-full"
           teleported
           :popper-class="MINDBOT_SWISS_SELECT_POPPER_WIDE"
         >

@@ -107,7 +107,9 @@ def _mounted() -> set[tuple[str, str]]:
     paths: list[tuple[str, str]] = []
     for route in iter_route_contexts(app.routes):
         if isinstance(route.original_route, WebSocketRoute):
-            paths.append(("WS", route.starlette_route.path))
+            if route.path is None:
+                raise AssertionError("websocket route is missing a path")
+            paths.append(("WS", route.path))
         elif isinstance(route.original_route, Mount):
             paths.append(("MOUNT", route.original_route.path))
         elif route.path and route.methods:

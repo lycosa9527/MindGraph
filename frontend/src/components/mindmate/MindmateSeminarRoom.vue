@@ -7,14 +7,16 @@ import { computed, nextTick, onMounted, onUnmounted, provide, ref, watch } from 
 
 import { ElButton } from 'element-plus'
 
-import { Share2, Sparkles, X } from '@lucide/vue'
+import { Power, Share2, Sparkles, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
+import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import MindmateFileChip from '@/components/mindmate/MindmateFileChip.vue'
 import MindmateFileChipTrack from '@/components/mindmate/MindmateFileChipTrack.vue'
 import MindmateSeminarBreadcrumb from '@/components/mindmate/MindmateSeminarBreadcrumb.vue'
 import MindmateSeminarBriefStrip from '@/components/mindmate/MindmateSeminarBriefStrip.vue'
 import MindmateSeminarComposerTools from '@/components/mindmate/MindmateSeminarComposerTools.vue'
+import MindmateSeminarFaceChatCard from '@/components/mindmate/MindmateSeminarFaceChatCard.vue'
 import MindmateSeminarFaceChatLive from '@/components/mindmate/MindmateSeminarFaceChatLive.vue'
 import MindmateSeminarFaceChatSession from '@/components/mindmate/MindmateSeminarFaceChatSession.vue'
 import MindmateSeminarFaces from '@/components/mindmate/MindmateSeminarFaces.vue'
@@ -252,6 +254,7 @@ watch(
   { immediate: true }
 )
 
+const faceChatOpen = ref(false)
 const faceChatLive = ref(false)
 const summaryOpen = ref(false)
 const summaryPreselect = ref<string[]>([])
@@ -752,6 +755,15 @@ function onSeminarVoice(): void {
     setSeminarFaceChatDocked(false)
     return
   }
+  faceChatOpen.value = true
+}
+
+function startFaceChat(): void {
+  if (isSpectator.value) {
+    faceChatOpen.value = false
+    return
+  }
+  faceChatOpen.value = false
   faceChatLive.value = true
 }
 
@@ -1076,7 +1088,9 @@ const shareLines = computed(() => {
   return scoped
     .filter((row) => !row.msg.streaming)
     .map((row) => {
-      const formatted = formatSeminarShareLine(row.msg.content, t)
+      const formatted = formatSeminarShareLine(row.msg.content, t, {
+        sessionId: room.value?.sessionId,
+      })
       return {
         key: collabMessageRowKey(row.msg, row.index),
         role: row.msg.role,
@@ -1084,6 +1098,7 @@ const shareLines = computed(() => {
         content: formatted.content,
         badge: formatted.badge,
         kind: formatted.kind,
+        libraryDiagramId: formatted.libraryDiagramId,
         createdAt: row.msg.created_at || '',
         highlighted: typeof row.msg.id === 'number' && highlighted.has(row.msg.id),
       }
@@ -1300,16 +1315,17 @@ watch(seminarHighlightNotices, () => {
       </div>
       <header
         v-if="!embedded"
-        class="mindmate-seminar-room__header shrink-0 px-4 py-3 border-b border-stone-200 bg-white flex items-center justify-between gap-3"
+        class="mindmate-seminar-room__header relative shrink-0 px-4 py-3 border-b border-stone-200 bg-white flex items-center justify-end gap-3"
       >
-        <div class="min-w-0 flex-1">
+        <div class="mindmate-seminar-room__heading">
           <MindmateSeminarBreadcrumb
+            appearance="topic"
             :visibility="room?.visibility || 'organization'"
             :session-title="roomTitle"
           />
           <p
             v-if="headerSubtitle"
-            class="text-[11px] text-stone-400 truncate mt-0.5"
+            class="text-[11px] text-stone-400 truncate mt-0.5 text-center"
           >
             {{ headerSubtitle }}
           </p>
@@ -1328,18 +1344,21 @@ watch(seminarHighlightNotices, () => {
               dense
             />
           </ElButton>
-          <ElButton
+          <I18nTooltip
             v-if="isHost"
-            class="mindmate-seminar-room__end-btn shrink-0"
-            size="small"
-            :disabled="stoppingRoom"
-            @click="stopRoom"
+            k="mindmate.collabEndSeminar"
+            placement="bottom"
           >
-            <I18nText
-              k="mindmate.collabEndSeminar"
-              dense
-            />
-          </ElButton>
+            <button
+              type="button"
+              class="mindmate-seminar-room__end-icon shrink-0"
+              :disabled="stoppingRoom"
+              :aria-label="t('mindmate.collabEndSeminar')"
+              @click="stopRoom"
+            >
+              <Power :size="18" />
+            </button>
+          </I18nTooltip>
         </div>
       </header>
 
@@ -1595,6 +1614,12 @@ watch(seminarHighlightNotices, () => {
       @send="postSummary"
     />
 
+    <MindmateSeminarFaceChatCard
+      :open="faceChatOpen && !isSpectator"
+      @close="faceChatOpen = false"
+      @start="startFaceChat"
+    />
+
     <MindmateSeminarFaceChatSession
       :open="faceChatLive && !isSpectator"
       :session-id="room?.sessionId || ''"
@@ -1609,6 +1634,7 @@ watch(seminarHighlightNotices, () => {
       :title="roomTitle"
       :lines="shareLines"
       :member-count="shareMemberCount"
+      heading-key="mindmate.shareSheet.heading"
       @close="showShareModal = false"
     />
   </div>
@@ -1623,6 +1649,15 @@ watch(seminarHighlightNotices, () => {
 .mindmate-seminar-room__main {
   position: relative;
   background: #f7f8fa;
+}
+
+.mindmate-seminar-room__heading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  max-width: calc(100% - 16rem);
+  transform: translate(-50%, -50%);
 }
 
 .mindmate-seminar-room__drop {
@@ -1693,6 +1728,29 @@ watch(seminarHighlightNotices, () => {
   font-size: 13px;
   font-weight: 500;
   line-height: 1.4;
+}
+
+.mindmate-seminar-room__end-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #78716c;
+  cursor: pointer;
+}
+
+.mindmate-seminar-room__end-icon:hover:not(:disabled) {
+  color: #dc2626;
+}
+
+.mindmate-seminar-room__end-icon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .mindmate-seminar-room__end-btn {

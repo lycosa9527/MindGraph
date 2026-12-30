@@ -6,7 +6,7 @@ import { ElButton, ElIcon, ElInput } from 'element-plus'
 
 import { CopyDocument, Edit } from '@element-plus/icons-vue'
 
-import { Download } from '@lucide/vue'
+import { Check, Download } from '@lucide/vue'
 
 import mindgraphLogo from '@/assets/mindgraph-logo-md.png'
 import I18nText from '@/components/common/I18nText.vue'
@@ -37,7 +37,7 @@ import { extractMindmatePreviewCacheKey } from '@/utils/mindmateDiagramPreviewCa
 import { notifyMindmateDiagramPreviewExpired } from '@/utils/mindmateDiagramPreviewExpiredNotify'
 import { displayMindmateUserQueryForUi } from '@/utils/mindmateExtensionPageContext'
 import { formatCollabMessageStamp } from '@/utils/mindmateSeminarRead'
-import { isTeachingInstructionReply } from '@/utils/mindmateTeachingDesignFlag'
+import { isTeachingDesignAssistantMessage } from '@/utils/mindmateTeachingDesignFlag'
 import { resolveUserAvatarEmoji, userAvatarImageSrc } from '@/utils/userAvatarEmoji'
 
 import MindmateAgentAvatar from './MindmateAgentAvatar.vue'
@@ -55,6 +55,7 @@ const props = defineProps<{
   isLoading?: boolean
   agentLoadPhase?: ModelLoadPhase
   exportingWordTemplate?: boolean
+  archivingTeachingDesign?: boolean
   savingToLibrary?: boolean
   selectMode?: boolean
   selected?: boolean
@@ -70,6 +71,7 @@ const emit = defineEmits<{
   (e: 'share', messageId: string): void
   (e: 'toggleSelect'): void
   (e: 'exportWordTemplate', message: MindMateMessage): void
+  (e: 'archiveTeachingDesign', message: MindMateMessage): void
   (e: 'saveToLibrary', message: MindMateMessage): void
   (e: 'delete', messageId: string): void
   (e: 'mouseenter'): void
@@ -123,14 +125,7 @@ const libraryDiagramId = computed(() => {
 
 const showCanvasButton = computed(() => libraryDiagramId.value !== null)
 
-const showWordTemplateExport = computed(() => {
-  if (props.message.role !== 'assistant' || props.message.isStreaming) {
-    return false
-  }
-  return (
-    Boolean(props.message.exportWordTemplate) || isTeachingInstructionReply(props.message.content)
-  )
-})
+const showWordTemplateExport = computed(() => isTeachingDesignAssistantMessage(props.message))
 
 const showLibrarySaveHint = computed(() => {
   if (props.message.role !== 'assistant' || props.message.isStreaming || !props.isLastAssistant) {
@@ -475,7 +470,14 @@ function handleMarkdownClick(event: MouseEvent) {
       :class="{ 'is-on': selected }"
       :aria-pressed="selected"
       @click.stop="emit('toggleSelect')"
-    />
+    >
+      <Check
+        v-if="selected"
+        :size="13"
+        :stroke-width="2.75"
+        aria-hidden="true"
+      />
+    </button>
     <div
       class="mm-dm-row"
       :class="message.role === 'user' ? 'is-own' : 'is-agent'"
@@ -650,45 +652,54 @@ function handleMarkdownClick(event: MouseEvent) {
 
           <!-- User message actions (on hover) -->
           <div
-            v-if="message.role === 'user'"
-            class="message-actions flex gap-1 mt-1 px-1 justify-end"
+            v-if="message.role === 'user' && !selectMode"
+            class="message-actions action-bar mt-3 flex flex-wrap items-center justify-end"
             :style="{
               opacity: isHovered ? 1 : 0,
             }"
             @click.stop
           >
-            <I18nTooltip k="mindmate.tooltip.edit">
+            <I18nTooltip
+              k="mindmate.tooltip.edit"
+              placement="top"
+            >
               <ElButton
                 text
-                circle
+                class="action-btn-lg"
                 @click="emit('edit', message)"
               >
-                <ElIcon :size="16"><Edit /></ElIcon>
+                <ElIcon :size="18"><Edit /></ElIcon>
               </ElButton>
             </I18nTooltip>
-            <I18nTooltip k="mindmate.tooltip.copy">
+            <I18nTooltip
+              k="mindmate.tooltip.copy"
+              placement="top"
+            >
               <ElButton
                 text
-                circle
+                class="action-btn-lg"
                 @click="emit('copy', userVisibleContent)"
               >
-                <ElIcon :size="16"><CopyDocument /></ElIcon>
+                <ElIcon :size="18"><CopyDocument /></ElIcon>
               </ElButton>
             </I18nTooltip>
-            <I18nTooltip k="mindmate.tooltip.share">
+            <I18nTooltip
+              k="mindmate.tooltip.share"
+              placement="top"
+            >
               <ElButton
                 text
-                circle
+                class="action-btn-lg"
                 @click="emit('share', message.id)"
               >
-                <MindmateShareArrowIcon :size="15" />
+                <MindmateShareArrowIcon :size="17" />
               </ElButton>
             </I18nTooltip>
           </div>
 
           <!-- AI message action bar -->
           <MindmateMessageActionBar
-            v-if="message.role === 'assistant' && !message.isStreaming"
+            v-if="message.role === 'assistant' && !message.isStreaming && !selectMode"
             :class="{
               'action-bar-visible': isLastAssistant,
               'action-bar-hover': !isLastAssistant,
@@ -698,6 +709,7 @@ function handleMarkdownClick(event: MouseEvent) {
             :regenerate-disabled="Boolean(isLoading)"
             :show-word-template-export="showWordTemplateExport"
             :exporting-word-template="Boolean(exportingWordTemplate)"
+            :archiving-teaching-design="Boolean(archivingTeachingDesign)"
             :show-canvas-button="showCanvasButton"
             :opening-canvas="openingCanvas"
             :saving-to-library="Boolean(savingToLibrary)"
@@ -711,6 +723,7 @@ function handleMarkdownClick(event: MouseEvent) {
             @save-to-library="emit('saveToLibrary', message)"
             @delete="emit('delete', message.id)"
             @export-word-template="emit('exportWordTemplate', message)"
+            @archive-teaching-design="emit('archiveTeachingDesign', message)"
             @open-canvas="openInCanvas"
           />
         </template>
@@ -732,38 +745,51 @@ function handleMarkdownClick(event: MouseEvent) {
 .mm-dm-check {
   position: absolute;
   left: 0;
-  top: 8px;
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid #d6d3d1;
-  border-radius: 999px;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid #c4c0bb;
+  border-radius: 6px;
   background: #fff;
+  color: #fff;
+  line-height: 0;
   cursor: pointer;
+  appearance: none;
+}
+
+.mm-dm-check:hover {
+  border-color: #3b82f6;
 }
 
 .mm-dm-check.is-on {
-  border-color: #6d5efc;
-  background: #6d5efc;
-  box-shadow: inset 0 0 0 3px #fff;
+  border-color: #3b82f6;
+  background: #3b82f6;
+}
+
+.mm-dm-check:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
 }
 
 .message-wrapper.is-selecting {
   position: relative;
-  padding-left: 28px;
+  padding-left: 32px;
 }
 
 .message-wrapper.is-selected :deep(.mm-dm-bubble--own) {
-  outline: 2px solid #c4b5fd;
+  outline: 2px solid #93c5fd;
 }
 
 .mm-dm-avatar__emoji {
   font-size: 22px;
   line-height: 1;
-}
-
-.message-actions :deep(.el-button.is-circle) {
-  width: 32px;
-  height: 32px;
 }
 
 .mm-dm-body.is-own:has(.edit-input-wrapper) {
@@ -813,6 +839,16 @@ function handleMarkdownClick(event: MouseEvent) {
   --el-button-border-color: #6d5efc;
   --el-button-hover-bg-color: #5b4fe8;
   --el-button-hover-border-color: #5b4fe8;
+}
+
+:global(.dark) .mm-dm-check {
+  border-color: #57534e;
+  background: #1c1917;
+}
+
+:global(.dark) .mm-dm-check.is-on {
+  border-color: #3b82f6;
+  background: #3b82f6;
 }
 
 :global(.dark) .edit-input-wrapper {

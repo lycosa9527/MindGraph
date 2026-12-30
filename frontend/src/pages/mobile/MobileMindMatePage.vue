@@ -16,6 +16,7 @@ import { FolderPlus, Home, Menu, Plus, X } from '@lucide/vue'
 import I18nText from '@/components/common/I18nText.vue'
 import ShareExportModal from '@/components/panels/ShareExportModal.vue'
 import MindmateAgentAvatar from '@/components/panels/mindmate/MindmateAgentAvatar.vue'
+import MindmateDeleteSelectChrome from '@/components/panels/mindmate/MindmateDeleteSelectChrome.vue'
 import MindmateInput from '@/components/panels/mindmate/MindmateInput.vue'
 import MindmateMessages from '@/components/panels/mindmate/MindmateMessages.vue'
 import ChatHistory from '@/components/sidebar/ChatHistory.vue'
@@ -42,7 +43,8 @@ const authStore = useAuthStore()
 const mindMateStore = useMindMateStore()
 const { loadPhase: mindMateLoadPhase } = storeToRefs(mindMateStore)
 const teachingDesignExport = useTeachingDesignExportStore()
-const { exportingMessageId: exportingWordTemplateId } = storeToRefs(teachingDesignExport)
+const { exportingMessageId: exportingWordTemplateId, archivingMessageId } =
+  storeToRefs(teachingDesignExport)
 const voiceStore = useVoiceStore()
 
 const { displayName } = useMindMateBranding('md')
@@ -58,9 +60,10 @@ const mindMate = useMindMate({
     animateTitleChange(title, oldTitle)
   },
 })
-const { savingToLibraryId, saveSelectedClip, deleteReply } = useMindmateBubbleLibraryActions({
-  deleteAssistantTurn: mindMate.deleteAssistantTurn,
-})
+const { savingToLibraryId, saveSelectedClip, deleteSelectedTurns } =
+  useMindmateBubbleLibraryActions({
+    deleteAssistantTurns: mindMate.deleteAssistantTurns,
+  })
 
 const inputText = ref('')
 const editingMessageId = ref<string | null>(null)
@@ -69,7 +72,9 @@ const hoveredMessageId = ref<string | null>(null)
 const showHistoryDrawer = ref(false)
 const showShareModal = ref(false)
 const librarySelectMode = ref(false)
+const deleteSelectMode = ref(false)
 const selectedMessageIds = ref<string[]>([])
+const messageSelectMode = computed(() => librarySelectMode.value || deleteSelectMode.value)
 
 const isLoading = computed(
   () => mindMateStore.isGenerating || mindMate.isLoading.value || mindMate.isStreaming.value
@@ -159,6 +164,7 @@ function startNewConversation() {
   mindMate.startNewConversation()
   displayTitle.value = displayName.value
   librarySelectMode.value = false
+  deleteSelectMode.value = false
   selectedMessageIds.value = []
 }
 
@@ -168,6 +174,7 @@ function beginLibrarySelect(message: MindMateMessage): void {
     return
   }
   librarySelectMode.value = true
+  deleteSelectMode.value = false
   const pairIds = mindmateSharePairIds(mindMate.messages.value, message.id)
   const selected = new Set(selectedMessageIds.value)
   for (const id of pairIds) {
@@ -183,8 +190,30 @@ function toggleLibrarySelect(messageId: string): void {
   )
 }
 
+function beginDeleteSelect(messageId: string): void {
+  if (!deleteSelectMode.value) {
+    selectedMessageIds.value = []
+  }
+  deleteSelectMode.value = true
+  librarySelectMode.value = false
+  const pairIds = mindmateSharePairIds(mindMate.messages.value, messageId)
+  const selected = new Set(selectedMessageIds.value)
+  for (const id of pairIds) {
+    selected.add(id)
+  }
+  selectedMessageIds.value = [...selected]
+}
+
+async function confirmDeleteSelected(): Promise<void> {
+  const deleted = await deleteSelectedTurns(selectedMessageIds.value)
+  if (deleted) {
+    cancelLibrarySelect()
+  }
+}
+
 function cancelLibrarySelect(): void {
   librarySelectMode.value = false
+  deleteSelectMode.value = false
   selectedMessageIds.value = []
 }
 
@@ -264,7 +293,19 @@ function previousUserPrompt(messageId: string): string | undefined {
 }
 
 function exportWordTemplate(message: MindMateMessage) {
-  void teachingDesignExport.exportAssistantMessage(message, previousUserPrompt(message.id))
+  void teachingDesignExport.exportAssistantMessage(
+    message,
+    previousUserPrompt(message.id),
+    mindMateStore.currentConversationId
+  )
+}
+
+function archiveTeachingDesign(message: MindMateMessage) {
+  void teachingDesignExport.archiveAssistantMessage(
+    message,
+    previousUserPrompt(message.id),
+    mindMateStore.currentConversationId
+  )
 }
 
 async function handleFeedback(messageId: string, rating: FeedbackRating) {
@@ -429,6 +470,12 @@ onUnmounted(() => {
 
     <!-- Chat mode: scrolling messages + fixed input at bottom -->
     <template v-else>
+      <MindmateDeleteSelectChrome
+        v-if="deleteSelectMode"
+        :disabled="selectedMessageIds.length === 0"
+        @cancel="cancelLibrarySelect"
+        @confirm="confirmDeleteSelected"
+      />
       <MindmateMessages
         mode="fullpage"
         :messages="mindMate.messages.value"
@@ -444,8 +491,9 @@ onUnmounted(() => {
         :is-last-assistant-message="isLastAssistantMessage"
         :has-previous-user-message="hasPreviousUserMessage"
         :exporting-word-template-id="exportingWordTemplateId"
+        :archiving-teaching-design-id="archivingMessageId"
         :saving-to-library-id="savingToLibraryId"
-        :select-mode="librarySelectMode"
+        :select-mode="messageSelectMode"
         :selected-message-ids="selectedMessageIds"
         @edit="startEdit"
         @cancel-edit="cancelEdit"
@@ -455,9 +503,10 @@ onUnmounted(() => {
         @feedback="handleFeedback"
         @share="showShareModal = true"
         @export-word-template="exportWordTemplate"
+        @archive-teaching-design="archiveTeachingDesign"
         @toggle-select="toggleLibrarySelect"
         @save-to-library="beginLibrarySelect"
-        @delete="deleteReply"
+        @delete="beginDeleteSelect"
         @message-hover="hoveredMessageId = $event"
       />
 
@@ -493,7 +542,9 @@ onUnmounted(() => {
         </button>
       </div>
 
-      <div class="mobile-mm-input shrink-0">
+      <div
+        class="mobile-mm-input shrink-0"
+      >
         <MindmateInput
           v-model:input-text="inputText"
           mode="fullpage"

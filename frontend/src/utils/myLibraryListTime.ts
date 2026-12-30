@@ -1,5 +1,5 @@
 /**
- * Compact timestamps for the 我的成果库 list columns.
+ * Compact timestamps for the 我的作品库 list columns.
  * Chinese UI uses the month-day clock shown on the list; other locales follow Intl.
  */
 

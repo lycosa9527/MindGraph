@@ -53,6 +53,7 @@ import {
   isDiagramSourceKindLocked,
 } from '@/utils/diagramSourceKind'
 import { faceChatAudioCaptureActive, noteFaceChatPcm } from '@/utils/faceChatAudioCapture'
+import { faceChatPersonNamesMatch, nextFaceChatSpeakerId } from '@/utils/faceChatSpeakerMap'
 import {
   VOICE_NOTES_SPEECH_RMS_THRESHOLD,
   VOICE_NOTES_TARGET_SAMPLE_RATE,
@@ -70,8 +71,10 @@ import {
   collectSnapshotSpeakerIds,
   commitLiveTurns,
   defaultSpeakerSlot,
+  findTurnIndexByStartTime,
   mergeCaptureSnapshotTurns,
   mergeSpeakerSlots,
+  preserveAssignedSpeakerIds,
   remainingVoiceNotesDurationMs,
   resolveCustomSpeakerLabel,
   resolveSpeakerRemap,
@@ -154,6 +157,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
   const speakerIds = ref<number[]>(mergeSpeakerSlots([], []))
   const speakerNames = ref<Record<number, string>>({})
   const speakerRemaps = ref<Record<number, number>>({})
+  const turnSpeakerByStart = new Map<number, number>()
   let speakerContextId = ''
   let captureTurnOffset = 0
   const transcriptDirty = ref(false)
@@ -188,6 +192,19 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
 
   const transcriptText = computed(() =>
     transcriptFromTurns(turns.value, (speakerId) => labelForSpeakerId(speakerId))
+  )
+
+  const transcriptMarkdown = computed(() =>
+    serializeVoiceNotesMarkdown({
+      turns: turns.value,
+      speakerNames: speakerNames.value,
+      speakerIds: speakerIds.value,
+      speakerRemaps: speakerRemaps.value,
+      speakerContextId,
+      savedAt: lastSavedAt.value ?? Date.now(),
+      elapsedMs: elapsedMs.value,
+      labelForSpeakerId,
+    })
   )
 
   const hasActiveCapture = computed(() => recording.value || paused.value)
@@ -346,6 +363,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
     speakerIds.value = mergeSpeakerSlots([], restored.speakerIds)
     speakerRemaps.value = restored.speakerRemaps
     speakerContextId = restored.speakerContextId
+    turnSpeakerByStart.clear()
   }
 
   async function persistUnsavedCanvasDiagram(): Promise<string | null> {
@@ -535,6 +553,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
       speakerIds.value = mergeSpeakerSlots([], restored.speakerIds)
       speakerRemaps.value = restored.speakerRemaps
       speakerContextId = restored.speakerContextId
+      turnSpeakerByStart.clear()
       sessionTitle.value = title
       captureTurnOffset = restored.turns.length
       transcriptDirty.value = false
@@ -708,12 +727,16 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
       return
     }
     if (typ === 'snapshot') {
+      const parsed = preserveAssignedSpeakerIds(
+        turns.value.slice(captureTurnOffset),
+        turnsFromSnapshot(data.sentences)
+      )
       speakerIds.value = speakerIdsWithRemaps(
         speakerIds.value,
-        collectSnapshotSpeakerIds(data.sentences),
+        collectSnapshotSpeakerIds(parsed.map((turn) => ({ speaker_id: turn.speakerId }))),
         speakerRemaps.value
       )
-      const incoming = applySpeakerRemaps(turnsFromSnapshot(data.sentences), speakerRemaps.value)
+      const incoming = applyTurnSpeakerOverrides(applySpeakerRemaps(parsed, speakerRemaps.value))
       turns.value = mergeCaptureSnapshotTurns(turns.value.slice(0, captureTurnOffset), incoming)
       rememberSpeakerContext(data)
       if (turns.value.length > 0) markSpeechActivity()
@@ -1163,6 +1186,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
     speakerIds.value = mergeSpeakerSlots([], [])
     speakerNames.value = {}
     speakerRemaps.value = {}
+    turnSpeakerByStart.clear()
     speakerContextId = ''
     sessionTitle.value = ''
     captureTurnOffset = 0
@@ -1203,6 +1227,70 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
     delete nextNames[fromId]
     speakerNames.value = nextNames
     speakerIds.value = speakerIdsWithRemaps(speakerIds.value, [], nextRemaps)
+    transcriptDirty.value = true
+  }
+
+  function applyTurnSpeakerOverrides(nextTurns: VoiceNotesTurn[]): VoiceNotesTurn[] {
+    if (turnSpeakerByStart.size === 0) return nextTurns
+    return nextTurns.map((turn) => {
+      const speakerId = turnSpeakerByStart.get(turn.startTime)
+      if (typeof speakerId !== 'number') return turn
+      return speakerId === turn.speakerId ? turn : { ...turn, speakerId }
+    })
+  }
+
+  function speakerIdForDisplayName(name: string): number | null {
+    const target = name.trim()
+    if (!target) return null
+    for (const speakerId of speakerIds.value) {
+      const custom = speakerNames.value[speakerId] ?? ''
+      if (faceChatPersonNamesMatch(custom, target)) return speakerId
+    }
+    for (const turn of turns.value) {
+      if (turn.speakerId < 0) continue
+      const custom = speakerNames.value[turn.speakerId] ?? ''
+      if (faceChatPersonNamesMatch(custom, target)) return turn.speakerId
+    }
+    return null
+  }
+
+  function resolveTurnIndex(options?: { turnIndex?: number; startTime?: number }): number {
+    if (typeof options?.startTime === 'number') {
+      const byStart = findTurnIndexByStartTime(turns.value, options.startTime)
+      if (byStart >= 0) return byStart
+    }
+    return typeof options?.turnIndex === 'number' ? options.turnIndex : -1
+  }
+
+  function assignSpeakerName(
+    speakerId: number,
+    name: string,
+    options?: { turnIndex?: number; startTime?: number; replaceAll?: boolean }
+  ): void {
+    const nextName = name.trim()
+    if (!nextName || !Number.isInteger(speakerId) || speakerId < 0) return
+    const resolvedId = resolveSpeakerRemap(speakerId, speakerRemaps.value)
+    const replaceAll = options?.replaceAll !== false
+    const turnIndex = resolveTurnIndex(options)
+    if (replaceAll || turnIndex < 0) {
+      const hostId = speakerIdForDisplayName(nextName)
+      renameSpeaker(resolvedId, nextName)
+      if (hostId !== null && hostId !== resolvedId) mergeSpeakers(resolvedId, hostId)
+      turnSpeakerByStart.clear()
+      return
+    }
+    const current = turns.value[turnIndex]
+    if (!current) return
+    let targetId = speakerIdForDisplayName(nextName)
+    if (targetId === null) {
+      targetId = nextFaceChatSpeakerId(speakerIds.value, turns.value)
+      renameSpeaker(targetId, nextName)
+    }
+    turnSpeakerByStart.set(current.startTime, targetId)
+    const nextTurns = [...turns.value]
+    nextTurns[turnIndex] = { ...current, speakerId: targetId }
+    turns.value = coalesceConsecutiveSpeakerTurns(nextTurns)
+    speakerIds.value = mergeSpeakerSlots(speakerIds.value, [targetId])
     transcriptDirty.value = true
   }
 
@@ -1255,6 +1343,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
     error,
     lastStopReason,
     transcriptText,
+    transcriptMarkdown,
     hasActiveCapture,
     canEditTranscript,
     applyEditedTurn,
@@ -1267,6 +1356,7 @@ export const useVoiceNotesStore = defineStore('voiceNotes', () => {
     renameSpeaker,
     mergeSpeakers,
     resetSpeaker,
+    assignSpeakerName,
     enableAndOpen,
     enableAndShowModal,
     setTranscriptSink,

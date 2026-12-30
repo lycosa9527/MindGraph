@@ -151,7 +151,7 @@ const notify = useNotifications()
 const authStore = useAuthStore()
 const savedDiagramsStore = useSavedDiagramsStore()
 const teachingDesignExport = useTeachingDesignExportStore()
-const { exportingMessageId } = storeToRefs(teachingDesignExport)
+const { exportingMessageId, archivingMessageId } = storeToRefs(teachingDesignExport)
 const route = useRoute()
 const router = useRouter()
 
@@ -670,7 +670,7 @@ async function handleConvertToDocument(): Promise<void> {
 }
 
 function handleExportWordTemplate(): void {
-  if (props.showcase) {
+  if (props.showcase || !showWordTemplateExport.value) {
     return
   }
   void teachingDesignExport.exportAssistantMessage(
@@ -682,7 +682,26 @@ function handleExportWordTemplate(): void {
       replyKind: TEACHING_INSTRUCTION_KIND,
       exportWordTemplate: true,
     },
-    props.userPrompt
+    props.userPrompt,
+    props.sessionId
+  )
+}
+
+function handleArchiveTeachingDesign(): void {
+  if (props.showcase || !showWordTemplateExport.value) {
+    return
+  }
+  void teachingDesignExport.archiveAssistantMessage(
+    {
+      id: exportMessageId.value,
+      role: 'assistant',
+      content: props.message.content,
+      timestamp: Date.now(),
+      replyKind: TEACHING_INSTRUCTION_KIND,
+      exportWordTemplate: true,
+    },
+    props.userPrompt,
+    props.sessionId
   )
 }
 
@@ -924,6 +943,7 @@ async function openInCanvas(): Promise<void> {
         <MindmateSeminarSummaryCard
           v-if="summaryCard"
           :model="summaryCard"
+          :session-id="sessionId"
         />
         <MindmateSeminarDiagramCard
           v-else-if="sharedCanvasId && sessionId"
@@ -1000,6 +1020,7 @@ async function openInCanvas(): Promise<void> {
         :show-convert-to-document="showConvertToDocument"
         :converting-document="convertBusy"
         :exporting-word="exportingMessageId === exportMessageId"
+        :archiving-teaching-design="archivingMessageId === exportMessageId"
         :show-canvas="showCanvasEdit"
         :opening-canvas="openingCanvas"
         :highlight-state="highlightState"
@@ -1010,6 +1031,7 @@ async function openInCanvas(): Promise<void> {
         @highlight="pinHighlight"
         @multi="emit('multi')"
         @export-word="handleExportWordTemplate"
+        @archive-teaching-design="handleArchiveTeachingDesign"
         @convert-document="handleConvertToDocument"
         @open-canvas="openInCanvas"
       />

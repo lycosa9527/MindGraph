@@ -57,14 +57,16 @@ import {
 import { mindmateDifyUserIdFromSession } from '@/utils/mindmateDifyUserId'
 import { displayMindmateUserQueryForUi } from '@/utils/mindmateExtensionPageContext'
 import { hideMindmateTurn, withoutHiddenMindmateMessages } from '@/utils/mindmateHiddenMessages'
+import { stripHomeLibraryHandoff } from '@/utils/mindmateHomeLibraryHandoff'
+import { collectMindmatePairIds } from '@/utils/mindmateSharePairs'
 import {
   type MindmateStreamNoticeOptions,
   mindmateStreamNoticeKey,
 } from '@/utils/mindmateStreamErrorNotice'
 import {
   TEACHING_INSTRUCTION_KIND,
+  isTeachingDesignReply,
   isTeachingInstructionOutputs,
-  isTeachingInstructionReply,
 } from '@/utils/mindmateTeachingDesignFlag'
 
 import { eventBus } from '../core/useEventBus'
@@ -216,7 +218,7 @@ export function useMindMate(options: MindMateOptions = {}) {
       return
     }
     if (currentStreamingId.value) {
-      const finalContent = streamingBuffer.value
+      const finalContent = stripHomeLibraryHandoff(streamingBuffer.value)
       updateMessage(currentStreamingId.value, finalContent, false)
       queueMindmateDiagramPreviewPersist(finalContent)
     }
@@ -236,7 +238,7 @@ export function useMindMate(options: MindMateOptions = {}) {
       return
     }
     if (currentStreamingId.value) {
-      const finalContent = streamingBuffer.value
+      const finalContent = stripHomeLibraryHandoff(streamingBuffer.value)
       updateMessage(currentStreamingId.value, finalContent, false)
       queueMindmateDiagramPreviewPersist(finalContent)
     }
@@ -251,7 +253,7 @@ export function useMindMate(options: MindMateOptions = {}) {
     if (!isActiveStreamGeneration(generation)) {
       return
     }
-    const partial = streamingBuffer.value.trim()
+    const partial = stripHomeLibraryHandoff(streamingBuffer.value)
     if (currentStreamingId.value) {
       updateMessage(currentStreamingId.value, partial || errorMsg, false)
     } else {
@@ -435,7 +437,7 @@ export function useMindMate(options: MindMateOptions = {}) {
     const index = messages.value.findIndex((m) => m.id === id)
     if (index !== -1) {
       const current = messages.value[index]
-      const flagged = current.exportWordTemplate || isTeachingInstructionReply(content)
+      const flagged = current.exportWordTemplate || isTeachingDesignReply(content)
       // Replace the object to ensure Vue reactivity triggers properly
       messages.value[index] = {
         ...current,
@@ -751,7 +753,7 @@ export function useMindMate(options: MindMateOptions = {}) {
     streamGeneration += 1
 
     if (currentStreamingId.value) {
-      updateMessage(currentStreamingId.value, streamingBuffer.value, false)
+      updateMessage(currentStreamingId.value, stripHomeLibraryHandoff(streamingBuffer.value), false)
     }
 
     applyLoadPhase(mindMateLoadPhaseOnComplete())
@@ -790,28 +792,27 @@ export function useMindMate(options: MindMateOptions = {}) {
     sendMessage(userMessage, false, inputs)
   }
 
-  function deleteAssistantTurn(messageId: string): void {
-    const index = messages.value.findIndex((message) => message.id === messageId)
-    if (index < 0) {
+  function deleteAssistantTurns(messageIds: readonly string[]): void {
+    const localIds = collectMindmatePairIds(messages.value, messageIds)
+    if (localIds.length === 0) {
       return
     }
-    const assistant = messages.value[index]
-    if (assistant.role !== 'assistant') {
+    const hidden = new Set(localIds)
+    if (messages.value.some((message) => hidden.has(message.id) && message.isStreaming)) {
       return
     }
-    const localIds = [assistant.id]
-    for (let cursor = index - 1; cursor >= 0; cursor -= 1) {
-      if (messages.value[cursor].role === 'user') {
-        localIds.push(messages.value[cursor].id)
-        break
-      }
-    }
+    const difyMessageIds = messages.value
+      .filter((message) => hidden.has(message.id) && message.difyMessageId)
+      .map((message) => message.difyMessageId as string)
     hideMindmateTurn(conversationId.value, {
       localIds,
-      difyMessageId: assistant.difyMessageId,
+      difyMessageIds,
     })
-    const hidden = new Set(localIds)
     messages.value = messages.value.filter((message) => !hidden.has(message.id))
+  }
+
+  function deleteAssistantTurn(messageId: string): void {
+    deleteAssistantTurns([messageId])
   }
 
   async function submitFeedback(localMessageId: string, rating: FeedbackRating): Promise<boolean> {
@@ -871,9 +872,10 @@ export function useMindMate(options: MindMateOptions = {}) {
           beginAssistantStreaming()
 
           streamingBuffer.value += data.answer
+          const visibleChunk = stripHomeLibraryHandoff(streamingBuffer.value)
 
           if (currentStreamingId.value) {
-            updateMessage(currentStreamingId.value, streamingBuffer.value, true)
+            updateMessage(currentStreamingId.value, visibleChunk, true)
           }
 
           eventBus.emit('mindmate:message_chunk', { chunk: data.answer })
@@ -915,7 +917,7 @@ export function useMindMate(options: MindMateOptions = {}) {
       case 'message_end':
         activeTurnSettled = true
         if (currentStreamingId.value) {
-          const finalContent = streamingBuffer.value
+          const finalContent = stripHomeLibraryHandoff(streamingBuffer.value)
           // Capture the Dify message ID for feedback functionality
           updateMessage(currentStreamingId.value, finalContent, false, data.message_id)
           queueMindmateDiagramPreviewPersist(finalContent)
@@ -976,7 +978,11 @@ export function useMindMate(options: MindMateOptions = {}) {
           receivedAssistantText = true
           beginAssistantStreaming()
           streamingBuffer.value = data.answer
-          updateMessage(currentStreamingId.value, streamingBuffer.value, true)
+          updateMessage(
+            currentStreamingId.value,
+            stripHomeLibraryHandoff(streamingBuffer.value),
+            true
+          )
         }
         break
 
@@ -1484,6 +1490,7 @@ export function useMindMate(options: MindMateOptions = {}) {
     resetConversation,
     regenerateMessage,
     deleteAssistantTurn,
+    deleteAssistantTurns,
     stopGeneration,
     submitFeedback,
     openPanel,

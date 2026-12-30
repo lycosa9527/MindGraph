@@ -1,4 +1,4 @@
-"""WorkBuddy packing for 成果库 interactive pages."""
+"""WorkBuddy packing for 作品库 interactive pages."""
 
 from __future__ import annotations
 

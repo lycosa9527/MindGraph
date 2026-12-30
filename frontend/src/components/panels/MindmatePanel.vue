@@ -8,13 +8,12 @@ import { computed, defineAsyncComponent, nextTick, onScopeDispose, ref, watch } 
 
 import { storeToRefs } from 'pinia'
 
-import { ElButton, ElDialog, ElIcon } from 'element-plus'
+import { ElButton, ElDialog } from 'element-plus'
 
-import { Plus } from '@element-plus/icons-vue'
-
-import { FolderPlus, Share2, X } from '@lucide/vue'
+import { ArrowLeft, FolderPlus, Power, Share2, X } from '@lucide/vue'
 
 import I18nText from '@/components/common/I18nText.vue'
+import I18nTooltip from '@/components/common/I18nTooltip.vue'
 import MindmateSeminarMemberDialog from '@/components/mindmate/MindmateSeminarMemberDialog.vue'
 import MindmateSeminarRosterBar from '@/components/mindmate/MindmateSeminarRosterBar.vue'
 import MindmateSeminarShareDialog from '@/components/mindmate/MindmateSeminarShareDialog.vue'
@@ -62,6 +61,11 @@ import {
 import type { MindMateMessage } from '@/stores/mindmateActiveThread'
 import { authFetch } from '@/utils/api'
 import { copyMindmateAssistantMessage } from '@/utils/copyMindmateMessage'
+import {
+  clearLibraryWorkReturn,
+  libraryWorkReturnPending,
+  returnToMyLibrary,
+} from '@/utils/libraryWorkReturn'
 import {
   isMindmateBlockedDocUpload,
   isMindmateComposerUploadableFile,
@@ -115,10 +119,12 @@ import {
 import { canContinueSavedSeminar } from '@/utils/mindmateSeminarTranscript'
 import { mindmateSharePairIds, toggleMindmateSharePair } from '@/utils/mindmateSharePairs'
 
+import MindmateDeleteSelectChrome from './mindmate/MindmateDeleteSelectChrome.vue'
 import MindmateDiagramContextBar from './mindmate/MindmateDiagramContextBar.vue'
 import MindmateHeader from './mindmate/MindmateHeader.vue'
 import MindmateInput from './mindmate/MindmateInput.vue'
 import MindmateMessages from './mindmate/MindmateMessages.vue'
+import MindmateNewChatIcon from './mindmate/MindmateNewChatIcon.vue'
 
 const MindmateSeminarPanel = defineAsyncComponent(
   () => import('@/components/mindmate/MindmateSeminarPanel.vue')
@@ -173,6 +179,7 @@ const emit = defineEmits<{
 
 // Computed for mode checks
 const isFullpageMode = computed(() => props.mode === 'fullpage')
+const libraryReturnOpen = ref(libraryWorkReturnPending())
 
 const { t } = useLanguage()
 const notify = useNotifications()
@@ -181,7 +188,8 @@ const diagramStore = useDiagramStore()
 const mindMateStore = useMindMateStore()
 const { loadPhase: mindMateLoadPhase } = storeToRefs(mindMateStore)
 const teachingDesignExport = useTeachingDesignExportStore()
-const { exportingMessageId: exportingWordTemplateId } = storeToRefs(teachingDesignExport)
+const { exportingMessageId: exportingWordTemplateId, archivingMessageId } =
+  storeToRefs(teachingDesignExport)
 
 const homeMode = ref<'dialogue' | 'seminar'>('dialogue')
 const seminarDemoOpen = ref(false)
@@ -223,9 +231,10 @@ const mindMate = useMindMate({
     animateTitleChange(title, oldTitle)
   },
 })
-const { savingToLibraryId, saveSelectedClip, deleteReply } = useMindmateBubbleLibraryActions({
-  deleteAssistantTurn: mindMate.deleteAssistantTurn,
-})
+const { savingToLibraryId, saveSelectedClip, deleteSelectedTurns } =
+  useMindmateBubbleLibraryActions({
+    deleteAssistantTurns: mindMate.deleteAssistantTurns,
+  })
 
 // Local state
 const inputText = ref('')
@@ -236,8 +245,11 @@ const shareDialogOpen = ref(false)
 const fileDragActive = ref(false)
 const shareSelectMode = ref(false)
 const librarySelectMode = ref(false)
+const deleteSelectMode = ref(false)
 const selectedMessageIds = ref<string[]>([])
-const messageSelectMode = computed(() => shareSelectMode.value || librarySelectMode.value)
+const messageSelectMode = computed(
+  () => shareSelectMode.value || librarySelectMode.value || deleteSelectMode.value
+)
 const collabPanelRef = ref<MindmateSeminarPanelHandle | null>(null)
 const collabRoomCode = ref<string | null>(null)
 const collabRoomTitle = ref<string | null>(null)
@@ -369,16 +381,27 @@ const inConversation = computed(
 
 const isCollabChatroomMode = computed(() => Boolean(collabRoomCode.value))
 
+const seminarChromeOpen = computed(
+  () => isCollabChatroomMode.value || Boolean(savedSeminar.sessionId.value) || seminarDemoOpen.value
+)
+
+const showNewChatIcon = computed(() => !showWelcome.value || seminarChromeOpen.value)
+
+const showLibraryBack = computed(
+  () =>
+    libraryReturnOpen.value &&
+    isFullpageMode.value &&
+    (!showWelcome.value || seminarChromeOpen.value)
+)
+
 const showHomeModeSwitch = computed(
-  () => isFullpageMode.value && showWelcome.value && !isCollabChatroomMode.value
+  () => isFullpageMode.value && showWelcome.value && !seminarChromeOpen.value
 )
 
 /**
  * Welcome toolbar「加入教研会」— visible for 开启对话 and 群聊研讨 alike.
  */
-const showJoinSeminarButton = computed(
-  () => showWelcome.value && !isCollabChatroomMode.value && !seminarDemoOpen.value
-)
+const showJoinSeminarButton = computed(() => showWelcome.value && !seminarChromeOpen.value)
 
 const collabSessionTitle = computed(
   () => collabRoomTitle.value || mindMateStore.conversationTitle || t('mindmate.collabPill')
@@ -460,11 +483,17 @@ function handleCollabEnded(reason: 'expired' | 'host' | 'left' = 'left') {
 }
 
 const savedSeminarOwned = ref(false)
+const savedSeminarTitle = ref('')
+const savedSeminarVisibility = ref('organization')
+const savedSeminarCrossSchool = ref(false)
 
 watch(
   () => savedSeminar.sessionId.value,
   () => {
     savedSeminarOwned.value = false
+    savedSeminarTitle.value = ''
+    savedSeminarVisibility.value = 'organization'
+    savedSeminarCrossSchool.value = false
   }
 )
 
@@ -478,6 +507,22 @@ const showContinueSession = computed(() =>
 
 function onSavedSeminarOwnership(owned: boolean): void {
   savedSeminarOwned.value = owned
+}
+
+function onSavedSeminarMeta(payload: {
+  title: string
+  visibility?: string
+  crossSchool?: boolean
+}): void {
+  savedSeminarTitle.value = payload.title
+  if (payload.visibility === 'network' || payload.visibility === 'organization') {
+    savedSeminarVisibility.value = payload.visibility
+  }
+  if (typeof payload.crossSchool === 'boolean') {
+    savedSeminarCrossSchool.value = payload.crossSchool
+  } else if (payload.visibility === 'network') {
+    savedSeminarCrossSchool.value = true
+  }
 }
 
 function enterLiveSeminar(payload: {
@@ -758,6 +803,8 @@ async function startNewConversation() {
   }
   savedSeminar.clear()
   seminarDemoOpen.value = false
+  libraryReturnOpen.value = false
+  clearLibraryWorkReturn()
   // Keep 群聊研讨 selected when starting fresh from that mode.
   if (homeMode.value !== 'seminar') {
     homeMode.value = 'dialogue'
@@ -1325,6 +1372,7 @@ async function handleFeedback(messageId: string, rating: FeedbackRating) {
 function cancelShareSelect(): void {
   shareSelectMode.value = false
   librarySelectMode.value = false
+  deleteSelectMode.value = false
   selectedMessageIds.value = []
   shareDialogOpen.value = false
 }
@@ -1335,6 +1383,7 @@ function beginShareSelect(messageId: string): void {
   }
   shareSelectMode.value = true
   librarySelectMode.value = false
+  deleteSelectMode.value = false
   const pairIds = mindmateSharePairIds(mindMate.messages.value, messageId)
   const selected = new Set(selectedMessageIds.value)
   for (const id of pairIds) {
@@ -1353,6 +1402,7 @@ function beginLibrarySelect(message: MindMateMessage): void {
   }
   librarySelectMode.value = true
   shareSelectMode.value = false
+  deleteSelectMode.value = false
   const pairIds = mindmateSharePairIds(mindMate.messages.value, message.id)
   const selected = new Set(selectedMessageIds.value)
   for (const id of pairIds) {
@@ -1372,6 +1422,28 @@ async function saveSelectedLibraryClip(): Promise<void> {
   }
 }
 
+function beginDeleteSelect(messageId: string): void {
+  if (!deleteSelectMode.value) {
+    selectedMessageIds.value = []
+  }
+  deleteSelectMode.value = true
+  shareSelectMode.value = false
+  librarySelectMode.value = false
+  const pairIds = mindmateSharePairIds(mindMate.messages.value, messageId)
+  const selected = new Set(selectedMessageIds.value)
+  for (const id of pairIds) {
+    selected.add(id)
+  }
+  selectedMessageIds.value = [...selected]
+}
+
+async function confirmDeleteSelected(): Promise<void> {
+  const deleted = await deleteSelectedTurns(selectedMessageIds.value)
+  if (deleted) {
+    cancelShareSelect()
+  }
+}
+
 function toggleShareSelect(messageId: string): void {
   selectedMessageIds.value = toggleMindmateSharePair(
     selectedMessageIds.value,
@@ -1381,6 +1453,10 @@ function toggleShareSelect(messageId: string): void {
 
 function openSelectedShare(): void {
   if (selectedMessageIds.value.length === 0) {
+    return
+  }
+  if (shareLines.value.length === 0) {
+    notify.warningKey('panels.share.selectOne')
     return
   }
   shareDialogOpen.value = true
@@ -1398,13 +1474,7 @@ const shareLines = computed(() => {
       const raw =
         message.role === 'user' ? displayMindmateUserQueryForUi(message.content) : message.content
       const formatted = formatSeminarShareLine(raw, t)
-      const mindgraph = formatted.kind === 'diagram'
-      const authorName =
-        message.role === 'user'
-          ? selfName
-          : mindgraph
-            ? t('mindmate.composer.mindgraph')
-            : defaultMindMateTitle.value
+      const authorName = message.role === 'user' ? selfName : defaultMindMateTitle.value
       return {
         key: message.id,
         role: message.role === 'user' ? ('user' as const) : ('assistant' as const),
@@ -1412,6 +1482,7 @@ const shareLines = computed(() => {
         content: formatted.content,
         badge: formatted.badge,
         kind: formatted.kind,
+        libraryDiagramId: formatted.libraryDiagramId,
         createdAt: message.timestamp ? new Date(message.timestamp).toISOString() : '',
         highlighted: false,
       }
@@ -1434,7 +1505,19 @@ function previousUserPrompt(messageId: string): string | undefined {
 }
 
 function exportWordTemplate(message: MindMateMessage) {
-  void teachingDesignExport.exportAssistantMessage(message, previousUserPrompt(message.id))
+  void teachingDesignExport.exportAssistantMessage(
+    message,
+    previousUserPrompt(message.id),
+    mindMateStore.currentConversationId
+  )
+}
+
+function archiveTeachingDesign(message: MindMateMessage) {
+  void teachingDesignExport.archiveAssistantMessage(
+    message,
+    previousUserPrompt(message.id),
+    mindMateStore.currentConversationId
+  )
 }
 
 // Start editing message
@@ -1496,46 +1579,82 @@ function isLastAssistantMessage(messageId: string): boolean {
     :class="{
       'border-l border-gray-200 dark:border-gray-700 shadow-lg': !isFullpageMode,
       'panel-mode': !isFullpageMode,
-      'welcome-mode': showWelcome && !seminarDemoOpen,
+      'welcome-mode': showWelcome && !seminarChromeOpen,
     }"
   >
-    <!-- Full page: expand when sidebar hidden + left-aligned title + new chat -->
+    <!-- Full page: start chat + centered title + seminar actions -->
     <div
       v-if="isFullpageMode"
       class="mindmate-fullpage-toolbar flex items-center h-12 px-3 gap-2 border-b border-stone-200 dark:border-gray-700 bg-white dark:bg-gray-800 shrink-0"
       :class="{
-        'mindmate-fullpage-toolbar--welcome':
-          showWelcome && !isCollabChatroomMode && !seminarDemoOpen,
+        'mindmate-fullpage-toolbar--welcome': showWelcome && !seminarChromeOpen,
       }"
     >
+      <I18nTooltip
+        v-if="showLibraryBack"
+        k="canvas.topBar.back"
+        placement="bottom"
+      >
+        <button
+          type="button"
+          class="mindmate-toolbar-icon shrink-0"
+          :aria-label="t('canvas.topBar.back')"
+          @click="returnToMyLibrary"
+        >
+          <ArrowLeft :size="18" />
+        </button>
+      </I18nTooltip>
+      <I18nTooltip
+        v-if="showNewChatIcon"
+        k="mindmate.newChat"
+        placement="bottom"
+      >
+        <button
+          type="button"
+          class="mindmate-toolbar-icon mindmate-toolbar-new-chat shrink-0"
+          :disabled="!authStore.isAuthenticated"
+          :aria-label="t('mindmate.newChat')"
+          @click="startNewConversation"
+        >
+          <MindmateNewChatIcon :size="22" />
+        </button>
+      </I18nTooltip>
+      <div class="flex-1" />
       <MindmateSeminarBreadcrumb
         v-if="seminarDemoOpen"
-        class="flex-1 min-w-0 text-left"
+        class="mindmate-toolbar-title mindmate-toolbar-title--seminar"
         tone="toolbar"
+        appearance="topic"
         visibility="network"
         :session-title="SEMINAR_DEMO_TITLE"
       />
       <MindmateSeminarBreadcrumb
         v-else-if="isCollabChatroomMode"
-        class="flex-1 min-w-0 text-left"
+        class="mindmate-toolbar-title mindmate-toolbar-title--seminar"
         tone="toolbar"
+        appearance="topic"
         :visibility="collabVisibility"
         :session-title="collabSessionTitle"
         :can-rename="isSeminarHost"
         :renaming="renamingSeminar"
         @rename="renameCurrentSeminar"
       />
+      <MindmateSeminarBreadcrumb
+        v-else-if="savedSeminar.sessionId.value"
+        class="mindmate-toolbar-title mindmate-toolbar-title--seminar"
+        tone="toolbar"
+        appearance="topic"
+        :visibility="savedSeminarVisibility"
+        :cross-school="savedSeminarCrossSchool"
+        :session-title="savedSeminarTitle"
+      />
       <h1
         v-else-if="!showWelcome"
-        class="mindmate-toolbar-title flex-1 min-w-0 truncate text-left"
+        class="mindmate-toolbar-title"
         :class="{ 'typing-cursor': isTypingTitle }"
       >
         {{ displayTitle }}
       </h1>
-      <div
-        v-else
-        class="flex-1"
-      />
       <MindmateSeminarPanel
         v-if="!isCollabChatroomMode && !savedSeminar.sessionId.value && !seminarDemoOpen"
         ref="collabPanelRef"
@@ -1567,17 +1686,20 @@ function isLastAssistantMessage(messageId: string): boolean {
           @change-role="onSeminarMemberRoleChange"
           @remove-member="onSeminarMemberRemove"
         />
-        <button
+        <I18nTooltip
           v-if="isCollabChatroomMode && canStopCollabSession"
-          type="button"
-          class="mindmate-toolbar-text mindmate-toolbar-end shrink-0"
-          @click="endCollabSession"
+          k="mindmate.collabEndSeminar"
+          placement="bottom"
         >
-          <I18nText
-            k="mindmate.collabEndSeminar"
-            dense
-          />
-        </button>
+          <button
+            type="button"
+            class="mindmate-toolbar-icon mindmate-toolbar-end shrink-0"
+            :aria-label="t('mindmate.collabEndSeminar')"
+            @click="endCollabSession"
+          >
+            <Power :size="18" />
+          </button>
+        </I18nTooltip>
         <el-button
           v-if="showContinueSession"
           class="continue-session-btn shrink-0"
@@ -1622,17 +1744,6 @@ function isLastAssistantMessage(messageId: string): boolean {
             dense
           />
         </el-button>
-        <el-button
-          class="new-chat-btn shrink-0"
-          :disabled="!authStore.isAuthenticated"
-          @click="startNewConversation"
-        >
-          <ElIcon class="mr-1"><Plus /></ElIcon>
-          <I18nText
-            k="mindmate.newChat"
-            dense
-          />
-        </el-button>
       </div>
     </div>
     <MindmateHeader
@@ -1661,6 +1772,7 @@ function isLastAssistantMessage(messageId: string): boolean {
       class="flex-1 min-h-0 min-w-0"
       :session-id="savedSeminar.sessionId.value"
       @ownership="onSavedSeminarOwnership"
+      @meta="onSavedSeminarMeta"
       @live="onSavedSeminarLive"
     />
 
@@ -1709,6 +1821,12 @@ function isLastAssistantMessage(messageId: string): boolean {
         >
           <I18nText k="mindmate.input.dropHint" />
         </div>
+        <MindmateDeleteSelectChrome
+          v-if="deleteSelectMode"
+          :disabled="selectedMessageIds.length === 0"
+          @cancel="cancelShareSelect"
+          @confirm="confirmDeleteSelected"
+        />
         <MindmateMessages
           :mode="mode"
           :messages="mindMate.messages.value"
@@ -1728,6 +1846,7 @@ function isLastAssistantMessage(messageId: string): boolean {
           :is-last-assistant-message="isLastAssistantMessage"
           :has-previous-user-message="hasPreviousUserMessage"
           :exporting-word-template-id="exportingWordTemplateId"
+          :archiving-teaching-design-id="archivingMessageId"
           :saving-to-library-id="savingToLibraryId"
           @update:home-mode="homeMode = $event"
           @open-seminar-demo="openSeminarDemo"
@@ -1740,14 +1859,15 @@ function isLastAssistantMessage(messageId: string): boolean {
           @share="beginShareSelect"
           @toggle-select="toggleShareSelect"
           @export-word-template="exportWordTemplate"
+          @archive-teaching-design="archiveTeachingDesign"
           @save-to-library="beginLibrarySelect"
-          @delete="deleteReply"
+          @delete="beginDeleteSelect"
           @message-hover="hoveredMessageId = $event"
         />
 
         <div class="mindmate-input-section">
           <div
-            v-if="messageSelectMode"
+            v-if="messageSelectMode && !deleteSelectMode"
             class="mm-dm-select-bar"
           >
             <span
@@ -1879,15 +1999,38 @@ function isLastAssistantMessage(messageId: string): boolean {
 <style scoped>
 @import './mindmate/mindmate.css';
 
+.mindmate-fullpage-toolbar {
+  position: relative;
+}
+
 .mindmate-toolbar-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  max-width: calc(100% - 10rem);
+  margin: 0;
+  overflow: hidden;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
   color: #1c1917;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
 }
 
 .dark .mindmate-toolbar-title {
   color: #f9fafb;
+}
+
+.mindmate-toolbar-title--seminar {
+  display: flex;
+  justify-content: center;
+  pointer-events: auto;
+  font-weight: 600;
 }
 
 .mindmate-toolbar-icon,
@@ -1932,6 +2075,18 @@ function isLastAssistantMessage(messageId: string): boolean {
   background: #fef2f2;
 }
 
+.mindmate-toolbar-icon.mindmate-toolbar-end {
+  color: #78716c;
+  border-color: transparent;
+  background: transparent;
+}
+
+.mindmate-toolbar-icon.mindmate-toolbar-end:hover {
+  color: #dc2626;
+  border-color: transparent;
+  background: transparent;
+}
+
 .mindmate-toolbar-icon:disabled,
 .mindmate-toolbar-text:disabled {
   opacity: 0.45;
@@ -1958,6 +2113,55 @@ function isLastAssistantMessage(messageId: string): boolean {
   background: #7f1d1d;
 }
 
+.dark .mindmate-toolbar-icon.mindmate-toolbar-end {
+  color: #a8a29e;
+  border-color: transparent;
+  background: transparent;
+}
+
+.dark .mindmate-toolbar-icon.mindmate-toolbar-end:hover {
+  color: #f87171;
+  border-color: transparent;
+  background: transparent;
+}
+
+.mindmate-toolbar-icon.mindmate-toolbar-new-chat {
+  color: #6d5efc;
+  border-color: transparent;
+  background: transparent;
+  overflow: visible;
+}
+
+.mindmate-toolbar-icon.mindmate-toolbar-new-chat:hover {
+  color: #5b4eeb;
+  border-color: transparent;
+  background: #f5f3ff;
+}
+
+.dark .mindmate-toolbar-icon.mindmate-toolbar-new-chat {
+  color: #c4b5fd;
+  border-color: transparent;
+  background: transparent;
+}
+
+.dark .mindmate-toolbar-icon.mindmate-toolbar-new-chat:hover {
+  color: #ede9fe;
+  border-color: transparent;
+  background: #4c1d95;
+}
+
+.mindmate-toolbar-icon.mindmate-toolbar-new-chat:disabled:hover {
+  color: #6d5efc;
+  border-color: transparent;
+  background: transparent;
+}
+
+.dark .mindmate-toolbar-icon.mindmate-toolbar-new-chat:disabled:hover {
+  color: #c4b5fd;
+  border-color: transparent;
+  background: transparent;
+}
+
 .mindmate-panel.welcome-mode .mindmate-fullpage-toolbar--welcome {
   position: relative;
   z-index: 20;
@@ -1970,7 +2174,6 @@ function isLastAssistantMessage(messageId: string): boolean {
   z-index: 21;
 }
 
-.mindmate-panel.welcome-mode .new-chat-btn.el-button,
 .mindmate-panel.welcome-mode .continue-session-btn.el-button {
   --el-button-bg-color: #ede9fe;
   --el-button-border-color: #c4b5fd;
@@ -1992,7 +2195,6 @@ function isLastAssistantMessage(messageId: string): boolean {
   box-shadow: 0 1px 2px rgba(91, 33, 182, 0.08);
 }
 
-.new-chat-btn.el-button,
 .continue-session-btn.el-button {
   --el-button-bg-color: #ede9fe;
   --el-button-border-color: #c4b5fd;
@@ -2013,7 +2215,6 @@ function isLastAssistantMessage(messageId: string): boolean {
   box-shadow: 0 1px 2px rgba(91, 33, 182, 0.08);
 }
 
-.dark .new-chat-btn.el-button,
 .dark .continue-session-btn.el-button {
   --el-button-bg-color: #312e81;
   --el-button-border-color: #6366f1;
@@ -2026,7 +2227,6 @@ function isLastAssistantMessage(messageId: string): boolean {
   background: #312e81;
 }
 
-.dark .mindmate-panel.welcome-mode .new-chat-btn.el-button,
 .dark .mindmate-panel.welcome-mode .continue-session-btn.el-button {
   --el-button-bg-color: #312e81;
   --el-button-border-color: #6366f1;

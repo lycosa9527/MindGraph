@@ -58,6 +58,8 @@
   --mg-header-height: 56px;
   --mg-sidebar-width: 240px;
   --mg-sidebar-collapsed-width: 64px;
+  /* Occupied app-sidebar width. 0 when the sidebar is unmounted or the canvas is fullscreen. */
+  --mg-shell-inset-left: 0px;
   --mg-panel-width: 320px;
   --mg-toolbar-height: 48px;
 
@@ -108,6 +110,18 @@
   --mg-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
   --mg-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
   --mg-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+html:has(.app-sidebar:not(.app-sidebar--collapsed)) {
+  --mg-shell-inset-left: var(--mg-sidebar-width);
+}
+
+html:has(.app-sidebar.app-sidebar--collapsed) {
+  --mg-shell-inset-left: var(--mg-sidebar-collapsed-width);
+}
+
+html:has(.canvas-page:fullscreen) {
+  --mg-shell-inset-left: 0px;
 }
 
 /*

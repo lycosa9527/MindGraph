@@ -25,7 +25,10 @@ from services.features.mindmate_seminar.face_chat_files import (
     FACE_CHAT_KIND,
     face_chat_locked_file_id,
 )
-from services.features.mindmate_seminar.seminar_file_storage import put_seminar_bytes_sync
+from services.features.mindmate_seminar.seminar_file_storage import (
+    put_seminar_bytes_sync,
+    read_seminar_bytes_sync,
+)
 from services.features.workshop_chat.attachment_storage import build_logical_key
 from utils.db.session_open import system_rls_session
 
@@ -143,3 +146,31 @@ async def upsert_face_chat_audio(
         len(wav),
     )
     return saved
+
+
+async def read_face_chat_audio(session_id: str, parent_file_id: str) -> tuple[bytes, str]:
+    """WAV stored beside one face-chat transcript. Missing audio is file_missing."""
+    parent = parent_file_id.strip()
+    if not parent:
+        raise ValueError("file_missing")
+    async with system_rls_session() as db:
+        row = await db.get(MindmateSeminarBackgroundFile, parent)
+    if row is None or row.session_id != session_id or row.kind != FACE_CHAT_KIND:
+        raise ValueError("file_missing")
+    filename = face_chat_audio_filename(parent)
+    audio_id = await _audio_id(session_id, filename)
+    if not audio_id:
+        raise ValueError("file_missing")
+    async with system_rls_session() as db:
+        audio = await db.get(MindmateSeminarBackgroundFile, audio_id)
+        if audio is None or audio.session_id != session_id or audio.kind != FACE_CHAT_AUDIO_KIND:
+            raise ValueError("file_missing")
+        storage_key = audio.storage_key
+    data = await asyncio.to_thread(
+        read_seminar_bytes_sync,
+        storage_key,
+        max_bytes=FACE_CHAT_AUDIO_MAX_BYTES,
+    )
+    if not data:
+        raise ValueError("file_missing")
+    return data, filename

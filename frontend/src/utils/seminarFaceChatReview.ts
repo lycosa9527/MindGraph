@@ -6,12 +6,16 @@ import type { VoiceNotesTurn } from '@/utils/voiceNotesTranscript'
 
 export const FACE_CHAT_TEMPLATE_IDS = [
   'graphic',
+  'collab',
   'study',
   'report',
   'kickoff',
   'meddicc',
   'bant',
 ] as const
+
+/** Templates shown on the post-recording minutes card. */
+export const FACE_CHAT_PICKER_TEMPLATE_IDS = ['graphic', 'collab'] as const
 
 export type FaceChatTemplateId = (typeof FACE_CHAT_TEMPLATE_IDS)[number]
 
@@ -65,6 +69,16 @@ export type FaceChatVerbatimLine = {
 
 const DECISION = /确认|确定|敲定|决定|约定|明确/
 const TEMPLATE_TITLE_KEYS: Record<Exclude<FaceChatTemplateId, 'graphic'>, string[]> = {
+  collab: [
+    'mindmate.faceChat.section.basics',
+    'mindmate.faceChat.section.start',
+    'mindmate.faceChat.section.links',
+    'mindmate.faceChat.section.debate',
+    'mindmate.faceChat.section.consensus',
+    'mindmate.faceChat.section.landing',
+    'mindmate.faceChat.section.open',
+    'mindmate.faceChat.section.thread',
+  ],
   study: [
     'mindmate.faceChat.section.notes',
     'mindmate.faceChat.section.examples',
@@ -106,6 +120,12 @@ export function formatFaceChatStamp(startMs: number): string {
   const minutes = Math.floor((total % 3600) / 60)
   const seconds = total % 60
   return [hours, minutes, seconds].map((part) => String(part).padStart(2, '0')).join(':')
+}
+
+/** Live transcript clock: MM:SS under one hour, otherwise HH:MM:SS. */
+export function formatFaceChatLiveStamp(startMs: number): string {
+  const full = formatFaceChatStamp(startMs)
+  return full.startsWith('00:') ? full.slice(3) : full
 }
 
 function committedTurns(turns: VoiceNotesTurn[]): VoiceNotesTurn[] {
@@ -284,9 +304,9 @@ function asLines(value: unknown): string[] {
   if (!Array.isArray(value)) return []
   const lines: string[] = []
   for (const item of value) {
-    const text = asText(item, 240)
+    const text = asText(item, 360)
     if (text) lines.push(text)
-    if (lines.length >= 8) break
+    if (lines.length >= 12) break
   }
   return lines
 }
@@ -440,6 +460,19 @@ export function faceChatMinutesFromTemplateDraft(
 }
 
 const TIMELINE_STAMP = /^\d{2}:\d{2}:\d{2}$/
+const TIMELINE_STAMP_SHORT = /^\d{1,2}:\d{2}$/
+
+export function normalizeFaceChatTimelineStamp(raw: string): string {
+  const stamp = raw.trim()
+  if (TIMELINE_STAMP.test(stamp)) return stamp
+  if (TIMELINE_STAMP_SHORT.test(stamp)) {
+    const [minutes, seconds] = stamp.split(':')
+    return `00:${minutes.padStart(2, '0')}:${seconds}`
+  }
+  const loose = /^(\d{1,2}):(\d{2}):(\d{2})$/.exec(stamp)
+  if (!loose) return ''
+  return `${loose[1].padStart(2, '0')}:${loose[2]}:${loose[3]}`
+}
 
 /** Written timeline cards. Null keeps the local grouping of raw lines. */
 export function faceChatTimelineFromDraft(raw: string): FaceChatTimelineCard[] | null {
@@ -450,14 +483,28 @@ export function faceChatTimelineFromDraft(raw: string): FaceChatTimelineCard[] |
   for (const item of cards) {
     const record = asRecord(item)
     if (!record) continue
-    const stamp = asText(record.stamp, 8)
+    const stamp = normalizeFaceChatTimelineStamp(asText(record.stamp, 12))
     const title = asText(record.title, 80)
     const body = asText(record.body, 600)
-    if (!TIMELINE_STAMP.test(stamp) || !title) continue
+    if (!stamp || !title) continue
     parsed.push({ stamp, title, body })
     if (parsed.length >= 8) break
   }
   return parsed.length ? parsed : null
+}
+
+export function repairFaceChatTimelineStamps(
+  cards: FaceChatTimelineCard[],
+  turns: VoiceNotesTurn[]
+): FaceChatTimelineCard[] {
+  if (!cards.length) return cards
+  if (cards.some((card) => card.stamp !== '00:00:00')) return cards
+  const local = faceChatTimeline(turns)
+  if (!local.some((card) => card.stamp !== '00:00:00')) return cards
+  return cards.map((card, index) => ({
+    ...card,
+    stamp: local[Math.min(index, local.length - 1)]?.stamp ?? card.stamp,
+  }))
 }
 
 /** Translated lines in transcript order. A different count keeps the spoken text. */

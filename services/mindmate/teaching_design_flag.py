@@ -24,6 +24,29 @@ BRACKET_STRIP_RE = re.compile(
     re.IGNORECASE,
 )
 _TRUTHY_STRINGS = frozenset({"1", "true", "yes", "on", REPLY_KIND_TEACHING_INSTRUCTION})
+_IDENTITY_LABEL_RE = re.compile(r"(?:课例名称|课题名称|课程名称)\s*[：:]")
+_HEADING_MARK_RE = re.compile(r"^#{1,6}\s+")
+_BOLD_LINE_RE = re.compile(r"^\*\*(.+)\*\*$")
+_OUTLINE_PREFIX_RE = re.compile(r"^(?:[0-9]{1,2}|[一二三四五六七八九十]+)[、.．)）]\s*")
+_CORE_SECTIONS = frozenset(
+    {
+        "教学内容分析",
+        "学习者分析",
+        "学情分析",
+        "教材分析",
+        "学习目标及重难点",
+        "学习目标",
+        "教学目标",
+        "教学重难点",
+        "学习活动设计",
+        "教学过程",
+        "思维训练点",
+        "课例结构",
+        "板书设计",
+        "作业与拓展学习设计",
+        "作业与拓展",
+    }
+)
 
 
 def strip_reply_kind_markers(text: str) -> str:
@@ -55,6 +78,36 @@ def parse_reply_kind_from_text(text: str) -> str | None:
 def is_teaching_instruction_text(text: str) -> bool:
     """True when assistant markdown carries the teaching-instruction marker."""
     return parse_reply_kind_from_text(text) == REPLY_KIND_TEACHING_INSTRUCTION
+
+
+def _section_label(line: str) -> str:
+    """Normalize one markdown line into a teaching-design section label."""
+    label = (line or "").strip()
+    label = _HEADING_MARK_RE.sub("", label)
+    bold = _BOLD_LINE_RE.match(label)
+    if bold:
+        label = bold.group(1).strip()
+    label = _OUTLINE_PREFIX_RE.sub("", label)
+    return label.split("：", 1)[0].split(":", 1)[0].strip()
+
+
+def is_teaching_design_document(text: str) -> bool:
+    """True when the reply is a complete teaching-design document."""
+    body = strip_reply_kind_markers(text)
+    if not body:
+        return False
+    labels = [_section_label(line) for line in body.splitlines()]
+    labels = [label for label in labels if label]
+    has_identity = "基本信息" in labels or bool(_IDENTITY_LABEL_RE.search(body))
+    if not has_identity:
+        return False
+    core_hits = {label for label in labels if label in _CORE_SECTIONS}
+    return len(core_hits) >= 2
+
+
+def is_teaching_design_reply(text: str) -> bool:
+    """True when a marked reply is a complete teaching-design document."""
+    return is_teaching_instruction_text(text) and is_teaching_design_document(text)
 
 
 _TEACHING_MARKER = f"<!-- mg-reply-kind:{REPLY_KIND_TEACHING_INSTRUCTION} -->"
@@ -96,6 +149,8 @@ def parse_reply_kind_from_outputs(outputs: Any) -> str | None:
 
 def teaching_instruction_from_request(reply_kind: str | None, markdown: str) -> bool:
     """True when the export API may turn this teaching-instruction reply into Word."""
+    if not is_teaching_design_document(markdown):
+        return False
     if _normalized_kind(reply_kind) == REPLY_KIND_TEACHING_INSTRUCTION:
         return True
     return is_teaching_instruction_text(markdown)

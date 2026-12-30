@@ -654,7 +654,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Teorema ya Sine',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'Khosaine(α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'Saene(α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Enkele e e gabedi',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+...+n',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Kgweditharo ya go falola dipalo',

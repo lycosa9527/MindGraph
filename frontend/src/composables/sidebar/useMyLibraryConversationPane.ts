@@ -5,13 +5,17 @@ import { computed, nextTick, ref, watch } from 'vue'
 
 import { ElMessageBox } from 'element-plus'
 
+import { useQueryClient } from '@tanstack/vue-query'
+
 import { useLanguage, useNotifications } from '@/composables'
 import { useConversations, usePinnedConversations } from '@/composables/queries'
+import { difyKeys } from '@/composables/queries/difyKeys'
 import {
   useDeleteConversation,
   usePinConversation,
   useRenameConversation,
 } from '@/composables/queries/useDifyMutations'
+import { removeLibraryConversation } from '@/composables/queries/useLibraryConversationQueries'
 import {
   useCreateMindmateFolder,
   useDeleteMindmateFolder,
@@ -20,6 +24,10 @@ import {
   useRenameMindmateFolder,
   useUpdateMindmateFolderStyle,
 } from '@/composables/queries/useMindmateFolderQueries'
+import {
+  patchMyLibraryViewState,
+  readMyLibraryViewState,
+} from '@/composables/sidebar/myLibraryViewState'
 import { matchesSearchQuery } from '@/composables/sidebar/myResourceLibrary'
 import { promptLibraryName } from '@/composables/sidebar/promptLibraryName'
 import { useLibraryConversationMembership } from '@/composables/sidebar/useLibraryConversationMembership'
@@ -70,8 +78,9 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
   const { mutateAsync: updateFolderStyle } = useUpdateMindmateFolderStyle()
   const { mutateAsync: deleteFolder } = useDeleteMindmateFolder()
   const { mutateAsync: moveConversation } = useMoveMindmateConversation()
+  const queryClient = useQueryClient()
 
-  const enteredFolderId = ref<string | null>(null)
+  const enteredFolderId = ref<string | null>(readMyLibraryViewState().conversationFolderId)
   const createDialogOpen = ref(false)
   const styleDialogOpen = ref(false)
   const styleFolderId = ref<string | null>(null)
@@ -130,6 +139,10 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
     if (enteredFolderId.value && !folder) {
       enteredFolderId.value = null
     }
+  })
+
+  watch(enteredFolderId, (folderId) => {
+    patchMyLibraryViewState({ conversationFolderId: folderId })
   })
 
   function bindNameInput(el: unknown): void {
@@ -409,6 +422,23 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
     )
   }
 
+  async function removeChatFromLibrary(conversation: LibraryConversation): Promise<void> {
+    try {
+      await removeLibraryConversation(conversation.id)
+      await queryClient.invalidateQueries({ queryKey: difyKeys.libraryConversations() })
+      if (conversation.folder_id) {
+        try {
+          await moveConversation({ conversationId: conversation.id, folderId: null })
+        } catch {
+          // Membership already dropped; a leftover folder assignment stays hidden.
+        }
+      }
+      notify.successKey('sidebar.recent.removedFromLibrary')
+    } catch {
+      notify.errorKey('sidebar.recent.removeFromLibraryFailed')
+    }
+  }
+
   function onCardCommand(conversation: LibraryConversation, command: string): void {
     if (command === 'pin') {
       pinConversation(
@@ -423,6 +453,10 @@ export function useMyLibraryConversationPane(searchQuery: () => string) {
     }
     if (command === 'rename') {
       void renameChat(conversation)
+      return
+    }
+    if (command === 'remove-library') {
+      void removeChatFromLibrary(conversation)
       return
     }
     if (command === 'delete') {

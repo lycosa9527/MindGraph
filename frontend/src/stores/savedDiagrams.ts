@@ -603,6 +603,34 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
     }
   }
 
+  async function removeDiagramFromLibrary(diagramId: string): Promise<boolean> {
+    if (!authStore.isAuthenticated) return false
+    const entry = diagrams.value.find((d) => d.id === diagramId)
+    if (entry?.share_role === 'recipient') {
+      return false
+    }
+    try {
+      const response = await authFetch(`/api/diagrams/${diagramId}/library`, {
+        method: 'DELETE',
+      })
+      if (!response.ok) {
+        if (response.status === 401) {
+          authStore.handleTokenExpired('您的登录已过期，请重新登录')
+        }
+        return false
+      }
+      if (entry) {
+        entry.library_saved_at = null
+        entry.folder_id = null
+        applyFolderCounts()
+      }
+      return true
+    } catch (e) {
+      console.error('[SavedDiagrams] Remove from library error:', e)
+      return false
+    }
+  }
+
   async function moveDiagramToFolder(diagramId: string, folderId: string | null): Promise<boolean> {
     if (!authStore.isAuthenticated) return false
     const entry = diagrams.value.find((d) => d.id === diagramId)
@@ -1382,6 +1410,7 @@ export const useSavedDiagramsStore = defineStore('savedDiagrams', () => {
     updateFolderStyle,
     deleteFolder,
     saveDiagramToLibrary,
+    removeDiagramFromLibrary,
     moveDiagramToFolder,
     stopDiagramOnlineCollab,
     getDiagram,

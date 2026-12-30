@@ -7,41 +7,52 @@ import { computed, ref, watch } from 'vue'
 
 import { storeToRefs } from 'pinia'
 
-import { ElButton, ElDropdown, ElDropdownMenu, ElIcon } from 'element-plus'
+import { ElButton } from 'element-plus'
 
-import { DocumentCopy, Menu } from '@element-plus/icons-vue'
-
-import { ArrowLeft, Copy, Mic, Pause, Square } from '@lucide/vue'
+import { ArrowLeft, Copy, Mic, Minus, Pause, Square, X } from '@lucide/vue'
 
 import AiBusyGenerateButton from '@/components/canvas/AiBusyGenerateButton.vue'
 import AiGenerateGlassHero from '@/components/canvas/AiGenerateGlassHero.vue'
 import '@/components/canvas/aiGenerateGlass.css'
 import I18nText from '@/components/common/I18nText.vue'
-import MindmateSeminarFaceChatReview from '@/components/mindmate/MindmateSeminarFaceChatReview.vue'
+import MindmateSeminarFaceChatHistoryMenu from '@/components/mindmate/MindmateSeminarFaceChatHistoryMenu.vue'
+import MindmateSeminarFaceChatLiveCard from '@/components/mindmate/MindmateSeminarFaceChatLiveCard.vue'
+import MindmateSeminarFaceChatMinutesStudio from '@/components/mindmate/MindmateSeminarFaceChatMinutesStudio.vue'
+import MindmateSeminarFaceChatReady from '@/components/mindmate/MindmateSeminarFaceChatReady.vue'
 import VoiceNotesSpeakerEditor from '@/components/voiceNotes/VoiceNotesSpeakerEditor.vue'
 import VoiceNotesTranscriptPane from '@/components/voiceNotes/VoiceNotesTranscriptPane.vue'
 import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
+import { seminarFaceChatStarting } from '@/composables/mindmate/seminarFaceChatDock'
 import { useVoiceNotesSessionChrome } from '@/composables/voiceNotes/useVoiceNotesSessionChrome'
 import type { LocaleCode } from '@/i18n/locales'
 import { intlLocaleForUiCode } from '@/i18n/locales'
 import { useVoiceNotesStore } from '@/stores/voiceNotes'
 import '@/styles/swissGlassControls.css'
-import { beijingCalendarDaysBetween, formatInBeijing } from '@/utils/beijingClock'
+import { beijingCalendarDaysBetween, formatInBeijing, parseApiInstant } from '@/utils/beijingClock'
+import { resolveFaceChatRecorderView } from '@/utils/faceChatRecorderView'
+import type { SeminarSummaryCardModel } from '@/utils/mindmateSeminarCards'
 import {
   type SeminarFaceChatSessionItem,
   listSeminarFaceChatSessions,
+  readSeminarFaceChatAudio,
   readSeminarFaceChatText,
 } from '@/utils/mindmateSeminarFolder'
+import { faceChatTranscriptDocument } from '@/utils/seminarFaceChatDocument'
 import { parseVoiceNotesMarkdown } from '@/utils/voiceNotesMarkdown'
 import type { VoiceNotesTurn } from '@/utils/voiceNotesTranscript'
 
 const props = defineProps<{
   visible: boolean
   sessionId: string
+  topic: string
+  startedAt: string
   ready: boolean
   generating: boolean
   persisting: boolean
+  draft: SeminarSummaryCardModel | null
+  playbackWav: Blob | null
+  fileId: string
 }>()
 
 const emit = defineEmits<{
@@ -49,6 +60,9 @@ const emit = defineEmits<{
   start: []
   requestClose: [done: (cancel?: boolean) => void]
   generate: []
+  cancelGenerate: []
+  sendMinutes: []
+  shareMinutes: [fileId: string]
 }>()
 
 const { t, currentLanguage } = useLanguage()
@@ -76,7 +90,33 @@ const reviewNames = ref<Record<number, string>>({})
 const historyLoading = ref(false)
 const historyItems = ref<SeminarFaceChatSessionItem[]>([])
 const historyFileId = ref('')
+const historyWav = ref<Blob | null>(null)
+const historyStartedAt = ref('')
+const historyElapsedMs = ref(0)
 const reviewSource = ref<'stop' | 'history' | null>(null)
+const recorderView = computed(() =>
+  resolveFaceChatRecorderView({
+    reviewOpen: reviewTurns.value !== null,
+    recording: voiceNotes.recording,
+    paused: voiceNotes.paused,
+    stopping: voiceNotes.stopping,
+    connecting: voiceNotes.connecting,
+    starting: seminarFaceChatStarting.value,
+    hasTranscript: voiceNotes.transcriptText.trim().length > 0,
+  })
+)
+const showReady = computed(() => recorderView.value === 'ready')
+const showLive = computed(() => recorderView.value === 'live')
+const showReview = computed(() => recorderView.value === 'review')
+
+watch(showReview, (open) => {
+  if (!open || reviewTurns.value) return
+  const turns = voiceNotes.turns.filter((turn) => turn.text.trim() && !turn.live)
+  if (!turns.length) return
+  reviewTurns.value = turns.map((turn) => ({ ...turn }))
+  reviewNames.value = { ...voiceNotes.speakerNames }
+  reviewSource.value = reviewSource.value ?? 'stop'
+})
 
 watch(
   () => voiceNotes.stopping,
@@ -88,6 +128,8 @@ watch(
     reviewNames.value = { ...voiceNotes.speakerNames }
     reviewSource.value = 'stop'
     historyFileId.value = ''
+    historyStartedAt.value = ''
+    historyElapsedMs.value = 0
   }
 )
 
@@ -97,8 +139,18 @@ function labelForReview(speakerId: number): string {
   return voiceNotes.labelForSpeakerId(speakerId)
 }
 
+function onStudioRenameSpeaker(speakerId: number, name: string): void {
+  const next = name.trim()
+  if (!next) return
+  reviewNames.value = { ...reviewNames.value, [speakerId]: next }
+  if (reviewSource.value === 'stop') voiceNotes.renameSpeaker(speakerId, next)
+}
+
 function onStart(): void {
   if (!props.ready) return
+  reviewTurns.value = null
+  reviewNames.value = {}
+  reviewSource.value = null
   emit('start')
 }
 
@@ -110,6 +162,18 @@ watch(
     reviewNames.value = {}
     reviewSource.value = null
     historyFileId.value = ''
+    historyWav.value = null
+    historyStartedAt.value = ''
+    historyElapsedMs.value = 0
+  }
+)
+
+watch(
+  () => voiceNotes.recording || voiceNotes.paused || voiceNotes.connecting || voiceNotes.stopping,
+  (capturing) => {
+    if (!capturing) return
+    reviewTurns.value = null
+    reviewSource.value = null
   }
 )
 
@@ -135,11 +199,22 @@ function goBack(): void {
   reviewNames.value = {}
   reviewSource.value = null
   historyFileId.value = ''
+  historyWav.value = null
+  historyStartedAt.value = ''
+  historyElapsedMs.value = 0
+}
+
+function onStudioBack(): void {
+  if (reviewSource.value === 'history') {
+    goBack()
+    return
+  }
+  onBeforeClose(() => {})
 }
 
 function historyDate(iso: string): string {
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return ''
+  const date = parseApiInstant(iso)
+  if (!date) return ''
   const diffDays = beijingCalendarDaysBetween(date, new Date())
   if (diffDays === 0) return t('common.date.today')
   if (diffDays === 1) return t('common.date.yesterday')
@@ -168,7 +243,7 @@ async function openHistoryItem(item: SeminarFaceChatSessionItem): Promise<void> 
   try {
     const markdown = await readSeminarFaceChatText(props.sessionId, item.id)
     const parsed = parseVoiceNotesMarkdown(
-      markdown,
+      faceChatTranscriptDocument(markdown),
       t('auth.voiceNotes.speakerLabel', { n: '{n}' })
     )
     reviewTurns.value = parsed.turns
@@ -177,6 +252,13 @@ async function openHistoryItem(item: SeminarFaceChatSessionItem): Promise<void> 
     )
     reviewSource.value = 'history'
     historyFileId.value = item.id
+    historyStartedAt.value = item.createdAt
+    historyElapsedMs.value = parsed.elapsedMs
+    try {
+      historyWav.value = await readSeminarFaceChatAudio(props.sessionId, item.id)
+    } catch {
+      historyWav.value = null
+    }
   } catch {
     notify.warningKey('mindmate.faceChat.historyFailed')
   }
@@ -184,6 +266,10 @@ async function openHistoryItem(item: SeminarFaceChatSessionItem): Promise<void> 
 
 function historyLabel(item: SeminarFaceChatSessionItem): string {
   return item.filename.replace(/\.md$/i, '')
+}
+
+function historyItemDate(item: SeminarFaceChatSessionItem): string {
+  return historyDate(item.createdAt)
 }
 
 async function onCopy(): Promise<void> {
@@ -210,16 +296,68 @@ async function onCopy(): Promise<void> {
 <template>
   <el-dialog
     :model-value="visible"
-    width="min(640px, 94vw)"
+    :width="showLive ? 'min(760px, 94vw)' : showReview ? 'min(1180px, 96vw)' : 'min(640px, 94vw)'"
     top="8vh"
     append-to-body
     :close-on-click-modal="false"
+    :trap-focus="false"
     :show-close="false"
-    class="mm-face-recorder-dialog ai-gen-shell ai-gen-shell--voice"
+    :class="[
+      'mm-face-recorder-dialog',
+      'ai-gen-shell',
+      'ai-gen-shell--voice',
+      { 'is-ready': showReady, 'is-live': showLive, 'is-review': showReview },
+    ]"
     :before-close="onBeforeClose"
   >
     <template #header>
+      <div
+        v-if="showReady"
+        class="mm-face-ready-bar"
+      >
+        <MindmateSeminarFaceChatHistoryMenu
+          ready
+          :loading="historyLoading"
+          :items="historyItems"
+          :active-id="historyFileId"
+          :label-for="historyLabel"
+          :date-for="historyItemDate"
+          @visible="onHistoryVisible"
+          @open="openHistoryItem"
+        />
+        <div class="mm-face-ready-bar__actions">
+          <button
+            type="button"
+            class="mm-face-ready-bar__btn"
+            :aria-label="t('mindmate.faceChat.minimize')"
+            :title="t('mindmate.faceChat.minimize')"
+            @click="emit('minimize')"
+          >
+            <Minus
+              :size="16"
+              :stroke-width="2"
+            />
+          </button>
+          <button
+            type="button"
+            class="mm-face-ready-bar__btn"
+            :aria-label="t('common.close')"
+            :title="t('common.close')"
+            @click="onBeforeClose(() => {})"
+          >
+            <X
+              :size="16"
+              :stroke-width="2"
+            />
+          </button>
+        </div>
+      </div>
+      <div
+        v-else-if="showLive || showReview"
+        class="mm-face-live-header-spacer"
+      />
       <AiGenerateGlassHero
+        v-else
         show-minimize
         :icon="Mic"
         :minimize-label="t('mindmate.faceChat.minimize')"
@@ -231,76 +369,21 @@ async function onCopy(): Promise<void> {
         @close="onBeforeClose(() => {})"
       >
         <template #leading>
-          <ElDropdown
-            trigger="click"
-            placement="bottom-end"
-            :hide-on-click="false"
-            teleported
-            popper-class="mindmate-history-dropdown-popper"
-            @visible-change="onHistoryVisible"
-          >
-            <ElButton
-              text
-              circle
-              size="small"
-              class="history-dropdown-trigger"
-              :aria-label="t('mindmate.faceChat.history')"
-              :title="t('mindmate.faceChat.history')"
-            >
-              <ElIcon><Menu /></ElIcon>
-            </ElButton>
-            <template #dropdown>
-              <ElDropdownMenu class="history-dropdown-menu">
-                <div class="history-dropdown-content">
-                  <div
-                    v-if="historyLoading"
-                    class="history-dropdown-loading"
-                  >
-                    <div
-                      class="animate-spin w-5 h-5 border-2 border-primary-500 border-t-transparent rounded-full"
-                    />
-                    <span class="text-xs text-gray-500"><I18nText k="common.loading" /></span>
-                  </div>
-                  <div
-                    v-else-if="!historyItems.length"
-                    class="history-dropdown-empty"
-                  >
-                    <ElIcon class="text-2xl text-gray-300"><DocumentCopy /></ElIcon>
-                    <p class="text-xs text-gray-500">
-                      <I18nText k="mindmate.faceChat.historyEmpty" />
-                    </p>
-                  </div>
-                  <div
-                    v-else
-                    class="history-dropdown-list"
-                  >
-                    <div
-                      v-for="item in historyItems"
-                      :key="item.id"
-                      class="history-dropdown-item"
-                      :class="{ 'is-active': historyFileId === item.id }"
-                      @click="openHistoryItem(item)"
-                    >
-                      <div class="history-item-content">
-                        <p class="history-item-title">
-                          <span class="history-item-title-text">{{ historyLabel(item) }}</span>
-                        </p>
-                        <p
-                          v-if="historyDate(item.createdAt)"
-                          class="history-item-date"
-                        >
-                          {{ historyDate(item.createdAt) }}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </ElDropdownMenu>
-            </template>
-          </ElDropdown>
+          <MindmateSeminarFaceChatHistoryMenu
+            :loading="historyLoading"
+            :items="historyItems"
+            :active-id="historyFileId"
+            :label-for="historyLabel"
+            :date-for="historyItemDate"
+            @visible="onHistoryVisible"
+            @open="openHistoryItem"
+          />
         </template>
       </AiGenerateGlassHero>
-      <div class="vn-swiss__note vn-swiss__note--glass">
+      <div
+        v-if="!showReady && !showLive"
+        class="vn-swiss__note vn-swiss__note--glass"
+      >
         <span
           class="vn-swiss__status"
           :class="{
@@ -315,7 +398,47 @@ async function onCopy(): Promise<void> {
       </div>
     </template>
 
-    <div class="vn-swiss__stack">
+    <MindmateSeminarFaceChatReady
+      v-if="showReady"
+      :start-disabled="!ready"
+      @start="onStart"
+    />
+    <MindmateSeminarFaceChatMinutesStudio
+      v-else-if="showReview && reviewTurns"
+      :turns="reviewTurns"
+      :session-id="sessionId"
+      :file-id="historyFileId || fileId"
+      :topic="topic"
+      :started-at="reviewSource === 'history' ? historyStartedAt : startedAt"
+      :elapsed-ms="reviewSource === 'history' ? historyElapsedMs : elapsedMs"
+      :generating="generating"
+      :draft="draft"
+      :playback-wav="reviewSource === 'history' ? historyWav : playbackWav"
+      :label-for-speaker-id="labelForReview"
+      @back="onStudioBack"
+      @generate="emit('generate')"
+      @cancel="emit('cancelGenerate')"
+      @send="emit('sendMinutes')"
+      @share="emit('shareMinutes', historyFileId || fileId)"
+      @close="onBeforeClose(() => {})"
+      @rename-speaker="onStudioRenameSpeaker"
+    />
+    <MindmateSeminarFaceChatLiveCard
+      v-else-if="showLive"
+      :history-loading="historyLoading"
+      :history-items="historyItems"
+      :history-file-id="historyFileId"
+      :history-label="historyLabel"
+      :history-date="historyItemDate"
+      @minimize="emit('minimize')"
+      @close="onBeforeClose(() => {})"
+      @history-visible="onHistoryVisible"
+      @history-open="openHistoryItem"
+    />
+    <div
+      v-else
+      class="vn-swiss__stack"
+    >
       <div class="vn-swiss__kicker">
         <span class="vn-swiss__kicker-label"><I18nText k="auth.voiceNotes.viewTranscript" /></span>
         <span class="vn-swiss__kicker-actions">
@@ -344,17 +467,14 @@ async function onCopy(): Promise<void> {
         class="vn-swiss__body"
         :class="{ 'is-plain': reviewTurns }"
       >
-        <MindmateSeminarFaceChatReview
-          v-if="reviewTurns"
-          :turns="reviewTurns"
-          :session-id="sessionId"
-          :label-for-speaker-id="labelForReview"
-        />
-        <VoiceNotesTranscriptPane v-else />
+        <VoiceNotesTranscriptPane />
       </div>
     </div>
 
-    <template #footer>
+    <template
+      v-if="!showReady && !showLive && !showReview"
+      #footer
+    >
       <div class="vn-swiss__footer">
         <div class="vn-swiss__footer-left">
           <button
@@ -461,6 +581,70 @@ async function onCopy(): Promise<void> {
   overflow: hidden;
 }
 
+.mm-face-recorder-dialog.is-ready.el-dialog {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.mm-face-recorder-dialog.is-ready .el-dialog__body {
+  padding: 0;
+}
+
+.mm-face-recorder-dialog.is-ready .el-dialog__footer {
+  display: none;
+}
+
+.mm-face-recorder-dialog.is-live.el-dialog {
+  height: min(760px, 88vh);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f5f7fb;
+}
+
+.mm-face-recorder-dialog.is-live .el-dialog__header,
+.mm-face-recorder-dialog.is-live .el-dialog__body {
+  padding: 0;
+}
+
+.mm-face-recorder-dialog.is-live .el-dialog__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.mm-face-recorder-dialog.is-live .el-dialog__footer {
+  display: none;
+}
+
+.mm-face-recorder-dialog.is-review.el-dialog {
+  height: min(860px, 92vh);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f4f6fb;
+}
+
+.mm-face-recorder-dialog.is-review .el-dialog__header,
+.mm-face-recorder-dialog.is-review .el-dialog__body {
+  padding: 0;
+}
+
+.mm-face-recorder-dialog.is-review .el-dialog__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.mm-face-recorder-dialog.is-review .el-dialog__footer {
+  display: none;
+}
+
+.mm-face-live-header-spacer {
+  display: none;
+}
+
 .mm-face-recorder-dialog .el-dialog__footer {
   padding: 0.75rem 1.25rem 1.15rem;
   border-top: 1px solid var(--vn-border);
@@ -553,96 +737,34 @@ async function onCopy(): Promise<void> {
   --el-button-hover-bg-color: #ede9fe;
 }
 
-.history-dropdown-trigger {
-  display: inline-flex;
-  cursor: pointer;
-  --el-button-text-color: rgb(255 255 255 / 0.92);
-  --el-button-hover-text-color: #fff;
-  --el-button-hover-bg-color: rgb(255 255 255 / 0.18);
-}
-
-.history-dropdown-menu {
-  padding: 0;
-  width: max-content;
-  min-width: 9rem;
-  max-width: 100%;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border: 1px solid #e5e7eb;
-}
-
-.history-dropdown-content {
-  padding: 8px;
-  max-width: 100%;
-}
-
-.history-dropdown-loading,
-.history-dropdown-empty {
+.mm-face-ready-bar {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 24px 16px;
-}
-
-.history-dropdown-list {
-  max-width: 100%;
-  max-height: min(280px, 50vh);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.history-dropdown-item {
-  display: flex;
-  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  max-width: 100%;
-  padding: 10px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.15s;
+  padding: 0.55rem 0.7rem 0;
 }
 
-.history-dropdown-item:hover {
-  background-color: #f3f4f6;
-}
-
-.history-dropdown-item.is-active {
-  background-color: #dbeafe;
-}
-
-.history-item-content {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.history-item-title {
-  font-size: 13px;
-  font-weight: 500;
-  color: #1f2937;
-  margin: 0;
+.mm-face-ready-bar__actions {
   display: flex;
   align-items: center;
-  gap: 6px;
-  min-width: 0;
+  gap: 0.15rem;
 }
 
-.history-item-title-text {
-  flex: 1 1 auto;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.history-item-date {
-  font-size: 11px;
+.mm-face-ready-bar__btn {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
   color: #6b7280;
-  margin: 2px 0 0;
+  cursor: pointer;
+}
+
+.mm-face-ready-bar__btn:hover {
+  background: #f3f4f6;
+  color: #111827;
 }
 
 .vn-swiss__body.is-plain {

@@ -4,6 +4,8 @@
 import { ref } from 'vue'
 
 import { eventBus } from '@/composables/core/useEventBus'
+import { stripHomeLibraryHandoff } from '@/utils/mindmateHomeLibraryHandoff'
+import { stripTeachingDesignFlags } from '@/utils/mindmateTeachingDesignFlag'
 
 type MarkdownRendererModule = typeof import('@/composables/core/markdownRenderer')
 
@@ -46,20 +48,22 @@ export function ensureMarkdownRenderer(): Promise<void> {
  * returns escaped plain text until {@link markdownRendererReady} flips (then computeds re-run).
  */
 export function renderRichMarkdownHtml(content: string): string {
+  const visible = stripHomeLibraryHandoff(stripTeachingDesignFlags(content))
   if (!rendererModule) {
     void ensureMarkdownRenderer()
-    return escapeHtml(content).replace(/\n/g, '<br>')
+    return escapeHtml(visible).replace(/\n/g, '<br>')
   }
-  return rendererModule.renderRichMarkdownHtmlImpl(content)
+  return rendererModule.renderRichMarkdownHtmlImpl(visible)
 }
 
 /** Same pipeline as {@link renderRichMarkdownHtml}; used for diagram label width measurement. */
 export function renderMarkdownForDiagramLabelMeasure(content: string): string {
+  const visible = stripHomeLibraryHandoff(stripTeachingDesignFlags(content))
   if (!rendererModule) {
     void ensureMarkdownRenderer()
-    return escapeHtml(content).replace(/\n/g, '<br>')
+    return escapeHtml(visible).replace(/\n/g, '<br>')
   }
-  return rendererModule.renderRichMarkdownHtmlImpl(content)
+  return rendererModule.renderRichMarkdownHtmlImpl(visible)
 }
 
 /** Route prefixes where chat/markdown UI is shown (preload before first bubble paints). */

@@ -1,5 +1,5 @@
 /**
- * Save selected private-chat turns, or delete one reply, from the bubble action bar.
+ * Save selected private-chat turns, or delete selected question-reply pairs.
  */
 import { ref } from 'vue'
 
@@ -11,7 +11,7 @@ import type { MindMateMessage } from '@/stores/mindmateActiveThread'
 import { saveMindmateClipToLibrary } from '@/utils/saveMindmateClipToLibrary'
 
 export function useMindmateBubbleLibraryActions(options: {
-  deleteAssistantTurn: (messageId: string) => void
+  deleteAssistantTurns: (messageIds: readonly string[]) => void
 }) {
   const { t } = useLanguage()
   const notify = useNotifications()
@@ -51,7 +51,11 @@ export function useMindmateBubbleLibraryActions(options: {
     }
   }
 
-  async function deleteReply(messageId: string): Promise<void> {
+  async function deleteSelectedTurns(messageIds: readonly string[]): Promise<boolean> {
+    if (messageIds.length === 0) {
+      notify.warningKey('mindmate.deleteSelect.needSelect')
+      return false
+    }
     try {
       await ElMessageBox.confirm(t('mindmate.deleteMessageConfirm'), t('common.delete'), {
         type: 'warning',
@@ -59,15 +63,16 @@ export function useMindmateBubbleLibraryActions(options: {
         cancelButtonText: t('common.cancel'),
       })
     } catch {
-      return
+      return false
     }
-    options.deleteAssistantTurn(messageId)
+    options.deleteAssistantTurns(messageIds)
     notify.successKey('mindmate.deleteMessageOk')
+    return true
   }
 
   return {
     savingToLibraryId,
     saveSelectedClip,
-    deleteReply,
+    deleteSelectedTurns,
   }
 }

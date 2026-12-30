@@ -654,7 +654,7 @@ export default {
   'canvas.toolbar.mathKeyboardEqLawSin': 'Теорема синуса',
   'canvas.toolbar.mathKeyboardEqCosSumDiff': 'косинус (α±β)',
   'canvas.toolbar.mathKeyboardEqSinSumDiff': 'синус (α±β)',
-  'canvas.toolbar.mathKeyboardEqEuler': "e^{'{'}iθ{'}'}",
+  'canvas.toolbar.mathKeyboardEqEuler': 'e^{\'{\'}iθ{\'}\'}',
   'canvas.toolbar.mathKeyboardEqDoubleAngle': 'Двоструки угао',
   'canvas.toolbar.mathKeyboardEqSum1toN': '1+2+…+н',
   'canvas.toolbar.mathKeyboardEqArithAn': 'Аритметички пролазни термин',

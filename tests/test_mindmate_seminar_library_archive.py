@@ -48,6 +48,16 @@ def test_live_seminar_cannot_be_saved_yet() -> None:
     assert reason == "still_live"
 
 
+def test_live_seminar_cannot_leave_the_library_yet() -> None:
+    """Removing from the library waits until the room has ended."""
+    reason = finished_seminar_save_block_reason(
+        ended_at=None,
+        owner_user_id=7,
+        actor_user_id=7,
+    )
+    assert reason == "still_live"
+
+
 def test_only_the_owner_can_save() -> None:
     """Another participant is not the library owner."""
     reason = finished_seminar_save_block_reason(
@@ -59,10 +69,10 @@ def test_only_the_owner_can_save() -> None:
 
 
 def test_only_the_owner_can_reopen_a_saved_seminar() -> None:
-    """Continue session is refused for a joiner and for a seminar that was never saved."""
+    """Continue session is refused for a joiner. Leaving the library does not block it."""
     saved_at = datetime(2026, 9, 28, tzinfo=UTC)
     assert reopen_block_reason(owner_user_id=7, actor_user_id=8, library_saved_at=saved_at) == "not_owner"
-    assert reopen_block_reason(owner_user_id=7, actor_user_id=7, library_saved_at=None) == "not_saved"
+    assert reopen_block_reason(owner_user_id=7, actor_user_id=7, library_saved_at=None) is None
     assert reopen_block_reason(owner_user_id=7, actor_user_id=7, library_saved_at=saved_at) is None
 
 
@@ -153,7 +163,7 @@ def test_only_the_owner_can_edit_a_saved_seminar() -> None:
             library_saved_at=None,
             ended_at=saved_at,
         )
-        == "not_found"
+        is None
     )
     assert (
         saved_seminar_edit_block_reason(

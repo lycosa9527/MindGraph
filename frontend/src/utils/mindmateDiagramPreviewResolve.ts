@@ -52,6 +52,26 @@ async function fetchPreviewBlob(imageUrl: string): Promise<Blob | null> {
   }
 }
 
+async function fetchShareImageBlob(imageUrl: string): Promise<Blob | null> {
+  try {
+    const response = await fetch(resolveFetchUrl(imageUrl), { credentials: 'same-origin' })
+    if (!response.ok) {
+      return null
+    }
+    const blob = await response.blob()
+    const type = (blob.type || '').split(';')[0].trim().toLowerCase()
+    if (type.startsWith('image/')) {
+      return blob
+    }
+    if (await isPngBlob(blob)) {
+      return blob
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
 async function fetchLibraryDiagramPreviewBlob(libraryDiagramId: string): Promise<Blob | null> {
   try {
     const response = await authFetch(`/api/diagrams/${encodeURIComponent(libraryDiagramId)}/png`)
@@ -117,5 +137,30 @@ export async function resolveMindmateDiagramPreviewBlob(
     }
   }
 
+  return null
+}
+
+/**
+ * Share-sheet preview: generated diagram PNG, any markdown image, then library re-render.
+ */
+export async function resolveSharePreviewBlob(
+  options: ResolveMindmateDiagramPreviewOptions
+): Promise<Blob | null> {
+  const generated = await resolveMindmateDiagramPreviewBlob(options)
+  if (generated) {
+    return generated
+  }
+  const imageUrl = extractFirstMarkdownImageUrl(options.content, options.pageHost)
+  if (imageUrl) {
+    const blob = await fetchShareImageBlob(sameOriginTempImageFetchUrl(imageUrl))
+    if (blob) {
+      return blob
+    }
+  }
+  const libraryId =
+    options.libraryDiagramId?.trim() || parseMindmateDiagramLibraryId(options.content)
+  if (libraryId) {
+    return fetchLibraryDiagramPreviewBlob(libraryId)
+  }
   return null
 }

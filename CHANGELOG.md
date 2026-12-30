@@ -5,6 +5,62 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.305] - 2026-12-31
+
+> **Face-chat recording becomes a studio. Canvas keeps the sidebar for switching diagrams. My library stores teaching designs. Partner schools carry an institution type.**
+
+### Added
+
+- **线下面聊工作室** — 记录线下面对面教研 now runs as 准备好了吗? → live recording → 线下面聊 studio. The ready page shows microphone status and can request the current device mic before start. The live card shows the waveform, pause or resume, 结束录音, 实时转写, 自动滚动, and 历史记录 for other face-chat notes in the same seminar. After recording, the studio splits 录音与逐字稿 from 纪要, 时间轴, 逐字稿, and 思维导图. The split can be dragged. Speakers can be mapped to seminar members, named as 名单外人员, renamed, or replaced across every utterance of that name. Generation shows 逐字稿转写, AI 纪要, 时间轴, and 思维导图 with an ETA and 取消生成. The picker offers 图文模板 and 协同知识建构. The mind map is built from the transcript, cached for the note, downloadable, and openable in MindGraph. Notes can be copied, exported, sent to the seminar, or shared. A finished note opens from the summary card in the studio dialog, including playback of the saved WAV. Minimizing recording docks the timeline transcript in the sidebar, with speaker edits still available. Observers can play the hosted WAV.
+- **教学设计入库** — A MindMate teaching-design reply can 存至作品库 as a Word file, beside 导出 Word. 我的作品库 adds a 教学设计 tab after 全部, with list and thumbnail cards, a Word mark, viewer, download, rename, and delete. Archive is idempotent per reply and capped at 200 files per account. Deploy migration `0228`.
+- **从作品库移出** — A saved chat or a finished seminar can leave 我的作品库 without deleting the thread or the seminar transcript. Removing a saved chat uses `/api/my-library/conversations/{id}`.
+- **作品库浏览位置** — Filter tab, diagram subtype, seminar or chat subfilter, search, and open folders stay in session storage, so returning from an opened work restores the last library view.
+- **选择对话** — MindMate can enter a multi-select delete mode. Questions and replies hide as pairs; the thread stays. Delete select does not run together with share or save select.
+- **新对话** — MindMate shows a new-chat mark when a thread or seminar chrome is already open.
+- **画布侧边栏** — Desktop `/canvas` keeps the app sidebar and collapses it to the icon rail on entry. Leaving canvas restores the previous collapse state. On canvas the rail keeps 新建图示. Clicking it opens 选择图示 and starts a blank canvas of that type after the live diagram is saved. The collapsed rail also shows 历史图示; hovering lists saved diagrams. The expanded canvas sidebar keeps 最近记录 and does not show the 历史图示 row. Other modules stay hidden on canvas.
+- **机构类型** — Privatized-school settings store 小学, 初中, 高中, 九年一贯, 完全中学, 十二年一贯, 区域型, or 科研单位. Empty type is inferred from the organization name until saved, otherwise 未标注. Deploy migration `0227`.
+- **全国合作组织** — The cooperation cockpit is titled 全国合作组织. It adds 机构类型分布, city and type on the partner roster, 全屏, and a header entry on 数据中心 for global-scope accounts.
+- **数据中心页签** — 数据中心 switches 平台数据, 整体使用数据, and 学校仪表盘 from header tabs. The school tab can show 学校仪表盘：{school} with a school picker.
+- **特邀专家关联学校** — 角色控制 lists 关联学校 for 特邀专家, with 分配学校 or 未关联, and saves from the binding dialog.
+- **区域管理员** — 组织管理 shows the bound 特邀专家 names for each privatized school.
+
+### Changed
+
+- **作品库** — Product copy uses 作品库 in place of 成果库: 我的作品库, 存至作品库, 从作品库移出, canvas 存至作品库, and AI工作坊 save strings.
+- **面聊流程** — Recording no longer ends on the old single review page. Saving a note keeps a custom title, markdown transcript, file id, and duration. Live stamps under one hour use MM:SS. The notes dock hides the voice-notes button while a face-chat session is open.
+- **面聊转写** — When Tencent ASR reports an unknown speaker on a sentence, the previous recognized speaker id is kept.
+- **面聊纪要** — Graphic-template wording matches the teaching-review scene. Collaboration-template generation uses the same bilingual seminar-review rules. Minutes generation allows a longer reply.
+- **教研会标题** — Seminar titles show `{title}（校内）` or `{title}（跨校）`.
+- **MindMate 分享** — Private-chat share cards title as MindMate. Share preview can resolve a temporary image or a library diagram. Teaching-design marks and home-library handoff blocks stay out of the visible reply, clip preview, and share text.
+- **作品库卡片** — Learning sheets use a dedicated sheet mark. Card icon wells share one size. Teaching designs mix into 全部 by time.
+- **已结束教研会** — The host can rename a finished seminar that is not in the library. Pinning still requires the seminar to be in 我的作品库.
+- **画布布局** — `/canvas` uses the main layout, so the ICP overlay matches MindGraph and MindMate. Back from a canvas opened in 我的作品库 returns to that library entry, including its query.
+- **课堂遥控** — The classroom remote stays clear of the left sidebar and reclamps when the rail expands or collapses.
+- **思维导图连线** — Orthogonal mind-map edges keep a wider invisible hit stroke so a line is easier to select.
+- **教研员范围** — 教研员 sees every school on 邀请用户 and the organization lists, matching global read scope.
+- **关联学校编辑** — The binding editor uses the Swiss admin chrome, full school names, and refreshes cached bindings after save.
+- **管理面板滚动** — Expanding 管理面板 scrolls the admin nav. Data-center subviews no longer nest in the sidebar accordion, and the breadcrumb no longer repeats the subview name.
+
+### Fixed
+
+- **画布切换保存** — Autosave writes the diagram currently on the canvas, not the `diagramId` of a diagram being opened from the sidebar. The first save may write `?diagramId=` only when the URL has none. A failed library load restores the previous query when the URL still names the failed destination. Switching from 新建图示 or 历史图示 uses the same save-before-leave path, so a dirty canvas is not dropped.
+- **面聊开始状态** — Claiming the recording lock and starting capture keep a starting state, so the live card does not appear before the mic session is ready.
+- **教学设计标记** — Teaching-design replies no longer show machine marks in the library clip viewer, seminar excerpt, or share text.
+- **导图回写入库** — A MindGraph diagram generated for MindMate hides the home-save block. Reloading Dify history applies a pending handoff and does not archive the same preview twice.
+- **区域管理员名单** — When the organization list omits bound 特邀专家 names, the panel fills them from the school-binding list.
+
+### Deployment
+
+- Run Alembic through `0228`. Keep `0224`–`0226` from main (`sso_locked`, persisted endpoint URLs, MindAgent). `0227` adds `organizations.institution_type`. `0228` stores library teaching-design Word files with per-user RLS.
+- Face-chat WAV files stay in seminar file storage. Teaching-design DOCX files stay in PostgreSQL. No new feature flag is required.
+
+### Tests
+
+- [`frontend/tests/faceChatMicPermission.spec.ts`](frontend/tests/faceChatMicPermission.spec.ts), [`frontend/tests/faceChatRecorderView.spec.ts`](frontend/tests/faceChatRecorderView.spec.ts), [`frontend/tests/faceChatSpeakerMap.spec.ts`](frontend/tests/faceChatSpeakerMap.spec.ts), [`frontend/tests/faceChatTurnClock.spec.ts`](frontend/tests/faceChatTurnClock.spec.ts), [`frontend/tests/seminarFaceChatDocument.spec.ts`](frontend/tests/seminarFaceChatDocument.spec.ts), [`frontend/tests/seminarFaceChatReview.spec.ts`](frontend/tests/seminarFaceChatReview.spec.ts), [`frontend/tests/seminarFaceChatMinutesView.spec.ts`](frontend/tests/seminarFaceChatMinutesView.spec.ts), [`frontend/tests/seminarFaceChatMindmap.spec.ts`](frontend/tests/seminarFaceChatMindmap.spec.ts), [`frontend/tests/seminarFaceChatStudioCache.spec.ts`](frontend/tests/seminarFaceChatStudioCache.spec.ts), and [`frontend/tests/seminarFaceChatLive.spec.ts`](frontend/tests/seminarFaceChatLive.spec.ts) cover face-chat mic permission, recorder states, speakers, clocks, documents, minutes, mind maps, studio cache, and the live recording card.
+- [`frontend/tests/canvasSidebarNav.spec.ts`](frontend/tests/canvasSidebarNav.spec.ts), [`frontend/tests/useCanvasSidebar.spec.ts`](frontend/tests/useCanvasSidebar.spec.ts), [`frontend/tests/canvasShellLayout.spec.ts`](frontend/tests/canvasShellLayout.spec.ts), [`frontend/tests/canvasBackNavigation.spec.ts`](frontend/tests/canvasBackNavigation.spec.ts), [`frontend/tests/canvasPersistTarget.spec.ts`](frontend/tests/canvasPersistTarget.spec.ts), [`frontend/tests/startNewCanvasDiagram.spec.ts`](frontend/tests/startNewCanvasDiagram.spec.ts), [`frontend/tests/restoreCanvasQueryAfterFailedLibrarySwitch.spec.ts`](frontend/tests/restoreCanvasQueryAfterFailedLibrarySwitch.spec.ts), and [`frontend/tests/useClassroomRemotePosition.spec.ts`](frontend/tests/useClassroomRemotePosition.spec.ts) cover the canvas sidebar, collapse, layout, back path, persist target, new-diagram save, failed-switch restore, and classroom remote inset.
+- [`frontend/tests/mindmateTeachingDesignFlag.spec.ts`](frontend/tests/mindmateTeachingDesignFlag.spec.ts), [`frontend/tests/mindmateHomeLibraryHandoff.spec.ts`](frontend/tests/mindmateHomeLibraryHandoff.spec.ts), [`frontend/tests/mindmateHiddenMessages.spec.ts`](frontend/tests/mindmateHiddenMessages.spec.ts), [`frontend/tests/mindmateSeminarSharePlainText.spec.ts`](frontend/tests/mindmateSeminarSharePlainText.spec.ts), [`frontend/tests/mindmateSeminarDisplay.spec.ts`](frontend/tests/mindmateSeminarDisplay.spec.ts), [`frontend/tests/myResourceLibrary.spec.ts`](frontend/tests/myResourceLibrary.spec.ts), [`frontend/tests/libraryCourseResources.spec.ts`](frontend/tests/libraryCourseResources.spec.ts), [`frontend/tests/libraryMembership.spec.ts`](frontend/tests/libraryMembership.spec.ts), [`frontend/tests/myLibraryViewState.spec.ts`](frontend/tests/myLibraryViewState.spec.ts), and [`frontend/tests/libraryWorkReturn.spec.ts`](frontend/tests/libraryWorkReturn.spec.ts) cover teaching-design marks, home-library handoff, hidden turns, share text, seminar titles, library catalog, view restore, and return from an opened work.
+- [`tests/test_face_chat_template_prompts.py`](tests/test_face_chat_template_prompts.py), [`tests/test_tencent_asr_v2.py`](tests/test_tencent_asr_v2.py), [`tests/test_library_teaching_design.py`](tests/test_library_teaching_design.py), [`tests/test_teaching_design_flag.py`](tests/test_teaching_design_flag.py), [`tests/test_teaching_design_docx_export_api.py`](tests/test_teaching_design_docx_export_api.py), [`tests/test_home_library_handoff.py`](tests/test_home_library_handoff.py), [`tests/test_mindmate_seminar_dify_stream.py`](tests/test_mindmate_seminar_dify_stream.py), [`tests/test_mindmate_seminar_library_archive.py`](tests/test_mindmate_seminar_library_archive.py), [`tests/test_org_institution_type.py`](tests/test_org_institution_type.py), [`tests/auth/test_admin_scope.py`](tests/auth/test_admin_scope.py), and [`tests/test_school_tier.py`](tests/test_school_tier.py) cover face-chat prompts and audio, ASR speaker hold, teaching-design storage and export, home-library handoff, seminar library removal, institution type, 教研员 school scope, and organization payloads.
+
 ## [5.180.304] - 2026-12-29
 
 > **MindAgent is a separate teaching workspace with private threads, school materials, and confirmed mind-map edits. Bilibili video lessons now keep a complete soundtrack.**
@@ -71,7 +127,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **成果库手动入库** — New diagrams and private chats stay in recent records. The teacher adds them with 存至成果库, the mark left of the row menu. Canvas save, canvas 存至成果库, folder filing, library import, and history-version save still count as saved. Diagrams received by share stay in the library. Seminars still enter 我的成果库 by default. Deploy migrations `0219`–`0222`.
+- **作品库手动入库** — New diagrams and private chats stay in recent records. The teacher adds them with 存至作品库, the mark left of the row menu. Canvas save, canvas 存至作品库, folder filing, library import, and history-version save still count as saved. Diagrams received by share stay in the library. Seminars still enter 我的作品库 by default. Deploy migrations `0219`–`0222`.
 - **会话摘录** — Multi-select MindMate turns can be saved as a 会话摘录. The 会话 tab filters 全部, 会话, and 会话摘录. Opening an excerpt uses the saved turns, not a live Dify reload. Deleting an excerpt asks for confirmation.
 - **特邀专家** — `regional_expert` is shown as 特邀专家. The role-control tab manages that role. Bound-school dashboards, seminars, read-only users, and the organization list stay in scope. Invite codes are visible for bound schools and for schools they invite. Rotating a code still requires that this account invited the school. Superadmin and 教研员 bind schools from school settings or the user editor; a 教研员 can open 关联学校 without a full user edit. Bound schools plus invited schools stay in the RLS readable set. A 特邀专家 cannot browse other schools when inviting to a seminar. 教研员 and 特邀专家 both count as bound-school accounts for collaboration start and seminar roster lookup. Deploy is application-only; school bindings reuse `organization_expert_bindings`.
 - **组织城市** — Privatized-school settings store a city. The picker accepts typed province or city text. Empty city is inferred from the organization name until saved. Deploy migration `0223`.
@@ -81,28 +137,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **成果库列表** — List view uses shared columns for title, type, owner, and time. Folders and thumbnails stay consistent. Seminar rows show member names. History versions can save into the library. The learning-sheet modal keeps 保存至成果库 leftmost, renamed from 资源库. Library-only save keeps a PDF; 导出文档 still archives PDF and DOCX.
-- **画布保存** — 文件 keeps a one-click 保存. 存至成果库 is a separate control that files the diagram into a library folder.
+- **作品库列表** — List view uses shared columns for title, type, owner, and time. Folders and thumbnails stay consistent. Seminar rows show member names. History versions can save into the library. The learning-sheet modal keeps 保存至作品库 leftmost, renamed from 资源库. Library-only save keeps a PDF; 导出文档 still archives PDF and DOCX.
+- **画布保存** — 文件 keeps a one-click 保存. 存至作品库 is a separate control that files the diagram into a library folder.
 - **MindMate 操作栏** — Private-chat replies, including mobile, use a compact action bar: copy, like, share, regenerate, and more. Multi-select lines up with save. Share uses a linear arrow. Share cards show `MindMate·思维教研智能体` without the seminar meta block. Saving a reply or excerpt reports success. Deleting a reply asks for confirmation. Preview PNG uses the task notification.
 - **管理面板** — Admin tabs follow the Swiss panel layout on a white page. Data-center charts still open after a KPI click. User management puts search and 查询 above the full platform list, shows 用户列表 with the current count, sorts by 注册时间, and pages with numbered controls. School pickers show the full name. User rows keep the previous name column, without avatar, ID, or lock badges. The school dashboard header and add-member button follow the same white Swiss chrome. Activity log records 更新了关联学校. Graph export on the school dashboard stays available.
 - **私有化计数** — 思源智教 stays out of privatized partner counts, lists, and the cooperation map.
 - **邀请创建人** — New schools created in the panel store `invited_by_user_id`. The invite list returns the creator name without a phone number. Older, seeded, and school-SSO organizations stay under 未记录创建人.
-- **互动网页** — 我的成果库 still lists AI course resources beside diagrams, chats, excerpts, and seminars. Recent AI工作坊 tasks stay in the sidebar.
+- **互动网页** — 我的作品库 still lists AI course resources beside diagrams, chats, excerpts, and seminars. Recent AI工作坊 tasks stay in the sidebar.
 - **类型检查堆** — `vue-tsc` and the production Vite build now use an 8192 MB heap. The merged frontend exceeds the previous 4096 MB CI limit.
 
 ### Fixed
 
-- **成果库旧记录** — Diagrams and chats that were auto-filled into the library return to recent records until the teacher saves them again.
+- **作品库旧记录** — Diagrams and chats that were auto-filled into the library return to recent records until the teacher saves them again.
 - **会话加载** — Library excerpts no longer call the live conversation loader, so opening a saved clip does not show 加载对话失败.
 - **城市选项** — The city picker loads the local China city catalog, so the dropdown is not empty when the catalog request fails.
 
 ### Deployment
 
-- Run Alembic through `0223`. `0219` stores conversation excerpts, `0220`–`0222` keep only teacher-saved diagrams and chats in 我的成果库, and `0223` adds organization city.
+- Run Alembic through `0223`. `0219` stores conversation excerpts, `0220`–`0222` keep only teacher-saved diagrams and chats in 我的作品库, and `0223` adds organization city.
 
 ### Tests
 
-- [`frontend/tests/libraryMembership.spec.ts`](frontend/tests/libraryMembership.spec.ts), [`frontend/tests/saveMindmateClipToLibrary.spec.ts`](frontend/tests/saveMindmateClipToLibrary.spec.ts), [`frontend/tests/saveMindmateReplyToLibrary.spec.ts`](frontend/tests/saveMindmateReplyToLibrary.spec.ts), [`frontend/tests/mindmateSharePairs.spec.ts`](frontend/tests/mindmateSharePairs.spec.ts), [`frontend/tests/mindmateHiddenMessages.spec.ts`](frontend/tests/mindmateHiddenMessages.spec.ts), [`frontend/tests/myLibraryListTime.spec.ts`](frontend/tests/myLibraryListTime.spec.ts), [`frontend/tests/mindMateStoreConversationRoute.spec.ts`](frontend/tests/mindMateStoreConversationRoute.spec.ts), [`frontend/tests/persistWorksheetLibrarySave.spec.ts`](frontend/tests/persistWorksheetLibrarySave.spec.ts), [`frontend/tests/mindmateSeminarLibrarySave.spec.ts`](frontend/tests/mindmateSeminarLibrarySave.spec.ts), [`frontend/tests/myResourceLibrary.spec.ts`](frontend/tests/myResourceLibrary.spec.ts), and [`frontend/tests/mindMapRibbonChrome.spec.ts`](frontend/tests/mindMapRibbonChrome.spec.ts) cover library opt-in, excerpts, reply save, share pairs, hidden messages, list time, conversation routing, seminar default save, worksheet save, and the separate canvas save / 存至成果库 controls.
+- [`frontend/tests/libraryMembership.spec.ts`](frontend/tests/libraryMembership.spec.ts), [`frontend/tests/saveMindmateClipToLibrary.spec.ts`](frontend/tests/saveMindmateClipToLibrary.spec.ts), [`frontend/tests/saveMindmateReplyToLibrary.spec.ts`](frontend/tests/saveMindmateReplyToLibrary.spec.ts), [`frontend/tests/mindmateSharePairs.spec.ts`](frontend/tests/mindmateSharePairs.spec.ts), [`frontend/tests/mindmateHiddenMessages.spec.ts`](frontend/tests/mindmateHiddenMessages.spec.ts), [`frontend/tests/myLibraryListTime.spec.ts`](frontend/tests/myLibraryListTime.spec.ts), [`frontend/tests/mindMateStoreConversationRoute.spec.ts`](frontend/tests/mindMateStoreConversationRoute.spec.ts), [`frontend/tests/persistWorksheetLibrarySave.spec.ts`](frontend/tests/persistWorksheetLibrarySave.spec.ts), [`frontend/tests/mindmateSeminarLibrarySave.spec.ts`](frontend/tests/mindmateSeminarLibrarySave.spec.ts), [`frontend/tests/myResourceLibrary.spec.ts`](frontend/tests/myResourceLibrary.spec.ts), and [`frontend/tests/mindMapRibbonChrome.spec.ts`](frontend/tests/mindMapRibbonChrome.spec.ts) cover library opt-in, excerpts, reply save, share pairs, hidden messages, list time, conversation routing, seminar default save, worksheet save, and the separate canvas save / 存至作品库 controls.
 - [`frontend/tests/adminCapabilities.spec.ts`](frontend/tests/adminCapabilities.spec.ts) and [`frontend/tests/orgPrivatization.spec.ts`](frontend/tests/orgPrivatization.spec.ts) cover 特邀专家 capabilities and privatized partner counts.
 - [`tests/test_library_conversation_clip.py`](tests/test_library_conversation_clip.py), [`tests/test_diagram_library_saved_flag.py`](tests/test_diagram_library_saved_flag.py), [`tests/test_org_city.py`](tests/test_org_city.py), [`tests/auth/test_expert_invite_scope.py`](tests/auth/test_expert_invite_scope.py), [`tests/auth/test_expert_school_binding.py`](tests/auth/test_expert_school_binding.py), [`tests/auth/test_admin_scope.py`](tests/auth/test_admin_scope.py), [`tests/test_diagram_cache_postgres.py`](tests/test_diagram_cache_postgres.py), [`tests/services/test_admin_activity_log.py`](tests/services/test_admin_activity_log.py), [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py), [`tests/test_school_tier.py`](tests/test_school_tier.py), and [`tests/test_zhihui_access.py`](tests/test_zhihui_access.py) cover excerpt storage, library flags, city inference, invite scope, school bindings, diagram cache `library_saved_at`, school-binding activity, clip routes, org-cache city, and 智绘 remaining superadmin-only.
 
@@ -132,12 +188,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [5.180.299] - 2026-12-26
 
-> **Teachers can open AI工作坊, generate an interactive page from a diagram or a topic, and save it to 我的成果库.**
+> **Teachers can open AI工作坊, generate an interactive page from a diagram or a topic, and save it to 我的作品库.**
 
 ### Added
 
 - **AI工作坊** — Signed-in teachers and staff open `/teaching-workspace` from the sidebar or the phone hub. Students stay out. Start from a topic, a saved diagram, text notes, or a skill. The teaching assistant reads the materials, may ask MindMate for pedagogy, and builds a self-contained interactive HTML page. Tasks keep versions, recover an interrupted generation, and stay private to the account. Development hosts store those files under `~/.mindgraph/teaching-workspace`; other hosts use private COS.
-- **画布互动网页** — The canvas toolbar opens the same studio on the current diagram. Preview, revise, download HTML, or save to 我的成果库 → 互动网页 when `FEATURE_AI_COURSE_RESOURCE` is on. A saved workspace page asks whether to keep a 24-hour share link.
+- **画布互动网页** — The canvas toolbar opens the same studio on the current diagram. Preview, revise, download HTML, or save to 我的作品库 → 互动网页 when `FEATURE_AI_COURSE_RESOURCE` is on. A saved workspace page asks whether to keep a 24-hour share link.
 - **技能市场** — Search Tencent SkillHub, install a skill, or import `SKILL.md` / ZIP. Up to three skills can guide one generation. Skill scripts are not run.
 
 ### Changed
@@ -249,7 +305,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **复制链接** — `save_course_resource` returns the same `/c/{token}` `share_url` as 复制链接. `share_expire` and `share_max_viewers` use the same 1d / 7d / 30d / never presets. Omitting those fields on `share_course_resource` keeps the remaining expiry and viewer cap.
 - **WorkBuddy技能包** — 账户信息 keeps one download. The hint says the zip already includes a filled `mcp.json`. The separate 复制连接器 card is gone.
 - **资源空间** — Unpacked 互动网页 count toward the school total. The total uses stored unpacked size, or COS object sizes when those are larger.
-- **成果库菜单** — Diagram and conversation overflow submenus use the same 8px 14px inset as the other rows.
+- **作品库菜单** — Diagram and conversation overflow submenus use the same 8px 14px inset as the other rows.
 
 ### Tests
 
@@ -325,7 +381,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [5.180.290] - 2026-12-24
 
-> **Teachers can share interactive pages with an expiry and a viewer limit. WorkBuddy can save pages directly to 我的成果库.**
+> **Teachers can share interactive pages with an expiry and a viewer limit. WorkBuddy can save pages directly to 我的作品库.**
 
 ### Added
 
@@ -353,11 +409,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [5.180.289] - 2026-12-23
 
-> **WorkBuddy can open and edit the live canvas. Teachers can upload AI course sites into 我的成果库.**
+> **WorkBuddy can open and edit the live canvas. Teachers can upload AI course sites into 我的作品库.**
 
 ### Added
 
-- **AI课程资源** — 我的成果库 accepts a WorkBuddy `.zip` or a single `.html` / `.htm` site. The owner can rename, replace, delete, and copy a share link such as `https://yannan.mindspringedu.com/c/{token}`. Any signed-in account with the link can open it. Login hands the viewer to `course.mindspringedu.com` so uploaded JavaScript cannot read MindGraph cookies. `FEATURE_AI_COURSE_RESOURCE` stays off until that host points at this process.
+- **AI课程资源** — 我的作品库 accepts a WorkBuddy `.zip` or a single `.html` / `.htm` site. The owner can rename, replace, delete, and copy a share link such as `https://yannan.mindspringedu.com/c/{token}`. Any signed-in account with the link can open it. Login hands the viewer to `course.mindspringedu.com` so uploaded JavaScript cannot read MindGraph cookies. `FEATURE_AI_COURSE_RESOURCE` stays off until that host points at this process.
 - **WorkBuddy 连接器** — The skill zip writes filled `account.json`, `.env`, and `mcp.json`. 账户信息 → **复制连接器** copies the paste instructions. With `FEATURE_MCP_HTTP` on, WorkBuddy opens or creates a diagram, then edits the live canvas, library, drag practice, and learning sheet through `/api/mcp`.
 - **管理开关** — 组织管理 lists **AI课程资源**. School resource space counts those uploaded sites.
 
@@ -390,7 +446,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **雁南小学** — Login no longer jumps with `?token=` and a user-info API. Production startup requires a complete HTTPS OAuth registration when any of those env values is set. Leftover `YANNAN_USERINFO_*` is ignored and logged.
-- **教研会** — The MindMate toolbar joins by invite code or starts a room from the library. Live and saved seminars appear in recent history and 我的成果库. 文件 → 分享 to a seminar still lists same-school rooms.
+- **教研会** — The MindMate toolbar joins by invite code or starts a room from the library. Live and saved seminars appear in recent history and 我的作品库. 文件 → 分享 to a seminar still lists same-school rooms.
 - **语音转写** — DashScope fetches hosted audio from the same public origin as temp-image links: `KNOWLEDGE_AUDIO_PUBLIC_BASE`, then `EXTERNAL_BASE_URL`, then `EXTERNAL_HOST`. A public host uses https and omits `:9527`. The fetch route stays reachable when File Center is off, so lesson transcription still works.
 - **Blocklist** — The committed CrowdSec baseline is refreshed.
 
@@ -422,7 +478,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **保存到文件夹** — 文件 → 保存 keeps a one-click save. The chevron lists folders, or creates a folder and files the diagram there.
 - **导入已有图示** — 文件 and AI both offer sketch/photo, `.mg`, or another app’s diagram file.
 - **导出保存位置** — 设置 → 账户 can ask where to save each canvas export. Off by default, files still go to the browser download folder. After a download or share, a hint points to the downloads list, Files, or Photos.
-- **成果库显示** — 我的成果库 switches between thumbnails and a compact list. The choice stays on this device. Long lists load more as the page scrolls. Learning-sheet cards show PDF or DOCX.
+- **作品库显示** — 我的作品库 switches between thumbnails and a compact list. The choice stays on this device. Long lists load more as the page scrolls. Learning-sheet cards show PDF or DOCX.
 - **思维讲堂字幕** — Canvas-tour captions start in a one-line short view. The lecture bar can expand the caption or hide it.
 - **Kitty 朗读** — 对话式修改 and mobile Kitty keep a speaker toggle. The choice stays on this device and on the account.
 - **抓手工具** — The mind-map status bar can turn the hand tool on for panning.
@@ -433,14 +489,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **文档导图** — Document Summary and uploaded files follow the source outline. Main branches can be 4 to 8, including 5 or 7. Node text stays close to the source wording. Document generation uses the current Qwen Flash route.
 - **思维讲堂** — The opening names the topic only. Branches, attributes, and pairs wait for their own steps. A stored lecture from the previous script does not replay.
 - **导出 Word** — A MindMate teaching-instruction reply exports as a Word document of that reply. Schools no longer pick a lesson-design template.
-- **学习单入库** — Saving a learning sheet to 我的成果库 keeps both the PDF and the DOCX copies.
+- **学习单入库** — Saving a learning sheet to 我的作品库 keeps both the PDF and the DOCX copies.
 - **数据库恢复** — A full restore checks the dump manifest row counts. Merge analysis lists tables that the merge does not cover.
 - **会话列表** — MindMate, the library, and the extension reuse a short-lived merged conversation list. `DIFY_CONVERSATION_LIST_CACHE_TTL` defaults to 45 seconds. `0` disables the cache.
 
 ### Fixed
 
 - **敏感提示** — When Dify blocks a prompt with its short preset, MindMate asks the user to adjust the prompt and send again.
-- **成果库加载** — The library shows the first page of diagrams and a conversation preview while the rest of the catalog loads. Search waits until the catalog is complete.
+- **作品库加载** — The library shows the first page of diagrams and a conversation preview while the rest of the catalog loads. Search waits until the catalog is complete.
 - **超长文本** — Document Summary, image OCR, clip import, and watch transcripts report when extracted text exceeds the model input limit.
 
 ### Removed
@@ -502,20 +558,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests
 
-- [`frontend/tests/sidebarNavIconMotion.spec.ts`](frontend/tests/sidebarNavIconMotion.spec.ts) covers hover motion on the real MindGraph, MindMate, 学习空间, 我的成果库, and Lucide nav icons.
+- [`frontend/tests/sidebarNavIconMotion.spec.ts`](frontend/tests/sidebarNavIconMotion.spec.ts) covers hover motion on the real MindGraph, MindMate, 学习空间, 我的作品库, and Lucide nav icons.
 
 ## [5.180.283] - 2026-12-19
 
-> **Sidebar modules stay flat above a shared recent list. 我的成果库 stores diagrams, chats, seminars, and learning sheets in folders.**
+> **Sidebar modules stay flat above a shared recent list. 我的作品库 stores diagrams, chats, seminars, and learning sheets in folders.**
 
 ### Added
 
 - **最近记录** — Under every module, the sidebar lists MindGraph canvases, MindMate chats, and saved seminars as one timeline. Click a row to open that canvas, chat, or seminar. The title collapses the list. The filter narrows by MindGraph, MindMate, and diagram type. The first 12 rows show, then 显示更多. Opening MindMate or MindGraph filters the list to that module; leaving those modules returns to 全部.
 - **最近记录操作** — Each row keeps the previous hover menu: pin, rename, share a diagram you own, delete, end a live seminar you host, or leave a live seminar you joined. Diagram rows still show the live collaboration mark. Seminar rows still show unread counts. Folder filing stays out of this list.
-- **我的成果库** — The coral capsule beside the recent filter, and the frosted folder on the collapsed rail, open `/my-library`. 全部 mixes chats, seminars, diagrams, and learning sheets by time. 图示, 会话, and 教研会 keep their own panes. Search matches a name, type, folder, or keyword. Diagrams split into 图示画布 and 图示学习单. Seminars split into 正在进行 and 已结束. Seminar cards keep the school or cross-school mark and member names. Clicking a card opens the same canvas, chat, seminar, or sheet.
-- **成果库卡片** — Diagram cards show the type preview. Conversation and learning-sheet cards use 26px marks. The card menu pins, renames, and deletes. Diagrams also archive, export, and copy. Learning sheets open from the card and download or delete from the menu. Owned saved seminars can be pinned, renamed, or removed. Shared diagrams you received do not offer copy.
+- **我的作品库** — The coral capsule beside the recent filter, and the frosted folder on the collapsed rail, open `/my-library`. 全部 mixes chats, seminars, diagrams, and learning sheets by time. 图示, 会话, and 教研会 keep their own panes. Search matches a name, type, folder, or keyword. Diagrams split into 图示画布 and 图示学习单. Seminars split into 正在进行 and 已结束. Seminar cards keep the school or cross-school mark and member names. Clicking a card opens the same canvas, chat, seminar, or sheet.
+- **作品库卡片** — Diagram cards show the type preview. Conversation and learning-sheet cards use 26px marks. The card menu pins, renames, and deletes. Diagrams also archive, export, and copy. Learning sheets open from the card and download or delete from the menu. Owned saved seminars can be pinned, renamed, or removed. Shared diagrams you received do not offer copy.
 - **文件夹** — Diagram and conversation folders sit above the unfiled list. Create a folder with a name and one of five colours. Click the folder name to rename it. The folder menu restyles or deletes it. Click the artwork to enter the folder. Drag a card onto a folder, or use 归档 / 移出文件夹. Diagram folders keep the mind-map paper art. Conversation folders use the five document-original note papers. Deploy migrations `0208` and `0210` with the app.
-- **图示学习单** — Canvas learning-sheet export can download, keep a copy in 我的成果库, or save only to 我的成果库. 图示学习单 opens the PDF or DOCX in the viewer. Deploy migration `0209`.
+- **图示学习单** — Canvas learning-sheet export can download, keep a copy in 我的作品库, or save only to 我的作品库. 图示学习单 opens the PDF or DOCX in the viewer. Deploy migration `0209`.
 - **导入与导出** — 图示 can import `.mg`, Markdown, XMind, Cmap, MindManager `.mmap` / `.xmmap`, or a JPG, PNG, or WebP sketch. The card export menu downloads MG, PNG, SVG, or PDF. An open folder receives the imported diagrams.
 - **复制图示** — Copying a saved diagram keeps it in the same folder. Chinese titles add 副本.
 - **侧边栏图标动效** — Module icons keep their current shape and colour, and play Kubai hover motion on the nav row.
@@ -525,8 +581,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **侧边栏结构** — MindGraph and MindMate open their pages on one click and no longer expand history under the nav item. 智绘, 图书馆, 研习社, 校本培训, and 管理面板 still expand their own lists. Module rows stay fixed; only 最近记录 scrolls. The scrollbar shows while the list is moving.
 - **侧边栏外观** — The rail is white with a lighter divider. The current module is a light gray pill. MindGraph uses the three-node map icon: outlines when idle, filled when selected. MindMate uses the line chat icon, with the front bubble filled when selected. 学习空间 uses the book icon, filled when selected. Other module icons stay gray and turn dark when selected. Nav icons are 18px when expanded and 22px when the rail is collapsed. Hovering an icon plays the Kubai motion without changing the artwork.
-- **收起侧边栏** — Collapse keeps a 64px rail instead of hiding the sidebar. Hovering the logo swaps it for the expand control. The collapsed rail keeps module icons, the 我的成果库 folder at 30px, and the account avatar. The account strip is shorter.
-- **成果库标题** — The page and sidebar entry are 我的成果库, with the line 管理人机协同产物，沉淀实践智慧 under the title. Title is 28px, primary tabs 18px, and secondary tabs 16px.
+- **收起侧边栏** — Collapse keeps a 64px rail instead of hiding the sidebar. Hovering the logo swaps it for the expand control. The collapsed rail keeps module icons, the 我的作品库 folder at 30px, and the account avatar. The account strip is shorter.
+- **作品库标题** — The page and sidebar entry are 我的作品库, with the line 管理人机协同产物，沉淀实践智慧 under the title. Title is 28px, primary tabs 18px, and secondary tabs 16px.
 - **示例研讨** — The sample-seminar control sits on the MindMate welcome row only in 群聊研讨, labeled 示, and lines up with that mode tab.
 - **流程图子步骤** — Unstyled flow-map substeps default to 14px type.
 

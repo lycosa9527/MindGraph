@@ -368,7 +368,7 @@ const sidebarGroupMounted = computed(
     !(isAdminPublicDashboardRoute(route) && canViewSettingsSubtab('public_dashboard'))
 )
 
-/** Account chip only where the sidebar is not mounted. Canvas has none. */
+/** Account chip only where the sidebar is not mounted. */
 const showFloatingAccountMenu = computed(
   () =>
     authStore.isAuthenticated &&

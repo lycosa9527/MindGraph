@@ -7,8 +7,10 @@ import {
   CANVAS_EDITOR_PATH_MOBILE,
   CANVAS_ENTRY_PATH_KEY,
   canvasEditorPathForRoute,
+  canvasEntryPathname,
   canvasPathForImportNavigation,
   defaultMindGraphLandingPath,
+  isCanvasBackTargetPath,
   isMindGraphLandingPath,
   navigateBackFromCanvas,
 } from '@/utils/canvasBackNavigation'
@@ -46,7 +48,7 @@ describe('canvasBackNavigation', () => {
     sessionStorage.setItem(CANVAS_ENTRY_PATH_KEY, '/mindgraph')
     const replace = vi.fn()
     navigateBackFromCanvas({ replace } as never, '/canvas')
-    expect(replace).toHaveBeenCalledWith({ path: '/mindgraph' })
+    expect(replace).toHaveBeenCalledWith('/mindgraph')
     sessionStorage.removeItem(CANVAS_ENTRY_PATH_KEY)
   })
 
@@ -54,7 +56,17 @@ describe('canvasBackNavigation', () => {
     sessionStorage.setItem(CANVAS_ENTRY_PATH_KEY, '/mindmate')
     const replace = vi.fn()
     navigateBackFromCanvas({ replace } as never, '/canvas')
-    expect(replace).toHaveBeenCalledWith({ path: '/mindmate' })
+    expect(replace).toHaveBeenCalledWith('/mindmate')
+    sessionStorage.removeItem(CANVAS_ENTRY_PATH_KEY)
+  })
+
+  it('returns to My library when the canvas was opened from there', () => {
+    expect(isCanvasBackTargetPath('/my-library')).toBe(true)
+    expect(canvasEntryPathname('/my-library?tab=diagram')).toBe('/my-library')
+    sessionStorage.setItem(CANVAS_ENTRY_PATH_KEY, '/my-library')
+    const replace = vi.fn()
+    navigateBackFromCanvas({ replace } as never, '/canvas')
+    expect(replace).toHaveBeenCalledWith('/my-library')
     sessionStorage.removeItem(CANVAS_ENTRY_PATH_KEY)
   })
 

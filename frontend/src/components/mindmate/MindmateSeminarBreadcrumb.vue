@@ -13,6 +13,10 @@ const props = withDefaults(
     tone?: 'light' | 'toolbar'
     canRename?: boolean
     renaming?: boolean
+    /** Topic line: 主题（校内/跨校）. Path keeps the old 校内教研会 / 主题 trail. */
+    appearance?: 'path' | 'topic'
+    /** Ended or listed rooms whose roster already spans schools. */
+    crossSchool?: boolean
   }>(),
   {
     visibility: 'organization',
@@ -20,6 +24,8 @@ const props = withDefaults(
     tone: 'light',
     canRename: false,
     renaming: false,
+    appearance: 'path',
+    crossSchool: false,
   }
 )
 
@@ -34,13 +40,23 @@ const inputEl = ref<HTMLInputElement | null>(null)
 
 /** Network rooms, or org rooms whose roster already spans schools. */
 const isCrossSchoolSeminar = computed(
-  () => props.visibility === 'network' || seminarGroupCrossSchool.value
+  () => props.crossSchool || props.visibility === 'network' || seminarGroupCrossSchool.value
 )
 
 const titleLabel = computed(() => {
   const name = props.sessionTitle.trim()
   return name || t('mindmate.collabPill')
 })
+
+const topicLabel = computed(() =>
+  t(isCrossSchoolSeminar.value ? 'mindmate.seminarTitleNetwork' : 'mindmate.seminarTitleOrg', {
+    title: titleLabel.value,
+  })
+)
+
+const displayLabel = computed(() =>
+  props.appearance === 'topic' ? topicLabel.value : titleLabel.value
+)
 
 const parentClass = computed(() =>
   props.tone === 'toolbar' ? 'text-gray-500 dark:text-gray-400' : 'text-stone-500'
@@ -96,22 +112,25 @@ function commitEdit(): void {
   <nav
     aria-label="breadcrumb"
     class="mindmate-seminar-breadcrumb flex min-w-0 items-center gap-1 truncate"
+    :class="{ 'mindmate-seminar-breadcrumb--topic': appearance === 'topic' }"
   >
-    <span
-      class="truncate shrink-0"
-      :class="parentClass"
-    >
-      <I18nText
-        :k="isCrossSchoolSeminar ? 'mindmate.collabSeminarPublic' : 'mindmate.collabSeminarOrg'"
-      />
-    </span>
-    <span
-      class="shrink-0"
-      :class="sepClass"
-      aria-hidden="true"
-    >
-      /
-    </span>
+    <template v-if="appearance !== 'topic'">
+      <span
+        class="truncate shrink-0"
+        :class="parentClass"
+      >
+        <I18nText
+          :k="isCrossSchoolSeminar ? 'mindmate.collabSeminarPublic' : 'mindmate.collabSeminarOrg'"
+        />
+      </span>
+      <span
+        class="shrink-0"
+        :class="sepClass"
+        aria-hidden="true"
+      >
+        /
+      </span>
+    </template>
     <input
       v-if="editing"
       ref="inputEl"
@@ -133,14 +152,14 @@ function commitEdit(): void {
       :title="t('mindmate.home.renameSeminar')"
       @click="beginEdit"
     >
-      {{ titleLabel }}
+      {{ displayLabel }}
     </button>
     <span
       v-else
       class="truncate"
       :class="currentClass"
     >
-      {{ titleLabel }}
+      {{ displayLabel }}
     </span>
   </nav>
 </template>
@@ -150,6 +169,15 @@ function commitEdit(): void {
   font-size: 13px;
   font-weight: 500;
   line-height: 1.2;
+}
+
+.mindmate-seminar-breadcrumb--topic {
+  justify-content: center;
+  font-weight: 600;
+}
+
+.mindmate-seminar-breadcrumb--topic .mindmate-seminar-breadcrumb__title {
+  text-align: center;
 }
 
 .mindmate-seminar-breadcrumb__title {

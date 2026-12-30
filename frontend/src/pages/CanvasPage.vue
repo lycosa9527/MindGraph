@@ -104,9 +104,14 @@ import {
   shouldPriority3LoadDefaultTemplate,
 } from '@/composables/canvasPage/newCanvasBootstrap'
 import { registerCanvasPageDiagramEventBus } from '@/composables/canvasPage/registerCanvasPageDiagramEventBus'
+import { registerCanvasPageNewDiagramHandler } from '@/composables/canvasPage/registerCanvasPageNewDiagramHandler'
 import { registerCanvasPageResetHandler } from '@/composables/canvasPage/registerCanvasPageResetHandler'
 import { registerMindMapRibbonPageBridge } from '@/composables/canvasPage/registerMindMapRibbonPageBridge'
 import { redirectComingSoonBlankCanvas } from '@/composables/canvasPage/rejectComingSoonBlankCanvas'
+import {
+  canvasQueryAfterFailedLibrarySwitch,
+  shouldRestoreCanvasQueryAfterFailedLibrarySwitch,
+} from '@/composables/canvasPage/restoreCanvasQueryAfterFailedLibrarySwitch'
 import { shouldSkipLibraryReloadForActiveDiagram } from '@/composables/canvasPage/skipLibraryReloadDuringGeneration'
 import { useCanvasPageEditorShortcuts } from '@/composables/canvasPage/useCanvasPageEditorShortcuts'
 import { useCanvasPageLibrarySnapshots } from '@/composables/canvasPage/useCanvasPageLibrarySnapshots'
@@ -131,6 +136,7 @@ import {
   loadDiagramMarkdownPipeline,
 } from '@/composables/core/diagramMarkdownPipeline'
 import { DiagramSessionKey } from '@/composables/diagram/useDiagramSession'
+import { resolveCanvasPersistTargetId } from '@/composables/editor/canvasPersistTarget'
 import { useDiagramAutoSave } from '@/composables/editor/useDiagramAutoSave'
 import { useMindMapRagBranchExpand } from '@/composables/editor/useMindMapRagBranchExpand'
 import {
@@ -974,20 +980,14 @@ const isCollabActive = computed(() => diagramStore.collabSessionActive)
 const diagramAutoSave = useDiagramAutoSave({
   isCollabGuest,
   isCollabActive,
-  getTargetDiagramId: () => {
-    const fromQuery = route.query.diagramId ?? route.query.diagram_id
-    const queryId = typeof fromQuery === 'string' && fromQuery ? fromQuery : null
-    const homeworkId = learningAssignmentCanvas.assignment?.submission?.diagram_id ?? null
-    const activeId = savedDiagramsStore.activeDiagramId
-    if (learningAssignmentCanvas.isActive) {
-      if (!learningAssignmentCanvas.draftHydrated) return null
-      if (learningAssignmentCanvas.isSubmitted) return null
-      if (activeId) return activeId
-      if (homeworkId) return homeworkId
-      return queryId
-    }
-    return activeId || queryId
-  },
+  getTargetDiagramId: () =>
+    resolveCanvasPersistTargetId({
+      activeId: savedDiagramsStore.activeDiagramId,
+      homeworkActive: learningAssignmentCanvas.isActive,
+      homeworkHydrated: learningAssignmentCanvas.draftHydrated,
+      homeworkSubmitted: learningAssignmentCanvas.isSubmitted,
+      homeworkDiagramId: learningAssignmentCanvas.assignment?.submission?.diagram_id ?? null,
+    }),
   onSaved: ({ diagramId }) => {
     if (!diagramId || !learningAssignmentCanvas.isActive) return
     void learningAssignmentCanvas.bindDraftDiagram(diagramId).catch((err: unknown) => {
@@ -1127,6 +1127,20 @@ registerCanvasPageResetHandler({
   slidePresentation,
   canvasZoom,
   fileCenterActivePackage,
+})
+
+registerCanvasPageNewDiagramHandler({
+  route,
+  router,
+  diagramAutoSave,
+  clearSnapshots: () => snapshotHistory.clearSnapshots(),
+  afterBlankLoad: (type) => {
+    paintInteractEditSpec((spec, diagramType) => diagramStore.loadFromSpec(spec, diagramType), type)
+    afterNewCanvasTypeBlank(type)
+    courseCanvas.paint()
+  },
+  notifySaveFailed: () => notify.warningKey('canvas.library.saveBeforeSwitchFailed'),
+  notifyComingSoon: () => notify.warningKey('landing.diagramGrid.comingSoon'),
 })
 
 /** MindMate panel and presentation rail cannot both be active: opening one closes the other. */
@@ -1362,6 +1376,13 @@ watch(
           void learningAssignmentCanvas.bindDraftDiagram(newId, { force: true })
         }
         void checkAndReconnectWorkshop(newId)
+        return
+      }
+      if (shouldRestoreCanvasQueryAfterFailedLibrarySwitch(normalizedRouteDiagramId(), newId)) {
+        await router.replace({
+          path: route.path,
+          query: canvasQueryAfterFailedLibrarySwitch(route.query, oldId),
+        })
       }
     } else if (!newId && oldId) {
       // Route dropped the diagramId — clear stale snapshot badges

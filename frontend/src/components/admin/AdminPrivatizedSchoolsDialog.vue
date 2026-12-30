@@ -10,6 +10,7 @@ import AdminOrgCooperationMapDialog from '@/components/admin/AdminOrgCooperation
 import I18nText from '@/components/common/I18nText.vue'
 import SwissGlassDialog from '@/components/common/SwissGlassDialog.vue'
 import { useLanguage } from '@/composables'
+import { useAdminAccess } from '@/composables/admin/useAdminAccess'
 import '@/styles/admin-schools-swiss.css'
 
 const props = defineProps<{
@@ -23,12 +24,21 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useLanguage()
+const { can } = useAdminAccess()
 
 const isVisible = computed({
   get: () => props.modelValue,
   set: (value) => emit('update:modelValue', value),
 })
 const mapVisible = ref(false)
+const canViewCoopMap = computed(() => can('scope.global'))
+
+function openCoopMap(): void {
+  if (!canViewCoopMap.value) {
+    return
+  }
+  mapVisible.value = true
+}
 
 function orgName(row: Record<string, unknown>): string {
   return String(row.name ?? '')
@@ -58,10 +68,13 @@ function onOpenOrg(row: Record<string, unknown>): void {
     dialog-class="admin-privatized-schools-dialog"
   >
     <div class="admin-schools-tab">
-      <div class="admin-privatized-schools-toolbar">
+      <div
+        v-if="canViewCoopMap"
+        class="admin-privatized-schools-toolbar"
+      >
         <el-button
           class="admin-swiss-btn admin-swiss-btn--primary"
-          @click="mapVisible = true"
+          @click="openCoopMap"
         >
           <I18nText k="admin.orgCoopMapOpen" />
         </el-button>
@@ -149,6 +162,7 @@ function onOpenOrg(row: Record<string, unknown>): void {
     </div>
   </SwissGlassDialog>
   <AdminOrgCooperationMapDialog
+    v-if="canViewCoopMap"
     v-model="mapVisible"
     :schools="schools"
     @open-org="onOpenOrg"

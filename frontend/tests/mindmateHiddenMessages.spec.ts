@@ -39,4 +39,20 @@ describe('withoutHiddenMindmateMessages', () => {
     hideMindmateTurn('conv-1', { localIds: ['a1'], difyMessageId: 'dify-1' })
     expect(withoutHiddenMindmateMessages('conv-2', turn)).toHaveLength(4)
   })
+
+  it('hides several selected pairs and keeps the rest of the thread', () => {
+    hideMindmateTurn('conv-1', {
+      localIds: ['u1', 'a1', 'u2', 'a2'],
+      difyMessageIds: ['dify-1', 'dify-2'],
+    })
+    expect(withoutHiddenMindmateMessages('conv-1', turn)).toEqual([])
+    hideMindmateTurn('conv-keep', {
+      localIds: ['u1', 'a1'],
+      difyMessageIds: ['dify-1'],
+    })
+    expect(withoutHiddenMindmateMessages('conv-keep', turn).map((message) => message.id)).toEqual([
+      'u2',
+      'a2',
+    ])
+  })
 })

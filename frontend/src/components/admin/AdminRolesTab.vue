@@ -2,7 +2,7 @@
 /**
  * Admin Roles Tab — four platform roles with members listed per tab.
  */
-import { computed, onMounted, onUnmounted, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { ElTable } from 'element-plus'
@@ -10,6 +10,7 @@ import { ElTable } from 'element-plus'
 import { Loading, UserFilled } from '@element-plus/icons-vue'
 
 import AdminRoleAddMemberDialog from '@/components/admin/AdminRoleAddMemberDialog.vue'
+import AdminRoleSchoolBindingDialog from '@/components/admin/AdminRoleSchoolBindingDialog.vue'
 import { useLanguage } from '@/composables'
 import { ROLE_CONTROL_TABS, isRoleControlTab } from '@/composables/admin/adminRoleControlNav'
 import { useAdminAccess } from '@/composables/admin/useAdminAccess'
@@ -20,7 +21,7 @@ import { formatBeijingDateTime } from '@/utils/formatBeijingDateTime'
 
 const route = useRoute()
 const router = useRouter()
-const { isZh } = useLanguage()
+const { isZh, t } = useLanguage()
 const dateTimeLocale = computed(() => (isZh.value ? 'zh-CN' : 'en-US'))
 const { canEditTab } = useAdminAccess()
 const adminPanel = useAdminPanelStore()
@@ -56,7 +57,31 @@ function registrationTimeLabel(row: RoleMemberRow): string {
 
 const canEdit = computed(() => canEditTab('settings'))
 const showSchoolColumn = computed(() => activeTab.value === 'school_admin')
+const showBoundSchoolsColumn = computed(() => activeTab.value === 'regional_expert')
 const showSuperadminColumns = computed(() => activeTab.value === 'superadmin')
+const bindingDialogVisible = ref(false)
+const bindingUserId = ref<number | null>(null)
+const bindingMemberName = ref('')
+
+function boundSchoolsLabel(row: RoleMemberRow): string {
+  if (!('bound_schools' in row) || !row.bound_schools?.length) {
+    return t('admin.userSchoolBindingNone')
+  }
+  return row.bound_schools.map((school) => school.name?.trim() || String(school.id)).join('、')
+}
+
+function openSchoolBinding(row: RoleMemberRow): void {
+  if (!canEdit.value || !('id' in row) || row.id <= 0) {
+    return
+  }
+  bindingUserId.value = row.id
+  bindingMemberName.value = row.name?.trim() || row.phone || String(row.id)
+  bindingDialogVisible.value = true
+}
+
+async function onSchoolBindingsSaved(): Promise<void> {
+  await loadActiveTab()
+}
 
 function syncRoleTabToRoute(tab: typeof activeTab.value): void {
   if (route.query.subtab !== 'roles') {
@@ -209,6 +234,32 @@ onUnmounted(() => {
         </template>
       </el-table-column>
       <el-table-column
+        v-if="showBoundSchoolsColumn"
+        min-width="200"
+      >
+        <template #header>
+          <I18nText k="admin.userSchoolBindingLabel" />
+        </template>
+        <template #default="{ row }">
+          <button
+            v-if="canEdit"
+            type="button"
+            class="admin-roles-tab__bound-schools admin-roles-tab__bound-link"
+            :title="boundSchoolsLabel(row as RoleMemberRow)"
+            @click="openSchoolBinding(row as RoleMemberRow)"
+          >
+            {{ boundSchoolsLabel(row as RoleMemberRow) }}
+          </button>
+          <span
+            v-else
+            class="admin-roles-tab__bound-schools"
+            :title="boundSchoolsLabel(row as RoleMemberRow)"
+          >
+            {{ boundSchoolsLabel(row as RoleMemberRow) }}
+          </span>
+        </template>
+      </el-table-column>
+      <el-table-column
         v-if="showSuperadminColumns"
         width="120"
       >
@@ -248,11 +299,20 @@ onUnmounted(() => {
           />
         </template>
       </el-table-column>
-      <el-table-column width="140">
+      <el-table-column :width="showBoundSchoolsColumn ? 220 : 140">
         <template #header>
           <I18nText k="admin.actions" />
         </template>
         <template #default="{ row }">
+          <el-button
+            v-if="canEdit && showBoundSchoolsColumn && !isEnvRow(row as RoleMemberRow)"
+            type="primary"
+            link
+            size="small"
+            @click="openSchoolBinding(row as RoleMemberRow)"
+          >
+            <I18nText k="admin.userSchoolBindingAssign" />
+          </el-button>
           <el-button
             v-if="canEdit && !isEnvRow(row as RoleMemberRow)"
             type="danger"
@@ -291,6 +351,13 @@ onUnmounted(() => {
       :show-school-in-results="showSchoolColumn"
       @search="searchUsersToAdd"
       @grant="grantActiveRole"
+    />
+
+    <AdminRoleSchoolBindingDialog
+      v-model:visible="bindingDialogVisible"
+      :user-id="bindingUserId"
+      :member-name="bindingMemberName"
+      @saved="onSchoolBindingsSaved"
     />
   </div>
 </template>

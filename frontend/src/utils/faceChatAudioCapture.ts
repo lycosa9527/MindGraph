@@ -30,6 +30,11 @@ export function noteFaceChatPcm(pcm: Int16Array): void {
   samples += pcm.length
 }
 
+export function peekFaceChatAudioWav(): Blob | null {
+  if (!chunks.length) return null
+  return pcm16ChunksToWav(chunks, VOICE_NOTES_TARGET_SAMPLE_RATE)
+}
+
 export function takeFaceChatAudioWav(): Blob | null {
   active = false
   const kept = chunks

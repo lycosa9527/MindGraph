@@ -51,6 +51,7 @@ class ExpertBindingOption(BaseModel):
     name: str | None = None
     phone: str | None = None
     email: str | None = None
+    role: str | None = None
 
 
 class ExpertBindingResponse(BaseModel):

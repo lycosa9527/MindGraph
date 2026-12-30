@@ -4,7 +4,7 @@ import {
   parseMindmateDiagramLibraryId,
   stripMindmateDiagramIdComments,
 } from '@/utils/mindmateDiagramMeta'
-import { isTeachingInstructionReply } from '@/utils/mindmateTeachingDesignFlag'
+import { isTeachingDesignReply } from '@/utils/mindmateTeachingDesignFlag'
 
 export interface CollabDisplayMessage {
   role: 'user' | 'assistant'
@@ -27,7 +27,7 @@ export function shouldShowCollabWordTemplateExport(message: CollabDisplayMessage
   return (
     message.role === 'assistant' &&
     !message.streaming &&
-    isTeachingInstructionReply(message.content)
+    isTeachingDesignReply(message.content)
   )
 }
 

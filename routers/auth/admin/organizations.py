@@ -89,6 +89,10 @@ from utils.auth.org_city import (
     org_city_list_fields,
     organization_city_catalog,
 )
+from utils.auth.org_institution_type import (
+    normalize_institution_type,
+    org_institution_type_list_fields,
+)
 from utils.auth.token_stats_queries import token_usage_excluding_mindbot_copy
 from utils.auth.org_privatization import org_privatization_list_field
 from utils.auth.org_storage_estimate import storage_used_bytes_by_org_ids
@@ -152,7 +156,7 @@ router = APIRouter()
 async def list_organizations_admin(
     _request: Request,
     scope: AdminScope = Depends(require_organizations_read),
-    db: AsyncSession = Depends(get_async_db, scope="function"),
+    db: AsyncSession = Depends(_PANEL_MUTATE_DB),
     _lang: Language = Depends(get_language_dependency),
 ):
     """List organizations (global roles: all; experts: invited/created only)."""
@@ -198,56 +202,59 @@ async def list_organizations_admin(
 
     if TokenUsage is not None:
         try:
-            org_token_stmt = (
-                select(
-                    Organization.id,
-                    Organization.name,
-                    sa_coalesce(sa_sum(TokenUsage.input_tokens), 0).label("input_tokens"),
-                    sa_coalesce(sa_sum(TokenUsage.output_tokens), 0).label("output_tokens"),
-                    sa_coalesce(sa_sum(TokenUsage.total_tokens), 0).label("total_tokens"),
+            async with db.begin_nested():
+                org_token_stmt = (
+                    select(
+                        Organization.id,
+                        Organization.name,
+                        sa_coalesce(sa_sum(TokenUsage.input_tokens), 0).label("input_tokens"),
+                        sa_coalesce(sa_sum(TokenUsage.output_tokens), 0).label("output_tokens"),
+                        sa_coalesce(sa_sum(TokenUsage.total_tokens), 0).label("total_tokens"),
+                    )
+                    .where(panel_org_table_filter(scope))
+                    .outerjoin(
+                        TokenUsage,
+                        and_(
+                            Organization.id == TokenUsage.organization_id,
+                            TokenUsage.success,
+                            token_usage_excluding_mindbot_copy(),
+                        ),
+                    )
+                    .group_by(Organization.id, Organization.name)
                 )
-                .where(panel_org_table_filter(scope))
-                .outerjoin(
-                    TokenUsage,
-                    and_(
-                        Organization.id == TokenUsage.organization_id,
-                        TokenUsage.success,
-                        token_usage_excluding_mindbot_copy(),
-                    ),
-                )
-                .group_by(Organization.id, Organization.name)
-            )
-            org_token_stats = (await db.execute(org_token_stmt)).all()
+                org_token_stats = (await db.execute(org_token_stmt)).all()
 
-            for org_stat in org_token_stats:
-                token_stats_by_org[org_stat.id] = {
-                    "input_tokens": int(org_stat.input_tokens or 0),
-                    "output_tokens": int(org_stat.output_tokens or 0),
-                    "total_tokens": int(org_stat.total_tokens or 0),
-                }
-            totals = await mindbot_totals_for_org_ids(db, list(token_stats_by_org))
-            for org_key, mindbot_totals in totals.items():
-                token_stats_by_org[org_key] = add_token_period(token_stats_by_org[org_key], mindbot_totals)
-        except BACKGROUND_INFRA_ERRORS as e:
+                for org_stat in org_token_stats:
+                    token_stats_by_org[org_stat.id] = {
+                        "input_tokens": int(org_stat.input_tokens or 0),
+                        "output_tokens": int(org_stat.output_tokens or 0),
+                        "total_tokens": int(org_stat.total_tokens or 0),
+                    }
+                totals = await mindbot_totals_for_org_ids(db, list(token_stats_by_org))
+                for org_key, mindbot_totals in totals.items():
+                    token_stats_by_org[org_key] = add_token_period(
+                        token_stats_by_org[org_key],
+                        mindbot_totals,
+                    )
+        except (*BACKGROUND_INFRA_ERRORS, *DATABASE_ERRORS) as e:
             logger.debug("TokenUsage query failed: %s", e)
 
+    org_ids = [int(org.id) for org in orgs]
+    # A failed optional query aborts the Postgres transaction. Keep each one
+    # in a savepoint so the regional-admin names still load.
     try:
-        storage_used_by_org = await storage_used_bytes_by_org_ids(
-            db,
-            [int(org.id) for org in orgs],
-        )
-    except (*DATABASE_ERRORS, *COS_SDK_ERRORS) as e:
-        logger.debug("Organization storage usage query failed: %s", e)
-        storage_used_by_org = {}
-
-    try:
-        regional_admins_by_org = await regional_admin_names_by_org_ids(
-            db,
-            [int(org.id) for org in orgs],
-        )
+        async with db.begin_nested():
+            regional_admins_by_org = await regional_admin_names_by_org_ids(db, org_ids)
     except DATABASE_ERRORS as e:
         logger.debug("Organization regional admin query failed: %s", e)
         regional_admins_by_org = {}
+
+    try:
+        async with db.begin_nested():
+            storage_used_by_org = await storage_used_bytes_by_org_ids(db, org_ids)
+    except (*DATABASE_ERRORS, *COS_SDK_ERRORS) as e:
+        logger.debug("Organization storage usage query failed: %s", e)
+        storage_used_by_org = {}
 
     for org in orgs:
         user_count = user_counts_by_org.get(org.id, 0)
@@ -286,6 +293,7 @@ async def list_organizations_admin(
                 **mindmate_branding_list_fields(org),
                 **org_privatization_list_field(org),
                 **org_city_list_fields(org),
+                **org_institution_type_list_fields(org),
                 **school_tier_list_fields(org, user_count),
                 **teaching_design_template_list_field(org),
                 **custom_llm_list_fields(org),
@@ -561,6 +569,18 @@ async def update_organization_admin(
                     detail="Invalid city",
                 )
             setattr(org, "city", normalized_city)
+    if "institution_type" in request:
+        raw_type = request.get("institution_type")
+        if raw_type is None or str(raw_type).strip() == "":
+            setattr(org, "institution_type", None)
+        else:
+            normalized_type = normalize_institution_type(raw_type)
+            if not normalized_type:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Invalid institution type",
+                )
+            setattr(org, "institution_type", normalized_type)
     previous_subdomain = cast(Optional[str], getattr(org, "public_subdomain", None))
     next_subdomain = previous_subdomain
     subdomain_changed = False
@@ -741,6 +761,7 @@ async def update_organization_admin(
         **mindmate_branding_list_fields(org),
         **org_privatization_list_field(org),
         **org_city_list_fields(org),
+        **org_institution_type_list_fields(org),
         **school_tier_list_fields(org, member_count),
         **teaching_design_template_list_field(org),
         **custom_llm_list_fields(org),

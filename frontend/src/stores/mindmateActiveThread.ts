@@ -5,9 +5,10 @@
  * (MindMate → canvas → back). Prefetch cache remains for other use cases.
  */
 import { displayMindmateUserQueryForUi } from '@/utils/mindmateExtensionPageContext'
+import { stripHomeLibraryHandoff } from '@/utils/mindmateHomeLibraryHandoff'
 import {
   TEACHING_INSTRUCTION_KIND,
-  isTeachingInstructionReply,
+  isTeachingDesignReply,
 } from '@/utils/mindmateTeachingDesignFlag'
 
 export type FeedbackRating = 'like' | 'dislike' | null
@@ -103,7 +104,7 @@ export function mapDifyMessagesToMindMate(difyMessages: DifyHistoryMessage[]): M
       const mapped: MindMateMessage = {
         id: `hist_asst_${msg.id}_${seq}`,
         role: 'assistant',
-        content: msg.answer,
+        content: stripHomeLibraryHandoff(msg.answer),
         timestamp: baseTs + 1,
         difyMessageId: msg.id,
       }
@@ -111,7 +112,7 @@ export function mapDifyMessagesToMindMate(difyMessages: DifyHistoryMessage[]): M
       if (feedback) {
         mapped.feedback = feedback
       }
-      if (isTeachingInstructionReply(msg.answer)) {
+      if (isTeachingDesignReply(msg.answer)) {
         mapped.replyKind = TEACHING_INSTRUCTION_KIND
         mapped.exportWordTemplate = true
       }

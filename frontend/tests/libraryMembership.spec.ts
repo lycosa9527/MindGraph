@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
 import type { SavedDiagram } from '@/stores/savedDiagrams'
-import { conversationInMyLibrary, diagramInMyLibrary } from '@/utils/libraryMembership'
+import {
+  conversationInMyLibrary,
+  diagramInMyLibrary,
+  seminarInMyLibrary,
+} from '@/utils/libraryMembership'
 
 function diagram(overrides: Partial<SavedDiagram> = {}): SavedDiagram {
   return {
@@ -30,5 +34,25 @@ describe('libraryMembership', () => {
     const ids = new Set(['c1'])
     expect(conversationInMyLibrary('c1', ids)).toBe(true)
     expect(conversationInMyLibrary('c2', ids)).toBe(false)
+  })
+
+  it('keeps live seminars and saved ended seminars in the library', () => {
+    expect(seminarInMyLibrary({ session_id: 'live', title: 'Live', live: true })).toBe(true)
+    expect(
+      seminarInMyLibrary({
+        session_id: 'saved',
+        title: 'Saved',
+        ended_at: '2026-12-01T00:00:00Z',
+        library_saved_at: '2026-12-01T00:00:00Z',
+      })
+    ).toBe(true)
+    expect(
+      seminarInMyLibrary({
+        session_id: 'removed',
+        title: 'Removed',
+        ended_at: '2026-12-01T00:00:00Z',
+        library_saved_at: null,
+      })
+    ).toBe(false)
   })
 })

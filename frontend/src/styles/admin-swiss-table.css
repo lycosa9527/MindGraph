@@ -48,6 +48,31 @@
   color: #8a9ab5;
 }
 
+.admin-roles-tab__bound-schools {
+  display: inline-block;
+  max-width: 18rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.admin-roles-tab__bound-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #1e3358;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-roles-tab__bound-link:hover {
+  color: #1b6be3;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .admin-swiss-table :deep(.el-table__header th) {
   background: #f5f9fe !important;
   color: #5d7191;

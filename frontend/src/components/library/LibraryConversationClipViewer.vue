@@ -16,6 +16,7 @@ import {
   renderRichMarkdownHtml,
 } from '@/composables/core/lazyMarkdown'
 import type { LibraryConversationClipDetail } from '@/utils/libraryConversationClips'
+import { stripTeachingDesignFlags } from '@/utils/mindmateTeachingDesignFlag'
 
 const props = defineProps<{
   clip: LibraryConversationClipDetail
@@ -36,7 +37,7 @@ const rendered = computed(() => {
   return props.clip.messages.map((message, index) => ({
     key: `${message.role}-${index}`,
     role: message.role,
-    html: renderRichMarkdownHtml(message.content),
+    html: renderRichMarkdownHtml(stripTeachingDesignFlags(message.content)),
   }))
 })
 </script>

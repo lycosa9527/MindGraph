@@ -11,7 +11,7 @@ import { useLanguage } from '@/composables/core/useLanguage'
 import { useNotifications } from '@/composables/core/useNotifications'
 import { useFaceChatReviewDrafts } from '@/composables/mindmate/useFaceChatReviewDrafts'
 import {
-  FACE_CHAT_TEMPLATE_IDS,
+  FACE_CHAT_PICKER_TEMPLATE_IDS,
   type FaceChatReviewTab,
   type FaceChatTemplateId,
   faceChatMinutes,
@@ -37,6 +37,7 @@ const { drafted, drafting, timelineDrafting, verbatimDrafting, timelineDraft, ve
   useFaceChatReviewDrafts({
     turns: toRef(props, 'turns'),
     sessionId: toRef(props, 'sessionId'),
+    fileId: ref(''),
     template,
     labelForSpeakerId: (speakerId) => props.labelForSpeakerId(speakerId),
   })
@@ -148,7 +149,7 @@ onBeforeUnmount(() => {
           class="mm-face-review__menu"
         >
           <li
-            v-for="item in FACE_CHAT_TEMPLATE_IDS"
+            v-for="item in FACE_CHAT_PICKER_TEMPLATE_IDS"
             :key="item"
           >
             <button
