@@ -5,6 +5,7 @@ from __future__ import annotations
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from fastapi.routing import iter_route_contexts
 
 from routers.api.mindmate_seminar_routes import router
 from services.features.mindmate_seminar.face_chat_template_prompts import (
@@ -28,21 +29,7 @@ def _prompt(template: str, language: str = "zh", transcript: str = _TRANSCRIPT) 
 
 def _mounted_paths() -> set[str]:
     """Paths after included seminar routers pick up the parent prefix."""
-    paths: set[str] = set()
-    for route in router.routes:
-        direct = getattr(route, "path", "")
-        if isinstance(direct, str) and direct:
-            paths.add(direct)
-        candidates = getattr(route, "effective_candidates", None)
-        if callable(candidates):
-            candidates = candidates()
-        if not isinstance(candidates, list):
-            continue
-        for candidate in candidates:
-            mounted = getattr(candidate, "path", "")
-            if isinstance(mounted, str) and mounted:
-                paths.add(mounted)
-    return paths
+    return {route.path for route in iter_route_contexts(router.routes) if route.path}
 
 
 def test_face_chat_template_route_is_registered() -> None:
@@ -122,18 +109,10 @@ def test_timeline_prompt_writes_a_lead_and_a_paragraph() -> None:
 def test_face_chat_audio_route_is_registered() -> None:
     """The recording can be stored beside the original transcript."""
     assert "/mindmate/seminar/{session_id}/face-chat/audio" in _mounted_paths()
-    methods = set()
-    for route in router.routes:
-        if getattr(route, "path", "") == "/mindmate/seminar/{session_id}/face-chat/audio":
-            methods.update(getattr(route, "methods", set()) or set())
-        candidates = getattr(route, "effective_candidates", None)
-        if callable(candidates):
-            candidates = candidates()
-        if not isinstance(candidates, list):
-            continue
-        for candidate in candidates:
-            if getattr(candidate, "path", "") == "/mindmate/seminar/{session_id}/face-chat/audio":
-                methods.update(getattr(candidate, "methods", set()) or set())
+    methods: set[str] = set()
+    for route in iter_route_contexts(router.routes):
+        if route.path == "/mindmate/seminar/{session_id}/face-chat/audio":
+            methods.update(route.methods or set())
     assert "GET" in methods
     assert "PUT" in methods
 

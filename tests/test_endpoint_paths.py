@@ -107,12 +107,13 @@ def _mounted() -> set[tuple[str, str]]:
     """Resolve nested prefixes without invoking live callbacks or relying on a non-404 response."""
     paths: list[tuple[str, str]] = []
     for route in iter_route_contexts(app.routes):
+        path = route.path
         if isinstance(route.original_route, WebSocketRoute):
-            paths.append(("WS", route.starlette_route.path))
-        elif isinstance(route.original_route, Mount):
-            paths.append(("MOUNT", route.original_route.path))
-        elif route.path and route.methods:
-            paths.extend((method, route.path) for method in route.methods)
+            paths.append(("WS", path or ""))
+        elif isinstance(route.original_route, Mount) and path:
+            paths.append(("MOUNT", path))
+        elif path and route.methods:
+            paths.extend((method, path) for method in route.methods)
     unique = set(paths)
     assert len(unique) == len(paths), {key for key in unique if paths.count(key) > 1}
     return unique
