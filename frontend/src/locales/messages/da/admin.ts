@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Et online videobibliotek i administrationspanelet, hvor skoleadministratorer kan gennemse og uploade videoer.',
   'admin.feature.clipTeaching': 'Skiveskåret undervisning',
   'admin.feature.clipTeachingHint': 'Udskårne lektioner i sidebjælken: upload videoer, indstil afspilningsintervaller og kapitler, og tilføj kursusmateriale og kommentarer. Fra som standard.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Interaktiv webside upload og del links i min portefølje. Fra som standard.',
   'admin.feature.studentLearningSpace': 'læringsrum',

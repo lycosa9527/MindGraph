@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'மேலாண்மை குழுவில் உள்ள டென்சென்ட் கிளவுட் ஆன்-டிமாண்ட் மீடியா லைப்ரரி பள்ளி நிர்வாகிகளை வீடியோக்களை உலாவவும் பதிவேற்றவும் அனுமதிக்கிறது.',
   'admin.feature.clipTeaching': 'வெட்டப்பட்ட கற்பித்தல்',
   'admin.feature.clipTeachingHint': 'பக்கப்பட்டியில் வெட்டப்பட்ட பாடங்கள்: வீடியோக்களைப் பதிவேற்றவும், பின்னணி இடைவெளிகள் மற்றும் அத்தியாயங்களை அமைக்கவும், பாடப்பொருள் மற்றும் கருத்துகளைச் சேர்க்கவும். இயல்பாக ஆஃப்.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'ஊடாடும் இணையப் பக்கத்தைப் பதிவேற்றி, எனது போர்ட்ஃபோலியோவில் உள்ள இணைப்புகளைப் பகிரவும். இயல்பாக ஆஃப்.',
   'admin.feature.studentLearningSpace': 'கற்றல் இடம்',

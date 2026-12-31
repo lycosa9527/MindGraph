@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': '관리 패널의 Tencent Cloud 주문형 미디어 라이브러리를 통해 학교 관리자는 비디오를 검색하고 업로드할 수 있습니다.',
   'admin.feature.clipTeaching': '슬라이스티칭',
   'admin.feature.clipTeachingHint': '사이드바의 슬라이스 레슨: 비디오 업로드, 재생 간격 및 챕터 설정, 코스웨어 및 댓글 추가. 기본적으로 꺼져 있습니다.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': '내 포트폴리오의 대화형 웹 페이지 업로드 및 공유 링크. 기본적으로 꺼져 있습니다.',
   'admin.feature.studentLearningSpace': '학습 공간',

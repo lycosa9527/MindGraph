@@ -158,7 +158,11 @@ function goToLearningSpace() {
       </button>
 
       <button
-        v-if="authStore.isAuthenticated && !isLearningSpaceStudent"
+        v-if="
+          authStore.isAuthenticated &&
+          !isLearningSpaceStudent &&
+          featureFlagsStore.flags?.feature_teaching_workspace
+        "
         class="feature-card w-full flex items-center gap-4 p-5 bg-white rounded-2xl border border-gray-200 active:bg-gray-50 transition-colors text-left"
         @click="router.push('/m/teaching-workspace')"
       >

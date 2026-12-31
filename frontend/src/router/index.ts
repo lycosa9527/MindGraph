@@ -469,11 +469,10 @@ router.beforeEach(async (to, from) => {
     }
   }
 
-  if (
-    (to.name === 'TeachingWorkspace' || to.name === 'MobileTeachingWorkspace') &&
-    authStore.user?.role === 'student'
-  ) {
-    return { path: signedInHomePath(authStore.user.role, isMobile.value) }
+  if (to.name === 'TeachingWorkspace' || to.name === 'MobileTeachingWorkspace') {
+    if (authStore.user?.role === 'student' || !featureFlagsStore.getFeatureTeachingWorkspace()) {
+      return { path: signedInHomePath(authStore.user?.role, isMobile.value) }
+    }
   }
 
   if (to.name === 'MobileOrgs') {

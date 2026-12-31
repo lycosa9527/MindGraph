@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Медиатека Tencent Cloud по запросу на панели управления позволяет администраторам школы просматривать и загружать видео.',
   'admin.feature.clipTeaching': 'Нарезанное обучение',
   'admin.feature.clipTeachingHint': 'Нарезанные уроки на боковой панели: загружайте видео, устанавливайте интервалы воспроизведения и главы, а также добавляйте учебные материалы и комментарии. По умолчанию выключено.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Интерактивная загрузка веб-страниц и обмен ссылками в моем портфолио. По умолчанию выключено.',
   'admin.feature.studentLearningSpace': 'учебное пространство',

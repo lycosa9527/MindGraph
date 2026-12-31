@@ -54,7 +54,11 @@ def fixture_api(monkeypatch: pytest.MonkeyPatch) -> FastAPI:
     app = FastAPI()
     app.include_router(router)
     app.middleware("http")(feature_gate.feature_flag_gate)
-    monkeypatch.setattr(feature_gate, "config", SimpleNamespace(FEATURE_AI_COURSE_RESOURCE=False))
+    monkeypatch.setattr(
+        feature_gate,
+        "config",
+        SimpleNamespace(FEATURE_AI_COURSE_RESOURCE=False, FEATURE_TEACHING_WORKSPACE=True),
+    )
     monkeypatch.setattr(interactive_pages, "check_endpoint_rate_limit", AsyncMock())
     monkeypatch.setattr(interactive_pages.llm_service, "chat", AsyncMock(return_value=json.dumps(_DECK)))
     return app
@@ -76,6 +80,20 @@ def test_both_routes_require_account(api: FastAPI, monkeypatch: pytest.MonkeyPat
     assert client.post(_PLAN_URL, json=_REQUEST).status_code == 401
     assert client.post(_STREAM_URL, json=_REQUEST).status_code == 401
     load.assert_not_called()
+
+
+def test_workspace_flag_off_hides_api(api: FastAPI, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The workspace API stays closed while FEATURE_TEACHING_WORKSPACE is off."""
+    monkeypatch.setattr(
+        feature_gate,
+        "config",
+        SimpleNamespace(FEATURE_AI_COURSE_RESOURCE=False, FEATURE_TEACHING_WORKSPACE=False),
+    )
+    api.dependency_overrides[get_current_user] = lambda: SimpleNamespace(id=42, organization_id=7)
+    client = TestClient(api)
+    assert client.get(_TEMPLATE_URL).status_code == 404
+    assert client.get("/api/teaching-workspace/catalog").status_code == 404
+    assert client.post(_PLAN_URL, json=_REQUEST).status_code == 404
 
 
 def test_workspace_student_access(api: FastAPI) -> None:

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Maktaba ya video ya mtandaoni katika paneli ya msimamizi kwa ajili ya wasimamizi wa shule kuvinjari na kupakia video.',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Pakia ukurasa wa wavuti shirikishi na ushiriki viungo kwenye kwingineko yangu. Imezimwa kwa chaguo-msingi.',
   'admin.feature.studentLearningSpace': 'nafasi ya kujifunza',

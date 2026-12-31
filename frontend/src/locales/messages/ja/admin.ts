@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': '管理パネルの Tencent Cloud オンデマンド メディア ライブラリを使用すると、学校管理者はビデオを閲覧してアップロードできます。',
   'admin.feature.clipTeaching': 'スライスした教え',
   'admin.feature.clipTeachingHint': 'サイドバーでスライスされたレッスン: ビデオをアップロードし、再生間隔とチャプターを設定し、コースウェアとコメントを追加します。 デフォルトではオフです。',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'インタラクティブな Web ページをアップロードし、ポートフォリオ内のリンクを共有します。 デフォルトではオフです。',
   'admin.feature.studentLearningSpace': '学習スペース',

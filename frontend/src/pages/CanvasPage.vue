@@ -1781,7 +1781,7 @@ onUnmounted(() => {
     </CanvasChrome>
 
     <InteractivePageStudio
-      v-if="teachingStudio.mode !== 'idle' && !isViewer"
+      v-if="teachingStudio.enabled && teachingStudio.mode !== 'idle' && !isViewer"
       :key="authStore.user?.id"
       :visible="teachingStudio.mode === 'open'"
       :diagram-id="currentDiagramId"

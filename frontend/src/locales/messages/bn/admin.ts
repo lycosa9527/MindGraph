@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'স্কুল প্রশাসকদের ভিডিও ব্রাউজ এবং আপলোড করার জন্য অ্যাডমিন প্যানেলে একটি অনলাইন ভিডিও লাইব্রেরি৷',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'ইন্টারেক্টিভ ওয়েব পেজ আপলোড করুন এবং আমার পোর্টফোলিওতে লিঙ্ক শেয়ার করুন। ডিফল্টরূপে বন্ধ।',
   'admin.feature.studentLearningSpace': 'শেখার স্থান',

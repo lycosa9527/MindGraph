@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Die Tencent Cloud-mediabiblioteek op aanvraag in die bestuurspaneel laat skooladministrateurs toe om deur video\'s te blaai en op te laai.',
   'admin.feature.clipTeaching': 'Gesnyde onderrig',
   'admin.feature.clipTeachingHint': 'Gesnyde lesse in die sybalk: laai video\'s op, stel afspeelintervalle en hoofstukke in, en voeg kursusware en opmerkings by. Af by verstek.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Interaktiewe webblad oplaai en deel skakels in my portefeulje. Af by verstek.',
   'admin.feature.studentLearningSpace': 'leerruimte',

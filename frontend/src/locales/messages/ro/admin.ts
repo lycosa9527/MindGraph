@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'O bibliotecă video online în panoul de administrare pentru ca administratorii școlii să răsfoiască și să încarce videoclipuri.',
   'admin.feature.clipTeaching': 'Predare feliată',
   'admin.feature.clipTeachingHint': 'Lecții tăiate în bara laterală: încărcați videoclipuri, setați intervale de redare și capitole și adăugați cursuri și comentarii. Oprit implicit.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Încărcați pagini web interactive și partajați link-uri în portofoliul meu. Oprit implicit.',
   'admin.feature.studentLearningSpace': 'spatiu de invatare',

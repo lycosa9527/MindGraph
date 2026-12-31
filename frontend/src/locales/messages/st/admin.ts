@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Laeborari ea livideo ea inthaneteng e phanele ea tsamaiso bakeng sa batsamaisi ba sekolo ho sheba le ho kenya livideo.',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Kenya leqephe la webo le sebelisanang \'me le arolelane likhokahano potefoliong ea ka. E tima ka ho sa feleng.',
   'admin.feature.studentLearningSpace': 'sebaka sa ho ithuta',

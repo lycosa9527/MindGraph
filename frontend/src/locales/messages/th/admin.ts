@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'ไลบรารีสื่อตามความต้องการของ Tencent Cloud ในแผงการจัดการช่วยให้ผู้ดูแลระบบของโรงเรียนเรียกดูและอัปโหลดวิดีโอได้',
   'admin.feature.clipTeaching': 'การสอนแบบหั่นบาง ๆ',
   'admin.feature.clipTeachingHint': 'บทเรียนแบบแบ่งส่วนในแถบด้านข้าง: อัปโหลดวิดีโอ กำหนดช่วงเวลาและบทในการเล่น และเพิ่มบทเรียนและความคิดเห็น ปิดโดยค่าเริ่มต้น',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'การอัปโหลดหน้าเว็บแบบโต้ตอบและแบ่งปันลิงก์ในแฟ้มผลงานของฉัน ปิดโดยค่าเริ่มต้น',
   'admin.feature.studentLearningSpace': 'พื้นที่การเรียนรู้',

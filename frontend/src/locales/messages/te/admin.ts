@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'మేనేజ్‌మెంట్ ప్యానెల్‌లోని టెన్సెంట్ క్లౌడ్ ఆన్-డిమాండ్ మీడియా లైబ్రరీ పాఠశాల నిర్వాహకులను వీడియోలను బ్రౌజ్ చేయడానికి మరియు అప్‌లోడ్ చేయడానికి అనుమతిస్తుంది.',
   'admin.feature.clipTeaching': 'ముక్కలు చేసిన బోధన',
   'admin.feature.clipTeachingHint': 'సైడ్‌బార్‌లో ముక్కలు చేసిన పాఠాలు: వీడియోలను అప్‌లోడ్ చేయండి, ప్లేబ్యాక్ విరామాలు మరియు అధ్యాయాలను సెట్ చేయండి మరియు కోర్స్‌వేర్ మరియు వ్యాఖ్యలను జోడించండి. డిఫాల్ట్‌గా ఆఫ్.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'ఇంటరాక్టివ్ వెబ్ పేజీని అప్‌లోడ్ చేయండి మరియు నా పోర్ట్‌ఫోలియోలో లింక్‌లను భాగస్వామ్యం చేయండి. డిఫాల్ట్‌గా ఆఫ్.',
   'admin.feature.studentLearningSpace': 'నేర్చుకునే స్థలం',

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Mrežna videoteka u administratorskoj ploči za školske administratore za pregledavanje i učitavanje videozapisa.',
   'admin.feature.clipTeaching': 'Isjeckana nastava',
   'admin.feature.clipTeachingHint': 'Isječene lekcije na bočnoj traci: učitajte videozapise, postavite intervale reprodukcije i poglavlja te dodajte sadržaje i komentare. Isključeno prema zadanim postavkama.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Interaktivno učitavanje web stranica i dijeljenje poveznica u mom portfelju. Isključeno prema zadanim postavkama.',
   'admin.feature.studentLearningSpace': 'prostor za učenje',

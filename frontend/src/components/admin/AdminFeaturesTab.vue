@@ -59,6 +59,7 @@ interface FeatureFlagsPayload extends AdminFeatureFlagsPayload {
   feature_mcp_http: boolean
   feature_concept_map: boolean
   feature_mindagent: boolean
+  feature_teaching_workspace: boolean
   feature_org_access?: Record<string, FeatureOrgAccessEntry>
 }
 
@@ -108,6 +109,12 @@ const ROWS: RowDef[] = [
     envKey: 'FEATURE_CLIP_TEACHING',
     labelKey: 'admin.feature.clipTeaching',
     hintKey: 'admin.feature.clipTeachingHint',
+  },
+  {
+    apiKey: 'feature_teaching_workspace',
+    envKey: 'FEATURE_TEACHING_WORKSPACE',
+    labelKey: 'admin.feature.teachingWorkspace',
+    hintKey: 'admin.feature.teachingWorkspaceHint',
   },
   {
     apiKey: 'feature_ai_course_resource',

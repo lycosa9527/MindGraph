@@ -330,6 +330,11 @@ def test_mindagent_flag_maps_to_config_attr():
     assert FEATURE_KEY_TO_CONFIG_ATTR["feature_mindagent"] == "FEATURE_MINDAGENT"
 
 
+def test_teaching_workspace_flag_maps_to_config_attr():
+    """AI工作坊 stays behind FEATURE_TEACHING_WORKSPACE."""
+    assert FEATURE_KEY_TO_CONFIG_ATTR["feature_teaching_workspace"] == "FEATURE_TEACHING_WORKSPACE"
+
+
 @pytest.mark.asyncio
 async def test_feature_flag_gate_blocks_mindagent_when_disabled():
     """MindAgent API is gated when FEATURE_MINDAGENT is off."""
@@ -353,6 +358,33 @@ async def test_feature_flag_gate_allows_mindagent_when_enabled():
         SimpleNamespace(FEATURE_MINDAGENT=True),
     ):
         response = await feature_flag_gate(_request("/api/mindagent/threads"), call_next)
+    assert response is downstream
+    call_next.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_feature_flag_gate_blocks_teaching_workspace_when_disabled():
+    """AI工作坊 API is gated when FEATURE_TEACHING_WORKSPACE is off."""
+    call_next = AsyncMock(return_value=MagicMock(status_code=200))
+    with patch(
+        "services.infrastructure.http.feature_gate.config",
+        SimpleNamespace(FEATURE_TEACHING_WORKSPACE=False),
+    ):
+        response = await feature_flag_gate(_request("/api/teaching-workspace/tasks"), call_next)
+    assert response.status_code == 404
+    call_next.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_feature_flag_gate_allows_teaching_workspace_when_enabled():
+    """AI工作坊 requests pass through when FEATURE_TEACHING_WORKSPACE is on."""
+    downstream = MagicMock(status_code=200)
+    call_next = AsyncMock(return_value=downstream)
+    with patch(
+        "services.infrastructure.http.feature_gate.config",
+        SimpleNamespace(FEATURE_TEACHING_WORKSPACE=True),
+    ):
+        response = await feature_flag_gate(_request("/api/teaching-workspace/tasks"), call_next)
     assert response is downstream
     call_next.assert_awaited_once()
 

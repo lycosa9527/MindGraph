@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Онлайн видео библиотека в административния панел за училищни администратори, за да преглеждат и качват видеоклипове.',
   'admin.feature.clipTeaching': 'Нарязано обучение',
   'admin.feature.clipTeachingHint': 'Нарязани уроци в страничната лента: качвайте видеоклипове, задавайте интервали за възпроизвеждане и глави и добавяйте курсове и коментари. Изключено по подразбиране.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Интерактивни връзки за качване и споделяне на уеб страници в моето портфолио. Изключено по подразбиране.',
   'admin.feature.studentLearningSpace': 'учебно пространство',

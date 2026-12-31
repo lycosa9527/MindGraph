@@ -216,6 +216,7 @@ def test_protected_routes_reach_auth(method: str, path: str) -> None:
         FEATURE_CLIP_TEACHING=True,
         FEATURE_CERTIFICATION=True,
         FEATURE_AI_COURSE_RESOURCE=True,
+        FEATURE_TEACHING_WORKSPACE=True,
         FEATURE_LIBRARY=False,
         FEATURE_KNOWLEDGE_SPACE=False,
         FEATURE_MINDAGENT=True,

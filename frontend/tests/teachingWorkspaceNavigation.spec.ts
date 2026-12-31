@@ -23,10 +23,15 @@ const auth = reactive({
 const ui = reactive({ sidebarCollapsed: false, syncGuestLocaleFromBrowser: vi.fn() })
 const mobile = { value: false }
 const flags = {
-  flags: { feature_ai_course_resource: false, feature_student_learning_space: false },
+  flags: {
+    feature_ai_course_resource: false,
+    feature_student_learning_space: false,
+    feature_teaching_workspace: true,
+  },
   fetchFlags: vi.fn(),
   getFeatureTraining: () => false,
   getFeatureStudentLearningSpace: () => false,
+  getFeatureTeachingWorkspace: () => flags.flags.feature_teaching_workspace,
 }
 
 vi.mock('@/stores/auth', () => ({ useAuthStore: () => auth }))
@@ -90,6 +95,7 @@ beforeEach(async () => {
   auth.user = { role: 'teacher' }
   mobile.value = false
   ui.sidebarCollapsed = false
+  flags.flags.feature_teaching_workspace = true
   await router.push('/mindgraph')
 })
 
@@ -99,6 +105,15 @@ afterEach(() => {
 })
 
 describe('AI Teaching Workspace navigation', () => {
+  it('hides the workspace when FEATURE_TEACHING_WORKSPACE is off', async () => {
+    flags.flags.feature_teaching_workspace = false
+    mountSidebar()
+    expect(host.querySelector(selector)).toBeNull()
+    expect(host.querySelector('[data-task-history]')).toBeNull()
+    await router.push('/teaching-workspace/task-1')
+    expect(router.currentRoute.value.path).toBe('/mindgraph')
+  })
+
   it('opens from the sidebar with course resources disabled and stays active when collapsed', async () => {
     mountSidebar()
     const button = host.querySelector<HTMLButtonElement>(selector)
@@ -193,5 +208,17 @@ describe('AI Teaching Workspace navigation', () => {
     auth.user = null
     await nextTick()
     expect(card()).toBeUndefined()
+  })
+
+  it('hides the mobile hub card when the workspace flag is off', async () => {
+    mobile.value = true
+    flags.flags.feature_teaching_workspace = false
+    app = createApp(MobileHomePage)
+    app.component('I18nText', I18nText)
+    app.use(router).mount(host)
+    const card = Array.from(host.querySelectorAll('button')).find((node) =>
+      node.textContent.includes('canvas.web.workspace')
+    )
+    expect(card).toBeUndefined()
   })
 })

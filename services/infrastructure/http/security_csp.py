@@ -18,10 +18,13 @@ from services.auth.tsec.csp import (
     tsec_csp_extra,
 )
 
-# JSON is not a document. The browser ignores CSP on it. The full SPA policy
-# plus five session cookies exceeds nginx's default one-page proxy header
-# buffer (4096 bytes) and the proxy answers 502 after the app has finished.
-API_JSON_CONTENT_SECURITY_POLICY = "default-src 'none'; frame-ancestors 'none'"
+# JSON and redirects are not documents. The browser ignores CSP on them. The
+# full SPA policy plus session cookies exceeds nginx's default one-page proxy
+# header buffer (4096 bytes) and the proxy answers 502 after the app has
+# finished. Login JSON, WeChat/DingTalk callbacks, Word embed, and school SSO
+# all set session cookies on those non-document replies.
+NON_DOCUMENT_CONTENT_SECURITY_POLICY = "default-src 'none'; frame-ancestors 'none'"
+_REDIRECT_STATUS_CODES = frozenset({301, 302, 303, 307, 308})
 
 OFFICE_JS_CDN = "https://appsforoffice.microsoft.com"
 WORD_ADDIN_MANUAL_FRAME = "https://365.kdocs.cn"
@@ -34,9 +37,16 @@ ALIPAY_FORM_ACTION = (
 
 
 def content_type_is_json(content_type: str | None) -> bool:
-    """True when the response body is JSON, including a charset parameter."""
+    """True for JSON media types, including RFC 6839 ``+json`` suffixes."""
     media = (content_type or "").partition(";")[0].strip().lower()
-    return media == "application/json"
+    return media == "application/json" or media.endswith("+json")
+
+
+def response_uses_short_csp(*, content_type: str | None, status_code: int | None) -> bool:
+    """True when the browser will not apply a document CSP to this response."""
+    if content_type_is_json(content_type):
+        return True
+    return status_code in _REDIRECT_STATUS_CODES
 
 
 def word_addin_content_security_policy() -> str:

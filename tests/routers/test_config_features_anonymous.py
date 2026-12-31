@@ -23,4 +23,5 @@ async def test_anonymous_workshop_preview_org_ids_are_empty(
     assert response.workshop_chat_preview_org_ids == []
     assert response.feature_concept_map is False
     assert response.feature_mindagent is False
+    assert response.feature_teaching_workspace is False
     assert hasattr(response, "feature_mcp_http")

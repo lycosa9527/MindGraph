@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Ile-ikawe fidio ori ayelujara kan ninu igbimọ abojuto fun awọn alabojuto ile-iwe lati ṣe lilọ kiri lori ayelujara ati gbejade awọn fidio.',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Ibanisọrọpọ oju-iwe wẹẹbu ati pinpin awọn ọna asopọ ninu portfolio mi. Paa nipa aiyipada.',
   'admin.feature.studentLearningSpace': 'aaye eko',

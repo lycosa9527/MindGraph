@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Online videoknižnica v administračnom paneli pre školských administrátorov na prehliadanie a nahrávanie videí.',
   'admin.feature.clipTeaching': 'Rozrezané učenie',
   'admin.feature.clipTeachingHint': 'Rozdelené lekcie na bočnom paneli: nahrajte videá, nastavte intervaly prehrávania a kapitoly a pridajte výukový softvér a komentáre. Predvolene vypnuté.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Nahrávanie interaktívnych webových stránok a zdieľanie odkazov v mojom portfóliu. Predvolene vypnuté.',
   'admin.feature.studentLearningSpace': 'priestor na učenie',

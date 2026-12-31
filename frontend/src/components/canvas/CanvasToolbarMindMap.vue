@@ -497,6 +497,9 @@ function openClassroom(): void {
 }
 
 function openInteractivePage(): void {
+  if (!studio.enabled) {
+    return
+  }
   if (aiBlockedByCollab.value) {
     notifyCollabGuestAiBlocked()
     return
@@ -1769,7 +1772,7 @@ watch(
     <CanvasShareToSeminarDialog v-model="shareSeminarOpen" />
     <CanvasKnowledgeModal v-model:open="knowledgeOpen" />
     <InteractivePageStudio
-      v-if="localStudio && studio.mode !== 'idle'"
+      v-if="localStudio && studio.enabled && studio.mode !== 'idle'"
       :key="authStore.user?.id"
       :visible="studio.mode === 'open'"
       @generating="studio.generating = $event"

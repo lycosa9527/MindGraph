@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'La libreria multimediale on-demand di Tencent Cloud nel pannello di gestione consente agli amministratori scolastici di sfogliare e caricare video.',
   'admin.feature.clipTeaching': 'Insegnamento a fette',
   'admin.feature.clipTeachingHint': 'Lezioni suddivise nella barra laterale: carica video, imposta intervalli e capitoli di riproduzione e aggiungi materiale didattico e commenti. Disattivato per impostazione predefinita.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Caricamento di pagine Web interattive e condivisione di collegamenti nel mio portafoglio. Disattivato per impostazione predefinita.',
   'admin.feature.studentLearningSpace': 'spazio di apprendimento',

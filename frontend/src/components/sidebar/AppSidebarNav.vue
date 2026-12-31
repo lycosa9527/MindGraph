@@ -61,7 +61,11 @@ const s = reactive(_raw)
 const { seminarUnreadTotal } = useSeminarUnreadSummary()
 const showMindmateHistory = computed(() => !teacherOffline && !s.isLearningSpaceStudent)
 const showTeachingTasks = computed(
-  () => !teacherOffline && s.isAuthenticated && s.authStore.user?.role !== 'student'
+  () =>
+    !teacherOffline &&
+    s.isAuthenticated &&
+    s.authStore.user?.role !== 'student' &&
+    s.featureTeachingWorkspace
 )
 const mindmateUnreadLabel = computed(() => {
   const n = seminarUnreadTotal.value

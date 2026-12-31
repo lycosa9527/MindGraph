@@ -89,6 +89,9 @@ export default {
   'admin.feature.clipTeaching': '切片式教学',
   'admin.feature.clipTeachingHint':
     '学校管理员上传课堂视频并编排切片，同机构非学生成员可标记画面、添加标签和参与研讨。默认关闭。',
+  'admin.feature.teachingWorkspace': 'AI工作坊',
+  'admin.feature.teachingWorkspaceHint':
+    '教师从主题、图示或资料生成互动网页。关闭后侧边栏、画布入口和接口一并关闭。默认关闭。',
   'admin.feature.aiCourseResource': '互动网页',
   'admin.feature.aiCourseResourceHint': '我的作品库中的互动网页上传与分享链接。默认关闭。',
   'admin.feature.studentLearningSpace': '学习空间',

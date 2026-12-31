@@ -99,6 +99,7 @@ class FeatureFlagsResponse(BaseModel):
     feature_mcp_http: bool = False
     feature_concept_map: bool = False
     feature_mindagent: bool = False
+    feature_teaching_workspace: bool = False
     feature_kitty_agent: bool
     feature_auth_pixel_battle: bool
     feature_test_server_banner: bool
@@ -161,6 +162,7 @@ async def get_feature_flags(
         feature_mcp_http=config.FEATURE_MCP_HTTP,
         feature_concept_map=config.FEATURE_CONCEPT_MAP,
         feature_mindagent=config.FEATURE_MINDAGENT,
+        feature_teaching_workspace=config.FEATURE_TEACHING_WORKSPACE,
         feature_kitty_agent=True,
         feature_auth_pixel_battle=config.FEATURE_AUTH_PIXEL_BATTLE,
         feature_test_server_banner=config.FEATURE_TEST_SERVER_BANNER,

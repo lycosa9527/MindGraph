@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'ಮ್ಯಾನೇಜ್‌ಮೆಂಟ್ ಪ್ಯಾನೆಲ್‌ನಲ್ಲಿರುವ ಟೆನ್ಸೆಂಟ್ ಕ್ಲೌಡ್ ಆನ್-ಡಿಮಾಂಡ್ ಮೀಡಿಯಾ ಲೈಬ್ರರಿಯು ಶಾಲಾ ನಿರ್ವಾಹಕರಿಗೆ ವೀಡಿಯೊಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಲು ಮತ್ತು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಅನುಮತಿಸುತ್ತದೆ.',
   'admin.feature.clipTeaching': 'ಕತ್ತರಿಸಿದ ಬೋಧನೆ',
   'admin.feature.clipTeachingHint': 'ಸೈಡ್‌ಬಾರ್‌ನಲ್ಲಿ ಸ್ಲೈಸ್ ಮಾಡಿದ ಪಾಠಗಳು: ವೀಡಿಯೊಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ, ಪ್ಲೇಬ್ಯಾಕ್ ಮಧ್ಯಂತರಗಳು ಮತ್ತು ಅಧ್ಯಾಯಗಳನ್ನು ಹೊಂದಿಸಿ ಮತ್ತು ಕೋರ್ಸ್‌ವೇರ್ ಮತ್ತು ಕಾಮೆಂಟ್‌ಗಳನ್ನು ಸೇರಿಸಿ. ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'ಇಂಟರ್ಯಾಕ್ಟಿವ್ ವೆಬ್ ಪುಟವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ನನ್ನ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದಲ್ಲಿ ಲಿಂಕ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್.',
   'admin.feature.studentLearningSpace': 'ಕಲಿಕೆಯ ಜಾಗ',

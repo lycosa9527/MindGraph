@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'تتيح مكتبة الوسائط عند الطلب Tencent Cloud الموجودة في لوحة الإدارة لمسؤولي المدرسة تصفح مقاطع الفيديو وتحميلها.',
   'admin.feature.clipTeaching': 'تعليم مقطع',
   'admin.feature.clipTeachingHint': 'دروس مقسمة في الشريط الجانبي: تحميل مقاطع الفيديو، وتعيين فترات التشغيل والفصول، وإضافة البرامج التعليمية والتعليقات. إيقاف بشكل افتراضي.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'تحميل صفحة ويب تفاعلية ومشاركة الروابط في محفظتي. إيقاف بشكل افتراضي.',
   'admin.feature.studentLearningSpace': 'مساحة التعلم',

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Μια ηλεκτρονική βιβλιοθήκη βίντεο στον πίνακα διαχείρισης για τους διαχειριστές του σχολείου για να περιηγηθούν και να ανεβάσουν βίντεο.',
   'admin.feature.clipTeaching': 'Διδασκαλία σε φέτες',
   'admin.feature.clipTeachingHint': 'Μαθήματα σε φέτες στην πλαϊνή γραμμή: ανεβάστε βίντεο, ορίστε διαστήματα αναπαραγωγής και κεφάλαια και προσθέστε προγράμματα μαθημάτων και σχόλια. Απενεργοποίηση από προεπιλογή.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Διαδραστικοί σύνδεσμοι μεταφόρτωσης και κοινής χρήσης ιστοσελίδων στο χαρτοφυλάκιό μου. Απενεργοποίηση από προεπιλογή.',
   'admin.feature.studentLearningSpace': 'χώρο μάθησης',

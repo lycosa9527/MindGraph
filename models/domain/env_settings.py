@@ -160,6 +160,10 @@ class FeatureFlagSettings(BaseModel):
         default=False,
         description="Enable the MindAgent teaching workspace. Off by default while in development.",
     )
+    FEATURE_TEACHING_WORKSPACE: bool = Field(
+        default=False,
+        description="Enable AI工作坊 (teaching workspace). Off by default.",
+    )
     FEATURE_SHOWCASE: bool = Field(
         default=True,
         description="Enable Showcase (案例广场) moderated public case gallery",

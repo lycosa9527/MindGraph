@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Hallintapaneelissa oleva online-videokirjasto, jonka avulla koulun ylläpitäjät voivat selata ja ladata videoita.',
   'admin.feature.clipTeaching': 'Viipaloitu opetus',
   'admin.feature.clipTeachingHint': 'Viipaloidut oppitunnit sivupalkissa: lataa videoita, aseta toistovälit ja jaksot sekä lisää kurssimateriaalia ja kommentteja. Oletuksena pois päältä.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Interaktiivisten verkkosivujen lataaminen ja linkkien jakaminen portfoliossani. Oletuksena pois päältä.',
   'admin.feature.studentLearningSpace': 'oppimistilaa',

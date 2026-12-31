@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'කළමනාකරණ පැනලයේ ඇති Tencent Cloud on-demand මාධ්‍ය පුස්තකාලය පාසල් පරිපාලකයින්ට වීඩියෝ බ්‍රවුස් කිරීමට සහ උඩුගත කිරීමට ඉඩ සලසයි.',
   'admin.feature.clipTeaching': 'පෙති කපන ලද ඉගැන්වීම',
   'admin.feature.clipTeachingHint': 'පැති තීරුවේ පෙති කපන ලද පාඩම්: වීඩියෝ උඩුගත කරන්න, පසුධාවන කාල පරතරයන් සහ පරිච්ඡේද සකසන්න, සහ පාඨමාලා සහ අදහස් එක් කරන්න. පෙරනිමියෙන් අක්‍රියයි.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'අන්තර්ක්‍රියාකාරී වෙබ් පිටුව උඩුගත කර මගේ කළඹ තුළ සබැඳි බෙදා ගන්න. පෙරනිමියෙන් අක්‍රියයි.',
   'admin.feature.studentLearningSpace': 'ඉගෙනුම් අවකාශය',

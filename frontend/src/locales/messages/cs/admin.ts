@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Online videotéka na panelu administrátora pro školní administrátory, kde mohou procházet a nahrávat videa.',
   'admin.feature.clipTeaching': 'Nakrájené vyučování',
   'admin.feature.clipTeachingHint': 'Rozdělené lekce na postranním panelu: nahrajte videa, nastavte intervaly přehrávání a kapitoly a přidejte výukový software a komentáře. Ve výchozím nastavení vypnuto.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Interaktivní webové stránky nahrát a sdílet odkazy v mém portfoliu. Ve výchozím nastavení vypnuto.',
   'admin.feature.studentLearningSpace': 'učební prostor',

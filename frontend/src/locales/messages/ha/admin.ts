@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Laburaren bidiyo na kan layi a cikin kwamitin gudanarwa don masu gudanar da makaranta don lilo da loda bidiyo.',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Loda shafin yanar gizo mai hulɗa da raba hanyoyin haɗin gwiwa a cikin fayil na. Kashe ta tsohuwa.',
   'admin.feature.studentLearningSpace': 'sararin koyo',

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Online video library in the management panel for school admins to browse and upload videos.',
   'admin.feature.clipTeaching': 'Thin Slices Technique',
   'admin.feature.clipTeachingHint': 'School admins upload recordings and arrange slices. Non-student members of the same organization can mark frames, tag moments and discuss them. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'Interactive pages',
   'admin.feature.aiCourseResourceHint': 'Interactive page uploads and share links in My works. Off by default.',
   'admin.feature.studentLearningSpace': 'Learning Space',

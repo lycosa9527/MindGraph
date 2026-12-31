@@ -176,6 +176,30 @@ async def test_course_handoff_keeps_origin_on_form_post(
 
 
 @pytest.mark.asyncio
+async def test_handler_referrer_policy_survives_security_middleware() -> None:
+    """OAuth and school SSO set no-referrer on the redirect the browser follows."""
+    request = MagicMock()
+    request.url.scheme = "https"
+    request.url.path = "/sso/gxzh/callback"
+    request.url.port = 443
+    request.headers = {"host": "www.mindspringedu.com"}
+    request.state = SimpleNamespace()
+    response = MagicMock()
+    response.status_code = 303
+    response.headers = {"Referrer-Policy": "no-referrer", "location": "/"}
+
+    async def _call_next(_req):
+        return response
+
+    with patch.object(middleware_module, "is_https", return_value=True):
+        with patch.object(middleware_module, "config") as mock_config:
+            mock_config.debug = False
+            result = await middleware_module.add_security_headers(request, _call_next)
+
+    assert result.headers["Referrer-Policy"] == "no-referrer"
+
+
+@pytest.mark.asyncio
 async def test_production_csp_uses_nonce_when_request_state_has_nonce() -> None:
     """SPA shell responses with a nonce must drop 'unsafe-inline' from script-src."""
     request = MagicMock()

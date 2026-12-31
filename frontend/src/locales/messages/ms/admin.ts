@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Pustaka media atas permintaan Tencent Cloud dalam panel pengurusan membolehkan pentadbir sekolah menyemak imbas dan memuat naik video.',
   'admin.feature.clipTeaching': 'Ajaran yang dihiris',
   'admin.feature.clipTeachingHint': 'Pelajaran yang dihiris dalam bar sisi: muat naik video, tetapkan selang main balik dan bab, serta tambah perisian kursus dan ulasan. Mati secara lalai.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Muat naik halaman web interaktif dan kongsi pautan dalam portfolio saya. Mati secara lalai.',
   'admin.feature.studentLearningSpace': 'ruang pembelajaran',

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'បណ្ណាល័យវីដេអូអនឡាញនៅក្នុងផ្ទាំងគ្រប់គ្រងសម្រាប់អ្នកគ្រប់គ្រងសាលាដើម្បីរកមើល និងបង្ហោះវីដេអូ។',
   'admin.feature.clipTeaching': 'ការបង្រៀនកាត់',
   'admin.feature.clipTeachingHint': 'មេរៀនកាត់នៅក្នុងរបារចំហៀង៖ បង្ហោះវីដេអូ កំណត់ចន្លោះពេលចាក់សារថ្មី និងជំពូក ហើយបន្ថែមវគ្គសិក្សា និងមតិយោបល់។ បិទតាមលំនាំដើម។',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'ការបង្ហោះគេហទំព័រអន្តរកម្ម និងចែករំលែកតំណនៅក្នុងផលប័ត្ររបស់ខ្ញុំ។ បិទតាមលំនាំដើម។',
   'admin.feature.studentLearningSpace': 'កន្លែងរៀន',

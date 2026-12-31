@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Ilayibrari yevidiyo ekwi-intanethi kwiphaneli yolawulo ukwenzela ukuba abalawuli besikolo bakhangele baze bafake iividiyo.',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Ukulayishwa kwekhasi lewebhu elisebenzayo kwaye wabelane ngamakhonkco kwipotfoliyo yam. Icinywe ngokungagqibekanga.',
   'admin.feature.studentLearningSpace': 'indawo yokufunda',

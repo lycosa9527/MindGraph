@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Online videotár az adminisztrációs panelen, ahol az iskolai adminisztrátorok böngészhetnek és feltölthetnek videókat.',
   'admin.feature.clipTeaching': 'Szeletelt tanítás',
   'admin.feature.clipTeachingHint': 'Szeletelt leckék az oldalsávon: töltsön fel videókat, állítsa be a lejátszási időközöket és fejezeteket, és adjon hozzá tananyagot és megjegyzéseket. Alapértelmezés szerint ki.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Interaktív weboldalak feltöltése és hivatkozások megosztása a portfóliómban. Alapértelmezés szerint ki.',
   'admin.feature.studentLearningSpace': 'tanulási tér',

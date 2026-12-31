@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Ọbá akwụkwọ vidiyo dị n\'ịntanetị dị na ngalaba nchịkwa maka ndị nchịkwa ụlọ akwụkwọ ka ha chọgharịa na bulite vidiyo.',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Bulite ibe weebụ mmekọrịta yana kesaa njikọ na Pọtụfoliyo m. Gbanyụọ na ndabara.',
   'admin.feature.studentLearningSpace': 'ohere mmụta',

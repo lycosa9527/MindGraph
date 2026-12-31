@@ -9,6 +9,7 @@ import {
 } from 'vue'
 
 import { useCollabGuestAiGate } from '@/composables/collab/useCollabGuestAiGate'
+import { useFeatureFlags } from '@/composables/core/useFeatureFlags'
 import { useLearningAiGate } from '@/composables/learningSpace/useLearningAiGate'
 import { useAuthStore } from '@/stores'
 import { isTeacherOffline } from '@/teacher/runtime'
@@ -23,12 +24,14 @@ function createStudio() {
   const auth = useAuthStore()
   const { showCanvasAiFeatures } = useLearningAiGate()
   const { aiBlockedByCollab } = useCollabGuestAiGate()
+  const { featureTeachingWorkspace } = useFeatureFlags()
   const enabled = computed(
     () =>
       !isTeacherOffline() &&
       auth.isAuthenticated &&
       auth.user?.role !== 'student' &&
-      showCanvasAiFeatures.value
+      showCanvasAiFeatures.value &&
+      featureTeachingWorkspace.value
   )
   const session = reactive({
     enabled,

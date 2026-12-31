@@ -42,6 +42,16 @@ class FeaturesConfigMixin:
         return self._get_cached_value("FEATURE_MINDAGENT", "False").lower() == "true"
 
     @property
+    def FEATURE_TEACHING_WORKSPACE(self):
+        """Enable AI工作坊 (teaching workspace).
+
+        Disabled by default. Set FEATURE_TEACHING_WORKSPACE=True in .env to
+        enable. When off, /teaching-workspace and /api/teaching-workspace stay
+        closed. Saving pages to 我的作品库 still follows FEATURE_AI_COURSE_RESOURCE.
+        """
+        return self._get_cached_value("FEATURE_TEACHING_WORKSPACE", "False").lower() == "true"
+
+    @property
     def FEATURE_KITTY_WS_ENABLED(self):
         """Kitty Agent is a core module; its WebSocket is always served."""
         return True

@@ -46,10 +46,10 @@ from services.infrastructure.utils.spa_handler import (
     should_apply_no_cache,
 )
 from services.infrastructure.http.security_csp import (
-    API_JSON_CONTENT_SECURITY_POLICY,
-    content_type_is_json,
+    NON_DOCUMENT_CONTENT_SECURITY_POLICY,
     debug_content_security_policy,
     production_content_security_policy,
+    response_uses_short_csp,
     word_addin_content_security_policy,
 )
 from services.features.training.storage.backend import cos_training_enabled
@@ -477,9 +477,10 @@ async def add_security_headers(request: Request, call_next):
       FEATURE_CLIP_TEACHING is on, connect-src allows upload and TCPlayer play
       hosts, script-src allows tcsdk.com, and media-src allows the default vod2
       play domain.
-    - JSON responses (login, /api): a short ``default-src 'none'`` policy. The
-      document policy stays on HTML. The long policy on a cookie-bearing JSON
-      reply does not fit nginx's default 4KB upstream header buffer.
+    - JSON and redirects are not documents. They carry a short
+      ``default-src 'none'`` policy. HTML keeps the document policy. A
+      cookie-bearing login JSON or OAuth/SSO 303 with the document policy does
+      not fit nginx's default 4KB upstream header buffer.
     - DEBUG mode: Allows Swagger UI CDN (cdn.jsdelivr.net) for /docs endpoint
 
     Reviewed: 2025-10-26 - All directives verified against actual codebase
@@ -509,54 +510,62 @@ async def add_security_headers(request: Request, call_next):
     # Content Security Policy (controls what resources can load)
     # Tailored specifically for MindGraph's architecture
     # In DEBUG mode, allow Swagger UI CDN for /docs and /redoc endpoints
-    frame_ancestors = "'self'" if same_origin_frame else "'none'"
-    # Direct browser PUT to private COS (Showcase / Course Builder). Omit when
-    # COS is off so connect-src stays least-privilege. Online-library uploads
-    # add VOD upload, play, and tcsdk.com hosts only when FEATURE_VOD or
-    # FEATURE_CLIP_TEACHING is on.
-    # SPA serve strips Vite CSP <meta> so this header is the sole document policy.
-    cos_connect = cos_browser_csp_sources() if _browser_cos_connect_enabled() else ""
-    cos_connect_clause = f" {cos_connect}" if cos_connect else ""
-    course_cdn_clause = course_cdn_csp_source()
-    vod_connect_clause = _vod_connect_clause(request) + course_cdn_clause
-    vod_script_clause = _vod_script_clause()
-    vod_media_clause = _vod_media_clause()
-    media_src = f"media-src 'self' blob:{cos_connect_clause}{vod_media_clause}{course_cdn_clause}; "
-    if content_type_is_json(response.headers.get("content-type")):
-        response.headers["Content-Security-Policy"] = API_JSON_CONTENT_SECURITY_POLICY
-    elif is_course_resource_host_header(request.headers.get("host") or ""):
-        response.headers["Content-Security-Policy"] = course_site_content_security_policy()
-    elif isinstance(path, str) and path.startswith("/c/"):
-        origin = course_resource_origin(https=request_is_https(request), port=request.url.port)
-        response.headers["Content-Security-Policy"] = course_handoff_content_security_policy(origin)
-    elif is_word_addin:
-        response.headers["Content-Security-Policy"] = word_addin_content_security_policy()
-    elif config.debug:
-        response.headers["Content-Security-Policy"] = debug_content_security_policy(
-            frame_ancestors,
-            cos_connect_clause,
-            media_src,
-            vod_connect_clause,
-            vod_script_clause,
-        )
+    status_code = response.status_code if isinstance(response.status_code, int) else None
+    if response_uses_short_csp(
+        content_type=response.headers.get("content-type"),
+        status_code=status_code,
+    ):
+        response.headers["Content-Security-Policy"] = NON_DOCUMENT_CONTENT_SECURITY_POLICY
     else:
-        response.headers["Content-Security-Policy"] = production_content_security_policy(
-            getattr(request.state, "csp_nonce", None),
-            frame_ancestors,
-            cos_connect_clause,
-            media_src,
-            vod_connect_clause,
-            vod_script_clause,
-        )
+        frame_ancestors = "'self'" if same_origin_frame else "'none'"
+        # Direct browser PUT to private COS (Showcase / Course Builder). Omit when
+        # COS is off so connect-src stays least-privilege. Online-library uploads
+        # add VOD upload, play, and tcsdk.com hosts only when FEATURE_VOD or
+        # FEATURE_CLIP_TEACHING is on.
+        # SPA serve strips Vite CSP <meta> so this header is the sole document policy.
+        cos_connect = cos_browser_csp_sources() if _browser_cos_connect_enabled() else ""
+        cos_connect_clause = f" {cos_connect}" if cos_connect else ""
+        course_cdn_clause = course_cdn_csp_source()
+        vod_connect_clause = _vod_connect_clause(request) + course_cdn_clause
+        vod_script_clause = _vod_script_clause()
+        vod_media_clause = _vod_media_clause()
+        media_src = f"media-src 'self' blob:{cos_connect_clause}{vod_media_clause}{course_cdn_clause}; "
+        if is_course_resource_host_header(request.headers.get("host") or ""):
+            response.headers["Content-Security-Policy"] = course_site_content_security_policy()
+        elif isinstance(path, str) and path.startswith("/c/"):
+            origin = course_resource_origin(https=request_is_https(request), port=request.url.port)
+            response.headers["Content-Security-Policy"] = course_handoff_content_security_policy(origin)
+        elif is_word_addin:
+            response.headers["Content-Security-Policy"] = word_addin_content_security_policy()
+        elif config.debug:
+            response.headers["Content-Security-Policy"] = debug_content_security_policy(
+                frame_ancestors,
+                cos_connect_clause,
+                media_src,
+                vod_connect_clause,
+                vod_script_clause,
+            )
+        else:
+            response.headers["Content-Security-Policy"] = production_content_security_policy(
+                getattr(request.state, "csp_nonce", None),
+                frame_ancestors,
+                cos_connect_clause,
+                media_src,
+                vod_connect_clause,
+                vod_script_clause,
+            )
 
     # Referrer Policy (controls info sent in Referer header)
     # Course-host pages keep no-referrer so uploaded HTML cannot leak /{token}/.
     # App-host /c/ uses the site default: no-referrer would turn the handoff
     # form POST Origin into "null", and POST /enter would reject the ticket.
-    if is_course_resource_host_header(request.headers.get("host") or ""):
-        response.headers["Referrer-Policy"] = "no-referrer"
-    else:
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    # OAuth, embed, and school SSO handlers set no-referrer on the redirect
+    # the browser follows; keep that value when the handler already chose one.
+    if "Referrer-Policy" not in response.headers:
+        if is_course_resource_host_header(request.headers.get("host") or ""):
+            response.headers["Referrer-Policy"] = "no-referrer"
+        else:
+            response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
 
     # Permissions Policy (restrict access to browser features)
     # Only allow microphone (for Kitty Agent), disable everything else.

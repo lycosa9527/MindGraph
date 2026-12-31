@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'کتابخانه رسانه درخواستی Tencent Cloud در پانل مدیریت به مدیران مدرسه اجازه می دهد ویدیوها را مرور و آپلود کنند.',
   'admin.feature.clipTeaching': 'آموزش تکه تکه',
   'admin.feature.clipTeachingHint': 'درس های تکه تکه شده در نوار کناری: آپلود فیلم ها، تنظیم فواصل و فصل های پخش و اضافه کردن برنامه های آموزشی و نظرات. به طور پیش فرض خاموش است.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'پیوندهای آپلود و اشتراک گذاری صفحات وب تعاملی در نمونه کارها من. به طور پیش فرض خاموش است.',
   'admin.feature.studentLearningSpace': 'فضای یادگیری',

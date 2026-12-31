@@ -209,6 +209,7 @@ Notable feature flags (see `env.example` for full list):
 | `FEATURE_STUDENT_LEARNING_SPACE` | `True` | Classroom homework |
 | `FEATURE_MINDMATE` | `False` | MindMate AI chat |
 | `FEATURE_MINDAGENT` | `False` | MindAgent teaching workspace. Off on production until the module ships. |
+| `FEATURE_TEACHING_WORKSPACE` | `False` | AI工作坊. Off: sidebar, canvas studio, `/teaching-workspace`, and `/api/teaching-workspace` stay closed. |
 | `FEATURE_KNOWLEDGE_SPACE` | `False` | Personal knowledge (Aliyun OSS + VibeFlow; Celery ingests files) |
 | `FEATURE_LIBRARY` | `False` | Library PDF viewer |
 | `FEATURE_WORKSHOP_CHAT` | `False` | Workshop Chat (研习社) |

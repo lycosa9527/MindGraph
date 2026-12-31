@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Ett onlinevideobibliotek i adminpanelen där skoladministratörer kan bläddra och ladda upp videor.',
   'admin.feature.clipTeaching': 'Skivad undervisning',
   'admin.feature.clipTeachingHint': 'Skivade lektioner i sidofältet: ladda upp videor, ställ in uppspelningsintervall och kapitel och lägg till kursmaterial och kommentarer. Av som standard.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Interaktiv webbsida ladda upp och dela länkar i min portfölj. Av som standard.',
   'admin.feature.studentLearningSpace': 'lärande utrymme',

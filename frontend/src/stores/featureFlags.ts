@@ -45,6 +45,7 @@ interface FeatureFlagsResponse {
   feature_mcp_http?: boolean
   feature_concept_map?: boolean
   feature_mindagent?: boolean
+  feature_teaching_workspace?: boolean
   captcha_provider?: 'legacy' | 'tsec'
   tencent_captcha_app_id?: string
   workshop_chat_preview_org_ids: number[]
@@ -92,6 +93,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
       feature_mcp_http: false,
       feature_concept_map: false,
       feature_mindagent: false,
+      feature_teaching_workspace: false,
       captcha_provider: 'legacy',
       tencent_captcha_app_id: '',
       workshop_chat_preview_org_ids: [],
@@ -164,6 +166,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
           feature_mcp_http: raw.feature_mcp_http ?? false,
           feature_concept_map: raw.feature_concept_map ?? false,
           feature_mindagent: raw.feature_mindagent ?? false,
+          feature_teaching_workspace: raw.feature_teaching_workspace ?? false,
           captcha_provider: raw.captcha_provider === 'tsec' ? 'tsec' : 'legacy',
           tencent_captcha_app_id: raw.tencent_captcha_app_id ?? '',
           feature_mind_classroom_slide_deck: raw.feature_mind_classroom_slide_deck ?? false,
@@ -266,6 +269,10 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
     return flags.value?.feature_mindagent ?? false
   }
 
+  function getFeatureTeachingWorkspace(): boolean {
+    return flags.value?.feature_teaching_workspace ?? false
+  }
+
   /** True after a successful /api/config/features response (not the all-off fallback). */
   function hasLiveFeatureFlags(): boolean {
     return lastFetchTime.value > 0
@@ -329,6 +336,7 @@ export const useFeatureFlagsStore = defineStore('featureFlags', () => {
     getFeatureStudentLearningSpace,
     getFeatureConceptMap,
     getFeatureMindagent,
+    getFeatureTeachingWorkspace,
     hasLiveFeatureFlags,
     getFeatureMarkets,
     getFeatureMindbot,

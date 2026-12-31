@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Biblioteka e medias sipas kërkesës së Tencent Cloud në panelin e menaxhimit lejon administratorët e shkollave të shfletojnë dhe ngarkojnë video.',
   'admin.feature.clipTeaching': 'Mësimdhënie në feta',
   'admin.feature.clipTeachingHint': 'Mësime të prera në shiritin anësor: ngarkoni video, vendosni intervalet dhe kapitujt e riprodhimit dhe shtoni programe dhe komente. Joaktiv si parazgjedhje.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Ngarkoni dhe ndani lidhjet interaktive të faqeve të internetit në portofolin tim. Joaktiv si parazgjedhje.',
   'admin.feature.studentLearningSpace': 'hapësirë ​​mësimore',

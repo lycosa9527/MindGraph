@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Мектеп администраторлору үчүн видеолорду карап чыгуу жана жүктөө үчүн администратор панелиндеги онлайн видео китепкана.',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Интерактивдүү веб-баракчаны жүктөө жана портфолиодогу шилтемелерди бөлүшүү. Демейки боюнча өчүк.',
   'admin.feature.studentLearningSpace': 'окуу мейкиндиги',

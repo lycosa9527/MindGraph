@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'മാനേജ്‌മെൻ്റ് പാനലിലെ ടെൻസെൻ്റ് ക്ലൗഡ് ഓൺ-ഡിമാൻഡ് മീഡിയ ലൈബ്രറി സ്‌കൂൾ അഡ്മിനിസ്ട്രേറ്റർമാരെ വീഡിയോകൾ ബ്രൗസ് ചെയ്യാനും അപ്‌ലോഡ് ചെയ്യാനും അനുവദിക്കുന്നു.',
   'admin.feature.clipTeaching': 'അരിഞ്ഞ പഠിപ്പിക്കൽ',
   'admin.feature.clipTeachingHint': 'സൈഡ്‌ബാറിലെ സ്‌ലൈസ് ചെയ്‌ത പാഠങ്ങൾ: വീഡിയോകൾ അപ്‌ലോഡ് ചെയ്യുക, പ്ലേബാക്ക് ഇടവേളകളും അധ്യായങ്ങളും സജ്ജമാക്കുക, കോഴ്‌സ് വെയറുകളും അഭിപ്രായങ്ങളും ചേർക്കുക. സ്ഥിരസ്ഥിതിയായി ഓഫ്.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'ഇൻ്ററാക്ടീവ് വെബ് പേജ് അപ്‌ലോഡ് ചെയ്യുകയും എൻ്റെ പോർട്ട്‌ഫോളിയോയിലെ ലിങ്കുകൾ പങ്കിടുകയും ചെയ്യുക. സ്ഥിരസ്ഥിതിയായി ഓഫ്.',
   'admin.feature.studentLearningSpace': 'പഠന ഇടം',

@@ -45,6 +45,7 @@ The shared `{env}/{module}` tree is **dev/** and **test/** only. Production stil
 | `COURSE_BUILDER_LOAD_FROM_COS` | `true` (or omit) |
 | `FEATURE_TRAINING` | `False` until Course Builder is ready on prod |
 | `FEATURE_MINDAGENT` | `False` until MindAgent ships. Defaults off. |
+| `FEATURE_TEACHING_WORKSPACE` | `False` until AI工作坊 should be open. Defaults off. |
 | `FEATURE_AI_COURSE_RESOURCE` | `False` until the course host points at this process. Production uses `course.mindspringedu.com`. The test host uses `course-test.mindspringedu.com`. Public URLs omit `:9527`. See [AI course resources](ai_course_resources.md). |
 | `COS_COURSE_RESOURCE_PREFIX` | leave unset. Production then writes `course-resources/mindgraph`. Keep the bucket private. |
 

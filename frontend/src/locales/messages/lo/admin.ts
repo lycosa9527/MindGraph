@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'ຫ້ອງສະໝຸດວິດີໂອອອນໄລນ໌ຢູ່ໃນແຜງບໍລິຫານສຳລັບຜູ້ບໍລິຫານໂຮງຮຽນເພື່ອທ່ອງ ແລະອັບໂຫຼດວິດີໂອ.',
   'admin.feature.clipTeaching': 'ການສອນຕັດ',
   'admin.feature.clipTeachingHint': 'Sliced ​​​​ບົດຮຽນໃນ sidebar: ອັບໂຫລດວິດີໂອ, ກໍານົດໄລຍະການຫຼິ້ນແລະບົດ, ແລະເພີ່ມ courseware ແລະຄໍາເຫັນ. ປິດຕາມຄ່າເລີ່ມຕົ້ນ.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'ອັບໂຫລດຫນ້າເວັບແບບໂຕ້ຕອບແລະແບ່ງປັນການເຊື່ອມຕໍ່ໃນຫຼັກຊັບຂອງຂ້ອຍ. ປິດຕາມຄ່າເລີ່ມຕົ້ນ.',
   'admin.feature.studentLearningSpace': 'ພື້ນທີ່ການຮຽນຮູ້',

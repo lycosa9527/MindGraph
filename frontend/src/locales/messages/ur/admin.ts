@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'اسکول کے منتظمین کے لیے ویڈیوز کو براؤز کرنے اور اپ لوڈ کرنے کے لیے ایڈمن پینل میں ایک آن لائن ویڈیو لائبریری۔',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'میرے پورٹ فولیو میں انٹرایکٹو ویب پیج اپ لوڈ اور لنکس کا اشتراک کریں۔ بطور ڈیفالٹ آف۔',
   'admin.feature.studentLearningSpace': 'سیکھنے کی جگہ',

@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'भिडियोहरू ब्राउज गर्न र अपलोड गर्न स्कूल प्रशासकहरूको लागि प्रशासक प्यानलमा एक अनलाइन भिडियो पुस्तकालय।',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'अन्तरक्रियात्मक वेब पृष्ठ अपलोड गर्नुहोस् र मेरो पोर्टफोलियोमा लिङ्क साझा गर्नुहोस्। पूर्वनिर्धारित रूपमा बन्द।',
   'admin.feature.studentLearningSpace': 'सिक्ने ठाउँ',

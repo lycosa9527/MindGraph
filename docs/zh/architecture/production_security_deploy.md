@@ -45,6 +45,7 @@
 | `COURSE_BUILDER_LOAD_FROM_COS` | `true`（或省略） |
 | `FEATURE_TRAINING` | `False`，直到 Course Builder 在生产就绪 |
 | `FEATURE_MINDAGENT` | `False`，直到 MindAgent 上线。默认关闭。 |
+| `FEATURE_TEACHING_WORKSPACE` | `False`，直到需要开放 AI工作坊。默认关闭。 |
 | `FEATURE_AI_COURSE_RESOURCE` | `False`，直到课程主机指向本进程。生产使用 `course.mindspringedu.com`。测试主机使用 `course-test.mindspringedu.com`。公开 URL 省略 `:9527`。见 [互动网页](ai_course_resources.md)。 |
 | `COS_COURSE_RESOURCE_PREFIX` | 留空。生产随后写入 `course-resources/mindgraph`。保持桶私有。 |
 

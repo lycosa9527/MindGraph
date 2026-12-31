@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Laeborari ya dibidio ya mo inthaneteng mo phaneleng ya botsamaisi gore batsamaisi ba sekolo ba kgone go batla le go laisa dibidio.',
   'admin.feature.clipTeaching': 'Clip teaching',
   'admin.feature.clipTeachingHint': 'Sidebar lessons: upload a video, set a playback range and chapters, and attach a deck and comments. Off by default.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Laisa le go abelana dilinki tsa tsebe ya webo e e dirisanang mo photefoliong ya me. E timilwe ka thulaganyetsoruri.',
   'admin.feature.studentLearningSpace': 'sebaka sa go ithuta',

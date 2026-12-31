@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Thư viện phương tiện theo yêu cầu của Tencent Cloud trong bảng quản lý cho phép quản trị viên trường học duyệt và tải video lên.',
   'admin.feature.clipTeaching': 'Dạy cắt lát',
   'admin.feature.clipTeachingHint': 'Các bài học được chia nhỏ trong thanh bên: tải video lên, đặt khoảng thời gian và chương phát lại cũng như thêm chương trình học và nhận xét. Tắt theo mặc định.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Trang web tương tác tải lên và chia sẻ liên kết trong danh mục đầu tư của tôi. Tắt theo mặc định.',
   'admin.feature.studentLearningSpace': 'không gian học tập',

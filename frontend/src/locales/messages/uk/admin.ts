@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Хмарна мультимедійна бібліотека Tencent Cloud на панелі керування дозволяє адміністраторам шкіл переглядати та завантажувати відео.',
   'admin.feature.clipTeaching': 'Нарізане викладання',
   'admin.feature.clipTeachingHint': 'Нарізані уроки на бічній панелі: завантажуйте відео, встановлюйте інтервали відтворення та розділи, а також додавайте навчальний матеріал і коментарі. За замовчуванням вимкнено.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Завантажувати інтерактивні веб-сторінки та ділитися посиланнями в моєму портфоліо. За замовчуванням вимкнено.',
   'admin.feature.studentLearningSpace': 'навчальний простір',

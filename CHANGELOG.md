@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.180.307] - 2026-12-31
+
+> **AI工作坊 stays off unless `FEATURE_TEACHING_WORKSPACE` is on. School SSO and OAuth redirects keep a short security header so nginx does not drop a login the server already finished.**
+
+### Changed
+
+- **AI工作坊** — `FEATURE_TEACHING_WORKSPACE` defaults to `False`. The sidebar entry, mobile hub card, canvas studio, `/teaching-workspace`, `/m/teaching-workspace`, and `/api/teaching-workspace` stay closed until the flag is on. Students still cannot open the workspace. Saving pages to 我的作品库 still follows `FEATURE_AI_COURSE_RESOURCE`. Admin → 设置 → 功能开关 can toggle the same key.
+
+### Fixed
+
+- **学校登录回调** — WeChat, DingTalk, Word embed, and school SSO success replies are cookie-bearing redirects, not documents. Those 3xx replies, and JSON with a `+json` media type, now carry `default-src 'none'; frame-ancestors 'none'`. The full page policy plus session cookies was exceeding nginx's default 4 KB upstream header buffer and becoming a 502 after the server had already finished. HTML pages keep the document policy. A handler that already set `Referrer-Policy: no-referrer` on the redirect keeps that value.
+
+### Deployment
+
+- Leave `FEATURE_TEACHING_WORKSPACE=False` on production until AI工作坊 should be open. Set `FEATURE_TEACHING_WORKSPACE=True` only on a development or test server. No new migration is required.
+
+### Tests
+
+- [`tests/test_feature_flag_hot_reload.py`](tests/test_feature_flag_hot_reload.py), [`tests/test_endpoint_paths.py`](tests/test_endpoint_paths.py), [`tests/routers/test_config_features_anonymous.py`](tests/routers/test_config_features_anonymous.py), [`tests/test_interactive_pages.py`](tests/test_interactive_pages.py), and [`frontend/tests/teachingWorkspaceNavigation.spec.ts`](frontend/tests/teachingWorkspaceNavigation.spec.ts) cover the AI工作坊 flag, route contracts, API gate, and sidebar and mobile entry.
+- [`tests/test_vod_browser_csp.py`](tests/test_vod_browser_csp.py) and [`tests/test_security_production_hardening.py`](tests/test_security_production_hardening.py) cover short CSP on JSON and redirects, HTML keeping the page policy, and a handler Referrer-Policy surviving the security middleware.
+
 ## [5.180.306] - 2026-12-31
 
 > **Face-chat recording becomes a studio. Canvas keeps the sidebar for switching diagrams. My library stores teaching designs. Partner schools carry an institution type.**

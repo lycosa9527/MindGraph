@@ -15,6 +15,11 @@ from services.features.vod.browser_csp import (
     vod_browser_script_sources,
 )
 from services.infrastructure.http import middleware as middleware_module
+from services.infrastructure.http.security_csp import (
+    NON_DOCUMENT_CONTENT_SECURITY_POLICY,
+    content_type_is_json,
+    response_uses_short_csp,
+)
 
 INDEX_HTML = Path(__file__).resolve().parents[1] / "frontend" / "index.html"
 
@@ -135,10 +140,108 @@ async def test_json_login_response_uses_short_csp() -> None:
                             result = await middleware_module.add_security_headers(request, _call_next)
 
     csp = result.headers["Content-Security-Policy"]
-    assert csp == "default-src 'none'; frame-ancestors 'none'"
+    assert csp == NON_DOCUMENT_CONTENT_SECURITY_POLICY
     assert "vod2" not in csp
     assert result.headers["X-Frame-Options"] == "DENY"
     assert "Strict-Transport-Security" in result.headers
+
+
+@pytest.mark.asyncio
+async def test_sso_callback_redirect_uses_short_csp() -> None:
+    """School SSO success is a cookie-bearing 303, not a document.
+
+    The browser ignores CSP on the redirect and applies the policy from the
+    next HTML page. The SPA policy plus six session cookies exceeds nginx's
+    default 4KB upstream header buffer and becomes a 502.
+    """
+    request = MagicMock()
+    request.url.scheme = "http"
+    request.url.path = "/sso/gxzh/callback"
+    request.state = SimpleNamespace(csp_nonce=None)
+    response = MagicMock()
+    response.status_code = 303
+    response.headers = {"location": "/"}
+
+    async def _call_next(_req):
+        return response
+
+    with patch.object(middleware_module, "is_https", return_value=True):
+        with patch.object(middleware_module, "config") as mock_config:
+            mock_config.debug = False
+            mock_config.FEATURE_VOD = True
+            mock_config.FEATURE_CLIP_TEACHING = True
+            mock_config.TENCENT_VOD_LICENSE_URL = ""
+            with patch.object(middleware_module, "cos_showcase_enabled", return_value=True):
+                with patch.object(middleware_module, "cos_training_enabled", return_value=False):
+                    with patch.object(
+                        middleware_module,
+                        "cos_auth_login_csp_enabled",
+                        return_value=True,
+                    ):
+                        with patch("services.auth.tsec.csp.tsec_csp_enabled", return_value=True):
+                            result = await middleware_module.add_security_headers(request, _call_next)
+
+    csp = result.headers["Content-Security-Policy"]
+    assert csp == NON_DOCUMENT_CONTENT_SECURITY_POLICY
+    assert "vod2" not in csp
+    assert result.headers["X-Frame-Options"] == "DENY"
+    assert "Strict-Transport-Security" in result.headers
+
+
+def test_json_media_types_include_rfc6839_suffix() -> None:
+    """``application/json`` and structured ``+json`` types are JSON."""
+    assert content_type_is_json("application/json; charset=utf-8")
+    assert content_type_is_json("application/manifest+json")
+    assert content_type_is_json("application/problem+json")
+    assert not content_type_is_json("text/html; charset=utf-8")
+    assert not content_type_is_json(None)
+
+
+def test_short_csp_is_only_for_json_and_redirects() -> None:
+    """HTML documents keep the page policy; JSON and 3xx do not."""
+    assert response_uses_short_csp(content_type="application/json", status_code=200)
+    assert response_uses_short_csp(content_type=None, status_code=303)
+    assert response_uses_short_csp(content_type=None, status_code=302)
+    assert not response_uses_short_csp(content_type="text/html; charset=utf-8", status_code=200)
+    assert not response_uses_short_csp(content_type=None, status_code=200)
+
+
+@pytest.mark.asyncio
+async def test_html_document_keeps_page_csp() -> None:
+    """The SPA shell still receives the document policy after login redirects."""
+    request = MagicMock()
+    request.url.scheme = "https"
+    request.url.path = "/"
+    request.url.port = 443
+    request.headers = {"host": "www.mindspringedu.com"}
+    request.state = SimpleNamespace(csp_nonce="pagenonce")
+    response = MagicMock()
+    response.status_code = 200
+    response.headers = {"content-type": "text/html; charset=utf-8"}
+
+    async def _call_next(_req):
+        return response
+
+    with patch.object(middleware_module, "is_https", return_value=True):
+        with patch.object(middleware_module, "config") as mock_config:
+            mock_config.debug = False
+            mock_config.FEATURE_VOD = False
+            mock_config.FEATURE_CLIP_TEACHING = False
+            mock_config.TENCENT_VOD_LICENSE_URL = ""
+            with patch.object(middleware_module, "cos_showcase_enabled", return_value=False):
+                with patch.object(middleware_module, "cos_training_enabled", return_value=False):
+                    with patch.object(
+                        middleware_module,
+                        "cos_auth_login_csp_enabled",
+                        return_value=False,
+                    ):
+                        with patch("services.auth.tsec.csp.tsec_csp_enabled", return_value=False):
+                            result = await middleware_module.add_security_headers(request, _call_next)
+
+    csp = result.headers["Content-Security-Policy"]
+    assert csp != NON_DOCUMENT_CONTENT_SECURITY_POLICY
+    assert "script-src 'self' 'nonce-pagenonce'" in csp
+    assert "frame-ancestors 'none'" in csp
 
 
 @pytest.mark.asyncio

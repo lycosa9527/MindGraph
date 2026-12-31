@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'ကျောင်းစီမံခန့်ခွဲသူများအတွက် ဗီဒီယိုများကို ရှာဖွေကြည့်ရှုရန်နှင့် အပ်လုဒ်လုပ်ရန်အတွက် စီမံခန့်ခွဲရေးအဖွဲ့ရှိ အွန်လိုင်းဗီဒီယိုစာကြည့်တိုက်တစ်ခု။',
   'admin.feature.clipTeaching': 'လှီးဖြတ်သင်ကြားပေးခြင်း။',
   'admin.feature.clipTeachingHint': 'ဘေးဘားရှိ အပိုင်းပိုင်းဖြတ်ထားသော သင်ခန်းစာများ- ဗီဒီယိုများ အပ်လုဒ်လုပ်ခြင်း၊ ပြန်ဖွင့်သည့်ကာလနှင့် အခန်းများကို သတ်မှတ်ခြင်း၊ သင်တန်းဆော့ဖ်ဝဲနှင့် မှတ်ချက်များ ထည့်ပါ။ မူရင်းအတိုင်း ပိတ်ပါ။',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'အပြန်အလှန်အကျိုးပြုသော ဝဘ်စာမျက်နှာကို အပ်လုဒ်လုပ်ပြီး ကျွန်ုပ်၏အစုစုရှိ လင့်ခ်များကို မျှဝေပါ။ မူရင်းအတိုင်း ပိတ်ပါ။',
   'admin.feature.studentLearningSpace': 'သင်ယူမှုနေရာ',

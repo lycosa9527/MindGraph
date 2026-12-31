@@ -81,6 +81,8 @@ export default {
   'admin.feature.vodHint': 'Die On-Demand-Medienbibliothek von Tencent Cloud im Verwaltungsbereich ermöglicht Schuladministratoren das Durchsuchen und Hochladen von Videos.',
   'admin.feature.clipTeaching': 'Geschnittener Unterricht',
   'admin.feature.clipTeachingHint': 'Geteilte Lektionen in der Seitenleiste: Laden Sie Videos hoch, legen Sie Wiedergabeintervalle und Kapitel fest und fügen Sie Kursmaterialien und Kommentare hinzu. Standardmäßig deaktiviert.',
+  'admin.feature.teachingWorkspace': 'AI workshop',
+  'admin.feature.teachingWorkspaceHint': 'Teachers generate interactive pages from a topic, diagram, or notes. When off, the sidebar, canvas entry, and API stay closed. Off by default.',
   'admin.feature.aiCourseResource': 'AI course resources',
   'admin.feature.aiCourseResourceHint': 'Interaktives Hochladen von Webseiten und Links zum Teilen in meinem Portfolio. Standardmäßig deaktiviert.',
   'admin.feature.studentLearningSpace': 'Lernraum',
